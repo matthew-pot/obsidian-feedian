@@ -3125,16 +3125,6 @@
     ]
   },
   {
-    "url": "https://www.infobae.com/arc/outboundfeeds/rss/",
-    "lang": "es",
-    "region": "AR",
-    "kind": "article",
-    "nature": "media",
-    "tags": [
-      "politics-society"
-    ]
-  },
-  {
     "url": "https://www.latercera.com/arc/outboundfeeds/rss/?outputType=xml",
     "lang": "es",
     "region": "CL",

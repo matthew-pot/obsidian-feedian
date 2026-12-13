@@ -29,6 +29,8 @@
    ```
    接続できなかったものは自動で載らない。`candidates.json` からも消す。
    確認の出力の `/day` が 40 を超える新しい候補は、分野を絞ったフィード（カテゴリ別のフィードなど）に替えるか、載せない。
+   「replace with a narrower feed」の穴を埋めたときは、絞ったフィードを足したうえで、元のフィードを `candidates.json` から消す（`--prune` でカタログからも外れる）。
+   YouTube などで 5xx が続いて確認できなかった候補は、`candidates.json` から消さずに残してよい（次の確認で載る）。
 6. 語彙に足りない話題があれば、`src/catalog/vocab.ts` の SUBS と `src/catalog/sub-labels.ts` に追加してよい（13言語の表記と別名をそろえる）。既存の id は変えない。
 7. 最後にもう一度 `coverage.mjs` を実行し、前後の変化（特に Next review と All gaps の数）を示す。
 

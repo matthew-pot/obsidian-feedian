@@ -198,8 +198,8 @@ export function youtubeFeedUrl(url: string): string | null {
     if (!/(^|\.)youtube\.com$/.test(u.hostname)) return null;
     const list = u.searchParams.get("list");
     if (list) return `https://www.youtube.com/feeds/videos.xml?playlist_id=${encodeURIComponent(list)}`;
-    const m = /^\/channel\/(UC[\w-]+)/.exec(u.pathname);
-    if (m) return youtubeUploadsFeed(m[1]!);
+    const id = /^\/channel\/(UC[\w-]+)/.exec(u.pathname)?.[1];
+    if (id) return youtubeUploadsFeed(id);
   } catch {
     // URL でない
   }
@@ -216,6 +216,6 @@ export function youtubeUploadsFeed(channelId: string): string {
 
 /** チャンネルの通常のフィードの URL なら、ショートとライブを除いたものに替える。そうでなければ null */
 export function youtubeNoShorts(feedUrl: string): string | null {
-  const m = /^https:\/\/www\.youtube\.com\/feeds\/videos\.xml\?channel_id=(UC[\w-]{22})$/.exec(feedUrl);
-  return m ? youtubeUploadsFeed(m[1]!) : null;
+  const id = /^https:\/\/www\.youtube\.com\/feeds\/videos\.xml\?channel_id=(UC[\w-]{22})$/.exec(feedUrl)?.[1];
+  return id ? youtubeUploadsFeed(id) : null;
 }

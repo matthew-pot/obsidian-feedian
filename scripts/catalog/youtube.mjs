@@ -2,8 +2,10 @@
 // 使い方: node scripts/catalog/youtube.mjs <@ハンドル | チャンネルの URL | UC… のチャンネル ID> ...
 // チャンネルのページから ID を読み取り、ショートとライブを除いた再生リスト（UULF…）のフィードに接続して確かめる。
 // 出力: 1行に1チャンネル（タブ区切り）：OK/NG、フィードの URL、チャンネル名、動画の数、最新の日付
+import { fetchRetry } from "./http.mjs";
+
 const UA = "Mozilla/5.0 (compatible; FeedianCatalogCheck/0.1)";
-const get = (url) => fetch(url, { headers: { "User-Agent": UA }, redirect: "follow", signal: AbortSignal.timeout(20000) });
+const get = (url) => fetchRetry(url, { headers: { "User-Agent": UA }, redirect: "follow" });
 
 async function channelId(input) {
   const s = input.trim();

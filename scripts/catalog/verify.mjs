@@ -2,6 +2,7 @@
 // 使い方: node scripts/catalog/verify.mjs <候補または既存カタログの JSON> [出力先]
 // 各フィードに接続し、形式・記事数・本文の有無・最新記事の日付・1日あたりの記事数を調べる。
 // 出力: { checkedAt, results: [{ ...入力, ok, status, title, siteUrl, items, fulltext, lastPublished, perDay, error }] }
+import { fetchRetry } from "./http.mjs";
 import { readFileSync, writeFileSync } from "fs";
 import { parseFeedDate } from "./dates.mjs";
 
@@ -38,10 +39,9 @@ function first(re, s) {
 async function check(entry) {
   const res = { ...entry, ok: false };
   try {
-    const r = await fetch(entry.url, {
+    const r = await fetchRetry(entry.url, {
       headers: { "User-Agent": UA, Accept: "application/rss+xml, application/atom+xml, application/xml, text/xml, */*" },
       redirect: "follow",
-      signal: AbortSignal.timeout(20000),
     });
     res.status = r.status;
     if (!r.ok) throw new Error(`HTTP ${r.status}`);
