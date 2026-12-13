@@ -202,16 +202,18 @@ export class RelatedEngine {
     const topNotes = pick(noteList, limits.notes, 0.3);
     const topArticles = pick(rank("article"), limits.articles, 0.3);
 
+    // 遠回りの経路（中継が3つ以上）でしか届かないものは、関連とは言いにくいので出さない
+    const close = (why: Why) => why.kind !== "path" || why.items.length <= 2;
     let bridge: RelatedHit | null = null;
     if (this.community && topNotes.length) {
       const used = new Set(topNotes.map(([u]) => this.community!.get(u)));
       const best = noteList[0]![1];
-      const cand = noteList.find(([u, s]) => !topNotes.some(([t]) => t === u) && s >= best * 0.08 && !used.has(this.community!.get(u)));
+      const cand = noteList.find(([u, s]) => !topNotes.some(([t]) => t === u) && s >= best * 0.08 && !used.has(this.community!.get(u)) && close(explain(u)));
       if (cand) bridge = { id: cand[0].slice(2), kind: "note", score: cand[1], why: explain(cand[0]) };
     }
 
     const hits = (list: [string, number][], kind: "article" | "note"): RelatedHit[] =>
-      list.map(([u, s]) => ({ id: u.slice(2), kind, score: s, why: explain(u) }));
+      list.map(([u, s]) => ({ id: u.slice(2), kind, score: s, why: explain(u) })).filter((h) => close(h.why));
     const result = { notes: hits(topNotes, "note"), articles: hits(topArticles, "article"), bridge };
 
     for (const m of added) {

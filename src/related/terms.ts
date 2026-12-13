@@ -10,6 +10,13 @@ const STOP = new Set(
     "into", "than", "then", "there", "these", "those", "also", "just", "like", "one", "two", "new", "our", "out", "over", "some", "such",
     "been", "would", "could", "should", "may", "might", "very", "only", "other", "his", "her", "she", "him", "per", "via", "get", "use",
     "used", "using", "make", "made", "many", "much", "each", "where", "while", "does", "did", "doing", "here", "now", "year", "years",
+    "day", "days", "week", "weeks", "month", "today", "yesterday", "tomorrow", "time", "times", "first", "last", "next", "part", "parts",
+    "introduction", "intro", "adding", "added", "sign", "post", "posts", "posted", "read", "reading", "says", "said", "see", "look",
+    "know", "want", "need", "way", "ways", "thing", "things", "people", "good", "great", "best", "better", "big", "small", "large",
+    "high", "low", "long", "short", "old", "still", "even", "back", "well", "really", "every", "after", "before", "because", "being",
+    "between", "both", "down", "during", "few", "here's", "it’s", "let", "lets", "lot", "lots", "own", "same", "since", "take", "through",
+    "under", "until", "up", "around", "against", "again", "always", "never", "something", "anything", "nothing", "someone", "work",
+    "works", "working", "update", "updates", "release", "released", "version", "available", "announced", "launch", "launches",
     // ja（分割で出やすい語）
     "こと", "もの", "ため", "よう", "これ", "それ", "あれ", "この", "その", "あの", "ここ", "そこ", "どこ", "さん", "など", "まで", "から",
     "けど", "ので", "して", "した", "する", "され", "される", "なる", "なっ", "ある", "あり", "いる", "いう", "という", "ない", "でき", "できる",
@@ -49,13 +56,24 @@ export function tokenize(text: string, lang = "und"): string[] {
   return out;
 }
 
+/**
+ * 本文から概念を拾うときに使わない、意味の広すぎる表記。利用者のタグの解決には使う。
+ * 例：英語の reading や memory は「読書」「記憶」以外の意味でもよく出てくる。
+ */
+const AMBIGUOUS = new Set(
+  ["reading", "books", "learning", "memory", "study", "life", "home", "local", "news", "world", "international", "research", "money",
+    "budget", "diet", "stress", "brain", "trip", "food", "art", "design", "energy", "space", "cloud", "game", "games", "sport", "drama",
+    "camera", "drawing", "craft", "habits", "tax", "law", "legal", "font", "devices", "web", "internet", "mobile", "music", "film",
+    "本", "研究", "生活", "地方"].map((w) => normalizeTerm(w)),
+);
+
 /** 文章に現れる語彙の概念（どの言語の表記でも）。 */
 export function conceptsIn(text: string, tokens: string[]): Set<string> {
   const found = new Set<string>();
   const tokenSet = new Set(tokens);
   const flat = normalizeTerm(text);
   for (const [term, id] of TERM_INDEX) {
-    if (term.length < 2) continue;
+    if (term.length < 2 || AMBIGUOUS.has(term)) continue;
     // 空白で区切られる言語は語として一致、CJK は部分一致（3文字以上の表記、または2文字の表記が語として一致）
     if (tokenSet.has(term)) found.add(id);
     else if (CJK.test(term) && term.length >= 3 && flat.includes(term)) found.add(id);

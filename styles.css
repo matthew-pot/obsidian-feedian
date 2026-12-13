@@ -147,6 +147,7 @@
 /* カード */
 .feedian-card {
   display: block;
+  flex-shrink: 0;
   width: 100%;
   height: auto;
   padding: 0;
@@ -413,6 +414,7 @@
 }
 .feedian-related {
   display: block;
+  flex-shrink: 0;
   width: 100%;
   height: auto;
   padding: 9px 11px;
@@ -493,4 +495,9 @@
     border-top: 1px solid var(--background-modifier-border);
     max-height: 40%;
   }
+}
+
+/* 閉じるボタンは上部のバーに置いているので、Obsidian 標準のものは出さない */
+.feedian-modal > .modal-close-button {
+  display: none;
 }
