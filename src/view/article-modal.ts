@@ -61,7 +61,7 @@ export class ArticleModal extends Modal {
     const meta = this.plugin.store.get(path);
     if (!meta) return;
     if (!meta.read) void this.plugin.store.setFlag(path, "read", true);
-    this.plugin.rank.opening(path);
+    this.plugin.rank.opening(path, this.view.selectedIndex());
 
     const { t } = this.plugin.i18n;
     this.contentEl.empty();
@@ -141,6 +141,8 @@ export class ArticleModal extends Modal {
     const words = (md.match(/\S+/g) ?? []).length;
     const cjk = (md.match(/[぀-ヿ㐀-鿿가-힯]/g) ?? []).length;
     const minutes = Math.max(1, Math.round(words / 230 + cjk / 500));
+    // 滞在時間を「読んだ」と数えるかどうかは、記事の長さに対する割合で決める
+    this.plugin.rank.expect(path, (words / 230 + cjk / 500) * 60);
     const info = this.contentEl.querySelector(".feedian-article-info");
     info?.querySelector(".feedian-minutes")?.remove();
     info?.createSpan({ cls: "feedian-minutes", text: this.plugin.i18n.t("popup.minutes", { n: minutes }) });

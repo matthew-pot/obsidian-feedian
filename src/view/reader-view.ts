@@ -543,6 +543,11 @@ export class ReaderView extends ItemView {
     return next.path;
   }
 
+  /** 選択中の記事の、列の中での位置 */
+  selectedIndex(): number {
+    return this.sel.i;
+  }
+
   isArticleOpen(): boolean {
     return !!this.modal;
   }

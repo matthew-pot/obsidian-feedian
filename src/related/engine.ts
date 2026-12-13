@@ -56,11 +56,15 @@ interface DocState {
 }
 
 const TEXT_LIMIT = 6000;
+/** 関心の拡散で、1歩ごとに出発点へ戻る確率 */
+const PPR_ALPHA = 0.25;
 
 export class RelatedEngine {
   private docs = new Map<string, DocState>();
   private graph: Graph | null = null;
   private community: Map<string, string> | null = null;
+  /** 出発点を偏らせない場合に各記事へ届く量（ネットワークを作り直したら計算し直す） */
+  private base: Map<string, number> | null = null;
 
   get size(): number {
     return this.docs.size;
@@ -117,6 +121,7 @@ export class RelatedEngine {
     // 1つの文書にしかつながらない語・概念・タグは経路を作らないので除く
     for (const [u, nb] of [...g.adj]) if (!u.startsWith("d:") && nb.size < 2) g.removeNode(u);
     this.graph = g;
+    this.base = null;
     // ノートのリンクだけでまとまりを求める
     const noteNodes = [...this.docs.values()].filter((d) => d.input.kind === "note").map((d) => `d:${d.input.id}`);
     const linkOnly = new Graph();
@@ -147,6 +152,38 @@ export class RelatedEngine {
     return out;
   }
 
+  /** 文書がネットワークにあるか */
+  hasDoc(id: string): boolean {
+    return this.docs.has(id);
+  }
+
+  /** 文書の特徴のうち、つながりの少ない（その文書をよく表す）ものから k 個 */
+  specificFeatures(id: string, k: number): string[] {
+    const g = this.build();
+    return [...this.features(id)].sort((a, b) => g.degree(a) - g.degree(b)).slice(0, k);
+  }
+
+  /** ノード名のうち、今のネットワークにあるもの */
+  existing(nodes: string[]): string[] {
+    const g = this.build();
+    return nodes.filter((n) => g.adj.has(n));
+  }
+
+  /**
+   * すべての文書を同じ重みの出発点にした場合に、その記事へ届く量。
+   * つながりの多い記事ほど大きい。関心からの値をこれで割ると、つながりの多さによる分を除ける。
+   */
+  baseline(id: string): number {
+    if (!this.base) {
+      const seeds = new Map<string, number>();
+      for (const d of this.docs.keys()) seeds.set(`d:${d}`, 1);
+      // 出発点に置いたままの分（全体の α を文書の数で割った量）は流れてきた量ではないので除く
+      const stay = PPR_ALPHA / Math.max(1, this.docs.size);
+      this.base = new Map([...this.spread(seeds)].map(([k, v]) => [k, Math.max(0, v - stay)]));
+    }
+    return this.base.get(id) ?? 0;
+  }
+
   /**
    * 複数の出発点（ノード名と重み）からのランダムウォークで、各記事に届く確率を求める。
    * 関心の「活性化の拡散」にあたる。ありふれた語ほど通りにくい（1/次数）。
@@ -156,7 +193,7 @@ export class RelatedEngine {
     const usable = new Map([...seeds].filter(([k, w]) => w > 0 && g.adj.has(k)));
     if (!usable.size) return new Map();
     const stepWeight = (v: string) => (v.startsWith("d:") ? 1 : 1 / Math.max(1, g.degree(v)));
-    const pr = personalizedPageRank(g, usable, { alpha: 0.25, iterations: 30, stepWeight });
+    const pr = personalizedPageRank(g, usable, { alpha: PPR_ALPHA, iterations: 30, stepWeight });
     const out = new Map<string, number>();
     for (const [u, s] of pr) {
       if (!u.startsWith("d:")) continue;

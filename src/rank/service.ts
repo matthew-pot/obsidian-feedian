@@ -2,17 +2,45 @@
 // 並びは読んでいるあいだに動くと困るので、計算し直すのは新しい記事が届いたときと、
 // 関心のタグや並べ方を変えたときだけにする。
 
-import { Events, TFile, debounce } from "obsidian";
+import { Events, debounce } from "obsidian";
 import type FeedianPlugin from "../main";
 import { resolveTag } from "../catalog/catalog";
-import { DEFAULT_PARAMS, baseLevel, orderArticles, scoreArticles, type EventKind, type Interaction, type RankContext } from "./rank";
+import {
+  DEFAULT_PARAMS,
+  baseLevel,
+  classifyDwell,
+  orderArticles,
+  scoreArticles,
+  type EventKind,
+  type FeedStat,
+  type Interaction,
+  type RankContext,
+} from "./rank";
 
 const MAX_EVENTS = 5000;
 const EVENT_DAYS = 180;
 const NOTE_SEEDS = 60;
-/** これより短く閉じたら「すぐ戻った」、これより長ければ「読んだ」とみなす（秒） */
-const BOUNCE_SEC = 8;
-const READ_SEC = 30;
+/** 1つのノートについて覚えておく、開いた時刻の数 */
+const NOTE_USES = 8;
+const NOTE_PATHS = 300;
+/** 同じノートをこの時間内に開き直しても、1回と数える */
+const NOTE_GAP = 10 * 60_000;
+/** 記事が消えたあとも関心を保つために、記事ごとに覚えておく特徴の数 */
+const SNAPSHOT = 8;
+/** フィードの観測を割り引く半減期 */
+const STAT_HALF_LIFE = 60 * 86400_000;
+
+/** 保存する形：目にした数・開いた数・最後に更新した時刻 */
+export interface StoredFeedStat {
+  s: number;
+  o: number;
+  t: number;
+}
+
+function decayed(st: StoredFeedStat, now: number): FeedStat {
+  const k = Math.pow(0.5, Math.max(0, now - st.t) / STAT_HALF_LIFE);
+  return { shown: st.s * k, opened: st.o * k };
+}
 
 export class RankService extends Events {
   /** 記事のパス → 列の中での順位 */
@@ -21,7 +49,7 @@ export class RankService extends Events {
   private again = false;
   /** 今回の計算以降に数えた表示（同じ記事を何度も数えない） */
   private counted = new Set<string>();
-  private opened: { path: string; feed: string; t: number } | null = null;
+  private opened: { path: string; t: number; pos?: number; expected: number } | null = null;
 
   constructor(private plugin: FeedianPlugin) {
     super();
@@ -33,25 +61,64 @@ export class RankService extends Events {
   private get impressions(): Record<string, number> {
     return (this.plugin.data.impressions ??= {});
   }
+  private get snapshots(): Record<string, string[]> {
+    return (this.plugin.data.eventFeatures ??= {});
+  }
+  private get noteUses(): Record<string, number[]> {
+    return (this.plugin.data.noteUses ??= {});
+  }
+  private get feedStats(): Record<string, StoredFeedStat> {
+    return (this.plugin.data.feedStats ??= {});
+  }
 
   private save = debounce(() => void this.plugin.saveAll(), 3000, true);
 
-  /** 行動を記録する */
-  log(path: string, kind: EventKind): void {
+  /** フィードの観測を足す（古い分は割り引いてから） */
+  private bump(feed: string, shown: number, opened: number): void {
+    const now = Date.now();
+    const cur = this.feedStats[feed];
+    const d = cur ? decayed(cur, now) : { shown: 0, opened: 0 };
+    this.feedStats[feed] = { s: d.shown + shown, o: d.opened + opened, t: now };
+  }
+
+  /** 記事の特徴を覚えておく（記事が上限で消えたあとも、関心の出発点に使う） */
+  private snapshot(path: string): void {
+    if (this.snapshots[path] || !this.plugin.related.isReady) return;
+    const engine = this.plugin.related.engine;
+    if (!engine.hasDoc(path)) return;
+    const f = engine.specificFeatures(path, SNAPSHOT);
+    if (f.length) this.snapshots[path] = f;
+  }
+
+  /** 行動を記録する。pos は開いたときの列の中での位置 */
+  log(path: string, kind: EventKind, pos?: number): void {
     const a = this.plugin.store.get(path);
     if (!a) return;
-    this.interactions.push({ p: path, f: a.subId, k: kind, t: Date.now() });
+    if (kind === "open" || kind === "read" || kind === "bounce") {
+      // この記事を初めて開いたときだけ、フィードの観測に数える
+      const first = !this.interactions.some((e) => e.p === path && (e.k === "open" || e.k === "read" || e.k === "bounce"));
+      const seen = this.impressions[path] !== undefined;
+      if (first) this.bump(a.subId, seen ? 0 : 1, kind === "bounce" ? 0 : 1);
+    }
+    const e: Interaction = { p: path, f: a.subId, k: kind, t: Date.now() };
+    if (pos !== undefined) e.r = pos;
+    this.interactions.push(e);
     if (this.interactions.length > MAX_EVENTS) this.interactions.splice(0, this.interactions.length - MAX_EVENTS);
+    this.snapshot(path);
     // 開いた記事は「目にしたが開かなかった」には当たらない
     if (kind !== "bounce") delete this.impressions[path];
     this.save();
   }
 
   /** ポップアップで記事を開いた。前に開いていた記事の滞在時間を記録する */
-  opening(path: string): void {
+  opening(path: string, pos?: number): void {
     this.closing();
-    const a = this.plugin.store.get(path);
-    if (a) this.opened = { path, feed: a.subId, t: Date.now() };
+    if (this.plugin.store.get(path)) this.opened = { path, t: Date.now(), pos, expected: 60 };
+  }
+
+  /** 開いている記事を読むのにかかる見込みの秒数（本文を描いたあとに分かる） */
+  expect(path: string, seconds: number): void {
+    if (this.opened?.path === path && seconds > 0) this.opened.expected = seconds;
   }
 
   /** ポップアップを閉じた・別の記事へ移った */
@@ -59,18 +126,44 @@ export class RankService extends Events {
     const o = this.opened;
     this.opened = null;
     if (!o) return;
-    const sec = (Date.now() - o.t) / 1000;
-    this.log(o.path, sec < BOUNCE_SEC ? "bounce" : sec >= READ_SEC ? "read" : "open");
+    this.log(o.path, classifyDwell((Date.now() - o.t) / 1000, o.expected), o.pos);
   }
 
-  /** カードが画面に一定時間見えていた（開かなかった記事の「慣れ」に使う） */
+  /** カードが画面に一定時間見えていた（開かなかった記事の「慣れ」と、フィードの観測に使う） */
   impression(path: string): void {
     if (this.counted.has(path)) return;
     const a = this.plugin.store.get(path);
     if (!a || a.read) return;
     this.counted.add(path);
+    if (this.impressions[path] === undefined) this.bump(a.subId, 1, 0);
     this.impressions[path] = (this.impressions[path] ?? 0) + 1;
     this.save();
+  }
+
+  /** 利用者がノートを開いた */
+  noteOpened(path: string): void {
+    const now = Date.now();
+    const arr = (this.noteUses[path] ??= []);
+    const last = arr[arr.length - 1];
+    if (last !== undefined && now - last < NOTE_GAP) return;
+    arr.push(now);
+    if (arr.length > NOTE_USES) arr.splice(0, arr.length - NOTE_USES);
+    const paths = Object.keys(this.noteUses);
+    if (paths.length > NOTE_PATHS) {
+      const lastUse = (p: string) => this.noteUses[p]![this.noteUses[p]!.length - 1] ?? 0;
+      paths.sort((x, y) => lastUse(x) - lastUse(y));
+      for (const p of paths.slice(0, paths.length - NOTE_PATHS)) delete this.noteUses[p];
+    }
+    this.save();
+  }
+
+  /** ファイルの名前が変わった・消えた */
+  renamed(oldPath: string, newPath: string | null): void {
+    const uses = this.noteUses[oldPath];
+    if (uses) {
+      delete this.noteUses[oldPath];
+      if (newPath) this.noteUses[newPath] = uses;
+    }
   }
 
   rankOf(path: string): number | undefined {
@@ -111,10 +204,15 @@ export class RankService extends Events {
     const articles = plugin.store.all();
     const live = new Set(articles.map((a) => a.path));
 
-    // 古い記録と、消えた記事の表示回数を片づける
+    // 古い記録を片づける
     const since = now - EVENT_DAYS * 86400_000;
     plugin.data.interactions = this.interactions.filter((e) => e.t >= since);
     for (const p of Object.keys(this.impressions)) if (!live.has(p)) delete this.impressions[p];
+    const acted = new Set(this.interactions.map((e) => e.p));
+    for (const p of acted) this.snapshot(p);
+    for (const p of Object.keys(this.snapshots)) if (!acted.has(p)) delete this.snapshots[p];
+    const subIds = new Set(plugin.settings.subscriptions.map((s) => s.id));
+    for (const f of Object.keys(this.feedStats)) if (!subIds.has(f)) delete this.feedStats[f];
 
     // 関心のタグ → 概念・タグ・語のノード
     const tagSeeds = new Map<string, number>();
@@ -123,7 +221,7 @@ export class RankService extends Events {
       for (const n of nodes) tagSeeds.set(n, (tagSeeds.get(n) ?? 0) + 1 / nodes.length);
     }
 
-    // 最近使ったノート：作成・更新の時刻と、最近開いたファイル（新しい順に30分ずつさかのぼる）
+    // ノートを使った時刻：作成・更新と、実際に開いた時刻
     const uses = new Map<string, number[]>();
     const add = (path: string, t: number) => {
       const arr = uses.get(path) ?? [];
@@ -136,9 +234,10 @@ export class RankService extends Events {
       add(f.path, f.stat.ctime);
       if (f.stat.mtime - f.stat.ctime > 60_000) add(f.path, f.stat.mtime);
     }
-    plugin.app.workspace.getLastOpenFiles().forEach((p, i) => {
-      if (!p.startsWith(folder) && plugin.app.vault.getAbstractFileByPath(p) instanceof TFile) add(p, now - i * 1800_000);
-    });
+    for (const [p, ts] of Object.entries(this.noteUses)) {
+      if (!engine.hasDoc(p)) continue;
+      for (const t of ts) add(p, t);
+    }
     // 活性の高いものだけを出発点にする
     const noteUses = new Map(
       [...uses]
@@ -148,22 +247,33 @@ export class RankService extends Events {
         .map(([p, ts]) => [p, ts]),
     );
 
-    // フィードごとに取り込んだ記事の数（seen の鍵は「フィード id|guid」）
-    const ingested = new Map<string, number>();
-    for (const k of Object.keys(plugin.data.seen)) {
-      const f = k.slice(0, k.indexOf("|"));
-      ingested.set(f, (ingested.get(f) ?? 0) + 1);
+    // フィードの更新の間隔（記事の日時の差の中央値）
+    const times = new Map<string, number[]>();
+    for (const a of articles) {
+      const arr = times.get(a.subId) ?? [];
+      arr.push(a.published);
+      times.set(a.subId, arr);
+    }
+    const feedGapHours = new Map<string, number>();
+    for (const [f, ts] of times) {
+      if (ts.length < 3) continue;
+      ts.sort((x, y) => x - y);
+      const gaps = ts.slice(1).map((t, i) => t - ts[i]!).sort((x, y) => x - y);
+      feedGapHours.set(f, gaps[Math.floor(gaps.length / 2)]! / 3600_000);
     }
 
     const ctx: RankContext = {
       now,
       spread: (seeds) => engine.spread(seeds),
+      baseline: (p) => engine.baseline(p),
       features: (p) => engine.features(p),
+      seedNodes: (p) => (engine.hasDoc(p) ? [`d:${p}`] : engine.existing(this.snapshots[p] ?? [])),
       tagSeeds,
       noteUses,
       interactions: this.interactions,
       impressions: this.impressions,
-      ingested,
+      feedStats: new Map(Object.entries(this.feedStats).map(([f, st]) => [f, decayed(st, now)])),
+      feedGapHours,
     };
     const scores = scoreArticles(articles, ctx, DEFAULT_PARAMS);
 
@@ -184,6 +294,7 @@ export class RankService extends Events {
     }
     this.ranks = ranks;
     this.counted.clear();
+    this.save();
     this.trigger("ranked");
   }
 }

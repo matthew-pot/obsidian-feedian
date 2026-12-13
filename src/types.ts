@@ -1,4 +1,5 @@
 import type { Interaction } from "./rank/rank";
+import type { StoredFeedStat } from "./rank/service";
 import type { LanguageWeight } from "./catalog/catalog";
 
 export interface Subscription {
@@ -63,6 +64,12 @@ export interface FeedianData {
   interactions?: Interaction[];
   /** 記事を目にしたが開かなかった回数 */
   impressions?: Record<string, number>;
+  /** 行動のあった記事の特徴（記事が消えたあとも関心を保つため） */
+  eventFeatures?: Record<string, string[]>;
+  /** ノートを開いた時刻 */
+  noteUses?: Record<string, number[]>;
+  /** フィードごとの、目にした記事の数と開いた数 */
+  feedStats?: Record<string, StoredFeedStat>;
 }
 
 /** 記事のノートの frontmatter から読む情報 */

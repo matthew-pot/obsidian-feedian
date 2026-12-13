@@ -99,6 +99,7 @@ export default class FeedianPlugin extends Plugin {
       this.app.vault.on("delete", (f) => {
         this.store.forget(f.path);
         this.related.remove(f.path);
+        this.rank.renamed(f.path, null);
       }),
     );
     this.registerEvent(
@@ -106,6 +107,14 @@ export default class FeedianPlugin extends Plugin {
         this.store.forget(old);
         if (f instanceof TFile) this.store.refreshFile(f);
         this.related.rename(old, f.path);
+        this.rank.renamed(old, f.path);
+      }),
+    );
+
+    // ノートを開いた時刻を、関心の強さの計算に使う
+    this.registerEvent(
+      this.app.workspace.on("file-open", (f) => {
+        if (f && f.extension === "md" && !this.store.inFolder(f.path)) this.rank.noteOpened(f.path);
       }),
     );
 
@@ -129,7 +138,8 @@ export default class FeedianPlugin extends Plugin {
     const raw = ((await this.loadData()) ?? {}) as Partial<FeedianData>;
     const defaults = defaultSettings(this.uiContentLang);
     this.settings = { ...defaults, ...(raw.settings ?? {}), translation: { ...defaults.translation, ...(raw.settings?.translation ?? {}) } };
-    this.data = { settings: this.settings, seen: raw.seen ?? {}, remoteCatalog: raw.remoteCatalog };
+    // 行動の記録など、設定以外の項目もそのまま引き継ぐ
+    this.data = { ...raw, settings: this.settings, seen: raw.seen ?? {} };
   }
 
   async saveAll(): Promise<void> {

@@ -1,26 +1,37 @@
 // パーソナライズ順の並べ替え。Obsidian に依存しない。
 //
-// 3つの分野の知見を組み合わせる。
+// 点数 = (下駄 + (1 − 下駄) × 関心への近さ) × 鮮度 × 慣れ × フィードの開かれやすさ
+// 掛け算にするのは、ACT-R で活性（対数オッズ）を足し合わせるのと同じ形にするため。
 //
-// 認知心理学
-//  - ACT-R の基底活性（Anderson & Schooler 1991）：記憶がふたたび必要になる確率は、使われた回数と、
-//    最後に使われてからの時間のべき乗で減る。関心の強さを Σ w·(経過時間)^-d（d = 0.5）で表す。
-//  - 活性化の拡散（Collins & Loftus 1975）と情報の匂い（Pirolli & Card の情報採餌理論、SNIF-ACT）：
-//    関心は、つながった概念へ広がる。ネットワーク上のランダムウォークで記事に届く量を「匂い」とする。
-//  - 慣れ（馴化）：何度も目にして開かなかった記事は、関心を引かない。表示の回数で減らす。
-//  - 系列位置効果：上の方ほど読まれる。上位に同じ話題が続かないよう、多様性をもたせる。
+// 【関心への近さ】
+//  - 出発点の強さは ACT-R の基底活性（Anderson & Schooler 1991）。必要になるオッズは Σ t^-d に比例する
+//    （d = 0.5）。ここでは対数をとる前の Σ w·t^-d を重みに使う。行動の種類による重み w と、
+//    負の重み（関心がないしるし）は ACT-R にはない拡張。
+//  - 関心の広がりは、活性化の拡散（Collins & Loftus 1975）をパーソナライズド PageRank（Haveliwala 2002）で
+//    計算する。語・概念へ進む重みを 1/次数 にするのは、ACT-R のファン効果（多くにつながる手がかりほど
+//    1つあたりの活性が弱い）と同じ考え方。
+//  - PageRank の値は、つながりの多いノードほど大きくなる。関心と無関係な分を除くため、
+//    出発点を偏らせない場合の値で割る（Andersen, Chung & Lang 2006 の次数による正規化と同じ趣旨）。
+//  - PageRank は出発点について線形なので、負の出発点は別に計算して引けばよい。
+//  - 証拠の少ない源は効きを弱める（縮小推定）。記事を1本読んだだけで並びが大きく変わらないようにする。
 //
-// ネットワーク理論
-//  - パーソナライズド PageRank（Haveliwala 2002）で拡散を計算し、ありふれた語ほど通りにくくする（資源配分）。
-//  - 弱い紐帯（Granovetter 1973）：新しい情報は、関心の中心から離れたところから来る。
-//    一定の間隔で、関心の外側にある新しい記事を差しはさむ。
+// 【行動の読み取り】
+//  - 滞在時間は記事の長さに対する割合で見る（Kim ほか 2014、Yi ほか 2014：満足を示す滞在時間は
+//    内容の長さや文脈で変わる）。
+//  - 上にある記事ほど開かれやすい（位置バイアス）。開いた位置が下であるほど重く数えて補正する
+//    （Joachims ほか 2017 の逆傾向重み付け。重みは上限つき）。
+//  - 目にしていない記事は「開かなかった」に数えない（検討仮説：Craswell ほか 2008）。
 //
-// 情報科学
-//  - 暗黙のフィードバック（滞在時間・保存など）による適合性フィードバック。
-//  - 探索と活用（文脈付きバンディット、Li ほか 2010）：フィードごとの開かれやすさを、
-//    観測の少ないものほど上乗せして見積もる（UCB）。
-//  - 最大限界適合性（MMR、Carbonell & Goldstein 1998）：似た記事が続かないよう貪欲に並べる。
-//  - 鮮度：ニュースの価値は時間とともに、べき乗で下がる。
+// 【フィードの開かれやすさ】
+//  - 目にした記事のうち開いた割合を、ベータ分布で見積もる。事前分布は全フィードの平均（経験ベイズ）。
+//    観測の少ないフィードには、事後分布の標準偏差の分だけ上乗せする（Bayes-UCB：Kaufmann ほか 2012）。
+//  - 好みは変わるので、古い観測は割り引く（割引 UCB：Garivier & Moulines 2011）。
+//
+// 【鮮度】時間のべき乗で下がる。速さはフィードの更新の間隔に合わせる（週に1本のブログの3日前の記事は新しい）。
+// 【慣れ】目にして開かなかった記事は、回数に応じて下げる（馴化）。
+// 【並べ方】最大限界適合性（MMR：Carbonell & Goldstein 1998）で、似た記事が続かないようにする。
+//  一定の間隔で、今の関心の外側の記事を差しはさむ。目的は探索（関心の外の反応を観測しないと、
+//  見積もりが今の関心に閉じていく：Jiang ほか 2019 の退化的フィードバックループ）。
 
 /** 記事に対する利用者の行動 */
 export type EventKind = "open" | "read" | "bounce" | "save" | "unsave" | "original" | "translate";
@@ -33,24 +44,44 @@ export interface Interaction {
   k: EventKind;
   /** 時刻（ミリ秒） */
   t: number;
+  /** 開いたときの、列の中での位置（0 が先頭） */
+  r?: number;
 }
 
-/** 行動ごとの関心の重み。負の値は「関心がない」しるし */
+/**
+ * 行動ごとの関心の重み。負の値は「関心がない」しるし。
+ * すぐ閉じた（bounce）は理由があいまい（タイトルで用が足りた場合もある）なので弱くする。
+ */
 export const EVENT_WEIGHT: Record<EventKind, number> = {
   open: 1,
   read: 2.5,
-  bounce: -1,
+  bounce: -0.5,
   save: 3,
   unsave: -1.5,
   original: 1.5,
   translate: 1,
 };
 
+/** 位置バイアスの補正つきの重み。下の方で開いたものほど重い（上限 2 倍） */
+export function eventWeight(e: Interaction): number {
+  const w = EVENT_WEIGHT[e.k];
+  if (w <= 0 || e.r === undefined || (e.k !== "open" && e.k !== "read")) return w;
+  return w * Math.min(2, Math.max(1, Math.log2(e.r + 2)));
+}
+
+/** 滞在時間から行動の種類を決める。expectedSec は、その記事を読むのにかかる見込みの秒数 */
+export function classifyDwell(dwellSec: number, expectedSec: number): "bounce" | "open" | "read" {
+  const exp = expectedSec > 0 ? expectedSec : 60;
+  if (dwellSec < Math.min(5, 0.25 * exp)) return "bounce";
+  if (dwellSec >= Math.min(60, Math.max(10, 0.4 * exp))) return "read";
+  return "open";
+}
+
 /** ACT-R の減衰率 */
 export const DECAY = 0.5;
 const HOUR = 3600_000;
 
-/** ACT-R の基底活性（指数をとる前の値）：Σ w·(経過時間 + 1時間)^-d */
+/** ACT-R の基底活性の、対数をとる前の値：Σ w·(経過時間 + 1時間)^-d */
 export function baseLevel(events: { t: number; w: number }[], now: number, d = DECAY): number {
   let sum = 0;
   for (const e of events) sum += e.w * Math.pow(Math.max(0, now - e.t) / HOUR + 1, -d);
@@ -64,52 +95,72 @@ export interface RankArticle {
   read: boolean;
 }
 
+export interface FeedStat {
+  /** 目にした記事の数（割引済み） */
+  shown: number;
+  /** そのうち開いた数（割引済み） */
+  opened: number;
+}
+
 export interface RankContext {
   now: number;
   /** 関心の拡散：出発点（ノード名 → 重み）から各記事に届く量を返す */
   spread: (seeds: Map<string, number>) => Map<string, number>;
+  /** 出発点を偏らせない場合に、その記事に届く量 */
+  baseline: (path: string) => number;
   /** 記事の特徴（似ているかの判定に使う） */
   features: (path: string) => Set<string>;
+  /** 記事を出発点にするときのノード。記事が消えていれば、保存しておいた特徴のノード */
+  seedNodes: (path: string) => string[];
   /** 関心のタグから得た出発点 */
   tagSeeds: Map<string, number>;
-  /** 最近使ったノート：パス → 使った時刻の一覧 */
+  /** ノートを使った時刻：パス → 時刻の一覧 */
   noteUses: Map<string, number[]>;
   interactions: Interaction[];
   /** 記事を目にしたが開かなかった回数 */
   impressions: Record<string, number>;
-  /** フィードごとに取り込んだ記事の数 */
-  ingested: Map<string, number>;
+  feedStats: Map<string, FeedStat>;
+  /** フィードの更新の間隔（時間、中央値） */
+  feedGapHours: Map<string, number>;
 }
 
 export interface RankParams {
-  /** 関心の出発点の配分：タグ・ノート・記事への行動 */
+  /** 関心の出発点の配分の上限：タグ・ノート・記事への行動 */
   mix: { tags: number; notes: number; actions: number };
+  /** 証拠の量がこの値のとき、配分は上限の半分になる */
+  shrink: { notes: number; actions: number };
   /** 関心と無関係な記事にも残す下駄（探索と鮮度のため） */
   floor: number;
-  /** 鮮度の半減の目安（時間） */
+  /** 鮮度が半分ほどになる時間の下限と上限（時間）。フィードの更新の間隔の2倍をこの範囲に収める */
   freshHours: number;
+  freshMaxHours: number;
   freshPower: number;
   /** 慣れ：1回目にするごとの係数 */
   habituation: number;
-  /** バンディットの上乗せの強さ */
+  /** 観測の少ないフィードへの上乗せ（事後分布の標準偏差の何倍か） */
   explore: number;
+  /** 事前分布の強さ（何件ぶんの観測に当たるか） */
+  priorStrength: number;
   /** MMR：関連度と多様性の比重（1 なら関連度だけ） */
   lambda: number;
   /** 何件ごとに関心の外側の記事を差しはさむか（0 で使わない） */
-  serendipityEvery: number;
+  exploreEvery: number;
   /** 似た記事を比べる直前の件数 */
   window: number;
 }
 
 export const DEFAULT_PARAMS: RankParams = {
   mix: { tags: 0.35, notes: 0.25, actions: 0.4 },
+  shrink: { notes: 1, actions: 2 },
   floor: 0.12,
   freshHours: 12,
+  freshMaxHours: 168,
   freshPower: 0.7,
   habituation: 0.8,
-  explore: 0.35,
+  explore: 1,
+  priorStrength: 10,
   lambda: 0.72,
-  serendipityEvery: 6,
+  exploreEvery: 6,
   window: 6,
 };
 
@@ -130,9 +181,24 @@ function normalize(m: Map<string, number>): Map<string, number> {
   return new Map([...m].map(([k, v]) => [k, v / s]));
 }
 
-/** 関心の出発点を作る。正のものと負のもの（避けたい話題）を分けて返す */
-export function buildSeeds(ctx: RankContext, p: RankParams): { pos: Map<string, number>; neg: Map<string, number> } {
-  // ノート：ACT-R の基底活性
+function total(m: Map<string, number>): number {
+  let s = 0;
+  for (const v of m.values()) s += v;
+  return s;
+}
+
+export interface Seeds {
+  /** 正の出発点（合計 1） */
+  pos: Map<string, number>;
+  /** 負の出発点（合計 1） */
+  neg: Map<string, number>;
+  /** 負の出発点から届いた量に掛ける係数（正の証拠に対する負の証拠の割合。上限 1） */
+  negCoef: number;
+}
+
+/** 関心の出発点を作る */
+export function buildSeeds(ctx: RankContext, p: RankParams): Seeds {
+  // ノート：使った時刻からの基底活性
   const notes = new Map<string, number>();
   for (const [path, times] of ctx.noteUses) {
     const a = baseLevel(times.map((t) => ({ t, w: 1 })), ctx.now);
@@ -142,54 +208,67 @@ export function buildSeeds(ctx: RankContext, p: RankParams): { pos: Map<string, 
   const byArticle = new Map<string, { t: number; w: number }[]>();
   for (const e of ctx.interactions) {
     const arr = byArticle.get(e.p) ?? [];
-    arr.push({ t: e.t, w: EVENT_WEIGHT[e.k] });
+    arr.push({ t: e.t, w: eventWeight(e) });
     byArticle.set(e.p, arr);
   }
   const actions = new Map<string, number>();
   const neg = new Map<string, number>();
   for (const [path, evs] of byArticle) {
     const a = baseLevel(evs, ctx.now);
-    if (a > 0) actions.set(`d:${path}`, a);
-    else if (a < 0) neg.set(`d:${path}`, -a);
+    if (a === 0) continue;
+    const nodes = ctx.seedNodes(path);
+    const target = a > 0 ? actions : neg;
+    for (const n of nodes) target.set(n, (target.get(n) ?? 0) + Math.abs(a) / nodes.length);
   }
 
-  // 3つの源を、それぞれ合計 1 にそろえてから配分どおりに混ぜる（空の源の分は他へ回す）
-  const parts: [Map<string, number>, number][] = [
-    [normalize(ctx.tagSeeds), p.mix.tags],
-    [normalize(notes), p.mix.notes],
-    [normalize(actions), p.mix.actions],
-  ];
-  const live = parts.filter(([m]) => m.size > 0);
-  const total = live.reduce((s, [, w]) => s + w, 0);
+  // 配分：証拠の量 E に応じて、上限 × E / (E + 定数) に縮める。タグは利用者が明示した関心なので縮めない
+  const eNotes = total(notes);
+  const ePos = total(actions);
+  const eNeg = total(neg);
+  const wTags = ctx.tagSeeds.size ? p.mix.tags : 0;
+  const wNotes = (p.mix.notes * eNotes) / (eNotes + p.shrink.notes);
+  const wPos = (p.mix.actions * ePos) / (ePos + p.shrink.actions);
+  const wNeg = (p.mix.actions * eNeg) / (eNeg + p.shrink.actions);
+  const sum = wTags + wNotes + wPos;
   const pos = new Map<string, number>();
-  for (const [m, w] of live) for (const [k, v] of m) pos.set(k, (pos.get(k) ?? 0) + (v * w) / total);
-  return { pos, neg: normalize(neg) };
+  if (sum > 0) {
+    const parts: [Map<string, number>, number][] = [
+      [normalize(ctx.tagSeeds), wTags],
+      [normalize(notes), wNotes],
+      [normalize(actions), wPos],
+    ];
+    for (const [m, w] of parts) for (const [k, v] of m) pos.set(k, (pos.get(k) ?? 0) + (v * w) / sum);
+  }
+  return { pos, neg: normalize(neg), negCoef: sum > 0 ? Math.min(1, wNeg / sum) : 0 };
 }
 
-/** フィードごとの開かれやすさ（ベータ分布の平均に、観測の少なさに応じた上乗せ：UCB） */
-export function feedAffinity(ctx: RankContext, p: RankParams): Map<string, number> {
-  const opened = new Map<string, Set<string>>();
-  for (const e of ctx.interactions) {
-    if (EVENT_WEIGHT[e.k] <= 0) continue;
-    const s = opened.get(e.f) ?? new Set<string>();
-    s.add(e.p);
-    opened.set(e.f, s);
+/**
+ * フィードごとの開かれやすさ。全フィードの平均を 1 とした比（0.6〜1.6）。
+ * ベータ分布の事後平均に、標準偏差の explore 倍を上乗せする。
+ */
+export function feedAffinity(feeds: Iterable<string>, ctx: RankContext, p: RankParams): Map<string, number> {
+  let shown = 0;
+  let opened = 0;
+  for (const s of ctx.feedStats.values()) {
+    shown += s.shown;
+    opened += Math.min(s.opened, s.shown);
   }
-  const feeds = new Set([...ctx.ingested.keys(), ...opened.keys()]);
-  let totalShown = 0;
-  for (const n of ctx.ingested.values()) totalShown += n;
+  // 事前分布の平均：全体の開かれる割合（観測がないうちは 1 割と見込む）
+  const g = (opened + 1) / (shown + 10);
+  const a0 = g * p.priorStrength;
+  const b0 = (1 - g) * p.priorStrength;
   const raw = new Map<string, number>();
   for (const f of feeds) {
-    const n = Math.max(ctx.ingested.get(f) ?? 0, opened.get(f)?.size ?? 0);
-    const k = opened.get(f)?.size ?? 0;
-    // 事前分布 Beta(1, 9)：開かれるのは1割ほどと見込む
-    const mean = (k + 1) / (n + 10);
-    const bonus = p.explore * Math.sqrt(Math.log(totalShown + 2) / (n + 1)) * 0.1;
-    raw.set(f, mean + bonus);
+    const s = ctx.feedStats.get(f);
+    const o = s ? Math.min(s.opened, s.shown) : 0;
+    const a = a0 + o;
+    const b = b0 + (s ? s.shown - o : 0);
+    const mean = a / (a + b);
+    const sd = Math.sqrt((a * b) / ((a + b) ** 2 * (a + b + 1)));
+    raw.set(f, mean + p.explore * sd);
   }
-  // 平均を 1 とした比にして、極端にならないよう 0.6〜1.6 に収める
   const vals = [...raw.values()];
-  const avg = vals.length ? vals.reduce((s, v) => s + v, 0) / vals.length : 1;
+  const avg = vals.length ? vals.reduce((x, y) => x + y, 0) / vals.length : 1;
   const out = new Map<string, number>();
   for (const [f, v] of raw) out.set(f, Math.min(1.6, Math.max(0.6, avg > 0 ? v / avg : 1)));
   return out;
@@ -197,26 +276,35 @@ export function feedAffinity(ctx: RankContext, p: RankParams): Map<string, numbe
 
 /** 記事ごとの点数 */
 export function scoreArticles(articles: RankArticle[], ctx: RankContext, p: RankParams = DEFAULT_PARAMS): Map<string, Scored> {
-  const { pos, neg } = buildSeeds(ctx, p);
+  const { pos, neg, negCoef } = buildSeeds(ctx, p);
   const posMass = pos.size ? ctx.spread(pos) : new Map<string, number>();
-  const negMass = neg.size ? ctx.spread(neg) : new Map<string, number>();
-  const affinity = feedAffinity(ctx, p);
+  const negMass = neg.size && negCoef > 0 ? ctx.spread(neg) : new Map<string, number>();
+  const affinity = feedAffinity(new Set(articles.map((a) => a.subId)), ctx, p);
 
-  // 関心の近さ：正の拡散から負の拡散の一部を引き、未読の記事の中で最大を 1 にそろえる
+  // 関心への近さ：（正の拡散 − 係数 × 負の拡散）÷ 偏りのない場合の値
   const unread = articles.filter((a) => !a.read);
-  const rawInterest = new Map<string, number>();
-  let max = 0;
+  let baseSum = 0;
+  for (const a of unread) baseSum += ctx.baseline(a.path);
+  // 基準の値がとても小さい記事で比が跳ね上がらないよう、平均の 1/4 を下限にする
+  const baseFloor = unread.length ? (baseSum / unread.length) * 0.25 : 0;
+  const lift = new Map<string, number>();
   for (const a of unread) {
-    const v = Math.max(0, (posMass.get(a.path) ?? 0) - 0.5 * (negMass.get(a.path) ?? 0));
-    rawInterest.set(a.path, v);
-    if (v > max) max = v;
+    const v = (posMass.get(a.path) ?? 0) - negCoef * (negMass.get(a.path) ?? 0);
+    const b = Math.max(ctx.baseline(a.path), baseFloor);
+    lift.set(a.path, v > 0 && b > 0 ? v / b : 0);
   }
-  // 拡散の値は少数の記事に偏るので、平方根で差をならす
+  // 上位 5% の値を 1 にそろえる（1本だけ飛び抜けた記事に全体が引きずられないようにする）
+  const sorted = [...lift.values()].filter((v) => v > 0).sort((x, y) => x - y);
+  const ref = sorted.length ? sorted[Math.max(0, Math.ceil(sorted.length * 0.95) - 1)]! : 0;
+
   const out = new Map<string, Scored>();
   for (const a of articles) {
-    const interest = max > 0 ? Math.sqrt((rawInterest.get(a.path) ?? 0) / max) : 0;
+    // 拡散の値は少数の記事に偏るので、平方根で差をならす
+    const interest = ref > 0 ? Math.min(1, Math.sqrt((lift.get(a.path) ?? 0) / ref)) : 0;
     const ageH = Math.max(0, ctx.now - a.published) / HOUR;
-    const fresh = Math.pow(1 + ageH / p.freshHours, -p.freshPower);
+    const gap = ctx.feedGapHours.get(a.subId) ?? 0;
+    const scale = Math.min(p.freshMaxHours, Math.max(p.freshHours, 2 * gap));
+    const fresh = Math.pow(1 + ageH / scale, -p.freshPower);
     const habit = Math.pow(p.habituation, ctx.impressions[a.path] ?? 0);
     const aff = affinity.get(a.subId) ?? 1;
     const score = (p.floor + (1 - p.floor) * interest) * fresh * habit * aff;
@@ -236,7 +324,7 @@ function jaccard(a: Set<string>, b: Set<string>): number {
 
 /**
  * 並べる順を決める。未読を先に、似た記事が続かないよう MMR で貪欲に選び、
- * 一定の間隔で関心の外側の新しい記事を差しはさむ。既読は後ろに新しい順で置く。
+ * 一定の間隔で関心の外側の記事を差しはさむ。既読は後ろに新しい順で置く。
  */
 export function orderArticles(articles: RankArticle[], scores: Map<string, Scored>, ctx: RankContext, p: RankParams = DEFAULT_PARAMS): string[] {
   const scoreOf = (path: string) => scores.get(path)?.score ?? 0;
@@ -261,8 +349,8 @@ export function orderArticles(articles: RankArticle[], scores: Map<string, Score
   while (remaining.size) {
     const pos = chosen.length + 1;
     let pick: RankArticle | null = null;
-    // 弱い紐帯の枠：関心の外側（近さ 0.25 未満）で、鮮度とフィードの点が最も高いもの
-    if (p.serendipityEvery > 0 && pos % p.serendipityEvery === 0) {
+    // 探索の枠：関心の外側（近さ 0.25 未満）で、鮮度とフィードの点が最も高いもの
+    if (p.exploreEvery > 0 && pos % p.exploreEvery === 0) {
       let best = -1;
       for (const a of remaining.values()) {
         const s = scores.get(a.path);

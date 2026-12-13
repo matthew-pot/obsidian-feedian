@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { RelatedEngine } from "../src/related/engine";
-import { baseLevel, orderArticles, scoreArticles, DEFAULT_PARAMS, type RankArticle, type RankContext } from "../src/rank/rank";
+import { baseLevel, buildSeeds, classifyDwell, eventWeight, feedAffinity, orderArticles, scoreArticles, DEFAULT_PARAMS, type RankArticle, type RankContext } from "../src/rank/rank";
 
 const H = 3600_000;
 const NOW = Date.UTC(2026, 11, 13, 12);
@@ -22,12 +22,15 @@ function setup(over: Partial<RankContext> = {}) {
   const ctx: RankContext = {
     now: NOW,
     spread: (s) => e.spread(s),
+    baseline: (p) => e.baseline(p),
     features: (p) => e.features(p),
+    seedNodes: (p) => (e.hasDoc(p) ? [`d:${p}`] : []),
     tagSeeds: new Map(),
     noteUses: new Map([["note-sleep", [NOW - 2 * H]], ["note-study", [NOW - 30 * H]]]),
     interactions: [],
     impressions: {},
-    ingested: new Map(),
+    feedStats: new Map(),
+    feedGapHours: new Map(),
     ...over,
   };
   return { e, ctx };
@@ -66,7 +69,72 @@ describe("ranking", () => {
       ],
     };
     const s2 = scoreArticles([art("a-car2", 3), art("a-sleep2", 3)], mixed);
-    expect(s2.get("a-car2")!.interest).toBeLessThan(0.2);
+    expect(s2.get("a-car2")!.interest).toBeLessThan(s2.get("a-sleep2")!.interest);
+  });
+
+  it("does not let one quick close outweigh much positive evidence", () => {
+    const base = setup({ noteUses: new Map() }).ctx;
+    const reads = ["a-car1", "a-car2"].flatMap((p) => [1, 2, 3].map((h) => ({ p, f: "f1", k: "read" as const, t: NOW - h * H })));
+    const ctx = { ...base, interactions: [...reads, { p: "a-sleep1", f: "f1", k: "bounce" as const, t: NOW - H }] };
+    const seeds = buildSeeds(ctx, DEFAULT_PARAMS);
+    expect(seeds.negCoef).toBeGreaterThan(0);
+    expect(seeds.negCoef).toBeLessThan(0.4);
+  });
+
+  it("shrinks thin evidence: one read does not outweigh the interest tags", () => {
+    const { e, ctx: base } = setup({ noteUses: new Map() });
+    const tag = e.termNodes("hippocampus", null);
+    expect(tag.length).toBeGreaterThan(0);
+    const ctx = { ...base, tagSeeds: new Map(tag.map((n) => [n, 1])), interactions: [{ p: "a-car1", f: "f1", k: "open" as const, t: NOW - 48 * H }] };
+    const s = scoreArticles([art("a-car2", 3), art("a-sleep3", 3)], ctx);
+    expect(s.get("a-sleep3")!.score).toBeGreaterThan(s.get("a-car2")!.score);
+  });
+
+  it("keeps learned interest after the article itself is deleted", () => {
+    const { e, ctx: base } = setup({ noteUses: new Map() });
+    e.upsert({ id: "a-car3", kind: "article", title: "Charging networks", text: "battery cars charging stations range", lang: "en" });
+    const snapshot = e.specificFeatures("a-car1", 8);
+    expect(snapshot.length).toBeGreaterThan(0);
+    e.remove("a-car1");
+    const ctx = {
+      ...base,
+      seedNodes: (p: string) => (e.hasDoc(p) ? [`d:${p}`] : e.existing(p === "a-car1" ? snapshot : [])),
+      interactions: [{ p: "a-car1", f: "f1", k: "read" as const, t: NOW - H }],
+    };
+    const s = scoreArticles([art("a-car2", 3), art("a-sleep2", 3)], ctx);
+    expect(s.get("a-car2")!.score).toBeGreaterThan(s.get("a-sleep2")!.score);
+  });
+
+  it("judges dwell time against the length of the article", () => {
+    expect(classifyDwell(3, 120)).toBe("bounce");
+    expect(classifyDwell(3, 8)).toBe("open"); // とても短い記事は、3秒でも読めている
+    expect(classifyDwell(12, 20)).toBe("read");
+    expect(classifyDwell(12, 600)).toBe("open");
+    expect(classifyDwell(70, 600)).toBe("read");
+  });
+
+  it("weights opens lower in the list more (position bias), up to a cap", () => {
+    const ev = (r: number) => eventWeight({ p: "x", f: "f", k: "open", t: 0, r });
+    expect(ev(0)).toBe(1);
+    expect(ev(1)).toBeGreaterThan(1);
+    expect(ev(50)).toBe(2);
+  });
+
+  it("estimates feeds from what was seen, and stays neutral without data", () => {
+    const { ctx } = setup();
+    const none = feedAffinity(["a", "b"], ctx, DEFAULT_PARAMS);
+    expect(none.get("a")).toBeCloseTo(1);
+    const stats = new Map([["liked", { shown: 20, opened: 10 }], ["ignored", { shown: 20, opened: 0 }]]);
+    const aff = feedAffinity(["liked", "ignored", "new"], { ...ctx, feedStats: stats }, DEFAULT_PARAMS);
+    expect(aff.get("liked")!).toBeGreaterThan(aff.get("new")!);
+    expect(aff.get("new")!).toBeGreaterThan(aff.get("ignored")!);
+  });
+
+  it("lets articles from slow feeds stay fresh longer", () => {
+    const { ctx } = setup();
+    const withGap = { ...ctx, feedGapHours: new Map([["weekly", 168], ["hourly", 1]]) };
+    const s = scoreArticles([art("a-sleep1", 72, "weekly"), art("a-sleep2", 72, "hourly")], withGap);
+    expect(s.get("a-sleep1")!.fresh).toBeGreaterThan(s.get("a-sleep2")!.fresh);
   });
 
   it("prefers fresh articles and fades ones seen without opening", () => {
@@ -80,7 +148,7 @@ describe("ranking", () => {
   it("orders unread first, avoids runs of the same topic, and leaves room for the unexpected", () => {
     const { ctx } = setup();
     const list = [art("a-sleep1", 2), art("a-sleep2", 2), art("a-sleep3", 2), art("a-car1", 2, "f2"), art("a-cook", 2, "f3"), art("a-car2", 1, "f2", true)];
-    const order = orderArticles(list, scoreArticles(list, ctx), ctx, { ...DEFAULT_PARAMS, serendipityEvery: 3 });
+    const order = orderArticles(list, scoreArticles(list, ctx), ctx, { ...DEFAULT_PARAMS, exploreEvery: 3 });
     expect(order[0]!.startsWith("a-sleep")).toBe(true);
     // 3件目は関心の外側の枠
     expect(["a-car1", "a-cook"]).toContain(order[2]);
