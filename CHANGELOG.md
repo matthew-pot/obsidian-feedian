@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.2.1 — 2026-12-13
+
+- Catalog: the monthly review added 11 feeds and removed 15 that had stopped working or no longer fit (512 feeds in all).
+- Code changes from Obsidian's plugin review: settings use the newer settings API only on Obsidian 1.13 and later, the full-text extractor builds its page with Obsidian's helpers, and the reader's styles no longer use `!important`. Nothing changes in use.
+
 ## 0.2.0 — 2026-12-13
 
 - **Interface in 13 languages.** Korean, Chinese (Simplified and Traditional), Spanish, Portuguese, Arabic, Hindi, Indonesian, French, German and Italian join English and Japanese. Topic names in the catalog are translated too.
