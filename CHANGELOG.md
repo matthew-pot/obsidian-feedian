@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.2.2 — 2026-12-13
 
 - In the related panel, shared words are quoted the way your language quotes them (“tripod” in English), instead of always in Japanese brackets.
 - The READMEs open with a short demo.
