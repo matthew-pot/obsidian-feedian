@@ -36,6 +36,8 @@ export interface FeedianSettings {
   visibleColumns: number;
   /** カードの見た目。large：サムネイルが大きいカード、compact：小さなサムネイルとタイトルだけの細長いカード */
   cardStyle: "large" | "compact";
+  /** タグの欄の下に、購読中のフィードをジャンルのフォルダごとに並べる（ブックマークバーのように） */
+  showFeedBar: boolean;
   /** 列の中の並べ方。time：届いた順（新しい順）、personal：関心に合う順 */
   sortOrder: "time" | "personal";
   /** 列の並び順（group の配列） */

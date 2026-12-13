@@ -1006,3 +1006,60 @@
   line-height: 1;
   color: var(--interactive-accent);
 }
+
+/* フィードのバー：タグの欄の下に、購読中のフィードをジャンルのフォルダごとに並べる（Chrome のブックマークバーのように） */
+.feedian-feedbar {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  height: 28px;
+  flex-shrink: 0;
+  overflow: hidden;
+  padding-bottom: 2px;
+  border-bottom: 1px solid var(--background-modifier-border);
+}
+.feedian-feedbar button.feedian-feedbar-folder {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+  max-width: 14em;
+  height: 24px;
+  padding: 0 8px;
+  border: none;
+  border-radius: 999px;
+  background: transparent;
+  box-shadow: none;
+  color: var(--text-normal);
+  font-size: var(--font-ui-smaller);
+  cursor: var(--cursor);
+}
+.feedian-feedbar button.feedian-feedbar-folder:hover,
+.feedian-feedbar button.feedian-feedbar-folder:focus-visible {
+  background: var(--background-modifier-hover);
+}
+.feedian-feedbar button.feedian-feedbar-folder.is-active {
+  background: var(--background-modifier-active-hover);
+  color: var(--text-accent);
+}
+.feedian-feedbar-icon {
+  display: inline-flex;
+  color: var(--text-muted);
+}
+.feedian-feedbar-folder.is-active .feedian-feedbar-icon {
+  color: var(--text-accent);
+}
+.feedian-feedbar-icon svg {
+  width: 14px;
+  height: 14px;
+}
+.feedian-feedbar-label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.feedian-feedbar-more {
+  flex-shrink: 0;
+  margin-inline-start: auto;
+  height: 24px;
+}

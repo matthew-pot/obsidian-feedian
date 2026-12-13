@@ -51,6 +51,8 @@ export default class FeedianPlugin extends Plugin {
   rank!: RankService;
   private refreshing = false;
   private lastCatalogCheck = 0;
+  /** 起動時の取得と自動購読が済んだか */
+  private started = false;
 
   async onload(): Promise<void> {
     const obsidianLang = getLanguage();
@@ -139,6 +141,7 @@ export default class FeedianPlugin extends Plugin {
   private async startup(): Promise<void> {
     await this.updateCatalog();
     await this.autoRegister(false);
+    this.started = true;
     await this.refreshAll(false);
     await this.translatePending();
   }
@@ -177,16 +180,23 @@ export default class FeedianPlugin extends Plugin {
     return bundled;
   }
 
+  /** GitHub のカタログを取りに行く（起動時と、その後は1時間ごと）。新しい版なら、その場で自動購読をやり直す */
   private async updateCatalog(): Promise<void> {
-    if (!this.settings.catalogAutoUpdate || Date.now() - this.lastCatalogCheck < 86400_000) return;
+    if (!this.settings.catalogAutoUpdate || Date.now() - this.lastCatalogCheck < 3600_000) return;
     this.lastCatalogCheck = Date.now();
     try {
       const res = await requestUrl({ url: CATALOG_URL, throw: false });
       if (res.status !== 200) return;
       const c = res.json as Catalog;
       if (typeof c?.version === "string" && Array.isArray(c.feeds) && c.feeds.every((f) => typeof f.url === "string" && Array.isArray(f.tags))) {
+        const before = this.catalog().version;
         this.data.remoteCatalog = c;
         await this.saveAll();
+        // 起動の途中（startup）でなければ、新しいカタログのフィードを関心のタグに合わせて足し、画面を描き直す
+        if (this.started && this.catalog().version !== before) {
+          await this.autoRegister(false);
+          this.rerender();
+        }
       }
     } catch (e) {
       console.warn("Feedian: catalog update failed", e);

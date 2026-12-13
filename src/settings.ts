@@ -28,6 +28,7 @@ export function defaultSettings(contentLang: string): FeedianSettings {
     refreshMinutes: 60,
     visibleColumns: 5,
     cardStyle: "large",
+    showFeedBar: true,
     sortOrder: "personal",
     columnOrder: [],
     customColumns: [],
@@ -169,6 +170,19 @@ export class FeedianSettingTab extends PluginSettingTab {
               save();
               this.plugin.rerender();
             }),
+        ),
+    });
+
+    reading.rows.push({
+      name: t("settings.feedBar"),
+      desc: t("settings.feedBarDesc"),
+      build: (st) =>
+        st.addToggle((tg) =>
+          tg.setValue(s.showFeedBar).onChange((v) => {
+            s.showFeedBar = v;
+            save();
+            this.plugin.rerender();
+          }),
         ),
     });
 

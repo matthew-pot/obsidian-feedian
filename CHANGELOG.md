@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.8.0 — 2026-12-13
+
+- **Feed bar.** Below the tag box, your subscribed feeds now sit in a folder for each genre, like the bookmarks bar in a browser. Click a folder to see its feeds with their unread counts, and choose one to see only that feed's articles; **×** or <kbd>Esc</kbd> brings back all columns. The folder menu can also open the genre's whole column. Folders that do not fit go under **»**. Turn it off in Settings → **Feed bar**.
+- **New catalog sooner.** Feedian now checks for a new catalog every hour instead of once a day, and when one arrives it adds matching feeds for your tags right away. This version also bundles the latest catalog (1,363 feeds).
+
 ## 0.7.0 — 2026-12-13
 
 - **Codex and API gateways for translation and web search.** Besides Claude Code, Feedian can now use:
