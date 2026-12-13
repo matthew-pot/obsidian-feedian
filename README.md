@@ -2,7 +2,7 @@
 
 <p align="center">A feed reader for Obsidian that reads articles as cards, keeps them as notes, and connects them to what you already know.</p>
 
-<p align="center">English · <a href="README.ja.md">日本語</a></p>
+<p align="center">English · <a href="README.ja.md">日本語</a> · <a href="README.zh-CN.md">简体中文</a> · <a href="README.ko.md">한국어</a> · <a href="README.es-419.md">Español (Latinoamérica)</a> · <a href="README.pt-BR.md">Português (Brasil)</a></p>
 
 ## What it does
 
@@ -12,13 +12,27 @@
 - **Related notes from your vault.** Beside each article, Feedian shows the notes in your vault that are closest to it, a note from another part of your vault that connects to it, and similar articles, each with the reason it was chosen.
 - **Ordered by your interests, or by arrival.** Choose newest first, or let Feedian put first the articles closest to your interest tags, your recent notes and what you have read. It learns from what you open, read to the end, save and close at once. Everything it learns stays on your device.
 - **A catalog in 13 languages.** Type interest tags in any language (`machine learning`, `機械学習`, `Spiele` …) and Feedian subscribes to matching feeds from a checked catalog, in the languages you read and in the proportions you choose: for example 60% Japanese and 40% English. Choose your country and any others you follow, since interests differ by country even in one language: politics, sports and business from the US, the UK and India are not the same.
+- **In your language.** The interface is in 13 languages: English, Japanese, Korean, Chinese (Simplified and Traditional), Spanish, Portuguese, Arabic, Hindi, Indonesian, French, German and Italian. Dates follow your language setting, and times are always 24-hour.
 - **Translation.** The language of each article is detected from its text. Titles and summaries in other languages can be translated when they arrive, and the full text when you open an article, into Obsidian's language by default; change it from the language menu in the popup. Use DeepL or Google Cloud Translation with your own API key, or Claude Code on your computer.
+
+## Installation
+
+Feedian is not yet in Obsidian's community plugin directory. To try it now, build it from source:
+
+```
+git clone https://github.com/matthew-pot/obsidian-feedian.git
+cd obsidian-feedian
+npm install
+npm run build
+```
+
+Copy `main.js`, `manifest.json` and `styles.css` into `<your vault>/.obsidian/plugins/feedian/`, then turn Feedian on in **Settings → Community plugins**.
 
 ## Getting started
 
 1. Install Feedian and enable it.
 2. Open the reader from the RSS icon in the ribbon, or with the command **Feedian: Open reader**.
-3. The first time, Feedian asks which languages you read and which countries and regions you follow. Change them at any time from the globe button at the top of the reader. Then enter a few interest tags in the settings. Feedian subscribes to matching feeds from the catalog. To add a feed of your own, use the **+** button in the reader and paste the address of a site, a feed or a YouTube channel.
+3. The first time, Feedian asks which languages you read and which countries and regions you follow. Change them at any time from the globe button at the top of the reader. Then enter a few interest tags in the settings. Feedian subscribes to matching feeds from the catalog. To add a feed of your own, use the **+** button in the reader and paste the address of a site, a feed or a YouTube channel. The gear button opens Feedian's settings.
 
 ## Translation
 

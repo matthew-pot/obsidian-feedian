@@ -1,0 +1,69 @@
+<h1 align="center">Feedian</h1>
+
+<p align="center">Un lector de fuentes para Obsidian que muestra los artículos como tarjetas, los guarda como notas y los conecta con lo que ya sabes.</p>
+
+<p align="center"><a href="README.md">English</a> · <a href="README.ja.md">日本語</a> · <a href="README.zh-CN.md">简体中文</a> · <a href="README.ko.md">한국어</a> · Español (Latinoamérica) · <a href="README.pt-BR.md">Português (Brasil)</a></p>
+
+## Qué hace
+
+- **Tarjetas en columnas.** Los artículos de tus fuentes aparecen como tarjetas con miniatura, agrupados en columnas por tema. Por defecto caben cinco columnas; un control deslizante te lleva a las demás. Puedes expandir una columna para que sus tarjetas ocupen toda la vista, o cambiar a tarjetas compactas que muestran una miniatura pequeña, el título, el sitio de origen y la fecha.
+- **Lee dentro de Obsidian.** Cada artículo se abre en una ventana emergente con el texto completo, aunque la fuente solo incluya un resumen. Las teclas son las mismas de Feedly e Inoreader: <kbd>O</kbd> o <kbd>Enter</kbd> para abrir y cerrar, <kbd>J</kbd>/<kbd>K</kbd> para el artículo siguiente y el anterior, <kbd>V</kbd> para la página original, <kbd>S</kbd> para guardar, <kbd>M</kbd> para marcar como leído y <kbd>T</kbd> para traducir.
+- **Los artículos son notas.** Cada artículo es una nota Markdown en la carpeta `Feedian`, así que puedes enlazarla, buscarla y editarla. Cuando se llega al límite, se eliminan los artículos más antiguos, salvo los que guardaste y los que están enlazados desde tus notas.
+- **Notas relacionadas de tu bóveda.** Junto a cada artículo, Feedian muestra las notas de tu bóveda más cercanas a él, una nota de otra parte de tu bóveda que se conecta con él y artículos parecidos, cada uno con el motivo por el que se eligió.
+- **Ordenados según tus intereses o por llegada.** Elige ver primero los más recientes, o deja que Feedian ponga primero los artículos más cercanos a tus etiquetas de interés, tus notas recientes y lo que has leído. Aprende de lo que abres, lees hasta el final, guardas y cierras enseguida. Todo lo que aprende se queda en tu dispositivo.
+- **Un catálogo en 13 idiomas.** Escribe etiquetas de interés en cualquier idioma (`machine learning`, `機械学習`, `Spiele` …) y Feedian se suscribe a fuentes que coincidan, tomadas de un catálogo verificado, en los idiomas que lees y en las proporciones que elijas: por ejemplo, 60 % en japonés y 40 % en inglés. Elige tu país y los demás que sigas, porque los intereses cambian de un país a otro aunque se hable el mismo idioma: la política, los deportes y los negocios de Estados Unidos, el Reino Unido y la India no son los mismos.
+- **En tu idioma.** La interfaz está disponible en 13 idiomas: inglés, japonés, coreano, chino (simplificado y tradicional), español, portugués, árabe, hindi, indonesio, francés, alemán e italiano. Las fechas siguen la configuración de idioma y la hora siempre se muestra en formato de 24 horas.
+- **Traducción.** El idioma de cada artículo se detecta a partir de su texto. Los títulos y resúmenes en otros idiomas se pueden traducir en cuanto llegan, y el texto completo al abrir el artículo. Por defecto se traducen al idioma de Obsidian; puedes cambiarlo desde el menú de idioma de la ventana emergente. Usa DeepL o Google Cloud Translation con tu propia clave de API, o Claude Code en tu computadora.
+
+## Instalación
+
+Feedian todavía no está en el directorio de complementos de la comunidad de Obsidian. Para probarlo ahora, compílalo desde el código fuente:
+
+```
+git clone https://github.com/matthew-pot/obsidian-feedian.git
+cd obsidian-feedian
+npm install
+npm run build
+```
+
+Copia `main.js`, `manifest.json` y `styles.css` en `<your vault>/.obsidian/plugins/feedian/` y luego activa Feedian en **Configuración → Complementos de la comunidad**.
+
+## Primeros pasos
+
+1. Instala Feedian y actívalo.
+2. Abre el lector desde el ícono de RSS de la barra lateral o con el comando **Feedian: Abrir lector**.
+3. La primera vez, Feedian te pregunta qué idiomas lees y qué países y regiones sigues. Puedes cambiarlo cuando quieras con el botón del globo en la parte superior del lector. Después, escribe algunas etiquetas de interés en la configuración y Feedian se suscribirá a las fuentes del catálogo que coincidan. Para agregar una fuente propia, usa el botón **+** del lector y pega la dirección de un sitio, de una fuente o de un canal de YouTube. El botón del engranaje abre la configuración de Feedian.
+
+## Traducción
+
+| Servicio | Qué necesitas | Notas |
+|---|---|---|
+| DeepL | Una clave de API (sirve el plan gratuito) | El texto del artículo se envía a DeepL |
+| Google Cloud Translation | Una clave de API | El texto del artículo se envía a Google |
+| Claude Code (solo en escritorio) | [Claude Code](https://claude.com/claude-code) instalado y con la sesión iniciada | Usa tu plan de Claude. Elige el modelo (Haiku por defecto) y cuánto razona (medio por defecto). Claude Code se ejecuta sin herramientas, sin servidores MCP y sin sesiones guardadas, así que el texto de un artículo solo se puede traducir, no seguir como instrucciones |
+
+Las traducciones se guardan en la nota del artículo y se reutilizan.
+
+## Cómo se ordenan los artículos
+
+El orden "Para ti" combina hallazgos de tres campos:
+
+- **Psicología cognitiva.** El peso de una nota o de un artículo sigue la activación de nivel base de ACT-R: cuanto más seguido y más recientemente lo usaste, más fuerte es, y se va desvaneciendo como una potencia del tiempo. Desde ahí, el interés se propaga a términos y conceptos relacionados (activación propagada), y los artículos que pasaste de largo varias veces sin abrirlos pierden fuerza (habituación).
+- **Teoría de redes.** Los artículos, las notas, los términos y los conceptos forman una sola red. El interés se propaga por ella mediante PageRank personalizado, más a través de términos poco comunes que de los frecuentes, y se divide entre lo que daría un recorrido sin sesgo, para que los artículos muy conectados no salgan favorecidos solo por eso.
+- **Ciencias de la información.** El tiempo de lectura se evalúa según la extensión del artículo; las aperturas más abajo en una columna cuentan más, para compensar el sesgo de posición; la probabilidad de que abras cada fuente se estima a partir de los artículos que realmente viste, con margen extra para las fuentes que has visto poco; los artículos parecidos se mantienen separados (relevancia marginal máxima), y cada sexto lugar se reserva para un artículo nuevo fuera de tus intereses actuales, para que el orden no se encierre en sí mismo.
+
+El orden solo se recalcula cuando llegan artículos nuevos o cambias la configuración, así que las tarjetas no se mueven mientras lees.
+
+## El catálogo
+
+El catálogo (`catalog/feeds.json`) reúne fuentes que se comprobó que funcionan, con su idioma y sus temas. Cada semana, un script vuelve a revisar cada fuente; las que dejan de actualizarse o de responder se marcan como detenidas. Cada mes, Claude busca idiomas y temas con pocas fuentes y agrega otras buenas, siguiendo [`scripts/catalog/REVIEW.md`](scripts/catalog/REVIEW.md). Los sitios que rechazan las solicitudes automatizadas quedan fuera.
+
+## Privacidad
+
+- Feedian descarga las fuentes y las páginas de los artículos directamente desde tu dispositivo.
+- El texto de los artículos sale de tu dispositivo solo hacia el servicio de traducción que elijas.
+- Lo que Feedian aprende sobre tus intereses se guarda en los datos del complemento, en tu dispositivo.
+
+## Licencia
+
+[MIT](LICENSE)

@@ -1,0 +1,69 @@
+<h1 align="center">Feedian</h1>
+
+<p align="center">Um leitor de feeds para o Obsidian que mostra os artigos como cartões, guarda cada um como nota e os conecta ao que você já sabe.</p>
+
+<p align="center"><a href="README.md">English</a> · <a href="README.ja.md">日本語</a> · <a href="README.zh-CN.md">简体中文</a> · <a href="README.ko.md">한국어</a> · <a href="README.es-419.md">Español (Latinoamérica)</a> · Português (Brasil)</p>
+
+## O que ele faz
+
+- **Cartões em colunas.** Os artigos dos seus feeds aparecem como cartões com miniatura, separados em colunas por tema. Por padrão cabem cinco colunas; um controle deslizante leva às demais. Expanda uma coluna para que os cartões dela ocupem a tela toda, ou mude para cartões compactos, que mostram uma miniatura pequena, o título, a fonte e a data.
+- **Leia dentro do Obsidian.** O artigo abre em uma janela pop-up com o texto completo, mesmo quando o feed traz só um resumo. As teclas são as mesmas do Feedly e do Inoreader: <kbd>O</kbd> ou <kbd>Enter</kbd> para abrir e fechar, <kbd>J</kbd>/<kbd>K</kbd> para o próximo artigo e o anterior, <kbd>V</kbd> para a página original, <kbd>S</kbd> para salvar, <kbd>M</kbd> para marcar como lido e <kbd>T</kbd> para traduzir.
+- **Artigos são notas.** Cada artigo é uma nota Markdown na pasta `Feedian`, então você pode criar links para ela, buscá-la e editá-la. Quando o limite é atingido, os artigos mais antigos são removidos, menos os que você salvou e os que têm links nas suas notas.
+- **Notas relacionadas do seu cofre.** Ao lado de cada artigo, o Feedian mostra as notas do seu cofre mais próximas dele, uma nota de outra parte do cofre que se conecta a ele e artigos parecidos, cada um com o motivo da escolha.
+- **Em ordem de interesse ou de chegada.** Escolha ver os mais recentes primeiro ou deixe o Feedian colocar na frente os artigos mais próximos das suas tags de interesse, das suas notas recentes e do que você já leu. Ele aprende com o que você abre, lê até o fim, salva e fecha logo em seguida. Tudo o que ele aprende fica no seu dispositivo.
+- **Um catálogo em 13 idiomas.** Digite tags de interesse em qualquer idioma (`machine learning`, `機械学習`, `Spiele` …) e o Feedian assina os feeds correspondentes de um catálogo verificado, nos idiomas que você lê e nas proporções que você escolher: por exemplo, 60% em japonês e 40% em inglês. Escolha o seu país e outros que você acompanha, porque os interesses mudam de país para país mesmo no mesmo idioma: política, esportes e negócios dos EUA, do Reino Unido e da Índia não são a mesma coisa.
+- **No seu idioma.** A interface está disponível em 13 idiomas: inglês, japonês, coreano, chinês (simplificado e tradicional), espanhol, português, árabe, hindi, indonésio, francês, alemão e italiano. As datas seguem a configuração de idioma, e os horários são sempre no formato de 24 horas.
+- **Tradução.** O idioma de cada artigo é detectado pelo texto. Títulos e resumos em outros idiomas podem ser traduzidos assim que chegam, e o texto completo quando você abre o artigo. Por padrão, a tradução é para o idioma do Obsidian; você pode mudar isso no menu de idioma da janela pop-up. Use o DeepL ou o Google Cloud Translation com a sua própria chave de API, ou o Claude Code no seu computador.
+
+## Instalação
+
+O Feedian ainda não está no diretório de plugins da comunidade do Obsidian. Para testar agora, compile a partir do código-fonte:
+
+```
+git clone https://github.com/matthew-pot/obsidian-feedian.git
+cd obsidian-feedian
+npm install
+npm run build
+```
+
+Copie `main.js`, `manifest.json` e `styles.css` para `<your vault>/.obsidian/plugins/feedian/` e depois ative o Feedian em **Configurações → Plugins da comunidade**.
+
+## Primeiros passos
+
+1. Instale o Feedian e ative-o.
+2. Abra o leitor pelo ícone de RSS na faixa lateral ou com o comando **Feedian: Abrir leitor**.
+3. Na primeira vez, o Feedian pergunta quais idiomas você lê e quais países e regiões acompanha. Você pode mudar isso a qualquer momento pelo botão do globo no topo do leitor. Depois, informe algumas tags de interesse nas configurações, e o Feedian assina os feeds correspondentes do catálogo. Para adicionar um feed seu, use o botão **+** no leitor e cole o endereço de um site, de um feed ou de um canal do YouTube. O botão de engrenagem abre as configurações do Feedian.
+
+## Tradução
+
+| Serviço | O que você precisa | Observações |
+|---|---|---|
+| DeepL | Uma chave de API (o plano gratuito serve) | O texto do artigo é enviado ao DeepL |
+| Google Cloud Translation | Uma chave de API | O texto do artigo é enviado ao Google |
+| Claude Code (só no desktop) | [Claude Code](https://claude.com/claude-code) instalado e com login feito | Usa o seu plano do Claude. Escolha o modelo (Haiku por padrão) e quanto ele raciocina (médio por padrão). O Claude Code roda sem ferramentas, sem servidores MCP e sem sessões salvas, então o texto de um artigo só pode ser traduzido, nunca seguido como instrução |
+
+As traduções ficam salvas na nota do artigo e são reaproveitadas.
+
+## Como os artigos são ordenados
+
+A ordem "Para você" combina descobertas de três áreas:
+
+- **Psicologia cognitiva.** O peso de uma nota ou de um artigo segue a ativação de nível base do ACT-R: quanto mais vezes e mais recentemente você o usou, mais forte ele é, e esse peso decai como uma potência do tempo. A partir daí, o interesse se espalha para termos e conceitos relacionados (ativação propagada), e os artigos pelos quais você passou várias vezes sem abrir vão perdendo força (habituação).
+- **Teoria das redes.** Artigos, notas, termos e conceitos formam uma única rede. O interesse se espalha por ela com PageRank personalizado, mais por termos raros do que por termos comuns, e é dividido pelo que um percurso sem viés daria, para que artigos muito conectados não sejam favorecidos só por isso.
+- **Ciência da informação.** O tempo de leitura é avaliado em relação ao tamanho do artigo; aberturas mais abaixo na coluna contam mais, para compensar o viés de posição; a chance de você abrir cada feed é estimada a partir dos artigos que você realmente viu, com uma margem extra para feeds que você viu pouco; artigos parecidos ficam separados (relevância marginal máxima), e a cada seis posições uma vai para um artigo novo fora dos seus interesses atuais, para que a ordem não se feche em si mesma.
+
+A ordem só é recalculada quando chegam artigos novos ou quando você muda as configurações, então os cartões não mudam de lugar enquanto você lê.
+
+## O catálogo
+
+O catálogo (`catalog/feeds.json`) reúne feeds que foram testados e funcionam, com o idioma e os temas de cada um. Toda semana, um script verifica cada feed de novo; os que param de atualizar ou de responder são marcados como parados. Todo mês, o Claude procura idiomas e temas com poucos feeds e adiciona bons feeds, seguindo [`scripts/catalog/REVIEW.md`](scripts/catalog/REVIEW.md). Sites que recusam acessos automatizados ficam de fora.
+
+## Privacidade
+
+- O Feedian busca os feeds e as páginas dos artigos diretamente do seu dispositivo.
+- O texto dos artigos só sai do seu dispositivo para o serviço de tradução que você escolher.
+- O que o Feedian aprende sobre os seus interesses fica guardado nos dados do plugin, no seu dispositivo.
+
+## Licença
+
+[MIT](LICENSE)

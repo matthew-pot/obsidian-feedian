@@ -15,6 +15,11 @@
   },
   "author": "Matthew",
   "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/matthew-pot/obsidian-feedian.git"
+  },
+  "homepage": "https://github.com/matthew-pot/obsidian-feedian#readme",
   "dependencies": {
     "@mozilla/readability": "^0.6.0"
   },
