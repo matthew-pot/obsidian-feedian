@@ -649,6 +649,7 @@ export class FeedianSettingTab extends PluginSettingTab {
         st
           .addButton((b) => b.setButtonText(t("io.exportJson")).onClick(() => void this.plugin.exportSubscriptions("json")))
           .addButton((b) => b.setButtonText(t("io.exportCsv")).onClick(() => void this.plugin.exportSubscriptions("csv")))
+          .addButton((b) => b.setButtonText(t("io.exportOpml")).onClick(() => void this.plugin.exportSubscriptions("opml")))
           .addButton((b) => b.setButtonText(t("io.import")).onClick(() => this.plugin.pickImportFile())),
     };
     const subs: Group = {

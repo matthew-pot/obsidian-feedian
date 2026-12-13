@@ -1,8 +1,9 @@
-// 購読の書き出しと読み込み（JSON と CSV）。Obsidian に依存しない。
+// 購読の書き出しと読み込み（JSON・CSV・OPML）。Obsidian に依存しない（OPML を読むのに DOMParser を使う）。
 //
 // 書き出すのは、購読を別の Vault や別のリーダーへ移すのに要るものだけ（URL・題名・サイト・言語・種類・列・全文の扱い）。
 // 取得の状態（ETag・最後のエラーなど）と内部の id は書き出さない。
-// 読み込みは、Feedian の JSON・項目の配列・CSV（見出しの url 列、見出しが無ければ1列目）を受け付ける。
+// 読み込みは、Feedian の JSON・項目の配列・CSV（見出しの url 列、見出しが無ければ1列目）・OPML を受け付ける。
+// OPML はほかのリーダーとの受け渡しの標準の形で、フォルダ（入れ子の outline）を Feedian の列に読み替える。
 
 import { CONCEPTS, TERM_INDEX, normalizeTerm, topField } from "../catalog/vocab";
 import type { Subscription } from "../types";
@@ -159,8 +160,110 @@ function fromCsv(text: string): ImportedSub[] {
   return out;
 }
 
+/** OPML の中で Feedian だけが使う属性の名前空間（ほかのリーダーは無視する） */
+const OPML_NS = "https://github.com/matthew-pot/obsidian-feedian/opml";
+
+function xmlAttr(v: string): string {
+  // XML 1.0 で使えない制御文字は落とす
+  return Array.from(v)
+    .filter((c) => c.charCodeAt(0) >= 0x20 || c === "\t" || c === "\n" || c === "\r")
+    .join("")
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/\n/g, "&#10;");
+}
+
 /**
- * 読み込む。JSON（Feedian の書き出し・{ subscriptions: [...] }・項目の配列）か CSV。
+ * OPML 2.0 で書き出す。列ごとにフォルダ（outline）にまとめ、フォルダ名は label(列) の表示名にする。
+ * 列・種類・全文の扱いは feedian: の属性に書くので、Feedian に読み戻せばそのまま戻る。
+ * X の購読（x: で始まる）は、ほかのリーダーでは読めないので書き出さない
+ */
+export function exportOpml(subs: Subscription[], label: (group: string) => string, now = new Date()): string {
+  const feeds = subs.filter((s) => /^https?:\/\//i.test(s.url));
+  const groups = new Map<string, Subscription[]>();
+  for (const s of feeds) groups.set(s.group ?? "", [...(groups.get(s.group ?? "") ?? []), s]);
+  const outline = (s: Subscription, indent: string) => {
+    const r = row(s);
+    const attrs = [
+      `type="rss"`,
+      `text="${xmlAttr(r.title || r.url)}"`,
+      `title="${xmlAttr(r.title || r.url)}"`,
+      `xmlUrl="${xmlAttr(r.url)}"`,
+      ...(r.site_url ? [`htmlUrl="${xmlAttr(r.site_url)}"`] : []),
+      ...(r.lang ? [`language="${xmlAttr(r.lang)}"`] : []),
+      `feedian:kind="${xmlAttr(r.kind)}"`,
+      `feedian:group="${xmlAttr(r.group)}"`,
+      ...(r.fulltext ? [`feedian:fulltext="${xmlAttr(r.fulltext)}"`] : []),
+    ];
+    return `${indent}<outline ${attrs.join(" ")}/>`;
+  };
+  const body: string[] = [];
+  for (const [g, list] of groups) {
+    if (!g) {
+      for (const s of list) body.push(outline(s, "    "));
+      continue;
+    }
+    const name = xmlAttr(label(g) || g);
+    body.push(`    <outline text="${name}" title="${name}">`);
+    for (const s of list) body.push(outline(s, "      "));
+    body.push("    </outline>");
+  }
+  return [
+    `<?xml version="1.0" encoding="UTF-8"?>`,
+    `<opml version="2.0" xmlns:feedian="${OPML_NS}">`,
+    "  <head>",
+    "    <title>Feedian subscriptions</title>",
+    `    <dateCreated>${now.toUTCString()}</dateCreated>`,
+    "  </head>",
+    "  <body>",
+    ...body,
+    "  </body>",
+    "</opml>",
+    "",
+  ].join("\n");
+}
+
+/** OPML を読む。フォルダは、いちばん内側のフォルダの名前を列の名前として読む（feedian:group があればそれを使う） */
+function fromOpml(text: string): ImportedSub[] {
+  const doc = new DOMParser().parseFromString(text, "application/xml");
+  if (doc.getElementsByTagName("parsererror").length || doc.documentElement?.localName !== "opml") throw new Error("invalid OPML");
+  const out: ImportedSub[] = [];
+  for (const el of Array.from(doc.getElementsByTagName("outline"))) {
+    const url = el.getAttribute("xmlUrl") ?? el.getAttribute("xmlurl") ?? "";
+    if (!url) continue;
+    let folder = "";
+    for (let p = el.parentElement; p && p.localName === "outline"; p = p.parentElement) {
+      if (!p.getAttribute("xmlUrl")) {
+        folder = p.getAttribute("title") || p.getAttribute("text") || "";
+        break;
+      }
+    }
+    const own = el.getAttributeNS(OPML_NS, "group");
+    const vals: Record<string, string> = {
+      url,
+      title: el.getAttribute("title") || el.getAttribute("text") || "",
+      site_url: el.getAttribute("htmlUrl") ?? "",
+      lang: el.getAttribute("language") ?? "",
+      kind: el.getAttributeNS(OPML_NS, "kind") ?? "",
+      fulltext: el.getAttributeNS(OPML_NS, "fulltext") ?? "",
+      group: "",
+    };
+    const sub = toSub((keys) => {
+      for (const k of keys) if (vals[k]) return vals[k].trim();
+      return "";
+    });
+    if (!sub) continue;
+    // Feedian が書いた列はそのまま、ほかのリーダーのフォルダ名（と category 属性）は列に読み替える
+    sub.group = own !== null ? own : groupFor(folder) || groupFor(el.getAttribute("category")?.split(/[,/]/).pop()?.trim() ?? "");
+    out.push(sub);
+  }
+  return out;
+}
+
+/**
+ * 読み込む。JSON（Feedian の書き出し・{ subscriptions: [...] }・項目の配列）・CSV・OPML。
  * 中身から判断する（拡張子は当てにしない）。同じ URL は1件にまとめる
  */
 export function parseImport(text: string): ImportedSub[] {
@@ -179,6 +282,10 @@ export function parseImport(text: string): ImportedSub[] {
     if (!Array.isArray(arr)) throw new Error("no subscriptions in the JSON");
     list = fromObjects(arr);
     if ((data as { format?: unknown }).format === EXPORT_FORMAT) native = true;
+  } else if (t.startsWith("<")) {
+    // OPML は fromOpml の中で列を読み替える
+    list = fromOpml(t);
+    native = true;
   } else {
     list = fromCsv(t);
     native = t.split(/\r?\n/, 1)[0]?.trim() === FIELDS.join(",");

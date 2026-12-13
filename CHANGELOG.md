@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.15.0 — 2026-12-14
+
+- **Export and import subscriptions as OPML,** the standard format for moving subscriptions between feed readers (Feedly, Inoreader, NetNewsWire and most others). **Export OPML** sits next to Export JSON and Export CSV in Settings → **Subscriptions** and in the command palette, and **Import…** now also takes OPML files. Feedian's OPML puts each column in a folder named after it, and keeps the column, kind and full-text setting in its own attributes, which other readers ignore, so a round trip through Feedian loses nothing. In other readers' OPML, nested folders are read, and the innermost folder becomes a Feedian column when Feedian knows its topic (“Tech”, “Sports”); feeds in other folders go to the column of their topic in the catalog. X subscriptions are left out of OPML, as other readers cannot read them. JSON stays the recommended format for backups.
+
 ## 0.14.0 — 2026-12-14
 
 - **Export and import subscriptions as JSON or CSV.** In Settings → **Subscriptions**, or from the command palette, **Export JSON** and **Export CSV** save your subscriptions to a file at the top of your vault: each feed's address, title, site, language, kind, column and full-text setting (not fetch state or internal ids). The settings recommend JSON: a CSV opened in a spreadsheet app can have cells read as formulas. **Import…** adds the subscriptions in a JSON or CSV file; feeds you already follow are skipped, and new ones are fetched at once. Import also reads JSON lists and CSV files from other readers: a `url`, `xmlUrl` or `feed` column (or the first column without a header), plus `title`, `category` and `htmlUrl`; a folder name such as “Tech” goes to the matching column, and unknown ones go by the catalog’s topic, so an import does not add columns of its own. The CSV has a byte-order mark so Excel opens it correctly, and values a spreadsheet could take as formulas are prefixed with `'`, which import removes.

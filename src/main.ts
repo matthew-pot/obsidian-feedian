@@ -8,15 +8,15 @@ import { parseXSource, xReady, xSourceUrl, isXUrl, fetchXPosts, xMe, xUserByName
 import { parseFeed, discoverFeeds, discoverIcons, youtubeFeedUrl, youtubeNoShorts, htmlToText, type ParsedFeed } from "./feeds/parse";
 import { clampLead, leadFromWeights } from "./catalog/priority";
 import { languageOrder, resolveTag, tagQuotas, searchCatalog, suggestFeeds, type Catalog, type CatalogFeed, type SearchHit, type Suggestion } from "./catalog/catalog";
-import { topField, CONTENT_LANGS, normalizeTerm } from "./catalog/vocab";
+import { topField, CONTENT_LANGS, CONCEPTS, normalizeTerm } from "./catalog/vocab";
 import { claudeFindSources, codexFindSources, gatewayFindSources, aiAvailable, findClaude, findCodex, gatewayReady, LOCAL_MIN_CHARS_PER_SEC, markLocalSlow, onLocalSlow } from "./ai";
 import { resolveSource, type FoundFeed } from "./feeds/discover";
 import { newsFeedUrl, newsLanguage, newsMarket } from "./feeds/news";
-import { exportCsv, exportJson, parseImport } from "./feeds/subs-io";
+import { exportCsv, exportJson, exportOpml, parseImport } from "./feeds/subs-io";
 import { RelatedService } from "./related/service";
 import { RankService } from "./rank/service";
 import { ReaderView, VIEW_TYPE } from "./view/reader-view";
-import { NOTE_PREFIX } from "./view/columns";
+import { columnLabel, NOTE_PREFIX } from "./view/columns";
 import { LocaleModal } from "./view/locale-modal";
 import { REGIONAL_FIELDS } from "./catalog/regions";
 import { AddFeedModal, ColumnModal, ConfirmModal, SuggestModal } from "./view/modals";
@@ -122,6 +122,7 @@ export default class FeedianPlugin extends Plugin {
     viewCmd("rate-good", t("cmd.good"), (v) => void this.rate(this.currentArticle(v), "good"));
     this.addCommand({ id: "export-subscriptions-json", name: t("io.cmdJson"), callback: () => void this.exportSubscriptions("json") });
     this.addCommand({ id: "export-subscriptions-csv", name: t("io.cmdCsv"), callback: () => void this.exportSubscriptions("csv") });
+    this.addCommand({ id: "export-subscriptions-opml", name: t("io.cmdOpml"), callback: () => void this.exportSubscriptions("opml") });
     this.addCommand({ id: "import-subscriptions", name: t("io.cmdImport"), callback: () => this.pickImportFile() });
     viewCmd("rate-bad", t("cmd.bad"), (v) => void this.rate(this.currentArticle(v), "bad"));
     viewCmd("translate-article", t("cmd.translate"), (v) => {
@@ -778,9 +779,9 @@ export default class FeedianPlugin extends Plugin {
     };
   }
 
-  /** 読み込むファイルを選ばせる（JSON か CSV） */
+  /** 読み込むファイルを選ばせる（JSON・CSV・OPML） */
   pickImportFile(): void {
-    const input = createEl("input", { type: "file", attr: { accept: ".json,.csv,application/json,text/csv" } });
+    const input = createEl("input", { type: "file", attr: { accept: ".json,.csv,.opml,.xml,application/json,text/csv,text/x-opml,application/xml,text/xml" } });
     input.addEventListener("change", () => {
       const file = input.files?.[0];
       if (file) void file.text().then((text) => this.importSubscriptions(text));
@@ -788,8 +789,8 @@ export default class FeedianPlugin extends Plugin {
     input.click();
   }
 
-  /** 購読を JSON か CSV で書き出す（Vault の直下に日付付きのファイルを作る）。作ったファイルのパスを返す */
-  async exportSubscriptions(format: "json" | "csv"): Promise<string | null> {
+  /** 購読を JSON・CSV・OPML で書き出す（Vault の直下に日付付きのファイルを作る）。作ったファイルのパスを返す */
+  async exportSubscriptions(format: "json" | "csv" | "opml"): Promise<string | null> {
     const { t } = this.i18n;
     const subs = this.settings.subscriptions;
     if (!subs.length) {
@@ -801,8 +802,14 @@ export default class FeedianPlugin extends Plugin {
     const base = `Feedian subscriptions ${date}`;
     let path = normalizePath(`${base}.${format}`);
     for (let n = 2; this.app.vault.getAbstractFileByPath(path); n++) path = normalizePath(`${base} ${n}.${format}`);
-    await this.app.vault.create(path, format === "json" ? exportJson(subs, d) : exportCsv(subs));
-    new Notice(t("io.exported", { count: subs.length, path }), 6000);
+    // OPML のフォルダ名は、列の表示名にする（ほかのリーダーで読みやすいように）
+    const ui = this.uiContentLang;
+    const label = (k: string) => (CONCEPTS.has(k) ? columnLabel(k, ui, t("columns.video")) : k);
+    const text = format === "json" ? exportJson(subs, d) : format === "csv" ? exportCsv(subs) : exportOpml(subs, label, d);
+    await this.app.vault.create(path, text);
+    // OPML には X の購読を入れない
+    const count = format === "opml" ? subs.filter((x) => !isXUrl(x.url)).length : subs.length;
+    new Notice(t("io.exported", { count, path }), 6000);
     return path;
   }
 
