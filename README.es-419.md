@@ -64,6 +64,7 @@ El catálogo (`catalog/feeds.json`) reúne fuentes que se comprobó que funciona
 ## Privacidad
 
 - Feedian descarga las fuentes y las páginas de los artículos directamente desde tu dispositivo.
+- Una vez al día, Feedian descarga el catálogo de fuentes más reciente desde este repositorio en GitHub. La solicitud no envía nada. Desactívalo en los ajustes para usar solo el catálogo incluido en el plugin.
 - El texto de los artículos sale de tu dispositivo solo hacia el servicio de traducción que elijas.
 - Lo que Feedian aprende sobre tus intereses se guarda en los datos del complemento, en tu dispositivo.
 

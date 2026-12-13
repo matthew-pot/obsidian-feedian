@@ -39,7 +39,7 @@ export function defaultSettings(contentLang: string): FeedianSettings {
     regions: guessRegions(),
     localeConfirmed: false,
     dismissedFeeds: [],
-    catalogAutoUpdate: false,
+    catalogAutoUpdate: true,
     // 端末に Claude Code があれば、それで訳す（キーが要らないので最初から使える）
     translation: {
       provider: aiAvailable() && findClaude("") ? "claude" : "none",

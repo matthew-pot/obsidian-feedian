@@ -18,7 +18,7 @@ import { sameLanguage, translateMarkdown, translateTexts, translationReady } fro
 import { detectLanguage } from "./langdetect";
 
 /** 設定の移行の番号（loadAll を参照） */
-const SETTINGS_VERSION = 2;
+const SETTINGS_VERSION = 3;
 const CATALOG_URL = "https://raw.githubusercontent.com/matthew-pot/obsidian-feedian/main/catalog/feeds.json";
 const FIRST_FETCH_LIMIT = 20;
 const SEEN_LIMIT = 30000;
@@ -157,6 +157,8 @@ export default class FeedianPlugin extends Plugin {
     }
     // 0.3 まで：Claude の思考量は中（訳すだけなら低で足り、速い）
     if (version < 2 && tr.claudeEffort === "medium") tr.claudeEffort = "low";
+    // 0.5 まで：カタログの自動更新は既定でオフだった（それでは月ごとの見直しが届かない）
+    if (version < 3) this.settings.catalogAutoUpdate = true;
     // 行動の記録など、設定以外の項目もそのまま引き継ぐ
     this.data = { ...raw, settings: this.settings, seen: raw.seen ?? {}, settingsVersion: SETTINGS_VERSION };
   }

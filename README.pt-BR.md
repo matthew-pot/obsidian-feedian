@@ -64,6 +64,7 @@ O catálogo (`catalog/feeds.json`) reúne feeds que foram testados e funcionam, 
 ## Privacidade
 
 - O Feedian busca os feeds e as páginas dos artigos diretamente do seu dispositivo.
+- Uma vez por dia, o Feedian baixa o catálogo de feeds mais recente deste repositório no GitHub. Nada é enviado na solicitação. Desative nas configurações para usar só o catálogo incluído no plugin.
 - O texto dos artigos só sai do seu dispositivo para o serviço de tradução que você escolher.
 - O que o Feedian aprende sobre os seus interesses fica guardado nos dados do plugin, no seu dispositivo.
 

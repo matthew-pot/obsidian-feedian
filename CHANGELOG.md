@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.5.1 — 2026-12-13
+
+- The feed catalog now updates from GitHub by default, once a day, so feeds added by the catalog reviews reach you without a new release. It was off before; it is turned on once for everyone. Turn it off in the settings to keep the catalog bundled with the plugin.
+- New catalog feeds: CNN (English, Spanish and Brazilian YouTube channels, without Shorts), CNN Arabic, news from Ireland, New Zealand, Singapore, South Africa, Nigeria, the Philippines and Peru, mobile and programming-language feeds, and more.
+- Catalog feeds without a title now show their site's name.
+- Catalog maintenance: the review has no monthly limit and fills gaps for as long as it can run; feeds that fail for a moment (such as YouTube's frequent 503 errors) are tried again, and the weekly check adds candidates that could not be reached before.
+
 ## 0.5.0 — 2026-12-13
 
 - **Add your own columns.** The new **Add column** button (and command) lists the 18 fields and more than 70 narrower topics from the catalog, such as law, mobile, nutrition, sleep, fitness, cars, literature, religion, careers, basketball, tennis, rugby, motorsport, combat sports, esports, language learning and weather & disasters. You can also add a column for videos, or for any word of your own. Articles go to the first column they fit: by the topics of their feed, or by a topic's names (in any of the 13 languages) or your word in the title. Remove a column with × on its header; an empty column offers to find feeds for it.

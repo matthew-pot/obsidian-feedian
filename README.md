@@ -59,11 +59,12 @@ The order is recomputed only when new articles arrive or you change the settings
 
 ## The catalog
 
-The catalog (`catalog/feeds.json`) lists feeds that were checked to work, with their language and topics. Every week a script checks each feed again; feeds that stop updating or stop responding are marked as stopped. Every month Claude looks for languages and topics with few feeds and adds good ones, following [`scripts/catalog/REVIEW.md`](scripts/catalog/REVIEW.md). Sites that refuse automated requests are left out.
+The catalog (`catalog/feeds.json`) lists feeds that were checked to work, with their language and topics. Every week a script checks each feed again, and adds candidates that could not be reached before; feeds that stop updating or stop responding are marked as stopped. Every month Claude looks for languages and topics with few feeds and adds good ones, following [`scripts/catalog/REVIEW.md`](scripts/catalog/REVIEW.md). Sites that refuse automated requests are left out.
 
 ## Privacy
 
 - Feedian fetches feeds and article pages directly from your device.
+- Once a day, Feedian downloads the latest feed catalog from this repository on GitHub. Nothing is sent with the request. Turn it off in the settings to use only the catalog bundled with the plugin.
 - Article text leaves your device only for the translation service you choose.
 - What Feedian learns about your interests is stored in the plugin's data on your device.
 

@@ -1,7 +1,8 @@
 // カタログの網羅の具合を、いくつもの軸で示し、次の見直しで埋める穴を優先順に並べる。
-// 使い方: node scripts/catalog/coverage.mjs [catalog/feeds.json] [--json 出力先] [--budget 30]
+// 使い方: node scripts/catalog/coverage.mjs [catalog/feeds.json] [--json 出力先] [--show 60]
 // 軸：言語×分野（記事・動画）、下位の話題、国×地域性の強い分野、情報源の性格と運営の主体、件数の多すぎるフィード。
-// 最後に「次の見直しで埋める穴」を、月の上限（--budget）を区分ごとの枠に分けて並べる（scripts/catalog/REVIEW.md）。
+// 最後に「埋める穴」を、全部、埋める順に並べる（件数の上限は無い）。区分（動画・国・分野・話題・情報源）を比重に応じて
+// 交互に並べ、どの区分も P1 を P2 より先にする。表示は先頭の --show 件（既定 60）、--json には全部を書く。
 import { readFileSync, writeFileSync } from "fs";
 import { LANGS, FIELDS, SUBTOPICS, REGIONS, REGIONAL_FIELDS, topField, langsOfRegion } from "./schema.mjs";
 
@@ -10,8 +11,8 @@ const opt = (name) => {
   const i = args.indexOf(name);
   return i >= 0 ? args[i + 1] : undefined;
 };
-const catalogPath = args.find((a, i) => !a.startsWith("--") && !["--json", "--budget"].includes(args[i - 1])) ?? "catalog/feeds.json";
-const budget = Number(opt("--budget") ?? 30);
+const catalogPath = args.find((a, i) => !a.startsWith("--") && !["--json", "--show"].includes(args[i - 1])) ?? "catalog/feeds.json";
+const show = Number(opt("--show") ?? 60);
 const { feeds } = JSON.parse(readFileSync(catalogPath, "utf8"));
 const live = feeds.filter((f) => f.status !== "stopped");
 const isVideo = (f) => f.kind === "video";
@@ -77,8 +78,8 @@ const busy = live.filter((f) => (f.perDay ?? 0) > BUSY_PER_DAY).sort((a, b) => b
 for (const f of busy) console.log(`${pad(f.perDay, 7)}${pad(f.lang, 8)}${f.title}  ${f.url}`);
 if (!busy.length) console.log("none (or not measured yet: run verify.mjs)");
 
-// ---- 次の見直しで埋める穴 ----
-// 区分ごとの枠（合計が budget）。枠が余った区分の分は、後ろの区分に回す。
+// ---- 埋める穴 ----
+// 区分ごとの比重。埋める順は、この比重で区分を交互に並べたもの
 const QUOTA = [
   ["video", 0.35],
   ["country", 0.25],
@@ -141,21 +142,21 @@ for (const l of LANGS) {
   if (n(nature, `${l}|personal`) < 2) gaps.source.push({ priority: 2, lang: l, nature: "personal", what: `source · ${l} · personal expert blogs` });
 }
 
+// 比重つきの交互の並べ方：各区分の「次の1件」のうち、これまでに出した数÷比重が最も小さい区分から取る。P1 をすべて先に
 const plan = [];
-let carry = 0;
-// 枠は切り捨てで分け、端数は最初の区分に足す（合計が budget を超えないように）
-const shares = QUOTA.map(([, s]) => Math.floor(budget * s));
-shares[0] += budget - shares.reduce((a, b) => a + b, 0);
-for (const [i, [key]] of QUOTA.entries()) {
-  const want = shares[i] + carry;
-  const take = gaps[key].slice(0, want);
-  carry = want - take.length;
-  plan.push(...take.map((g) => ({ area: key, ...g })));
+for (const priority of [1, 2, 3]) {
+  const queues = QUOTA.map(([key, share]) => ({ key, share, rows: gaps[key].filter((g) => g.priority === priority), used: 0 }));
+  for (;;) {
+    const open = queues.filter((q) => q.used < q.rows.length);
+    if (!open.length) break;
+    const q = open.reduce((a, b) => ((a.used + 1) / a.share <= (b.used + 1) / b.share ? a : b));
+    plan.push({ area: q.key, ...q.rows[q.used++] });
+  }
 }
-console.log(`\n## Next review: ${plan.length} gaps to fill (budget ${budget})\n`);
-for (const g of plan) console.log(`P${g.priority}  ${g.what}`);
+console.log(`\n## Gaps to fill, in order: ${plan.length} (first ${Math.min(show, plan.length)} shown; --json has all)\n`);
+for (const g of plan.slice(0, show)) console.log(`P${g.priority}  ${g.what}`);
 const totals = Object.fromEntries(Object.entries(gaps).map(([k, v]) => [k, v.length]));
 console.log(`\nAll gaps: ${Object.entries(totals).map(([k, v]) => `${k} ${v}`).join(", ")}. ${live.length} live feeds, ${videoTotal} videos.`);
 
 const jsonOut = opt("--json");
-if (jsonOut) writeFileSync(jsonOut, JSON.stringify({ budget, plan, totals }, null, 2) + "\n");
+if (jsonOut) writeFileSync(jsonOut, JSON.stringify({ plan, totals }, null, 2) + "\n");

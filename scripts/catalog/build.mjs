@@ -38,7 +38,8 @@ for (const r of results) {
   out.push({
     id: prev?.id ?? idFor(r.url),
     url: r.url,
-    title: r.title,
+    // フィードに題が無ければ、前の題かサイトの名前（ホスト名）を使う（空の題は検索にも一覧にも出ない）
+    title: r.title?.trim() || prev?.title || new URL(r.siteUrl || r.url).hostname.replace(/^www\./, ""),
     siteUrl: r.siteUrl || undefined,
     lang: r.lang,
     region: r.region ?? prev?.region ?? "",
@@ -58,6 +59,7 @@ for (const r of results) {
 if (prune) console.log(`removed ${byUrl.size} feeds no longer in the list`);
 else out.push(...byUrl.values());
 out.sort((a, b) => a.lang.localeCompare(b.lang) || a.id.localeCompare(b.id));
-writeFileSync(currentPath, JSON.stringify({ version: checkedAt.slice(0, 10), feeds: out }, null, 2) + "\n");
+// 版は確認の日時（ISO 8601）。日付だけだと、同じ日に作り直したカタログが新しいと判断されない
+writeFileSync(currentPath, JSON.stringify({ version: checkedAt, feeds: out }, null, 2) + "\n");
 const count = (s) => out.filter((f) => f.status === s).length;
 console.log(`${out.length} feeds (trial ${count("trial")}, active ${count("active")}, stopped ${count("stopped")})`);

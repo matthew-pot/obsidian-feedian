@@ -19,8 +19,9 @@ jobs:
           node-version: 22
       - name: Check every feed and rebuild the catalog
         run: |
-          node scripts/catalog/verify.mjs catalog/feeds.json catalog/.last-check.json
-          node scripts/catalog/build.mjs catalog/.last-check.json
+          # 候補の一覧（カタログの元）を確かめる。前の確認で一時的に取れなかった候補（YouTube の 503 など）も、取れた週に載る
+          node scripts/catalog/verify.mjs scripts/catalog/candidates.json catalog/.last-check.json
+          node scripts/catalog/build.mjs catalog/.last-check.json catalog/feeds.json --prune
       - name: Commit the catalog if it changed
         run: |
           git config user.name "github-actions[bot]"

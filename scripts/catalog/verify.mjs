@@ -52,6 +52,8 @@ async function check(entry) {
     if (items.length === 0) throw new Error("no items");
     const head = xml.slice(0, xml.search(kind === "atom" ? /<entry[\s>]/i : /<item[\s>]/i));
     res.title = first(/<title[^>]*>([\s\S]*?)<\/title>/i, head);
+    // YouTube の再生リスト（UULF…）の題は "Videos" などなので、チャンネルの名前を使う
+    if (/youtube\.com\/feeds/.test(entry.url)) res.title = first(/<author>\s*<name>([\s\S]*?)<\/name>/i, head) || res.title;
     res.siteUrl =
       kind === "atom"
         ? (/<link[^>]*rel=["']alternate["'][^>]*href=["']([^"']+)/i.exec(head) ?? /<link[^>]*href=["']([^"']+)["'](?![^>]*rel=["']self)/i.exec(head) ?? [])[1] ?? ""
