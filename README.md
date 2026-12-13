@@ -18,7 +18,7 @@
 
 1. Install Feedian and enable it.
 2. Open the reader from the RSS icon in the ribbon, or with the command **Feedian: Open reader**.
-3. In the settings, enter a few interest tags, the languages you read, and your country and the others you follow. Feedian subscribes to matching feeds from the catalog. To add a feed of your own, use the **+** button in the reader and paste the address of a site, a feed or a YouTube channel.
+3. The first time, Feedian asks which languages you read and which countries and regions you follow. Change them at any time from the globe button at the top of the reader. Then enter a few interest tags in the settings. Feedian subscribes to matching feeds from the catalog. To add a feed of your own, use the **+** button in the reader and paste the address of a site, a feed or a YouTube channel.
 
 ## Translation
 

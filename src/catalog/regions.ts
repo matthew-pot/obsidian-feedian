@@ -12,6 +12,23 @@ export const REGIONS = [
   "SA", "EG", "AE", "MA", "QA", "JO", "ID",
 ];
 
+/** 言語ごとの主な国（言語と国・地域の画面で、すぐ足せる候補として出す） */
+export const MAIN_REGIONS: Record<string, string[]> = {
+  en: ["US", "GB", "IN", "CA", "AU"],
+  ja: ["JP"],
+  ko: ["KR"],
+  "zh-Hans": ["CN", "SG"],
+  "zh-Hant": ["TW", "HK"],
+  es: ["ES", "MX", "AR", "CO"],
+  "pt-BR": ["BR", "PT"],
+  ar: ["SA", "EG", "AE", "MA"],
+  hi: ["IN"],
+  id: ["ID"],
+  fr: ["FR", "CA", "BE", "CH"],
+  de: ["DE", "AT", "CH"],
+  it: ["IT", "CH"],
+};
+
 /** 国によって関心が大きく違う分野 */
 export const REGIONAL_FIELDS = new Set(["politics-society", "sports", "business", "finance", "education", "lifestyle", "travel-regional", "entertainment"]);
 

@@ -3,6 +3,8 @@
 // S 保存、M 既読、T 翻訳、[ ] と Shift+←/→ でスライド、矢印で移動、Home/End。
 // 列の見出しの拡大ボタンで、その分野だけを画面いっぱいのグリッドで表示する（Esc か縮小ボタンで戻る）。
 
+import { LANG_NAMES } from "../settings";
+import { regionName } from "../catalog/regions";
 import { formatDateTime, timeAgo } from "./time";
 import { ItemView, WorkspaceLeaf, setIcon, debounce } from "obsidian";
 import type FeedianPlugin from "../main";
@@ -181,6 +183,18 @@ export class ReaderView extends ItemView {
     });
     setIcon(sortBtn.createSpan({ cls: "feedian-sort-icon", prepend: true }), personal ? "sparkles" : "clock");
     sortBtn.onclick = () => void this.plugin.setSortOrder(personal ? "time" : "personal");
+    // 読む言語と国・地域（タグと並ぶ大事な入力なので、いつも見えるところに置く）
+    const s = this.plugin.settings;
+    const ui = this.plugin.i18n.lang;
+    const langText = s.languages.map((l) => LANG_NAMES[l.lang] ?? l.lang).join("・");
+    const regionText = s.regions.length ? s.regions.map((r) => regionName(r, ui)).join("・") : t("view.noRegions");
+    const localeBtn = left.createEl("button", {
+      cls: "feedian-sort feedian-locale" + (s.regions.length ? "" : " is-missing"),
+      attr: { "aria-label": t("view.locale") },
+    });
+    setIcon(localeBtn.createSpan({ cls: "feedian-sort-icon" }), "globe");
+    localeBtn.createSpan({ cls: "feedian-locale-text", text: `${langText} ｜ ${regionText}` });
+    localeBtn.onclick = () => this.plugin.openLocale();
     const right = head.createDiv("feedian-head-right");
     if (ex < 0 && this.columns.length > v) {
       right.createSpan({ cls: "feedian-status", text: t("view.range", { from: this.off + 1, to: this.off + v, total: this.columns.length }) });

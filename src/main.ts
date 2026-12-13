@@ -5,11 +5,13 @@ import { defaultSettings, FeedianSettingTab } from "./settings";
 import { I18n, contentLangFor } from "./i18n";
 import { ArticleStore } from "./store";
 import { parseFeed, discoverFeeds, youtubeFeedUrl, htmlToText, type ParsedFeed } from "./feeds/parse";
-import { suggestFeeds, type Catalog, type CatalogFeed, type Suggestion } from "./catalog/catalog";
+import { suggestFeeds, type Catalog, type CatalogFeed, type LanguageWeight, type Suggestion } from "./catalog/catalog";
 import { topField, CONTENT_LANGS } from "./catalog/vocab";
 import { RelatedService } from "./related/service";
 import { RankService } from "./rank/service";
 import { ReaderView, VIEW_TYPE } from "./view/reader-view";
+import { LocaleModal } from "./view/locale-modal";
+import { REGIONAL_FIELDS } from "./catalog/regions";
 import { AddFeedModal, SuggestModal } from "./view/modals";
 import { extractFullText } from "./fulltext";
 import { sameLanguage, translateMarkdown, translateTexts, translationReady } from "./translate";
@@ -64,6 +66,7 @@ export default class FeedianPlugin extends Plugin {
     this.addCommand({ id: "open-reader", name: t("cmd.open"), callback: () => void this.activateView() });
     this.addCommand({ id: "refresh", name: t("cmd.refresh"), callback: () => void this.refreshAll(true) });
     this.addCommand({ id: "add-feed", name: t("cmd.add"), callback: () => this.openAddFeed() });
+    this.addCommand({ id: "choose-locale", name: t("cmd.locale"), callback: () => this.openLocale() });
     this.addCommand({ id: "suggest-feeds", name: t("cmd.suggest"), callback: () => this.openSuggestions() });
     // 記事の操作（Feedly・Inoreader と同じキーを、リーダーの画面の中で受け付ける。ここではコマンドとしても出す）
     const viewCmd = (id: string, name: string, fn: (v: ReaderView) => void) =>
@@ -179,6 +182,8 @@ export default class FeedianPlugin extends Plugin {
     if (!existing) await leaf.setViewState({ type: VIEW_TYPE, active: true });
     await this.app.workspace.revealLeaf(leaf);
     (leaf.view as ReaderView).contentEl.focus();
+    // 言語と国・地域をまだ確かめていなければ、最初に選んでもらう
+    if (!this.settings.localeConfirmed) this.openLocale(true);
   }
 
   /** 新しい記事が届いたあとなど：ノートへの書き込みが索引に届くのを少し待ってから並べ直す */
@@ -352,6 +357,48 @@ export default class FeedianPlugin extends Plugin {
     const n = await this.subscribeCatalog(picks);
     if (n) new Notice(this.i18n.t("notice.autoRegistered", { count: n }));
     else if (notify) this.rerender();
+  }
+
+  /** 言語と国・地域を変える（言語と国・地域の画面から） */
+  async setLocalePrefs(languages: LanguageWeight[], regions: string[]): Promise<void> {
+    this.settings.languages = languages.filter((l) => l.weight > 0);
+    this.settings.regions = [...new Set(regions)];
+    this.settings.localeConfirmed = true;
+    await this.saveAll();
+    await this.applyLocalePrefs();
+  }
+
+  /**
+   * 言語・国・地域・タグの変更を購読に反映する。
+   * カタログから自動で購読したフィードのうち、もう選んでいない言語のもの、
+   * 国ごとに違う分野で選んでいない国のものを外し（利用者が自分で足したフィードは触らない）、足りない分を購読し直す。
+   */
+  async applyLocalePrefs(): Promise<void> {
+    const s = this.settings;
+    const langs = new Set(s.languages.filter((l) => l.weight > 0).map((l) => l.lang));
+    const byUrl = new Map(this.catalog().feeds.map((f) => [f.url, f]));
+    const before = s.subscriptions.length;
+    s.subscriptions = s.subscriptions.filter((sub) => {
+      if (!sub.fromTag) return true;
+      const f = byUrl.get(sub.url);
+      if (!f) return true;
+      if (!langs.has(f.lang)) return false;
+      const regional = f.tags.some((t) => REGIONAL_FIELDS.has(topField(t)));
+      return !(regional && f.region && s.regions.length && !s.regions.includes(f.region));
+    });
+    const removed = before - s.subscriptions.length;
+    if (removed) {
+      await this.saveAll();
+      new Notice(this.i18n.t("notice.localeRemoved", { count: removed }));
+    }
+    await this.autoRegister(true);
+    this.rerender();
+    this.scheduleRank();
+  }
+
+  /** 言語と国・地域の画面を開く */
+  openLocale(first = false): void {
+    new LocaleModal(this, first).open();
   }
 
   async unsubscribe(id: string): Promise<void> {

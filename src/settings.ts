@@ -36,6 +36,7 @@ export function defaultSettings(contentLang: string): FeedianSettings {
     feedsPerTag: 3,
     languages: [{ lang: contentLang, weight: 100 }],
     regions: guessRegions(),
+    localeConfirmed: false,
     dismissedFeeds: [],
     catalogAutoUpdate: false,
     translation: { provider: "none", apiKey: "", target: "", autoTitles: true, autoFullText: false, claudePath: "", claudeModel: "haiku", claudeEffort: "medium" },
@@ -95,10 +96,7 @@ export class FeedianSettingTab extends PluginSettingTab {
     const { t } = this.plugin.i18n;
     const s = this.plugin.settings;
     const save = () => void this.plugin.saveAll();
-    const tagsChanged = debounce(() => {
-      void this.plugin.autoRegister(true);
-      this.plugin.scheduleRank();
-    }, 1500, true);
+    const tagsChanged = debounce(() => void this.plugin.applyLocalePrefs(), 1500, true);
     const num = (get: () => number, set: (n: number) => void, min: number) => (setting: Setting) =>
       setting.addText((tx) => {
         tx.inputEl.type = "number";
@@ -195,6 +193,11 @@ export class FeedianSettingTab extends PluginSettingTab {
       {
         name: t("settings.perTag"),
         build: (st) => st.addSlider((sl) => sl.setLimits(1, 10, 1).setValue(s.feedsPerTag).onChange((v) => ((s.feedsPerTag = v), save()))),
+      },
+      {
+        name: t("locale.title"),
+        desc: t("locale.intro"),
+        build: (st) => st.addButton((b) => b.setButtonText(t("cmd.locale")).setCta().onClick(() => this.plugin.openLocale())),
       },
       { name: t("settings.languages"), desc: t("settings.languagesDesc"), build: () => undefined },
       ...s.languages.map(

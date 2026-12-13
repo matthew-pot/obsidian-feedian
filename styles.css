@@ -672,3 +672,59 @@
   color: var(--text-faint);
   font-variant-numeric: tabular-nums;
 }
+
+/* ヘッダーの、読む言語と国・地域 */
+.feedian-locale {
+  max-width: 28em;
+}
+.feedian-locale-text {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.feedian-locale.is-missing {
+  color: var(--text-warning);
+}
+
+/* 言語と国・地域の画面 */
+.feedian-locale-modal .feedian-locale-h {
+  margin-block: var(--size-4-4) var(--size-4-1);
+}
+.feedian-locale-modal .feedian-locale-lang .setting-item-info {
+  display: none;
+}
+.feedian-locale-modal .feedian-locale-lang .slider-value {
+  display: none;
+}
+.feedian-locale-modal .feedian-locale-share {
+  min-width: 3.5em;
+  color: var(--text-muted);
+  text-align: end;
+  font-variant-numeric: tabular-nums;
+}
+.feedian-chips {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--size-4-1) var(--size-4-2);
+  margin-block: var(--size-4-2);
+}
+.feedian-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  height: auto;
+  padding: 2px 10px;
+  border-radius: 999px;
+  font-size: var(--font-ui-small);
+  background: var(--background-modifier-hover);
+}
+.feedian-chip.is-on {
+  background: var(--interactive-accent);
+  color: var(--text-on-accent);
+  padding-inline-end: 4px;
+}
+.feedian-chip.is-on .clickable-icon {
+  color: var(--text-on-accent);
+  padding: 2px;
+}

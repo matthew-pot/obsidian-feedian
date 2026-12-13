@@ -47,6 +47,8 @@ export interface FeedianSettings {
   languages: LanguageWeight[];
   /** 自分の国や、関心のある国・地域（ISO 3166-1 の国コード）。国ごとに違う話題のフィードを選ぶのに使う */
   regions: string[];
+  /** 言語と国・地域を、利用者が一度確かめたか（まだなら、リーダーを開いたときに選ぶ画面を出す） */
+  localeConfirmed: boolean;
   /** 利用者が外した、カタログのフィードの URL（再び自動登録しない） */
   dismissedFeeds: string[];
   catalogAutoUpdate: boolean;
