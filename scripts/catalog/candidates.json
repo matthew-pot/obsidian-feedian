@@ -5474,5 +5474,137 @@
     "tags": [
       "world-news"
     ]
+  },
+  {
+    "url": "https://www.7sur7.be/rss.xml",
+    "lang": "fr",
+    "region": "BE",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "politics-society"
+    ]
+  },
+  {
+    "url": "https://www.lecho.be/rss/entreprises.xml",
+    "lang": "fr",
+    "region": "BE",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "business"
+    ]
+  },
+  {
+    "url": "https://www.aljazeera.net/aljazeerarss/a7c186be-1baa-4bd4-9d80-a84db769f779/73d0e1b4-532f-45ef-b135-bfdfff8f86c2",
+    "lang": "ar",
+    "region": "QA",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "politics-society"
+    ]
+  },
+  {
+    "url": "https://royanews.tv/rss",
+    "lang": "ar",
+    "region": "JO",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "politics-society"
+    ]
+  },
+  {
+    "url": "https://www.irishtimes.com/arc/outboundfeeds/rss/?outputType=xml",
+    "lang": "en",
+    "region": "IE",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "business"
+    ]
+  },
+  {
+    "url": "https://www.nzherald.co.nz/arc/outboundfeeds/rss/section/business/?outputType=xml",
+    "lang": "en",
+    "region": "NZ",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "business"
+    ]
+  },
+  {
+    "url": "https://www.rnz.co.nz/rss/business.xml",
+    "lang": "en",
+    "region": "NZ",
+    "kind": "article",
+    "nature": "media",
+    "ownership": "public",
+    "tags": [
+      "business"
+    ]
+  },
+  {
+    "url": "https://www.rnz.co.nz/rss/sport.xml",
+    "lang": "en",
+    "region": "NZ",
+    "kind": "article",
+    "nature": "media",
+    "ownership": "public",
+    "tags": [
+      "sports"
+    ]
+  },
+  {
+    "url": "https://www.channelnewsasia.com/api/v1/rss-outbound-feed?_format=xml",
+    "lang": "en",
+    "region": "SG",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "politics-society"
+    ]
+  },
+  {
+    "url": "https://www.businesstimes.com.sg/rss/top-stories",
+    "lang": "en",
+    "region": "SG",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "business"
+    ]
+  },
+  {
+    "url": "https://www.iol.co.za/rss",
+    "lang": "en",
+    "region": "ZA",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "politics-society"
+    ]
+  },
+  {
+    "url": "https://www.philstar.com/rss/headlines",
+    "lang": "en",
+    "region": "PH",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "business"
+    ]
+  },
+  {
+    "url": "https://www.aitnews.com/feed/",
+    "lang": "ar",
+    "region": "",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "ai-data"
+    ]
   }
 ]

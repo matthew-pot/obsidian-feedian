@@ -1,5 +1,5 @@
 {
-  "version": "2026-12-13T07:45:59.214Z",
+  "version": "2026-12-13T08:04:53.032Z",
   "feeds": [
     {
       "id": "aawsat-com-feed-economy",
@@ -41,6 +41,25 @@
       "failures": 0
     },
     {
+      "id": "aitnews-com-feed",
+      "url": "https://www.aitnews.com/feed/",
+      "title": "البوابة التقنية",
+      "siteUrl": "https://aitnews.com/",
+      "lang": "ar",
+      "region": "",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "ai-data"
+      ],
+      "fulltext": "page",
+      "perDay": 2.9,
+      "status": "trial",
+      "addedAt": "2026-12-13",
+      "lastPublished": "2026-12-13",
+      "failures": 0
+    },
+    {
       "id": "aljazeera-net-aljazeerarss-a7c186be-1baa-4bd4-9d80-a84db769f",
       "url": "https://www.aljazeera.net/aljazeerarss/a7c186be-1baa-4bd4-9d80-a84db769f779/73d0e1b4-532f-45ef-b135-bfdff8b8cab9",
       "title": "الجزيرة نت",
@@ -52,6 +71,25 @@
       "ownership": "state",
       "tags": [
         "world-news"
+      ],
+      "fulltext": "page",
+      "perDay": 24,
+      "status": "trial",
+      "addedAt": "2026-12-13",
+      "lastPublished": "2026-12-13",
+      "failures": 0
+    },
+    {
+      "id": "aljazeera-net-aljazeerarss-a7c186be-1baa-4bd4-9d80-a84db769f",
+      "url": "https://www.aljazeera.net/aljazeerarss/a7c186be-1baa-4bd4-9d80-a84db769f779/73d0e1b4-532f-45ef-b135-bfdfff8f86c2",
+      "title": "الجزيرة نت",
+      "siteUrl": "https://www.aljazeera.net",
+      "lang": "ar",
+      "region": "QA",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "politics-society"
       ],
       "fulltext": "page",
       "perDay": 24,
@@ -211,7 +249,7 @@
       "perDay": 19,
       "status": "trial",
       "addedAt": "2026-12-13",
-      "lastPublished": "2026-12-12",
+      "lastPublished": "2026-12-13",
       "failures": 0
     },
     {
@@ -268,7 +306,7 @@
       "perDay": 9,
       "status": "trial",
       "addedAt": "2026-12-13",
-      "lastPublished": "2026-12-12",
+      "lastPublished": "2026-12-13",
       "failures": 0
     },
     {
@@ -363,7 +401,7 @@
       "perDay": 9,
       "status": "trial",
       "addedAt": "2026-12-13",
-      "lastPublished": "2026-12-12",
+      "lastPublished": "2026-12-13",
       "failures": 0
     },
     {
@@ -383,7 +421,7 @@
       "perDay": 0.3,
       "status": "trial",
       "addedAt": "2026-12-13",
-      "lastPublished": "2026-12-11",
+      "lastPublished": "2026-12-12",
       "failures": 0
     },
     {
@@ -481,6 +519,25 @@
       "failures": 0
     },
     {
+      "id": "royanews-tv-rss",
+      "url": "https://royanews.tv/rss",
+      "title": "رؤيا الأخباري",
+      "siteUrl": "https://royanews.tv/rss",
+      "lang": "ar",
+      "region": "JO",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "politics-society"
+      ],
+      "fulltext": "feed",
+      "perDay": 24,
+      "status": "trial",
+      "addedAt": "2026-12-13",
+      "lastPublished": "2026-12-13",
+      "failures": 0
+    },
+    {
       "id": "sayidaty-net-rss-xml",
       "url": "https://www.sayidaty.net/rss.xml",
       "title": "مجلة سيدتي - مجلة المرأة العربية",
@@ -494,7 +551,7 @@
         "fashion-beauty"
       ],
       "fulltext": "page",
-      "perDay": 28.6,
+      "perDay": 28.7,
       "status": "trial",
       "addedAt": "2026-12-13",
       "lastPublished": "2026-12-13",
@@ -513,7 +570,7 @@
         "politics-society"
       ],
       "fulltext": "page",
-      "perDay": 67,
+      "perDay": 65,
       "status": "trial",
       "addedAt": "2026-12-13",
       "lastPublished": "2026-12-13",
@@ -666,7 +723,7 @@
         "business"
       ],
       "fulltext": "page",
-      "perDay": 10.8,
+      "perDay": 10.4,
       "status": "trial",
       "addedAt": "2026-12-13",
       "lastPublished": "2026-12-13",
@@ -743,10 +800,10 @@
         "tv"
       ],
       "fulltext": "page",
-      "perDay": 12.9,
+      "perDay": 10,
       "status": "trial",
       "addedAt": "2026-12-13",
-      "lastPublished": "2026-12-12",
+      "lastPublished": "2026-12-13",
       "failures": 0
     },
     {
@@ -1186,7 +1243,7 @@
         "politics-society"
       ],
       "fulltext": "page",
-      "perDay": 23,
+      "perDay": 21,
       "status": "trial",
       "addedAt": "2026-12-13",
       "lastPublished": "2026-12-13",
@@ -1209,7 +1266,7 @@
       "perDay": 14,
       "status": "trial",
       "addedAt": "2026-12-13",
-      "lastPublished": "2026-12-12",
+      "lastPublished": "2026-12-13",
       "failures": 0
     },
     {
@@ -1400,7 +1457,7 @@
         "politics-society"
       ],
       "fulltext": "page",
-      "perDay": 24.7,
+      "perDay": 23.1,
       "status": "trial",
       "addedAt": "2026-12-13",
       "lastPublished": "2026-12-13",
@@ -1783,6 +1840,25 @@
       "failures": 0
     },
     {
+      "id": "businesstimes-com-sg-rss-top-stories",
+      "url": "https://www.businesstimes.com.sg/rss/top-stories",
+      "title": "Top Stories Feed",
+      "siteUrl": "https://www.businesstimes.com.sg/",
+      "lang": "en",
+      "region": "SG",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "business"
+      ],
+      "fulltext": "page",
+      "perDay": 4.2,
+      "status": "trial",
+      "addedAt": "2026-12-13",
+      "lastPublished": "2026-12-13",
+      "failures": 0
+    },
+    {
       "id": "carbonbrief-org-feed",
       "url": "https://www.carbonbrief.org/feed/",
       "title": "Carbon Brief",
@@ -1922,6 +1998,25 @@
       "failures": 0
     },
     {
+      "id": "channelnewsasia-com-api-v1-rss-outbound-feed",
+      "url": "https://www.channelnewsasia.com/api/v1/rss-outbound-feed?_format=xml",
+      "title": "Latest News",
+      "siteUrl": "https://www.channelnewsasia.com/",
+      "lang": "en",
+      "region": "SG",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "politics-society"
+      ],
+      "fulltext": "page",
+      "perDay": 19,
+      "status": "trial",
+      "addedAt": "2026-12-13",
+      "lastPublished": "2026-12-13",
+      "failures": 0
+    },
+    {
       "id": "cleantechnica-com-feed",
       "url": "https://cleantechnica.com/feed/",
       "title": "CleanTechnica",
@@ -1991,7 +2086,7 @@
         "politics-society"
       ],
       "fulltext": "page",
-      "perDay": 4.4,
+      "perDay": 5.7,
       "status": "trial",
       "addedAt": "2026-12-13",
       "lastPublished": "2026-12-13",
@@ -2255,7 +2350,7 @@
       "id": "independent-co-uk-life-style-rss",
       "url": "https://www.independent.co.uk/life-style/rss",
       "title": "The Independent Lifestyle",
-      "siteUrl": "https://www.independent.co.uk/life-style/rss",
+      "siteUrl": "https://www.the-independent.com/life-style/rss",
       "lang": "en",
       "region": "GB",
       "kind": "article",
@@ -2345,6 +2440,44 @@
       "status": "trial",
       "addedAt": "2026-12-13",
       "lastPublished": "2026-12-11",
+      "failures": 0
+    },
+    {
+      "id": "iol-co-za-rss",
+      "url": "https://www.iol.co.za/rss",
+      "title": "IOL",
+      "siteUrl": "https://iol.co.za/",
+      "lang": "en",
+      "region": "ZA",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "politics-society"
+      ],
+      "fulltext": "page",
+      "perDay": 29,
+      "status": "trial",
+      "addedAt": "2026-12-13",
+      "lastPublished": "2026-12-13",
+      "failures": 0
+    },
+    {
+      "id": "irishtimes-com-arc-outboundfeeds-rss",
+      "url": "https://www.irishtimes.com/arc/outboundfeeds/rss/?outputType=xml",
+      "title": "Irish Times Feeds",
+      "siteUrl": "https://www.irishtimes.com",
+      "lang": "en",
+      "region": "IE",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "business"
+      ],
+      "fulltext": "feed",
+      "perDay": 12.3,
+      "status": "trial",
+      "addedAt": "2026-12-13",
+      "lastPublished": "2026-12-13",
       "failures": 0
     },
     {
@@ -2576,6 +2709,25 @@
       "failures": 0
     },
     {
+      "id": "nzherald-co-nz-arc-outboundfeeds-rss-section-business",
+      "url": "https://www.nzherald.co.nz/arc/outboundfeeds/rss/section/business/?outputType=xml",
+      "title": "New Zealand Herald",
+      "siteUrl": "https://www.nzherald.co.nz",
+      "lang": "en",
+      "region": "NZ",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "business"
+      ],
+      "fulltext": "page",
+      "perDay": 7.2,
+      "status": "trial",
+      "addedAt": "2026-12-13",
+      "lastPublished": "2026-12-13",
+      "failures": 0
+    },
+    {
       "id": "petapixel-com-feed",
       "url": "https://petapixel.com/feed/",
       "title": "PetaPixel",
@@ -2592,6 +2744,25 @@
       "status": "trial",
       "addedAt": "2026-12-13",
       "lastPublished": "2026-12-12",
+      "failures": 0
+    },
+    {
+      "id": "philstar-com-rss-headlines",
+      "url": "https://www.philstar.com/rss/headlines",
+      "title": "philstar.com - RSS Headlines",
+      "siteUrl": "https://www.philstar.com/rss/headlines",
+      "lang": "en",
+      "region": "PH",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "business"
+      ],
+      "fulltext": "page",
+      "perDay": 9,
+      "status": "trial",
+      "addedAt": "2026-12-13",
+      "lastPublished": "2026-12-13",
       "failures": 0
     },
     {
@@ -2649,7 +2820,7 @@
       "status": "trial",
       "addedAt": "2026-12-13",
       "lastPublished": "2026-12-13",
-      "failures": 2
+      "failures": 0
     },
     {
       "id": "propublica-org-feeds-propublica-main",
@@ -2723,7 +2894,7 @@
         "tv"
       ],
       "fulltext": "feed",
-      "perDay": 26.6,
+      "perDay": 28,
       "status": "trial",
       "addedAt": "2026-12-13",
       "lastPublished": "2026-12-13",
@@ -2768,6 +2939,26 @@
       "failures": 0
     },
     {
+      "id": "rnz-co-nz-rss-business-xml",
+      "url": "https://www.rnz.co.nz/rss/business.xml",
+      "title": "RNZ Business Headlines",
+      "siteUrl": "https://www.rnz.co.nz/news/business",
+      "lang": "en",
+      "region": "NZ",
+      "kind": "article",
+      "nature": "media",
+      "ownership": "public",
+      "tags": [
+        "business"
+      ],
+      "fulltext": "page",
+      "perDay": 7.1,
+      "status": "trial",
+      "addedAt": "2026-12-13",
+      "lastPublished": "2026-12-13",
+      "failures": 0
+    },
+    {
       "id": "rnz-co-nz-rss-political-xml",
       "url": "https://www.rnz.co.nz/rss/political.xml",
       "title": "RNZ Politics Headlines",
@@ -2785,6 +2976,26 @@
       "status": "trial",
       "addedAt": "2026-12-13",
       "lastPublished": "2026-12-12",
+      "failures": 0
+    },
+    {
+      "id": "rnz-co-nz-rss-sport-xml",
+      "url": "https://www.rnz.co.nz/rss/sport.xml",
+      "title": "RNZ Sport Headlines",
+      "siteUrl": "https://www.rnz.co.nz/news/sport",
+      "lang": "en",
+      "region": "NZ",
+      "kind": "article",
+      "nature": "media",
+      "ownership": "public",
+      "tags": [
+        "sports"
+      ],
+      "fulltext": "page",
+      "perDay": 5.7,
+      "status": "trial",
+      "addedAt": "2026-12-13",
+      "lastPublished": "2026-12-13",
       "failures": 0
     },
     {
@@ -3095,7 +3306,7 @@
       "status": "stopped",
       "addedAt": "2026-12-13",
       "lastPublished": "2026-12-12",
-      "failures": 5
+      "failures": 6
     },
     {
       "id": "theguardian-com-food-rss",
@@ -3111,10 +3322,10 @@
       ],
       "fulltext": "page",
       "perDay": 0,
-      "status": "trial",
+      "status": "stopped",
       "addedAt": "2026-12-13",
       "lastPublished": "2026-12-13",
-      "failures": 2
+      "failures": 3
     },
     {
       "id": "theguardian-com-travel-rss",
@@ -3130,10 +3341,10 @@
       ],
       "fulltext": "page",
       "perDay": 0,
-      "status": "trial",
+      "status": "stopped",
       "addedAt": "2026-12-13",
       "lastPublished": "2026-12-13",
-      "failures": 2
+      "failures": 3
     },
     {
       "id": "thehindu-com-education-feeder-default-rss",
@@ -3187,7 +3398,7 @@
         "fashion-beauty"
       ],
       "fulltext": "page",
-      "perDay": 6.9,
+      "perDay": 6.7,
       "status": "trial",
       "addedAt": "2026-12-13",
       "lastPublished": "2026-12-13",
@@ -3458,10 +3669,10 @@
         "parenting"
       ],
       "fulltext": "feed",
-      "perDay": 6,
+      "perDay": 5,
       "status": "trial",
       "addedAt": "2026-12-13",
-      "lastPublished": "2026-12-12",
+      "lastPublished": "2026-12-13",
       "failures": 0
     },
     {
@@ -3689,10 +3900,10 @@
         "edtech"
       ],
       "fulltext": "feed",
-      "perDay": 1,
+      "perDay": 1.1,
       "status": "trial",
       "addedAt": "2026-12-13",
-      "lastPublished": "2026-12-12",
+      "lastPublished": "2026-12-13",
       "failures": 0
     },
     {
@@ -4016,10 +4227,10 @@
         "software-dev"
       ],
       "fulltext": "feed",
-      "perDay": 10.3,
+      "perDay": 7.8,
       "status": "trial",
       "addedAt": "2026-12-13",
-      "lastPublished": "2026-12-12",
+      "lastPublished": "2026-12-13",
       "failures": 0
     },
     {
@@ -4035,10 +4246,10 @@
         "design-art"
       ],
       "fulltext": "page",
-      "perDay": 3,
+      "perDay": 2.5,
       "status": "trial",
       "addedAt": "2026-12-13",
-      "lastPublished": "2026-12-12",
+      "lastPublished": "2026-12-13",
       "failures": 0
     },
     {
@@ -4054,10 +4265,10 @@
         "technology"
       ],
       "fulltext": "feed",
-      "perDay": 10.6,
+      "perDay": 7.8,
       "status": "trial",
       "addedAt": "2026-12-13",
-      "lastPublished": "2026-12-12",
+      "lastPublished": "2026-12-13",
       "failures": 0
     },
     {
@@ -4483,6 +4694,25 @@
       "failures": 0
     },
     {
+      "id": "7sur7-be-rss-xml",
+      "url": "https://www.7sur7.be/rss.xml",
+      "title": "7sur7:home",
+      "siteUrl": "https://www.7sur7.be",
+      "lang": "fr",
+      "region": "BE",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "politics-society"
+      ],
+      "fulltext": "page",
+      "perDay": 29,
+      "status": "trial",
+      "addedAt": "2026-12-13",
+      "lastPublished": "2026-12-13",
+      "failures": 0
+    },
+    {
       "id": "actuia-com-feed",
       "url": "https://www.actuia.com/feed/",
       "title": "ActuIA",
@@ -4727,7 +4957,7 @@
         "video-games"
       ],
       "fulltext": "page",
-      "perDay": 17,
+      "perDay": 16.9,
       "status": "trial",
       "addedAt": "2026-12-13",
       "lastPublished": "2026-12-13",
@@ -4849,6 +5079,25 @@
       "failures": 0
     },
     {
+      "id": "lecho-be-rss-entreprises-xml",
+      "url": "https://www.lecho.be/rss/entreprises.xml",
+      "title": "L'Echo Entreprendre",
+      "siteUrl": "https://www.lecho.be/rss/entreprises.xml",
+      "lang": "fr",
+      "region": "BE",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "business"
+      ],
+      "fulltext": "page",
+      "perDay": 8.8,
+      "status": "trial",
+      "addedAt": "2026-12-13",
+      "lastPublished": "2026-12-13",
+      "failures": 0
+    },
+    {
       "id": "ledevoir-com-rss-manchettes-xml",
       "url": "https://www.ledevoir.com/rss/manchettes.xml",
       "title": "Manchettes - Le Devoir",
@@ -4880,7 +5129,7 @@
         "politics-society"
       ],
       "fulltext": "page",
-      "perDay": 17,
+      "perDay": 19,
       "status": "trial",
       "addedAt": "2026-12-13",
       "lastPublished": "2026-12-13",
@@ -4937,7 +5186,7 @@
         "politics-society"
       ],
       "fulltext": "page",
-      "perDay": 14,
+      "perDay": 15,
       "status": "trial",
       "addedAt": "2026-12-13",
       "lastPublished": "2026-12-13",
@@ -5281,7 +5530,7 @@
         "entertainment"
       ],
       "fulltext": "page",
-      "perDay": 17.6,
+      "perDay": 18.3,
       "status": "trial",
       "addedAt": "2026-12-13",
       "lastPublished": "2026-12-13",
@@ -5301,7 +5550,7 @@
         "culture-humanities"
       ],
       "fulltext": "page",
-      "perDay": 8.9,
+      "perDay": 12.3,
       "status": "trial",
       "addedAt": "2026-12-13",
       "lastPublished": "2026-12-13",
@@ -5320,7 +5569,7 @@
         "lifestyle"
       ],
       "fulltext": "page",
-      "perDay": 11.2,
+      "perDay": 11.3,
       "status": "trial",
       "addedAt": "2026-12-13",
       "lastPublished": "2026-12-13",
@@ -5339,7 +5588,7 @@
         "sports"
       ],
       "fulltext": "page",
-      "perDay": 8.1,
+      "perDay": 8.2,
       "status": "trial",
       "addedAt": "2026-12-13",
       "lastPublished": "2026-12-12",
@@ -5492,7 +5741,7 @@
         "film"
       ],
       "fulltext": "feed",
-      "perDay": 13.3,
+      "perDay": 13.2,
       "status": "trial",
       "addedAt": "2026-12-13",
       "lastPublished": "2026-12-13",
@@ -5588,7 +5837,7 @@
         "lifestyle"
       ],
       "fulltext": "page",
-      "perDay": 64.8,
+      "perDay": 64.5,
       "status": "trial",
       "addedAt": "2026-12-13",
       "lastPublished": "2026-12-13",
@@ -5724,7 +5973,7 @@
         "politics-society"
       ],
       "fulltext": "page",
-      "perDay": 52.9,
+      "perDay": 52.7,
       "status": "trial",
       "addedAt": "2026-12-13",
       "lastPublished": "2026-12-13",
@@ -5743,7 +5992,7 @@
         "sports"
       ],
       "fulltext": "page",
-      "perDay": 50.6,
+      "perDay": 50.5,
       "status": "trial",
       "addedAt": "2026-12-13",
       "lastPublished": "2026-12-13",
@@ -5800,7 +6049,7 @@
         "education"
       ],
       "fulltext": "page",
-      "perDay": 25.7,
+      "perDay": 25.6,
       "status": "trial",
       "addedAt": "2026-12-13",
       "lastPublished": "2026-12-13",
@@ -5971,7 +6220,7 @@
         "entertainment"
       ],
       "fulltext": "page",
-      "perDay": 21,
+      "perDay": 19,
       "status": "trial",
       "addedAt": "2026-12-13",
       "lastPublished": "2026-12-13",
@@ -6313,7 +6562,7 @@
         "video-games"
       ],
       "fulltext": "page",
-      "perDay": 37.6,
+      "perDay": 42.7,
       "status": "trial",
       "addedAt": "2026-12-13",
       "lastPublished": "2026-12-13",
@@ -6601,7 +6850,7 @@
         "technology"
       ],
       "fulltext": "page",
-      "perDay": 10.2,
+      "perDay": 10,
       "status": "trial",
       "addedAt": "2026-12-13",
       "lastPublished": "2026-12-13",
@@ -6906,7 +7155,7 @@
         "politics-society"
       ],
       "fulltext": "page",
-      "perDay": 12.1,
+      "perDay": 12,
       "status": "trial",
       "addedAt": "2026-12-13",
       "lastPublished": "2026-12-13",
@@ -6945,7 +7194,7 @@
         "software-dev"
       ],
       "fulltext": "page",
-      "perDay": 6.2,
+      "perDay": 6.7,
       "status": "trial",
       "addedAt": "2026-12-13",
       "lastPublished": "2026-12-13",
@@ -7059,7 +7308,7 @@
         "football"
       ],
       "fulltext": "page",
-      "perDay": 24.3,
+      "perDay": 24.7,
       "status": "trial",
       "addedAt": "2026-12-13",
       "lastPublished": "2026-12-13",
@@ -7097,7 +7346,7 @@
         "video-games"
       ],
       "fulltext": "page",
-      "perDay": 25.4,
+      "perDay": 25.3,
       "status": "trial",
       "addedAt": "2026-12-13",
       "lastPublished": "2026-12-13",
@@ -7915,7 +8164,7 @@
       "perDay": 13.7,
       "status": "trial",
       "addedAt": "2026-12-13",
-      "lastPublished": "2026-12-12",
+      "lastPublished": "2026-12-13",
       "failures": 0
     },
     {
@@ -7988,7 +8237,7 @@
         "business"
       ],
       "fulltext": "page",
-      "perDay": 25.9,
+      "perDay": 25.5,
       "status": "trial",
       "addedAt": "2026-12-13",
       "lastPublished": "2026-12-13",
@@ -8026,7 +8275,7 @@
         "finance"
       ],
       "fulltext": "page",
-      "perDay": 24.4,
+      "perDay": 23.7,
       "status": "trial",
       "addedAt": "2026-12-13",
       "lastPublished": "2026-12-13",
@@ -8065,7 +8314,7 @@
         "lifestyle"
       ],
       "fulltext": "page",
-      "perDay": 23.8,
+      "perDay": 22.8,
       "status": "trial",
       "addedAt": "2026-12-13",
       "lastPublished": "2026-12-13",
@@ -8201,7 +8450,7 @@
       "perDay": 2.9,
       "status": "trial",
       "addedAt": "2026-12-13",
-      "lastPublished": "2026-12-12",
+      "lastPublished": "2026-12-13",
       "failures": 0
     },
     {
@@ -8293,7 +8542,7 @@
         "culture-humanities"
       ],
       "fulltext": "page",
-      "perDay": 57,
+      "perDay": 56.7,
       "status": "trial",
       "addedAt": "2026-12-13",
       "lastPublished": "2026-12-13",
@@ -8388,7 +8637,7 @@
         "sports"
       ],
       "fulltext": "page",
-      "perDay": 58,
+      "perDay": 57.7,
       "status": "trial",
       "addedAt": "2026-12-13",
       "lastPublished": "2026-12-13",
@@ -8775,7 +9024,7 @@
       "perDay": 9,
       "status": "trial",
       "addedAt": "2026-12-13",
-      "lastPublished": "2026-12-12",
+      "lastPublished": "2026-12-13",
       "failures": 0
     },
     {
@@ -9214,7 +9463,7 @@
         "startups"
       ],
       "fulltext": "feed",
-      "perDay": 12.9,
+      "perDay": 12.8,
       "status": "trial",
       "addedAt": "2026-12-13",
       "lastPublished": "2026-12-13",
@@ -9313,7 +9562,7 @@
         "culture-humanities"
       ],
       "fulltext": "page",
-      "perDay": 17.5,
+      "perDay": 23.5,
       "status": "trial",
       "addedAt": "2026-12-13",
       "lastPublished": "2026-12-13",
@@ -9333,7 +9582,7 @@
         "education"
       ],
       "fulltext": "page",
-      "perDay": 7.8,
+      "perDay": 7.6,
       "status": "trial",
       "addedAt": "2026-12-13",
       "lastPublished": "2026-12-13",
@@ -9374,7 +9623,7 @@
         "health"
       ],
       "fulltext": "page",
-      "perDay": 7.7,
+      "perDay": 7.2,
       "status": "trial",
       "addedAt": "2026-12-13",
       "lastPublished": "2026-12-13",
@@ -9434,7 +9683,7 @@
         "sports"
       ],
       "fulltext": "page",
-      "perDay": 14.7,
+      "perDay": 14.9,
       "status": "trial",
       "addedAt": "2026-12-13",
       "lastPublished": "2026-12-13",
@@ -9885,7 +10134,7 @@
         "politics-society"
       ],
       "fulltext": "page",
-      "perDay": 16.9,
+      "perDay": 16.4,
       "status": "trial",
       "addedAt": "2026-12-13",
       "lastPublished": "2026-12-13",
@@ -9905,7 +10154,7 @@
         "sports"
       ],
       "fulltext": "page",
-      "perDay": 11,
+      "perDay": 12.6,
       "status": "trial",
       "addedAt": "2026-12-13",
       "lastPublished": "2026-12-13",
@@ -10195,7 +10444,7 @@
         "ai-data"
       ],
       "fulltext": "page",
-      "perDay": 19.9,
+      "perDay": 19.2,
       "status": "trial",
       "addedAt": "2026-12-13",
       "lastPublished": "2026-12-13",
