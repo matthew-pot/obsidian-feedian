@@ -1,3 +1,4 @@
+import { pastedFeedAddress } from "../feeds/paste";
 import { parseXSource } from "../feeds/x";
 import { App, Modal, Setting, debounce } from "obsidian";
 import type FeedianPlugin from "../main";
@@ -46,6 +47,18 @@ export class AddFeedModal extends Modal {
       this.query = input.value.trim();
       this.sel = 0;
       update();
+    });
+    // アドレスを貼ったら（欄が空か、全体を選んでいるとき）、Enter を待たずに購読する
+    input.addEventListener("paste", (e) => {
+      const text = e.clipboardData?.getData("text/plain") ?? "";
+      const whole = !input.value || (input.selectionStart === 0 && input.selectionEnd === input.value.length);
+      if (!whole || !pastedFeedAddress(text)) return;
+      e.preventDefault();
+      input.value = text.trim();
+      this.query = input.value;
+      this.sel = 0;
+      this.renderList();
+      this.rows[0]?.act();
     });
     input.addEventListener("keydown", (e) => {
       if (e.isComposing) return;

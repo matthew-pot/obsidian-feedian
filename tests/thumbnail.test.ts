@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 import { describe, expect, it } from "vitest";
-import { firstImage, pageImage, usableImage } from "../src/thumbnail";
+import { articleImages, firstImage, pageImage, pageImageCandidates, siteLogos, usableImage } from "../src/thumbnail";
 import { parseFeed } from "../src/feeds/parse";
 
 const URL_ = "https://example.com/news/1";
@@ -55,5 +55,34 @@ describe("feed images", () => {
   it("resolves relative enclosure addresses", () => {
     const xml = `<?xml version="1.0"?><rss version="2.0"><channel><title>T</title><item><title>A</title><link>https://example.com/a</link><enclosure url="/img/a.png" type="image/png"/></item></channel></rss>`;
     expect(parseFeed(xml, "https://example.com/feed").items[0]?.thumbnail).toBe("https://example.com/img/a.png");
+  });
+});
+
+describe("fallbacks when a picture cannot be shown", () => {
+  it("lists og:image first, then meaningful pictures in the article, without duplicates", () => {
+    const html = `<head><meta property="og:image" content="https://cdn.example.com/og.jpg"></head><body>
+      <header><img src="/brand/logo.png" width="200"></header>
+      <article><p><img src="/a/inline.jpg"></p><figure><img src="/a/hero.jpg" width="1200" height="675"></figure>
+      <div class="author-box"><img src="/people/me.jpg" width="120"></div><img src="https://cdn.example.com/og.jpg"></article>
+      <aside><img src="/ads/banner.jpg" width="300"></aside></body>`;
+    expect(pageImageCandidates(html, URL_)).toEqual(["https://cdn.example.com/og.jpg", "https://example.com/a/hero.jpg", "https://example.com/a/inline.jpg"]);
+  });
+
+  it("takes the largest picture from srcset", () => {
+    const doc = new DOMParser().parseFromString(`<img srcset="/s.jpg 320w, /l.jpg 1280w, /m.jpg 640w" src="/s.jpg">`, "text/html");
+    expect(articleImages(doc.body, URL_)).toEqual(["https://example.com/l.jpg"]);
+  });
+
+  it("does not use the author's photo from JSON-LD as the article's picture", () => {
+    const ld = { "@type": "NewsArticle", author: { "@type": "Person", image: "https://example.com/face.jpg" }, publisher: { logo: { url: "https://example.com/brand.png" } } };
+    const html = `<head><script type="application/ld+json">${JSON.stringify(ld)}</script></head>`;
+    expect(pageImageCandidates(html, URL_)).toEqual([]);
+    expect(siteLogos(html, URL_)[0]).toBe("https://example.com/brand.png");
+  });
+
+  it("finds the site's logo: publisher logo, then large icons, and /favicon.ico last", () => {
+    const html = `<head><link rel="icon" href="/i-32.png" sizes="32x32"><link rel="apple-touch-icon" href="/touch.png"><link rel="icon" href="/i-192.png" sizes="192x192"></head>`;
+    expect(siteLogos(html, URL_)).toEqual(["https://example.com/i-192.png", "https://example.com/touch.png", "https://example.com/i-32.png", "https://example.com/favicon.ico"]);
+    expect(siteLogos("", URL_)).toEqual(["https://example.com/favicon.ico"]);
   });
 });

@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.19.0 — 2026-12-14
+
+- **Paste a link to subscribe.** Paste a web address into the reader (⌘/Ctrl+V) and Feedian subscribes at once: a feed, a site, or just one of the site's articles. When the page names no feed, Feedian looks at the site's top page and the usual feed addresses (/feed, /rss.xml, /atom.xml…). Pasting an address into the search (+) subscribes without pressing Enter, pasting into the tag field subscribes instead of adding a tag, and the new command **Subscribe to the address on the clipboard** can have a hotkey. Pasting a feed you already follow says so.
+- **When a thumbnail cannot be shown, Feedian now falls back step by step:** first another meaningful picture in the article (the large or captioned pictures in the article itself, not the logo, ads, author photos, related links or comments around it), and if there is none, the site's logo, fitted inside the card rather than cropped. Only if neither can be shown does the card show the feed's letter. Each picture is actually loaded before it is chosen, so a picture that will not display is not picked. Articles that found no picture in 0.18.0 are tried once more, this time for the logo.
+
 ## 0.18.0 — 2026-12-14
 
 - **Far more articles have a thumbnail.** Many feeds carry no image at all, so their cards showed only a letter. Now, for an article without an image, Feedian looks at the article's page once and uses the picture the page gives for sharing (og:image, or failing that twitter:image, the page's JSON-LD image or the first real picture in the article). It does this in the background after each refresh, newest articles first, and for articles already in your vault. On a test vault, cards with a picture went from 64% to 97%. This can be turned off in Settings → **Thumbnails from article pages**.

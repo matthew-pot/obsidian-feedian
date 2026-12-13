@@ -90,7 +90,8 @@ export class ArticleModal extends Modal {
     const aside = layout.createDiv("feedian-article-aside");
     this.renderTop();
 
-    if (meta.thumbnail && !meta.video) {
+    // サイトのロゴは記事の画像ではないので、大きくは出さない
+    if (meta.thumbnail && !meta.video && meta.thumbPage !== "logo") {
       const hero = scroller.createDiv("feedian-article-hero");
       const img = hero.createEl("img", { attr: { src: meta.thumbnail, alt: "", referrerpolicy: "no-referrer" } });
       img.onerror = () => hero.remove();

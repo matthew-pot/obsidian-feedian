@@ -103,6 +103,7 @@ export class ReaderView extends ItemView {
     this.contentEl.addClass("feedian-root");
     this.contentEl.setAttr("tabindex", "0");
     this.registerDomEvent(this.contentEl, "keydown", (e) => this.onKey(e));
+    this.registerDomEvent(this.contentEl, "paste", (e) => this.onPaste(e));
     this.registerEvent(this.plugin.store.on("changed", this.scheduleRender));
     this.registerEvent(this.plugin.rank.on("ranked", () => this.onRanked()));
     this.resizeObserver = new ResizeObserver(() => {
@@ -602,10 +603,13 @@ export class ReaderView extends ItemView {
       const thumb = card.createDiv("feedian-thumb");
       const placeholder = () => thumb.prepend(createDiv({ cls: "feedian-thumb-placeholder", text: (a.feedTitle || "?").slice(0, 1) }));
       if (a.thumbnail) {
+        // サイトのロゴは、写真のように切り抜かず、枠の中に収める
+        if (a.thumbPage === "logo") thumb.addClass("is-logo");
         const img = thumb.createEl("img", { attr: { src: a.thumbnail, alt: "", loading: "lazy", referrerpolicy: "no-referrer" } });
         // 読めなかった画像は、空の枠のままにせず頭文字に替え、記事のページの画像を探し直す
         img.onerror = () => {
           img.remove();
+          thumb.removeClass("is-logo");
           placeholder();
           this.plugin.thumbnailBroken(a.path);
         };
@@ -1258,6 +1262,18 @@ export class ReaderView extends ItemView {
   }
   get articleModal(): ArticleModal | null {
     return this.modal;
+  }
+
+  // ---- 貼り付け ----
+
+  /** URL を貼ったら購読する（タグの欄に貼ったときも、アドレスならタグではなく購読にする。ほかの入力欄はそのまま） */
+  private onPaste(e: ClipboardEvent): void {
+    const target = e.target as HTMLElement | null;
+    const typing = target && (target.tagName === "INPUT" || target.tagName === "TEXTAREA" || target.isContentEditable);
+    if (typing && !target.hasClass("feedian-tags-input")) return;
+    if (!this.plugin.subscribePasted(e.clipboardData?.getData("text/plain") ?? "")) return;
+    e.preventDefault();
+    e.stopPropagation();
   }
 
   // ---- キー操作 ----

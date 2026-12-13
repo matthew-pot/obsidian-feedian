@@ -22,6 +22,7 @@ export const COMMAND_ORDER = [
   "rate-bad",
   // 購読と関心
   "add-feed",
+  "subscribe-clipboard-url",
   "focus-tags",
   "suggest-feeds",
   // 列の表示

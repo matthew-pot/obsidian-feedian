@@ -21,7 +21,8 @@ import { LocaleModal } from "./view/locale-modal";
 import { REGIONAL_FIELDS } from "./catalog/regions";
 import { AddFeedModal, ColumnModal, ConfirmModal, SuggestModal } from "./view/modals";
 import { extractFullText } from "./fulltext";
-import { pageImage } from "./thumbnail";
+import { pageImageCandidates, siteLogos } from "./thumbnail";
+import { feedGuesses, pastedFeedAddress } from "./feeds/paste";
 import { autoTranslationReady, sameLanguage, translateMarkdown, translateTexts, translationReady } from "./translate";
 import { detectLanguage } from "./langdetect";
 
@@ -86,6 +87,7 @@ export default class FeedianPlugin extends Plugin {
     this.addCommand({ id: "open-reader", name: t("cmd.open"), callback: () => void this.activateView() });
     this.addCommand({ id: "refresh", name: t("cmd.refresh"), callback: () => void this.refreshAll(true) });
     this.addCommand({ id: "add-feed", name: t("cmd.add"), callback: () => this.openAddFeed() });
+    this.addCommand({ id: "subscribe-clipboard-url", name: t("cmd.pasteUrl"), callback: () => void this.subscribeClipboard() });
     this.addCommand({ id: "choose-locale", name: t("cmd.locale"), callback: () => this.openLocale() });
     this.addCommand({ id: "open-settings", name: t("cmd.settings"), callback: () => this.openSettings() });
     this.addCommand({ id: "suggest-feeds", name: t("cmd.suggest"), callback: () => this.openSuggestions() });
@@ -737,7 +739,9 @@ export default class FeedianPlugin extends Plugin {
       try {
         parsed = parseFeed(res.text, url);
       } catch {
+        // ページが示すフィード。無ければ（記事のページなど）、サイトのトップページとよくある場所を探す
         const found = discoverFeeds(res.text, url);
+        if (!found.length) found.push(...(await this.guessFeeds(url)));
         if (!found.length) {
           new Notice(t("notice.noFeedFound"));
           return false;
@@ -759,7 +763,10 @@ export default class FeedianPlugin extends Plugin {
           }
         }
       }
-      if (this.subscribedUrls().has(url)) return true;
+      if (this.subscribedUrls().has(url)) {
+        new Notice(t("notice.alreadySubscribed", { title: parsed.title || new URL(url).hostname }));
+        return true;
+      }
       const avg = parsed.items.reduce((n, it) => n + htmlToText(it.html).length, 0) / Math.max(1, parsed.items.length);
       const sub: Subscription = {
         id: newId(),
@@ -783,6 +790,52 @@ export default class FeedianPlugin extends Plugin {
       new Notice(t("notice.feedFailed", { error: e instanceof Error ? e.message : String(e) }));
       return false;
     }
+  }
+
+  /** ページにフィードへのリンクが無いとき：サイトのトップページが示すフィード、無ければよくある場所でフィードとして読めるもの */
+  private async guessFeeds(pageUrl: string): Promise<string[]> {
+    for (const guess of feedGuesses(pageUrl)) {
+      try {
+        const res = await this.fetchText(guess);
+        if (res.status >= 400) continue;
+        try {
+          parseFeed(res.text, guess);
+          return [guess];
+        } catch {
+          const found = discoverFeeds(res.text, guess);
+          if (found.length) return found;
+        }
+      } catch {
+        // 次の場所を試す
+      }
+    }
+    return [];
+  }
+
+  /** 貼ったアドレスを購読する（サイトや記事のアドレスなら、そこからフィードを探す）。アドレスでなければ false */
+  subscribePasted(text: string): boolean {
+    const url = pastedFeedAddress(text);
+    if (!url) return false;
+    let host = url;
+    try {
+      host = new URL(url).hostname;
+    } catch {
+      // そのまま出す
+    }
+    new Notice(this.i18n.t("notice.lookingForFeed", { site: host }), 3000);
+    void this.addFeed(url, "");
+    return true;
+  }
+
+  /** クリップボードのアドレスを購読する（コマンド） */
+  async subscribeClipboard(): Promise<void> {
+    let text = "";
+    try {
+      text = await navigator.clipboard.readText();
+    } catch {
+      text = "";
+    }
+    if (!this.subscribePasted(text)) new Notice(this.i18n.t("notice.clipboardNoUrl"));
   }
 
   private subFromCatalog(f: CatalogFeed, viaTag: string, concept: string): Subscription {
@@ -1109,37 +1162,93 @@ export default class FeedianPlugin extends Plugin {
   private fillingThumbs = false;
   /** この起動のあいだに、ページを取りに行った記事（失敗しても同じ記事を何度も取りに行かない） */
   private thumbTried = new Set<string>();
+  /** サイトのロゴ（ホスト名ごと。"" は見つからなかった） */
+  private logoCache = new Map<string, string>();
 
-  /** 記事のページを取得して、代表の画像を探す。見つからなければ null */
-  private async findPageImage(url: string): Promise<string | null> {
-    const res = await requestUrl({ url, throw: false });
-    const type = res.headers["content-type"] ?? res.headers["Content-Type"] ?? "";
-    if (res.status >= 400 || (type && !/html/i.test(type))) return null;
-    return pageImage(res.text, url);
+  /**
+   * 画像を実際に読み込んで、表示できるか確かめる（カードと同じく Referer を送らない）。
+   * minWidth より小さいもの（アイコンや計測用）は、表示できないものとして扱う
+   */
+  private canDisplay(url: string, minWidth: number): Promise<boolean> {
+    return new Promise((resolve) => {
+      const img = new Image();
+      img.referrerPolicy = "no-referrer";
+      const timer = window.setTimeout(() => done(false), 10_000);
+      const done = (ok: boolean) => {
+        window.clearTimeout(timer);
+        img.onload = img.onerror = null;
+        resolve(ok);
+      };
+      img.onload = () => done(img.naturalWidth >= minWidth);
+      img.onerror = () => done(false);
+      img.src = url;
+    });
   }
 
-  /** ページから画像を探すべき記事か（動画と X の投稿は除く。動画はフィードの画像があり、X はページを読めない） */
-  private needsPageImage(a: ArticleMeta): boolean {
-    return !!a.url && !a.video && !a.thumbPage && !this.thumbTried.has(a.path) && !/^https?:\/\/(www\.)?(x|twitter)\.com\//i.test(a.url);
-  }
-
-  /** 1件の記事のサムネイルを、記事のページから探して記録する */
-  private async fillThumbnail(a: ArticleMeta): Promise<void> {
-    this.thumbTried.add(a.path);
-    let found: string | null = null;
+  /** 記事のページの HTML（取れなければ ""） */
+  private async fetchPage(url: string): Promise<string> {
     try {
-      found = await this.findPageImage(a.url);
+      const res = await requestUrl({ url, throw: false });
+      const type = res.headers["content-type"] ?? res.headers["Content-Type"] ?? "";
+      return res.status < 400 && (!type || /html/i.test(type)) ? res.text : "";
     } catch (e) {
-      console.warn(`Feedian: thumbnail ${a.url}`, e);
+      console.warn(`Feedian: thumbnail ${url}`, e);
+      return "";
     }
-    // 今のサムネイル（読めなかったもの）と同じなら、使える画像は無い
-    const usable = found && found !== a.thumbnail ? found : null;
-    await this.store.setFields(a.path, usable ? { thumbnail: usable, thumbnail_page: "found" } : { thumbnail_page: "none" });
+  }
+
+  /** ページから画像を探せる記事か（動画と X の投稿は除く。動画はフィードの画像があり、X はページを読めない） */
+  private canSearchPage(a: ArticleMeta): boolean {
+    return !!a.url && !a.video && !this.thumbTried.has(a.path) && !/^https?:\/\/(www\.)?(x|twitter)\.com\//i.test(a.url);
+  }
+
+  /** サイトのロゴ：ページが示すロゴ・アイコン、フィードのファビコン、/favicon.ico の順に、表示できる最初のもの */
+  private async siteLogo(a: ArticleMeta, html: string, bad: Set<string>): Promise<string> {
+    let host = "";
+    try {
+      host = new URL(a.url).hostname;
+    } catch {
+      return "";
+    }
+    const cached = this.logoCache.get(host);
+    if (cached !== undefined && !bad.has(cached)) return cached;
+    const candidates = siteLogos(html, a.url);
+    const sub = this.settings.subscriptions.find((x) => x.id === a.subId);
+    const favicon = sub ? this.knownFavicon(this.siteHost(sub)) : undefined;
+    if (favicon && !candidates.includes(favicon)) candidates.push(favicon);
+    let logo = "";
+    for (const u of candidates.filter((u) => !bad.has(u)).slice(0, 6)) {
+      if (await this.canDisplay(u, 16)) {
+        logo = u;
+        break;
+      }
+    }
+    this.logoCache.set(host, logo);
+    return logo;
   }
 
   /**
-   * サムネイルの無い記事に、記事のページの代表の画像（og:image など）を補う。新しい記事から、一度に 60 件まで。
-   * ページを取りに行くのは1記事につき一度（結果を記事のノートの thumbnail_page に記録する）
+   * 記事のサムネイルを決め直して記録する。順に：記事のページの代表の画像と記事の中の意味のある画像
+   * （表示できるものだけ）→ サイトのロゴ → 頭文字。failed は表示できなかった今の画像
+   */
+  private async resolveThumbnail(a: ArticleMeta, failed = ""): Promise<void> {
+    this.thumbTried.add(a.path);
+    const bad = new Set(failed ? [failed] : []);
+    const html = await this.fetchPage(a.url);
+    // ロゴが表示できなかったときは、写真はもう探してある
+    if (a.thumbPage !== "logo") {
+      for (const u of pageImageCandidates(html, a.url).filter((u) => !bad.has(u)).slice(0, 6)) {
+        if (await this.canDisplay(u, 100)) return this.store.setFields(a.path, { thumbnail: u, thumbnail_page: "found" });
+      }
+    }
+    const logo = await this.siteLogo(a, html, bad);
+    await this.store.setFields(a.path, logo ? { thumbnail: logo, thumbnail_page: "logo" } : { thumbnail: "", thumbnail_page: "letter" });
+  }
+
+  /**
+   * サムネイルの無い記事に、記事のページの画像（無ければサイトのロゴ）を補う。新しい記事から、一度に 60 件まで。
+   * ページを取りに行くのは1記事につき一度（結果を記事のノートの thumbnail_page に記録する。
+   * 0.18.0 の "none" はロゴを探していないので、もう一度探す）
    */
   async fillThumbnails(): Promise<void> {
     if (this.fillingThumbs || !this.settings.pageThumbnails) return;
@@ -1147,12 +1256,12 @@ export default class FeedianPlugin extends Plugin {
     try {
       const queue = this.store
         .all()
-        .filter((a) => !a.thumbnail && this.needsPageImage(a))
+        .filter((a) => !a.thumbnail && (!a.thumbPage || a.thumbPage === "none") && this.canSearchPage(a))
         .sort((x, y) => y.published - x.published)
         .slice(0, 60);
       await Promise.all(
         Array.from({ length: 3 }, async () => {
-          for (let a = queue.shift(); a; a = queue.shift()) await this.fillThumbnail(a);
+          for (let a = queue.shift(); a; a = queue.shift()) await this.resolveThumbnail(a);
         }),
       );
     } finally {
@@ -1160,14 +1269,14 @@ export default class FeedianPlugin extends Plugin {
     }
   }
 
-  /** カードの画像が読めなかったとき：記事のページの画像を探し直す（一度だけ）。無ければ、以後は頭文字を出す */
+  /** カードの画像が表示できなかったとき：記事のページの別の画像、無ければサイトのロゴに替える（1記事につき一度） */
   thumbnailBroken(path: string): void {
     const a = this.store.get(path);
-    if (!a) return;
-    if (this.settings.pageThumbnails && this.needsPageImage(a)) void this.fillThumbnail(a);
-    else if (a.thumbnail && !this.thumbTried.has(path)) {
+    if (!a || !a.thumbnail) return;
+    if (this.settings.pageThumbnails && this.canSearchPage(a)) void this.resolveThumbnail(a, a.thumbnail);
+    else if (!this.thumbTried.has(path)) {
       this.thumbTried.add(path);
-      void this.store.setFields(path, { thumbnail: "", thumbnail_page: "none" });
+      void this.store.setFields(path, { thumbnail: "", thumbnail_page: "letter" });
     }
   }
 
