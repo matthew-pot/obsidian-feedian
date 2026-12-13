@@ -603,6 +603,6 @@
   -webkit-line-clamp: 2;
 }
 .feedian-compact .feedian-column.is-expanded .feedian-column-list {
-  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
   gap: 8px;
 }
