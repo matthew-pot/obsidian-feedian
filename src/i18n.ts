@@ -378,10 +378,11 @@ export function isLocalized(obsidianLang: string): boolean {
   return ["en", "ja", "ko", "zh", "yue", "nan", "es", "pt", "ar", "hi", "id", "fr", "de", "it"].includes(base);
 }
 
-/** 日付の書き方：日本語・中国語（簡体字・繁体字）・粵語・台湾語は ISO、韓国語はピリオド、訳していない言語は DD/MM/YYYY */
+/** 日付の書き方：日本語・中国語（簡体字・繁体字）・粵語・台湾語・モンゴル語は ISO、韓国語はピリオド、訳していない言語は DD/MM/YYYY */
 export function dateStyleFor(obsidianLang: string): DateStyle {
   const base = obsidianLang.toLowerCase().split(/[-_]/)[0] ?? "";
-  if (["ja", "zh", "yue", "nan"].includes(base)) return "iso";
+  // モンゴル語は表示が英語になる（訳していない）が、日付は ISO
+  if (["ja", "zh", "yue", "nan", "mn"].includes(base)) return "iso";
   if (base === "ko") return "ko";
   return isLocalized(obsidianLang) ? "locale" : "dmy";
 }

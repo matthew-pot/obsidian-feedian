@@ -121,7 +121,9 @@ describe("date notation follows Obsidian's language", () => {
       const i = new I18n(lang);
       return timeAgo(old, i.locale, i.dateStyle);
     };
-    for (const lang of ["ja", "zh", "zh-TW", "zh-HK", "yue", "nan-TW"]) expect(at(lang)).toBe("2026-02-03");
+    for (const lang of ["ja", "zh", "zh-TW", "zh-HK", "yue", "nan-TW", "mn"]) expect(at(lang)).toBe("2026-02-03");
+    // モンゴル語は表示は英語のまま
+    expect(new I18n("mn").t("popup.translate")).toBe("Translate");
     expect(at("ko")).toBe("2026. 02. 03.");
     expect(new I18n("yue").t("popup.translate")).toBe(new I18n("zh-TW").t("popup.translate"));
   });
