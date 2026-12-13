@@ -15,7 +15,7 @@
         "business"
       ],
       "fulltext": "page",
-      "perDay": 11.5,
+      "perDay": 10.2,
       "status": "trial",
       "addedAt": "2026-12-13",
       "lastPublished": "2026-12-13",
@@ -34,7 +34,7 @@
         "technology"
       ],
       "fulltext": "page",
-      "perDay": 2.3,
+      "perDay": 2.9,
       "status": "trial",
       "addedAt": "2026-12-13",
       "lastPublished": "2026-12-13",
@@ -73,10 +73,10 @@
         "health"
       ],
       "fulltext": "page",
-      "perDay": 1.4,
+      "perDay": 1.2,
       "status": "trial",
       "addedAt": "2026-12-13",
-      "lastPublished": "2026-12-09",
+      "lastPublished": "2026-12-13",
       "failures": 0
     },
     {
@@ -131,10 +131,10 @@
         "travel"
       ],
       "fulltext": "page",
-      "perDay": 4.5,
+      "perDay": 3.8,
       "status": "trial",
       "addedAt": "2026-12-13",
-      "lastPublished": "2026-12-12",
+      "lastPublished": "2026-12-13",
       "failures": 0
     },
     {
@@ -153,7 +153,7 @@
       "perDay": 49,
       "status": "trial",
       "addedAt": "2026-12-13",
-      "lastPublished": "2026-12-12",
+      "lastPublished": "2026-12-13",
       "failures": 0
     },
     {
@@ -249,7 +249,7 @@
       "perDay": 9,
       "status": "trial",
       "addedAt": "2026-12-13",
-      "lastPublished": "2026-12-12",
+      "lastPublished": "2026-12-13",
       "failures": 0
     },
     {
@@ -268,7 +268,7 @@
       "perDay": 9,
       "status": "trial",
       "addedAt": "2026-12-13",
-      "lastPublished": "2026-12-12",
+      "lastPublished": "2026-12-13",
       "failures": 0
     },
     {
@@ -287,7 +287,7 @@
       "perDay": 9,
       "status": "trial",
       "addedAt": "2026-12-13",
-      "lastPublished": "2026-12-12",
+      "lastPublished": "2026-12-13",
       "failures": 0
     },
     {
@@ -344,7 +344,7 @@
       "perDay": 9,
       "status": "trial",
       "addedAt": "2026-12-13",
-      "lastPublished": "2026-12-12",
+      "lastPublished": "2026-12-13",
       "failures": 0
     },
     {
@@ -364,7 +364,7 @@
       "perDay": 0.3,
       "status": "trial",
       "addedAt": "2026-12-13",
-      "lastPublished": "2026-12-11",
+      "lastPublished": "2026-12-12",
       "failures": 0
     },
     {
@@ -437,7 +437,7 @@
         "science"
       ],
       "fulltext": "page",
-      "perDay": 1.5,
+      "perDay": 1.4,
       "status": "trial",
       "addedAt": "2026-12-13",
       "lastPublished": "2026-12-13",
@@ -475,10 +475,10 @@
         "fashion-beauty"
       ],
       "fulltext": "page",
-      "perDay": 35.5,
+      "perDay": 28.6,
       "status": "trial",
       "addedAt": "2026-12-13",
-      "lastPublished": "2026-12-12",
+      "lastPublished": "2026-12-13",
       "failures": 0
     },
     {
@@ -494,7 +494,7 @@
         "politics-society"
       ],
       "fulltext": "page",
-      "perDay": 67,
+      "perDay": 68,
       "status": "trial",
       "addedAt": "2026-12-13",
       "lastPublished": "2026-12-13",
@@ -532,10 +532,10 @@
         "football"
       ],
       "fulltext": "feed",
-      "perDay": 5.7,
+      "perDay": 5.4,
       "status": "trial",
       "addedAt": "2026-12-13",
-      "lastPublished": "2026-12-12",
+      "lastPublished": "2026-12-13",
       "failures": 0
     },
     {
@@ -590,7 +590,7 @@
         "fashion-beauty"
       ],
       "fulltext": "feed",
-      "perDay": 10.5,
+      "perDay": 10.4,
       "status": "trial",
       "addedAt": "2026-12-13",
       "lastPublished": "2026-12-13",
@@ -609,7 +609,7 @@
         "crypto"
       ],
       "fulltext": "page",
-      "perDay": 9.8,
+      "perDay": 9.5,
       "status": "trial",
       "addedAt": "2026-12-13",
       "lastPublished": "2026-12-13",
@@ -765,7 +765,7 @@
       "perDay": 0.2,
       "status": "trial",
       "addedAt": "2026-12-13",
-      "lastPublished": "2026-12-12",
+      "lastPublished": "2026-12-13",
       "failures": 0
     },
     {
@@ -1033,10 +1033,10 @@
         "video-games"
       ],
       "fulltext": "page",
-      "perDay": 17.5,
+      "perDay": 11.8,
       "status": "trial",
       "addedAt": "2026-12-13",
-      "lastPublished": "2026-12-12",
+      "lastPublished": "2026-12-13",
       "failures": 0
     },
     {
@@ -1147,10 +1147,10 @@
         "technology"
       ],
       "fulltext": "page",
-      "perDay": 33,
+      "perDay": 21.2,
       "status": "trial",
       "addedAt": "2026-12-13",
-      "lastPublished": "2026-12-12",
+      "lastPublished": "2026-12-13",
       "failures": 0
     },
     {
@@ -1167,7 +1167,7 @@
         "politics-society"
       ],
       "fulltext": "page",
-      "perDay": 23,
+      "perDay": 21,
       "status": "trial",
       "addedAt": "2026-12-13",
       "lastPublished": "2026-12-13",
@@ -1244,7 +1244,7 @@
         "science"
       ],
       "fulltext": "page",
-      "perDay": 9.7,
+      "perDay": 9.5,
       "status": "trial",
       "addedAt": "2026-12-13",
       "lastPublished": "2026-12-13",
@@ -1341,10 +1341,10 @@
         "health"
       ],
       "fulltext": "feed",
-      "perDay": 6.6,
+      "perDay": 5.1,
       "status": "trial",
       "addedAt": "2026-12-13",
-      "lastPublished": "2026-12-12",
+      "lastPublished": "2026-12-13",
       "failures": 0
     },
     {
@@ -1507,6 +1507,25 @@
       "failures": 0
     },
     {
+      "id": "androidpolice-com-feed",
+      "url": "https://www.androidpolice.com/feed/",
+      "title": "Android Police",
+      "siteUrl": "https://www.androidpolice.com",
+      "lang": "en",
+      "region": "",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "mobile"
+      ],
+      "fulltext": "page",
+      "perDay": 9,
+      "status": "trial",
+      "addedAt": "2026-12-13",
+      "lastPublished": "2026-12-13",
+      "failures": 0
+    },
+    {
       "id": "animenewsnetwork-com-news-rss-xml",
       "url": "https://www.animenewsnetwork.com/news/rss.xml",
       "title": "Anime News Network - News",
@@ -1519,7 +1538,7 @@
         "anime-manga"
       ],
       "fulltext": "page",
-      "perDay": 14.9,
+      "perDay": 14.8,
       "status": "trial",
       "addedAt": "2026-12-13",
       "lastPublished": "2026-12-13",
@@ -1620,7 +1639,7 @@
       "perDay": 0.3,
       "status": "trial",
       "addedAt": "2026-12-13",
-      "lastPublished": "2026-12-12",
+      "lastPublished": "2026-12-13",
       "failures": 0
     },
     {
@@ -1659,7 +1678,7 @@
         "world-news"
       ],
       "fulltext": "page",
-      "perDay": 13.9,
+      "perDay": 13.8,
       "status": "trial",
       "addedAt": "2026-12-13",
       "lastPublished": "2026-12-13",
@@ -1704,6 +1723,44 @@
       "status": "trial",
       "addedAt": "2026-12-13",
       "lastPublished": "2026-12-11",
+      "failures": 0
+    },
+    {
+      "id": "blog-jetbrains-com-kotlin-feed",
+      "url": "https://blog.jetbrains.com/kotlin/feed/",
+      "title": "Kotlin : A concise multiplatform language developed by JetBrains | The JetBrains Blog",
+      "siteUrl": "https://blog.jetbrains.com",
+      "lang": "en",
+      "region": "",
+      "kind": "article",
+      "nature": "official",
+      "tags": [
+        "programming-languages"
+      ],
+      "fulltext": "feed",
+      "perDay": 0.7,
+      "status": "trial",
+      "addedAt": "2026-12-13",
+      "lastPublished": "2026-12-10",
+      "failures": 0
+    },
+    {
+      "id": "blog-rust-lang-org-feed-xml",
+      "url": "https://blog.rust-lang.org/feed.xml",
+      "title": "Rust Blog",
+      "siteUrl": "https://blog.rust-lang.org/",
+      "lang": "en",
+      "region": "",
+      "kind": "article",
+      "nature": "official",
+      "tags": [
+        "programming-languages"
+      ],
+      "fulltext": "feed",
+      "perDay": 0.2,
+      "status": "trial",
+      "addedAt": "2026-12-13",
+      "lastPublished": "2026-11-27",
       "failures": 0
     },
     {
@@ -1903,6 +1960,44 @@
       "failures": 0
     },
     {
+      "id": "dailymaverick-co-za-dmrss",
+      "url": "https://www.dailymaverick.co.za/dmrss/",
+      "title": "Daily Maverick - Latest News",
+      "siteUrl": "https://www.dailymaverick.co.za",
+      "lang": "en",
+      "region": "ZA",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "politics-society"
+      ],
+      "fulltext": "page",
+      "perDay": 4.4,
+      "status": "trial",
+      "addedAt": "2026-12-13",
+      "lastPublished": "2026-12-13",
+      "failures": 0
+    },
+    {
+      "id": "devblogs-microsoft-com-typescript-feed",
+      "url": "https://devblogs.microsoft.com/typescript/feed/",
+      "title": "TypeScript",
+      "siteUrl": "https://devblogs.microsoft.com/typescript/",
+      "lang": "en",
+      "region": "",
+      "kind": "article",
+      "nature": "official",
+      "tags": [
+        "programming-languages"
+      ],
+      "fulltext": "feed",
+      "perDay": 0,
+      "status": "trial",
+      "addedAt": "2026-12-13",
+      "lastPublished": "2026-12-04",
+      "failures": 0
+    },
+    {
       "id": "dezeen-com-feed",
       "url": "https://www.dezeen.com/feed/",
       "title": "Dezeen",
@@ -1975,7 +2070,7 @@
         "cricket"
       ],
       "fulltext": "page",
-      "perDay": 12.9,
+      "perDay": 12.8,
       "status": "trial",
       "addedAt": "2026-12-13",
       "lastPublished": "2026-12-13",
@@ -1994,7 +2089,7 @@
         "politics-society"
       ],
       "fulltext": "feed",
-      "perDay": 23.7,
+      "perDay": 24,
       "status": "trial",
       "addedAt": "2026-12-13",
       "lastPublished": "2026-12-13",
@@ -2037,6 +2132,25 @@
       "status": "trial",
       "addedAt": "2026-12-13",
       "lastPublished": "2026-12-12",
+      "failures": 0
+    },
+    {
+      "id": "gsmarena-com-rss-news-reviews-php3",
+      "url": "https://www.gsmarena.com/rss-news-reviews.php3",
+      "title": "GSMArena.com - Latest articles",
+      "siteUrl": "https://www.gsmarena.com/",
+      "lang": "en",
+      "region": "",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "mobile"
+      ],
+      "fulltext": "page",
+      "perDay": 11.5,
+      "status": "trial",
+      "addedAt": "2026-12-13",
+      "lastPublished": "2026-12-13",
       "failures": 0
     },
     {
@@ -2122,7 +2236,7 @@
       "id": "independent-co-uk-life-style-rss",
       "url": "https://www.independent.co.uk/life-style/rss",
       "title": "The Independent Lifestyle",
-      "siteUrl": "https://www.independent.co.uk/life-style/rss",
+      "siteUrl": "https://www.the-independent.com/life-style/rss",
       "lang": "en",
       "region": "GB",
       "kind": "article",
@@ -2173,6 +2287,25 @@
       "status": "trial",
       "addedAt": "2026-12-13",
       "lastPublished": "2026-12-12",
+      "failures": 0
+    },
+    {
+      "id": "inquirer-net-fullfeed",
+      "url": "https://www.inquirer.net/fullfeed",
+      "title": "INQUIRER.net",
+      "siteUrl": "http://www.inquirer.net/",
+      "lang": "en",
+      "region": "PH",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "politics-society"
+      ],
+      "fulltext": "page",
+      "perDay": 19,
+      "status": "trial",
+      "addedAt": "2026-12-13",
+      "lastPublished": "2026-12-13",
       "failures": 0
     },
     {
@@ -2481,6 +2614,25 @@
       "failures": 0
     },
     {
+      "id": "premiumtimesng-com-feed",
+      "url": "https://www.premiumtimesng.com/feed",
+      "title": "Premium Times Nigeria",
+      "siteUrl": "https://premiumtimesng.com",
+      "lang": "en",
+      "region": "NG",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "politics-society"
+      ],
+      "fulltext": "page",
+      "perDay": 14,
+      "status": "trial",
+      "addedAt": "2026-12-13",
+      "lastPublished": "2026-12-13",
+      "failures": 0
+    },
+    {
       "id": "propublica-org-feeds-propublica-main",
       "url": "https://www.propublica.org/feeds/propublica/main",
       "title": "ProPublica",
@@ -2497,6 +2649,25 @@
       "status": "trial",
       "addedAt": "2026-12-13",
       "lastPublished": "2026-12-12",
+      "failures": 0
+    },
+    {
+      "id": "punchng-com-feed",
+      "url": "https://punchng.com/feed/",
+      "title": "Punch Newspapers - Latest News",
+      "siteUrl": "https://rss.punchng.com",
+      "lang": "en",
+      "region": "NG",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "politics-society"
+      ],
+      "fulltext": "page",
+      "perDay": 29,
+      "status": "trial",
+      "addedAt": "2026-12-13",
+      "lastPublished": "2026-12-13",
       "failures": 0
     },
     {
@@ -2533,10 +2704,68 @@
         "tv"
       ],
       "fulltext": "feed",
-      "perDay": 21.5,
+      "perDay": 26.6,
       "status": "trial",
       "addedAt": "2026-12-13",
       "lastPublished": "2026-12-13",
+      "failures": 0
+    },
+    {
+      "id": "rappler-com-feed",
+      "url": "https://www.rappler.com/feed/",
+      "title": "RAPPLER",
+      "siteUrl": "https://www.rappler.com/",
+      "lang": "en",
+      "region": "PH",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "politics-society"
+      ],
+      "fulltext": "feed",
+      "perDay": 9,
+      "status": "trial",
+      "addedAt": "2026-12-13",
+      "lastPublished": "2026-12-13",
+      "failures": 0
+    },
+    {
+      "id": "realpython-com-atom-xml",
+      "url": "https://realpython.com/atom.xml",
+      "title": "Real Python",
+      "siteUrl": "https://realpython.com/",
+      "lang": "en",
+      "region": "",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "programming-languages"
+      ],
+      "fulltext": "feed",
+      "perDay": 0.1,
+      "status": "trial",
+      "addedAt": "2026-12-13",
+      "lastPublished": "2026-12-12",
+      "failures": 0
+    },
+    {
+      "id": "rnz-co-nz-rss-political-xml",
+      "url": "https://www.rnz.co.nz/rss/political.xml",
+      "title": "RNZ Politics Headlines",
+      "siteUrl": "https://www.rnz.co.nz/news/political",
+      "lang": "en",
+      "region": "NZ",
+      "kind": "article",
+      "nature": "media",
+      "ownership": "public",
+      "tags": [
+        "domestic-politics"
+      ],
+      "fulltext": "page",
+      "perDay": 5.8,
+      "status": "trial",
+      "addedAt": "2026-12-13",
+      "lastPublished": "2026-12-12",
       "failures": 0
     },
     {
@@ -2633,7 +2862,7 @@
       "status": "trial",
       "addedAt": "2026-12-13",
       "lastPublished": "2026-12-09",
-      "failures": 1
+      "failures": 0
     },
     {
       "id": "simonwillison-net-atom-everything",
@@ -2773,6 +3002,25 @@
       "failures": 0
     },
     {
+      "id": "straitstimes-com-news-singapore-rss-xml",
+      "url": "https://www.straitstimes.com/news/singapore/rss.xml",
+      "title": "The Straits Times World News",
+      "siteUrl": "https://www.straitstimes.com/",
+      "lang": "en",
+      "region": "SG",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "politics-society"
+      ],
+      "fulltext": "page",
+      "perDay": 18.1,
+      "status": "trial",
+      "addedAt": "2026-12-13",
+      "lastPublished": "2026-12-13",
+      "failures": 0
+    },
+    {
       "id": "techcrunch-com-feed",
       "url": "https://techcrunch.com/feed/",
       "title": "TechCrunch",
@@ -2825,10 +3073,10 @@
         "entertainment"
       ],
       "fulltext": "page",
-      "status": "trial",
+      "status": "stopped",
       "addedAt": "2026-12-13",
       "lastPublished": "2026-12-12",
-      "failures": 2
+      "failures": 3
     },
     {
       "id": "theguardian-com-food-rss",
@@ -2843,10 +3091,11 @@
         "food-cooking"
       ],
       "fulltext": "page",
+      "perDay": 0,
       "status": "trial",
       "addedAt": "2026-12-13",
-      "lastPublished": "2026-12-12",
-      "failures": 2
+      "lastPublished": "2026-12-13",
+      "failures": 0
     },
     {
       "id": "theguardian-com-travel-rss",
@@ -2861,10 +3110,11 @@
         "travel"
       ],
       "fulltext": "page",
+      "perDay": 0,
       "status": "trial",
       "addedAt": "2026-12-13",
-      "lastPublished": "2026-12-12",
-      "failures": 2
+      "lastPublished": "2026-12-13",
+      "failures": 0
     },
     {
       "id": "thehindu-com-education-feeder-default-rss",
@@ -2957,6 +3207,25 @@
       ],
       "fulltext": "page",
       "perDay": 59,
+      "status": "trial",
+      "addedAt": "2026-12-13",
+      "lastPublished": "2026-12-13",
+      "failures": 0
+    },
+    {
+      "id": "thejournal-ie-feed",
+      "url": "https://www.thejournal.ie/feed/",
+      "title": "TheJournal.ie",
+      "siteUrl": "https://www.thejournal.ie/",
+      "lang": "en",
+      "region": "IE",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "politics-society"
+      ],
+      "fulltext": "page",
+      "perDay": 0,
       "status": "trial",
       "addedAt": "2026-12-13",
       "lastPublished": "2026-12-13",
@@ -3073,7 +3342,7 @@
         "video-games"
       ],
       "fulltext": "feed",
-      "perDay": 15,
+      "perDay": 14.5,
       "status": "trial",
       "addedAt": "2026-12-13",
       "lastPublished": "2026-12-13",
@@ -3131,7 +3400,7 @@
         "world-news"
       ],
       "fulltext": "page",
-      "perDay": 4.3,
+      "perDay": 4.2,
       "status": "trial",
       "addedAt": "2026-12-13",
       "lastPublished": "2026-12-13",
@@ -3230,7 +3499,7 @@
       "perDay": 9,
       "status": "trial",
       "addedAt": "2026-12-13",
-      "lastPublished": "2026-12-12",
+      "lastPublished": "2026-12-13",
       "failures": 0
     },
     {
@@ -3405,6 +3674,25 @@
       "status": "trial",
       "addedAt": "2026-12-13",
       "lastPublished": "2026-12-12",
+      "failures": 0
+    },
+    {
+      "id": "elcomercio-pe-arc-outboundfeeds-rss-category-politica",
+      "url": "https://elcomercio.pe/arc/outboundfeeds/rss/category/politica/?outputType=xml",
+      "title": "El Comercio",
+      "siteUrl": "https://elcomercio.pe",
+      "lang": "es",
+      "region": "PE",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "domestic-politics"
+      ],
+      "fulltext": "feed",
+      "perDay": 13.6,
+      "status": "trial",
+      "addedAt": "2026-12-13",
+      "lastPublished": "2026-12-13",
       "failures": 0
     },
     {
@@ -3791,6 +4079,25 @@
       "failures": 0
     },
     {
+      "id": "infobae-com-arc-outboundfeeds-rss-category-politica",
+      "url": "https://www.infobae.com/arc/outboundfeeds/rss/category/politica/?outputType=xml",
+      "title": "Infobae.com",
+      "siteUrl": "https://www.infobae.com",
+      "lang": "es",
+      "region": "AR",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "domestic-politics"
+      ],
+      "fulltext": "feed",
+      "perDay": 28.5,
+      "status": "trial",
+      "addedAt": "2026-12-13",
+      "lastPublished": "2026-12-13",
+      "failures": 0
+    },
+    {
       "id": "jornada-com-mx-rss-edicion-xml",
       "url": "https://www.jornada.com.mx/rss/edicion.xml",
       "title": "La Jornada",
@@ -3822,7 +4129,7 @@
         "politics-society"
       ],
       "fulltext": "feed",
-      "perDay": 87,
+      "perDay": 86,
       "status": "trial",
       "addedAt": "2026-12-13",
       "lastPublished": "2026-12-13",
@@ -4114,7 +4421,7 @@
       "perDay": 29,
       "status": "trial",
       "addedAt": "2026-12-13",
-      "lastPublished": "2026-12-12",
+      "lastPublished": "2026-12-13",
       "failures": 0
     },
     {
@@ -4284,7 +4591,7 @@
         "film"
       ],
       "fulltext": "page",
-      "perDay": 15.9,
+      "perDay": 16,
       "status": "trial",
       "addedAt": "2026-12-13",
       "lastPublished": "2026-12-13",
@@ -4362,7 +4669,7 @@
         "science"
       ],
       "fulltext": "page",
-      "perDay": 18.1,
+      "perDay": 17.6,
       "status": "trial",
       "addedAt": "2026-12-13",
       "lastPublished": "2026-12-13",
@@ -4534,7 +4841,7 @@
         "politics-society"
       ],
       "fulltext": "page",
-      "perDay": 18,
+      "perDay": 17,
       "status": "trial",
       "addedAt": "2026-12-13",
       "lastPublished": "2026-12-13",
@@ -4591,7 +4898,7 @@
         "politics-society"
       ],
       "fulltext": "page",
-      "perDay": 14.6,
+      "perDay": 14,
       "status": "trial",
       "addedAt": "2026-12-13",
       "lastPublished": "2026-12-13",
@@ -4804,7 +5111,7 @@
       "perDay": 1.4,
       "status": "trial",
       "addedAt": "2026-12-13",
-      "lastPublished": "2026-12-12",
+      "lastPublished": "2026-12-13",
       "failures": 0
     },
     {
@@ -4935,7 +5242,7 @@
         "entertainment"
       ],
       "fulltext": "page",
-      "perDay": 17.9,
+      "perDay": 17.6,
       "status": "trial",
       "addedAt": "2026-12-13",
       "lastPublished": "2026-12-13",
@@ -4974,7 +5281,7 @@
         "lifestyle"
       ],
       "fulltext": "page",
-      "perDay": 11.4,
+      "perDay": 11.2,
       "status": "trial",
       "addedAt": "2026-12-13",
       "lastPublished": "2026-12-13",
@@ -5012,7 +5319,7 @@
         "technology"
       ],
       "fulltext": "page",
-      "perDay": 11.4,
+      "perDay": 11.3,
       "status": "trial",
       "addedAt": "2026-12-13",
       "lastPublished": "2026-12-13",
@@ -5089,10 +5396,10 @@
         "business"
       ],
       "fulltext": "feed",
-      "perDay": 7.5,
+      "perDay": 6.9,
       "status": "trial",
       "addedAt": "2026-12-13",
-      "lastPublished": "2026-12-12",
+      "lastPublished": "2026-12-13",
       "failures": 0
     },
     {
@@ -5127,7 +5434,7 @@
         "politics-society"
       ],
       "fulltext": "feed",
-      "perDay": 20.4,
+      "perDay": 20.8,
       "status": "trial",
       "addedAt": "2026-12-13",
       "lastPublished": "2026-12-13",
@@ -5146,7 +5453,7 @@
         "film"
       ],
       "fulltext": "feed",
-      "perDay": 11.3,
+      "perDay": 13,
       "status": "trial",
       "addedAt": "2026-12-13",
       "lastPublished": "2026-12-13",
@@ -5223,7 +5530,7 @@
         "technology"
       ],
       "fulltext": "page",
-      "perDay": 17.4,
+      "perDay": 17.3,
       "status": "trial",
       "addedAt": "2026-12-13",
       "lastPublished": "2026-12-13",
@@ -5242,7 +5549,7 @@
         "lifestyle"
       ],
       "fulltext": "page",
-      "perDay": 65.2,
+      "perDay": 64.6,
       "status": "trial",
       "addedAt": "2026-12-13",
       "lastPublished": "2026-12-13",
@@ -5359,7 +5666,7 @@
         "business"
       ],
       "fulltext": "page",
-      "perDay": 56.7,
+      "perDay": 55.6,
       "status": "trial",
       "addedAt": "2026-12-13",
       "lastPublished": "2026-12-13",
@@ -5378,7 +5685,7 @@
         "politics-society"
       ],
       "fulltext": "page",
-      "perDay": 54,
+      "perDay": 53.2,
       "status": "trial",
       "addedAt": "2026-12-13",
       "lastPublished": "2026-12-13",
@@ -5397,7 +5704,7 @@
         "sports"
       ],
       "fulltext": "page",
-      "perDay": 50.6,
+      "perDay": 50.5,
       "status": "trial",
       "addedAt": "2026-12-13",
       "lastPublished": "2026-12-13",
@@ -5416,7 +5723,7 @@
         "technology"
       ],
       "fulltext": "page",
-      "perDay": 10.8,
+      "perDay": 10.7,
       "status": "trial",
       "addedAt": "2026-12-13",
       "lastPublished": "2026-12-13",
@@ -5458,7 +5765,7 @@
       "status": "trial",
       "addedAt": "2026-12-13",
       "lastPublished": "2026-12-13",
-      "failures": 0
+      "failures": 1
     },
     {
       "id": "food-detik-com-rss",
@@ -5515,7 +5822,7 @@
       "status": "trial",
       "addedAt": "2026-12-13",
       "lastPublished": "2026-12-13",
-      "failures": 0
+      "failures": 1
     },
     {
       "id": "hostinger-co-id-tutorial-feed",
@@ -5625,7 +5932,7 @@
         "entertainment"
       ],
       "fulltext": "page",
-      "perDay": 22,
+      "perDay": 20,
       "status": "trial",
       "addedAt": "2026-12-13",
       "lastPublished": "2026-12-13",
@@ -5796,7 +6103,7 @@
         "politics-society"
       ],
       "fulltext": "page",
-      "perDay": 10,
+      "perDay": 9.7,
       "status": "trial",
       "addedAt": "2026-12-13",
       "lastPublished": "2026-12-13",
@@ -5818,7 +6125,7 @@
       "perDay": 9,
       "status": "trial",
       "addedAt": "2026-12-13",
-      "lastPublished": "2026-12-12",
+      "lastPublished": "2026-12-13",
       "failures": 0
     },
     {
@@ -5875,7 +6182,7 @@
       "perDay": 29,
       "status": "trial",
       "addedAt": "2026-12-13",
-      "lastPublished": "2026-12-12",
+      "lastPublished": "2026-12-13",
       "failures": 0
     },
     {
@@ -5891,10 +6198,10 @@
         "home"
       ],
       "fulltext": "feed",
-      "perDay": 7.7,
+      "perDay": 4.8,
       "status": "trial",
       "addedAt": "2026-12-13",
-      "lastPublished": "2026-12-12",
+      "lastPublished": "2026-12-13",
       "failures": 0
     },
     {
@@ -5967,7 +6274,7 @@
         "video-games"
       ],
       "fulltext": "page",
-      "perDay": 39.2,
+      "perDay": 37.6,
       "status": "trial",
       "addedAt": "2026-12-13",
       "lastPublished": "2026-12-13",
@@ -6177,10 +6484,10 @@
         "personal-finance"
       ],
       "fulltext": "feed",
-      "perDay": 34.2,
+      "perDay": 28.5,
       "status": "trial",
       "addedAt": "2026-12-13",
-      "lastPublished": "2026-12-12",
+      "lastPublished": "2026-12-13",
       "failures": 0
     },
     {
@@ -6197,10 +6504,10 @@
         "tv"
       ],
       "fulltext": "page",
-      "perDay": 13.4,
+      "perDay": 11,
       "status": "trial",
       "addedAt": "2026-12-13",
-      "lastPublished": "2026-12-12",
+      "lastPublished": "2026-12-13",
       "failures": 0
     },
     {
@@ -6255,7 +6562,7 @@
         "technology"
       ],
       "fulltext": "page",
-      "perDay": 10.5,
+      "perDay": 10.2,
       "status": "trial",
       "addedAt": "2026-12-13",
       "lastPublished": "2026-12-13",
@@ -6389,7 +6696,7 @@
         "politics-society"
       ],
       "fulltext": "page",
-      "perDay": 26.8,
+      "perDay": 26.6,
       "status": "trial",
       "addedAt": "2026-12-13",
       "lastPublished": "2026-12-13",
@@ -6408,10 +6715,10 @@
         "travel"
       ],
       "fulltext": "feed",
-      "perDay": 10.5,
+      "perDay": 9.9,
       "status": "trial",
       "addedAt": "2026-12-13",
-      "lastPublished": "2026-12-12",
+      "lastPublished": "2026-12-13",
       "failures": 0
     },
     {
@@ -6430,7 +6737,7 @@
       "perDay": 19,
       "status": "trial",
       "addedAt": "2026-12-13",
-      "lastPublished": "2026-12-12",
+      "lastPublished": "2026-12-13",
       "failures": 0
     },
     {
@@ -6541,7 +6848,7 @@
         "anime-manga"
       ],
       "fulltext": "page",
-      "perDay": 26.1,
+      "perDay": 25.7,
       "status": "trial",
       "addedAt": "2026-12-13",
       "lastPublished": "2026-12-13",
@@ -6560,7 +6867,7 @@
         "politics-society"
       ],
       "fulltext": "page",
-      "perDay": 12.3,
+      "perDay": 12.1,
       "status": "trial",
       "addedAt": "2026-12-13",
       "lastPublished": "2026-12-13",
@@ -6579,7 +6886,7 @@
         "video-games"
       ],
       "fulltext": "page",
-      "perDay": 27.7,
+      "perDay": 26.9,
       "status": "trial",
       "addedAt": "2026-12-13",
       "lastPublished": "2026-12-13",
@@ -6713,7 +7020,7 @@
         "football"
       ],
       "fulltext": "page",
-      "perDay": 25.8,
+      "perDay": 24.3,
       "status": "trial",
       "addedAt": "2026-12-13",
       "lastPublished": "2026-12-13",
@@ -6751,7 +7058,7 @@
         "video-games"
       ],
       "fulltext": "page",
-      "perDay": 26,
+      "perDay": 25.6,
       "status": "trial",
       "addedAt": "2026-12-13",
       "lastPublished": "2026-12-13",
@@ -6847,7 +7154,7 @@
         "productivity"
       ],
       "fulltext": "page",
-      "perDay": 16.3,
+      "perDay": 15.5,
       "status": "trial",
       "addedAt": "2026-12-13",
       "lastPublished": "2026-12-13",
@@ -7020,7 +7327,7 @@
         "home"
       ],
       "fulltext": "feed",
-      "perDay": 19,
+      "perDay": 17.9,
       "status": "trial",
       "addedAt": "2026-12-13",
       "lastPublished": "2026-12-13",
@@ -7116,10 +7423,11 @@
         "space-astronomy"
       ],
       "fulltext": "feed",
+      "perDay": 3.9,
       "status": "trial",
       "addedAt": "2026-12-13",
-      "lastPublished": "2026-12-12",
-      "failures": 2
+      "lastPublished": "2026-12-13",
+      "failures": 0
     },
     {
       "id": "sustainablejapan-jp-feed",
@@ -7392,7 +7700,7 @@
         "ai-data"
       ],
       "fulltext": "page",
-      "perDay": 25.8,
+      "perDay": 23.6,
       "status": "trial",
       "addedAt": "2026-12-13",
       "lastPublished": "2026-12-13",
@@ -7411,7 +7719,7 @@
         "ai-data"
       ],
       "fulltext": "page",
-      "perDay": 12.1,
+      "perDay": 11.7,
       "status": "trial",
       "addedAt": "2026-12-13",
       "lastPublished": "2026-12-13",
@@ -7469,7 +7777,7 @@
         "technology"
       ],
       "fulltext": "page",
-      "perDay": 25.1,
+      "perDay": 24.6,
       "status": "trial",
       "addedAt": "2026-12-13",
       "lastPublished": "2026-12-13",
@@ -7526,7 +7834,7 @@
         "culture-humanities"
       ],
       "fulltext": "feed",
-      "perDay": 30.2,
+      "perDay": 30,
       "status": "trial",
       "addedAt": "2026-12-13",
       "lastPublished": "2026-12-13",
@@ -7568,7 +7876,7 @@
       "perDay": 13.7,
       "status": "trial",
       "addedAt": "2026-12-13",
-      "lastPublished": "2026-12-12",
+      "lastPublished": "2026-12-13",
       "failures": 0
     },
     {
@@ -7584,10 +7892,10 @@
         "energy"
       ],
       "fulltext": "page",
-      "perDay": 30.1,
+      "perDay": 23.2,
       "status": "trial",
       "addedAt": "2026-12-13",
-      "lastPublished": "2026-12-12",
+      "lastPublished": "2026-12-13",
       "failures": 0
     },
     {
@@ -7641,7 +7949,7 @@
         "business"
       ],
       "fulltext": "page",
-      "perDay": 26.4,
+      "perDay": 25.9,
       "status": "trial",
       "addedAt": "2026-12-13",
       "lastPublished": "2026-12-13",
@@ -7756,7 +8064,7 @@
         "football"
       ],
       "fulltext": "page",
-      "perDay": 45.1,
+      "perDay": 44.9,
       "status": "trial",
       "addedAt": "2026-12-13",
       "lastPublished": "2026-12-13",
@@ -7854,7 +8162,7 @@
       "perDay": 2.9,
       "status": "trial",
       "addedAt": "2026-12-13",
-      "lastPublished": "2026-12-12",
+      "lastPublished": "2026-12-13",
       "failures": 0
     },
     {
@@ -7946,7 +8254,7 @@
         "culture-humanities"
       ],
       "fulltext": "page",
-      "perDay": 59,
+      "perDay": 57.4,
       "status": "trial",
       "addedAt": "2026-12-13",
       "lastPublished": "2026-12-13",
@@ -7965,7 +8273,7 @@
         "business"
       ],
       "fulltext": "page",
-      "perDay": 60.2,
+      "perDay": 58.8,
       "status": "trial",
       "addedAt": "2026-12-13",
       "lastPublished": "2026-12-13",
@@ -7984,7 +8292,7 @@
         "entertainment"
       ],
       "fulltext": "page",
-      "perDay": 21.5,
+      "perDay": 20.8,
       "status": "trial",
       "addedAt": "2026-12-13",
       "lastPublished": "2026-12-13",
@@ -8003,7 +8311,7 @@
         "health"
       ],
       "fulltext": "page",
-      "perDay": 29.5,
+      "perDay": 28.5,
       "status": "trial",
       "addedAt": "2026-12-13",
       "lastPublished": "2026-12-13",
@@ -8041,7 +8349,7 @@
         "sports"
       ],
       "fulltext": "page",
-      "perDay": 58.6,
+      "perDay": 58.3,
       "status": "trial",
       "addedAt": "2026-12-13",
       "lastPublished": "2026-12-13",
@@ -8444,10 +8752,10 @@
         "crypto"
       ],
       "fulltext": "feed",
-      "perDay": 7.9,
+      "perDay": 6,
       "status": "trial",
       "addedAt": "2026-12-13",
-      "lastPublished": "2026-12-12",
+      "lastPublished": "2026-12-13",
       "failures": 0
     },
     {
@@ -8771,7 +9079,7 @@
         "software-dev"
       ],
       "fulltext": "feed",
-      "perDay": 27.6,
+      "perDay": 29,
       "status": "trial",
       "addedAt": "2026-12-13",
       "lastPublished": "2026-12-13",
@@ -8947,7 +9255,7 @@
         "culture-humanities"
       ],
       "fulltext": "page",
-      "perDay": 18.4,
+      "perDay": 17.5,
       "status": "trial",
       "addedAt": "2026-12-13",
       "lastPublished": "2026-12-13",
@@ -9068,7 +9376,7 @@
         "sports"
       ],
       "fulltext": "page",
-      "perDay": 14.6,
+      "perDay": 14.7,
       "status": "trial",
       "addedAt": "2026-12-13",
       "lastPublished": "2026-12-13",
@@ -9165,7 +9473,7 @@
         "devops-cloud"
       ],
       "fulltext": "page",
-      "perDay": 8.9,
+      "perDay": 8.8,
       "status": "trial",
       "addedAt": "2026-12-13",
       "lastPublished": "2026-12-13",
@@ -9341,7 +9649,7 @@
         "video-games"
       ],
       "fulltext": "feed",
-      "perDay": 23.2,
+      "perDay": 22.9,
       "status": "trial",
       "addedAt": "2026-12-13",
       "lastPublished": "2026-12-13",
@@ -9519,7 +9827,7 @@
         "politics-society"
       ],
       "fulltext": "page",
-      "perDay": 18.2,
+      "perDay": 16.9,
       "status": "trial",
       "addedAt": "2026-12-13",
       "lastPublished": "2026-12-13",
@@ -9539,7 +9847,7 @@
         "sports"
       ],
       "fulltext": "page",
-      "perDay": 10.7,
+      "perDay": 11,
       "status": "trial",
       "addedAt": "2026-12-13",
       "lastPublished": "2026-12-13",
@@ -9559,7 +9867,7 @@
         "entertainment"
       ],
       "fulltext": "page",
-      "perDay": 4,
+      "perDay": 3.8,
       "status": "trial",
       "addedAt": "2026-12-13",
       "lastPublished": "2026-12-13",
@@ -9702,6 +10010,25 @@
       "failures": 0
     },
     {
+      "id": "makerpro-cc-feed",
+      "url": "https://makerpro.cc/feed/",
+      "title": "MakerPRO",
+      "siteUrl": "https://makerpro.cc",
+      "lang": "zh-Hant",
+      "region": "TW",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "diy-electronics"
+      ],
+      "fulltext": "feed",
+      "perDay": 2.8,
+      "status": "trial",
+      "addedAt": "2026-12-13",
+      "lastPublished": "2026-12-11",
+      "failures": 0
+    },
+    {
       "id": "mobile01-com-rss-news-xml",
       "url": "https://www.mobile01.com/rss/news.xml",
       "title": "Mobile01 本站新聞",
@@ -9810,7 +10137,7 @@
         "ai-data"
       ],
       "fulltext": "page",
-      "perDay": 19.9,
+      "perDay": 18,
       "status": "trial",
       "addedAt": "2026-12-13",
       "lastPublished": "2026-12-13",
@@ -9829,7 +10156,7 @@
         "technology"
       ],
       "fulltext": "page",
-      "perDay": 21.4,
+      "perDay": 24,
       "status": "trial",
       "addedAt": "2026-12-13",
       "lastPublished": "2026-12-13",

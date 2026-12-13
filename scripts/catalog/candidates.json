@@ -5272,5 +5272,176 @@
     "tags": [
       "design-art"
     ]
+  },
+  {
+    "url": "https://www.thejournal.ie/feed/",
+    "lang": "en",
+    "region": "IE",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "politics-society"
+    ]
+  },
+  {
+    "url": "https://www.rnz.co.nz/rss/political.xml",
+    "lang": "en",
+    "region": "NZ",
+    "kind": "article",
+    "nature": "media",
+    "ownership": "public",
+    "tags": [
+      "domestic-politics"
+    ]
+  },
+  {
+    "url": "https://www.straitstimes.com/news/singapore/rss.xml",
+    "lang": "en",
+    "region": "SG",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "politics-society"
+    ]
+  },
+  {
+    "url": "https://www.dailymaverick.co.za/dmrss/",
+    "lang": "en",
+    "region": "ZA",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "politics-society"
+    ]
+  },
+  {
+    "url": "https://www.premiumtimesng.com/feed",
+    "lang": "en",
+    "region": "NG",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "politics-society"
+    ]
+  },
+  {
+    "url": "https://punchng.com/feed/",
+    "lang": "en",
+    "region": "NG",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "politics-society"
+    ]
+  },
+  {
+    "url": "https://www.rappler.com/feed/",
+    "lang": "en",
+    "region": "PH",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "politics-society"
+    ]
+  },
+  {
+    "url": "https://www.inquirer.net/fullfeed",
+    "lang": "en",
+    "region": "PH",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "politics-society"
+    ]
+  },
+  {
+    "url": "https://elcomercio.pe/arc/outboundfeeds/rss/category/politica/?outputType=xml",
+    "lang": "es",
+    "region": "PE",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "domestic-politics"
+    ]
+  },
+  {
+    "url": "https://www.infobae.com/arc/outboundfeeds/rss/category/politica/?outputType=xml",
+    "lang": "es",
+    "region": "AR",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "domestic-politics"
+    ]
+  },
+  {
+    "url": "https://makerpro.cc/feed/",
+    "lang": "zh-Hant",
+    "region": "TW",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "diy-electronics"
+    ]
+  },
+  {
+    "url": "https://www.gsmarena.com/rss-news-reviews.php3",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "mobile"
+    ]
+  },
+  {
+    "url": "https://www.androidpolice.com/feed/",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "mobile"
+    ]
+  },
+  {
+    "url": "https://blog.rust-lang.org/feed.xml",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "official",
+    "tags": [
+      "programming-languages"
+    ]
+  },
+  {
+    "url": "https://devblogs.microsoft.com/typescript/feed/",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "official",
+    "tags": [
+      "programming-languages"
+    ]
+  },
+  {
+    "url": "https://blog.jetbrains.com/kotlin/feed/",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "official",
+    "tags": [
+      "programming-languages"
+    ]
+  },
+  {
+    "url": "https://realpython.com/atom.xml",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "programming-languages"
+    ]
   }
 ]
