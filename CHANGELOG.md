@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.2.0 — 2026-12-13
 
 - **Interface in 13 languages.** Korean, Chinese (Simplified and Traditional), Spanish, Portuguese, Arabic, Hindi, Indonesian, French, German and Italian join English and Japanese. Topic names in the catalog are translated too.
 - **Countries and regions.** Choose your country and any others you follow, from the globe button at the top of the reader; Feedian asks the first time you open it. Feeds that no longer match your languages and countries are unsubscribed. Politics, sports, business and local news from those countries come first when Feedian subscribes from the catalog.

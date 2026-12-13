@@ -1,5 +1,5 @@
 # 毎月：Claude がカタログの手薄な言語 × 分野を調べ、フィードを追加する（scripts/catalog/REVIEW.md の手順）
-# 必要なシークレット：ANTHROPIC_API_KEY
+# 必要なシークレット：ANTHROPIC_API_KEY（API キー）か CLAUDE_CODE_OAUTH_TOKEN（Claude のプランのトークン。`claude setup-token` で作る）のどちらか
 name: catalog-review
 
 on:
@@ -16,7 +16,7 @@ jobs:
     timeout-minutes: 60
     # シークレットが未設定のあいだは、何もせずに終える（毎月失敗の通知が出ないように）
     env:
-      HAS_KEY: ${{ secrets.ANTHROPIC_API_KEY != '' }}
+      HAS_KEY: ${{ secrets.ANTHROPIC_API_KEY != '' || secrets.CLAUDE_CODE_OAUTH_TOKEN != '' }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -26,6 +26,7 @@ jobs:
         if: env.HAS_KEY == 'true'
         with:
           anthropic_api_key: ${{ secrets.ANTHROPIC_API_KEY }}
+          claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
           prompt: |
             Follow scripts/catalog/REVIEW.md to review the Feedian feed catalog in this repository.
             Only edit scripts/catalog/candidates.json, src/catalog/vocab.ts and src/catalog/sub-labels.ts,
