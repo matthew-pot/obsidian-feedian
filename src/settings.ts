@@ -70,19 +70,34 @@ export function defaultSettings(contentLang: string): FeedianSettings {
   };
 }
 
+/** 目立たせ方。Obsidian の抑えた配色に合わせ、アクセントの色をごく薄く使う（styles.css） */
+const EMPHASIS = {
+  /** 背景をいちばん目立つ色に */
+  strong: "feedian-settings-strong",
+  /** 背景をその次に目立つ色に */
+  soft: "feedian-settings-soft",
+  /** 名前の文字をアクセントの色に */
+  text: "feedian-settings-text",
+} as const;
+
 interface Row {
   name: string;
   desc?: string;
+  /** 行に付けるクラス（EMPHASIS） */
+  cls?: string;
   build: (setting: Setting) => unknown;
 }
 interface Group {
   heading: string;
+  /** グループに付けるクラス（EMPHASIS） */
+  cls?: string;
   rows: Row[];
 }
 
 function apply(setting: Setting, row: Row): void {
   setting.setName(row.name);
   if (row.desc) setting.setDesc(row.desc);
+  if (row.cls) setting.settingEl.addClass(row.cls);
   row.build(setting);
 }
 
@@ -99,6 +114,7 @@ export class FeedianSettingTab extends PluginSettingTab {
     return this.groups().map((g) => ({
       type: "group" as const,
       heading: g.heading,
+      cls: g.cls,
       items: g.rows.map((row) => ({ name: row.name, desc: row.desc, render: (setting: Setting) => apply(setting, row) })),
     }));
   }
@@ -108,8 +124,10 @@ export class FeedianSettingTab extends PluginSettingTab {
     const { containerEl } = this;
     containerEl.empty();
     for (const g of this.groups()) {
-      new Setting(containerEl).setName(g.heading).setHeading();
-      for (const row of g.rows) apply(new Setting(containerEl), row);
+      // クラスのあるグループは見出しと行を1つの枠に入れ、枠に背景を付ける
+      const el = g.cls ? containerEl.createDiv({ cls: ["feedian-settings-box", g.cls] }) : containerEl;
+      new Setting(el).setName(g.heading).setHeading();
+      for (const row of g.rows) apply(new Setting(el), row);
     }
   }
 
@@ -272,7 +290,7 @@ export class FeedianSettingTab extends PluginSettingTab {
           desc: t("settings.folderDesc"),
           build: (st) => st.addText((tx) => tx.setValue(s.folder).onChange((v) => ((s.folder = v.trim() || "Feedian"), save()))),
         },
-        { name: t("settings.max"), desc: t("settings.maxDesc"), build: num(() => s.maxArticles, (n) => (s.maxArticles = n), 50) },
+        { name: t("settings.max"), desc: t("settings.maxDesc"), cls: EMPHASIS.text, build: num(() => s.maxArticles, (n) => (s.maxArticles = n), 50) },
         { name: t("settings.refresh"), build: num(() => s.refreshMinutes, (n) => (s.refreshMinutes = n), 5) },
         {
           name: t("settings.columns"),
@@ -458,6 +476,7 @@ export class FeedianSettingTab extends PluginSettingTab {
         {
           name: t("settings.provider"),
           desc: t("settings.providerDesc"),
+          cls: EMPHASIS.soft,
           build: (st) =>
             st.addDropdown((d) =>
               d
@@ -642,8 +661,9 @@ export class FeedianSettingTab extends PluginSettingTab {
       ],
     };
 
+    // 購読のエクスポートとインポート：購読中のフィードの一覧とは別のグループにする
     const io: Row = {
-      name: t("io.name"),
+      name: "JSON · CSV · OPML",
       desc: t("io.desc"),
       build: (st: Setting) =>
         st
@@ -657,9 +677,11 @@ export class FeedianSettingTab extends PluginSettingTab {
             st.settingEl.createDiv({ cls: "setting-item-description feedian-io-note", text: t("io.note") });
           }),
     };
+    const ioGroup: Group = { heading: t("io.name"), cls: EMPHASIS.strong, rows: [io] };
     const subs: Group = {
       heading: t("settings.subscriptions"),
-      rows: [io, ...[...s.subscriptions]
+      cls: EMPHASIS.strong,
+      rows: [...s.subscriptions]
         .sort((a, b) => a.title.localeCompare(b.title))
         .map((sub) => ({
           name: sub.title || sub.url,
@@ -674,7 +696,7 @@ export class FeedianSettingTab extends PluginSettingTab {
                   this.redraw();
                 }),
             ),
-        }))],
+        })),
     };
 
     // X：利用者自身の API の鍵で、ホームのタイムライン・リスト・アカウントを購読する
@@ -695,6 +717,7 @@ export class FeedianSettingTab extends PluginSettingTab {
     });
     const x: Group = {
       heading: t("settings.x"),
+      cls: EMPHASIS.soft,
       rows: [
         { name: t("settings.xKeys"), desc: t("settings.xKeysDesc"), build: () => undefined },
         secret(t("settings.xApiKey"), () => xs.apiKey, (v) => (xs.apiKey = v)),
@@ -719,7 +742,7 @@ export class FeedianSettingTab extends PluginSettingTab {
       ],
     };
 
-    return [reading, { heading: t("settings.catalog"), rows: catalogRows }, translation, x, subs];
+    return [reading, { heading: t("settings.catalog"), rows: catalogRows }, translation, x, ioGroup, subs];
   }
 }
 

@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.16.0 — 2026-12-14
+
+- **Export and import subscriptions** is now its own section in Settings, just above **Subscriptions**, instead of the first row inside it.
+- Key parts of Settings stand out a little, with a faint tint of the accent color that keeps to Obsidian's quiet look: **Export and import subscriptions** and **Subscriptions** most, **X** and **Translation service** a step less, and **Maximum number of articles** in accent-colored text. So that they do not rely on color alone, the two levels also differ in the line on their leading edge (thick and thin), and the article maximum is in bold.
+- Japanese: the export and import wording (section, buttons, commands and notices) now uses エクスポート and インポート.
+
 ## 0.15.1 — 2026-12-14
 
 - The export and import row in Settings → **Subscriptions** no longer stretches tall and narrow: the description, the buttons and the note now sit one under another, with the note below the buttons.

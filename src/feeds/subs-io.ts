@@ -1,4 +1,4 @@
-// 購読の書き出しと読み込み（JSON・CSV・OPML）。Obsidian に依存しない（OPML を読むのに DOMParser を使う）。
+// 購読のエクスポートとインポート（JSON・CSV・OPML）。Obsidian に依存しない（OPML を読むのに DOMParser を使う）。
 //
 // 書き出すのは、購読を別の Vault や別のリーダーへ移すのに要るものだけ（URL・題名・サイト・言語・種類・列・全文の扱い）。
 // 取得の状態（ETag・最後のエラーなど）と内部の id は書き出さない。

@@ -1284,7 +1284,7 @@
   text-overflow: ellipsis;
 }
 
-/* 設定：購読の書き出しと読み込み。説明、ボタン、注意書きの順に縦に並べる */
+/* 設定：購読のエクスポートとインポート。説明、ボタン、注意書きの順に縦に並べる */
 .feedian-io-setting {
   flex-wrap: wrap;
 }
@@ -1302,4 +1302,44 @@
 .feedian-io-note {
   flex: 1 1 100%;
   margin-top: var(--size-4-2);
+}
+
+/* 設定の目立たせ方。Obsidian の抑えた配色に合わせ、アクセントの色をごく薄く重ねる。
+   strong（購読のエクスポートとインポート・購読中のフィード）> soft（X・翻訳サービス）。text は名前の文字だけ。
+   色覚の多様性に配慮し、色合いだけに頼らない：濃さ（明るさ）の差に加え、左の線の太さ（3px と 1px）と
+   太字でも見分けられるようにする。線は行の書字方向の始まりの側（アラビア語では右）に付く */
+.feedian-settings-strong {
+  --feedian-settings-tint: color-mix(in srgb, var(--interactive-accent) 11%, transparent);
+  --feedian-settings-bar: 3px solid var(--interactive-accent);
+}
+.feedian-settings-soft {
+  --feedian-settings-tint: color-mix(in srgb, var(--interactive-accent) 5%, transparent);
+  --feedian-settings-bar: 1px solid color-mix(in srgb, var(--interactive-accent) 60%, transparent);
+}
+/* Obsidian 1.13 以降：グループの行の枠に背景と線を付ける */
+.setting-group.feedian-settings-strong > .setting-items,
+.setting-group.feedian-settings-soft > .setting-items {
+  background-color: var(--feedian-settings-tint);
+  border-inline-start: var(--feedian-settings-bar);
+}
+/* それより前：見出しと行を入れた枠に背景と線を付ける */
+.feedian-settings-box {
+  background-color: var(--feedian-settings-tint);
+  border-inline-start: var(--feedian-settings-bar);
+  border-radius: var(--radius-m);
+  padding: 0 var(--size-4-3);
+  margin-bottom: var(--size-4-4);
+}
+/* 1つの行（翻訳サービス）。Obsidian のグループの行の規則より強くする */
+.setting-items > .setting-item.feedian-settings-soft,
+.vertical-tab-content .setting-item.feedian-settings-soft {
+  background-color: var(--feedian-settings-tint);
+  border-inline-start: var(--feedian-settings-bar);
+  border-radius: var(--radius-s);
+  padding-inline: var(--size-4-3);
+}
+/* 記事の上限：色に加えて太字にする（色が見分けにくくても目に留まる） */
+.feedian-settings-text .setting-item-name {
+  color: var(--text-accent);
+  font-weight: var(--font-semibold);
 }
