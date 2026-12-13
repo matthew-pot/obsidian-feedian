@@ -163,7 +163,9 @@ export class ArticleModal extends Modal {
     const cjk = (md.match(/[぀-ヿ㐀-鿿가-힯]/g) ?? []).length;
     const minutes = Math.max(1, Math.round(words / 230 + cjk / 500));
     // 滞在時間を「読んだ」と数えるかどうかは、記事の長さに対する割合で決める
-    this.plugin.rank.expect(path, (words / 230 + cjk / 500) * 60);
+    // 動画は説明文が短く、文字数から見込むと少し見ただけで「読んだ」になる。動画は数分見たかで決める
+    const isVideo = !!this.plugin.store.get(path)?.video;
+    this.plugin.rank.expect(path, isVideo ? 300 : (words / 230 + cjk / 500) * 60);
     const info = this.contentEl.querySelector(".feedian-article-info");
     info?.querySelector(".feedian-minutes")?.remove();
     info?.createSpan({ cls: "feedian-minutes", text: this.plugin.i18n.t("popup.minutes", { n: minutes }) });

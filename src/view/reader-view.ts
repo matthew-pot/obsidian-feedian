@@ -11,6 +11,7 @@ import type FeedianPlugin from "../main";
 import type { ArticleMeta } from "../types";
 import { conceptLabel, CONCEPTS, VOCAB, TERM_INDEX, normalizeTerm, topField, type ContentLang } from "../catalog/vocab";
 import { ArticleModal } from "./article-modal";
+import { columnLabel, makeColumnMatcher } from "./columns";
 
 export const VIEW_TYPE = "feedian-reader";
 const COL_MIN = 240;
@@ -20,6 +21,8 @@ const PER_COLUMN = 80;
 export interface Column {
   key: string;
   label: string;
+  /** 利用者が足した列か */
+  custom?: boolean;
   items: ArticleMeta[];
 }
 
@@ -94,28 +97,42 @@ export class ReaderView extends ItemView {
 
   buildColumns(): Column[] {
     const { t } = this.plugin.i18n;
-    const subs = new Map(this.plugin.settings.subscriptions.map((s) => [s.id, s]));
+    const settings = this.plugin.settings;
+    const subs = new Map(settings.subscriptions.map((s) => [s.id, s]));
+    const custom = settings.customColumns;
+    const match = makeColumnMatcher(custom);
+    const sources = new Map(settings.subscriptions.map((s) => [s.id, { tags: this.plugin.feedTags(s), kind: s.kind }]));
     const groups = new Map<string, ArticleMeta[]>();
+    // 足した列は、記事がなくても出す（何が入るかを見せる）
+    for (const k of custom) groups.set(k, []);
     for (const a of this.plugin.store.all()) {
-      const g = subs.get(a.subId)?.group ?? "";
+      const sub = subs.get(a.subId);
+      const src = sources.get(a.subId);
+      const g = (src && custom.length ? match(a, src) : null) ?? sub?.group ?? "";
       const arr = groups.get(g) ?? [];
       arr.push(a);
       groups.set(g, arr);
     }
     // 購読中で記事がまだない列も出す
-    for (const s of this.plugin.settings.subscriptions) if (!groups.has(s.group)) groups.set(s.group, []);
-    const order = this.plugin.settings.columnOrder;
+    for (const s of settings.subscriptions) if (!groups.has(s.group)) groups.set(s.group, []);
+    const order = settings.columnOrder;
     const keys = [...groups.keys()].sort((a, b) => {
       const ia = order.indexOf(a);
       const ib = order.indexOf(b);
       if (ia >= 0 || ib >= 0) return (ia < 0 ? 999 : ia) - (ib < 0 ? 999 : ib);
+      // 足した列は、足した順に前へ
+      const ca = custom.indexOf(a);
+      const cb = custom.indexOf(b);
+      if (ca >= 0 || cb >= 0) return (ca < 0 ? 999 : ca) - (cb < 0 ? 999 : cb);
       if (!a) return 1;
       if (!b) return -1;
       return (groups.get(b)!.length - groups.get(a)!.length) || a.localeCompare(b);
     });
+    const ui = this.plugin.uiContentLang;
     return keys.map((k) => ({
       key: k,
-      label: !k ? t("view.otherGroup") : CONCEPTS.has(k) ? conceptLabel(k, this.plugin.uiContentLang) : k,
+      label: !k ? t("view.otherGroup") : custom.includes(k) || CONCEPTS.has(k) ? columnLabel(k, ui, t("columns.video")) : k,
+      custom: custom.includes(k),
       items: this.sortItems(groups.get(k)!).slice(0, PER_COLUMN),
     }));
   }
@@ -216,6 +233,9 @@ export class ReaderView extends ItemView {
     const refresh = right.createEl("button", { cls: "clickable-icon", attr: { "aria-label": t("view.refresh") } });
     setIcon(refresh, "refresh-cw");
     refresh.onclick = () => void this.plugin.refreshAll(true);
+    const addCol = right.createEl("button", { cls: "clickable-icon", attr: { "aria-label": t("view.addColumn") } });
+    setIcon(addCol, "list-plus");
+    addCol.onclick = () => this.plugin.openColumns();
     const add = right.createEl("button", { cls: "clickable-icon", attr: { "aria-label": t("view.addFeed") } });
     setIcon(add, "plus");
     add.onclick = () => this.plugin.openAddFeed();
@@ -359,9 +379,26 @@ export class ReaderView extends ItemView {
     if (hidden) zoom.tabIndex = -1;
     setIcon(zoom, isEx ? "minimize-2" : "maximize-2");
     zoom.addEventListener("click", () => (isEx ? this.collapse() : this.expand(col.key)));
+    if (col.custom) {
+      const remove = tools.createEl("button", { cls: "clickable-icon feedian-column-remove", attr: { "aria-label": t("view.removeColumn") } });
+      if (hidden) remove.tabIndex = -1;
+      setIcon(remove, "x");
+      remove.addEventListener("click", () => {
+        if (isEx) this.collapse();
+        void this.plugin.removeColumn(col.key);
+      });
+    }
     const list = sec.createDiv("feedian-column-list");
     list.addEventListener("scroll", () => this.hideTip(), { passive: true });
-    if (!col.items.length) list.createDiv({ cls: "feedian-column-empty", text: t("view.columnEmpty") });
+    if (!col.items.length) {
+      const empty = list.createDiv({ cls: "feedian-column-empty", text: t("view.columnEmpty") });
+      // 足した列が空なら、その話題のフィードをカタログから探せるようにする
+      if (col.custom && col.key !== "video") {
+        const find = empty.createEl("button", { cls: "feedian-column-find", text: t("view.findFeeds") });
+        if (hidden) find.tabIndex = -1;
+        find.addEventListener("click", () => this.plugin.openAddFeed(col.label));
+      }
+    }
     col.items.forEach((a, i) => {
       const card = list.createEl("button", { cls: "feedian-card" });
       card.dataset.col = String(c);

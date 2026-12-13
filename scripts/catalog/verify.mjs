@@ -1,7 +1,7 @@
 // カタログの健全性の確認（毎週の見直しで、AI を使わずに動かす部分）。
 // 使い方: node scripts/catalog/verify.mjs <候補または既存カタログの JSON> [出力先]
-// 各フィードに接続し、形式・記事数・本文の有無・最新記事の日付を調べる。
-// 出力: { checkedAt, results: [{ ...入力, ok, status, title, siteUrl, items, fulltext, lastPublished, error }] }
+// 各フィードに接続し、形式・記事数・本文の有無・最新記事の日付・1日あたりの記事数を調べる。
+// 出力: { checkedAt, results: [{ ...入力, ok, status, title, siteUrl, items, fulltext, lastPublished, perDay, error }] }
 import { readFileSync, writeFileSync } from "fs";
 import { parseFeedDate } from "./dates.mjs";
 
@@ -60,17 +60,28 @@ async function check(entry) {
     // 本文の長さ: content:encoded / atom content があれば、その平均の文字数
     const lens = items.map((it) => {
       const c = /<content:encoded>([\s\S]*?)<\/content:encoded>/i.exec(it) ?? /<content[^>]*>([\s\S]*?)<\/content>/i.exec(it);
-      const d = /<description>([\s\S]*?)<\/description>/i.exec(it) ?? /<summary[^>]*>([\s\S]*?)<\/summary>/i.exec(it);
+      const d =
+        /<description>([\s\S]*?)<\/description>/i.exec(it) ??
+        /<summary[^>]*>([\s\S]*?)<\/summary>/i.exec(it) ??
+        /<media:description[^>]*>([\s\S]*?)<\/media:description>/i.exec(it);
       return Math.max(c ? textLength(c[1]) : 0, d ? textLength(d[1]) : 0);
     });
     const avg = lens.reduce((a, b) => a + b, 0) / lens.length;
     res.avgTextLength = Math.round(avg);
-    res.fulltext = avg >= 1200 ? "feed" : "page";
+    // 動画はページから本文を取り出さない（説明文と動画そのものを見せる）
+    const video = entry.kind === "video" || /youtube\.com\/feeds/.test(entry.url);
+    res.fulltext = video || avg >= 1200 ? "feed" : "page";
     const dates = items
       .map((it) => first(/<(?:pubDate|updated|published|dc:date)>([\s\S]*?)<\/(?:pubDate|updated|published|dc:date)>/i, it))
       .map((d) => parseFeedDate(d))
       .filter((n) => !Number.isNaN(n));
     res.lastPublished = dates.length ? new Date(Math.max(...dates)).toISOString() : null;
+    // 1日あたりの記事数：載っている記事の、最も古いものから新しいものまでの間隔で割る。
+    // 1日分に満たないときは1日とみなす（朝刊のように全記事が同じ時刻のフィードで、件数が膨らまないように）
+    if (dates.length >= 2) {
+      const spanDays = Math.max((Math.max(...dates) - Math.min(...dates)) / 86400000, 1);
+      res.perDay = Math.round(((dates.length - 1) / spanDays) * 10) / 10;
+    }
     res.ok = true;
   } catch (e) {
     res.error = String(e?.message ?? e);
@@ -86,7 +97,9 @@ await Promise.all(
       const e = queue.shift();
       const r = await check(e);
       results.push(r);
-      console.log(`${r.ok ? "OK " : "NG "} ${r.lang ?? ""}\t${r.items ?? "-"}\t${r.fulltext ?? "-"}\t${r.lastPublished?.slice(0, 10) ?? "-"}\t${r.title ?? r.error}\t${r.url}`);
+      console.log(
+        `${r.ok ? "OK " : "NG "} ${r.lang ?? ""}\t${r.items ?? "-"}\t${r.perDay ?? "-"}/day\t${r.fulltext ?? "-"}\t${r.lastPublished?.slice(0, 10) ?? "-"}\t${r.title ?? r.error}\t${r.url}`,
+      );
     }
   }),
 );

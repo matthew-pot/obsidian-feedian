@@ -33,6 +33,8 @@ for (const r of results) {
     continue;
   }
   const stale = r.lastPublished && Date.now() - Date.parse(r.lastPublished) > STALE_DAYS * 86400000;
+  const kind = r.kind ?? prev?.kind ?? (/youtube\.com\/feeds/.test(r.url) ? "video" : "article");
+  const ownership = "ownership" in r ? r.ownership : prev?.ownership;
   out.push({
     id: prev?.id ?? idFor(r.url),
     url: r.url,
@@ -40,10 +42,12 @@ for (const r of results) {
     siteUrl: r.siteUrl || undefined,
     lang: r.lang,
     region: r.region ?? prev?.region ?? "",
-    kind: r.kind ?? (/youtube\.com\/feeds/.test(r.url) ? "video" : "article"),
+    kind,
     nature: r.nature,
+    ...(ownership ? { ownership } : {}),
     tags: r.tags,
-    fulltext: r.fulltext,
+    fulltext: kind === "video" ? "feed" : r.fulltext,
+    ...(r.perDay !== undefined ? { perDay: r.perDay } : prev?.perDay !== undefined ? { perDay: prev.perDay } : {}),
     status: stale ? "stopped" : !prev || (prev.status === "trial" && !trialOver(prev.addedAt)) ? "trial" : "active",
     addedAt: prev?.addedAt ?? checkedAt.slice(0, 10),
     lastPublished: r.lastPublished?.slice(0, 10) ?? null,

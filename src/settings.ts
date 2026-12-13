@@ -30,6 +30,7 @@ export function defaultSettings(contentLang: string): FeedianSettings {
     cardStyle: "large",
     sortOrder: "personal",
     columnOrder: [],
+    customColumns: [],
     subscriptions: [],
     interestTags: [],
     autoRegister: true,

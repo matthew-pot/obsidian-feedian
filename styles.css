@@ -933,3 +933,13 @@
   color: var(--text-faint);
   font-size: var(--font-ui-smaller);
 }
+
+/* 列を足す画面：下位の話題は、分野の下に字下げして並べる */
+.feedian-search-row.is-sub {
+  padding-inline-start: 28px;
+}
+/* 足した列が空のとき、その話題のフィードを探すボタン */
+.feedian-column-find {
+  display: block;
+  margin-top: 8px;
+}

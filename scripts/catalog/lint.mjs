@@ -1,0 +1,50 @@
+// 候補の一覧（scripts/catalog/candidates.json）の書式を確かめる。接続はしない（verify.mjs が行う）。
+// 使い方: node scripts/catalog/lint.mjs [candidates.json]
+// 誤り（error）があれば終了コード 1。注意（warn）は直すことを勧めるもの。
+import { readFileSync } from "fs";
+import { LANGS, REGIONS, REGIONAL_FIELDS, CONCEPT_IDS, KINDS, NATURES, OWNERSHIPS, YT_UPLOADS, isYouTube, topField } from "./schema.mjs";
+
+const path = process.argv[2] ?? "scripts/catalog/candidates.json";
+const list = JSON.parse(readFileSync(path, "utf8"));
+const errors = [];
+const warns = [];
+const seen = new Set();
+/** 管轄・市場が国ごとに違う話題：region を付ける */
+const NEEDS_REGION = new Set(["law", "careers", "cars", "domestic-politics"]);
+
+list.forEach((c, i) => {
+  const at = `#${i} ${c.url ?? "(no url)"}`;
+  const err = (m) => errors.push(`${at}: ${m}`);
+  const warn = (m) => warns.push(`${at}: ${m}`);
+  let url;
+  try {
+    url = new URL(c.url);
+    if (url.protocol !== "https:" && url.protocol !== "http:") err("url must be http(s)");
+  } catch {
+    err("url is not a URL");
+    return;
+  }
+  if (seen.has(c.url)) err("duplicate url");
+  seen.add(c.url);
+  if (!LANGS.includes(c.lang)) err(`lang must be one of ${LANGS.join(", ")}`);
+  if (typeof c.region !== "string") err('region is required ("" for international)');
+  else if (c.region && !REGIONS.includes(c.region)) err(`region ${c.region} is not in REGIONS (src/catalog/regions.ts)`);
+  if (!KINDS.includes(c.kind)) err(`kind is required: ${KINDS.join(" or ")}`);
+  if (!NATURES.includes(c.nature)) err(`nature must be one of ${NATURES.join(", ")}`);
+  if (c.ownership !== undefined && !OWNERSHIPS.includes(c.ownership)) err(`ownership must be ${OWNERSHIPS.join(" or ")}, or left out`);
+  if (!Array.isArray(c.tags) || !c.tags.length) err("tags must be a non-empty array");
+  else for (const t of c.tags) if (!CONCEPT_IDS.has(t)) err(`tag ${t} is not in src/catalog/vocab.ts`);
+  // YouTube：ショートとライブを除いた再生リストの形だけ（youtube.mjs で作る）
+  if (isYouTube(c.url)) {
+    if (c.kind !== "video") err("YouTube feeds must have kind video");
+    if (!YT_UPLOADS.test(c.url)) err("use the UULF playlist feed (run: node scripts/catalog/youtube.mjs <@handle or channel URL>)");
+  }
+  const tags = Array.isArray(c.tags) ? c.tags : [];
+  if (!c.region && tags.some((t) => NEEDS_REGION.has(t))) warn("law, careers, cars and domestic politics depend on the country: set region");
+  if (!c.region && c.nature !== "news" && tags.some((t) => REGIONAL_FIELDS.has(topField(t)))) warn("a field that differs by country without region: is it really international?");
+});
+
+for (const w of warns) console.log(`warn  ${w}`);
+for (const e of errors) console.log(`error ${e}`);
+console.log(`${list.length} candidates: ${errors.length} errors, ${warns.length} warnings`);
+process.exit(errors.length ? 1 : 0);

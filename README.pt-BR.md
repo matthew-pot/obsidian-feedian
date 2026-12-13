@@ -9,6 +9,7 @@
 ## O que ele faz
 
 - **Cartões em colunas.** Os artigos dos seus feeds aparecem como cartões com miniatura, separados em colunas por tema. Por padrão cabem cinco colunas; um controle deslizante leva às demais. Expanda uma coluna para que os cartões dela ocupem a tela toda, ou mude para cartões compactos, que mostram uma miniatura pequena, o título, a fonte e a data.
+- **Colunas suas.** Além das 18 áreas, adicione colunas para mais de 70 temas mais específicos (direito, tênis, nutrição, idiomas, Fórmula 1…), para vídeos ou para uma palavra sua. Os artigos que se encaixam vão para essa coluna; numa coluna vazia, você pode buscar feeds para ela.
 - **Leia dentro do Obsidian.** O artigo abre em uma janela pop-up com o texto completo, mesmo quando o feed traz só um resumo. As teclas são as mesmas do Feedly e do Inoreader: <kbd>O</kbd> ou <kbd>Enter</kbd> para abrir e fechar, <kbd>J</kbd>/<kbd>K</kbd> para o próximo artigo e o anterior, <kbd>V</kbd> para a página original, <kbd>S</kbd> para salvar, <kbd>M</kbd> para marcar como lido e <kbd>T</kbd> para traduzir.
 - **Artigos são notas.** Cada artigo é uma nota Markdown na pasta `Feedian`, então você pode criar links para ela, buscá-la e editá-la. Quando o limite é atingido, os artigos mais antigos são removidos, menos os que você salvou e os que têm links nas suas notas.
 - **Notas relacionadas do seu cofre.** Ao lado de cada artigo, o Feedian mostra as notas do seu cofre mais próximas dele, uma nota de outra parte do cofre que se conecta a ele e artigos parecidos, cada um com o motivo da escolha.

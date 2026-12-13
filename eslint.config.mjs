@@ -10,6 +10,8 @@ export default defineConfig([
       parserOptions: {
         projectService: {
           allowDefaultProject: ["eslint.config.mjs", "esbuild.config.mjs", "vitest.config.ts", "scripts/*.mjs", "scripts/catalog/*.mjs"],
+          // カタログのスクリプトが増えたので、既定の8件を超える（tsconfig の外の小さなファイルだけなので遅くならない）
+          maximumDefaultProjectFileMatchCount_THIS_WILL_SLOW_DOWN_LINTING: 20,
         },
       },
     },

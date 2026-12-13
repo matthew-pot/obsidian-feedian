@@ -199,9 +199,23 @@ export function youtubeFeedUrl(url: string): string | null {
     const list = u.searchParams.get("list");
     if (list) return `https://www.youtube.com/feeds/videos.xml?playlist_id=${encodeURIComponent(list)}`;
     const m = /^\/channel\/(UC[\w-]+)/.exec(u.pathname);
-    if (m) return `https://www.youtube.com/feeds/videos.xml?channel_id=${m[1]}`;
+    if (m) return youtubeUploadsFeed(m[1]!);
   } catch {
     // URL でない
   }
   return null;
+}
+
+/**
+ * チャンネルの動画のフィード。チャンネルの通常のフィード（channel_id=UC…）にはショートとライブ配信の録画が混ざるので、
+ * 通常の動画だけの再生リスト（UC… の UC を UULF に替えたもの）を使う。
+ */
+export function youtubeUploadsFeed(channelId: string): string {
+  return `https://www.youtube.com/feeds/videos.xml?playlist_id=UULF${channelId.slice(2)}`;
+}
+
+/** チャンネルの通常のフィードの URL なら、ショートとライブを除いたものに替える。そうでなければ null */
+export function youtubeNoShorts(feedUrl: string): string | null {
+  const m = /^https:\/\/www\.youtube\.com\/feeds\/videos\.xml\?channel_id=(UC[\w-]{22})$/.exec(feedUrl);
+  return m ? youtubeUploadsFeed(m[1]!) : null;
 }

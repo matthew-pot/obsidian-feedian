@@ -116,6 +116,13 @@ const SUBS: Sub[] = [
   ["careers", "business", "Jobs & careers", "仕事・キャリア", ["jobs", "careers", "就職", "転職", "キャリア"], ["education"]],
   ["cricket", "sports", "Cricket", "クリケット", ["IPL"]],
   ["basketball", "sports", "Basketball", "バスケットボール", ["NBA", "バスケ"]],
+  ["motorsport", "sports", "Motorsport", "モータースポーツ", ["F1", "Formula 1", "MotoGP", "IndyCar", "WRC", "モータースポーツ", "レース"]],
+  ["tennis", "sports", "Tennis", "テニス", ["ATP", "WTA", "Wimbledon", "ウィンブルドン", "全豪オープン", "全仏オープン", "全米オープン", "Grand Slam"]],
+  ["rugby", "sports", "Rugby", "ラグビー", ["rugby union", "rugby league", "Six Nations"]],
+  ["combat-sports", "sports", "Combat sports", "格闘技", ["boxing", "ボクシング", "MMA", "UFC", "柔道", "judo", "相撲", "sumo", "wrestling", "レスリング"]],
+  ["esports", "games", "Esports", "eスポーツ", ["e-sports", "competitive gaming", "League of Legends", "Valorant"], ["sports", "video-games"]],
+  ["language-learning", "education", "Language learning", "語学学習", ["語学", "英語学習", "foreign languages", "外国語", "英会話"], ["learning"]],
+  ["disaster-weather", "environment", "Weather & disasters", "気象・防災", ["weather", "天気", "気象", "防災", "disaster", "地震", "earthquake", "台風", "hurricane"], ["climate"]],
 ];
 
 export const VOCAB: Concept[] = [

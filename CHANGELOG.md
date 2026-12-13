@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.5.0 — 2026-12-13
+
+- **Add your own columns.** The new **Add column** button (and command) lists the 18 fields and more than 70 narrower topics from the catalog, such as law, mobile, nutrition, sleep, fitness, cars, literature, religion, careers, basketball, tennis, rugby, motorsport, combat sports, esports, language learning and weather & disasters. You can also add a column for videos, or for any word of your own. Articles go to the first column they fit: by the topics of their feed, or by a topic's names (in any of the 13 languages) or your word in the title. Remove a column with × on its header; an empty column offers to find feeds for it.
+- New topics: tennis, rugby, motorsport, combat sports, esports, language learning, and weather & disasters, with names in all 13 languages.
+- The search shows when a source is state-run or public media.
+- YouTube channels are followed without Shorts and live-stream recordings, when the channel has such a list. Feeds found on a channel page (including `@handle` pages) are switched to it.
+- Videos count as read only after you have watched for a while, not after a few seconds as with a short article.
+- Catalog maintenance: candidates must state their region and kind (article or video), with optional ownership, and are checked by a new script. The coverage report now covers videos, topics, countries, source types and feeds that post too much, and plans the monthly review across them. A helper turns a YouTube channel into its feed without Shorts.
+
 ## 0.4.0 — 2026-12-13
 
 - **Search the catalog to subscribe.** The **+** button now opens a search: type a topic in any language (`cooking`, `料理`, `Kochen`), a site name or a domain, and matching feeds from the catalog appear as you type. Subscribe from the results with one click or <kbd>Enter</kbd>; feeds you already follow show as subscribed. With nothing typed, it suggests feeds for your interest tags. Feeds in your languages and countries come first. A site that is not in the catalog can still be added by pasting its address.

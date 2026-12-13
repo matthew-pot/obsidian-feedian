@@ -4,7 +4,7 @@ import type { ArticleMeta, FeedianData, FeedianSettings, Subscription } from "./
 import { defaultSettings, FeedianSettingTab } from "./settings";
 import { I18n, contentLangFor } from "./i18n";
 import { ArticleStore } from "./store";
-import { parseFeed, discoverFeeds, youtubeFeedUrl, htmlToText, type ParsedFeed } from "./feeds/parse";
+import { parseFeed, discoverFeeds, youtubeFeedUrl, youtubeNoShorts, htmlToText, type ParsedFeed } from "./feeds/parse";
 import { searchCatalog, suggestFeeds, type Catalog, type CatalogFeed, type LanguageWeight, type SearchHit, type Suggestion } from "./catalog/catalog";
 import { topField, CONTENT_LANGS, normalizeTerm } from "./catalog/vocab";
 import { RelatedService } from "./related/service";
@@ -12,7 +12,7 @@ import { RankService } from "./rank/service";
 import { ReaderView, VIEW_TYPE } from "./view/reader-view";
 import { LocaleModal } from "./view/locale-modal";
 import { REGIONAL_FIELDS } from "./catalog/regions";
-import { AddFeedModal, SuggestModal } from "./view/modals";
+import { AddFeedModal, ColumnModal, SuggestModal } from "./view/modals";
 import { extractFullText } from "./fulltext";
 import { sameLanguage, translateMarkdown, translateTexts, translationReady } from "./translate";
 import { detectLanguage } from "./langdetect";
@@ -71,6 +71,7 @@ export default class FeedianPlugin extends Plugin {
     this.addCommand({ id: "choose-locale", name: t("cmd.locale"), callback: () => this.openLocale() });
     this.addCommand({ id: "open-settings", name: t("cmd.settings"), callback: () => this.openSettings() });
     this.addCommand({ id: "suggest-feeds", name: t("cmd.suggest"), callback: () => this.openSuggestions() });
+    this.addCommand({ id: "add-column", name: t("view.addColumn"), callback: () => this.openColumns() });
     // 記事の操作（Feedly・Inoreader と同じキーを、リーダーの画面の中で受け付ける。ここではコマンドとしても出す）
     const viewCmd = (id: string, name: string, fn: (v: ReaderView) => void) =>
       this.addCommand({
@@ -222,8 +223,41 @@ export default class FeedianPlugin extends Plugin {
     for (const leaf of this.app.workspace.getLeavesOfType(VIEW_TYPE)) (leaf.view as ReaderView).render();
   }
 
-  openAddFeed(): void {
-    new AddFeedModal(this.app, this).open();
+  openAddFeed(query = ""): void {
+    new AddFeedModal(this.app, this, query).open();
+  }
+
+  openColumns(): void {
+    new ColumnModal(this.app, this).open();
+  }
+
+  /** 列を足す（すでにあれば何もしない）。足した列は、並びの先頭の方（足した順）に出る */
+  async addColumn(key: string): Promise<void> {
+    if (!key || this.settings.customColumns.includes(key)) return;
+    this.settings.customColumns.push(key);
+    await this.saveAll();
+    this.rerender();
+  }
+
+  async removeColumn(key: string): Promise<void> {
+    const s = this.settings;
+    s.customColumns = s.customColumns.filter((k) => k !== key);
+    s.columnOrder = s.columnOrder.filter((k) => k !== key);
+    await this.saveAll();
+    this.rerender();
+  }
+
+  /** フィードのタグ（カタログにあればその概念 id、なければ購読の列） */
+  feedTags(sub: Subscription): string[] {
+    const cat = this.catalogTagsByUrl();
+    return cat.get(sub.url) ?? (sub.group ? [sub.group] : []);
+  }
+
+  private tagsByUrl: { catalog: Catalog; map: Map<string, string[]> } | null = null;
+  private catalogTagsByUrl(): Map<string, string[]> {
+    const catalog = this.catalog();
+    if (this.tagsByUrl?.catalog !== catalog) this.tagsByUrl = { catalog, map: new Map(catalog.feeds.map((f) => [f.url, f.tags])) };
+    return this.tagsByUrl.map;
   }
 
   private subscribedUrls(): Set<string> {
@@ -319,6 +353,12 @@ export default class FeedianPlugin extends Plugin {
     let url = youtubeFeedUrl(input) ?? input;
     try {
       let res = await this.fetchText(url);
+      // ショートを除いた再生リストが無いチャンネルは、チャンネルの通常のフィードに戻す
+      const uploads = /playlist_id=UULF([\w-]{22})$/.exec(url);
+      if (res.status >= 400 && uploads) {
+        url = `https://www.youtube.com/feeds/videos.xml?channel_id=UC${uploads[1]}`;
+        res = await this.fetchText(url);
+      }
       if (res.status >= 400) throw new Error(`HTTP ${res.status}`);
       let parsed: ParsedFeed | null = null;
       try {
@@ -332,6 +372,19 @@ export default class FeedianPlugin extends Plugin {
         url = found[0]!;
         res = await this.fetchText(url);
         parsed = parseFeed(res.text, url);
+      }
+      // YouTube のチャンネル（@ハンドルのページから見つけたものなど）は、ショートとライブを除いた再生リストにする
+      const noShorts = youtubeNoShorts(url);
+      if (noShorts) {
+        const alt = await this.fetchText(noShorts).catch(() => null);
+        if (alt && alt.status === 200) {
+          try {
+            parsed = parseFeed(alt.text, noShorts);
+            url = noShorts;
+          } catch {
+            // 再生リストが読めなければ、チャンネルのフィードのまま
+          }
+        }
       }
       if (this.subscribedUrls().has(url)) return true;
       const avg = parsed.items.reduce((n, it) => n + htmlToText(it.html).length, 0) / Math.max(1, parsed.items.length);

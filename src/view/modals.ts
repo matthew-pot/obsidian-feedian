@@ -1,7 +1,8 @@
 import { App, Modal, Setting, debounce } from "obsidian";
 import type FeedianPlugin from "../main";
 import type { CatalogFeed, Suggestion } from "../catalog/catalog";
-import { conceptLabel } from "../catalog/vocab";
+import { conceptLabel, CONCEPTS, VOCAB, normalizeTerm, topField } from "../catalog/vocab";
+import { columnKeyFor, columnLabel, VIDEO_COLUMN, WORD_PREFIX } from "./columns";
 import { regionName } from "../catalog/regions";
 
 /**
@@ -18,8 +19,10 @@ export class AddFeedModal extends Modal {
   constructor(
     app: App,
     private plugin: FeedianPlugin,
+    initialQuery = "",
   ) {
     super(app);
+    this.query = initialQuery;
   }
 
   onOpen(): void {
@@ -31,6 +34,7 @@ export class AddFeedModal extends Modal {
       cls: "feedian-search-input",
       attr: { placeholder: t("search.placeholder"), "aria-label": t("search.placeholder"), spellcheck: "false" },
     });
+    input.value = this.query;
     this.headEl = this.contentEl.createDiv("feedian-search-head");
     this.listEl = this.contentEl.createDiv({ cls: "feedian-search-list", attr: { role: "listbox" } });
     const foot = this.contentEl.createDiv("feedian-search-foot");
@@ -116,6 +120,9 @@ export class AddFeedModal extends Modal {
     })();
     const parts = [host, feed.lang.toUpperCase(), feed.region ? regionName(feed.region, ui) : "", concept ? conceptLabel(concept, ui) : ""];
     if (feed.kind === "video") parts.push(t("card.video"));
+    // 国営か公共メディアかを示す（読む人が情報源の性格を知るため）
+    if (feed.ownership === "state") parts.push(t("search.state"));
+    else if (feed.ownership === "public") parts.push(t("search.public"));
     meta.setText(parts.filter(Boolean).join(" · "));
     const btn = row.createEl("button", { cls: "feedian-search-btn" });
     const paint = () => {
@@ -186,5 +193,167 @@ export class SuggestModal extends Modal {
 
   onClose(): void {
     this.contentEl.empty();
+  }
+}
+
+/**
+ * 列を足す画面。分野と下位の話題（カタログの語彙）、動画を選ぶか、自由な言葉を入れてその言葉を含む記事の列を作る。
+ * 足した列は、選ぶともう一度押すと外せる。
+ */
+export class ColumnModal extends Modal {
+  private query = "";
+  private rows: { act: () => void; el: HTMLElement }[] = [];
+  private sel = 0;
+  private listEl!: HTMLElement;
+  /** 概念 id → カタログでその話題（とその下位）を扱うフィードの数 */
+  private counts = new Map<string, number>();
+
+  constructor(
+    app: App,
+    private plugin: FeedianPlugin,
+  ) {
+    super(app);
+  }
+
+  onOpen(): void {
+    const { t } = this.plugin.i18n;
+    this.setTitle(t("view.addColumn"));
+    this.modalEl.addClass("feedian-search-modal");
+    for (const f of this.plugin.catalog().feeds) {
+      if (f.status === "stopped") continue;
+      const ids = new Set<string>();
+      for (const tag of f.tags) for (let c = CONCEPTS.get(tag); c; c = c.broader ? CONCEPTS.get(c.broader) : undefined) ids.add(c.id);
+      for (const id of ids) this.counts.set(id, (this.counts.get(id) ?? 0) + 1);
+    }
+    const input = this.contentEl.createEl("input", {
+      type: "search",
+      cls: "feedian-search-input",
+      attr: { placeholder: t("columns.placeholder"), "aria-label": t("columns.placeholder"), spellcheck: "false" },
+    });
+    this.listEl = this.contentEl.createDiv({ cls: "feedian-search-list", attr: { role: "listbox" } });
+    this.contentEl.createDiv({ cls: "feedian-search-foot", text: t("columns.hint") });
+    const update = debounce(() => this.renderList(), 120, true);
+    input.addEventListener("input", () => {
+      this.query = input.value.trim();
+      this.sel = 0;
+      update();
+    });
+    input.addEventListener("keydown", (e) => {
+      if (e.isComposing) return;
+      if (e.key === "ArrowDown" || e.key === "ArrowUp") {
+        e.preventDefault();
+        this.select(this.sel + (e.key === "ArrowDown" ? 1 : -1));
+      } else if (e.key === "Enter") {
+        e.preventDefault();
+        this.rows[this.sel]?.act();
+      }
+    });
+    this.renderList();
+    window.setTimeout(() => input.focus(), 0);
+  }
+
+  onClose(): void {
+    this.contentEl.empty();
+  }
+
+  private select(i: number): void {
+    if (!this.rows.length) return;
+    this.sel = Math.max(0, Math.min(this.rows.length - 1, i));
+    this.rows.forEach((r, k) => {
+      r.el.toggleClass("is-selected", k === this.sel);
+      r.el.setAttr("aria-selected", String(k === this.sel));
+    });
+    this.rows[this.sel]?.el.scrollIntoView({ block: "nearest" });
+  }
+
+  /** 候補の概念：検索語がなければ全部（分野のあとにその下位の話題）、あれば表記・別名に当たるもの */
+  private candidates(): string[] {
+    const ui = this.plugin.uiContentLang;
+    const ordered: string[] = [VIDEO_COLUMN];
+    for (const f of VOCAB.filter((c) => !c.broader)) {
+      ordered.push(f.id);
+      for (const c of VOCAB) if (c.broader && topField(c.id) === f.id) ordered.push(c.id);
+    }
+    const q = normalizeTerm(this.query);
+    if (!q) return ordered;
+    const score = (id: string): number => {
+      const names =
+        id === VIDEO_COLUMN
+          ? [this.plugin.i18n.t("columns.video"), "video", "youtube"]
+          : (() => {
+              const c = CONCEPTS.get(id)!;
+              return [conceptLabel(id, ui), ...Object.values(c.labels), ...(c.alt ?? [])].filter((x): x is string => !!x);
+            })();
+      let best = 0;
+      for (const n of names.map(normalizeTerm)) {
+        if (n === q) return 3;
+        if (n.startsWith(q)) best = Math.max(best, 2);
+        else if (n.includes(q) || (n.length >= 2 && q.includes(n))) best = Math.max(best, 1);
+      }
+      return best;
+    };
+    return ordered
+      .map((id, i) => ({ id, i, s: score(id) }))
+      .filter((x) => x.s > 0)
+      .sort((a, b) => b.s - a.s || a.i - b.i)
+      .map((x) => x.id);
+  }
+
+  private renderList(): void {
+    const { t } = this.plugin.i18n;
+    const ui = this.plugin.uiContentLang;
+    this.listEl.empty();
+    this.rows = [];
+    const custom = this.plugin.settings.customColumns;
+    // 足した列のうち、語彙にないもの（自由な言葉）は、検索語がないときに先頭に出して外せるようにする
+    const words = this.query ? [] : custom.filter((k) => k.startsWith(WORD_PREFIX));
+    for (const k of words) this.renderRow(k, columnLabel(k, ui, t("columns.video")), t("columns.wordMeta"));
+    for (const id of this.candidates()) {
+      if (id === VIDEO_COLUMN) {
+        this.renderRow(id, t("columns.video"), t("columns.videoMeta"));
+        continue;
+      }
+      const c = CONCEPTS.get(id)!;
+      const n = this.counts.get(id) ?? 0;
+      const parts = [c.broader ? conceptLabel(c.broader, ui) : t("columns.field"), t("columns.feeds", { count: n })];
+      this.renderRow(id, conceptLabel(id, ui), parts.join(" · "), !!c.broader);
+    }
+    // 語彙にない言葉は、その言葉を含む記事の列にする
+    const wordKey = this.query ? columnKeyFor(this.query) : "";
+    if (wordKey.startsWith(WORD_PREFIX)) this.renderRow(wordKey, t("columns.word", { text: this.query }), t("columns.wordMeta"));
+    if (!this.rows.length) this.listEl.createDiv({ cls: "feedian-search-empty", text: t("search.none") });
+    this.select(Math.min(this.sel, this.rows.length - 1));
+  }
+
+  private renderRow(key: string, title: string, meta: string, indent = false): void {
+    const { t } = this.plugin.i18n;
+    const row = this.listEl.createDiv({ cls: "feedian-search-row" + (indent ? " is-sub" : ""), attr: { role: "option" } });
+    const info = row.createDiv("feedian-search-info");
+    info.createDiv({ cls: "feedian-search-title", text: title });
+    info.createDiv({ cls: "feedian-search-meta", text: meta });
+    const btn = row.createEl("button", { cls: "feedian-search-btn" });
+    const paint = () => {
+      const on = this.plugin.settings.customColumns.includes(key);
+      btn.setText(on ? t("columns.added") : t("columns.add"));
+      btn.toggleClass("mod-cta", !on);
+      btn.setAttr("aria-label", on ? t("view.removeColumn") : t("columns.add"));
+      row.toggleClass("is-subscribed", on);
+    };
+    const act = () => {
+      const on = this.plugin.settings.customColumns.includes(key);
+      void (on ? this.plugin.removeColumn(key) : this.plugin.addColumn(key)).then(paint);
+    };
+    btn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      act();
+    });
+    paint();
+    this.addRow(row, act);
+  }
+
+  private addRow(el: HTMLElement, act: () => void): void {
+    const i = this.rows.length;
+    this.rows.push({ el, act });
+    el.addEventListener("click", () => this.select(i));
   }
 }

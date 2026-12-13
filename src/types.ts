@@ -38,6 +38,8 @@ export interface FeedianSettings {
   sortOrder: "time" | "personal";
   /** 列の並び順（group の配列） */
   columnOrder: string[];
+  /** 利用者が足した列（概念の id、"video"、"word:言葉"）。記事は最初に当てはまる列に入る（src/view/columns.ts） */
+  customColumns: string[];
   subscriptions: Subscription[];
   /** 自動登録のもとになるタグ */
   interestTags: string[];

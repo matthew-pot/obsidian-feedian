@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 import { describe, expect, it } from "vitest";
 import { Graph, labelPropagation, personalizedPageRank } from "../src/graph/graph";
-import { parseFeed, discoverFeeds, youtubeFeedUrl } from "../src/feeds/parse";
+import { parseFeed, discoverFeeds, youtubeFeedUrl, youtubeNoShorts } from "../src/feeds/parse";
 import { resolveTag, suggestFeeds, type Catalog } from "../src/catalog/catalog";
 import { RelatedEngine } from "../src/related/engine";
 import { tokenize } from "../src/related/terms";
@@ -53,7 +53,14 @@ Line2</media:description></media:group></entry></feed>`;
   });
   it("discovers feeds and converts YouTube URLs", () => {
     expect(discoverFeeds(`<html><head><link rel="alternate" type="application/rss+xml" href="/feed"></head></html>`, "https://ex.com/x")).toEqual(["https://ex.com/feed"]);
-    expect(youtubeFeedUrl("https://www.youtube.com/channel/UCabc")).toContain("channel_id=UCabc");
+    // チャンネルは、ショートとライブを除いた再生リスト（UULF）のフィードにする
+    expect(youtubeFeedUrl("https://www.youtube.com/channel/UCLA_DiR1FfKNvjuUpBHmylQ")).toBe(
+      "https://www.youtube.com/feeds/videos.xml?playlist_id=UULFLA_DiR1FfKNvjuUpBHmylQ",
+    );
+    expect(youtubeNoShorts("https://www.youtube.com/feeds/videos.xml?channel_id=UCLA_DiR1FfKNvjuUpBHmylQ")).toBe(
+      "https://www.youtube.com/feeds/videos.xml?playlist_id=UULFLA_DiR1FfKNvjuUpBHmylQ",
+    );
+    expect(youtubeNoShorts("https://example.com/feed")).toBeNull();
   });
 });
 

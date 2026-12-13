@@ -21,6 +21,10 @@ export interface CatalogFeed {
   status: "trial" | "active" | "stopped";
   addedAt?: string;
   lastPublished?: string | null;
+  /** 運営の主体：state＝政府が運営・管理（編集の独立が法で保障されない）、public＝法で編集の独立が保障された公共メディア。どちらでもなければ無し */
+  ownership?: "state" | "public";
+  /** 1日あたりの記事の数（確認のときの推定）。多すぎるフィードは一つで列を埋め尽くす */
+  perDay?: number;
 }
 
 export interface Catalog {
@@ -171,7 +175,7 @@ export function suggestFeeds(catalog: Catalog, tags: string[], opts: SuggestOpti
   return out;
 }
 
-function isUnder(id: string, ancestor: string): boolean {
+export function isUnder(id: string, ancestor: string): boolean {
   let c = CONCEPTS.get(id);
   while (c) {
     if (c.id === ancestor) return true;
