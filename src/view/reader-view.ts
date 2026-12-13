@@ -696,7 +696,8 @@ export class ReaderView extends ItemView {
     };
     input.addEventListener("input", (e) => {
       this.tagDraft = input.value || null;
-      if (!(e as InputEvent).isComposing) split();
+      // 型の断定は使わない：input イベントの型は TypeScript の版で Event か InputEvent に分かれ、断定が不要と判定される版がある
+      if (!("isComposing" in e && e.isComposing)) split();
     });
     input.addEventListener("compositionend", split);
     input.addEventListener("keydown", (e) => {
