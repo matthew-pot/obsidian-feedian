@@ -29,6 +29,8 @@ const messages: Partial<Record<MessageKey, string>> = {
   "settings.feedBarDesc": "在標籤框下方依類別以資料夾顯示已訂閱的訂閱源（類似書籤列）。選擇一個訂閱源，只顯示它的文章。",
   "settings.cardLarge": "大卡片（縮圖和摘要）",
   "settings.cardCompact": "精簡卡片（小縮圖和標題）",
+  "settings.pageThumbnails": "從文章頁面取得縮圖",
+  "settings.pageThumbnailsDesc": "訂閱源沒有為文章提供圖片時，使用文章頁面用於分享的圖片（og:image）作為縮圖。Feedian 對每篇這樣的文章只從訂閱源所在網站取得一次頁面。",
   "view.expand": "展開此欄",
   "view.collapse": "返回所有欄",
   "view.hint.switchGenre": "其他欄",

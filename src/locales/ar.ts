@@ -29,6 +29,8 @@ const messages: Partial<Record<MessageKey, string>> = {
   "settings.feedBarDesc": "يعرض الخلاصات التي تشترك بها أسفل مربع الوسوم، في مجلد لكل نوع، مثل شريط الإشارات المرجعية. اختر خلاصة لترى مقالاتها فقط.",
   "settings.cardLarge": "كبيرة (صورة مصغّرة وملخّص)",
   "settings.cardCompact": "مضغوطة (صورة مصغّرة صغيرة وعنوان)",
+  "settings.pageThumbnails": "صور مصغّرة من صفحات المقالات",
+  "settings.pageThumbnailsDesc": "إذا لم تتضمن الخلاصة صورة لمقال، تُستخدم الصورة التي تحددها صفحة المقال للمشاركة (og:image). يجلب Feedian كل صفحة من هذه الصفحات مرة واحدة فقط من موقع الخلاصة.",
   "view.expand": "توسيع هذا العمود",
   "view.collapse": "العودة إلى كل الأعمدة",
   "view.hint.switchGenre": "عمود آخر",

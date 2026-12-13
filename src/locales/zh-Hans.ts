@@ -29,6 +29,8 @@ const messages: Partial<Record<MessageKey, string>> = {
   "settings.feedBarDesc": "在标签框下方按类别以文件夹显示已订阅的订阅源（类似书签栏）。选择一个订阅源，只显示它的文章。",
   "settings.cardLarge": "大卡片（缩略图和摘要）",
   "settings.cardCompact": "紧凑卡片（小缩略图和标题）",
+  "settings.pageThumbnails": "从文章页面获取缩略图",
+  "settings.pageThumbnailsDesc": "订阅源没有为文章提供图片时，使用文章页面用于分享的图片（og:image）作为缩略图。Feedian 对每篇这样的文章只从订阅源所在网站获取一次页面。",
   "view.expand": "展开此栏",
   "view.collapse": "返回所有栏",
   "view.hint.switchGenre": "其他栏",

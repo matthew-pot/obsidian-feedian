@@ -37,6 +37,8 @@ export interface FeedianSettings {
   visibleColumns: number;
   /** カードの見た目。large：サムネイルが大きいカード、compact：小さなサムネイルとタイトルだけの細長いカード */
   cardStyle: "large" | "compact";
+  /** フィードに画像の無い記事は、記事のページの代表の画像（og:image など）をサムネイルにする */
+  pageThumbnails: boolean;
   /** タグの欄の下に、購読中のフィードをジャンルのフォルダごとに並べる（ブックマークバーのように） */
   showFeedBar: boolean;
   /** 列の中の並べ方。time：届いた順（新しい順）、personal：関心に合う順 */
@@ -148,6 +150,8 @@ export interface ArticleMeta {
   published: number;
   lang: string;
   thumbnail: string;
+  /** 記事のページから画像を探したか（"found"・"none"。空ならまだ） */
+  thumbPage: string;
   summary: string;
   titleTr: string;
   summaryTr: string;

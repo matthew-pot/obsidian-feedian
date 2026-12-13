@@ -94,6 +94,7 @@ export class ArticleStore extends Events {
       published: Number.isNaN(published) ? file.stat.ctime : published,
       lang: str(fm.lang),
       thumbnail: str(fm.thumbnail),
+      thumbPage: str(fm.thumbnail_page),
       summary: str(fm.summary),
       titleTr: str(fm.title_tr),
       summaryTr: str(fm.summary_tr),

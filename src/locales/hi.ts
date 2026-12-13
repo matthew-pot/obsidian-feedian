@@ -29,6 +29,8 @@ const messages: Partial<Record<MessageKey, string>> = {
   "settings.feedBarDesc": "टैग बॉक्स के नीचे आपकी सदस्य फ़ीड को हर शैली के फ़ोल्डर में दिखाता है, बुकमार्क बार की तरह। किसी फ़ीड को चुनें तो सिर्फ़ उसके लेख दिखेंगे।",
   "settings.cardLarge": "बड़े (थंबनेल और सारांश)",
   "settings.cardCompact": "छोटे (छोटा थंबनेल और शीर्षक)",
+  "settings.pageThumbnails": "लेख के पेज से थंबनेल",
+  "settings.pageThumbnailsDesc": "जब फ़ीड में किसी लेख की तस्वीर न हो, तो लेख का पेज साझा करने के लिए जो तस्वीर बताता है (og:image), उसे थंबनेल बनाएँ। Feedian ऐसे हर पेज को फ़ीड की साइट से सिर्फ़ एक बार लाता है।",
   "view.expand": "इस कॉलम को बड़ा करें",
   "view.collapse": "सभी कॉलम पर लौटें",
   "view.hint.switchGenre": "दूसरा कॉलम",

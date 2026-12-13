@@ -29,6 +29,8 @@ const messages: Partial<Record<MessageKey, string>> = {
   "settings.feedBarDesc": "Zeigt deine abonnierten Feeds unter dem Tag-Feld, in einem Ordner pro Genre – wie eine Lesezeichenleiste. Wähle einen Feed, um nur seine Artikel zu sehen.",
   "settings.cardLarge": "Groß (Vorschaubild und Zusammenfassung)",
   "settings.cardCompact": "Kompakt (kleines Vorschaubild und Titel)",
+  "settings.pageThumbnails": "Vorschaubilder von Artikelseiten",
+  "settings.pageThumbnailsDesc": "Hat ein Feed kein Bild zu einem Artikel, wird das Bild verwendet, das die Artikelseite zum Teilen angibt (og:image). Feedian ruft jede solche Seite einmal von der Website des Feeds ab.",
   "view.expand": "Diese Spalte vergrößern",
   "view.collapse": "Zurück zu allen Spalten",
   "view.hint.switchGenre": "Andere Spalte",

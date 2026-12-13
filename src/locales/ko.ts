@@ -29,6 +29,8 @@ const messages: Partial<Record<MessageKey, string>> = {
   "settings.feedBarDesc": "태그 칸 아래에 구독 중인 피드를 장르별 폴더로 보여 줍니다(북마크바처럼). 피드를 고르면 그 피드의 글만 보여 줍니다.",
   "settings.cardLarge": "큰 카드 (썸네일과 요약)",
   "settings.cardCompact": "작은 카드 (작은 썸네일과 제목)",
+  "settings.pageThumbnails": "기사 페이지에서 썸네일 가져오기",
+  "settings.pageThumbnailsDesc": "피드에 기사 이미지가 없으면, 기사 페이지가 공유용으로 지정한 이미지(og:image)를 썸네일로 씁니다. 그런 기사의 페이지는 피드의 사이트에서 한 번만 가져옵니다.",
   "view.expand": "이 열 확대",
   "view.collapse": "모든 열로 돌아가기",
   "view.hint.switchGenre": "다른 열",

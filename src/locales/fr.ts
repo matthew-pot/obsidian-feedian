@@ -30,6 +30,8 @@ const messages: Partial<Record<MessageKey, string>> = {
   "settings.feedBarDesc": "Affiche vos flux abonnés sous la zone des tags, dans un dossier par genre, comme une barre de favoris. Choisissez un flux pour ne voir que ses articles.",
   "settings.cardLarge": "Grandes (miniature et résumé)",
   "settings.cardCompact": "Compactes (petite miniature et titre)",
+  "settings.pageThumbnails": "Miniatures depuis les pages d’article",
+  "settings.pageThumbnailsDesc": "Quand un flux n’a pas d’image pour un article, utiliser l’image que la page de l’article indique pour le partage (og:image). Feedian récupère chaque page concernée une seule fois, sur le site du flux.",
   "view.expand": "Agrandir cette colonne",
   "view.collapse": "Revenir à toutes les colonnes",
   "view.hint.switchGenre": "Autre colonne",

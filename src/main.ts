@@ -21,6 +21,7 @@ import { LocaleModal } from "./view/locale-modal";
 import { REGIONAL_FIELDS } from "./catalog/regions";
 import { AddFeedModal, ColumnModal, ConfirmModal, SuggestModal } from "./view/modals";
 import { extractFullText } from "./fulltext";
+import { pageImage } from "./thumbnail";
 import { autoTranslationReady, sameLanguage, translateMarkdown, translateTexts, translationReady } from "./translate";
 import { detectLanguage } from "./langdetect";
 
@@ -214,6 +215,8 @@ export default class FeedianPlugin extends Plugin {
     await this.autoRegister(false);
     this.started = true;
     await this.refreshAll(false);
+    // 前からある、サムネイルの無い記事にも補う
+    void this.fillThumbnails();
     await this.translatePending();
   }
 
@@ -1098,6 +1101,74 @@ export default class FeedianPlugin extends Plugin {
     }
     if (manual || total > xTotal) new Notice(this.i18n.t("notice.refreshed", { count: total }), 2500);
     if (manual || total > 0) this.scheduleRank();
+    if (total > 0) void this.fillThumbnails();
+  }
+
+  // ---- サムネイル ----
+
+  private fillingThumbs = false;
+  /** この起動のあいだに、ページを取りに行った記事（失敗しても同じ記事を何度も取りに行かない） */
+  private thumbTried = new Set<string>();
+
+  /** 記事のページを取得して、代表の画像を探す。見つからなければ null */
+  private async findPageImage(url: string): Promise<string | null> {
+    const res = await requestUrl({ url, throw: false });
+    const type = res.headers["content-type"] ?? res.headers["Content-Type"] ?? "";
+    if (res.status >= 400 || (type && !/html/i.test(type))) return null;
+    return pageImage(res.text, url);
+  }
+
+  /** ページから画像を探すべき記事か（動画と X の投稿は除く。動画はフィードの画像があり、X はページを読めない） */
+  private needsPageImage(a: ArticleMeta): boolean {
+    return !!a.url && !a.video && !a.thumbPage && !this.thumbTried.has(a.path) && !/^https?:\/\/(www\.)?(x|twitter)\.com\//i.test(a.url);
+  }
+
+  /** 1件の記事のサムネイルを、記事のページから探して記録する */
+  private async fillThumbnail(a: ArticleMeta): Promise<void> {
+    this.thumbTried.add(a.path);
+    let found: string | null = null;
+    try {
+      found = await this.findPageImage(a.url);
+    } catch (e) {
+      console.warn(`Feedian: thumbnail ${a.url}`, e);
+    }
+    // 今のサムネイル（読めなかったもの）と同じなら、使える画像は無い
+    const usable = found && found !== a.thumbnail ? found : null;
+    await this.store.setFields(a.path, usable ? { thumbnail: usable, thumbnail_page: "found" } : { thumbnail_page: "none" });
+  }
+
+  /**
+   * サムネイルの無い記事に、記事のページの代表の画像（og:image など）を補う。新しい記事から、一度に 60 件まで。
+   * ページを取りに行くのは1記事につき一度（結果を記事のノートの thumbnail_page に記録する）
+   */
+  async fillThumbnails(): Promise<void> {
+    if (this.fillingThumbs || !this.settings.pageThumbnails) return;
+    this.fillingThumbs = true;
+    try {
+      const queue = this.store
+        .all()
+        .filter((a) => !a.thumbnail && this.needsPageImage(a))
+        .sort((x, y) => y.published - x.published)
+        .slice(0, 60);
+      await Promise.all(
+        Array.from({ length: 3 }, async () => {
+          for (let a = queue.shift(); a; a = queue.shift()) await this.fillThumbnail(a);
+        }),
+      );
+    } finally {
+      this.fillingThumbs = false;
+    }
+  }
+
+  /** カードの画像が読めなかったとき：記事のページの画像を探し直す（一度だけ）。無ければ、以後は頭文字を出す */
+  thumbnailBroken(path: string): void {
+    const a = this.store.get(path);
+    if (!a) return;
+    if (this.settings.pageThumbnails && this.needsPageImage(a)) void this.fillThumbnail(a);
+    else if (a.thumbnail && !this.thumbTried.has(path)) {
+      this.thumbTried.add(path);
+      void this.store.setFields(path, { thumbnail: "", thumbnail_page: "none" });
+    }
   }
 
   private trimSeen(): void {

@@ -29,6 +29,8 @@ const messages: Partial<Record<MessageKey, string>> = {
   "settings.feedBarDesc": "Muestra tus fuentes suscritas bajo el cuadro de etiquetas, en una carpeta por género, como una barra de marcadores. Elige una fuente para ver solo sus artículos.",
   "settings.cardLarge": "Grandes (miniatura y resumen)",
   "settings.cardCompact": "Compactas (miniatura pequeña y título)",
+  "settings.pageThumbnails": "Miniaturas desde las páginas de artículos",
+  "settings.pageThumbnailsDesc": "Cuando una fuente no trae imagen para un artículo, usar la imagen que la página del artículo indica para compartir (og:image). Feedian descarga cada una de esas páginas una sola vez, del sitio de la fuente.",
   "view.expand": "Expandir esta columna",
   "view.collapse": "Volver a todas las columnas",
   "view.hint.switchGenre": "Otra columna",

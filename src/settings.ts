@@ -31,6 +31,7 @@ export function defaultSettings(contentLang: string): FeedianSettings {
     refreshMinutes: 60,
     visibleColumns: 5,
     cardStyle: "large",
+    pageThumbnails: true,
     showFeedBar: true,
     sortOrder: "personal",
     columnOrder: [],
@@ -327,6 +328,19 @@ export class FeedianSettingTab extends PluginSettingTab {
               save();
               this.plugin.rerender();
             }),
+        ),
+    });
+
+    reading.rows.push({
+      name: t("settings.pageThumbnails"),
+      desc: t("settings.pageThumbnailsDesc"),
+      build: (st) =>
+        st.addToggle((tg) =>
+          tg.setValue(s.pageThumbnails).onChange((v) => {
+            s.pageThumbnails = v;
+            save();
+            if (v) void this.plugin.fillThumbnails();
+          }),
         ),
     });
 

@@ -29,6 +29,8 @@ const messages: Partial<Record<MessageKey, string>> = {
   "settings.feedBarDesc": "Mostra i feed a cui sei iscritto sotto il campo dei tag, in una cartella per genere, come una barra dei preferiti. Scegli un feed per vedere solo i suoi articoli.",
   "settings.cardLarge": "Grandi (miniatura e riassunto)",
   "settings.cardCompact": "Compatte (piccola miniatura e titolo)",
+  "settings.pageThumbnails": "Miniature dalle pagine degli articoli",
+  "settings.pageThumbnailsDesc": "Quando un feed non ha un’immagine per un articolo, usa l’immagine che la pagina dell’articolo indica per la condivisione (og:image). Feedian scarica ciascuna di queste pagine una sola volta, dal sito del feed.",
   "view.expand": "Espandi questa colonna",
   "view.collapse": "Torna a tutte le colonne",
   "view.hint.switchGenre": "Altra colonna",

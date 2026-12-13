@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.18.0 — 2026-12-14
+
+- **Far more articles have a thumbnail.** Many feeds carry no image at all, so their cards showed only a letter. Now, for an article without an image, Feedian looks at the article's page once and uses the picture the page gives for sharing (og:image, or failing that twitter:image, the page's JSON-LD image or the first real picture in the article). It does this in the background after each refresh, newest articles first, and for articles already in your vault. On a test vault, cards with a picture went from 64% to 97%. This can be turned off in Settings → **Thumbnails from article pages**.
+- **A thumbnail that fails to load no longer leaves an empty box:** the card shows the feed's letter instead, and Feedian tries the article page's picture once.
+- Feed images are chosen more carefully: tracking pixels, emoji, small icons, avatars, SVG logos and feed ads are skipped, lazy-loaded images (data-src) are read, relative addresses are resolved, and media:content is used even when the feed does not say it is an image.
+
 ## 0.17.1 — 2026-12-14
 
 - In Settings → **Commands and hotkeys,** commands are now listed in order of importance, from opening the reader and moving between articles down to export and import, instead of picking out the most-used ones with a stronger background. Every row now looks the same.

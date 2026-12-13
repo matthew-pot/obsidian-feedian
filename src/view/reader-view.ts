@@ -600,12 +600,16 @@ export class ReaderView extends ItemView {
       if (this.sel.c === c && this.sel.i === i) card.addClass("is-selected");
       if (a.read) card.addClass("is-read");
       const thumb = card.createDiv("feedian-thumb");
+      const placeholder = () => thumb.prepend(createDiv({ cls: "feedian-thumb-placeholder", text: (a.feedTitle || "?").slice(0, 1) }));
       if (a.thumbnail) {
         const img = thumb.createEl("img", { attr: { src: a.thumbnail, alt: "", loading: "lazy", referrerpolicy: "no-referrer" } });
-        img.onerror = () => img.remove();
-      } else {
-        thumb.createDiv({ cls: "feedian-thumb-placeholder", text: (a.feedTitle || "?").slice(0, 1) });
-      }
+        // 読めなかった画像は、空の枠のままにせず頭文字に替え、記事のページの画像を探し直す
+        img.onerror = () => {
+          img.remove();
+          placeholder();
+          this.plugin.thumbnailBroken(a.path);
+        };
+      } else placeholder();
       if (a.video) {
         const p = thumb.createDiv({ cls: "feedian-badge feedian-badge-video", attr: { "aria-label": t("card.video") } });
         setIcon(p, "play");

@@ -2,6 +2,7 @@
 
 import { parseFeedDate } from "./dates";
 import { unwrapNewsLink } from "./news";
+import { firstImage, usableImage } from "../thumbnail";
 
 export interface ParsedItem {
   guid: string;
@@ -47,19 +48,7 @@ export function htmlToText(html: string): string {
   return (doc.body?.textContent ?? "").replace(/\s+/g, " ").trim();
 }
 
-export function firstImage(html: string, base: string): string | null {
-  if (!html) return null;
-  const doc = new DOMParser().parseFromString(html, "text/html");
-  for (const img of Array.from(doc.querySelectorAll("img"))) {
-    const src = img.getAttribute("src");
-    if (!src || src.startsWith("data:")) continue;
-    // 1ピクセルの計測用画像は除く
-    if (img.getAttribute("width") === "1" || img.getAttribute("height") === "1") continue;
-    const abs = absolutize(src, base);
-    if (abs) return abs;
-  }
-  return null;
-}
+export { firstImage };
 
 export function absolutize(url: string, base: string): string | null {
   try {
@@ -80,20 +69,36 @@ function longest(...xs: string[]): string {
   return xs.reduce((a, b) => (b.length > a.length ? b : a), "");
 }
 
-function mediaThumb(el: Element): string | null {
-  const t = el.getElementsByTagNameNS(NS_MEDIA, "thumbnail")[0];
-  if (t?.getAttribute("url")) return t.getAttribute("url");
+/** フィードが示す画像の URL を、記事の URL から絶対にし、写真でないもの（アイコンなど）は除く */
+function feedImage(url: string | null, base: string): string | null {
+  const abs = url ? absolutize(url.trim(), base) : null;
+  return abs && usableImage(abs) ? abs : null;
+}
+
+function mediaThumb(el: Element, base: string): string | null {
+  for (const t of Array.from(el.getElementsByTagNameNS(NS_MEDIA, "thumbnail"))) {
+    const u = feedImage(t.getAttribute("url"), base);
+    if (u) return u;
+  }
   for (const c of Array.from(el.getElementsByTagNameNS(NS_MEDIA, "content"))) {
     const medium = c.getAttribute("medium");
     const type = c.getAttribute("type") ?? "";
-    if ((medium === "image" || type.startsWith("image/")) && c.getAttribute("url")) return c.getAttribute("url");
+    // 拡張子で画像と分かる media:content も使う（medium・type を書かないフィードがある）
+    const url = c.getAttribute("url");
+    if (medium === "image" || type.startsWith("image/") || (!medium && !type && /\.(jpe?g|png|webp|gif|avif)(\?|$)/i.test(url ?? ""))) {
+      const u = feedImage(url, base);
+      if (u) return u;
+    }
   }
   return null;
 }
 
-function enclosureImage(el: Element): string | null {
+function enclosureImage(el: Element, base: string): string | null {
   for (const e of Array.from(el.children)) {
-    if (e.localName === "enclosure" && (e.getAttribute("type") ?? "").startsWith("image/")) return e.getAttribute("url");
+    if (e.localName === "enclosure" && (e.getAttribute("type") ?? "").startsWith("image/")) {
+      const u = feedImage(e.getAttribute("url"), base);
+      if (u) return u;
+    }
   }
   return null;
 }
@@ -130,7 +135,7 @@ export function parseFeed(xml: string, feedUrl: string): ParsedFeed {
         published: toIso(childText(e, "published") || childText(e, "updated")),
         html,
         summary: clip(htmlToText(summaryRaw || mediaDesc || content), 300),
-        thumbnail: mediaThumb(e) ?? firstImage(html, base),
+        thumbnail: mediaThumb(e, base) ?? firstImage(html, base),
         author: ((a) => (a ? childText(a, "name") || null : null))(childByLocal(e, "author")),
         videoId,
       };
@@ -158,7 +163,7 @@ export function parseFeed(xml: string, feedUrl: string): ParsedFeed {
       html,
       summary: clip(htmlToText(description || encoded), 300),
       // News:Image・News:Source は Bing ニュースの、記事の画像と配信元
-      thumbnail: mediaThumb(e) ?? enclosureImage(e) ?? firstImage(html, base) ?? (childText(e, "Image").replace(/^http:\/\//, "https://") || null),
+      thumbnail: mediaThumb(e, base) ?? enclosureImage(e, base) ?? firstImage(html, base) ?? feedImage(childText(e, "Image").replace(/^http:\/\//, "https://"), base),
       author: childText(e, "creator") || childText(e, "author") || childText(e, "Source") || null,
       videoId: null,
     };

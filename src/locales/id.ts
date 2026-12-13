@@ -29,6 +29,8 @@ const messages: Partial<Record<MessageKey, string>> = {
   "settings.feedBarDesc": "Menampilkan feed langganan Anda di bawah kotak tag, dalam folder per genre, seperti bilah bookmark. Pilih feed untuk melihat artikelnya saja.",
   "settings.cardLarge": "Besar (gambar mini dan ringkasan)",
   "settings.cardCompact": "Ringkas (gambar mini kecil dan judul)",
+  "settings.pageThumbnails": "Thumbnail dari halaman artikel",
+  "settings.pageThumbnailsDesc": "Jika feed tidak punya gambar untuk sebuah artikel, pakai gambar yang ditunjukkan halaman artikel untuk dibagikan (og:image). Feedian mengambil setiap halaman seperti itu sekali saja dari situs feed.",
   "view.expand": "Perluas kolom ini",
   "view.collapse": "Kembali ke semua kolom",
   "view.hint.switchGenre": "Kolom lain",
