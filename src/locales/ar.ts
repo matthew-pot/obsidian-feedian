@@ -5,6 +5,8 @@ const messages: Partial<Record<MessageKey, string>> = {
   "view.empty": "لا توجد خلاصات بعد. أضف خلاصة، أو حدّد وسوم اهتماماتك في الإعدادات للاشتراك من الفهرس.",
   "view.addFeed": "إضافة خلاصة",
   "view.refresh": "تحديث",
+  "view.settings": "إعدادات Feedian",
+  "cmd.settings": "فتح الإعدادات",
   "view.status": "الأعمدة: {columns} · غير المقروءة: {unread}",
   "view.range": "الأعمدة {from}–{to} من {total}",
   "view.otherGroup": "أخرى",

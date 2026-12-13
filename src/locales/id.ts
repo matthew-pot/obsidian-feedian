@@ -5,6 +5,8 @@ const messages: Partial<Record<MessageKey, string>> = {
   "view.empty": "Belum ada feed. Tambahkan feed, atau atur tag minat Anda di pengaturan untuk berlangganan dari katalog.",
   "view.addFeed": "Tambah feed",
   "view.refresh": "Segarkan",
+  "view.settings": "Pengaturan Feedian",
+  "cmd.settings": "Buka pengaturan",
   "view.status": "{columns} kolom · {unread} belum dibaca",
   "view.range": "Kolom {from}–{to} dari {total}",
   "view.otherGroup": "Lainnya",

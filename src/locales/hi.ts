@@ -5,6 +5,8 @@ const messages: Partial<Record<MessageKey, string>> = {
   "view.empty": "अभी कोई फ़ीड नहीं है। कोई फ़ीड जोड़ें, या कैटलॉग से सदस्यता लेने के लिए सेटिंग्स में अपने रुचि टैग सेट करें।",
   "view.addFeed": "फ़ीड जोड़ें",
   "view.refresh": "रीफ़्रेश करें",
+  "view.settings": "Feedian की सेटिंग्स",
+  "cmd.settings": "सेटिंग्स खोलें",
   "view.status": "{columns} कॉलम · {unread} अपठित",
   "view.range": "कॉलम {from}–{to} / {total}",
   "view.otherGroup": "अन्य",

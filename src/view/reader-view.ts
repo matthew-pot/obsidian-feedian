@@ -211,6 +211,9 @@ export class ReaderView extends ItemView {
     const add = right.createEl("button", { cls: "clickable-icon", attr: { "aria-label": t("view.addFeed") } });
     setIcon(add, "plus");
     add.onclick = () => this.plugin.openAddFeed();
+    const gear = right.createEl("button", { cls: "clickable-icon", attr: { "aria-label": t("view.settings") } });
+    setIcon(gear, "settings");
+    gear.onclick = () => this.plugin.openSettings();
 
     if (this.columns.length === 0) {
       root.createDiv({ cls: "feedian-empty", text: t("view.empty") });

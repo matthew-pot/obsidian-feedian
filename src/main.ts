@@ -67,6 +67,7 @@ export default class FeedianPlugin extends Plugin {
     this.addCommand({ id: "refresh", name: t("cmd.refresh"), callback: () => void this.refreshAll(true) });
     this.addCommand({ id: "add-feed", name: t("cmd.add"), callback: () => this.openAddFeed() });
     this.addCommand({ id: "choose-locale", name: t("cmd.locale"), callback: () => this.openLocale() });
+    this.addCommand({ id: "open-settings", name: t("cmd.settings"), callback: () => this.openSettings() });
     this.addCommand({ id: "suggest-feeds", name: t("cmd.suggest"), callback: () => this.openSuggestions() });
     // 記事の操作（Feedly・Inoreader と同じキーを、リーダーの画面の中で受け付ける。ここではコマンドとしても出す）
     const viewCmd = (id: string, name: string, fn: (v: ReaderView) => void) =>
@@ -394,6 +395,15 @@ export default class FeedianPlugin extends Plugin {
     await this.autoRegister(true);
     this.rerender();
     this.scheduleRank();
+  }
+
+  /** Obsidian の設定画面を、Feedian のページで開く */
+  openSettings(): void {
+    // app.setting は公開の型にないが、プラグインの設定を開く定番の方法（なければ何もしない）
+    const setting = (this.app as unknown as { setting?: { open: () => void; openTabById: (id: string) => void } }).setting;
+    if (!setting) return;
+    setting.open();
+    setting.openTabById(this.manifest.id);
   }
 
   /** 言語と国・地域の画面を開く */

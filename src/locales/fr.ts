@@ -6,6 +6,8 @@ const messages: Partial<Record<MessageKey, string>> = {
   "view.empty": "Aucun flux pour l’instant. Ajoutez un flux, ou définissez vos tags d’intérêt dans les paramètres pour vous abonner à des flux du catalogue.",
   "view.addFeed": "Ajouter un flux",
   "view.refresh": "Actualiser",
+  "view.settings": "Paramètres de Feedian",
+  "cmd.settings": "Ouvrir les paramètres",
   "view.status": "{columns} colonnes · {unread} non lus",
   "view.range": "Colonnes {from}–{to} sur {total}",
   "view.otherGroup": "Autres",

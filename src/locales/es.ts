@@ -5,6 +5,8 @@ const messages: Partial<Record<MessageKey, string>> = {
   "view.empty": "Todavía no hay fuentes. Agrega una fuente o define tus etiquetas de interés en la configuración para suscribirte desde el catálogo.",
   "view.addFeed": "Agregar fuente",
   "view.refresh": "Actualizar",
+  "view.settings": "Configuración de Feedian",
+  "cmd.settings": "Abrir la configuración",
   "view.status": "{columns} columnas · {unread} sin leer",
   "view.range": "Columnas {from}–{to} de {total}",
   "view.otherGroup": "Otros",

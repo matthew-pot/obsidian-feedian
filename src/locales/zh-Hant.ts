@@ -5,6 +5,8 @@ const messages: Partial<Record<MessageKey, string>> = {
   "view.empty": "還沒有訂閱來源。請新增訂閱來源，或在設定中填寫興趣標籤，從目錄自動訂閱。",
   "view.addFeed": "新增訂閱來源",
   "view.refresh": "重新整理",
+  "view.settings": "Feedian 設定",
+  "cmd.settings": "開啟設定",
   "view.status": "{columns} 欄 · {unread} 篇未讀",
   "view.range": "第 {from}–{to} 欄，共 {total} 欄",
   "view.otherGroup": "其他",

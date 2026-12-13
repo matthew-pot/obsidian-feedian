@@ -5,6 +5,8 @@ const messages: Partial<Record<MessageKey, string>> = {
   "view.empty": "Noch keine Feeds. Füge einen Feed hinzu oder lege in den Einstellungen Interessen-Tags fest, um Feeds aus dem Katalog zu abonnieren.",
   "view.addFeed": "Feed hinzufügen",
   "view.refresh": "Aktualisieren",
+  "view.settings": "Feedian-Einstellungen",
+  "cmd.settings": "Einstellungen öffnen",
   "view.status": "{columns} Spalten · {unread} ungelesen",
   "view.range": "Spalten {from}–{to} von {total}",
   "view.otherGroup": "Sonstiges",
