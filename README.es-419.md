@@ -4,6 +4,8 @@
 
 <p align="center"><a href="README.md">English</a> · <a href="README.ja.md">日本語</a> · <a href="README.zh-CN.md">简体中文</a> · <a href="README.ko.md">한국어</a> · Español (Latinoamérica) · <a href="README.pt-BR.md">Português (Brasil)</a></p>
 
+<p align="center"><img src="assets/feedian-demo.gif" alt="Feedian: pasa el cursor sobre una tarjeta para ver el resumen y haz clic para leer el texto completo con notas relacionadas de tu bóveda" width="960"></p>
+
 ## Qué hace
 
 - **Tarjetas en columnas.** Los artículos de tus fuentes aparecen como tarjetas con miniatura, agrupados en columnas por tema. Por defecto caben cinco columnas; un control deslizante te lleva a las demás. Puedes expandir una columna para que sus tarjetas ocupen toda la vista, o cambiar a tarjetas compactas que muestran una miniatura pequeña, el título, el sitio de origen y la fecha.

@@ -4,6 +4,8 @@
 
 <p align="center"><a href="README.md">English</a> · <a href="README.ja.md">日本語</a> · <a href="README.zh-CN.md">简体中文</a> · <a href="README.ko.md">한국어</a> · <a href="README.es-419.md">Español (Latinoamérica)</a> · Português (Brasil)</p>
 
+<p align="center"><img src="assets/feedian-demo.gif" alt="Feedian: passe o cursor sobre um cartão para ver o resumo e clique para ler o texto completo com notas relacionadas do seu cofre" width="960"></p>
+
 ## O que ele faz
 
 - **Cartões em colunas.** Os artigos dos seus feeds aparecem como cartões com miniatura, separados em colunas por tema. Por padrão cabem cinco colunas; um controle deslizante leva às demais. Expanda uma coluna para que os cartões dela ocupem a tela toda, ou mude para cartões compactos, que mostram uma miniatura pequena, o título, a fonte e a data.

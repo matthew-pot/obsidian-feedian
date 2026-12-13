@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+- In the related panel, shared words are quoted the way your language quotes them (“tripod” in English), instead of always in Japanese brackets.
+- The READMEs open with a short demo.
+
 ## 0.2.1 — 2026-12-13
 
 - Catalog: the monthly review added 11 feeds and removed 15 that had stopped working or no longer fit (512 feeds in all).

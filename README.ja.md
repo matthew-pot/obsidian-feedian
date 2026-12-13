@@ -4,6 +4,8 @@
 
 <p align="center"><a href="README.md">English</a> · 日本語 · <a href="README.zh-CN.md">简体中文</a> · <a href="README.ko.md">한국어</a> · <a href="README.es-419.md">Español (Latinoamérica)</a> · <a href="README.pt-BR.md">Português (Brasil)</a></p>
 
+<p align="center"><img src="assets/feedian-demo.gif" alt="Feedian：カードにマウスを重ねると概要が出て、クリックすると全文と Vault の関連ノートが開く" width="960"></p>
+
 ## できること
 
 - **列に並んだカード。** 購読したフィードの記事が、サムネイル付きのカードになって、話題ごとの列に並びます。初期設定では5列が見え、残りはスライダーで表示します。1つの列を拡大して画面いっぱいに並べることも、小さなサムネイル・タイトル・発信者・日付だけの細長いカードに切り替えることもできます。

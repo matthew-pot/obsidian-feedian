@@ -4,6 +4,8 @@
 
 <p align="center"><a href="README.md">English</a> · <a href="README.ja.md">日本語</a> · <a href="README.zh-CN.md">简体中文</a> · 한국어 · <a href="README.es-419.md">Español (Latinoamérica)</a> · <a href="README.pt-BR.md">Português (Brasil)</a></p>
 
+<p align="center"><img src="assets/feedian-demo.gif" alt="Feedian: 카드에 마우스를 올리면 요약이 보이고, 클릭하면 전문과 보관소의 관련 노트가 열립니다" width="960"></p>
+
 ## 주요 기능
 
 - **열로 나뉜 카드.** 피드의 기사가 썸네일이 있는 카드로 표시되고, 주제별로 열에 나뉘어 정리됩니다. 기본으로 다섯 열이 보이며, 나머지 열은 슬라이더로 넘겨 볼 수 있습니다. 한 열을 확대해 화면 전체에 그 열의 카드를 표시하거나, 작은 썸네일과 제목, 출처, 날짜만 보여 주는 작은 카드로 바꿀 수도 있습니다.

@@ -4,6 +4,8 @@
 
 <p align="center"><a href="README.md">English</a> · <a href="README.ja.md">日本語</a> · 简体中文 · <a href="README.ko.md">한국어</a> · <a href="README.es-419.md">Español (Latinoamérica)</a> · <a href="README.pt-BR.md">Português (Brasil)</a></p>
 
+<p align="center"><img src="assets/feedian-demo.gif" alt="Feedian：将鼠标悬停在卡片上查看摘要，点击即可阅读全文并查看仓库中的相关笔记" width="960"></p>
+
 ## 功能
 
 - **分栏卡片。** 订阅源中的文章以带缩略图的卡片显示，并按主题分栏排列。默认显示五栏，用滑块可以查看其余各栏。可以把某一栏展开铺满整个视图，也可以切换为紧凑卡片，只显示小缩略图、标题、来源和日期。
