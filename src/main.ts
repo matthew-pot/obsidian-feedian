@@ -5,8 +5,10 @@ import { defaultSettings, FeedianSettingTab } from "./settings";
 import { I18n, contentLangFor } from "./i18n";
 import { ArticleStore } from "./store";
 import { parseFeed, discoverFeeds, youtubeFeedUrl, youtubeNoShorts, htmlToText, type ParsedFeed } from "./feeds/parse";
-import { searchCatalog, suggestFeeds, type Catalog, type CatalogFeed, type LanguageWeight, type SearchHit, type Suggestion } from "./catalog/catalog";
+import { resolveTag, searchCatalog, suggestFeeds, type Catalog, type CatalogFeed, type LanguageWeight, type SearchHit, type Suggestion } from "./catalog/catalog";
 import { topField, CONTENT_LANGS, normalizeTerm } from "./catalog/vocab";
+import { claudeFindSources, aiAvailable, findClaude } from "./ai";
+import { resolveSource, type FoundFeed } from "./feeds/discover";
 import { RelatedService } from "./related/service";
 import { RankService } from "./rank/service";
 import { ReaderView, VIEW_TYPE } from "./view/reader-view";
@@ -227,6 +229,41 @@ export default class FeedianPlugin extends Plugin {
 
   openAddFeed(query = ""): void {
     new AddFeedModal(this.app, this, query).open();
+  }
+
+  /** ウェブで探せるか（デスクトップで、Claude Code があるとき） */
+  canSearchWeb(): boolean {
+    return aiAvailable() && !!findClaude(this.settings.translation.claudePath);
+  }
+
+  /**
+   * 自然言語の問い合わせから、ウェブ上のフィードを探す。Claude Code がサイトや YouTube のチャンネルを挙げ、
+   * Feedian が実際に取得して、フィードがあり、更新が続き、件数が多すぎないものだけを返す
+   */
+  async searchWeb(query: string): Promise<FoundFeed[]> {
+    const s = this.settings;
+    const tr = s.translation;
+    const langs = [...s.languages].sort((a, b) => b.weight - a.weight).map((l) => l.lang);
+    const sources = await claudeFindSources(query, langs, s.regions, { path: tr.claudePath, model: tr.claudeModel });
+    const get = async (url: string) => {
+      const r = await requestUrl({ url, throw: false });
+      return { status: r.status, text: r.status === 200 ? r.text : "" };
+    };
+    // 4つずつ並べて確かめる
+    const out: (FoundFeed | null)[] = [];
+    for (let i = 0; i < sources.length; i += 4) {
+      out.push(...(await Promise.all(sources.slice(i, i + 4).map((src) => resolveSource(src, get).catch(() => null)))));
+    }
+    const seen = new Set<string>();
+    return out.filter((f): f is FoundFeed => !!f && !seen.has(f.url) && !!seen.add(f.url));
+  }
+
+  /** ウェブで見つけたフィードを購読する。列は問い合わせの話題（語彙にあればその分野、なければ問い合わせの言葉） */
+  async subscribeFound(feed: FoundFeed, query: string): Promise<boolean> {
+    const concept = resolveTag(query);
+    const group = concept ? topField(concept) : query.trim().slice(0, 40);
+    this.settings.dismissedFeeds = this.settings.dismissedFeeds.filter((u) => u !== feed.url);
+    return this.addFeed(feed.url, group);
   }
 
   openColumns(): void {

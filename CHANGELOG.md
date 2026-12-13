@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.6.0 — 2026-12-13
+
+- **Search the web for feeds, in plain words.** In the search (**+**), type what you want to read about in your own words and choose **Search the web**. Claude Code looks for websites and YouTube channels in your languages and countries, using web search only. Feedian then checks each one itself: it follows the feed the page links to, tries the usual feed addresses when there is none, turns YouTube channels into their feed without Shorts, and keeps only feeds that work, are still updated and do not post too much. Subscribe right from the results; they go to a column for your topic. Desktop only, with Claude Code installed; it takes 20–60 seconds.
+
 ## 0.5.2 — 2026-12-13
 
 - **Drag columns to reorder them.** Grab a column by its header and drop it to the left or right of another.

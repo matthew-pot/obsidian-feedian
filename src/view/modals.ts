@@ -1,6 +1,7 @@
 import { App, Modal, Setting, debounce } from "obsidian";
 import type FeedianPlugin from "../main";
 import type { CatalogFeed, Suggestion } from "../catalog/catalog";
+import type { FoundFeed } from "../feeds/discover";
 import { conceptLabel, CONCEPTS, VOCAB, normalizeTerm, topField } from "../catalog/vocab";
 import { columnKeyFor, columnLabel, VIDEO_COLUMN, WORD_PREFIX } from "./columns";
 import { regionName } from "../catalog/regions";
@@ -100,8 +101,102 @@ export class AddFeedModal extends Modal {
     if (!q) this.headEl.setText(hits.length ? t("search.suggested") : t("search.empty"));
     else if (hits.length) this.headEl.setText(t("search.count", { count: hits.length }));
     else this.headEl.setText(url ? "" : t("search.none", { query: q }));
+    // ウェブで探す（Claude）。カタログの候補より上に置くが、Enter で勝手に動かないよう、選択はカタログの候補に置く
+    const webStart = this.rows.length;
+    if (q && !url && this.plugin.canSearchWeb()) this.renderWeb(q);
+    const firstHit = this.rows.length;
     for (const h of hits) this.renderHit(h.feed, h.concept);
-    this.select(0);
+    this.select(hits.length ? firstHit : webStart);
+  }
+
+  /** ウェブ検索の状態（問い合わせが変わったら最初から） */
+  private web: { query: string; state: "idle" | "busy" | "done" | "error"; found: FoundFeed[]; error: string } = {
+    query: "",
+    state: "idle",
+    found: [],
+    error: "",
+  };
+
+  private renderWeb(q: string): void {
+    const { t } = this.plugin.i18n;
+    if (this.web.query !== q) this.web = { query: q, state: "idle", found: [], error: "" };
+    const w = this.web;
+    const row = this.listEl.createDiv({ cls: "feedian-search-row feedian-search-web", attr: { role: "option" } });
+    const info = row.createDiv("feedian-search-info");
+    info.createDiv({ cls: "feedian-search-title", text: t("search.web", { query: q }) });
+    const meta = info.createDiv({ cls: "feedian-search-meta" });
+    const btn = row.createEl("button", { cls: "feedian-search-btn" });
+    if (w.state === "busy") {
+      meta.setText(t("search.webSearching"));
+      btn.setText(t("search.webButton"));
+      btn.setAttr("disabled", "true");
+    } else {
+      meta.setText(
+        w.state === "done" ? (w.found.length ? t("search.webCount", { count: w.found.length }) : t("search.webNone")) : w.state === "error" ? t("search.webFailed", { error: w.error }) : t("search.webDesc"),
+      );
+      btn.setText(w.state === "idle" ? t("search.webButton") : t("search.webAgain"));
+      btn.toggleClass("mod-cta", w.state === "idle");
+    }
+    const act = () => {
+      if (this.web.state === "busy") return;
+      const query = q;
+      this.web = { query, state: "busy", found: [], error: "" };
+      this.renderList();
+      void this.plugin
+        .searchWeb(query)
+        .then((found) => {
+          if (this.web.query === query) this.web = { query, state: "done", found, error: "" };
+        })
+        .catch((e: unknown) => {
+          if (this.web.query === query) this.web = { query, state: "error", found: [], error: e instanceof Error ? e.message : String(e) };
+        })
+        .finally(() => {
+          if (this.query === query) this.renderList();
+        });
+    };
+    btn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      act();
+    });
+    this.addRow(row, act);
+    for (const f of w.found) this.renderFound(f, q);
+  }
+
+  /** ウェブで見つけて確かめたフィード */
+  private renderFound(feed: FoundFeed, query: string): void {
+    const { t } = this.plugin.i18n;
+    const row = this.listEl.createDiv({ cls: "feedian-search-row is-sub", attr: { role: "option" } });
+    const info = row.createDiv("feedian-search-info");
+    info.createDiv({ cls: "feedian-search-title", text: feed.title });
+    let host = "";
+    try {
+      host = new URL(feed.siteUrl || feed.url).hostname.replace(/^www\./, "");
+    } catch {
+      // URL でない
+    }
+    const parts = [host, feed.language.toUpperCase(), feed.kind === "video" ? t("card.video") : "", feed.perDay ? t("search.perDay", { count: feed.perDay }) : "", feed.why];
+    info.createDiv({ cls: "feedian-search-meta", text: parts.filter(Boolean).join(" · ") });
+    const btn = row.createEl("button", { cls: "feedian-search-btn" });
+    const paint = () => {
+      const on = this.plugin.isSubscribed(feed.url);
+      btn.setText(on ? t("search.subscribed") : t("search.subscribe"));
+      btn.toggleClass("mod-cta", !on);
+      row.toggleClass("is-subscribed", on);
+    };
+    paint();
+    const act = () => {
+      const done = this.plugin.isSubscribed(feed.url) ? this.plugin.unsubscribeUrl(feed.url).then(() => true) : this.plugin.subscribeFound(feed, query);
+      btn.setAttr("disabled", "true");
+      void done.finally(() => {
+        btn.removeAttribute("disabled");
+        paint();
+      });
+    };
+    btn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      act();
+    });
+    this.addRow(row, act);
   }
 
   private renderHit(feed: CatalogFeed, concept: string): void {
