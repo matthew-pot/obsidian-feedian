@@ -40,6 +40,10 @@ export class ReaderView extends ItemView {
   private resizeObserver: ResizeObserver | null = null;
   private trackEl!: HTMLElement;
   private bodyEl!: HTMLElement;
+  /** 細長いカードにマウスを重ねたときに出す、概要文の吹き出し */
+  private tipEl: HTMLElement | null = null;
+  private tipTimer = 0;
+  private tipWin: Window = window;
 
   constructor(
     leaf: WorkspaceLeaf,
@@ -76,6 +80,7 @@ export class ReaderView extends ItemView {
   }
 
   async onClose(): Promise<void> {
+    this.hideTip();
     this.resizeObserver?.disconnect();
     this.modal?.close();
   }
@@ -143,6 +148,7 @@ export class ReaderView extends ItemView {
 
     const root = this.contentEl;
     const hadFocus = root.contains(activeDocument.activeElement);
+    this.hideTip();
     root.empty();
     const compact = this.plugin.settings.cardStyle === "compact";
     root.toggleClass("feedian-compact", compact);
@@ -257,6 +263,7 @@ export class ReaderView extends ItemView {
     setIcon(zoom, isEx ? "minimize-2" : "maximize-2");
     zoom.addEventListener("click", () => (isEx ? this.collapse() : this.expand(col.key)));
     const list = sec.createDiv("feedian-column-list");
+    list.addEventListener("scroll", () => this.hideTip(), { passive: true });
     if (!col.items.length) list.createDiv({ cls: "feedian-column-empty", text: t("view.columnEmpty") });
     col.items.forEach((a, i) => {
       const card = list.createEl("button", { cls: "feedian-card" });
@@ -290,7 +297,12 @@ export class ReaderView extends ItemView {
       meta.createSpan({ text: "·" });
       meta.createSpan({ text: timeAgo(a.published, this.plugin.i18n.lang) });
       if (a.lang) meta.createSpan({ cls: "feedian-lang", text: a.lang.toUpperCase() });
+      if (summary && this.plugin.settings.cardStyle === "compact") {
+        card.addEventListener("mouseenter", () => this.showTip(card, summary));
+        card.addEventListener("mouseleave", () => this.hideTip());
+      }
       card.addEventListener("click", () => {
+        this.hideTip();
         this.sel = { c, i };
         this.openSelected();
       });
@@ -302,6 +314,34 @@ export class ReaderView extends ItemView {
         }
       });
     });
+  }
+
+  /** 概要文の吹き出しを、カードの下（入らなければ上）に少し遅れて出す */
+  private showTip(card: HTMLElement, text: string): void {
+    this.hideTip();
+    const win = card.win;
+    this.tipWin = win;
+    this.tipTimer = win.setTimeout(() => {
+      if (!card.isConnected) return;
+      const tip = card.doc.body.createDiv({ cls: "feedian-tip", text });
+      const r = card.getBoundingClientRect();
+      const width = Math.max(r.width, 280);
+      const left = Math.min(Math.max(8, r.left), win.innerWidth - width - 8);
+      tip.setCssProps({ "--feedian-tip-left": `${left}px`, "--feedian-tip-width": `${width}px` });
+      const below = r.bottom + 6;
+      const h = tip.offsetHeight;
+      const top = below + h > win.innerHeight - 8 ? Math.max(8, r.top - h - 6) : below;
+      tip.setCssProps({ "--feedian-tip-top": `${top}px` });
+      tip.addClass("is-shown");
+      this.tipEl = tip;
+    }, 250);
+  }
+
+  private hideTip(): void {
+    if (this.tipTimer) this.tipWin.clearTimeout(this.tipTimer);
+    this.tipTimer = 0;
+    this.tipEl?.remove();
+    this.tipEl = null;
   }
 
   private cardEl(): HTMLElement | null {
@@ -410,6 +450,7 @@ export class ReaderView extends ItemView {
   openSelected(translate = false): void {
     const a = this.selected();
     if (!a) return;
+    this.hideTip();
     if (this.modal) this.modal.close();
     this.modal = new ArticleModal(this.plugin, this, a.path, translate);
     this.modal.onClosed = () => {

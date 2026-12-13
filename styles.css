@@ -606,3 +606,30 @@
   grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
   gap: 8px;
 }
+
+/* 細長いカードの概要文の吹き出し */
+.feedian-tip {
+  position: fixed;
+  z-index: var(--layer-tooltip);
+  top: var(--feedian-tip-top, 0);
+  left: var(--feedian-tip-left, 0);
+  width: var(--feedian-tip-width, 300px);
+  max-width: calc(100vw - 16px);
+  padding: 10px 12px;
+  border-radius: var(--radius-m);
+  background: var(--background-primary);
+  border: 1px solid var(--background-modifier-border);
+  box-shadow: var(--shadow-s);
+  color: var(--text-normal);
+  font-size: var(--font-ui-small);
+  line-height: 1.55;
+  pointer-events: none;
+  display: -webkit-box;
+  -webkit-line-clamp: 8;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  visibility: hidden;
+}
+.feedian-tip.is-shown {
+  visibility: visible;
+}
