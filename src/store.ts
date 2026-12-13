@@ -1,0 +1,228 @@
+// 記事のノートの保存と索引。すべての記事を1件ずつノートにし、上限を超えたら古いものから削除する。
+// 削除しないもの: 保存した記事（saved: true）、記事フォルダの外のノートからリンクされた記事。
+
+import { App, TFile, normalizePath, stringifyYaml, htmlToMarkdown, getFrontMatterInfo, Events } from "obsidian";
+import type { ArticleMeta, Subscription } from "./types";
+import type { ParsedItem } from "./feeds/parse";
+
+export const TR_START = "%% feedian:translation %%";
+export const TR_END = "%% feedian:translation-end %%";
+
+export function safeName(s: string, max = 80): string {
+  const cleaned = s
+    .replace(/[\\/:*?"<>|#^[\]]/g, " ")
+    .replace(/\s+/g, " ")
+    .trim()
+    .replace(/^\.+/, "");
+  return (cleaned || "Untitled").slice(0, max).trim();
+}
+
+/** 取り込む前の HTML の掃除：危ない要素を除き、相対 URL を絶対にする。 */
+export function cleanHtml(html: string, base: string): HTMLElement {
+  const doc = new DOMParser().parseFromString(html, "text/html");
+  doc.querySelectorAll("script, style, noscript, iframe, form, input, button, object, embed, link, meta").forEach((e) => e.remove());
+  doc.querySelectorAll("img").forEach((img) => {
+    const src = img.getAttribute("src") ?? img.getAttribute("data-src") ?? "";
+    if (img.getAttribute("width") === "1" || img.getAttribute("height") === "1" || !src || src.startsWith("data:")) {
+      img.remove();
+      return;
+    }
+    try {
+      img.setAttribute("src", new URL(src, base).href);
+    } catch {
+      img.remove();
+    }
+  });
+  doc.querySelectorAll("a[href]").forEach((a) => {
+    try {
+      a.setAttribute("href", new URL(a.getAttribute("href") ?? "", base).href);
+    } catch {
+      a.removeAttribute("href");
+    }
+  });
+  return doc.body;
+}
+
+function str(v: unknown): string {
+  return typeof v === "string" ? v : typeof v === "number" || typeof v === "boolean" ? String(v) : "";
+}
+
+export class ArticleStore extends Events {
+  private index = new Map<string, ArticleMeta>();
+
+  constructor(
+    private app: App,
+    private folder: () => string,
+  ) {
+    super();
+  }
+
+  inFolder(path: string): boolean {
+    const f = normalizePath(this.folder());
+    return path.startsWith(f + "/");
+  }
+
+  all(): ArticleMeta[] {
+    return [...this.index.values()];
+  }
+
+  get(path: string): ArticleMeta | undefined {
+    return this.index.get(path);
+  }
+
+  /** frontmatter から索引を作り直す */
+  rebuild(): void {
+    this.index.clear();
+    for (const f of this.app.vault.getMarkdownFiles()) this.refreshFile(f, false);
+    this.trigger("changed");
+  }
+
+  refreshFile(file: TFile, notify = true): void {
+    const fm = this.app.metadataCache.getFileCache(file)?.frontmatter;
+    if (!fm || fm.feedian !== "article") {
+      if (this.index.delete(file.path) && notify) this.trigger("changed");
+      return;
+    }
+    const published = Date.parse(str(fm.published));
+    this.index.set(file.path, {
+      path: file.path,
+      title: file.basename,
+      subId: str(fm.feed_id),
+      feedTitle: str(fm.feed),
+      url: str(fm.url),
+      published: Number.isNaN(published) ? file.stat.ctime : published,
+      lang: str(fm.lang),
+      thumbnail: str(fm.thumbnail),
+      summary: str(fm.summary),
+      titleTr: str(fm.title_tr),
+      summaryTr: str(fm.summary_tr),
+      read: fm.read === true,
+      saved: fm.saved === true,
+      fulltext: str(fm.fulltext),
+      video: str(fm.video),
+    });
+    if (notify) this.trigger("changed");
+  }
+
+  forget(path: string): void {
+    if (this.index.delete(path)) this.trigger("changed");
+  }
+
+  async create(sub: Subscription, item: ParsedItem, extra: { titleTr?: string; summaryTr?: string }): Promise<TFile> {
+    const folder = normalizePath(`${this.folder()}/${safeName(sub.title || new URL(sub.url).hostname, 60)}`);
+    if (!this.app.vault.getAbstractFileByPath(folder)) await this.app.vault.createFolder(folder).catch(() => undefined);
+    const base = safeName(item.title || item.link || "Untitled");
+    let path = normalizePath(`${folder}/${base}.md`);
+    for (let n = 2; this.app.vault.getAbstractFileByPath(path); n++) path = normalizePath(`${folder}/${base} ${n}.md`);
+
+    const fm: Record<string, unknown> = {
+      feedian: "article",
+      feed: sub.title,
+      feed_id: sub.id,
+      url: item.link,
+      published: item.published ?? new Date().toISOString(),
+      lang: sub.lang ?? "",
+      thumbnail: item.thumbnail ?? "",
+      summary: item.summary,
+      read: false,
+      saved: false,
+      fulltext: sub.fulltext === "page" ? "page" : "feed",
+    };
+    if (item.author) fm.author = item.author;
+    if (item.videoId) fm.video = item.videoId;
+    if (extra.titleTr) fm.title_tr = extra.titleTr;
+    if (extra.summaryTr) fm.summary_tr = extra.summaryTr;
+
+    let body = item.html ? htmlToMarkdown(cleanHtml(item.html, item.link || sub.url)).trim() : "";
+    if (item.videoId) body = `![](https://www.youtube.com/watch?v=${item.videoId})\n\n${body}`;
+    const content = `---\n${stringifyYaml(fm)}---\n\n${body}\n`;
+    return this.app.vault.create(path, content);
+  }
+
+  async setFlag(path: string, key: "read" | "saved", value: boolean): Promise<void> {
+    const f = this.app.vault.getFileByPath(path);
+    if (!f) return;
+    await this.app.fileManager.processFrontMatter(f, (fm: Record<string, unknown>) => {
+      fm[key] = value;
+    });
+    const m = this.index.get(path);
+    if (m) {
+      m[key] = value;
+      this.trigger("changed");
+    }
+  }
+
+  async setFields(path: string, fields: Record<string, string>): Promise<void> {
+    const f = this.app.vault.getFileByPath(path);
+    if (!f) return;
+    await this.app.fileManager.processFrontMatter(f, (fm: Record<string, unknown>) => {
+      Object.assign(fm, fields);
+    });
+  }
+
+  /** 本文と訳文（frontmatter を除く） */
+  async readBody(path: string): Promise<{ body: string; translation: string | null }> {
+    const f = this.app.vault.getFileByPath(path);
+    if (!f) return { body: "", translation: null };
+    const text = await this.app.vault.cachedRead(f);
+    const info = getFrontMatterInfo(text);
+    const rest = text.slice(info.contentStart);
+    const s = rest.indexOf(TR_START);
+    if (s < 0) return { body: rest.trim(), translation: null };
+    const e = rest.indexOf(TR_END, s);
+    return {
+      body: (rest.slice(0, s) + (e >= 0 ? rest.slice(e + TR_END.length) : "")).trim(),
+      translation: rest.slice(s + TR_START.length, e >= 0 ? e : undefined).trim(),
+    };
+  }
+
+  /** 本文を置き換える（訳文は残す） */
+  async replaceBody(path: string, body: string): Promise<void> {
+    const f = this.app.vault.getFileByPath(path);
+    if (!f) return;
+    await this.app.vault.process(f, (text) => {
+      const info = getFrontMatterInfo(text);
+      const head = text.slice(0, info.contentStart);
+      const rest = text.slice(info.contentStart);
+      const s = rest.indexOf(TR_START);
+      const tr = s >= 0 ? "\n\n" + rest.slice(s).trim() : "";
+      return `${head}\n${body.trim()}${tr}\n`;
+    });
+  }
+
+  async writeTranslation(path: string, translation: string): Promise<void> {
+    const f = this.app.vault.getFileByPath(path);
+    if (!f) return;
+    await this.app.vault.process(f, (text) => {
+      const s = text.indexOf(TR_START);
+      const base = s >= 0 ? text.slice(0, s).trimEnd() : text.trimEnd();
+      return `${base}\n\n${TR_START}\n${translation.trim()}\n${TR_END}\n`;
+    });
+  }
+
+  /** 上限を超えた分を古い順に削除する。削除した件数を返す。 */
+  async prune(max: number): Promise<number> {
+    const list = this.all().sort((a, b) => a.published - b.published);
+    let excess = list.length - max;
+    if (excess <= 0) return 0;
+    const linked = new Set<string>();
+    const resolved = this.app.metadataCache.resolvedLinks;
+    for (const src in resolved) {
+      if (this.inFolder(src)) continue;
+      for (const dst in resolved[src]) linked.add(dst);
+    }
+    let removed = 0;
+    for (const a of list) {
+      if (excess <= 0) break;
+      if (a.saved || linked.has(a.path)) continue;
+      const f = this.app.vault.getFileByPath(a.path);
+      if (!f) continue;
+      await this.app.fileManager.trashFile(f);
+      this.index.delete(a.path);
+      excess--;
+      removed++;
+    }
+    if (removed) this.trigger("changed");
+    return removed;
+  }
+}

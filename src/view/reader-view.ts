@@ -1,0 +1,405 @@
+// リーダーの画面：分野ごとの列にカードを並べる。原則5列で、6列以上はスライダーで見る。
+// キー操作（Feedly・Inoreader と同じ）：O/Enter 開く、V 元記事、J/K 次・前、N/P 選択の上下、
+// S 保存、M 既読、T 翻訳、[ ] と Shift+←/→ でスライド、矢印で移動、Home/End。
+
+import { ItemView, WorkspaceLeaf, setIcon, debounce } from "obsidian";
+import type FeedianPlugin from "../main";
+import type { ArticleMeta } from "../types";
+import { conceptLabel, CONCEPTS } from "../catalog/vocab";
+import { ArticleModal } from "./article-modal";
+
+export const VIEW_TYPE = "feedian-reader";
+const COL_MIN = 240;
+const GAP = 12;
+const PER_COLUMN = 80;
+
+export interface Column {
+  key: string;
+  label: string;
+  items: ArticleMeta[];
+}
+
+export function timeAgo(ts: number, lang: string): string {
+  const s = Math.max(0, (Date.now() - ts) / 1000);
+  const rtf = new Intl.RelativeTimeFormat(lang, { numeric: "auto", style: "short" });
+  if (s < 3600) return rtf.format(-Math.max(1, Math.round(s / 60)), "minute");
+  if (s < 86400) return rtf.format(-Math.round(s / 3600), "hour");
+  if (s < 86400 * 30) return rtf.format(-Math.round(s / 86400), "day");
+  return new Date(ts).toLocaleDateString(lang);
+}
+
+export class ReaderView extends ItemView {
+  private sel = { c: 0, i: 0 };
+  private off = 0;
+  private width = 0;
+  private columns: Column[] = [];
+  private modal: ArticleModal | null = null;
+  private resizeObserver: ResizeObserver | null = null;
+  private trackEl!: HTMLElement;
+  private bodyEl!: HTMLElement;
+
+  constructor(
+    leaf: WorkspaceLeaf,
+    private plugin: FeedianPlugin,
+  ) {
+    super(leaf);
+  }
+
+  getViewType(): string {
+    return VIEW_TYPE;
+  }
+  getDisplayText(): string {
+    return "Feedian";
+  }
+  getIcon(): string {
+    return "rss";
+  }
+
+  async onOpen(): Promise<void> {
+    this.contentEl.addClass("feedian-root");
+    this.contentEl.setAttr("tabindex", "0");
+    this.registerDomEvent(this.contentEl, "keydown", (e) => this.onKey(e));
+    this.registerEvent(this.plugin.store.on("changed", this.scheduleRender));
+    this.resizeObserver = new ResizeObserver(() => {
+      const w = this.contentEl.clientWidth;
+      if (Math.abs(w - this.width) > 4) {
+        this.width = w;
+        this.render();
+      }
+    });
+    this.resizeObserver.observe(this.contentEl);
+    this.width = this.contentEl.clientWidth;
+    this.render();
+  }
+
+  async onClose(): Promise<void> {
+    this.resizeObserver?.disconnect();
+    this.modal?.close();
+  }
+
+  private scheduleRender = debounce(() => this.render(), 250, true);
+
+  // ---- データ ----
+
+  buildColumns(): Column[] {
+    const { t } = this.plugin.i18n;
+    const subs = new Map(this.plugin.settings.subscriptions.map((s) => [s.id, s]));
+    const groups = new Map<string, ArticleMeta[]>();
+    for (const a of this.plugin.store.all()) {
+      const g = subs.get(a.subId)?.group ?? "";
+      const arr = groups.get(g) ?? [];
+      arr.push(a);
+      groups.set(g, arr);
+    }
+    // 購読中で記事がまだない列も出す
+    for (const s of this.plugin.settings.subscriptions) if (!groups.has(s.group)) groups.set(s.group, []);
+    const order = this.plugin.settings.columnOrder;
+    const keys = [...groups.keys()].sort((a, b) => {
+      const ia = order.indexOf(a);
+      const ib = order.indexOf(b);
+      if (ia >= 0 || ib >= 0) return (ia < 0 ? 999 : ia) - (ib < 0 ? 999 : ib);
+      if (!a) return 1;
+      if (!b) return -1;
+      return (groups.get(b)!.length - groups.get(a)!.length) || a.localeCompare(b);
+    });
+    return keys.map((k) => ({
+      key: k,
+      label: !k ? t("view.otherGroup") : CONCEPTS.has(k) ? conceptLabel(k, this.plugin.uiContentLang) : k,
+      items: groups.get(k)!.sort((a, b) => b.published - a.published).slice(0, PER_COLUMN),
+    }));
+  }
+
+  private visible(): number {
+    const fit = Math.max(1, Math.floor((this.width + GAP) / (COL_MIN + GAP)));
+    return Math.max(1, Math.min(this.plugin.settings.visibleColumns, fit, this.columns.length || 1));
+  }
+
+  private maxOff(): number {
+    return Math.max(0, this.columns.length - this.visible());
+  }
+
+  // ---- 描画 ----
+
+  render(): void {
+    const { t } = this.plugin.i18n;
+    const selPath = this.columns[this.sel.c]?.items[this.sel.i]?.path;
+    this.columns = this.buildColumns();
+    // 選択を同じ記事に保つ
+    if (selPath) {
+      this.columns.forEach((col, c) => {
+        const i = col.items.findIndex((a) => a.path === selPath);
+        if (i >= 0) this.sel = { c, i };
+      });
+    }
+    this.clampSel();
+    const v = this.visible();
+    this.off = Math.min(this.off, this.maxOff());
+
+    const root = this.contentEl;
+    const hadFocus = root.contains(activeDocument.activeElement);
+    root.empty();
+
+    const head = root.createDiv("feedian-head");
+    const left = head.createDiv("feedian-head-left");
+    left.createSpan({ cls: "feedian-brand", text: "Feedian" });
+    const unread = this.plugin.store.all().filter((a) => !a.read).length;
+    left.createSpan({ cls: "feedian-status", text: t("view.status", { columns: this.columns.length, unread }) });
+    const right = head.createDiv("feedian-head-right");
+    if (this.columns.length > v) {
+      right.createSpan({ cls: "feedian-status", text: t("view.range", { from: this.off + 1, to: this.off + v, total: this.columns.length }) });
+    }
+    const refresh = right.createEl("button", { cls: "clickable-icon", attr: { "aria-label": t("view.refresh") } });
+    setIcon(refresh, "refresh-cw");
+    refresh.onclick = () => void this.plugin.refreshAll(true);
+    const add = right.createEl("button", { cls: "clickable-icon", attr: { "aria-label": t("view.addFeed") } });
+    setIcon(add, "plus");
+    add.onclick = () => this.plugin.openAddFeed();
+
+    if (this.columns.length === 0) {
+      root.createDiv({ cls: "feedian-empty", text: t("view.empty") });
+      return;
+    }
+
+    // スライダー：全列の地図と、見えている範囲の窓
+    if (this.columns.length > v) {
+      const bar = root.createDiv("feedian-slider");
+      const map = bar.createDiv("feedian-slider-map");
+      this.columns.forEach((col, c) => {
+        const seg = map.createDiv({ cls: "feedian-slider-seg", text: col.label });
+        if (c >= this.off && c < this.off + v) seg.addClass("is-visible");
+      });
+      const win = bar.createDiv("feedian-slider-window");
+      win.setCssProps({ "--feedian-win-left": `${(this.off / this.columns.length) * 100}%`, "--feedian-win-width": `${(v / this.columns.length) * 100}%` });
+      const input = bar.createEl("input", {
+        cls: "feedian-slider-input",
+        attr: { type: "range", min: "0", max: String(this.maxOff()), step: "1", value: String(this.off), "aria-label": t("view.sliderLabel") },
+      });
+      input.addEventListener("input", () => {
+        this.off = Number(input.value);
+        if (this.sel.c < this.off || this.sel.c >= this.off + v) this.sel = { c: this.off, i: 0 };
+        this.clampSel();
+        this.render();
+        this.contentEl.querySelector<HTMLInputElement>(".feedian-slider-input")?.focus();
+      });
+    }
+
+    this.bodyEl = root.createDiv("feedian-columns-viewport");
+    this.trackEl = this.bodyEl.createDiv("feedian-track");
+    this.trackEl.setCssProps({ "--feedian-visible": String(v), "--feedian-offset": String(this.off) });
+    this.columns.forEach((col, c) => this.renderColumn(col, c, v));
+
+    const foot = root.createDiv("feedian-hints");
+    const hint = (keys: string[], label: string) => {
+      const h = foot.createSpan("feedian-hint");
+      keys.forEach((k) => h.createEl("kbd", { text: k }));
+      h.createSpan({ text: label });
+    };
+    hint(["↑", "↓", "←", "→"], t("view.hint.move"));
+    hint(["O"], t("view.hint.open"));
+    hint(["V"], t("view.hint.original"));
+    hint(["S"], t("view.hint.save"));
+    hint(["M"], t("view.hint.read"));
+    hint(["T"], t("view.hint.translate"));
+    if (this.columns.length > v) hint(["[", "]"], t("view.hint.slide"));
+
+    if (hadFocus || !this.modal) this.focusSelected(hadFocus);
+  }
+
+  private renderColumn(col: Column, c: number, v: number): void {
+    const { t } = this.plugin.i18n;
+    const sec = this.trackEl.createEl("section", { cls: "feedian-column" });
+    if (c < this.off || c >= this.off + v) sec.setAttr("aria-hidden", "true");
+    const h = sec.createDiv("feedian-column-head");
+    h.createSpan({ cls: "feedian-column-title", text: col.label });
+    const unread = col.items.filter((a) => !a.read).length;
+    if (unread) h.createSpan({ cls: "feedian-column-count", text: String(unread) });
+    const list = sec.createDiv("feedian-column-list");
+    if (!col.items.length) list.createDiv({ cls: "feedian-column-empty", text: t("view.columnEmpty") });
+    col.items.forEach((a, i) => {
+      const card = list.createEl("button", { cls: "feedian-card" });
+      card.dataset.col = String(c);
+      card.dataset.idx = String(i);
+      if (c < this.off || c >= this.off + v) card.tabIndex = -1;
+      if (this.sel.c === c && this.sel.i === i) card.addClass("is-selected");
+      if (a.read) card.addClass("is-read");
+      const thumb = card.createDiv("feedian-thumb");
+      if (a.thumbnail) {
+        const img = thumb.createEl("img", { attr: { src: a.thumbnail, alt: "", loading: "lazy", referrerpolicy: "no-referrer" } });
+        img.onerror = () => img.remove();
+      } else {
+        thumb.createDiv({ cls: "feedian-thumb-placeholder", text: (a.feedTitle || "?").slice(0, 1) });
+      }
+      if (a.video) {
+        const p = thumb.createDiv({ cls: "feedian-badge feedian-badge-video", attr: { "aria-label": t("card.video") } });
+        setIcon(p, "play");
+      }
+      if (a.saved) {
+        const s = thumb.createDiv({ cls: "feedian-badge feedian-badge-saved", attr: { "aria-label": t("card.saved") } });
+        setIcon(s, "bookmark");
+      }
+      const summary = a.summaryTr || a.summary;
+      if (summary) thumb.createDiv({ cls: "feedian-overlay", text: summary });
+      const title = card.createDiv({ cls: "feedian-card-title", text: a.titleTr || a.title });
+      if (a.titleTr) title.setAttr("title", a.title);
+      const meta = card.createDiv("feedian-card-meta");
+      meta.createSpan({ text: a.feedTitle });
+      meta.createSpan({ text: "·" });
+      meta.createSpan({ text: timeAgo(a.published, this.plugin.i18n.lang) });
+      if (a.lang) meta.createSpan({ cls: "feedian-lang", text: a.lang.toUpperCase() });
+      card.addEventListener("click", () => {
+        this.sel = { c, i };
+        this.openSelected();
+      });
+      card.addEventListener("focus", () => {
+        if (this.sel.c !== c || this.sel.i !== i) {
+          this.contentEl.querySelectorAll(".feedian-card.is-selected").forEach((e) => e.removeClass("is-selected"));
+          card.addClass("is-selected");
+          this.sel = { c, i };
+        }
+      });
+    });
+  }
+
+  private cardEl(): HTMLElement | null {
+    return this.contentEl.querySelector<HTMLElement>(`.feedian-card[data-col="${this.sel.c}"][data-idx="${this.sel.i}"]`);
+  }
+
+  private focusSelected(force = true): void {
+    const el = this.cardEl();
+    if (!el) {
+      if (force) this.contentEl.focus();
+      return;
+    }
+    this.contentEl.querySelectorAll(".feedian-card.is-selected").forEach((e) => e.removeClass("is-selected"));
+    el.addClass("is-selected");
+    if (force) el.focus({ preventScroll: true });
+    el.scrollIntoView({ block: "nearest" });
+  }
+
+  private clampSel(): void {
+    if (!this.columns.length) {
+      this.sel = { c: 0, i: 0 };
+      return;
+    }
+    this.sel.c = Math.min(Math.max(0, this.sel.c), this.columns.length - 1);
+    const n = this.columns[this.sel.c]!.items.length;
+    this.sel.i = Math.min(Math.max(0, this.sel.i), Math.max(0, n - 1));
+  }
+
+  /** 選択した列が見える範囲に入るよう、表示をずらす */
+  private follow(): void {
+    const v = this.visible();
+    const before = this.off;
+    if (this.sel.c < this.off) this.off = this.sel.c;
+    if (this.sel.c >= this.off + v) this.off = this.sel.c - v + 1;
+    if (this.off !== before) this.render();
+    else this.focusSelected();
+  }
+
+  private slide(d: number): void {
+    const v = this.visible();
+    this.off = Math.min(this.maxOff(), Math.max(0, this.off + d));
+    if (this.sel.c < this.off) this.sel = { c: this.off, i: 0 };
+    if (this.sel.c >= this.off + v) this.sel = { c: this.off + v - 1, i: 0 };
+    this.clampSel();
+    this.render();
+  }
+
+  // ---- 記事 ----
+
+  /** 読む順の一覧（列の順、列の中は新しい順） */
+  flatList(): ArticleMeta[] {
+    return this.columns.flatMap((c) => c.items);
+  }
+
+  selected(): ArticleMeta | undefined {
+    return this.columns[this.sel.c]?.items[this.sel.i];
+  }
+
+  openSelected(translate = false): void {
+    const a = this.selected();
+    if (!a) return;
+    if (this.modal) this.modal.close();
+    this.modal = new ArticleModal(this.plugin, this, a.path, translate);
+    this.modal.onClosed = () => {
+      this.modal = null;
+      this.focusSelected();
+    };
+    this.modal.open();
+  }
+
+  /** 記事のポップアップの J/K から呼ぶ：次・前の記事へ選択を移し、その path を返す */
+  step(path: string, d: number): string | null {
+    const list = this.flatList();
+    const i = list.findIndex((a) => a.path === path);
+    const next = list[i + d];
+    if (!next) return null;
+    this.columns.forEach((col, c) => {
+      const j = col.items.findIndex((a) => a.path === next.path);
+      if (j >= 0) this.sel = { c, i: j };
+    });
+    return next.path;
+  }
+
+  isArticleOpen(): boolean {
+    return !!this.modal;
+  }
+  get articleModal(): ArticleModal | null {
+    return this.modal;
+  }
+
+  // ---- キー操作 ----
+
+  private onKey(e: KeyboardEvent): void {
+    const target = e.target as HTMLElement | null;
+    if (target && (target.tagName === "INPUT" || target.tagName === "TEXTAREA" || target.isContentEditable)) return;
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    const key = e.key;
+    const col = this.columns[this.sel.c];
+    let handled = true;
+    if (key === "[" || (e.shiftKey && key === "ArrowLeft")) this.slide(-1);
+    else if (key === "]" || (e.shiftKey && key === "ArrowRight")) this.slide(1);
+    else if (key === "ArrowDown" || key === "n") {
+      this.sel.i++;
+      this.clampSel();
+      this.focusSelected();
+    } else if (key === "ArrowUp" || key === "p") {
+      this.sel.i--;
+      this.clampSel();
+      this.focusSelected();
+    } else if (key === "ArrowRight") {
+      this.sel = { c: this.sel.c + 1, i: this.sel.i };
+      this.clampSel();
+      this.follow();
+    } else if (key === "ArrowLeft") {
+      this.sel = { c: this.sel.c - 1, i: this.sel.i };
+      this.clampSel();
+      this.follow();
+    } else if (key === "Home") {
+      this.sel.i = 0;
+      this.focusSelected();
+    } else if (key === "End") {
+      this.sel.i = (col?.items.length ?? 1) - 1;
+      this.focusSelected();
+    } else if (key === "Enter" || key === "o" || key === "O") this.openSelected();
+    else if (key === "j" || key === "k") {
+      const a = this.selected();
+      if (a) {
+        const p = this.step(a.path, key === "j" ? 1 : -1);
+        if (p) {
+          this.follow();
+          this.openSelected();
+        }
+      }
+    } else if (key === "v" || key === "V") this.plugin.openOriginal(this.selected());
+    else if (key === "s" || key === "S") void this.plugin.toggleSaved(this.selected());
+    else if (key === "m" || key === "M") void this.plugin.toggleRead(this.selected());
+    else if (key === "r") void this.plugin.refreshAll(true);
+    else if (key === "t" || key === "T") this.openSelected(true);
+    else handled = false;
+    if (handled) {
+      e.preventDefault();
+      e.stopPropagation();
+    }
+  }
+}

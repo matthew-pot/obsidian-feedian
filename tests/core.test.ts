@@ -1,0 +1,95 @@
+// @vitest-environment jsdom
+import { describe, expect, it } from "vitest";
+import { Graph, labelPropagation, personalizedPageRank } from "../src/graph/graph";
+import { parseFeed, discoverFeeds, youtubeFeedUrl } from "../src/feeds/parse";
+import { resolveTag, suggestFeeds, type Catalog } from "../src/catalog/catalog";
+import { RelatedEngine } from "../src/related/engine";
+import { tokenize } from "../src/related/terms";
+import { readFileSync } from "fs";
+
+describe("graph", () => {
+  it("ranks near nodes higher and penalizes hubs", () => {
+    const g = new Graph();
+    g.addEdge("s", "k:rare", 1);
+    g.addEdge("k:rare", "a", 1);
+    g.addEdge("s", "k:hub", 1);
+    for (let i = 0; i < 10; i++) g.addEdge("k:hub", `x${i}`, 1);
+    g.addEdge("k:hub", "b", 1);
+    const pr = personalizedPageRank(g, new Map([["s", 1]]), { stepWeight: (v) => (v.startsWith("k:") ? 1 / g.degree(v) : 1) });
+    expect(pr.get("a")!).toBeGreaterThan(pr.get("b")!);
+  });
+  it("finds two communities", () => {
+    const g = new Graph();
+    g.addEdge("a", "b"); g.addEdge("b", "c"); g.addEdge("a", "c");
+    g.addEdge("x", "y"); g.addEdge("y", "z"); g.addEdge("x", "z");
+    const l = labelPropagation(g, ["a", "b", "c", "x", "y", "z"]);
+    expect(l.get("a")).toBe(l.get("c"));
+    expect(l.get("a")).not.toBe(l.get("x"));
+  });
+});
+
+describe("feeds", () => {
+  it("parses RSS with content:encoded", () => {
+    const xml = `<?xml version="1.0"?><rss version="2.0" xmlns:content="http://purl.org/rss/1.0/modules/content/"><channel><title>T</title><link>https://ex.com/</link>
+      <item><title>Hello</title><link>https://ex.com/a</link><guid>g1</guid><pubDate>Fri, 11 Dec 2026 10:00:00 GMT</pubDate>
+      <description>short &lt;b&gt;sum&lt;/b&gt;</description><content:encoded><![CDATA[<p>Long body</p><img src="/i.png">]]></content:encoded></item></channel></rss>`;
+    const f = parseFeed(xml, "https://ex.com/feed");
+    expect(f.title).toBe("T");
+    expect(f.items[0]!.html).toContain("Long body");
+    expect(f.items[0]!.summary).toBe("short sum");
+    expect(f.items[0]!.thumbnail).toBe("https://ex.com/i.png");
+    expect(f.items[0]!.published).toBe("2026-12-11T10:00:00.000Z");
+  });
+  it("parses a YouTube Atom feed", () => {
+    const xml = `<?xml version="1.0"?><feed xmlns="http://www.w3.org/2005/Atom" xmlns:yt="http://www.youtube.com/xml/schemas/2015" xmlns:media="http://search.yahoo.com/mrss/">
+      <title>Chan</title><link rel="alternate" href="https://www.youtube.com/channel/UCx"/>
+      <entry><id>yt:video:abc</id><yt:videoId>abc</yt:videoId><title>Vid</title><link rel="alternate" href="https://www.youtube.com/watch?v=abc"/>
+      <published>2026-12-01T00:00:00+00:00</published><media:group><media:thumbnail url="https://i.ytimg.com/vi/abc/hqdefault.jpg"/><media:description>Line1
+Line2</media:description></media:group></entry></feed>`;
+    const f = parseFeed(xml, "https://www.youtube.com/feeds/videos.xml?channel_id=UCx");
+    expect(f.items[0]!.videoId).toBe("abc");
+    expect(f.items[0]!.thumbnail).toContain("ytimg");
+    expect(f.items[0]!.summary).toBe("Line1 Line2");
+  });
+  it("discovers feeds and converts YouTube URLs", () => {
+    expect(discoverFeeds(`<html><head><link rel="alternate" type="application/rss+xml" href="/feed"></head></html>`, "https://ex.com/x")).toEqual(["https://ex.com/feed"]);
+    expect(youtubeFeedUrl("https://www.youtube.com/channel/UCabc")).toContain("channel_id=UCabc");
+  });
+});
+
+describe("catalog", () => {
+  const catalog = JSON.parse(readFileSync("catalog/feeds.json", "utf8")) as Catalog;
+  it("resolves tags in any language", () => {
+    expect(resolveTag("機械学習")).toBe("machine-learning");
+    expect(resolveTag("Machine Learning")).toBe("machine-learning");
+    expect(resolveTag("#AI")).toBe("ai-data");
+    expect(resolveTag("Wissenschaft")).toBe("science");
+  });
+  it("suggests feeds by tag with language quotas", () => {
+    const s = suggestFeeds(catalog, ["機械学習", "ゲーム"], { languages: [{ lang: "ja", weight: 1 }, { lang: "en", weight: 1 }], limit: 6 });
+    expect(s.length).toBe(6);
+    expect(s.some((x) => x.feed.lang === "ja")).toBe(true);
+    expect(s.some((x) => x.feed.lang === "en")).toBe(true);
+    expect(s.every((x) => x.feed.status !== "stopped")).toBe(true);
+    expect(s.some((x) => x.feed.tags.includes("machine-learning"))).toBe(true);
+  });
+});
+
+describe("related", () => {
+  it("tokenizes Japanese", () => {
+    const t = tokenize("睡眠と記憶の定着について研究が進んでいる", "ja");
+    expect(t).toContain("睡眠");
+    expect(t).toContain("記憶");
+  });
+  it("ranks notes sharing rare terms and follows links", () => {
+    const e = new RelatedEngine();
+    e.upsert({ id: "art", kind: "article", title: "Sleep and memory", text: "Sleep helps memory consolidation in the hippocampus. Researchers studied sleep.", lang: "en" });
+    e.upsert({ id: "sleeplog", kind: "note", title: "Sleep log", text: "My sleep log. sleep hours and memory notes", links: ["study"], lang: "en" });
+    e.upsert({ id: "study", kind: "note", title: "Study record", text: "Study hours, flashcards", links: ["sleeplog"], lang: "en" });
+    e.upsert({ id: "other", kind: "note", title: "Board games", text: "Rules of board games and dice", lang: "en" });
+    e.upsert({ id: "other2", kind: "note", title: "Dice", text: "dice rules", links: ["other"], lang: "en" });
+    const r = e.query("art");
+    expect(r.notes[0]!.id).toBe("sleeplog");
+    expect(r.notes.map((n) => n.id)).not.toContain("other");
+  });
+});

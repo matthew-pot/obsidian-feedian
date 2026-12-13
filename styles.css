@@ -1,0 +1,496 @@
+/* Feedian：5列のカード表示と記事のポップアップ */
+
+.feedian-root {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 12px 14px 8px !important;
+  outline: none;
+}
+
+.feedian-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.feedian-head-left,
+.feedian-head-right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.feedian-brand {
+  font-weight: 700;
+  font-size: var(--font-ui-medium);
+}
+.feedian-status {
+  color: var(--text-muted);
+  font-size: var(--font-ui-small);
+}
+.feedian-empty {
+  margin: 40px auto;
+  max-width: 520px;
+  color: var(--text-muted);
+  text-align: center;
+  line-height: 1.6;
+}
+
+/* スライダー：全列の地図と、見えている範囲の窓 */
+.feedian-slider {
+  position: relative;
+  height: 30px;
+  flex-shrink: 0;
+}
+.feedian-slider-map {
+  display: flex;
+  height: 100%;
+  border-radius: var(--radius-s);
+  background: var(--background-secondary);
+  overflow: hidden;
+}
+.feedian-slider-seg {
+  flex: 1 1 0;
+  min-width: 0;
+  padding: 0 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: var(--font-ui-smaller);
+  color: var(--text-faint);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  border-right: 1px solid var(--background-modifier-border);
+}
+.feedian-slider-seg.is-visible {
+  color: var(--text-normal);
+}
+.feedian-slider-window {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: var(--feedian-win-left);
+  width: var(--feedian-win-width);
+  border: 2px solid var(--interactive-accent);
+  border-radius: var(--radius-s);
+  background: hsla(var(--interactive-accent-hsl), 0.12);
+  pointer-events: none;
+  transition: left 0.2s ease;
+}
+.feedian-slider-input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+.feedian-slider-input:focus-visible + .feedian-slider-window,
+.feedian-slider:focus-within .feedian-slider-window {
+  box-shadow: 0 0 0 2px var(--background-modifier-border-focus);
+}
+
+/* 列 */
+.feedian-columns-viewport {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: hidden;
+}
+.feedian-track {
+  --feedian-gap: 12px;
+  display: flex;
+  gap: var(--feedian-gap);
+  height: 100%;
+  transform: translateX(calc(var(--feedian-offset) * -1 * (100% + var(--feedian-gap)) / var(--feedian-visible)));
+  transition: transform 0.25s ease;
+}
+.feedian-column {
+  flex: 0 0 calc((100% - var(--feedian-gap) * (var(--feedian-visible) - 1)) / var(--feedian-visible));
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  background: var(--background-secondary);
+  border-radius: var(--radius-m);
+}
+.feedian-column-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 12px 6px;
+  font-weight: 600;
+}
+.feedian-column-count {
+  min-width: 22px;
+  padding: 0 6px;
+  border-radius: 10px;
+  background: var(--interactive-accent);
+  color: var(--text-on-accent);
+  font-size: var(--font-ui-smaller);
+  text-align: center;
+}
+.feedian-column-list {
+  flex: 1 1 auto;
+  overflow-y: auto;
+  padding: 4px 10px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.feedian-column-empty {
+  color: var(--text-faint);
+  font-size: var(--font-ui-small);
+  padding: 8px 2px;
+}
+
+/* カード */
+.feedian-card {
+  display: block;
+  width: 100%;
+  height: auto;
+  padding: 0;
+  text-align: start;
+  white-space: normal;
+  background: var(--background-primary);
+  border: 1px solid var(--background-modifier-border);
+  border-radius: var(--radius-m);
+  overflow: hidden;
+  cursor: pointer;
+  box-shadow: none;
+}
+.feedian-card:hover {
+  border-color: var(--background-modifier-border-hover);
+}
+.feedian-card.is-selected,
+.feedian-card:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 2px var(--interactive-accent);
+}
+.feedian-thumb {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  background: var(--background-modifier-hover);
+  overflow: hidden;
+}
+.feedian-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.feedian-thumb-placeholder {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2em;
+  font-weight: 700;
+  color: var(--text-faint);
+}
+.feedian-overlay {
+  position: absolute;
+  inset: 0;
+  padding: 10px 12px;
+  background: rgba(0, 0, 0, 0.72);
+  color: #fff;
+  font-size: var(--font-ui-smaller);
+  line-height: 1.5;
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-line-clamp: 7;
+  -webkit-box-orient: vertical;
+  opacity: 0;
+  transition: opacity 0.15s ease;
+}
+.feedian-card:hover .feedian-overlay,
+.feedian-card:focus-visible .feedian-overlay {
+  opacity: 1;
+}
+.feedian-badge {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.6);
+  color: #fff;
+}
+.feedian-badge svg {
+  width: 14px;
+  height: 14px;
+}
+.feedian-badge-video {
+  left: 8px;
+  bottom: 8px;
+}
+.feedian-badge-saved {
+  right: 8px;
+  top: 8px;
+}
+.feedian-card-title {
+  padding: 8px 10px 2px;
+  font-weight: 600;
+  line-height: 1.4;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.feedian-card.is-read .feedian-card-title {
+  color: var(--text-faint);
+  font-weight: 500;
+}
+.feedian-card-meta {
+  display: flex;
+  gap: 5px;
+  padding: 2px 10px 9px;
+  color: var(--text-muted);
+  font-size: var(--font-ui-smaller);
+  white-space: nowrap;
+  overflow: hidden;
+}
+.feedian-card-meta span:first-child {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.feedian-lang {
+  padding: 0 4px;
+  border: 1px solid var(--background-modifier-border);
+  border-radius: 4px;
+  font-size: 0.85em;
+  color: var(--text-muted);
+}
+
+.feedian-hints {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 14px;
+  color: var(--text-muted);
+  font-size: var(--font-ui-smaller);
+  flex-shrink: 0;
+}
+.feedian-hint {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+}
+.feedian-hint kbd {
+  font-size: 0.9em;
+}
+
+/* 記事のポップアップ */
+.modal.feedian-modal {
+  width: min(1160px, 94vw);
+  max-width: none;
+  height: 88vh;
+  padding: 0;
+  overflow: hidden;
+}
+.feedian-modal .modal-close-button {
+  display: none;
+}
+.feedian-modal .modal-content {
+  height: 100%;
+}
+.feedian-article-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 300px;
+  height: 100%;
+}
+.feedian-article-main {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+.feedian-article-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--background-modifier-border);
+}
+.feedian-article-info {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--text-muted);
+  font-size: var(--font-ui-small);
+  min-width: 0;
+  white-space: nowrap;
+  overflow: hidden;
+}
+.feedian-article-feed {
+  font-weight: 600;
+  color: var(--text-normal);
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.feedian-article-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+.feedian-action {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: var(--font-ui-small);
+}
+.feedian-action svg {
+  width: 14px;
+  height: 14px;
+}
+.feedian-action.is-active {
+  color: var(--interactive-accent);
+}
+.feedian-article-scroll {
+  flex: 1 1 auto;
+  overflow-y: auto;
+  padding: 0 clamp(16px, 5%, 56px) 40px;
+  outline: none;
+}
+.feedian-article-hero {
+  margin: 20px 0 0;
+  border-radius: var(--radius-m);
+  overflow: hidden;
+  max-height: 380px;
+}
+.feedian-article-hero img {
+  width: 100%;
+  max-height: 380px;
+  object-fit: cover;
+  display: block;
+}
+.feedian-article-title {
+  margin: 22px 0 4px;
+  line-height: 1.35;
+}
+.feedian-article-subtitle {
+  color: var(--text-muted);
+  margin-bottom: 8px;
+}
+.feedian-article-notice {
+  color: var(--text-muted);
+  font-size: var(--font-ui-small);
+  min-height: 1em;
+  margin: 6px 0;
+}
+.feedian-article-body {
+  max-width: 44em;
+  line-height: 1.75;
+}
+.feedian-article-body img {
+  max-width: 100%;
+  height: auto;
+}
+.feedian-article-footer {
+  margin-top: 28px;
+  padding-top: 14px;
+  border-top: 1px solid var(--background-modifier-border);
+}
+
+.feedian-article-aside {
+  border-left: 1px solid var(--background-modifier-border);
+  background: var(--background-secondary);
+  padding: 14px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.feedian-article-aside h3 {
+  font-size: var(--font-ui-small);
+  margin: 14px 0 2px;
+}
+.feedian-article-aside h3:first-child {
+  margin-top: 0;
+}
+.feedian-related {
+  display: block;
+  width: 100%;
+  height: auto;
+  padding: 9px 11px;
+  text-align: start;
+  white-space: normal;
+  background: var(--background-primary);
+  border: 1px solid var(--background-modifier-border);
+  border-radius: var(--radius-s);
+  box-shadow: none;
+  cursor: pointer;
+}
+.feedian-related.is-bridge {
+  border-style: dashed;
+  border-color: var(--interactive-accent);
+}
+.feedian-related-title {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 600;
+  overflow: hidden;
+}
+.feedian-related-title span:last-child {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.feedian-related-title svg {
+  width: 14px;
+  height: 14px;
+  color: var(--text-muted);
+}
+.feedian-related-path {
+  color: var(--text-faint);
+  font-size: var(--font-ui-smaller);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.feedian-related-why {
+  margin-top: 4px;
+  font-size: var(--font-ui-smaller);
+  color: var(--text-accent);
+  line-height: 1.5;
+}
+.feedian-muted {
+  color: var(--text-muted);
+  font-size: var(--font-ui-smaller);
+}
+.feedian-footnote {
+  margin-top: auto;
+  padding-top: 14px;
+  color: var(--text-faint);
+  font-size: var(--font-ui-smaller);
+  line-height: 1.5;
+}
+
+.feedian-wide-input {
+  width: 100%;
+  min-width: 260px;
+}
+
+/* アラビア語など右から左に書く言語 */
+.feedian-card-title,
+.feedian-overlay,
+.feedian-article-title,
+.feedian-article-body {
+  unicode-bidi: plaintext;
+}
+
+@media (max-width: 760px) {
+  .feedian-article-layout {
+    grid-template-columns: 1fr;
+    grid-template-rows: 1fr auto;
+  }
+  .feedian-article-aside {
+    border-left: none;
+    border-top: 1px solid var(--background-modifier-border);
+    max-height: 40%;
+  }
+}

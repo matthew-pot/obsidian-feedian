@@ -1,0 +1,33 @@
+{
+  "name": "obsidian-feedian",
+  "version": "0.1.0",
+  "description": "Read RSS and YouTube feeds in five columns of cards, save every article as a note, and see related notes from your vault.",
+  "main": "main.js",
+  "private": true,
+  "scripts": {
+    "dev": "node esbuild.config.mjs",
+    "build": "tsc --noEmit --skipLibCheck && node esbuild.config.mjs production",
+    "typecheck": "tsc --noEmit --skipLibCheck",
+    "test": "vitest run",
+    "lint:rules": "node scripts/check-rules.mjs",
+    "lint": "eslint .",
+    "catalog:verify": "node scripts/catalog/verify.mjs catalog/feeds.json catalog/.last-check.json && node scripts/catalog/build.mjs catalog/.last-check.json"
+  },
+  "author": "Matthew",
+  "license": "MIT",
+  "dependencies": {
+    "@mozilla/readability": "^0.6.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.7",
+    "esbuild": "^0.24.2",
+    "eslint": "^9.39.5",
+    "eslint-plugin-obsidianmd": "^0.6.0",
+    "jsdom": "^25.0.1",
+    "obsidian": "^1.14.4",
+    "tslib": "^2.9.1",
+    "typescript": "^5.9.3",
+    "typescript-eslint": "^8.74.0",
+    "vitest": "^2.1.9"
+  }
+}

@@ -1,0 +1,1261 @@
+{
+  "version": "2026-12-13",
+  "feeds": [
+    {
+      "id": "aljazeera-net-aljazeerarss-a7c186be-1baa-4bd4-9d80-a84db769f",
+      "url": "https://www.aljazeera.net/aljazeerarss/a7c186be-1baa-4bd4-9d80-a84db769f779/73d0e1b4-532f-45ef-b135-bfdff8b8cab9",
+      "title": "الجزيرة نت",
+      "siteUrl": "https://www.aljazeera.net",
+      "lang": "ar",
+      "kind": "article",
+      "nature": "news",
+      "tags": [
+        "world-news"
+      ],
+      "fulltext": "page",
+      "status": "trial",
+      "addedAt": "2026-12-13",
+      "lastPublished": "2026-12-12",
+      "failures": 0
+    },
+    {
+      "id": "bbci-co-uk-arabic-rss-xml",
+      "url": "https://feeds.bbci.co.uk/arabic/rss.xml",
+      "title": "BBC Arabic",
+      "siteUrl": "https://www.bbc.co.uk/arabic",
+      "lang": "ar",
+      "kind": "article",
+      "nature": "news",
+      "tags": [
+        "world-news"
+      ],
+      "fulltext": "page",
+      "status": "trial",
+      "addedAt": "2026-12-13",
+      "lastPublished": "2026-12-12",
+      "failures": 0
+    },
+    {
+      "id": "heise-de-rss-heise-atom-xml",
+      "url": "https://www.heise.de/rss/heise-atom.xml",
+      "title": "heise online News",
+      "siteUrl": "https://www.heise.de/",
+      "lang": "de",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "technology",
+        "software-dev"
+      ],
+      "fulltext": "page",
+      "status": "trial",
+      "addedAt": "2026-12-13",
+      "lastPublished": "2026-12-12",
+      "failures": 0
+    },
+    {
+      "id": "spektrum-de-alias-rss-spektrum-de-rss-feed-996406",
+      "url": "https://www.spektrum.de/alias/rss/spektrum-de-rss-feed/996406",
+      "title": "Spektrum.de RSS-Feed",
+      "siteUrl": "https://www.spektrum.de",
+      "lang": "de",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "science"
+      ],
+      "fulltext": "page",
+      "status": "trial",
+      "addedAt": "2026-12-13",
+      "lastPublished": "2026-12-12",
+      "failures": 0
+    },
+    {
+      "id": "tagesschau-de-xml-rss2",
+      "url": "https://www.tagesschau.de/xml/rss2/",
+      "title": "tagesschau.de - Die Nachrichten der ARD",
+      "siteUrl": "https://www.tagesschau.de/infoservices/alle-meldungen-100.html",
+      "lang": "de",
+      "kind": "article",
+      "nature": "news",
+      "tags": [
+        "politics-society"
+      ],
+      "fulltext": "page",
+      "status": "trial",
+      "addedAt": "2026-12-13",
+      "lastPublished": "2026-12-13",
+      "failures": 0
+    },
+    {
+      "id": "aeon-co-feed-rss",
+      "url": "https://aeon.co/feed.rss",
+      "title": "Aeon | a world of ideas",
+      "siteUrl": "https://aeon.co",
+      "lang": "en",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "philosophy",
+        "culture-humanities"
+      ],
+      "fulltext": "page",
+      "status": "trial",
+      "addedAt": "2026-12-13",
+      "lastPublished": "2026-12-11",
+      "failures": 0
+    },
+    {
+      "id": "alistapart-com-main-feed",
+      "url": "https://alistapart.com/main/feed/",
+      "title": "A List Apart: The Full Feed",
+      "siteUrl": "https://alistapart.com",
+      "lang": "en",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "ui-ux",
+        "web-dev"
+      ],
+      "fulltext": "feed",
+      "status": "stopped",
+      "addedAt": "2026-12-13",
+      "lastPublished": "2026-06-30",
+      "failures": 0
+    },
+    {
+      "id": "arstechnica-com-arstechnica-index",
+      "url": "https://feeds.arstechnica.com/arstechnica/index",
+      "title": "Ars Technica",
+      "siteUrl": "https://arstechnica.com",
+      "lang": "en",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "technology",
+        "science"
+      ],
+      "fulltext": "page",
+      "status": "trial",
+      "addedAt": "2026-12-13",
+      "lastPublished": "2026-12-12",
+      "failures": 0
+    },
+    {
+      "id": "bair-berkeley-edu-blog-feed-xml",
+      "url": "https://bair.berkeley.edu/blog/feed.xml",
+      "title": "The Berkeley Artificial Intelligence Research Blog",
+      "siteUrl": "https://bair.berkeley.edu/blog/",
+      "lang": "en",
+      "kind": "article",
+      "nature": "official",
+      "tags": [
+        "machine-learning"
+      ],
+      "fulltext": "feed",
+      "status": "trial",
+      "addedAt": "2026-12-13",
+      "lastPublished": "2026-12-05",
+      "failures": 0
+    },
+    {
+      "id": "bbci-co-uk-news-business-rss-xml",
+      "url": "https://feeds.bbci.co.uk/news/business/rss.xml",
+      "title": "BBC News",
+      "siteUrl": "https://www.bbc.co.uk/news/business",
+      "lang": "en",
+      "kind": "article",
+      "nature": "news",
+      "tags": [
+        "business",
+        "finance"
+      ],
+      "fulltext": "page",
+      "status": "trial",
+      "addedAt": "2026-12-13",
+      "lastPublished": "2026-12-12",
+      "failures": 0
+    },
+    {
+      "id": "bbci-co-uk-news-health-rss-xml",
+      "url": "https://feeds.bbci.co.uk/news/health/rss.xml",
+      "title": "BBC News",
+      "siteUrl": "https://www.bbc.co.uk/news/health",
+      "lang": "en",
+      "kind": "article",
+      "nature": "news",
+      "tags": [
+        "health",
+        "medicine"
+      ],
+      "fulltext": "page",
+      "status": "trial",
+      "addedAt": "2026-12-13",
+      "lastPublished": "2026-12-13",
+      "failures": 0
+    },
+    {
+      "id": "bbci-co-uk-news-world-rss-xml",
+      "url": "https://feeds.bbci.co.uk/news/world/rss.xml",
+      "title": "BBC News",
+      "siteUrl": "https://www.bbc.co.uk/news/world",
+      "lang": "en",
+      "kind": "article",
+      "nature": "news",
+      "tags": [
+        "politics-society",
+        "world-news"
+      ],
+      "fulltext": "page",
+      "status": "trial",
+      "addedAt": "2026-12-13",
+      "lastPublished": "2026-12-13",
+      "failures": 0
+    },
+    {
+      "id": "bbci-co-uk-sport-rss-xml",
+      "url": "https://feeds.bbci.co.uk/sport/rss.xml",
+      "title": "BBC Sport",
+      "siteUrl": "https://www.bbc.co.uk/sport",
+      "lang": "en",
+      "kind": "article",
+      "nature": "news",
+      "tags": [
+        "sports"
+      ],
+      "fulltext": "page",
+      "status": "trial",
+      "addedAt": "2026-12-13",
+      "lastPublished": "2026-12-13",
+      "failures": 0
+    },
+    {
+      "id": "blog-cloudflare-com-rss",
+      "url": "https://blog.cloudflare.com/rss/",
+      "title": "Cloudflare Blog",
+      "siteUrl": "https://blog.cloudflare.com/",
+      "lang": "en",
+      "kind": "article",
+      "nature": "official",
+      "tags": [
+        "software-dev",
+        "devops-cloud",
+        "security"
+      ],
+      "fulltext": "feed",
+      "status": "trial",
+      "addedAt": "2026-12-13",
+      "lastPublished": "2026-12-11",
+      "failures": 0
+    },
+    {
+      "id": "css-tricks-com-feed",
+      "url": "https://css-tricks.com/feed/",
+      "title": "CSS-Tricks",
+      "siteUrl": "https://css-tricks.com",
+      "lang": "en",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "web-dev"
+      ],
+      "fulltext": "page",
+      "status": "trial",
+      "addedAt": "2026-12-13",
+      "lastPublished": "2026-12-11",
+      "failures": 0
+    },
+    {
+      "id": "edsurge-com-articles-rss",
+      "url": "https://www.edsurge.com/articles_rss",
+      "title": "EdSurge Articles",
+      "siteUrl": "https://www.edsurge.com/",
+      "lang": "en",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "education",
+        "edtech"
+      ],
+      "fulltext": "feed",
+      "status": "trial",
+      "addedAt": "2026-12-13",
+      "lastPublished": "2026-12-11",
+      "failures": 0
+    },
+    {
+      "id": "github-blog-feed",
+      "url": "https://github.blog/feed/",
+      "title": "The GitHub Blog",
+      "siteUrl": "https://blog.github.com/",
+      "lang": "en",
+      "kind": "article",
+      "nature": "official",
+      "tags": [
+        "software-dev",
+        "open-source"
+      ],
+      "fulltext": "feed",
+      "status": "trial",
+      "addedAt": "2026-12-13",
+      "lastPublished": "2026-12-10",
+      "failures": 0
+    },
+    {
+      "id": "hackaday-com-blog-feed",
+      "url": "https://hackaday.com/blog/feed/",
+      "title": "Blog – Hackaday",
+      "siteUrl": "https://hackaday.com",
+      "lang": "en",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "hobbies-making",
+        "diy-electronics"
+      ],
+      "fulltext": "feed",
+      "status": "trial",
+      "addedAt": "2026-12-13",
+      "lastPublished": "2026-12-13",
+      "failures": 0
+    },
+    {
+      "id": "hnrss-org-frontpage",
+      "url": "https://hnrss.org/frontpage",
+      "title": "Hacker News: Front Page",
+      "siteUrl": "https://news.ycombinator.com/",
+      "lang": "en",
+      "kind": "article",
+      "nature": "aggregator",
+      "tags": [
+        "technology",
+        "software-dev"
+      ],
+      "fulltext": "page",
+      "status": "trial",
+      "addedAt": "2026-12-13",
+      "lastPublished": "2026-12-13",
+      "failures": 0
+    },
+    {
+      "id": "huggingface-co-blog-feed-xml",
+      "url": "https://huggingface.co/blog/feed.xml",
+      "title": "Hugging Face - Blog",
+      "siteUrl": "https://huggingface.co/blog",
+      "lang": "en",
+      "kind": "article",
+      "nature": "official",
+      "tags": [
+        "machine-learning",
+        "generative-ai"
+      ],
+      "fulltext": "page",
+      "status": "trial",
+      "addedAt": "2026-12-13",
+      "lastPublished": "2026-12-11",
+      "failures": 0
+    },
+    {
+      "id": "krebsonsecurity-com-feed",
+      "url": "https://krebsonsecurity.com/feed/",
+      "title": "Krebs on Security",
+      "siteUrl": "https://krebsonsecurity.com",
+      "lang": "en",
+      "kind": "article",
+      "nature": "personal",
+      "tags": [
+        "security"
+      ],
+      "fulltext": "feed",
+      "status": "trial",
+      "addedAt": "2026-12-13",
+      "lastPublished": "2026-12-11",
+      "failures": 0
+    },
+    {
+      "id": "martinfowler-com-feed-atom",
+      "url": "https://martinfowler.com/feed.atom",
+      "title": "Martin Fowler",
+      "siteUrl": "https://martinfowler.com",
+      "lang": "en",
+      "kind": "article",
+      "nature": "personal",
+      "tags": [
+        "software-dev"
+      ],
+      "fulltext": "feed",
+      "status": "trial",
+      "addedAt": "2026-12-13",
+      "lastPublished": "2026-12-05",
+      "failures": 0
+    },
+    {
+      "id": "nasa-gov-feed",
+      "url": "https://www.nasa.gov/feed/",
+      "title": "NASA",
+      "siteUrl": "https://www.nasa.gov",
+      "lang": "en",
+      "kind": "article",
+      "nature": "official",
+      "tags": [
+        "space-astronomy"
+      ],
+      "fulltext": "feed",
+      "status": "trial",
+      "addedAt": "2026-12-13",
+      "lastPublished": "2026-12-12",
+      "failures": 0
+    },
+    {
+      "id": "petapixel-com-feed",
+      "url": "https://petapixel.com/feed/",
+      "title": "PetaPixel",
+      "siteUrl": "https://petapixel.com/",
+      "lang": "en",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "photography"
+      ],
+      "fulltext": "page",
+      "status": "trial",
+      "addedAt": "2026-12-13",
+      "lastPublished": "2026-12-12",
+      "failures": 0
+    },
+    {
+      "id": "polygon-com-rss-index-xml",
+      "url": "https://www.polygon.com/rss/index.xml",
+      "title": "Polygon.com",
+      "siteUrl": "https://www.polygon.com",
+      "lang": "en",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "video-games"
+      ],
+      "fulltext": "page",
+      "status": "trial",
+      "addedAt": "2026-12-13",
+      "lastPublished": "2026-12-13",
+      "failures": 0
+    },
+    {
+      "id": "quantamagazine-org-feed",
+      "url": "https://www.quantamagazine.org/feed/",
+      "title": "Quanta Magazine",
+      "siteUrl": "https://www.quantamagazine.org",
+      "lang": "en",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "science",
+        "physics",
+        "biology"
+      ],
+      "fulltext": "page",
+      "status": "trial",
+      "addedAt": "2026-12-13",
+      "lastPublished": "2026-12-11",
+      "failures": 0
+    },
+    {
+      "id": "rockpapershotgun-com-feed",
+      "url": "https://www.rockpapershotgun.com/feed",
+      "title": "Rock Paper Shotgun Latest Articles Feed",
+      "siteUrl": "https://www.rockpapershotgun.com/feed",
+      "lang": "en",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "video-games"
+      ],
+      "fulltext": "page",
+      "status": "trial",
+      "addedAt": "2026-12-13",
+      "lastPublished": "2026-12-12",
+      "failures": 0
+    },
+    {
+      "id": "sciencedaily-com-rss-all-xml",
+      "url": "https://www.sciencedaily.com/rss/all.xml",
+      "title": "Latest Science News -- ScienceDaily",
+      "siteUrl": "https://www.sciencedaily.com/news/",
+      "lang": "en",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "science"
+      ],
+      "fulltext": "page",
+      "status": "trial",
+      "addedAt": "2026-12-13",
+      "lastPublished": "2026-12-12",
+      "failures": 0
+    },
+    {
+      "id": "simonwillison-net-atom-everything",
+      "url": "https://simonwillison.net/atom/everything/",
+      "title": "Simon Willison's Weblog",
+      "siteUrl": "http://simonwillison.net/",
+      "lang": "en",
+      "kind": "article",
+      "nature": "personal",
+      "tags": [
+        "generative-ai",
+        "software-dev"
+      ],
+      "fulltext": "page",
+      "status": "trial",
+      "addedAt": "2026-12-13",
+      "lastPublished": "2026-12-12",
+      "failures": 0
+    },
+    {
+      "id": "smashingmagazine-com-feed",
+      "url": "https://www.smashingmagazine.com/feed/",
+      "title": "Articles on Smashing Magazine — For Web Designers And Developers",
+      "siteUrl": "https://www.smashingmagazine.com/",
+      "lang": "en",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "design-art",
+        "ui-ux",
+        "web-dev"
+      ],
+      "fulltext": "feed",
+      "status": "trial",
+      "addedAt": "2026-12-13",
+      "lastPublished": "2026-12-11",
+      "failures": 0
+    },
+    {
+      "id": "stackoverflow-blog-feed",
+      "url": "https://stackoverflow.blog/feed/",
+      "title": "Stack Overflow Blog",
+      "siteUrl": "https://stackoverflow.blog/",
+      "lang": "en",
+      "kind": "article",
+      "nature": "official",
+      "tags": [
+        "software-dev"
+      ],
+      "fulltext": "page",
+      "status": "trial",
+      "addedAt": "2026-12-13",
+      "lastPublished": "2026-12-11",
+      "failures": 0
+    },
+    {
+      "id": "techcrunch-com-feed",
+      "url": "https://techcrunch.com/feed/",
+      "title": "TechCrunch",
+      "siteUrl": "https://techcrunch.com/",
+      "lang": "en",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "technology",
+        "startups"
+      ],
+      "fulltext": "page",
+      "status": "trial",
+      "addedAt": "2026-12-13",
+      "lastPublished": "2026-12-12",
+      "failures": 0
+    },
+    {
+      "id": "theguardian-com-books-rss",
+      "url": "https://www.theguardian.com/books/rss",
+      "title": "Books | The Guardian",
+      "siteUrl": "https://www.theguardian.com/books",
+      "lang": "en",
+      "kind": "article",
+      "nature": "news",
+      "tags": [
+        "books-reading"
+      ],
+      "fulltext": "page",
+      "status": "trial",
+      "addedAt": "2026-12-13",
+      "lastPublished": "2026-12-12",
+      "failures": 0
+    },
+    {
+      "id": "theverge-com-rss-index-xml",
+      "url": "https://www.theverge.com/rss/index.xml",
+      "title": "The Verge",
+      "siteUrl": "https://www.theverge.com",
+      "lang": "en",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "technology",
+        "gadgets"
+      ],
+      "fulltext": "feed",
+      "status": "trial",
+      "addedAt": "2026-12-13",
+      "lastPublished": "2026-12-12",
+      "failures": 0
+    },
+    {
+      "id": "wired-com-feed-rss",
+      "url": "https://www.wired.com/feed/rss",
+      "title": "WIRED",
+      "siteUrl": "https://www.wired.com",
+      "lang": "en",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "technology",
+        "science"
+      ],
+      "fulltext": "page",
+      "status": "trial",
+      "addedAt": "2026-12-13",
+      "lastPublished": "2026-12-12",
+      "failures": 0
+    },
+    {
+      "id": "bbci-co-uk-mundo-rss-xml",
+      "url": "https://feeds.bbci.co.uk/mundo/rss.xml",
+      "title": "BBC Mundo",
+      "siteUrl": "https://www.bbc.com/mundo",
+      "lang": "es",
+      "kind": "article",
+      "nature": "news",
+      "tags": [
+        "world-news"
+      ],
+      "fulltext": "page",
+      "status": "trial",
+      "addedAt": "2026-12-13",
+      "lastPublished": "2026-12-12",
+      "failures": 0
+    },
+    {
+      "id": "elpais-com-mrss-s-pages-ep-site-elpais-com-portada",
+      "url": "https://feeds.elpais.com/mrss-s/pages/ep/site/elpais.com/portada",
+      "title": "EL PAÍS: el periódico global",
+      "siteUrl": "https://elpais.com",
+      "lang": "es",
+      "kind": "article",
+      "nature": "news",
+      "tags": [
+        "politics-society"
+      ],
+      "fulltext": "page",
+      "status": "trial",
+      "addedAt": "2026-12-13",
+      "lastPublished": "2026-12-12",
+      "failures": 0
+    },
+    {
+      "id": "xataka-com-feedburner-xml",
+      "url": "https://www.xataka.com/feedburner.xml",
+      "title": "Xataka",
+      "siteUrl": "https://www.xataka.com",
+      "lang": "es",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "technology",
+        "gadgets"
+      ],
+      "fulltext": "feed",
+      "status": "trial",
+      "addedAt": "2026-12-13",
+      "lastPublished": "2026-12-12",
+      "failures": 0
+    },
+    {
+      "id": "lemonde-fr-rss-une-xml",
+      "url": "https://www.lemonde.fr/rss/une.xml",
+      "title": "Le Monde.fr - Actualités et Infos en France et dans le monde",
+      "siteUrl": "https://www.lemonde.fr/rss/une.xml",
+      "lang": "fr",
+      "kind": "article",
+      "nature": "news",
+      "tags": [
+        "politics-society"
+      ],
+      "fulltext": "page",
+      "status": "trial",
+      "addedAt": "2026-12-13",
+      "lastPublished": "2026-12-13",
+      "failures": 0
+    },
+    {
+      "id": "numerama-com-feed",
+      "url": "https://www.numerama.com/feed/",
+      "title": "Numerama",
+      "siteUrl": "https://www.numerama.com/",
+      "lang": "fr",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "technology",
+        "science"
+      ],
+      "fulltext": "page",
+      "status": "trial",
+      "addedAt": "2026-12-13",
+      "lastPublished": "2026-12-12",
+      "failures": 0
+    },
+    {
+      "id": "bbci-co-uk-hindi-rss-xml",
+      "url": "https://feeds.bbci.co.uk/hindi/rss.xml",
+      "title": "BBC News हिंदी",
+      "siteUrl": "https://www.bbc.com/hindi",
+      "lang": "hi",
+      "kind": "article",
+      "nature": "news",
+      "tags": [
+        "world-news"
+      ],
+      "fulltext": "page",
+      "status": "trial",
+      "addedAt": "2026-12-13",
+      "lastPublished": "2026-12-12",
+      "failures": 0
+    },
+    {
+      "id": "antaranews-com-rss-terkini-xml",
+      "url": "https://www.antaranews.com/rss/terkini.xml",
+      "title": "Berita Terkini - ANTARA News",
+      "siteUrl": "https://www.antaranews.com",
+      "lang": "id",
+      "kind": "article",
+      "nature": "news",
+      "tags": [
+        "politics-society"
+      ],
+      "fulltext": "page",
+      "status": "trial",
+      "addedAt": "2026-12-13",
+      "lastPublished": "2026-12-13",
+      "failures": 0
+    },
+    {
+      "id": "bbci-co-uk-indonesia-rss-xml",
+      "url": "https://feeds.bbci.co.uk/indonesia/rss.xml",
+      "title": "BBC News Indonesia",
+      "siteUrl": "https://www.bbc.com/indonesia",
+      "lang": "id",
+      "kind": "article",
+      "nature": "news",
+      "tags": [
+        "world-news"
+      ],
+      "fulltext": "page",
+      "status": "trial",
+      "addedAt": "2026-12-13",
+      "lastPublished": "2026-12-13",
+      "failures": 0
+    },
+    {
+      "id": "ansa-it-sito-ansait-rss-xml",
+      "url": "https://www.ansa.it/sito/ansait_rss.xml",
+      "title": "Primo piano ANSA - ANSA.it",
+      "lang": "it",
+      "kind": "article",
+      "nature": "news",
+      "tags": [
+        "politics-society"
+      ],
+      "fulltext": "page",
+      "status": "trial",
+      "addedAt": "2026-12-13",
+      "lastPublished": "2026-12-12",
+      "failures": 0
+    },
+    {
+      "id": "wired-it-feed-rss",
+      "url": "https://www.wired.it/feed/rss",
+      "title": "Wired Italia",
+      "siteUrl": "https://www.wired.it",
+      "lang": "it",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "technology"
+      ],
+      "fulltext": "page",
+      "status": "stopped",
+      "addedAt": "2026-12-13",
+      "lastPublished": "2026-07-01",
+      "failures": 0
+    },
+    {
+      "id": "4gamer-net-rss-index-xml",
+      "url": "https://www.4gamer.net/rss/index.xml",
+      "title": "4Gamer.net − 最新記事",
+      "siteUrl": "https://www.4gamer.net/",
+      "lang": "ja",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "video-games"
+      ],
+      "fulltext": "page",
+      "status": "trial",
+      "addedAt": "2026-12-13",
+      "lastPublished": "2026-12-12",
+      "failures": 0
+    },
+    {
+      "id": "b-hatena-ne-jp-hotentry-it-rss",
+      "url": "https://b.hatena.ne.jp/hotentry/it.rss",
+      "title": "はてなブックマーク - 人気エントリー - テクノロジー",
+      "siteUrl": "https://b.hatena.ne.jp/hotentry/it",
+      "lang": "ja",
+      "kind": "article",
+      "nature": "aggregator",
+      "tags": [
+        "technology",
+        "software-dev"
+      ],
+      "fulltext": "page",
+      "status": "trial",
+      "addedAt": "2026-12-13",
+      "lastPublished": "2026-12-12",
+      "failures": 0
+    },
+    {
+      "id": "b-hatena-ne-jp-hotentry-life-rss",
+      "url": "https://b.hatena.ne.jp/hotentry/life.rss",
+      "title": "はてなブックマーク - 人気エントリー - 暮らし",
+      "siteUrl": "https://b.hatena.ne.jp/hotentry/life",
+      "lang": "ja",
+      "kind": "article",
+      "nature": "aggregator",
+      "tags": [
+        "lifestyle"
+      ],
+      "fulltext": "page",
+      "status": "trial",
+      "addedAt": "2026-12-13",
+      "lastPublished": "2026-12-12",
+      "failures": 0
+    },
+    {
+      "id": "gigazine-net-news-rss-2-0",
+      "url": "https://gigazine.net/news/rss_2.0/",
+      "title": "GIGAZINE",
+      "siteUrl": "https://gigazine.net/",
+      "lang": "ja",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "technology",
+        "science"
+      ],
+      "fulltext": "page",
+      "status": "trial",
+      "addedAt": "2026-12-13",
+      "lastPublished": "2026-12-13",
+      "failures": 0
+    },
+    {
+      "id": "publickey1-jp-atom-xml",
+      "url": "https://www.publickey1.jp/atom.xml",
+      "title": "Publickey",
+      "siteUrl": "https://www.publickey1.jp/",
+      "lang": "ja",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "software-dev",
+        "devops-cloud"
+      ],
+      "fulltext": "page",
+      "status": "trial",
+      "addedAt": "2026-12-13",
+      "lastPublished": "2026-12-09",
+      "failures": 0
+    },
+    {
+      "id": "qiita-com-popular-items-feed",
+      "url": "https://qiita.com/popular-items/feed",
+      "title": "Qiita - 人気の記事",
+      "siteUrl": "https://qiita.com/popular-items",
+      "lang": "ja",
+      "kind": "article",
+      "nature": "aggregator",
+      "tags": [
+        "software-dev"
+      ],
+      "fulltext": "page",
+      "status": "trial",
+      "addedAt": "2026-12-13",
+      "lastPublished": "2026-12-12",
+      "failures": 0
+    },
+    {
+      "id": "rss-itmedia-co-jp-rss-2-0-itmedia-all-xml",
+      "url": "https://rss.itmedia.co.jp/rss/2.0/itmedia_all.xml",
+      "title": "ITmedia 総合記事一覧",
+      "siteUrl": "https://www.itmedia.co.jp/",
+      "lang": "ja",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "technology"
+      ],
+      "fulltext": "page",
+      "status": "trial",
+      "addedAt": "2026-12-13",
+      "lastPublished": "2026-12-13",
+      "failures": 0
+    },
+    {
+      "id": "webcreatorbox-com-feed",
+      "url": "https://www.webcreatorbox.com/feed",
+      "title": "Webクリエイターボックス",
+      "siteUrl": "https://www.webcreatorbox.com",
+      "lang": "ja",
+      "kind": "article",
+      "nature": "personal",
+      "tags": [
+        "design-art",
+        "web-dev"
+      ],
+      "fulltext": "page",
+      "status": "trial",
+      "addedAt": "2026-12-13",
+      "lastPublished": "2026-10-29",
+      "failures": 0
+    },
+    {
+      "id": "www3-nhk-or-jp-rss-news-cat1-xml",
+      "url": "https://www3.nhk.or.jp/rss/news/cat1.xml",
+      "title": "NHKニュース|社会",
+      "siteUrl": "http://www3.nhk.or.jp/news/",
+      "lang": "ja",
+      "kind": "article",
+      "nature": "news",
+      "tags": [
+        "politics-society"
+      ],
+      "fulltext": "page",
+      "status": "stopped",
+      "addedAt": "2026-12-13",
+      "lastPublished": "2026-08-08",
+      "failures": 0
+    },
+    {
+      "id": "www3-nhk-or-jp-rss-news-cat2-xml",
+      "url": "https://www3.nhk.or.jp/rss/news/cat2.xml",
+      "title": "NHKニュース|文化・エンタメ",
+      "siteUrl": "http://www3.nhk.or.jp/news/",
+      "lang": "ja",
+      "kind": "article",
+      "nature": "news",
+      "tags": [
+        "culture-humanities",
+        "entertainment"
+      ],
+      "fulltext": "page",
+      "status": "stopped",
+      "addedAt": "2026-12-13",
+      "lastPublished": "2026-08-08",
+      "failures": 0
+    },
+    {
+      "id": "www3-nhk-or-jp-rss-news-cat3-xml",
+      "url": "https://www3.nhk.or.jp/rss/news/cat3.xml",
+      "title": "NHKニュース|科学・医療",
+      "siteUrl": "http://www3.nhk.or.jp/news/",
+      "lang": "ja",
+      "kind": "article",
+      "nature": "news",
+      "tags": [
+        "science",
+        "health"
+      ],
+      "fulltext": "page",
+      "status": "stopped",
+      "addedAt": "2026-12-13",
+      "lastPublished": "2026-08-08",
+      "failures": 0
+    },
+    {
+      "id": "www3-nhk-or-jp-rss-news-cat4-xml",
+      "url": "https://www3.nhk.or.jp/rss/news/cat4.xml",
+      "title": "NHKニュース|政治",
+      "siteUrl": "http://www3.nhk.or.jp/news/",
+      "lang": "ja",
+      "kind": "article",
+      "nature": "news",
+      "tags": [
+        "domestic-politics"
+      ],
+      "fulltext": "page",
+      "status": "stopped",
+      "addedAt": "2026-12-13",
+      "lastPublished": "2026-08-08",
+      "failures": 0
+    },
+    {
+      "id": "www3-nhk-or-jp-rss-news-cat5-xml",
+      "url": "https://www3.nhk.or.jp/rss/news/cat5.xml",
+      "title": "NHKニュース|経済",
+      "siteUrl": "http://www3.nhk.or.jp/news/",
+      "lang": "ja",
+      "kind": "article",
+      "nature": "news",
+      "tags": [
+        "business",
+        "finance"
+      ],
+      "fulltext": "page",
+      "status": "stopped",
+      "addedAt": "2026-12-13",
+      "lastPublished": "2026-08-08",
+      "failures": 0
+    },
+    {
+      "id": "www3-nhk-or-jp-rss-news-cat6-xml",
+      "url": "https://www3.nhk.or.jp/rss/news/cat6.xml",
+      "title": "NHKニュース|国際",
+      "siteUrl": "http://www3.nhk.or.jp/news/",
+      "lang": "ja",
+      "kind": "article",
+      "nature": "news",
+      "tags": [
+        "world-news"
+      ],
+      "fulltext": "page",
+      "status": "stopped",
+      "addedAt": "2026-12-13",
+      "lastPublished": "2026-08-08",
+      "failures": 0
+    },
+    {
+      "id": "www3-nhk-or-jp-rss-news-cat7-xml",
+      "url": "https://www3.nhk.or.jp/rss/news/cat7.xml",
+      "title": "NHKニュース|スポーツ",
+      "siteUrl": "http://www3.nhk.or.jp/news/",
+      "lang": "ja",
+      "kind": "article",
+      "nature": "news",
+      "tags": [
+        "sports"
+      ],
+      "fulltext": "page",
+      "status": "stopped",
+      "addedAt": "2026-12-13",
+      "lastPublished": "2026-08-08",
+      "failures": 0
+    },
+    {
+      "id": "zenn-dev-feed",
+      "url": "https://zenn.dev/feed",
+      "title": "Zennのトレンド",
+      "siteUrl": "https://zenn.dev",
+      "lang": "ja",
+      "kind": "article",
+      "nature": "aggregator",
+      "tags": [
+        "software-dev"
+      ],
+      "fulltext": "page",
+      "status": "trial",
+      "addedAt": "2026-12-13",
+      "lastPublished": "2026-12-11",
+      "failures": 0
+    },
+    {
+      "id": "bbci-co-uk-korean-rss-xml",
+      "url": "https://feeds.bbci.co.uk/korean/rss.xml",
+      "title": "BBC News 코리아",
+      "siteUrl": "https://www.bbc.com/korean",
+      "lang": "ko",
+      "kind": "article",
+      "nature": "news",
+      "tags": [
+        "world-news"
+      ],
+      "fulltext": "page",
+      "status": "trial",
+      "addedAt": "2026-12-13",
+      "lastPublished": "2026-12-12",
+      "failures": 0
+    },
+    {
+      "id": "bloter-net-rss-allarticle-xml",
+      "url": "https://www.bloter.net/rss/allArticle.xml",
+      "title": "블로터 - 전체기사",
+      "siteUrl": "https://www.bloter.net",
+      "lang": "ko",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "technology"
+      ],
+      "fulltext": "page",
+      "status": "trial",
+      "addedAt": "2026-12-13",
+      "lastPublished": "2026-12-13",
+      "failures": 0
+    },
+    {
+      "id": "yna-co-kr-rss-news-xml",
+      "url": "https://www.yna.co.kr/rss/news.xml",
+      "title": "연합뉴스 최신기사",
+      "siteUrl": "https://www.yna.co.kr/news",
+      "lang": "ko",
+      "kind": "article",
+      "nature": "news",
+      "tags": [
+        "politics-society"
+      ],
+      "fulltext": "page",
+      "status": "trial",
+      "addedAt": "2026-12-13",
+      "lastPublished": "2026-12-13",
+      "failures": 0
+    },
+    {
+      "id": "bbci-co-uk-portuguese-rss-xml",
+      "url": "https://feeds.bbci.co.uk/portuguese/rss.xml",
+      "title": "BBC Brasil",
+      "siteUrl": "https://www.bbc.com/portuguese",
+      "lang": "pt-BR",
+      "kind": "article",
+      "nature": "news",
+      "tags": [
+        "world-news"
+      ],
+      "fulltext": "page",
+      "status": "trial",
+      "addedAt": "2026-12-13",
+      "lastPublished": "2026-12-13",
+      "failures": 0
+    },
+    {
+      "id": "g1-globo-com-rss-g1",
+      "url": "https://g1.globo.com/rss/g1/",
+      "title": "g1",
+      "siteUrl": "https://g1.globo.com/",
+      "lang": "pt-BR",
+      "kind": "article",
+      "nature": "news",
+      "tags": [
+        "politics-society"
+      ],
+      "fulltext": "feed",
+      "status": "trial",
+      "addedAt": "2026-12-13",
+      "lastPublished": "2026-12-13",
+      "failures": 0
+    },
+    {
+      "id": "tecnoblog-net-feed",
+      "url": "https://tecnoblog.net/feed/",
+      "title": "Tecnoblog",
+      "siteUrl": "https://tecnoblog.net/",
+      "lang": "pt-BR",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "technology"
+      ],
+      "fulltext": "feed",
+      "status": "trial",
+      "addedAt": "2026-12-13",
+      "lastPublished": "2026-12-11",
+      "failures": 0
+    },
+    {
+      "id": "bbci-co-uk-zhongwen-simp-rss-xml",
+      "url": "https://feeds.bbci.co.uk/zhongwen/simp/rss.xml",
+      "title": "BBC Chinese",
+      "siteUrl": "https://www.bbc.com/zhongwen/trad",
+      "lang": "zh-Hans",
+      "kind": "article",
+      "nature": "news",
+      "tags": [
+        "world-news"
+      ],
+      "fulltext": "page",
+      "status": "trial",
+      "addedAt": "2026-12-13",
+      "lastPublished": "2026-12-11",
+      "failures": 0
+    },
+    {
+      "id": "ifanr-com-feed",
+      "url": "https://www.ifanr.com/feed",
+      "title": "爱范儿",
+      "siteUrl": "https://www.ifanr.com?utm_source=rss&utm_medium=rss&utm_campaign",
+      "lang": "zh-Hans",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "technology",
+        "gadgets"
+      ],
+      "fulltext": "feed",
+      "status": "trial",
+      "addedAt": "2026-12-13",
+      "lastPublished": "2026-12-12",
+      "failures": 0
+    },
+    {
+      "id": "sspai-com-feed",
+      "url": "https://sspai.com/feed",
+      "title": "少数派",
+      "siteUrl": "https://sspai.com",
+      "lang": "zh-Hans",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "technology",
+        "productivity"
+      ],
+      "fulltext": "page",
+      "status": "trial",
+      "addedAt": "2026-12-13",
+      "lastPublished": "2026-12-12",
+      "failures": 0
+    },
+    {
+      "id": "bbci-co-uk-zhongwen-trad-rss-xml",
+      "url": "https://feeds.bbci.co.uk/zhongwen/trad/rss.xml",
+      "title": "BBC Chinese",
+      "siteUrl": "https://www.bbc.com/zhongwen/trad",
+      "lang": "zh-Hant",
+      "kind": "article",
+      "nature": "news",
+      "tags": [
+        "world-news"
+      ],
+      "fulltext": "page",
+      "status": "trial",
+      "addedAt": "2026-12-13",
+      "lastPublished": "2026-12-11",
+      "failures": 0
+    },
+    {
+      "id": "technews-tw-feed",
+      "url": "https://technews.tw/feed/",
+      "title": "TechNews 科技新報",
+      "siteUrl": "https://technews.tw",
+      "lang": "zh-Hant",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "technology"
+      ],
+      "fulltext": "page",
+      "status": "trial",
+      "addedAt": "2026-12-13",
+      "lastPublished": "2026-12-13",
+      "failures": 0
+    }
+  ]
+}

@@ -1,0 +1,51 @@
+// 確認の結果からカタログ（catalog/feeds.json）を作る。
+// 使い方: node scripts/catalog/build.mjs <verify の出力> [既存の catalog/feeds.json]
+// 規則: 接続できないフィードは載せない。最新記事が STALE_DAYS より古いものは status "stopped"。
+// 既存のカタログにあって今回つながらなかったものは、failures を数え、3回続いたら "stopped" にする
+// （一度の失敗では消さない＝段階的な削除）。
+import { readFileSync, writeFileSync, existsSync } from "fs";
+
+const STALE_DAYS = 60;
+const [, , verifyPath, currentPath = "catalog/feeds.json"] = process.argv;
+const { checkedAt, results } = JSON.parse(readFileSync(verifyPath, "utf8"));
+const current = existsSync(currentPath) ? JSON.parse(readFileSync(currentPath, "utf8")) : { feeds: [] };
+const byUrl = new Map(current.feeds.map((f) => [f.url, f]));
+
+function idFor(url) {
+  const u = new URL(url);
+  return (u.hostname.replace(/^www\.|^feeds?\./, "") + u.pathname).replace(/[^a-z0-9]+/gi, "-").replace(/^-|-$/g, "").toLowerCase().slice(0, 60);
+}
+
+const out = [];
+for (const r of results) {
+  const prev = byUrl.get(r.url);
+  byUrl.delete(r.url);
+  if (!r.ok) {
+    if (!prev) continue; // 新規で失敗したものは載せない
+    const failures = (prev.failures ?? 0) + 1;
+    out.push({ ...prev, failures, status: failures >= 3 ? "stopped" : prev.status });
+    continue;
+  }
+  const stale = r.lastPublished && Date.now() - Date.parse(r.lastPublished) > STALE_DAYS * 86400000;
+  out.push({
+    id: prev?.id ?? idFor(r.url),
+    url: r.url,
+    title: r.title,
+    siteUrl: r.siteUrl || undefined,
+    lang: r.lang,
+    kind: r.kind ?? (/youtube\.com\/feeds/.test(r.url) ? "video" : "article"),
+    nature: r.nature,
+    tags: r.tags,
+    fulltext: r.fulltext,
+    status: stale ? "stopped" : prev?.status === "trial" || !prev ? "trial" : "active",
+    addedAt: prev?.addedAt ?? checkedAt.slice(0, 10),
+    lastPublished: r.lastPublished?.slice(0, 10) ?? null,
+    failures: 0,
+  });
+}
+// 今回の確認に含まれなかった既存のものはそのまま残す
+out.push(...byUrl.values());
+out.sort((a, b) => a.lang.localeCompare(b.lang) || a.id.localeCompare(b.id));
+writeFileSync(currentPath, JSON.stringify({ version: checkedAt.slice(0, 10), feeds: out }, null, 2) + "\n");
+const count = (s) => out.filter((f) => f.status === s).length;
+console.log(`${out.length} feeds (trial ${count("trial")}, active ${count("active")}, stopped ${count("stopped")})`);

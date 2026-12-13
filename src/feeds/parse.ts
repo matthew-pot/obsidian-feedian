@@ -1,0 +1,205 @@
+// RSS 2.0・RSS 1.0（RDF）・Atom・YouTube のフィードを読む。DOMParser を使う（Obsidian とテストの jsdom の両方にある）。
+
+export interface ParsedItem {
+  guid: string;
+  title: string;
+  link: string;
+  published: string | null;
+  /** 本文の HTML（content:encoded / atom content / description のうち最も長いもの） */
+  html: string;
+  /** 要約の文字列（タグを除いたもの、最大 300 文字） */
+  summary: string;
+  thumbnail: string | null;
+  author: string | null;
+  /** YouTube の動画 id */
+  videoId: string | null;
+}
+
+export interface ParsedFeed {
+  title: string;
+  siteUrl: string | null;
+  /** フィードが示す言語（language / xml:lang）。なければ null */
+  language: string | null;
+  items: ParsedItem[];
+}
+
+const NS_MEDIA = "http://search.yahoo.com/mrss/";
+const NS_YT = "http://www.youtube.com/xml/schemas/2015";
+
+function byLocal(el: Element | Document, name: string): Element[] {
+  return Array.from(el.getElementsByTagName("*")).filter((e) => e.localName === name);
+}
+function childByLocal(el: Element, name: string): Element | null {
+  for (const c of Array.from(el.children)) if (c.localName === name) return c;
+  return null;
+}
+function childText(el: Element, name: string): string {
+  return childByLocal(el, name)?.textContent?.trim() ?? "";
+}
+
+export function htmlToText(html: string): string {
+  if (!html) return "";
+  const doc = new DOMParser().parseFromString(html, "text/html");
+  doc.querySelectorAll("script, style, noscript").forEach((e) => e.remove());
+  return (doc.body?.textContent ?? "").replace(/\s+/g, " ").trim();
+}
+
+export function firstImage(html: string, base: string): string | null {
+  if (!html) return null;
+  const doc = new DOMParser().parseFromString(html, "text/html");
+  for (const img of Array.from(doc.querySelectorAll("img"))) {
+    const src = img.getAttribute("src");
+    if (!src || src.startsWith("data:")) continue;
+    // 1ピクセルの計測用画像は除く
+    if (img.getAttribute("width") === "1" || img.getAttribute("height") === "1") continue;
+    const abs = absolutize(src, base);
+    if (abs) return abs;
+  }
+  return null;
+}
+
+export function absolutize(url: string, base: string): string | null {
+  try {
+    const u = new URL(url, base);
+    return u.protocol === "http:" || u.protocol === "https:" ? u.href : null;
+  } catch {
+    return null;
+  }
+}
+
+function toIso(s: string): string | null {
+  if (!s) return null;
+  const t = Date.parse(s);
+  return Number.isNaN(t) ? null : new Date(t).toISOString();
+}
+
+function longest(...xs: string[]): string {
+  return xs.reduce((a, b) => (b.length > a.length ? b : a), "");
+}
+
+function mediaThumb(el: Element): string | null {
+  const t = el.getElementsByTagNameNS(NS_MEDIA, "thumbnail")[0];
+  if (t?.getAttribute("url")) return t.getAttribute("url");
+  for (const c of Array.from(el.getElementsByTagNameNS(NS_MEDIA, "content"))) {
+    const medium = c.getAttribute("medium");
+    const type = c.getAttribute("type") ?? "";
+    if ((medium === "image" || type.startsWith("image/")) && c.getAttribute("url")) return c.getAttribute("url");
+  }
+  return null;
+}
+
+function enclosureImage(el: Element): string | null {
+  for (const e of Array.from(el.children)) {
+    if (e.localName === "enclosure" && (e.getAttribute("type") ?? "").startsWith("image/")) return e.getAttribute("url");
+  }
+  return null;
+}
+
+export function parseFeed(xml: string, feedUrl: string): ParsedFeed {
+  const doc = new DOMParser().parseFromString(xml, "application/xml");
+  if (doc.getElementsByTagName("parsererror").length > 0) throw new Error("Not a valid feed (XML parse error)");
+  const root = doc.documentElement;
+  const kind = root.localName === "feed" ? "atom" : root.localName === "rss" ? "rss" : root.localName === "RDF" ? "rdf" : null;
+  if (!kind) throw new Error("Not a feed");
+
+  if (kind === "atom") {
+    const title = childText(root, "title");
+    let siteUrl: string | null = null;
+    for (const l of Array.from(root.children)) {
+      if (l.localName === "link" && (l.getAttribute("rel") ?? "alternate") === "alternate") siteUrl = l.getAttribute("href");
+    }
+    const items = byLocal(root, "entry").map((e): ParsedItem => {
+      let link = "";
+      for (const l of Array.from(e.children)) {
+        if (l.localName === "link" && (l.getAttribute("rel") ?? "alternate") === "alternate") link = l.getAttribute("href") ?? "";
+      }
+      const videoId = e.getElementsByTagNameNS(NS_YT, "videoId")[0]?.textContent?.trim() ?? null;
+      const mediaDesc = e.getElementsByTagNameNS(NS_MEDIA, "description")[0]?.textContent ?? "";
+      const content = childText(e, "content");
+      const summaryRaw = childText(e, "summary");
+      // YouTube の説明文は素の文字列なので、段落の HTML にする
+      const html = longest(content, summaryRaw) || (mediaDesc ? textToHtml(mediaDesc) : "");
+      const base = link || feedUrl;
+      return {
+        guid: childText(e, "id") || link,
+        title: childText(e, "title"),
+        link: absolutize(link, feedUrl) ?? link,
+        published: toIso(childText(e, "published") || childText(e, "updated")),
+        html,
+        summary: clip(htmlToText(summaryRaw || mediaDesc || content), 300),
+        thumbnail: mediaThumb(e) ?? firstImage(html, base),
+        author: childByLocal(e, "author") ? childText(childByLocal(e, "author")!, "name") || null : null,
+        videoId,
+      };
+    });
+    const language = root.getAttribute("xml:lang") || null;
+    return { title, siteUrl: siteUrl ? absolutize(siteUrl, feedUrl) : null, language, items };
+  }
+
+  const channel = kind === "rss" ? childByLocal(root, "channel") : childByLocal(root, "channel");
+  const title = channel ? childText(channel, "title") : "";
+  const siteUrl = channel ? childText(channel, "link") || null : null;
+  const itemEls = kind === "rss" && channel ? Array.from(channel.children).filter((c) => c.localName === "item") : byLocal(root, "item");
+  const items = itemEls.map((e): ParsedItem => {
+    const link = childText(e, "link") || e.getAttribute("rdf:about") || "";
+    const encoded = childText(e, "encoded"); // content:encoded
+    const description = childText(e, "description");
+    const html = longest(encoded, description);
+    const base = link || feedUrl;
+    return {
+      guid: childText(e, "guid") || link || childText(e, "title"),
+      title: childText(e, "title"),
+      link: absolutize(link, feedUrl) ?? link,
+      published: toIso(childText(e, "pubDate") || childText(e, "date") || childText(e, "published") || childText(e, "updated")),
+      html,
+      summary: clip(htmlToText(description || encoded), 300),
+      thumbnail: mediaThumb(e) ?? enclosureImage(e) ?? firstImage(html, base),
+      author: childText(e, "creator") || childText(e, "author") || null,
+      videoId: null,
+    };
+  });
+  const language = (channel ? childText(channel, "language") : "") || null;
+  return { title, siteUrl: siteUrl ? absolutize(siteUrl, feedUrl) : null, language, items };
+}
+
+export function clip(s: string, n: number): string {
+  if (s.length <= n) return s;
+  return s.slice(0, n - 1).trimEnd() + "…";
+}
+
+function textToHtml(text: string): string {
+  const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+  return text
+    .split(/\n{2,}/)
+    .map((p) => `<p>${esc(p).replace(/\n/g, "<br>")}</p>`)
+    .join("");
+}
+
+/** HTML のページから、フィードの所在（rel="alternate"）を探す。 */
+export function discoverFeeds(html: string, pageUrl: string): string[] {
+  const doc = new DOMParser().parseFromString(html, "text/html");
+  const out: string[] = [];
+  doc.querySelectorAll('link[rel~="alternate"]').forEach((l) => {
+    const type = (l.getAttribute("type") ?? "").toLowerCase();
+    if (!/rss|atom|xml/.test(type)) return;
+    const href = l.getAttribute("href");
+    const abs = href ? absolutize(href, pageUrl) : null;
+    if (abs && !out.includes(abs)) out.push(abs);
+  });
+  return out;
+}
+
+/** YouTube のチャンネル・再生リストの URL をフィードの URL に変える（分かる形のときだけ）。 */
+export function youtubeFeedUrl(url: string): string | null {
+  try {
+    const u = new URL(url);
+    if (!/(^|\.)youtube\.com$/.test(u.hostname)) return null;
+    const list = u.searchParams.get("list");
+    if (list) return `https://www.youtube.com/feeds/videos.xml?playlist_id=${encodeURIComponent(list)}`;
+    const m = /^\/channel\/(UC[\w-]+)/.exec(u.pathname);
+    if (m) return `https://www.youtube.com/feeds/videos.xml?channel_id=${m[1]}`;
+  } catch {
+    // URL でない
+  }
+  return null;
+}

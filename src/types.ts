@@ -1,0 +1,76 @@
+import type { LanguageWeight } from "./catalog/catalog";
+
+export interface Subscription {
+  id: string;
+  url: string;
+  title: string;
+  siteUrl?: string;
+  lang?: string;
+  kind: "article" | "video";
+  /** 列（分野の概念 id、または利用者が付けた名前）。空なら「その他」 */
+  group: string;
+  /** フィードに全文があるか（カタログの値。手動のものは自動判定） */
+  fulltext?: "feed" | "page" | "none";
+  /** カタログから自動で登録したときの、もとのタグ */
+  fromTag?: string;
+  etag?: string;
+  lastModified?: string;
+  lastFetched?: number;
+  lastError?: string;
+}
+
+export type TranslationProvider = "none" | "deepl" | "google";
+
+export interface FeedianSettings {
+  folder: string;
+  /** 記事のノートの上限。超えると古いものから削除（保存したものと、他のノートからリンクされたものは残す） */
+  maxArticles: number;
+  refreshMinutes: number;
+  visibleColumns: number;
+  /** 列の並び順（group の配列） */
+  columnOrder: string[];
+  subscriptions: Subscription[];
+  /** 自動登録のもとになるタグ */
+  interestTags: string[];
+  autoRegister: boolean;
+  feedsPerTag: number;
+  /** 購読する言語と比重 */
+  languages: LanguageWeight[];
+  /** 利用者が外した、カタログのフィードの URL（再び自動登録しない） */
+  dismissedFeeds: string[];
+  catalogAutoUpdate: boolean;
+  translation: {
+    provider: TranslationProvider;
+    apiKey: string;
+    /** 訳す先の言語（空なら Obsidian の表示言語） */
+    target: string;
+    autoTitles: boolean;
+  };
+}
+
+export interface FeedianData {
+  settings: FeedianSettings;
+  /** 取り込んだ記事の guid（削除した記事を再び取り込まないため）。値は取り込んだ時刻 */
+  seen: Record<string, number>;
+  /** 取得した新しいカタログ（自動更新を有効にしたときだけ） */
+  remoteCatalog?: unknown;
+}
+
+/** 記事のノートの frontmatter から読む情報 */
+export interface ArticleMeta {
+  path: string;
+  title: string;
+  subId: string;
+  feedTitle: string;
+  url: string;
+  published: number;
+  lang: string;
+  thumbnail: string;
+  summary: string;
+  titleTr: string;
+  summaryTr: string;
+  read: boolean;
+  saved: boolean;
+  fulltext: string;
+  video: string;
+}

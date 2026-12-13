@@ -1,0 +1,275 @@
+import { App, PluginSettingTab, Setting, debounce, type SettingDefinitionItem } from "obsidian";
+import type FeedianPlugin from "./main";
+import type { FeedianSettings } from "./types";
+import { CONTENT_LANGS } from "./catalog/vocab";
+
+export const LANG_NAMES: Record<string, string> = {
+  en: "English",
+  ja: "日本語",
+  ko: "한국어",
+  "zh-Hans": "简体中文",
+  "zh-Hant": "繁體中文",
+  es: "Español",
+  "pt-BR": "Português (Brasil)",
+  ar: "العربية",
+  hi: "हिन्दी",
+  id: "Bahasa Indonesia",
+  fr: "Français",
+  de: "Deutsch",
+  it: "Italiano",
+};
+
+export function defaultSettings(contentLang: string): FeedianSettings {
+  return {
+    folder: "Feedian",
+    maxArticles: 2000,
+    refreshMinutes: 60,
+    visibleColumns: 5,
+    columnOrder: [],
+    subscriptions: [],
+    interestTags: [],
+    autoRegister: true,
+    feedsPerTag: 3,
+    languages: [{ lang: contentLang, weight: 100 }],
+    dismissedFeeds: [],
+    catalogAutoUpdate: false,
+    translation: { provider: "none", apiKey: "", target: "", autoTitles: true },
+  };
+}
+
+interface Row {
+  name: string;
+  desc?: string;
+  build: (setting: Setting) => unknown;
+}
+interface Group {
+  heading: string;
+  rows: Row[];
+}
+
+function apply(setting: Setting, row: Row): void {
+  setting.setName(row.name);
+  if (row.desc) setting.setDesc(row.desc);
+  row.build(setting);
+}
+
+export class FeedianSettingTab extends PluginSettingTab {
+  constructor(
+    app: App,
+    private plugin: FeedianPlugin,
+  ) {
+    super(app, plugin);
+  }
+
+  /** Obsidian 1.13.0 以降：宣言型で描画され、設定の検索の対象になる。 */
+  override getSettingDefinitions(): SettingDefinitionItem[] {
+    return this.groups().map((g) => ({
+      type: "group" as const,
+      heading: g.heading,
+      items: g.rows.map((row) => ({ name: row.name, desc: row.desc, render: (setting: Setting) => apply(setting, row) })),
+    }));
+  }
+
+  /** Obsidian 1.13.0 より前の描画。行の定義は共通。 */
+  override display(): void {
+    const { containerEl } = this;
+    containerEl.empty();
+    for (const g of this.groups()) {
+      new Setting(containerEl).setName(g.heading).setHeading();
+      for (const row of g.rows) apply(new Setting(containerEl), row);
+    }
+  }
+
+  /** 行が増減したときに描き直す */
+  private redraw(): void {
+    if (typeof this.update === "function") this.update();
+    else this.display();
+  }
+
+  private groups(): Group[] {
+    const { t } = this.plugin.i18n;
+    const s = this.plugin.settings;
+    const save = () => void this.plugin.saveAll();
+    const tagsChanged = debounce(() => void this.plugin.autoRegister(true), 1500, true);
+    const num = (get: () => number, set: (n: number) => void, min: number) => (setting: Setting) =>
+      setting.addText((tx) => {
+        tx.inputEl.type = "number";
+        tx.inputEl.min = String(min);
+        tx.setValue(String(get())).onChange((v) => {
+          const n = Number(v);
+          if (!Number.isFinite(n) || n < min) return;
+          set(n);
+          save();
+        });
+      });
+
+    const reading: Group = {
+      heading: t("settings.reading"),
+      rows: [
+        {
+          name: t("settings.folder"),
+          desc: t("settings.folderDesc"),
+          build: (st) => st.addText((tx) => tx.setValue(s.folder).onChange((v) => ((s.folder = v.trim() || "Feedian"), save()))),
+        },
+        { name: t("settings.max"), desc: t("settings.maxDesc"), build: num(() => s.maxArticles, (n) => (s.maxArticles = n), 50) },
+        { name: t("settings.refresh"), build: num(() => s.refreshMinutes, (n) => (s.refreshMinutes = n), 5) },
+        {
+          name: t("settings.columns"),
+          desc: t("settings.columnsDesc"),
+          build: (st) =>
+            st.addSlider((sl) =>
+              sl
+                .setLimits(1, 8, 1)
+                .setValue(s.visibleColumns)
+                .onChange((v) => {
+                  s.visibleColumns = v;
+                  save();
+                  this.plugin.rerender();
+                }),
+            ),
+        },
+      ],
+    };
+
+    const catalogRows: Row[] = [
+      {
+        name: t("settings.tags"),
+        desc: t("settings.tagsDesc"),
+        build: (st) =>
+          st.addTextArea((tx) => {
+            tx.setValue(s.interestTags.join(", ")).onChange((v) => {
+              s.interestTags = v
+                .split(/[,、，\n]/)
+                .map((x) => x.trim())
+                .filter(Boolean);
+              save();
+              tagsChanged();
+            });
+            tx.inputEl.rows = 2;
+            tx.inputEl.addClass("feedian-wide-input");
+          }),
+      },
+      {
+        name: t("settings.autoRegister"),
+        desc: t("settings.autoRegisterDesc"),
+        build: (st) => st.addToggle((tg) => tg.setValue(s.autoRegister).onChange((v) => ((s.autoRegister = v), save()))),
+      },
+      {
+        name: t("settings.perTag"),
+        build: (st) => st.addSlider((sl) => sl.setLimits(1, 10, 1).setValue(s.feedsPerTag).onChange((v) => ((s.feedsPerTag = v), save()))),
+      },
+      { name: t("settings.languages"), desc: t("settings.languagesDesc"), build: () => undefined },
+      ...s.languages.map(
+        (lw, i): Row => ({
+          name: LANG_NAMES[lw.lang] ?? lw.lang,
+          build: (st) =>
+            st
+              .addDropdown((d) => {
+                for (const l of CONTENT_LANGS) d.addOption(l, LANG_NAMES[l] ?? l);
+                d.setValue(lw.lang).onChange((v) => {
+                  lw.lang = v;
+                  save();
+                  tagsChanged();
+                  this.redraw();
+                });
+              })
+              .addSlider((sl) => sl.setLimits(0, 100, 5).setValue(lw.weight).onChange((v) => ((lw.weight = v), save(), tagsChanged())))
+              .addExtraButton((b) =>
+                b
+                  .setIcon("trash")
+                  .setTooltip(t("settings.remove"))
+                  .setDisabled(s.languages.length <= 1)
+                  .onClick(() => {
+                    s.languages.splice(i, 1);
+                    save();
+                    this.redraw();
+                  }),
+              ),
+        }),
+      ),
+      {
+        name: "",
+        build: (st) =>
+          st
+            .addButton((b) =>
+              b.setButtonText(t("settings.addLanguage")).onClick(() => {
+                const unused = CONTENT_LANGS.find((l) => !s.languages.some((x) => x.lang === l)) ?? "en";
+                s.languages.push({ lang: unused, weight: 50 });
+                save();
+                this.redraw();
+              }),
+            )
+            .addButton((b) => b.setButtonText(t("settings.showSuggestions")).onClick(() => this.plugin.openSuggestions())),
+      },
+      {
+        name: t("settings.catalogUpdate"),
+        desc: t("settings.catalogUpdateDesc"),
+        build: (st) => st.addToggle((tg) => tg.setValue(s.catalogAutoUpdate).onChange((v) => ((s.catalogAutoUpdate = v), save()))),
+      },
+    ];
+
+    const translation: Group = {
+      heading: t("settings.translation"),
+      rows: [
+        {
+          name: t("settings.provider"),
+          desc: t("settings.providerDesc"),
+          build: (st) =>
+            st.addDropdown((d) =>
+              d
+                .addOption("none", t("settings.providerNone"))
+                .addOption("deepl", "DeepL")
+                .addOption("google", "Google Cloud Translation")
+                .setValue(s.translation.provider)
+                .onChange((v) => ((s.translation.provider = v as FeedianSettings["translation"]["provider"]), save())),
+            ),
+        },
+        {
+          name: t("settings.apiKey"),
+          build: (st) =>
+            st.addText((tx) => {
+              tx.inputEl.type = "password";
+              tx.setValue(s.translation.apiKey).onChange((v) => ((s.translation.apiKey = v.trim()), save()));
+            }),
+        },
+        {
+          name: t("settings.target"),
+          desc: t("settings.targetDesc"),
+          build: (st) =>
+            st.addDropdown((d) => {
+              d.addOption("", "—");
+              for (const l of CONTENT_LANGS) d.addOption(l, LANG_NAMES[l] ?? l);
+              d.setValue(s.translation.target).onChange((v) => ((s.translation.target = v), save()));
+            }),
+        },
+        {
+          name: t("settings.autoTitles"),
+          desc: t("settings.autoTitlesDesc"),
+          build: (st) => st.addToggle((tg) => tg.setValue(s.translation.autoTitles).onChange((v) => ((s.translation.autoTitles = v), save()))),
+        },
+      ],
+    };
+
+    const subs: Group = {
+      heading: t("settings.subscriptions"),
+      rows: [...s.subscriptions]
+        .sort((a, b) => a.title.localeCompare(b.title))
+        .map((sub) => ({
+          name: sub.title || sub.url,
+          desc: `${sub.lang ? sub.lang.toUpperCase() + " · " : ""}${sub.url}${sub.lastError ? " — " + sub.lastError : ""}`,
+          build: (st: Setting) =>
+            st.addExtraButton((b) =>
+              b
+                .setIcon("trash")
+                .setTooltip(t("settings.unsubscribe"))
+                .onClick(async () => {
+                  await this.plugin.unsubscribe(sub.id);
+                  this.redraw();
+                }),
+            ),
+        })),
+    };
+
+    return [reading, { heading: t("settings.catalog"), rows: catalogRows }, translation, subs];
+  }
+}

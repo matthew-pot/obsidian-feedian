@@ -1,0 +1,226 @@
+// 記事のポップアップ：全文をこの中で読む。外側のクリックと Esc・O で閉じる。
+// 右側に、Vault の関連ノート・意外なつながり・似ている記事を、理由つきで出す。
+
+import { Component, MarkdownRenderer, Modal, setIcon } from "obsidian";
+import type FeedianPlugin from "../main";
+import type { ReaderView } from "./reader-view";
+import { timeAgo } from "./reader-view";
+import type { RelatedHit, Why } from "../related/engine";
+import { conceptLabel } from "../catalog/vocab";
+
+export class ArticleModal extends Modal {
+  onClosed: (() => void) | null = null;
+  private component = new Component();
+  private showTranslation = false;
+  private renderToken = 0;
+
+  constructor(
+    private plugin: FeedianPlugin,
+    private view: ReaderView,
+    public path: string,
+    private translateOnOpen = false,
+  ) {
+    super(plugin.app);
+    this.modalEl.addClass("feedian-modal");
+    const s = this.scope;
+    const close = () => {
+      this.close();
+      return false;
+    };
+    s.register([], "o", close);
+    s.register([], "j", () => (this.step(1), false));
+    s.register([], "k", () => (this.step(-1), false));
+    s.register([], "v", () => (this.plugin.openOriginal(this.plugin.store.get(this.path)), false));
+    s.register([], "s", () => (void this.plugin.toggleSaved(this.plugin.store.get(this.path)).then(() => this.renderTop()), false));
+    s.register([], "m", () => (void this.plugin.toggleRead(this.plugin.store.get(this.path)), false));
+    s.register([], "t", () => (void this.toggleTranslation(), false));
+  }
+
+  onOpen(): void {
+    this.component.load();
+    void this.show(this.path);
+  }
+
+  onClose(): void {
+    this.component.unload();
+    this.contentEl.empty();
+    this.onClosed?.();
+  }
+
+  private step(d: number): void {
+    const next = this.view.step(this.path, d);
+    if (next) void this.show(next);
+  }
+
+  /** 開くたびに作り直す */
+  async show(path: string): Promise<void> {
+    this.path = path;
+    this.showTranslation = false;
+    const token = ++this.renderToken;
+    const meta = this.plugin.store.get(path);
+    if (!meta) return;
+    if (!meta.read) void this.plugin.store.setFlag(path, "read", true);
+
+    const { t } = this.plugin.i18n;
+    this.contentEl.empty();
+    const layout = this.contentEl.createDiv("feedian-article-layout");
+    const main = layout.createDiv("feedian-article-main");
+    main.createDiv("feedian-article-top");
+    const scroller = main.createDiv("feedian-article-scroll");
+    scroller.setAttr("tabindex", "0");
+    const aside = layout.createDiv("feedian-article-aside");
+    this.renderTop();
+
+    if (meta.thumbnail && !meta.video) {
+      const hero = scroller.createDiv("feedian-article-hero");
+      const img = hero.createEl("img", { attr: { src: meta.thumbnail, alt: "", referrerpolicy: "no-referrer" } });
+      img.onerror = () => hero.remove();
+    }
+    scroller.createEl("h1", { cls: "feedian-article-title", text: meta.titleTr || meta.title });
+    if (meta.titleTr) scroller.createDiv({ cls: "feedian-article-subtitle", text: meta.title });
+    const notice = scroller.createDiv("feedian-article-notice");
+    const bodyEl = scroller.createDiv("feedian-article-body markdown-rendered");
+    const footer = scroller.createDiv("feedian-article-footer");
+    const src = footer.createEl("a", { text: `${t("popup.original")} ↗`, href: meta.url });
+    src.setAttr("target", "_blank");
+    src.setAttr("rel", "noopener");
+
+    await this.renderBody(bodyEl, path);
+    scroller.focus({ preventScroll: true });
+    if (this.translateOnOpen) {
+      this.translateOnOpen = false;
+      await this.toggleTranslation();
+    }
+
+    // 要約しかない記事は、ページから全文を取得する
+    if (meta.fulltext === "page" && meta.url) {
+      notice.setText(t("popup.loadingFull"));
+      const ok = await this.plugin.loadFullText(path);
+      if (token !== this.renderToken) return;
+      notice.setText(ok ? "" : t("popup.fullFailed"));
+      if (ok) await this.renderBody(bodyEl, path);
+    }
+
+    void this.renderRelated(aside, path, token);
+  }
+
+  private renderTop(): void {
+    const meta = this.plugin.store.get(this.path);
+    const top = this.contentEl.querySelector<HTMLElement>(".feedian-article-top");
+    if (!meta || !top) return;
+    const { t } = this.plugin.i18n;
+    top.empty();
+    const info = top.createDiv("feedian-article-info");
+    info.createSpan({ cls: "feedian-article-feed", text: meta.feedTitle });
+    info.createSpan({ text: timeAgo(meta.published, this.plugin.i18n.lang) });
+    if (meta.lang) info.createSpan({ cls: "feedian-lang", text: meta.lang.toUpperCase() });
+    const actions = top.createDiv("feedian-article-actions");
+    const btn = (icon: string, label: string, onClick: () => void, active = false) => {
+      const b = actions.createEl("button", { cls: "feedian-action", attr: { "aria-label": label } });
+      setIcon(b.createSpan(), icon);
+      b.createSpan({ text: label });
+      if (active) b.addClass("is-active");
+      b.onclick = onClick;
+      return b;
+    };
+    btn("languages", this.showTranslation ? t("popup.showOriginal") : t("popup.translate"), () => void this.toggleTranslation());
+    btn("bookmark", meta.saved ? t("popup.saved") : t("popup.save"), () => void this.plugin.toggleSaved(meta).then(() => this.renderTop()), meta.saved);
+    btn("external-link", t("popup.original"), () => this.plugin.openOriginal(meta));
+    const close = actions.createEl("button", { cls: "clickable-icon feedian-close", attr: { "aria-label": t("popup.close") } });
+    setIcon(close, "x");
+    close.onclick = () => this.close();
+  }
+
+  private async renderBody(el: HTMLElement, path: string): Promise<void> {
+    const { body, translation } = await this.plugin.store.readBody(path);
+    el.empty();
+    const md = this.showTranslation && translation ? translation : body;
+    await MarkdownRenderer.render(this.app, md || (this.plugin.store.get(path)?.summary ?? ""), el, path, this.component);
+    const words = (md.match(/\S+/g) ?? []).length;
+    const cjk = (md.match(/[぀-ヿ㐀-鿿가-힯]/g) ?? []).length;
+    const minutes = Math.max(1, Math.round(words / 230 + cjk / 500));
+    const info = this.contentEl.querySelector(".feedian-article-info");
+    info?.querySelector(".feedian-minutes")?.remove();
+    info?.createSpan({ cls: "feedian-minutes", text: this.plugin.i18n.t("popup.minutes", { n: minutes }) });
+  }
+
+  private async toggleTranslation(): Promise<void> {
+    const body = this.contentEl.querySelector<HTMLElement>(".feedian-article-body");
+    if (!body) return;
+    if (this.showTranslation) {
+      this.showTranslation = false;
+    } else {
+      const ok = await this.plugin.ensureTranslation(this.path);
+      if (!ok) return;
+      this.showTranslation = true;
+    }
+    this.renderTop();
+    await this.renderBody(body, this.path);
+  }
+
+  // ---- 関連 ----
+
+  private async renderRelated(aside: HTMLElement, path: string, token: number): Promise<void> {
+    const { t } = this.plugin.i18n;
+    aside.empty();
+    aside.createEl("h3", { text: t("popup.relatedNotes") });
+    const loading = aside.createDiv({ cls: "feedian-muted", text: this.plugin.related.isReady ? "" : t("popup.indexing") });
+    let result;
+    try {
+      result = await this.plugin.related.related(path);
+    } catch (e) {
+      console.error("Feedian: related", e);
+      loading.setText("");
+      return;
+    }
+    if (token !== this.renderToken) return;
+    loading.remove();
+    if (!result.notes.length) aside.createDiv({ cls: "feedian-muted", text: t("popup.noRelated") });
+    for (const hit of result.notes) this.relatedItem(aside, hit, false);
+    if (result.bridge) {
+      aside.createEl("h3", { text: t("popup.bridge") });
+      aside.createDiv({ cls: "feedian-muted", text: t("popup.bridgeHint") });
+      this.relatedItem(aside, result.bridge, true);
+    }
+    if (result.articles.length) {
+      aside.createEl("h3", { text: t("popup.similar") });
+      for (const hit of result.articles) this.relatedItem(aside, hit, false);
+    }
+    aside.createDiv({ cls: "feedian-footnote", text: t("popup.footnote") });
+  }
+
+  private relatedItem(parent: HTMLElement, hit: RelatedHit, bridge: boolean): void {
+    const file = this.app.vault.getFileByPath(hit.id);
+    if (!file) return;
+    const meta = hit.kind === "article" ? this.plugin.store.get(hit.id) : undefined;
+    const b = parent.createEl("button", { cls: "feedian-related" + (bridge ? " is-bridge" : "") });
+    const row = b.createDiv("feedian-related-title");
+    setIcon(row.createSpan(), hit.kind === "article" ? "newspaper" : "file-text");
+    row.createSpan({ text: meta?.titleTr || file.basename });
+    b.createDiv({ cls: "feedian-related-path", text: meta ? meta.feedTitle : (file.parent?.path ?? "") });
+    b.createDiv({ cls: "feedian-related-why", text: this.formatWhy(hit.why) });
+    b.onclick = () => {
+      if (hit.kind === "article" && meta) {
+        void this.show(hit.id);
+      } else {
+        this.close();
+        void this.app.workspace.getLeaf("tab").openFile(file);
+      }
+    };
+  }
+
+  private formatWhy(why: Why): string {
+    const { t } = this.plugin.i18n;
+    if (why.kind === "mention") return t("why.mention");
+    const label = (it: { type: string; value: string }) => {
+      if (it.type === "term") return `「${it.value}」`;
+      if (it.type === "concept") return conceptLabel(it.value, this.plugin.uiContentLang);
+      if (it.type === "tag") return `#${it.value}`;
+      const f = this.app.vault.getFileByPath(it.value);
+      return `[[${f?.basename ?? it.value}]]`;
+    };
+    const items = why.items.map(label);
+    if (why.kind === "shared") return t("why.shared", { items: items.join("・") });
+    return t("why.path", { items: items.join(" → ") || "…" });
+  }
+}

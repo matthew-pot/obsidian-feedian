@@ -1,0 +1,95 @@
+// カタログの健全性の確認（毎週の見直しで、AI を使わずに動かす部分）。
+// 使い方: node scripts/catalog/verify.mjs <候補または既存カタログの JSON> [出力先]
+// 各フィードに接続し、形式・記事数・本文の有無・最新記事の日付を調べる。
+// 出力: { checkedAt, results: [{ ...入力, ok, status, title, siteUrl, items, fulltext, lastPublished, error }] }
+import { readFileSync, writeFileSync } from "fs";
+
+const [, , input, output] = process.argv;
+if (!input) {
+  console.error("usage: node scripts/catalog/verify.mjs <feeds.json> [out.json]");
+  process.exit(2);
+}
+const entries = JSON.parse(readFileSync(input, "utf8"));
+const list = Array.isArray(entries) ? entries : entries.feeds;
+
+const UA = "Mozilla/5.0 (compatible; FeedianCatalogCheck/0.1)";
+
+function decode(s) {
+  return s
+    .replace(/<!\[CDATA\[([\s\S]*?)\]\]>/g, "$1")
+    .replace(/&lt;/g, "<")
+    .replace(/&gt;/g, ">")
+    .replace(/&quot;/g, '"')
+    .replace(/&#39;|&apos;/g, "'")
+    .replace(/&#x([0-9a-f]+);/gi, (_, h) => String.fromCodePoint(parseInt(h, 16)))
+    .replace(/&#(\d+);/g, (_, d) => String.fromCodePoint(Number(d)))
+    .replace(/&amp;/g, "&")
+    .trim();
+}
+function textLength(html) {
+  return decode(html).replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim().length;
+}
+function first(re, s) {
+  const m = re.exec(s);
+  return m ? decode(m[1]) : "";
+}
+
+async function check(entry) {
+  const res = { ...entry, ok: false };
+  try {
+    const r = await fetch(entry.url, {
+      headers: { "User-Agent": UA, Accept: "application/rss+xml, application/atom+xml, application/xml, text/xml, */*" },
+      redirect: "follow",
+      signal: AbortSignal.timeout(20000),
+    });
+    res.status = r.status;
+    if (!r.ok) throw new Error(`HTTP ${r.status}`);
+    const xml = await r.text();
+    const kind = /<rss[\s>]/i.test(xml) ? "rss" : /<feed[\s>]/i.test(xml) ? "atom" : /<rdf:RDF/i.test(xml) ? "rdf" : null;
+    if (!kind) throw new Error("not a feed");
+    const items = xml.match(kind === "atom" ? /<entry[\s>][\s\S]*?<\/entry>/gi : /<item[\s>][\s\S]*?<\/item>/gi) ?? [];
+    if (items.length === 0) throw new Error("no items");
+    const head = xml.slice(0, xml.search(kind === "atom" ? /<entry[\s>]/i : /<item[\s>]/i));
+    res.title = first(/<title[^>]*>([\s\S]*?)<\/title>/i, head);
+    res.siteUrl =
+      kind === "atom"
+        ? (/<link[^>]*rel=["']alternate["'][^>]*href=["']([^"']+)/i.exec(head) ?? /<link[^>]*href=["']([^"']+)["'](?![^>]*rel=["']self)/i.exec(head) ?? [])[1] ?? ""
+        : first(/<link>([\s\S]*?)<\/link>/i, head);
+    res.items = items.length;
+    // 本文の長さ: content:encoded / atom content があれば、その平均の文字数
+    const lens = items.map((it) => {
+      const c = /<content:encoded>([\s\S]*?)<\/content:encoded>/i.exec(it) ?? /<content[^>]*>([\s\S]*?)<\/content>/i.exec(it);
+      const d = /<description>([\s\S]*?)<\/description>/i.exec(it) ?? /<summary[^>]*>([\s\S]*?)<\/summary>/i.exec(it);
+      return Math.max(c ? textLength(c[1]) : 0, d ? textLength(d[1]) : 0);
+    });
+    const avg = lens.reduce((a, b) => a + b, 0) / lens.length;
+    res.avgTextLength = Math.round(avg);
+    res.fulltext = avg >= 1200 ? "feed" : "page";
+    const dates = items
+      .map((it) => first(/<(?:pubDate|updated|published|dc:date)>([\s\S]*?)<\/(?:pubDate|updated|published|dc:date)>/i, it))
+      .map((d) => Date.parse(d))
+      .filter((n) => !Number.isNaN(n));
+    res.lastPublished = dates.length ? new Date(Math.max(...dates)).toISOString() : null;
+    res.ok = true;
+  } catch (e) {
+    res.error = String(e?.message ?? e);
+  }
+  return res;
+}
+
+const results = [];
+const queue = [...list];
+await Promise.all(
+  Array.from({ length: 8 }, async () => {
+    while (queue.length) {
+      const e = queue.shift();
+      const r = await check(e);
+      results.push(r);
+      console.log(`${r.ok ? "OK " : "NG "} ${r.lang ?? ""}\t${r.items ?? "-"}\t${r.fulltext ?? "-"}\t${r.lastPublished?.slice(0, 10) ?? "-"}\t${r.title ?? r.error}\t${r.url}`);
+    }
+  }),
+);
+results.sort((a, b) => list.indexOf(list.find((x) => x.url === a.url)) - list.indexOf(list.find((x) => x.url === b.url)));
+const ok = results.filter((r) => r.ok).length;
+console.log(`\n${ok}/${results.length} OK`);
+if (output) writeFileSync(output, JSON.stringify({ checkedAt: new Date().toISOString(), results }, null, 2) + "\n");

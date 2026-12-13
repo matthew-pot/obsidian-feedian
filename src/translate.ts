@@ -1,0 +1,72 @@
+// 翻訳：DeepL か Google Cloud Translation の公式 API を、利用者自身のキーで使う。
+
+import { requestUrl } from "obsidian";
+import type { FeedianSettings } from "./types";
+
+const DEEPL_TARGET: Record<string, string> = { en: "EN-US", "pt-BR": "PT-BR", "zh-Hans": "ZH-HANS", "zh-Hant": "ZH-HANT" };
+const GOOGLE_TARGET: Record<string, string> = { "zh-Hans": "zh-CN", "zh-Hant": "zh-TW", "pt-BR": "pt" };
+
+/** 同じ言語か（en と en-US、pt と pt-BR などは同じとみなす） */
+export function sameLanguage(a: string, b: string): boolean {
+  if (!a || !b) return false;
+  const norm = (x: string) => {
+    const l = x.toLowerCase();
+    if (l.startsWith("zh")) return /hant|tw|hk/.test(l) ? "zh-hant" : "zh-hans";
+    return l.split("-")[0];
+  };
+  return norm(a) === norm(b);
+}
+
+export async function translateTexts(texts: string[], target: string, settings: FeedianSettings["translation"]): Promise<string[]> {
+  if (settings.provider === "none" || !settings.apiKey) throw new Error("no-key");
+  const out: string[] = [];
+  for (let i = 0; i < texts.length; i += 40) {
+    const chunk = texts.slice(i, i + 40);
+    out.push(...(settings.provider === "deepl" ? await deepl(chunk, target, settings.apiKey) : await google(chunk, target, settings.apiKey)));
+  }
+  return out;
+}
+
+async function deepl(texts: string[], target: string, key: string): Promise<string[]> {
+  const host = key.trim().endsWith(":fx") ? "https://api-free.deepl.com" : "https://api.deepl.com";
+  const res = await requestUrl({
+    url: `${host}/v2/translate`,
+    method: "POST",
+    headers: { Authorization: `DeepL-Auth-Key ${key.trim()}`, "Content-Type": "application/json" },
+    body: JSON.stringify({ text: texts, target_lang: DEEPL_TARGET[target] ?? target.toUpperCase() }),
+    throw: false,
+  });
+  if (res.status !== 200) throw new Error(`DeepL ${res.status}`);
+  const data = res.json as { translations?: { text: string }[] };
+  return (data.translations ?? []).map((t) => t.text);
+}
+
+async function google(texts: string[], target: string, key: string): Promise<string[]> {
+  const res = await requestUrl({
+    url: `https://translation.googleapis.com/language/translate/v2?key=${encodeURIComponent(key.trim())}`,
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ q: texts, target: GOOGLE_TARGET[target] ?? target, format: "text" }),
+    throw: false,
+  });
+  if (res.status !== 200) throw new Error(`Google ${res.status}`);
+  const data = res.json as { data?: { translations?: { translatedText: string }[] } };
+  return (data.data?.translations ?? []).map((t) => t.translatedText);
+}
+
+/** Markdown の本文を段落ごとに訳す。コードブロックと画像だけの行は訳さない。 */
+export async function translateMarkdown(md: string, target: string, settings: FeedianSettings["translation"]): Promise<string> {
+  const blocks = md.split(/\n{2,}/);
+  const idx: number[] = [];
+  const texts: string[] = [];
+  blocks.forEach((b, i) => {
+    const t = b.trim();
+    if (!t || t.startsWith("```") || /^!\[[^\]]*\]\([^)]*\)$/.test(t)) return;
+    idx.push(i);
+    texts.push(b);
+  });
+  const tr = await translateTexts(texts, target, settings);
+  const out = [...blocks];
+  idx.forEach((bi, k) => (out[bi] = tr[k] ?? blocks[bi]!));
+  return out.join("\n\n");
+}
