@@ -39,3 +39,20 @@ describe("regions with the real catalog", () => {
     expect(new Set(pick(["US", "IN"]).filter(Boolean))).toEqual(new Set(["US", "IN"]));
   });
 });
+
+import { regionName } from "../src/catalog/regions";
+describe("country names", () => {
+  it("uses the everyday name, not the official one", () => {
+    expect(regionName("US", "ja")).toBe("アメリカ");
+    expect(regionName("GB", "ja")).toBe("イギリス");
+    expect(regionName("HK", "ja")).toBe("香港");
+    expect(regionName("KR", "ko")).toBe("한국");
+    expect(regionName("HK", "zh-Hant")).toBe("香港");
+  });
+  it("keeps the full name where the short one is an abbreviation", () => {
+    expect(regionName("US", "en")).toBe("United States");
+    expect(regionName("US", "es")).toBe("Estados Unidos");
+    expect(regionName("US", "fr")).toBe("États-Unis");
+    expect(regionName("US", "de")).toBe("Vereinigte Staaten");
+  });
+});

@@ -43,9 +43,20 @@ export function guessRegions(locales: readonly string[] = navigatorLocales(), ti
 }
 
 /** 国の名前（表示の言語で） */
+/**
+ * 国の名前（表示の言語で）。ふだん使う呼び方にする。
+ * Intl の名前は正式名称に近く長いもの（アメリカ合衆国、中華人民共和国香港特別行政区、대한민국）があるので、
+ * そうした国は短い形を使う。ただし短い形が略語（US・EE. UU.・É.-U.・USA）になる言語では、長い方のまま。
+ */
+const PREFER_SHORT = new Set(["US", "HK", "KR"]);
+const ABBREVIATION = /\.|॰|^[A-Z]{2,3}$/;
+
 export function regionName(code: string, uiLang: string): string {
   try {
-    return new Intl.DisplayNames([uiLang], { type: "region" }).of(code) ?? code;
+    const long = new Intl.DisplayNames([uiLang], { type: "region" }).of(code) ?? code;
+    if (!PREFER_SHORT.has(code)) return long;
+    const short = new Intl.DisplayNames([uiLang], { type: "region", style: "short" }).of(code) ?? long;
+    return ABBREVIATION.test(short) ? long : short;
   } catch {
     return code;
   }
