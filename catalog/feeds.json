@@ -2649,23 +2649,6 @@
       "failures": 0
     },
     {
-      "id": "theguardian-com-books-rss",
-      "url": "https://www.theguardian.com/books/rss",
-      "title": "Books | The Guardian",
-      "siteUrl": "https://www.theguardian.com/books",
-      "lang": "en",
-      "kind": "article",
-      "nature": "news",
-      "tags": [
-        "books-reading"
-      ],
-      "fulltext": "page",
-      "status": "stopped",
-      "addedAt": "2026-12-13",
-      "lastPublished": "2026-12-12",
-      "failures": 3
-    },
-    {
       "id": "theguardian-com-film-rss",
       "url": "https://www.theguardian.com/film/rss",
       "title": "Film | The Guardian",
@@ -3759,24 +3742,6 @@
       "failures": 0
     },
     {
-      "id": "mondosonoro-com-feed",
-      "url": "https://www.mondosonoro.com/feed/",
-      "title": "MondoSonoro",
-      "siteUrl": "https://www.mondosonoro.com/",
-      "lang": "es",
-      "region": "ES",
-      "kind": "article",
-      "nature": "media",
-      "tags": [
-        "music"
-      ],
-      "fulltext": "page",
-      "status": "trial",
-      "addedAt": "2026-12-13",
-      "lastPublished": "2026-12-12",
-      "failures": 2
-    },
-    {
       "id": "naukas-com-feed",
       "url": "https://naukas.com/feed/",
       "title": "Naukas",
@@ -4521,24 +4486,6 @@
       "addedAt": "2026-12-13",
       "lastPublished": "2026-12-12",
       "failures": 0
-    },
-    {
-      "id": "philomag-com-rss-xml",
-      "url": "https://www.philomag.com/rss.xml",
-      "title": "Philosophie magazine",
-      "siteUrl": "https://www.philomag.com/",
-      "lang": "fr",
-      "region": "FR",
-      "kind": "article",
-      "nature": "media",
-      "tags": [
-        "philosophy"
-      ],
-      "fulltext": "feed",
-      "status": "trial",
-      "addedAt": "2026-12-13",
-      "lastPublished": "2026-12-12",
-      "failures": 2
     },
     {
       "id": "phototrend-fr-feed",
@@ -5425,24 +5372,6 @@
       "failures": 0
     },
     {
-      "id": "sport-detik-com-rss",
-      "url": "https://sport.detik.com/rss",
-      "title": "Sport - Detikcom",
-      "siteUrl": "https://sport.detik.com/",
-      "lang": "id",
-      "region": "ID",
-      "kind": "article",
-      "nature": "news",
-      "tags": [
-        "sports"
-      ],
-      "fulltext": "page",
-      "status": "trial",
-      "addedAt": "2026-12-13",
-      "lastPublished": "2026-12-13",
-      "failures": 2
-    },
-    {
       "id": "theconversation-com-id-kesehatan-articles-atom",
       "url": "https://theconversation.com/id/kesehatan/articles.atom",
       "title": "Kesehatan – The Conversation",
@@ -5497,24 +5426,6 @@
       "failures": 0
     },
     {
-      "id": "travel-detik-com-rss",
-      "url": "https://travel.detik.com/rss",
-      "title": "Travel - Detikcom",
-      "siteUrl": "https://travel.detik.com/",
-      "lang": "id",
-      "region": "ID",
-      "kind": "article",
-      "nature": "media",
-      "tags": [
-        "travel"
-      ],
-      "fulltext": "page",
-      "status": "trial",
-      "addedAt": "2026-12-13",
-      "lastPublished": "2026-12-13",
-      "failures": 2
-    },
-    {
       "id": "whiteboardjournal-com-feed",
       "url": "https://www.whiteboardjournal.com/feed/",
       "title": "Whiteboard Journal",
@@ -5532,25 +5443,6 @@
       "addedAt": "2026-12-13",
       "lastPublished": "2026-12-10",
       "failures": 0
-    },
-    {
-      "id": "wolipop-detik-com-rss",
-      "url": "https://wolipop.detik.com/rss",
-      "title": "Wolipop - Detikcom",
-      "siteUrl": "https://wolipop.detik.com/",
-      "lang": "id",
-      "region": "ID",
-      "kind": "article",
-      "nature": "media",
-      "tags": [
-        "lifestyle",
-        "fashion-beauty"
-      ],
-      "fulltext": "page",
-      "status": "trial",
-      "addedAt": "2026-12-13",
-      "lastPublished": "2026-12-13",
-      "failures": 2
     },
     {
       "id": "ai4business-it-feed",
@@ -6185,24 +6077,6 @@
       "failures": 0
     },
     {
-      "id": "ultimouomo-com-feed",
-      "url": "https://www.ultimouomo.com/feed/",
-      "title": "UltimoUomo",
-      "siteUrl": "https://ultimouomo.com",
-      "lang": "it",
-      "region": "IT",
-      "kind": "article",
-      "nature": "media",
-      "tags": [
-        "football"
-      ],
-      "fulltext": "feed",
-      "status": "trial",
-      "addedAt": "2026-12-13",
-      "lastPublished": "2026-12-12",
-      "failures": 2
-    },
-    {
       "id": "wallstreetitalia-com-feed",
       "url": "https://www.wallstreetitalia.com/feed/",
       "title": "Wall Street Italia",
@@ -6690,42 +6564,6 @@
       "addedAt": "2026-12-13",
       "lastPublished": "2026-12-12",
       "failures": 0
-    },
-    {
-      "id": "natalie-mu-eiga-feed-news",
-      "url": "https://natalie.mu/eiga/feed/news",
-      "title": "映画ナタリー - 最新ニュース",
-      "siteUrl": "https://natalie.mu/eiga",
-      "lang": "ja",
-      "region": "JP",
-      "kind": "article",
-      "nature": "media",
-      "tags": [
-        "film"
-      ],
-      "fulltext": "page",
-      "status": "trial",
-      "addedAt": "2026-12-13",
-      "lastPublished": "2026-12-12",
-      "failures": 2
-    },
-    {
-      "id": "natalie-mu-music-feed-news",
-      "url": "https://natalie.mu/music/feed/news",
-      "title": "音楽ナタリー - 最新ニュース",
-      "siteUrl": "https://natalie.mu/music",
-      "lang": "ja",
-      "region": "JP",
-      "kind": "article",
-      "nature": "media",
-      "tags": [
-        "music"
-      ],
-      "fulltext": "page",
-      "status": "trial",
-      "addedAt": "2026-12-13",
-      "lastPublished": "2026-12-12",
-      "failures": 2
     },
     {
       "id": "publickey1-jp-atom-xml",
@@ -7600,24 +7438,6 @@
       "failures": 0
     },
     {
-      "id": "techblog-woowahan-com-feed",
-      "url": "https://techblog.woowahan.com/feed/",
-      "title": "우아한형제들 기술블로그",
-      "siteUrl": "https://techblog.woowahan.com",
-      "lang": "ko",
-      "region": "KR",
-      "kind": "article",
-      "nature": "official",
-      "tags": [
-        "software-dev"
-      ],
-      "fulltext": "feed",
-      "status": "trial",
-      "addedAt": "2026-12-13",
-      "lastPublished": "2026-12-08",
-      "failures": 2
-    },
-    {
       "id": "traveltimes-co-kr-rss-allarticle-xml",
       "url": "https://www.traveltimes.co.kr/rss/allArticle.xml",
       "title": "여행신문 - 전체기사",
@@ -8087,24 +7907,6 @@
       "addedAt": "2026-12-13",
       "lastPublished": "2026-12-13",
       "failures": 0
-    },
-    {
-      "id": "gamevicio-com-rss-noticias-xml",
-      "url": "https://www.gamevicio.com/rss/noticias.xml",
-      "title": "GameVicio",
-      "siteUrl": "https://www.gamevicio.com",
-      "lang": "pt-BR",
-      "region": "BR",
-      "kind": "article",
-      "nature": "media",
-      "tags": [
-        "video-games"
-      ],
-      "fulltext": "feed",
-      "status": "trial",
-      "addedAt": "2026-12-13",
-      "lastPublished": "2026-12-12",
-      "failures": 2
     },
     {
       "id": "ge-globo-com-rss-ge",
@@ -9364,79 +9166,6 @@
       "addedAt": "2026-12-13",
       "lastPublished": "2026-12-12",
       "failures": 0
-    },
-    {
-      "id": "news-mingpao-com-rss-pns-s00004-xml",
-      "url": "https://news.mingpao.com/rss/pns/s00004.xml",
-      "title": "明報新聞網-每日明報 RSS 經濟",
-      "siteUrl": "https://news.mingpao.com/",
-      "lang": "zh-Hant",
-      "region": "HK",
-      "kind": "article",
-      "nature": "news",
-      "tags": [
-        "business",
-        "finance"
-      ],
-      "fulltext": "page",
-      "status": "trial",
-      "addedAt": "2026-12-13",
-      "lastPublished": "2026-12-12",
-      "failures": 2
-    },
-    {
-      "id": "news-mingpao-com-rss-pns-s00005-xml",
-      "url": "https://news.mingpao.com/rss/pns/s00005.xml",
-      "title": "明報新聞網-每日明報 RSS 副刊",
-      "siteUrl": "https://news.mingpao.com/",
-      "lang": "zh-Hant",
-      "region": "HK",
-      "kind": "article",
-      "nature": "news",
-      "tags": [
-        "culture-humanities"
-      ],
-      "fulltext": "page",
-      "status": "trial",
-      "addedAt": "2026-12-13",
-      "lastPublished": "2026-12-12",
-      "failures": 2
-    },
-    {
-      "id": "news-mingpao-com-rss-pns-s00015-xml",
-      "url": "https://news.mingpao.com/rss/pns/s00015.xml",
-      "title": "明報新聞網-每日明報 RSS 體育",
-      "siteUrl": "https://news.mingpao.com/",
-      "lang": "zh-Hant",
-      "region": "HK",
-      "kind": "article",
-      "nature": "news",
-      "tags": [
-        "sports"
-      ],
-      "fulltext": "page",
-      "status": "trial",
-      "addedAt": "2026-12-13",
-      "lastPublished": "2026-12-12",
-      "failures": 2
-    },
-    {
-      "id": "news-mingpao-com-rss-pns-s00016-xml",
-      "url": "https://news.mingpao.com/rss/pns/s00016.xml",
-      "title": "明報新聞網-每日明報 RSS 娛樂",
-      "siteUrl": "https://news.mingpao.com/",
-      "lang": "zh-Hant",
-      "region": "HK",
-      "kind": "article",
-      "nature": "news",
-      "tags": [
-        "entertainment"
-      ],
-      "fulltext": "page",
-      "status": "trial",
-      "addedAt": "2026-12-13",
-      "lastPublished": "2026-12-12",
-      "failures": 2
     },
     {
       "id": "pansci-asia-feed",

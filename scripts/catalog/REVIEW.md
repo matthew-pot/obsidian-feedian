@@ -22,7 +22,7 @@
 5. 確認と反映：
    ```
    node scripts/catalog/verify.mjs scripts/catalog/candidates.json catalog/.cand-check.json
-   node scripts/catalog/build.mjs catalog/.cand-check.json
+   node scripts/catalog/build.mjs catalog/.cand-check.json catalog/feeds.json --prune
    ```
    接続できなかったものは自動で載らない。`candidates.json` からも消す。
 6. 語彙に足りない話題があれば、`src/catalog/vocab.ts` の SUBS と `src/catalog/sub-labels.ts` に追加してよい（13言語の表記と別名をそろえる）。既存の id は変えない。

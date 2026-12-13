@@ -1,5 +1,6 @@
 // 確認の結果からカタログ（catalog/feeds.json）を作る。
-// 使い方: node scripts/catalog/build.mjs <verify の出力> [既存の catalog/feeds.json]
+// 使い方: node scripts/catalog/build.mjs <verify の出力> [既存の catalog/feeds.json] [--prune]
+// --prune: 確認に含まれなかった既存のフィードを外す（候補の一覧から作り直すとき。候補から消したものがカタログに残らないように）
 // 規則: 接続できないフィードは載せない。最新記事が STALE_DAYS より古いものは status "stopped"。
 // 既存のカタログにあって今回つながらなかったものは、failures を数え、3回続いたら "stopped" にする
 // （一度の失敗では消さない＝段階的な削除）。新しいフィードは "trial" で載せ、TRIAL_DAYS 問題なければ "active" にする。
@@ -9,7 +10,9 @@ const STALE_DAYS = 60;
 /** 新しく載せたフィードは、この日数のあいだ問題なく更新が続けば「試用中」から外す */
 const TRIAL_DAYS = 28;
 const trialOver = (addedAt) => !!addedAt && Date.now() - Date.parse(addedAt) >= TRIAL_DAYS * 86400000;
-const [, , verifyPath, currentPath = "catalog/feeds.json"] = process.argv;
+const args = process.argv.slice(2);
+const prune = args.includes("--prune");
+const [verifyPath, currentPath = "catalog/feeds.json"] = args.filter((a) => a !== "--prune");
 const { checkedAt, results } = JSON.parse(readFileSync(verifyPath, "utf8"));
 const current = existsSync(currentPath) ? JSON.parse(readFileSync(currentPath, "utf8")) : { feeds: [] };
 const byUrl = new Map(current.feeds.map((f) => [f.url, f]));
@@ -47,8 +50,9 @@ for (const r of results) {
     failures: 0,
   });
 }
-// 今回の確認に含まれなかった既存のものはそのまま残す
-out.push(...byUrl.values());
+// 今回の確認に含まれなかった既存のものは、--prune でなければそのまま残す
+if (prune) console.log(`removed ${byUrl.size} feeds no longer in the list`);
+else out.push(...byUrl.values());
 out.sort((a, b) => a.lang.localeCompare(b.lang) || a.id.localeCompare(b.id));
 writeFileSync(currentPath, JSON.stringify({ version: checkedAt.slice(0, 10), feeds: out }, null, 2) + "\n");
 const count = (s) => out.filter((f) => f.status === s).length;
