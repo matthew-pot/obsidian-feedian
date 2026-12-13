@@ -5700,7 +5700,7 @@
   {
     "url": "https://electrek.co/feed/",
     "lang": "en",
-    "region": "",
+    "region": "US",
     "kind": "article",
     "nature": "media",
     "tags": [
@@ -5726,6 +5726,3644 @@
     "nature": "media",
     "tags": [
       "literature"
+    ]
+  },
+  {
+    "url": "https://9to5mac.com/feed/",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "mobile",
+      "gadgets"
+    ]
+  },
+  {
+    "url": "https://feeds.macrumors.com/MacRumors-All",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "mobile",
+      "gadgets"
+    ]
+  },
+  {
+    "url": "https://nodejs.org/en/feed/blog.xml",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "official",
+    "tags": [
+      "programming-languages",
+      "web-dev"
+    ]
+  },
+  {
+    "url": "https://blog.python.org/rss.xml",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "official",
+    "tags": [
+      "programming-languages"
+    ]
+  },
+  {
+    "url": "https://go.dev/blog/feed.atom",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "official",
+    "tags": [
+      "programming-languages"
+    ]
+  },
+  {
+    "url": "https://neurosciencenews.com/feed/",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "neuroscience"
+    ]
+  },
+  {
+    "url": "https://www.thetransmitter.org/feed/",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "neuroscience"
+    ]
+  },
+  {
+    "url": "https://www.legalfutures.co.uk/feed",
+    "lang": "en",
+    "region": "GB",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "law"
+    ]
+  },
+  {
+    "url": "https://www.caranddriver.com/rss/all.xml/",
+    "lang": "en",
+    "region": "US",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "cars"
+    ]
+  },
+  {
+    "url": "https://www.channelnewsasia.com/rssfeeds/8395986",
+    "lang": "en",
+    "region": "SG",
+    "kind": "article",
+    "nature": "news",
+    "tags": [
+      "politics-society"
+    ]
+  },
+  {
+    "url": "https://newsinfo.inquirer.net/feed",
+    "lang": "en",
+    "region": "PH",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "politics-society"
+    ]
+  },
+  {
+    "url": "https://mg.co.za/rss",
+    "lang": "en",
+    "region": "ZA",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "politics-society"
+    ]
+  },
+  {
+    "url": "https://www.rnz.co.nz/rss/national.xml",
+    "lang": "en",
+    "region": "NZ",
+    "kind": "article",
+    "nature": "news",
+    "tags": [
+      "politics-society"
+    ]
+  },
+  {
+    "url": "https://www.rte.ie/feeds/rss/?index=/news/",
+    "lang": "en",
+    "region": "IE",
+    "kind": "article",
+    "nature": "news",
+    "tags": [
+      "politics-society"
+    ]
+  },
+  {
+    "url": "https://www.bankofengland.co.uk/rss/news",
+    "lang": "en",
+    "region": "GB",
+    "kind": "article",
+    "nature": "official",
+    "tags": [
+      "finance"
+    ]
+  },
+  {
+    "url": "https://www.federalreserve.gov/feeds/press_all.xml",
+    "lang": "en",
+    "region": "US",
+    "kind": "article",
+    "nature": "official",
+    "tags": [
+      "finance"
+    ]
+  },
+  {
+    "url": "https://www.esa.int/rssfeed/Our_Activities/Space_Science",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "official",
+    "tags": [
+      "space-astronomy"
+    ]
+  },
+  {
+    "url": "https://www.nature.com/nature.rss",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "science"
+    ]
+  },
+  {
+    "url": "https://www.ncsc.gov.uk/api/1/services/v1/news-rss-feed.xml",
+    "lang": "en",
+    "region": "GB",
+    "kind": "article",
+    "nature": "official",
+    "tags": [
+      "security"
+    ]
+  },
+  {
+    "url": "https://www.noahpinion.blog/feed",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "personal",
+    "tags": [
+      "business"
+    ]
+  },
+  {
+    "url": "https://stratechery.com/feed/",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "personal",
+    "tags": [
+      "business",
+      "technology"
+    ]
+  },
+  {
+    "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULFNye-wNBqNL5ZzHSJj3l8Bg",
+    "lang": "en",
+    "region": "",
+    "kind": "video",
+    "nature": "news",
+    "tags": [
+      "world-news"
+    ]
+  },
+  {
+    "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULFW39zufHfsuGgpLviKh297Q",
+    "lang": "en",
+    "region": "",
+    "kind": "video",
+    "nature": "news",
+    "tags": [
+      "world-news"
+    ]
+  },
+  {
+    "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULFYO_jab_esuFRV4b17AJtAw",
+    "lang": "en",
+    "region": "",
+    "kind": "video",
+    "nature": "personal",
+    "tags": [
+      "science"
+    ]
+  },
+  {
+    "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULFsXVk37bltHxD1rDPwtNM8Q",
+    "lang": "en",
+    "region": "",
+    "kind": "video",
+    "nature": "personal",
+    "tags": [
+      "science"
+    ]
+  },
+  {
+    "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULFLA_DiR1FfKNvjuUpBHmylQ",
+    "lang": "en",
+    "region": "",
+    "kind": "video",
+    "nature": "official",
+    "tags": [
+      "space-astronomy"
+    ]
+  },
+  {
+    "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULFHnyfMqiRRG1u-2MsSQLbXA",
+    "lang": "en",
+    "region": "",
+    "kind": "video",
+    "nature": "personal",
+    "tags": [
+      "science"
+    ]
+  },
+  {
+    "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULFX6b17PVsYBQ0ip5gyeme-Q",
+    "lang": "en",
+    "region": "",
+    "kind": "video",
+    "nature": "personal",
+    "tags": [
+      "history",
+      "culture-humanities"
+    ]
+  },
+  {
+    "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULFodbH5mUeF-m_BsNueRDjcw",
+    "lang": "en",
+    "region": "",
+    "kind": "video",
+    "nature": "personal",
+    "tags": [
+      "history"
+    ]
+  },
+  {
+    "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULFDlz9C2bhSW6dcVn_PO5mYw",
+    "lang": "en",
+    "region": "",
+    "kind": "video",
+    "nature": "official",
+    "tags": [
+      "design-art"
+    ]
+  },
+  {
+    "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULF9-y-6csu5WGm29I7JiwpnA",
+    "lang": "en",
+    "region": "",
+    "kind": "video",
+    "nature": "personal",
+    "tags": [
+      "software-dev"
+    ]
+  },
+  {
+    "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULFsBjURrPoezykLs9EqgamOA",
+    "lang": "en",
+    "region": "",
+    "kind": "video",
+    "nature": "personal",
+    "tags": [
+      "software-dev"
+    ]
+  },
+  {
+    "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULF_x5XG1OV2P6uZZ5FSM9Ttw",
+    "lang": "en",
+    "region": "",
+    "kind": "video",
+    "nature": "official",
+    "tags": [
+      "software-dev"
+    ]
+  },
+  {
+    "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULFbfYPyITQ-7l4upoX8nvctg",
+    "lang": "en",
+    "region": "",
+    "kind": "video",
+    "nature": "personal",
+    "tags": [
+      "ai-data"
+    ]
+  },
+  {
+    "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULFBJycsmduvYEL83R_U4JriQ",
+    "lang": "en",
+    "region": "",
+    "kind": "video",
+    "nature": "personal",
+    "tags": [
+      "gadgets"
+    ]
+  },
+  {
+    "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULFjOl2AUblVmg2rA_cRgZkFg",
+    "lang": "en",
+    "region": "GB",
+    "kind": "video",
+    "nature": "media",
+    "tags": [
+      "cars"
+    ]
+  },
+  {
+    "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULFbpMy0Fg74eXXkvxJrtEn3w",
+    "lang": "en",
+    "region": "",
+    "kind": "video",
+    "nature": "media",
+    "tags": [
+      "food-cooking"
+    ]
+  },
+  {
+    "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULFhBEbMKI1eCcejTtmI32UEw",
+    "lang": "en",
+    "region": "",
+    "kind": "video",
+    "nature": "personal",
+    "tags": [
+      "food-cooking"
+    ]
+  },
+  {
+    "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULFFKE7WVJfvaHW5q283SxchA",
+    "lang": "en",
+    "region": "",
+    "kind": "video",
+    "nature": "personal",
+    "tags": [
+      "fitness"
+    ]
+  },
+  {
+    "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULFJ0-OtVpF0wOKEqT2Z1HEtA",
+    "lang": "en",
+    "region": "",
+    "kind": "video",
+    "nature": "personal",
+    "tags": [
+      "diy-electronics"
+    ]
+  },
+  {
+    "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULF6mIxFTvXkWQVEHPsEdflzQ",
+    "lang": "en",
+    "region": "",
+    "kind": "video",
+    "nature": "personal",
+    "tags": [
+      "diy-electronics"
+    ]
+  },
+  {
+    "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULFz4tgANd4yy8Oe0iXCdSWfA",
+    "lang": "en",
+    "region": "",
+    "kind": "video",
+    "nature": "personal",
+    "tags": [
+      "learning"
+    ]
+  },
+  {
+    "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULFqJ-Xo29CKyLTjn6z2XwYAw",
+    "lang": "en",
+    "region": "",
+    "kind": "video",
+    "nature": "personal",
+    "tags": [
+      "video-games"
+    ]
+  },
+  {
+    "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULFWJ2lWNubArHWmf3FIHbfcQ",
+    "lang": "en",
+    "region": "US",
+    "kind": "video",
+    "nature": "official",
+    "tags": [
+      "basketball"
+    ]
+  },
+  {
+    "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULFJkMlOu7faDgqh4PfzbpLdg",
+    "lang": "en",
+    "region": "",
+    "kind": "video",
+    "nature": "personal",
+    "tags": [
+      "film"
+    ]
+  },
+  {
+    "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULFpVm7bg6pXKo1Pr6k5kxG9A",
+    "lang": "en",
+    "region": "",
+    "kind": "video",
+    "nature": "personal",
+    "tags": [
+      "travel"
+    ]
+  },
+  {
+    "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULFAzhpt9DmG6PnHXjmJTvRGQ",
+    "lang": "en",
+    "region": "US",
+    "kind": "video",
+    "nature": "official",
+    "tags": [
+      "finance"
+    ]
+  },
+  {
+    "url": "https://iphone-mania.jp/feed/",
+    "lang": "ja",
+    "region": "JP",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "mobile"
+    ]
+  },
+  {
+    "url": "https://smhn.info/feed",
+    "lang": "ja",
+    "region": "JP",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "mobile"
+    ]
+  },
+  {
+    "url": "https://k-tai.watch.impress.co.jp/data/rss/1.0/ktw/feed.rdf",
+    "lang": "ja",
+    "region": "JP",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "mobile"
+    ]
+  },
+  {
+    "url": "https://codezine.jp/rss/new/index.xml",
+    "lang": "ja",
+    "region": "JP",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "programming-languages",
+      "software-dev"
+    ]
+  },
+  {
+    "url": "https://gihyo.jp/feed/rss1",
+    "lang": "ja",
+    "region": "JP",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "programming-languages",
+      "software-dev"
+    ]
+  },
+  {
+    "url": "https://www.businesslawyers.jp/rss",
+    "lang": "ja",
+    "region": "JP",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "law"
+    ]
+  },
+  {
+    "url": "https://www.bookbang.jp/feed/",
+    "lang": "ja",
+    "region": "JP",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "literature",
+      "books-reading"
+    ]
+  },
+  {
+    "url": "https://realsound.jp/book/atom.xml",
+    "lang": "ja",
+    "region": "JP",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "literature"
+    ]
+  },
+  {
+    "url": "https://car.watch.impress.co.jp/data/rss/1.0/car/feed.rdf",
+    "lang": "ja",
+    "region": "JP",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "cars"
+    ]
+  },
+  {
+    "url": "https://www.webcartop.jp/feed/",
+    "lang": "ja",
+    "region": "JP",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "cars"
+    ]
+  },
+  {
+    "url": "https://response.jp/rss20/index.rdf",
+    "lang": "ja",
+    "region": "JP",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "cars"
+    ]
+  },
+  {
+    "url": "https://basketballking.jp/feed/",
+    "lang": "ja",
+    "region": "JP",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "basketball"
+    ]
+  },
+  {
+    "url": "https://www.boj.or.jp/rss/whatsnew.xml",
+    "lang": "ja",
+    "region": "JP",
+    "kind": "article",
+    "nature": "official",
+    "tags": [
+      "finance"
+    ]
+  },
+  {
+    "url": "https://www.jaxa.jp/rss/press_j.rdf",
+    "lang": "ja",
+    "region": "JP",
+    "kind": "article",
+    "nature": "official",
+    "tags": [
+      "space-astronomy"
+    ]
+  },
+  {
+    "url": "https://www.nao.ac.jp/atom.xml",
+    "lang": "ja",
+    "region": "JP",
+    "kind": "article",
+    "nature": "official",
+    "tags": [
+      "space-astronomy"
+    ]
+  },
+  {
+    "url": "https://www.jpcert.or.jp/rss/jpcert-all.rdf",
+    "lang": "ja",
+    "region": "JP",
+    "kind": "article",
+    "nature": "official",
+    "tags": [
+      "security"
+    ]
+  },
+  {
+    "url": "https://www.kantei.go.jp/index-jnews.rdf",
+    "lang": "ja",
+    "region": "JP",
+    "kind": "article",
+    "nature": "official",
+    "tags": [
+      "domestic-politics"
+    ]
+  },
+  {
+    "url": "https://blog.tinect.jp/?feed=rss2",
+    "lang": "ja",
+    "region": "JP",
+    "kind": "article",
+    "nature": "personal",
+    "tags": [
+      "business"
+    ]
+  },
+  {
+    "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULFGCZAYq5Xxojl_tSXcVJhiQ",
+    "lang": "ja",
+    "region": "JP",
+    "kind": "video",
+    "nature": "news",
+    "tags": [
+      "politics-society"
+    ]
+  },
+  {
+    "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULFip8ve30-AoX2y2OtAAmqFA",
+    "lang": "ja",
+    "region": "JP",
+    "kind": "video",
+    "nature": "news",
+    "tags": [
+      "politics-society"
+    ]
+  },
+  {
+    "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULF6AG81pAkf6Lbi_1VC5NmPA",
+    "lang": "ja",
+    "region": "JP",
+    "kind": "video",
+    "nature": "news",
+    "tags": [
+      "politics-society"
+    ]
+  },
+  {
+    "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULFQ_MqAw18jFTlBB-f8BP7dw",
+    "lang": "ja",
+    "region": "JP",
+    "kind": "video",
+    "nature": "personal",
+    "tags": [
+      "learning"
+    ]
+  },
+  {
+    "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULFqmWJJolqAgjIdLqK3zD1QQ",
+    "lang": "ja",
+    "region": "JP",
+    "kind": "video",
+    "nature": "personal",
+    "tags": [
+      "science"
+    ]
+  },
+  {
+    "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULFr5zQB5J5DJqZfar_WyWFAw",
+    "lang": "ja",
+    "region": "JP",
+    "kind": "video",
+    "nature": "personal",
+    "tags": [
+      "history"
+    ]
+  },
+  {
+    "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULFE40kwov-UdhGikwAowjAAQ",
+    "lang": "ja",
+    "region": "JP",
+    "kind": "video",
+    "nature": "media",
+    "tags": [
+      "food-cooking"
+    ]
+  },
+  {
+    "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULFW01sMEVYQdhcvkrhbxdBpw",
+    "lang": "ja",
+    "region": "JP",
+    "kind": "video",
+    "nature": "personal",
+    "tags": [
+      "food-cooking"
+    ]
+  },
+  {
+    "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULFgeaC4OEk0t54m2hWQtjjIw",
+    "lang": "ja",
+    "region": "JP",
+    "kind": "video",
+    "nature": "personal",
+    "tags": [
+      "learning"
+    ]
+  },
+  {
+    "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULFfIgNVCiAei8r-haGHDnedg",
+    "lang": "ja",
+    "region": "JP",
+    "kind": "video",
+    "nature": "media",
+    "tags": [
+      "video-games"
+    ]
+  },
+  {
+    "url": "https://www.ilovepc.co.kr/rss/allArticle.xml",
+    "lang": "ko",
+    "region": "KR",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "hobbies-making",
+      "diy-electronics"
+    ]
+  },
+  {
+    "url": "https://zdnet.co.kr/feed/",
+    "lang": "ko",
+    "region": "KR",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "software-dev",
+      "technology"
+    ]
+  },
+  {
+    "url": "https://www.itworld.co.kr/feed/",
+    "lang": "ko",
+    "region": "KR",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "mobile",
+      "gadgets"
+    ]
+  },
+  {
+    "url": "https://tech.kakao.com/feed/",
+    "lang": "ko",
+    "region": "KR",
+    "kind": "article",
+    "nature": "official",
+    "tags": [
+      "software-dev"
+    ]
+  },
+  {
+    "url": "https://toss.tech/rss.xml",
+    "lang": "ko",
+    "region": "KR",
+    "kind": "article",
+    "nature": "official",
+    "tags": [
+      "software-dev"
+    ]
+  },
+  {
+    "url": "https://cdn.news.hidoc.co.kr/rss/gns_allArticle.xml",
+    "lang": "ko",
+    "region": "KR",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "medicine"
+    ]
+  },
+  {
+    "url": "https://cdn.lawtimes.co.kr/rss/gn_rss_allArticle.xml",
+    "lang": "ko",
+    "region": "KR",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "law"
+    ]
+  },
+  {
+    "url": "https://cdn.motorgraph.com/rss/allArticle.xml",
+    "lang": "ko",
+    "region": "KR",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "cars"
+    ]
+  },
+  {
+    "url": "https://www.autoherald.co.kr/rss/gns_allArticle.xml",
+    "lang": "ko",
+    "region": "KR",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "cars"
+    ]
+  },
+  {
+    "url": "https://www.jumpball.co.kr/news/rss.php",
+    "lang": "ko",
+    "region": "KR",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "basketball"
+    ]
+  },
+  {
+    "url": "https://newstapa.org/rss",
+    "lang": "ko",
+    "region": "KR",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "politics-society"
+    ]
+  },
+  {
+    "url": "http://rss.ohmynews.com/rss/ohmynews.xml",
+    "lang": "ko",
+    "region": "KR",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "politics-society"
+    ]
+  },
+  {
+    "url": "https://www.chosun.com/arc/outboundfeeds/rss/?outputType=xml",
+    "lang": "ko",
+    "region": "KR",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "politics-society"
+    ]
+  },
+  {
+    "url": "https://www.hani.co.kr/rss",
+    "lang": "ko",
+    "region": "KR",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "politics-society"
+    ]
+  },
+  {
+    "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULFsJ6RuBiTVWRX156FVbeaGg",
+    "lang": "ko",
+    "region": "KR",
+    "kind": "video",
+    "nature": "personal",
+    "tags": [
+      "finance"
+    ]
+  },
+  {
+    "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULFcQTRi69dsVYHN3exePtZ1A",
+    "lang": "ko",
+    "region": "KR",
+    "kind": "video",
+    "nature": "news",
+    "tags": [
+      "politics-society"
+    ]
+  },
+  {
+    "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULFF4Wxdo3inmxP-Y59wXDsFw",
+    "lang": "ko",
+    "region": "KR",
+    "kind": "video",
+    "nature": "news",
+    "tags": [
+      "politics-society"
+    ]
+  },
+  {
+    "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULFkinYTS9IHqOEwR1Sze2JTw",
+    "lang": "ko",
+    "region": "KR",
+    "kind": "video",
+    "nature": "news",
+    "tags": [
+      "politics-society"
+    ]
+  },
+  {
+    "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULFhlgI3UHCOnwUGzWzbJ3H5w",
+    "lang": "ko",
+    "region": "KR",
+    "kind": "video",
+    "nature": "news",
+    "tags": [
+      "politics-society"
+    ]
+  },
+  {
+    "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULFFCtZJTuJhE18k8IXwmXTYQ",
+    "lang": "ko",
+    "region": "KR",
+    "kind": "video",
+    "nature": "official",
+    "tags": [
+      "science"
+    ]
+  },
+  {
+    "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULFMc4EmuDxnHPc6pgGW-QWvQ",
+    "lang": "ko",
+    "region": "KR",
+    "kind": "video",
+    "nature": "personal",
+    "tags": [
+      "science"
+    ]
+  },
+  {
+    "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULFUpJs89fSBXNolQGOYKn0YQ",
+    "lang": "ko",
+    "region": "KR",
+    "kind": "video",
+    "nature": "personal",
+    "tags": [
+      "software-dev"
+    ]
+  },
+  {
+    "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULFQNE2JmbasNYbjGAcuBiRRg",
+    "lang": "ko",
+    "region": "KR",
+    "kind": "video",
+    "nature": "personal",
+    "tags": [
+      "software-dev"
+    ]
+  },
+  {
+    "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULFdUcjkyZtf-1WJyPPiETF1g",
+    "lang": "ko",
+    "region": "KR",
+    "kind": "video",
+    "nature": "personal",
+    "tags": [
+      "gadgets"
+    ]
+  },
+  {
+    "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULFyn-K7rZLXjGl7VXGweIlcA",
+    "lang": "ko",
+    "region": "KR",
+    "kind": "video",
+    "nature": "personal",
+    "tags": [
+      "food-cooking"
+    ]
+  },
+  {
+    "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULFweOkPb1wVVH0Q0Tlj4a5Pw",
+    "lang": "ko",
+    "region": "KR",
+    "kind": "video",
+    "nature": "official",
+    "tags": [
+      "music"
+    ]
+  },
+  {
+    "url": "https://indienova.com/feed/",
+    "lang": "zh-Hans",
+    "region": "CN",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "video-games",
+      "entertainment"
+    ]
+  },
+  {
+    "url": "https://www.douban.com/feed/review/movie",
+    "lang": "zh-Hans",
+    "region": "CN",
+    "kind": "article",
+    "nature": "aggregator",
+    "tags": [
+      "film",
+      "entertainment"
+    ]
+  },
+  {
+    "url": "https://www.8world.com/api/v1/rss-outbound-feed?_format=xml&category=201",
+    "lang": "zh-Hans",
+    "region": "SG",
+    "kind": "article",
+    "nature": "news",
+    "tags": [
+      "sports"
+    ]
+  },
+  {
+    "url": "https://www.8world.com/api/v1/rss-outbound-feed?_format=xml&category=196",
+    "lang": "zh-Hans",
+    "region": "SG",
+    "kind": "article",
+    "nature": "news",
+    "tags": [
+      "finance",
+      "business"
+    ]
+  },
+  {
+    "url": "https://www.solidot.org/index.rss",
+    "lang": "zh-Hans",
+    "region": "",
+    "kind": "article",
+    "nature": "news",
+    "tags": [
+      "science",
+      "technology"
+    ]
+  },
+  {
+    "url": "https://www.landian.news/feed",
+    "lang": "zh-Hans",
+    "region": "CN",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "mobile",
+      "gadgets"
+    ]
+  },
+  {
+    "url": "https://hellogithub.com/rss",
+    "lang": "zh-Hans",
+    "region": "",
+    "kind": "article",
+    "nature": "aggregator",
+    "tags": [
+      "open-source"
+    ]
+  },
+  {
+    "url": "http://feed.cnblogs.com/blog/sitehome/rss",
+    "lang": "zh-Hans",
+    "region": "",
+    "kind": "article",
+    "nature": "aggregator",
+    "tags": [
+      "software-dev"
+    ]
+  },
+  {
+    "url": "https://www.8world.com/api/v1/rss-outbound-feed?_format=xml&category=176",
+    "lang": "zh-Hans",
+    "region": "SG",
+    "kind": "article",
+    "nature": "news",
+    "tags": [
+      "politics-society"
+    ]
+  },
+  {
+    "url": "https://www.appinn.com/feed/",
+    "lang": "zh-Hans",
+    "region": "CN",
+    "kind": "article",
+    "nature": "personal",
+    "tags": [
+      "technology"
+    ]
+  },
+  {
+    "url": "https://feed.iplaysoft.com",
+    "lang": "zh-Hans",
+    "region": "CN",
+    "kind": "article",
+    "nature": "personal",
+    "tags": [
+      "software-dev"
+    ]
+  },
+  {
+    "url": "https://www.zhangxinxu.com/wordpress/feed/",
+    "lang": "zh-Hans",
+    "region": "CN",
+    "kind": "article",
+    "nature": "personal",
+    "tags": [
+      "web-dev",
+      "software-dev"
+    ]
+  },
+  {
+    "url": "https://www.williamlong.info/rss.xml",
+    "lang": "zh-Hans",
+    "region": "CN",
+    "kind": "article",
+    "nature": "personal",
+    "tags": [
+      "technology"
+    ]
+  },
+  {
+    "url": "https://www.rfi.fr/cn/rss",
+    "lang": "zh-Hans",
+    "region": "",
+    "kind": "article",
+    "nature": "media",
+    "ownership": "public",
+    "tags": [
+      "world-news"
+    ]
+  },
+  {
+    "url": "https://cn.nytimes.com/rss/",
+    "lang": "zh-Hans",
+    "region": "",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "world-news"
+    ]
+  },
+  {
+    "url": "https://www.voachinese.com/api/",
+    "lang": "zh-Hans",
+    "region": "",
+    "kind": "article",
+    "nature": "news",
+    "tags": [
+      "world-news"
+    ]
+  },
+  {
+    "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULFb3TZ4SD_Ys3j4z0-8o6auA",
+    "lang": "zh-Hans",
+    "region": "",
+    "kind": "video",
+    "nature": "news",
+    "tags": [
+      "world-news"
+    ]
+  },
+  {
+    "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULF99XkAM3Y82ONvdpwUYmOZg",
+    "lang": "zh-Hans",
+    "region": "",
+    "kind": "video",
+    "nature": "news",
+    "ownership": "public",
+    "tags": [
+      "world-news"
+    ]
+  },
+  {
+    "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULFt5zpwa264A0B-gaYtv1IpA",
+    "lang": "zh-Hans",
+    "region": "",
+    "kind": "video",
+    "nature": "news",
+    "tags": [
+      "world-news"
+    ]
+  },
+  {
+    "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULFQG_fzADCunBTV1KwjkfAQQ",
+    "lang": "zh-Hans",
+    "region": "",
+    "kind": "video",
+    "nature": "personal",
+    "tags": [
+      "food-cooking"
+    ]
+  },
+  {
+    "url": "https://www.inside.com.tw/feed/rss",
+    "lang": "zh-Hant",
+    "region": "TW",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "technology"
+    ]
+  },
+  {
+    "url": "https://buzzorange.com/techorange/feed/",
+    "lang": "zh-Hant",
+    "region": "TW",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "technology",
+      "business"
+    ]
+  },
+  {
+    "url": "https://www.gvm.com.tw/rss",
+    "lang": "zh-Hant",
+    "region": "TW",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "business"
+    ]
+  },
+  {
+    "url": "https://www.cool3c.com/rss",
+    "lang": "zh-Hant",
+    "region": "TW",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "mobile",
+      "gadgets"
+    ]
+  },
+  {
+    "url": "https://feeds.feedburner.com/techbang/daily",
+    "lang": "zh-Hant",
+    "region": "TW",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "gadgets"
+    ]
+  },
+  {
+    "url": "https://www.kocpc.com.tw/feed/",
+    "lang": "zh-Hant",
+    "region": "TW",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "gadgets"
+    ]
+  },
+  {
+    "url": "https://www.sportsv.net/feed/",
+    "lang": "zh-Hant",
+    "region": "TW",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "basketball",
+      "sports"
+    ]
+  },
+  {
+    "url": "https://www.inmediahk.net/rss.xml",
+    "lang": "zh-Hant",
+    "region": "HK",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "politics-society"
+    ]
+  },
+  {
+    "url": "https://news.pts.org.tw/xml/newsfeed.xml",
+    "lang": "zh-Hant",
+    "region": "TW",
+    "kind": "article",
+    "nature": "news",
+    "tags": [
+      "politics-society"
+    ]
+  },
+  {
+    "url": "https://news.ltn.com.tw/rss/all.xml",
+    "lang": "zh-Hant",
+    "region": "TW",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "politics-society"
+    ]
+  },
+  {
+    "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULF6of7UYhctnYmqABjUqzuxw",
+    "lang": "zh-Hant",
+    "region": "HK",
+    "kind": "video",
+    "nature": "news",
+    "ownership": "state",
+    "tags": [
+      "politics-society"
+    ]
+  },
+  {
+    "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULF5nwNW4KdC0SzrhF9BXEYOQ",
+    "lang": "zh-Hant",
+    "region": "TW",
+    "kind": "video",
+    "nature": "news",
+    "tags": [
+      "politics-society"
+    ]
+  },
+  {
+    "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULFexpzYDEnfmAvPSfG4xbcjA",
+    "lang": "zh-Hant",
+    "region": "TW",
+    "kind": "video",
+    "nature": "news",
+    "tags": [
+      "politics-society"
+    ]
+  },
+  {
+    "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULFuHHKbwC0TWjeqxbqdO-N_g",
+    "lang": "zh-Hant",
+    "region": "TW",
+    "kind": "video",
+    "nature": "media",
+    "tags": [
+      "science"
+    ]
+  },
+  {
+    "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULFRNsHFT7BFoAPBcuAa5sgEQ",
+    "lang": "zh-Hant",
+    "region": "TW",
+    "kind": "video",
+    "nature": "personal",
+    "tags": [
+      "culture-humanities"
+    ]
+  },
+  {
+    "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULFmoOnxeTHUcUBWFNSUR8HvQ",
+    "lang": "zh-Hant",
+    "region": "TW",
+    "kind": "video",
+    "nature": "personal",
+    "tags": [
+      "gadgets"
+    ]
+  },
+  {
+    "url": "https://www.applesfera.com/index.xml",
+    "lang": "es",
+    "region": "ES",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "mobile"
+    ]
+  },
+  {
+    "url": "https://www.xatakamovil.com/index.xml",
+    "lang": "es",
+    "region": "ES",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "mobile"
+    ]
+  },
+  {
+    "url": "https://theconversation.com/es/articles.atom",
+    "lang": "es",
+    "region": "",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "science",
+      "health"
+    ]
+  },
+  {
+    "url": "https://www.vitonica.com/index.xml",
+    "lang": "es",
+    "region": "ES",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "fitness",
+      "nutrition"
+    ]
+  },
+  {
+    "url": "https://confilegal.com/feed/",
+    "lang": "es",
+    "region": "ES",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "law"
+    ]
+  },
+  {
+    "url": "https://letraslibres.com/feed/",
+    "lang": "es",
+    "region": "",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "literature"
+    ]
+  },
+  {
+    "url": "https://www.revistadelibros.com/feed/",
+    "lang": "es",
+    "region": "ES",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "literature"
+    ]
+  },
+  {
+    "url": "https://www.vidanuevadigital.com/feed/",
+    "lang": "es",
+    "region": "ES",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "religion"
+    ]
+  },
+  {
+    "url": "https://www.motorpasion.com/index.xml",
+    "lang": "es",
+    "region": "ES",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "cars"
+    ]
+  },
+  {
+    "url": "https://rpp.pe/rss",
+    "lang": "es",
+    "region": "PE",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "politics-society"
+    ]
+  },
+  {
+    "url": "https://feeds.feedburner.com/radiobiobio/NNeJ",
+    "lang": "es",
+    "region": "CL",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "politics-society"
+    ]
+  },
+  {
+    "url": "https://www.ciperchile.cl/feed/",
+    "lang": "es",
+    "region": "CL",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "politics-society"
+    ]
+  },
+  {
+    "url": "https://www.eltiempo.com/rss/colombia.xml",
+    "lang": "es",
+    "region": "CO",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "politics-society"
+    ]
+  },
+  {
+    "url": "https://www.lasillavacia.com/feed/",
+    "lang": "es",
+    "region": "CO",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "politics-society"
+    ]
+  },
+  {
+    "url": "https://www.mundodeportivo.com/feed/rss/home/",
+    "lang": "es",
+    "region": "ES",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "sports",
+      "football"
+    ]
+  },
+  {
+    "url": "https://www.20minutos.es/rss/",
+    "lang": "es",
+    "region": "ES",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "politics-society"
+    ]
+  },
+  {
+    "url": "https://www.elmundo.es/rss/googlenews/portada.xml",
+    "lang": "es",
+    "region": "ES",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "politics-society"
+    ]
+  },
+  {
+    "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULFUBIrDsIVzRpKsClMlSlTpQ",
+    "lang": "es",
+    "region": "",
+    "kind": "video",
+    "nature": "news",
+    "tags": [
+      "world-news"
+    ]
+  },
+  {
+    "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULFT4Jg8h03dD0iN3Pb5L0PMA",
+    "lang": "es",
+    "region": "",
+    "kind": "video",
+    "nature": "news",
+    "ownership": "public",
+    "tags": [
+      "world-news"
+    ]
+  },
+  {
+    "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULF52hytXteCKmuOzMViTK8_w",
+    "lang": "es",
+    "region": "",
+    "kind": "video",
+    "nature": "personal",
+    "tags": [
+      "science"
+    ]
+  },
+  {
+    "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULFQX_MZRCaluNKxkywkLEgfA",
+    "lang": "es",
+    "region": "",
+    "kind": "video",
+    "nature": "personal",
+    "tags": [
+      "science"
+    ]
+  },
+  {
+    "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULFbdSYaPD-lr1kW27UJuk8Pw",
+    "lang": "es",
+    "region": "",
+    "kind": "video",
+    "nature": "personal",
+    "tags": [
+      "science"
+    ]
+  },
+  {
+    "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULFv05qOuJ6Igbe-EyQibJgwQ",
+    "lang": "es",
+    "region": "",
+    "kind": "video",
+    "nature": "personal",
+    "tags": [
+      "history"
+    ]
+  },
+  {
+    "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULFJQQVLyM6wtPleV4wFBK06g",
+    "lang": "es",
+    "region": "",
+    "kind": "video",
+    "nature": "media",
+    "tags": [
+      "politics-society"
+    ]
+  },
+  {
+    "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULF55-mxUj5Nj3niXFReG44OQ",
+    "lang": "es",
+    "region": "",
+    "kind": "video",
+    "nature": "official",
+    "tags": [
+      "software-dev"
+    ]
+  },
+  {
+    "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULF8LeXCWOalN8SxlrPcG-PaQ",
+    "lang": "es",
+    "region": "",
+    "kind": "video",
+    "nature": "personal",
+    "tags": [
+      "software-dev"
+    ]
+  },
+  {
+    "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULFy5znSnfMsDwaLlROnZ7Qbg",
+    "lang": "es",
+    "region": "",
+    "kind": "video",
+    "nature": "personal",
+    "tags": [
+      "ai-data"
+    ]
+  },
+  {
+    "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULFok_yhjwg4WSx3s_2Yh8ZjQ",
+    "lang": "es",
+    "region": "",
+    "kind": "video",
+    "nature": "personal",
+    "tags": [
+      "gadgets"
+    ]
+  },
+  {
+    "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULFpNbMDNc_GXApuxL4aHjSsA",
+    "lang": "es",
+    "region": "",
+    "kind": "video",
+    "nature": "personal",
+    "tags": [
+      "food-cooking"
+    ]
+  },
+  {
+    "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULF2_z4Qr89l510_kajfPE-iA",
+    "lang": "es",
+    "region": "MX",
+    "kind": "video",
+    "nature": "media",
+    "tags": [
+      "food-cooking"
+    ]
+  },
+  {
+    "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULF05m1jT_pGm-DJKlpXsBYkA",
+    "lang": "es",
+    "region": "",
+    "kind": "video",
+    "nature": "personal",
+    "tags": [
+      "video-games"
+    ]
+  },
+  {
+    "url": "https://macmagazine.com.br/feed/",
+    "lang": "pt-BR",
+    "region": "BR",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "mobile"
+    ]
+  },
+  {
+    "url": "https://www.tudocelular.com/feed/",
+    "lang": "pt-BR",
+    "region": "BR",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "mobile"
+    ]
+  },
+  {
+    "url": "https://conjur.com.br/feed/",
+    "lang": "pt-BR",
+    "region": "BR",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "law"
+    ]
+  },
+  {
+    "url": "https://portal.jota.info/feed/jotaunico",
+    "lang": "pt-BR",
+    "region": "BR",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "law"
+    ]
+  },
+  {
+    "url": "https://blog.companhiadasletras.com.br/feed/",
+    "lang": "pt-BR",
+    "region": "BR",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "literature"
+    ]
+  },
+  {
+    "url": "https://www.vaticannews.va/pt.rss.xml",
+    "lang": "pt-BR",
+    "region": "",
+    "kind": "article",
+    "nature": "news",
+    "tags": [
+      "religion"
+    ]
+  },
+  {
+    "url": "https://www.noticiasautomotivas.com.br/feed/",
+    "lang": "pt-BR",
+    "region": "BR",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "cars"
+    ]
+  },
+  {
+    "url": "https://quatrorodas.abril.com.br/ultimas-noticias/rss",
+    "lang": "pt-BR",
+    "region": "BR",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "cars"
+    ]
+  },
+  {
+    "url": "https://feeds.feedburner.com/PublicoRSS",
+    "lang": "pt-BR",
+    "region": "PT",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "politics-society"
+    ]
+  },
+  {
+    "url": "https://sapo.pt/rss/destaques",
+    "lang": "pt-BR",
+    "region": "PT",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "politics-society"
+    ]
+  },
+  {
+    "url": "https://cert.br/rss",
+    "lang": "pt-BR",
+    "region": "BR",
+    "kind": "article",
+    "nature": "official",
+    "tags": [
+      "security"
+    ]
+  },
+  {
+    "url": "https://agenciabrasil.ebc.com.br/rss/ultimasnoticias/feed.xml",
+    "lang": "pt-BR",
+    "region": "BR",
+    "kind": "article",
+    "nature": "official",
+    "tags": [
+      "domestic-politics"
+    ]
+  },
+  {
+    "url": "https://apublica.org/feed/",
+    "lang": "pt-BR",
+    "region": "BR",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "politics-society"
+    ]
+  },
+  {
+    "url": "https://www.cartacapital.com.br/feed/",
+    "lang": "pt-BR",
+    "region": "BR",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "politics-society"
+    ]
+  },
+  {
+    "url": "https://www.intercept.com.br/feed/",
+    "lang": "pt-BR",
+    "region": "BR",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "politics-society"
+    ]
+  },
+  {
+    "url": "https://www.metropoles.com/feed",
+    "lang": "pt-BR",
+    "region": "BR",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "politics-society"
+    ]
+  },
+  {
+    "url": "https://www.nexojornal.com.br/rss.xml",
+    "lang": "pt-BR",
+    "region": "BR",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "politics-society"
+    ]
+  },
+  {
+    "url": "https://piaui.uol.com.br/feed/",
+    "lang": "pt-BR",
+    "region": "BR",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "politics-society"
+    ]
+  },
+  {
+    "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULFthbIFAxbXTTQEC7EcQvP1Q",
+    "lang": "pt-BR",
+    "region": "BR",
+    "kind": "video",
+    "nature": "news",
+    "tags": [
+      "world-news"
+    ]
+  },
+  {
+    "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULFkJ8uPxz6UvoI6ihgQJZnww",
+    "lang": "pt-BR",
+    "region": "BR",
+    "kind": "video",
+    "nature": "news",
+    "ownership": "public",
+    "tags": [
+      "world-news"
+    ]
+  },
+  {
+    "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULFk5BcU1rOy6hepflk7_q_Pw",
+    "lang": "pt-BR",
+    "region": "BR",
+    "kind": "video",
+    "nature": "personal",
+    "tags": [
+      "politics-society"
+    ]
+  },
+  {
+    "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULFn9Erjy00mpnWeLnRqhsA1g",
+    "lang": "pt-BR",
+    "region": "BR",
+    "kind": "video",
+    "nature": "personal",
+    "tags": [
+      "science"
+    ]
+  },
+  {
+    "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULFKHhA5hN2UohhFDfNXB_cvQ",
+    "lang": "pt-BR",
+    "region": "BR",
+    "kind": "video",
+    "nature": "personal",
+    "tags": [
+      "science"
+    ]
+  },
+  {
+    "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULFrWvhVmt0Qac3HgsjQK62FQ",
+    "lang": "pt-BR",
+    "region": "BR",
+    "kind": "video",
+    "nature": "personal",
+    "tags": [
+      "software-dev"
+    ]
+  },
+  {
+    "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULFFuIUoyHB12qpYa8Jpxoxow",
+    "lang": "pt-BR",
+    "region": "BR",
+    "kind": "video",
+    "nature": "personal",
+    "tags": [
+      "software-dev"
+    ]
+  },
+  {
+    "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULF_bXJnsgwOqEPA_-6N6faKw",
+    "lang": "pt-BR",
+    "region": "BR",
+    "kind": "video",
+    "nature": "media",
+    "tags": [
+      "gadgets"
+    ]
+  },
+  {
+    "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULFfSPnAlDUTiIOAvNOI-a4yQ",
+    "lang": "pt-BR",
+    "region": "BR",
+    "kind": "video",
+    "nature": "media",
+    "tags": [
+      "food-cooking"
+    ]
+  },
+  {
+    "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULFF5WzS-iBJRfp_EcFI-GT1w",
+    "lang": "pt-BR",
+    "region": "BR",
+    "kind": "video",
+    "nature": "personal",
+    "tags": [
+      "food-cooking"
+    ]
+  },
+  {
+    "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULF8mDF5mWNGE-Kpfcvnn0bUg",
+    "lang": "pt-BR",
+    "region": "BR",
+    "kind": "video",
+    "nature": "personal",
+    "tags": [
+      "personal-finance"
+    ]
+  },
+  {
+    "url": "https://tech-echo.com/feed/",
+    "lang": "ar",
+    "region": "",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "technology"
+    ]
+  },
+  {
+    "url": "https://3arrafni.com/feed.xml",
+    "lang": "ar",
+    "region": "",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "technology"
+    ]
+  },
+  {
+    "url": "https://www.7iber.com/feed/",
+    "lang": "ar",
+    "region": "JO",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "politics-society"
+    ]
+  },
+  {
+    "url": "https://www.youm7.com/rss/SectionRss?SectionID=65",
+    "lang": "ar",
+    "region": "EG",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "politics-society"
+    ]
+  },
+  {
+    "url": "https://rss.dw.com/rdf/rss-ar-all",
+    "lang": "ar",
+    "region": "",
+    "kind": "article",
+    "nature": "news",
+    "ownership": "public",
+    "tags": [
+      "world-news"
+    ]
+  },
+  {
+    "url": "https://alhurra.com/feed",
+    "lang": "ar",
+    "region": "",
+    "kind": "article",
+    "nature": "news",
+    "tags": [
+      "world-news"
+    ]
+  },
+  {
+    "url": "https://www.alquds.co.uk/feed/",
+    "lang": "ar",
+    "region": "",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "world-news"
+    ]
+  },
+  {
+    "url": "https://www.annahar.com/rss",
+    "lang": "ar",
+    "region": "",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "world-news"
+    ]
+  },
+  {
+    "url": "https://www.independentarabia.com/rss.xml",
+    "lang": "ar",
+    "region": "",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "world-news"
+    ]
+  },
+  {
+    "url": "https://www.enabbaladi.net/feed/",
+    "lang": "ar",
+    "region": "",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "politics-society"
+    ]
+  },
+  {
+    "url": "https://www.france24.com/ar/rss",
+    "lang": "ar",
+    "region": "",
+    "kind": "article",
+    "nature": "news",
+    "ownership": "public",
+    "tags": [
+      "world-news"
+    ]
+  },
+  {
+    "url": "https://nawaat.org/feed/",
+    "lang": "ar",
+    "region": "",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "politics-society"
+    ]
+  },
+  {
+    "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULFnVGseMUtv2yFNC-dQ2JdSw",
+    "lang": "ar",
+    "region": "",
+    "kind": "video",
+    "nature": "news",
+    "ownership": "state",
+    "tags": [
+      "world-news"
+    ]
+  },
+  {
+    "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULF0LSnqrwqtMwl2YwfUpO66g",
+    "lang": "ar",
+    "region": "",
+    "kind": "video",
+    "nature": "news",
+    "ownership": "state",
+    "tags": [
+      "world-news"
+    ]
+  },
+  {
+    "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULFahpxixMCwoANAftn6IxkTg",
+    "lang": "ar",
+    "region": "",
+    "kind": "video",
+    "nature": "news",
+    "tags": [
+      "world-news"
+    ]
+  },
+  {
+    "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULFfiwzLy-8yKzIbsmZTzxDgw",
+    "lang": "ar",
+    "region": "",
+    "kind": "video",
+    "nature": "news",
+    "ownership": "state",
+    "tags": [
+      "world-news"
+    ]
+  },
+  {
+    "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULFRJUVYt9gjg8MnlGacySUdg",
+    "lang": "ar",
+    "region": "",
+    "kind": "video",
+    "nature": "news",
+    "tags": [
+      "world-news"
+    ]
+  },
+  {
+    "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULFelk6aHijZq-GJBBB9YpReA",
+    "lang": "ar",
+    "region": "",
+    "kind": "video",
+    "nature": "news",
+    "tags": [
+      "world-news"
+    ]
+  },
+  {
+    "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULFSC_8gNeqj7hVDSPRzTc9_A",
+    "lang": "ar",
+    "region": "",
+    "kind": "video",
+    "nature": "news",
+    "tags": [
+      "world-news"
+    ]
+  },
+  {
+    "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULF30ditU5JI16o5NbFsHde_Q",
+    "lang": "ar",
+    "region": "",
+    "kind": "video",
+    "nature": "news",
+    "ownership": "public",
+    "tags": [
+      "world-news"
+    ]
+  },
+  {
+    "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULFIJXOvggjKtCagMfxvcCzAA",
+    "lang": "ar",
+    "region": "",
+    "kind": "video",
+    "nature": "news",
+    "tags": [
+      "world-news"
+    ]
+  },
+  {
+    "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULFyscVWiJELkATSuU-RF2NLg",
+    "lang": "ar",
+    "region": "",
+    "kind": "video",
+    "nature": "news",
+    "tags": [
+      "world-news"
+    ]
+  },
+  {
+    "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULFwjLh640nGXSGa9iHRS31ag",
+    "lang": "ar",
+    "region": "SA",
+    "kind": "video",
+    "nature": "media",
+    "tags": [
+      "culture-humanities"
+    ]
+  },
+  {
+    "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULFSNkfKl4cU-55Nm-ovsvOHQ",
+    "lang": "ar",
+    "region": "",
+    "kind": "video",
+    "nature": "personal",
+    "tags": [
+      "software-dev"
+    ]
+  },
+  {
+    "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULF5PbBz_roYczmUR6gg_OAxw",
+    "lang": "ar",
+    "region": "",
+    "kind": "video",
+    "nature": "personal",
+    "tags": [
+      "software-dev"
+    ]
+  },
+  {
+    "url": "https://hindi.downtoearth.org.in/feed/",
+    "lang": "hi",
+    "region": "IN",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "environment"
+    ]
+  },
+  {
+    "url": "https://hindi.mongabay.com/feed/",
+    "lang": "hi",
+    "region": "IN",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "environment"
+    ]
+  },
+  {
+    "url": "https://hindi.business-standard.com/feed/",
+    "lang": "hi",
+    "region": "IN",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "finance",
+      "business"
+    ]
+  },
+  {
+    "url": "https://www.abplive.com/home/feed",
+    "lang": "hi",
+    "region": "IN",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "politics-society"
+    ]
+  },
+  {
+    "url": "https://www.indiatv.in/rssnews/topstory.xml",
+    "lang": "hi",
+    "region": "IN",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "politics-society"
+    ]
+  },
+  {
+    "url": "https://hindi.oneindia.com/rss/hindi-news-fb.xml",
+    "lang": "hi",
+    "region": "IN",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "politics-society"
+    ]
+  },
+  {
+    "url": "https://www.tv9hindi.com/feed",
+    "lang": "hi",
+    "region": "IN",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "politics-society"
+    ]
+  },
+  {
+    "url": "https://www.prabhatkhabar.com/feed/",
+    "lang": "hi",
+    "region": "IN",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "politics-society"
+    ]
+  },
+  {
+    "url": "https://www.satyahindi.com/feed/",
+    "lang": "hi",
+    "region": "IN",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "politics-society"
+    ]
+  },
+  {
+    "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULFRWFSbif-RFENbBrSiez1DA",
+    "lang": "hi",
+    "region": "IN",
+    "kind": "video",
+    "nature": "news",
+    "tags": [
+      "politics-society"
+    ]
+  },
+  {
+    "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULFt4t-jeY85JegMlZ-E5UWtA",
+    "lang": "hi",
+    "region": "IN",
+    "kind": "video",
+    "nature": "news",
+    "tags": [
+      "politics-society"
+    ]
+  },
+  {
+    "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULFN7B-QD0Qgn2boVH5Q0pOWg",
+    "lang": "hi",
+    "region": "IN",
+    "kind": "video",
+    "nature": "news",
+    "tags": [
+      "politics-society"
+    ]
+  },
+  {
+    "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULF-CSyyi47VX1lD9zyeABW3w",
+    "lang": "hi",
+    "region": "IN",
+    "kind": "video",
+    "nature": "personal",
+    "tags": [
+      "politics-society"
+    ]
+  },
+  {
+    "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULFttspZesZIDEwwpVIgoZtWQ",
+    "lang": "hi",
+    "region": "IN",
+    "kind": "video",
+    "nature": "news",
+    "tags": [
+      "politics-society"
+    ]
+  },
+  {
+    "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULF9CYT9gSNLevX5ey2_6CK0Q",
+    "lang": "hi",
+    "region": "IN",
+    "kind": "video",
+    "nature": "news",
+    "tags": [
+      "politics-society"
+    ]
+  },
+  {
+    "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULFx8Z14PpntdaxCt2hakbQLQ",
+    "lang": "hi",
+    "region": "IN",
+    "kind": "video",
+    "nature": "media",
+    "tags": [
+      "politics-society"
+    ]
+  },
+  {
+    "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULFIvaYmXn910QMdemBG3v1pQ",
+    "lang": "hi",
+    "region": "IN",
+    "kind": "video",
+    "nature": "news",
+    "tags": [
+      "politics-society"
+    ]
+  },
+  {
+    "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULFGdPm5Aq081vVD7ih9jZf6Q",
+    "lang": "hi",
+    "region": "IN",
+    "kind": "video",
+    "nature": "personal",
+    "tags": [
+      "science"
+    ]
+  },
+  {
+    "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULFBwmMxybNva6P_5VmxjzwqA",
+    "lang": "hi",
+    "region": "IN",
+    "kind": "video",
+    "nature": "personal",
+    "tags": [
+      "software-dev"
+    ]
+  },
+  {
+    "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULFeVMnSShP_Iviwkknt83cww",
+    "lang": "hi",
+    "region": "IN",
+    "kind": "video",
+    "nature": "personal",
+    "tags": [
+      "software-dev"
+    ]
+  },
+  {
+    "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULFCWi3hpnq_Pe03nGxuS7isg",
+    "lang": "hi",
+    "region": "IN",
+    "kind": "video",
+    "nature": "personal",
+    "tags": [
+      "ai-data"
+    ]
+  },
+  {
+    "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULFO2WJZKQoDW4Te6NHx4KfTg",
+    "lang": "hi",
+    "region": "IN",
+    "kind": "video",
+    "nature": "personal",
+    "tags": [
+      "gadgets"
+    ]
+  },
+  {
+    "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULFXUJJNoP1QupwsYIWFXmsZg",
+    "lang": "hi",
+    "region": "IN",
+    "kind": "video",
+    "nature": "personal",
+    "tags": [
+      "gadgets"
+    ]
+  },
+  {
+    "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULFOhHO2ICt0ti9KAh-QHvttQ",
+    "lang": "hi",
+    "region": "IN",
+    "kind": "video",
+    "nature": "personal",
+    "tags": [
+      "gadgets",
+      "mobile"
+    ]
+  },
+  {
+    "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULFChqsCRFePrP2X897iQkyAA",
+    "lang": "hi",
+    "region": "IN",
+    "kind": "video",
+    "nature": "personal",
+    "tags": [
+      "food-cooking"
+    ]
+  },
+  {
+    "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULFgoxyzvouZM-tCgsYzrYtyg",
+    "lang": "hi",
+    "region": "IN",
+    "kind": "video",
+    "nature": "personal",
+    "tags": [
+      "food-cooking"
+    ]
+  },
+  {
+    "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULFzLqOSZPtUKrmSEnlH4LAvw",
+    "lang": "hi",
+    "region": "IN",
+    "kind": "video",
+    "nature": "media",
+    "tags": [
+      "learning",
+      "higher-ed"
+    ]
+  },
+  {
+    "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULFe3qdG0A_gr-sEdat5y2twQ",
+    "lang": "hi",
+    "region": "IN",
+    "kind": "video",
+    "nature": "personal",
+    "tags": [
+      "personal-finance"
+    ]
+  },
+  {
+    "url": "https://www.goodnewsfromindonesia.id/rss",
+    "lang": "id",
+    "region": "ID",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "politics-society"
+    ]
+  },
+  {
+    "url": "https://www.historia.id/blog-feed.xml",
+    "lang": "id",
+    "region": "ID",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "history",
+      "culture-humanities"
+    ]
+  },
+  {
+    "url": "https://gizmologi.id/feed/",
+    "lang": "id",
+    "region": "ID",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "gadgets"
+    ]
+  },
+  {
+    "url": "https://selular.id/feed/",
+    "lang": "id",
+    "region": "ID",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "mobile",
+      "gadgets"
+    ]
+  },
+  {
+    "url": "https://feed.liputan6.com/rss/otosia",
+    "lang": "id",
+    "region": "ID",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "cars"
+    ]
+  },
+  {
+    "url": "https://oto.detik.com/googlenews/rss",
+    "lang": "id",
+    "region": "ID",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "cars"
+    ]
+  },
+  {
+    "url": "https://rss.dw.com/rdf/rss-ind-all",
+    "lang": "id",
+    "region": "",
+    "kind": "article",
+    "nature": "news",
+    "ownership": "public",
+    "tags": [
+      "world-news"
+    ]
+  },
+  {
+    "url": "https://katadata.co.id/rss",
+    "lang": "id",
+    "region": "ID",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "business"
+    ]
+  },
+  {
+    "url": "https://sindikasi.okezone.com/index.php/rss/1/RSS2.0",
+    "lang": "id",
+    "region": "ID",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "politics-society"
+    ]
+  },
+  {
+    "url": "https://www.republika.co.id/feed/",
+    "lang": "id",
+    "region": "ID",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "politics-society"
+    ]
+  },
+  {
+    "url": "https://rss.tempo.co/nasional",
+    "lang": "id",
+    "region": "ID",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "politics-society"
+    ]
+  },
+  {
+    "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULFYk4LJI0Pr6RBDWowMm-KUw",
+    "lang": "id",
+    "region": "ID",
+    "kind": "video",
+    "nature": "personal",
+    "tags": [
+      "politics-society"
+    ]
+  },
+  {
+    "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULF5BMIWZe9isJXLZZWPWvBlg",
+    "lang": "id",
+    "region": "ID",
+    "kind": "video",
+    "nature": "news",
+    "tags": [
+      "politics-society"
+    ]
+  },
+  {
+    "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULFzl0OrB3-ehunyotIQvK77A",
+    "lang": "id",
+    "region": "ID",
+    "kind": "video",
+    "nature": "news",
+    "tags": [
+      "politics-society"
+    ]
+  },
+  {
+    "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULFnOf30K0d0e8M7mc4FUzR0A",
+    "lang": "id",
+    "region": "ID",
+    "kind": "video",
+    "nature": "news",
+    "tags": [
+      "politics-society"
+    ]
+  },
+  {
+    "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULFu0yQD7NFMyLu_-TmKa4Hqg",
+    "lang": "id",
+    "region": "ID",
+    "kind": "video",
+    "nature": "personal",
+    "tags": [
+      "science"
+    ]
+  },
+  {
+    "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULF14ZKB9XsDZbnHVmr4AmUpQ",
+    "lang": "id",
+    "region": "ID",
+    "kind": "video",
+    "nature": "personal",
+    "tags": [
+      "software-dev"
+    ]
+  },
+  {
+    "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULFkXmLjEr95LVtGuIm3l2dPg",
+    "lang": "id",
+    "region": "ID",
+    "kind": "video",
+    "nature": "personal",
+    "tags": [
+      "software-dev"
+    ]
+  },
+  {
+    "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULFtaSWbg8OHxg6h10axQXV-g",
+    "lang": "id",
+    "region": "ID",
+    "kind": "video",
+    "nature": "personal",
+    "tags": [
+      "gadgets"
+    ]
+  },
+  {
+    "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULF1dI4tO13ApuSX0QeX8pHng",
+    "lang": "id",
+    "region": "ID",
+    "kind": "video",
+    "nature": "personal",
+    "tags": [
+      "gadgets"
+    ]
+  },
+  {
+    "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULFi8sJ-Pyl6eZ_PJIyCx1DiQ",
+    "lang": "id",
+    "region": "ID",
+    "kind": "video",
+    "nature": "personal",
+    "tags": [
+      "food-cooking"
+    ]
+  },
+  {
+    "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULFbc1RY0McnikiEMD8Box5Ig",
+    "lang": "id",
+    "region": "ID",
+    "kind": "video",
+    "nature": "media",
+    "tags": [
+      "learning"
+    ]
+  },
+  {
+    "url": "https://www.frandroid.com/feed",
+    "lang": "fr",
+    "region": "FR",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "mobile",
+      "gadgets"
+    ]
+  },
+  {
+    "url": "https://www.journaldugeek.com/feed/",
+    "lang": "fr",
+    "region": "FR",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "gadgets"
+    ]
+  },
+  {
+    "url": "https://www.lesnumeriques.com/rss.xml",
+    "lang": "fr",
+    "region": "FR",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "gadgets"
+    ]
+  },
+  {
+    "url": "https://rss.macg.co",
+    "lang": "fr",
+    "region": "FR",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "mobile"
+    ]
+  },
+  {
+    "url": "https://www.developpez.com/index/rss",
+    "lang": "fr",
+    "region": "FR",
+    "kind": "article",
+    "nature": "aggregator",
+    "tags": [
+      "software-dev"
+    ]
+  },
+  {
+    "url": "https://www.cerveauetpsycho.fr/rss.xml",
+    "lang": "fr",
+    "region": "FR",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "neuroscience"
+    ]
+  },
+  {
+    "url": "https://www.pourlascience.fr/rss.xml",
+    "lang": "fr",
+    "region": "FR",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "science"
+    ]
+  },
+  {
+    "url": "https://www.dalloz-actualite.fr/rss.xml",
+    "lang": "fr",
+    "region": "FR",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "law"
+    ]
+  },
+  {
+    "url": "https://www.village-justice.com/articles/spip.php?page=backend",
+    "lang": "fr",
+    "region": "FR",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "law"
+    ]
+  },
+  {
+    "url": "https://actualitte.com/rss-main.rss",
+    "lang": "fr",
+    "region": "FR",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "literature"
+    ]
+  },
+  {
+    "url": "https://www.en-attendant-nadeau.fr/feed/",
+    "lang": "fr",
+    "region": "FR",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "literature"
+    ]
+  },
+  {
+    "url": "https://www.la-croix.com/rss",
+    "lang": "fr",
+    "region": "FR",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "religion"
+    ]
+  },
+  {
+    "url": "https://www.bevolt.com/rss",
+    "lang": "fr",
+    "region": "FR",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "cars"
+    ]
+  },
+  {
+    "url": "https://www.lalibre.be/rss",
+    "lang": "fr",
+    "region": "BE",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "politics-society"
+    ]
+  },
+  {
+    "url": "https://rss.rtbf.be/article/rss/highlight_rtbf_info.xml",
+    "lang": "fr",
+    "region": "BE",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "politics-society"
+    ]
+  },
+  {
+    "url": "https://www.lapresse.ca/actualites/rss",
+    "lang": "fr",
+    "region": "CA",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "politics-society"
+    ]
+  },
+  {
+    "url": "https://www.letemps.ch/feed/",
+    "lang": "fr",
+    "region": "CH",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "politics-society"
+    ]
+  },
+  {
+    "url": "https://www.insee.fr/fr/flux/1",
+    "lang": "fr",
+    "region": "FR",
+    "kind": "article",
+    "nature": "official",
+    "tags": [
+      "business"
+    ]
+  },
+  {
+    "url": "https://www.cert.ssi.gouv.fr/feed/",
+    "lang": "fr",
+    "region": "FR",
+    "kind": "article",
+    "nature": "official",
+    "tags": [
+      "security"
+    ]
+  },
+  {
+    "url": "https://www.mediapart.fr/articles/feed",
+    "lang": "fr",
+    "region": "FR",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "politics-society"
+    ]
+  },
+  {
+    "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULFYpRDnhk5H8h16jpS84uqsA",
+    "lang": "fr",
+    "region": "FR",
+    "kind": "video",
+    "nature": "news",
+    "tags": [
+      "politics-society"
+    ]
+  },
+  {
+    "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULFzKH70qfN_yuXq3s91fdwmg",
+    "lang": "fr",
+    "region": "",
+    "kind": "video",
+    "nature": "news",
+    "ownership": "public",
+    "tags": [
+      "world-news"
+    ]
+  },
+  {
+    "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULFO6K_kkdP-lnSCiO3tPx7WA",
+    "lang": "fr",
+    "region": "FR",
+    "kind": "video",
+    "nature": "news",
+    "tags": [
+      "politics-society"
+    ]
+  },
+  {
+    "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULFtqICqGbPSbTN09K1_7VZ3Q",
+    "lang": "fr",
+    "region": "FR",
+    "kind": "video",
+    "nature": "personal",
+    "tags": [
+      "science"
+    ]
+  },
+  {
+    "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULF1EacOJoqsKaYxaDomTCTEQ",
+    "lang": "fr",
+    "region": "FR",
+    "kind": "video",
+    "nature": "personal",
+    "tags": [
+      "energy"
+    ]
+  },
+  {
+    "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULFaNlbnghtwlsGF-KzAFThqA",
+    "lang": "fr",
+    "region": "FR",
+    "kind": "video",
+    "nature": "personal",
+    "tags": [
+      "science"
+    ]
+  },
+  {
+    "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULFcziTK2NKeWtWQ6kB5tmQ8Q",
+    "lang": "fr",
+    "region": "FR",
+    "kind": "video",
+    "nature": "personal",
+    "tags": [
+      "science"
+    ]
+  },
+  {
+    "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULFwI-JbGNsojunnHbFAc0M4Q",
+    "lang": "fr",
+    "region": "FR",
+    "kind": "video",
+    "nature": "official",
+    "tags": [
+      "culture-humanities"
+    ]
+  },
+  {
+    "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULFofQxJWd4qkqc7ZgaLkZfcw",
+    "lang": "fr",
+    "region": "FR",
+    "kind": "video",
+    "nature": "personal",
+    "tags": [
+      "culture-humanities"
+    ]
+  },
+  {
+    "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULFP46_MXP_WG_auH88FnfS1A",
+    "lang": "fr",
+    "region": "FR",
+    "kind": "video",
+    "nature": "personal",
+    "tags": [
+      "history"
+    ]
+  },
+  {
+    "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULFj_iGliGCkLcHSZ8eqVNPDQ",
+    "lang": "fr",
+    "region": "FR",
+    "kind": "video",
+    "nature": "personal",
+    "tags": [
+      "software-dev"
+    ]
+  },
+  {
+    "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULFYnvxJ-PKiGXo_tYXpWAC-w",
+    "lang": "fr",
+    "region": "FR",
+    "kind": "video",
+    "nature": "personal",
+    "tags": [
+      "gadgets"
+    ]
+  },
+  {
+    "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULFKq9JxyISqBHDd-fXfV3QtQ",
+    "lang": "fr",
+    "region": "FR",
+    "kind": "video",
+    "nature": "personal",
+    "tags": [
+      "food-cooking"
+    ]
+  },
+  {
+    "url": "https://stadt-bremerhaven.de/feed/",
+    "lang": "de",
+    "region": "DE",
+    "kind": "article",
+    "nature": "personal",
+    "tags": [
+      "gadgets",
+      "mobile"
+    ]
+  },
+  {
+    "url": "https://www.computerbase.de/rss/news.xml",
+    "lang": "de",
+    "region": "DE",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "gadgets"
+    ]
+  },
+  {
+    "url": "https://www.iphone-ticker.de/feed",
+    "lang": "de",
+    "region": "DE",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "mobile"
+    ]
+  },
+  {
+    "url": "https://t3n.de/rss.xml",
+    "lang": "de",
+    "region": "DE",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "technology"
+    ]
+  },
+  {
+    "url": "https://www.lto.de/feed.xml",
+    "lang": "de",
+    "region": "DE",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "law"
+    ]
+  },
+  {
+    "url": "https://www.perlentaucher.de/index.rss",
+    "lang": "de",
+    "region": "DE",
+    "kind": "article",
+    "nature": "aggregator",
+    "tags": [
+      "literature",
+      "books-reading"
+    ]
+  },
+  {
+    "url": "https://www.electrive.net/feed/",
+    "lang": "de",
+    "region": "DE",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "cars",
+      "energy"
+    ]
+  },
+  {
+    "url": "https://www.diepresse.com/rss",
+    "lang": "de",
+    "region": "AT",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "politics-society"
+    ]
+  },
+  {
+    "url": "https://www.destatis.de/SiteGlobals/Functions/RSSFeed/DE/RSSNewsfeed/Aktuell.xml",
+    "lang": "de",
+    "region": "DE",
+    "kind": "article",
+    "nature": "official",
+    "tags": [
+      "business"
+    ]
+  },
+  {
+    "url": "https://www.deutschlandfunk.de/nachrichten-100.rss",
+    "lang": "de",
+    "region": "DE",
+    "kind": "article",
+    "nature": "news",
+    "tags": [
+      "politics-society"
+    ]
+  },
+  {
+    "url": "https://rss.sueddeutsche.de/rss/Topthemen",
+    "lang": "de",
+    "region": "DE",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "politics-society"
+    ]
+  },
+  {
+    "url": "https://www.welt.de/feeds/latest.rss",
+    "lang": "de",
+    "region": "DE",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "politics-society"
+    ]
+  },
+  {
+    "url": "https://taz.de/rss.xml",
+    "lang": "de",
+    "region": "DE",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "politics-society"
+    ]
+  },
+  {
+    "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULFeqKIgPQfNInOswGRWt48kQ",
+    "lang": "de",
+    "region": "DE",
+    "kind": "video",
+    "nature": "news",
+    "tags": [
+      "politics-society"
+    ]
+  },
+  {
+    "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULFwyiPnNlT8UABRmGmU0T9jg",
+    "lang": "de",
+    "region": "DE",
+    "kind": "video",
+    "nature": "news",
+    "tags": [
+      "politics-society"
+    ]
+  },
+  {
+    "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULF5NOEUbkLheQcaaRldYW5GA",
+    "lang": "de",
+    "region": "DE",
+    "kind": "video",
+    "nature": "news",
+    "tags": [
+      "politics-society"
+    ]
+  },
+  {
+    "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULFE2hJ9CYR57BYhk3TjGVG6w",
+    "lang": "de",
+    "region": "DE",
+    "kind": "video",
+    "nature": "personal",
+    "tags": [
+      "science"
+    ]
+  },
+  {
+    "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULFwRH985XgMYXQ6NxXDo8npw",
+    "lang": "de",
+    "region": "DE",
+    "kind": "video",
+    "nature": "personal",
+    "tags": [
+      "science"
+    ]
+  },
+  {
+    "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULFesjlAoEgN_Sz_cKTvKEmmw",
+    "lang": "de",
+    "region": "DE",
+    "kind": "video",
+    "nature": "personal",
+    "tags": [
+      "science"
+    ]
+  },
+  {
+    "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULFyHDQ5C6z1NDmJ4g6SerW8g",
+    "lang": "de",
+    "region": "DE",
+    "kind": "video",
+    "nature": "personal",
+    "tags": [
+      "science"
+    ]
+  },
+  {
+    "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULFLLibJTCy3sXjHLVaDimnpQ",
+    "lang": "de",
+    "region": "DE",
+    "kind": "video",
+    "nature": "official",
+    "tags": [
+      "culture-humanities"
+    ]
+  },
+  {
+    "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULFZHpIFMfoJJ_1QxNGLJTzyA",
+    "lang": "de",
+    "region": "DE",
+    "kind": "video",
+    "nature": "personal",
+    "tags": [
+      "history",
+      "culture-humanities"
+    ]
+  },
+  {
+    "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULFKGMHVipEvuZudhHD05FOYA",
+    "lang": "de",
+    "region": "DE",
+    "kind": "video",
+    "nature": "personal",
+    "tags": [
+      "world-news"
+    ]
+  },
+  {
+    "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULFLGY6_j7kZfA1dmmjR1J_7w",
+    "lang": "de",
+    "region": "DE",
+    "kind": "video",
+    "nature": "personal",
+    "tags": [
+      "software-dev"
+    ]
+  },
+  {
+    "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULF1t9VFj-O6YUDPQxaVg-NkQ",
+    "lang": "de",
+    "region": "DE",
+    "kind": "video",
+    "nature": "media",
+    "tags": [
+      "gadgets"
+    ]
+  },
+  {
+    "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULFbxb2fqe9oNgglAoYqsYOtQ",
+    "lang": "de",
+    "region": "DE",
+    "kind": "video",
+    "nature": "personal",
+    "tags": [
+      "learning"
+    ]
+  },
+  {
+    "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULFPtUzxTfdaxAmr4ie9bXZVA",
+    "lang": "de",
+    "region": "DE",
+    "kind": "video",
+    "nature": "personal",
+    "tags": [
+      "learning"
+    ]
+  },
+  {
+    "url": "https://www.hdblog.it/feed/",
+    "lang": "it",
+    "region": "IT",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "gadgets",
+      "mobile"
+    ]
+  },
+  {
+    "url": "https://www.smartworld.it/feed",
+    "lang": "it",
+    "region": "IT",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "gadgets"
+    ]
+  },
+  {
+    "url": "https://www.tuttoandroid.net/feed/",
+    "lang": "it",
+    "region": "IT",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "mobile"
+    ]
+  },
+  {
+    "url": "https://www.focus.it/rss",
+    "lang": "it",
+    "region": "IT",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "science"
+    ]
+  },
+  {
+    "url": "https://www.lescienze.it/rss",
+    "lang": "it",
+    "region": "IT",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "science"
+    ]
+  },
+  {
+    "url": "https://feeds.feedburner.com/My-personaltrainer/",
+    "lang": "it",
+    "region": "IT",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "fitness",
+      "nutrition"
+    ]
+  },
+  {
+    "url": "https://www.diritto.it/feed/",
+    "lang": "it",
+    "region": "IT",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "law"
+    ]
+  },
+  {
+    "url": "https://minimaetmoralia.it/feed/",
+    "lang": "it",
+    "region": "IT",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "literature"
+    ]
+  },
+  {
+    "url": "https://it.motor1.com/rss/news/all/",
+    "lang": "it",
+    "region": "IT",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "cars"
+    ]
+  },
+  {
+    "url": "https://www.istat.it/feed/",
+    "lang": "it",
+    "region": "IT",
+    "kind": "article",
+    "nature": "official",
+    "tags": [
+      "business"
+    ]
+  },
+  {
+    "url": "https://www.asi.it/feed/",
+    "lang": "it",
+    "region": "IT",
+    "kind": "article",
+    "nature": "official",
+    "tags": [
+      "space-astronomy"
+    ]
+  },
+  {
+    "url": "https://www.infn.it/feed/",
+    "lang": "it",
+    "region": "IT",
+    "kind": "article",
+    "nature": "official",
+    "tags": [
+      "physics"
+    ]
+  },
+  {
+    "url": "https://www.agi.it/rss",
+    "lang": "it",
+    "region": "IT",
+    "kind": "article",
+    "nature": "news",
+    "tags": [
+      "politics-society"
+    ]
+  },
+  {
+    "url": "https://www.ilpost.it/feed",
+    "lang": "it",
+    "region": "IT",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "politics-society"
+    ]
+  },
+  {
+    "url": "https://www.ilsole24ore.com/rss/homepage.xml",
+    "lang": "it",
+    "region": "IT",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "business"
+    ]
+  },
+  {
+    "url": "https://www.internazionale.it/sitemaps/rss.xml",
+    "lang": "it",
+    "region": "IT",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "world-news"
+    ]
+  },
+  {
+    "url": "https://www.lastampa.it/rss/copertina.xml",
+    "lang": "it",
+    "region": "IT",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "politics-society"
+    ]
+  },
+  {
+    "url": "https://www.open.online/feed/",
+    "lang": "it",
+    "region": "IT",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "politics-society"
+    ]
+  },
+  {
+    "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULF4V3oCikXeSqYQr0hBMARwg",
+    "lang": "it",
+    "region": "IT",
+    "kind": "video",
+    "nature": "personal",
+    "tags": [
+      "politics-society"
+    ]
+  },
+  {
+    "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULFxqR9g_1XlnfrqwHK9viwCw",
+    "lang": "it",
+    "region": "IT",
+    "kind": "video",
+    "nature": "news",
+    "tags": [
+      "politics-society"
+    ]
+  },
+  {
+    "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULFz6E3lF72mb6uoJ-mOlNo2A",
+    "lang": "it",
+    "region": "IT",
+    "kind": "video",
+    "nature": "news",
+    "tags": [
+      "politics-society"
+    ]
+  },
+  {
+    "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULFx7EWheHmjCW3vX8K2d09vg",
+    "lang": "it",
+    "region": "IT",
+    "kind": "video",
+    "nature": "personal",
+    "tags": [
+      "science"
+    ]
+  },
+  {
+    "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULFRCWJCFoZUvkkWzIqzfBy6g",
+    "lang": "it",
+    "region": "IT",
+    "kind": "video",
+    "nature": "personal",
+    "tags": [
+      "history"
+    ]
+  },
+  {
+    "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULFdufkvMrmyR1TMhDG8PhsJw",
+    "lang": "it",
+    "region": "IT",
+    "kind": "video",
+    "nature": "media",
+    "tags": [
+      "gadgets"
+    ]
+  },
+  {
+    "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULFS5PaGnSnFUnrjSc80XRnqw",
+    "lang": "it",
+    "region": "IT",
+    "kind": "video",
+    "nature": "personal",
+    "tags": [
+      "gadgets"
+    ]
+  },
+  {
+    "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULF76vuUkGWnPUDFWcgM2_yMg",
+    "lang": "it",
+    "region": "IT",
+    "kind": "video",
+    "nature": "media",
+    "tags": [
+      "food-cooking"
+    ]
+  },
+  {
+    "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULFBahpZUV9wGy0ZdiVL2rqCA",
+    "lang": "it",
+    "region": "IT",
+    "kind": "video",
+    "nature": "personal",
+    "tags": [
+      "personal-finance"
     ]
   }
 ]
