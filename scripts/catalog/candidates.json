@@ -5606,5 +5606,126 @@
     "tags": [
       "ai-data"
     ]
+  },
+  {
+    "url": "https://www.sciencedaily.com/rss/mind_brain/neuroscience.xml",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "neuroscience"
+    ]
+  },
+  {
+    "url": "https://www.sciencedaily.com/rss/health_medicine/nutrition.xml",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "nutrition"
+    ]
+  },
+  {
+    "url": "https://www.sciencedaily.com/rss/health_medicine/fitness.xml",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "fitness"
+    ]
+  },
+  {
+    "url": "https://www.sciencedaily.com/rss/mind_brain/mental_health.xml",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "mental-health"
+    ]
+  },
+  {
+    "url": "https://www.scotusblog.com/feed/",
+    "lang": "en",
+    "region": "US",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "law"
+    ]
+  },
+  {
+    "url": "https://verfassungsblog.de/feed/",
+    "lang": "de",
+    "region": "DE",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "law"
+    ]
+  },
+  {
+    "url": "https://www.caranddriver.com/rss/all.xml",
+    "lang": "en",
+    "region": "US",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "cars"
+    ]
+  },
+  {
+    "url": "https://www.motor1.com/rss/articles/all/",
+    "lang": "en",
+    "region": "US",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "cars"
+    ]
+  },
+  {
+    "url": "https://www.autocar.co.uk/rss",
+    "lang": "en",
+    "region": "GB",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "cars"
+    ]
+  },
+  {
+    "url": "https://electrek.co/feed/",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "cars",
+      "energy"
+    ]
+  },
+  {
+    "url": "https://lithub.com/feed/",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "literature"
+    ]
+  },
+  {
+    "url": "https://www.theparisreview.org/blog/feed/",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "literature"
+    ]
   }
 ]

@@ -1,5 +1,5 @@
 {
-  "version": "2026-12-13T08:04:53.032Z",
+  "version": "2026-12-13T08:09:12.521Z",
   "feeds": [
     {
       "id": "aawsat-com-feed-economy",
@@ -551,7 +551,7 @@
         "fashion-beauty"
       ],
       "fulltext": "page",
-      "perDay": 28.7,
+      "perDay": 29.1,
       "status": "trial",
       "addedAt": "2026-12-13",
       "lastPublished": "2026-12-13",
@@ -935,10 +935,10 @@
         "software-dev"
       ],
       "fulltext": "page",
-      "perDay": 45.9,
+      "perDay": 39.6,
       "status": "trial",
       "addedAt": "2026-12-13",
-      "lastPublished": "2026-12-12",
+      "lastPublished": "2026-12-13",
       "failures": 0
     },
     {
@@ -1503,6 +1503,25 @@
       "failures": 0
     },
     {
+      "id": "verfassungsblog-de-feed",
+      "url": "https://verfassungsblog.de/feed/",
+      "title": "Verfassungsblog",
+      "siteUrl": "https://verfassungsblog.de/",
+      "lang": "de",
+      "region": "DE",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "law"
+      ],
+      "fulltext": "feed",
+      "perDay": 2.2,
+      "status": "trial",
+      "addedAt": "2026-12-13",
+      "lastPublished": "2026-12-12",
+      "failures": 0
+    },
+    {
       "id": "abc-net-au-news-feed-45924-rss-xml",
       "url": "https://www.abc.net.au/news/feed/45924/rss.xml",
       "title": "Sport",
@@ -1676,6 +1695,25 @@
       "status": "trial",
       "addedAt": "2026-12-13",
       "lastPublished": "2026-12-11",
+      "failures": 0
+    },
+    {
+      "id": "autocar-co-uk-rss",
+      "url": "https://www.autocar.co.uk/rss",
+      "title": "Autocar RSS Feed",
+      "siteUrl": "https://www.autocar.co.uk/",
+      "lang": "en",
+      "region": "GB",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "cars"
+      ],
+      "fulltext": "feed",
+      "perDay": 6.5,
+      "status": "trial",
+      "addedAt": "2026-12-13",
+      "lastPublished": "2026-12-13",
       "failures": 0
     },
     {
@@ -1856,6 +1894,25 @@
       "status": "trial",
       "addedAt": "2026-12-13",
       "lastPublished": "2026-12-13",
+      "failures": 0
+    },
+    {
+      "id": "caranddriver-com-rss-all-xml",
+      "url": "https://www.caranddriver.com/rss/all.xml",
+      "title": "Latest Content - Car and Driver",
+      "siteUrl": "https://www.caranddriver.com/",
+      "lang": "en",
+      "region": "US",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "cars"
+      ],
+      "fulltext": "page",
+      "perDay": 12.8,
+      "status": "trial",
+      "addedAt": "2026-12-13",
+      "lastPublished": "2026-12-12",
       "failures": 0
     },
     {
@@ -2171,6 +2228,26 @@
       "failures": 0
     },
     {
+      "id": "electrek-co-feed",
+      "url": "https://electrek.co/feed/",
+      "title": "Electrek",
+      "siteUrl": "https://electrek.co/",
+      "lang": "en",
+      "region": "",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "cars",
+        "energy"
+      ],
+      "fulltext": "page",
+      "perDay": 10.1,
+      "status": "trial",
+      "addedAt": "2026-12-13",
+      "lastPublished": "2026-12-12",
+      "failures": 0
+    },
+    {
       "id": "espncricinfo-com-rss-content-story-feeds-0-xml",
       "url": "https://www.espncricinfo.com/rss/content/story/feeds/0.xml",
       "title": "Cricket news from Cricinfo.com",
@@ -2261,7 +2338,7 @@
         "mobile"
       ],
       "fulltext": "page",
-      "perDay": 11.5,
+      "perDay": 11.1,
       "status": "trial",
       "addedAt": "2026-12-13",
       "lastPublished": "2026-12-13",
@@ -2519,6 +2596,25 @@
       "failures": 0
     },
     {
+      "id": "lithub-com-feed",
+      "url": "https://lithub.com/feed/",
+      "title": "Literary  Hub",
+      "siteUrl": "https://lithub.com",
+      "lang": "en",
+      "region": "",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "literature"
+      ],
+      "fulltext": "feed",
+      "perDay": 8.1,
+      "status": "trial",
+      "addedAt": "2026-12-13",
+      "lastPublished": "2026-12-12",
+      "failures": 0
+    },
+    {
       "id": "livemint-com-rss-markets",
       "url": "https://www.livemint.com/rss/markets",
       "title": "mint - markets",
@@ -2573,6 +2669,25 @@
       "status": "trial",
       "addedAt": "2026-12-13",
       "lastPublished": "2026-12-11",
+      "failures": 0
+    },
+    {
+      "id": "motor1-com-rss-articles-all",
+      "url": "https://www.motor1.com/rss/articles/all/",
+      "title": "Motor1.com - Articles",
+      "siteUrl": "https://www.motor1.com/",
+      "lang": "en",
+      "region": "US",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "cars"
+      ],
+      "fulltext": "page",
+      "perDay": 13.6,
+      "status": "trial",
+      "addedAt": "2026-12-13",
+      "lastPublished": "2026-12-12",
       "failures": 0
     },
     {
@@ -3076,6 +3191,82 @@
       "failures": 0
     },
     {
+      "id": "sciencedaily-com-rss-health-medicine-fitness-xml",
+      "url": "https://www.sciencedaily.com/rss/health_medicine/fitness.xml",
+      "title": "Fitness News -- ScienceDaily",
+      "siteUrl": "https://www.sciencedaily.com/news/health_medicine/fitness/",
+      "lang": "en",
+      "region": "",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "fitness"
+      ],
+      "fulltext": "page",
+      "perDay": 1.2,
+      "status": "trial",
+      "addedAt": "2026-12-13",
+      "lastPublished": "2026-12-11",
+      "failures": 0
+    },
+    {
+      "id": "sciencedaily-com-rss-health-medicine-nutrition-xml",
+      "url": "https://www.sciencedaily.com/rss/health_medicine/nutrition.xml",
+      "title": "Nutrition Research News -- ScienceDaily",
+      "siteUrl": "https://www.sciencedaily.com/news/health_medicine/nutrition/",
+      "lang": "en",
+      "region": "",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "nutrition"
+      ],
+      "fulltext": "page",
+      "perDay": 1.7,
+      "status": "trial",
+      "addedAt": "2026-12-13",
+      "lastPublished": "2026-12-12",
+      "failures": 0
+    },
+    {
+      "id": "sciencedaily-com-rss-mind-brain-mental-health-xml",
+      "url": "https://www.sciencedaily.com/rss/mind_brain/mental_health.xml",
+      "title": "Mental Health Research News -- ScienceDaily",
+      "siteUrl": "https://www.sciencedaily.com/news/mind_brain/mental_health/",
+      "lang": "en",
+      "region": "",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "mental-health"
+      ],
+      "fulltext": "page",
+      "perDay": 0.1,
+      "status": "trial",
+      "addedAt": "2026-12-13",
+      "lastPublished": "2026-12-10",
+      "failures": 0
+    },
+    {
+      "id": "sciencedaily-com-rss-mind-brain-neuroscience-xml",
+      "url": "https://www.sciencedaily.com/rss/mind_brain/neuroscience.xml",
+      "title": "Neuroscience News -- ScienceDaily",
+      "siteUrl": "https://www.sciencedaily.com/news/mind_brain/neuroscience/",
+      "lang": "en",
+      "region": "",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "neuroscience"
+      ],
+      "fulltext": "page",
+      "perDay": 1.6,
+      "status": "trial",
+      "addedAt": "2026-12-13",
+      "lastPublished": "2026-12-11",
+      "failures": 0
+    },
+    {
       "id": "scotthyoung-com-blog-feed",
       "url": "https://www.scotthyoung.com/blog/feed/",
       "title": "Scott H Young",
@@ -3092,6 +3283,25 @@
       "status": "trial",
       "addedAt": "2026-12-13",
       "lastPublished": "2026-12-09",
+      "failures": 0
+    },
+    {
+      "id": "scotusblog-com-feed",
+      "url": "https://www.scotusblog.com/feed/",
+      "title": "SCOTUSblog",
+      "siteUrl": "https://www.scotusblog.com/",
+      "lang": "en",
+      "region": "US",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "law"
+      ],
+      "fulltext": "feed",
+      "perDay": 3.4,
+      "status": "trial",
+      "addedAt": "2026-12-13",
+      "lastPublished": "2026-12-11",
       "failures": 0
     },
     {
@@ -3244,7 +3454,7 @@
         "politics-society"
       ],
       "fulltext": "page",
-      "perDay": 18.1,
+      "perDay": 17.8,
       "status": "trial",
       "addedAt": "2026-12-13",
       "lastPublished": "2026-12-13",
@@ -3306,7 +3516,7 @@
       "status": "stopped",
       "addedAt": "2026-12-13",
       "lastPublished": "2026-12-12",
-      "failures": 6
+      "failures": 7
     },
     {
       "id": "theguardian-com-food-rss",
@@ -3322,10 +3532,10 @@
       ],
       "fulltext": "page",
       "perDay": 0,
-      "status": "stopped",
+      "status": "active",
       "addedAt": "2026-12-13",
       "lastPublished": "2026-12-13",
-      "failures": 3
+      "failures": 0
     },
     {
       "id": "theguardian-com-travel-rss",
@@ -3341,10 +3551,10 @@
       ],
       "fulltext": "page",
       "perDay": 0,
-      "status": "stopped",
+      "status": "active",
       "addedAt": "2026-12-13",
       "lastPublished": "2026-12-13",
-      "failures": 3
+      "failures": 0
     },
     {
       "id": "thehindu-com-education-feeder-default-rss",
@@ -3478,6 +3688,25 @@
       "status": "trial",
       "addedAt": "2026-12-13",
       "lastPublished": "2026-12-12",
+      "failures": 0
+    },
+    {
+      "id": "theparisreview-org-blog-feed",
+      "url": "https://www.theparisreview.org/blog/feed/",
+      "title": "The Paris Review",
+      "siteUrl": "https://www.theparisreview.org/blog/",
+      "lang": "en",
+      "region": "",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "literature"
+      ],
+      "fulltext": "feed",
+      "perDay": 0.4,
+      "status": "trial",
+      "addedAt": "2026-12-13",
+      "lastPublished": "2026-12-11",
       "failures": 0
     },
     {
@@ -3766,7 +3995,7 @@
         "investing"
       ],
       "fulltext": "feed",
-      "perDay": 16.2,
+      "perDay": 16,
       "status": "trial",
       "addedAt": "2026-12-13",
       "lastPublished": "2026-12-13",
@@ -4054,7 +4283,7 @@
         "politics-society"
       ],
       "fulltext": "page",
-      "perDay": 7.2,
+      "perDay": 7.1,
       "status": "trial",
       "addedAt": "2026-12-13",
       "lastPublished": "2026-12-13",
@@ -6220,7 +6449,7 @@
         "entertainment"
       ],
       "fulltext": "page",
-      "perDay": 19,
+      "perDay": 21,
       "status": "trial",
       "addedAt": "2026-12-13",
       "lastPublished": "2026-12-13",
@@ -6581,10 +6810,10 @@
         "design-art"
       ],
       "fulltext": "feed",
-      "perDay": 9.8,
+      "perDay": 7.6,
       "status": "trial",
       "addedAt": "2026-12-13",
-      "lastPublished": "2026-12-12",
+      "lastPublished": "2026-12-13",
       "failures": 0
     },
     {
@@ -7155,7 +7384,7 @@
         "politics-society"
       ],
       "fulltext": "page",
-      "perDay": 12,
+      "perDay": 11.9,
       "status": "trial",
       "addedAt": "2026-12-13",
       "lastPublished": "2026-12-13",
@@ -8948,7 +9177,7 @@
       "perDay": 24,
       "status": "trial",
       "addedAt": "2026-12-13",
-      "lastPublished": "2026-12-12",
+      "lastPublished": "2026-12-13",
       "failures": 0
     },
     {
@@ -9562,7 +9791,7 @@
         "culture-humanities"
       ],
       "fulltext": "page",
-      "perDay": 23.5,
+      "perDay": 23.6,
       "status": "trial",
       "addedAt": "2026-12-13",
       "lastPublished": "2026-12-13",
@@ -9881,7 +10110,7 @@
       "perDay": 0.1,
       "status": "trial",
       "addedAt": "2026-12-13",
-      "lastPublished": "2026-12-12",
+      "lastPublished": "2026-12-13",
       "failures": 0
     },
     {
