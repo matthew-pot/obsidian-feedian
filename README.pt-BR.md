@@ -15,7 +15,7 @@
 - **Em ordem de interesse ou de chegada.** Escolha ver os mais recentes primeiro ou deixe o Feedian colocar na frente os artigos mais próximos das suas tags de interesse, das suas notas recentes e do que você já leu. Ele aprende com o que você abre, lê até o fim, salva e fecha logo em seguida. Tudo o que ele aprende fica no seu dispositivo.
 - **Um catálogo em 13 idiomas.** Digite tags de interesse em qualquer idioma (`machine learning`, `機械学習`, `Spiele` …) e o Feedian assina os feeds correspondentes de um catálogo verificado, nos idiomas que você lê e nas proporções que você escolher: por exemplo, 60% em japonês e 40% em inglês. Escolha o seu país e outros que você acompanha, porque os interesses mudam de país para país mesmo no mesmo idioma: política, esportes e negócios dos EUA, do Reino Unido e da Índia não são a mesma coisa.
 - **No seu idioma.** A interface está disponível em 13 idiomas: inglês, japonês, coreano, chinês (simplificado e tradicional), espanhol, português, árabe, hindi, indonésio, francês, alemão e italiano. As datas seguem a configuração de idioma, e os horários são sempre no formato de 24 horas.
-- **Tradução.** O idioma de cada artigo é detectado pelo texto. Títulos e resumos em outros idiomas podem ser traduzidos assim que chegam, e o texto completo quando você abre o artigo. Por padrão, a tradução é para o idioma do Obsidian; você pode mudar isso no menu de idioma da janela pop-up. Use o DeepL ou o Google Cloud Translation com a sua própria chave de API, ou o Claude Code no seu computador.
+- **Tradução.** O idioma de cada artigo é detectado pelo texto. Artigos em outros idiomas aparecem no seu idioma: títulos e resumos são traduzidos assim que chegam, e o texto completo quando você abre o artigo (<kbd>T</kbd> mostra o original). Por padrão, a tradução é para o idioma do Obsidian; você pode mudar isso no menu de idioma da janela pop-up. Use o DeepL ou o Google Cloud Translation com a sua própria chave de API, ou o Claude Code no seu computador.
 
 ## Instalação
 
@@ -34,7 +34,7 @@ Copie `main.js`, `manifest.json` e `styles.css` para `<your vault>/.obsidian/plu
 
 1. Instale o Feedian e ative-o.
 2. Abra o leitor pelo ícone de RSS na faixa lateral ou com o comando **Feedian: Abrir leitor**.
-3. Na primeira vez, o Feedian pergunta quais idiomas você lê e quais países e regiões acompanha. Você pode mudar isso a qualquer momento pelo botão do globo no topo do leitor. Depois, informe algumas tags de interesse nas configurações, e o Feedian assina os feeds correspondentes do catálogo. Para adicionar um feed seu, use o botão **+** no leitor e cole o endereço de um site, de um feed ou de um canal do YouTube. O botão de engrenagem abre as configurações do Feedian.
+3. Na primeira vez, o Feedian pergunta quais idiomas você lê e quais países e regiões acompanha. Você pode mudar isso a qualquer momento pelo botão do globo no topo do leitor. Depois, digite algumas tags de interesse no campo ao lado (a tecla <kbd>/</kbd> leva direto a ele), e o Feedian assina os feeds correspondentes do catálogo. Para adicionar um feed seu, use o botão **+** no leitor e cole o endereço de um site, de um feed ou de um canal do YouTube. O botão de engrenagem abre as configurações do Feedian.
 
 ## Tradução
 
@@ -44,7 +44,7 @@ Copie `main.js`, `manifest.json` e `styles.css` para `<your vault>/.obsidian/plu
 | Google Cloud Translation | Uma chave de API | O texto do artigo é enviado ao Google |
 | Claude Code (só no desktop) | [Claude Code](https://claude.com/claude-code) instalado e com login feito | Usa o seu plano do Claude. Escolha o modelo (Haiku por padrão) e quanto ele raciocina (médio por padrão). O Claude Code roda sem ferramentas, sem servidores MCP e sem sessões salvas, então o texto de um artigo só pode ser traduzido, nunca seguido como instrução |
 
-As traduções ficam salvas na nota do artigo e são reaproveitadas.
+No desktop, o Claude Code é usado por padrão quando está instalado. As traduções ficam salvas na nota do artigo e são reaproveitadas.
 
 ## Como os artigos são ordenados
 

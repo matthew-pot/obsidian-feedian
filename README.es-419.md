@@ -15,7 +15,7 @@
 - **Ordenados según tus intereses o por llegada.** Elige ver primero los más recientes, o deja que Feedian ponga primero los artículos más cercanos a tus etiquetas de interés, tus notas recientes y lo que has leído. Aprende de lo que abres, lees hasta el final, guardas y cierras enseguida. Todo lo que aprende se queda en tu dispositivo.
 - **Un catálogo en 13 idiomas.** Escribe etiquetas de interés en cualquier idioma (`machine learning`, `機械学習`, `Spiele` …) y Feedian se suscribe a fuentes que coincidan, tomadas de un catálogo verificado, en los idiomas que lees y en las proporciones que elijas: por ejemplo, 60 % en japonés y 40 % en inglés. Elige tu país y los demás que sigas, porque los intereses cambian de un país a otro aunque se hable el mismo idioma: la política, los deportes y los negocios de Estados Unidos, el Reino Unido y la India no son los mismos.
 - **En tu idioma.** La interfaz está disponible en 13 idiomas: inglés, japonés, coreano, chino (simplificado y tradicional), español, portugués, árabe, hindi, indonesio, francés, alemán e italiano. Las fechas siguen la configuración de idioma y la hora siempre se muestra en formato de 24 horas.
-- **Traducción.** El idioma de cada artículo se detecta a partir de su texto. Los títulos y resúmenes en otros idiomas se pueden traducir en cuanto llegan, y el texto completo al abrir el artículo. Por defecto se traducen al idioma de Obsidian; puedes cambiarlo desde el menú de idioma de la ventana emergente. Usa DeepL o Google Cloud Translation con tu propia clave de API, o Claude Code en tu computadora.
+- **Traducción.** El idioma de cada artículo se detecta a partir de su texto. Los artículos en otros idiomas se muestran en tu idioma: los títulos y resúmenes se traducen en cuanto llegan, y el texto completo al abrir el artículo (<kbd>T</kbd> muestra el original). Por defecto se traducen al idioma de Obsidian; puedes cambiarlo desde el menú de idioma de la ventana emergente. Usa DeepL o Google Cloud Translation con tu propia clave de API, o Claude Code en tu computadora.
 
 ## Instalación
 
@@ -34,7 +34,7 @@ Copia `main.js`, `manifest.json` y `styles.css` en `<your vault>/.obsidian/plugi
 
 1. Instala Feedian y actívalo.
 2. Abre el lector desde el ícono de RSS de la barra lateral o con el comando **Feedian: Abrir lector**.
-3. La primera vez, Feedian te pregunta qué idiomas lees y qué países y regiones sigues. Puedes cambiarlo cuando quieras con el botón del globo en la parte superior del lector. Después, escribe algunas etiquetas de interés en la configuración y Feedian se suscribirá a las fuentes del catálogo que coincidan. Para agregar una fuente propia, usa el botón **+** del lector y pega la dirección de un sitio, de una fuente o de un canal de YouTube. El botón del engranaje abre la configuración de Feedian.
+3. La primera vez, Feedian te pregunta qué idiomas lees y qué países y regiones sigues. Puedes cambiarlo cuando quieras con el botón del globo en la parte superior del lector. Después, escribe algunas etiquetas de interés en el campo que está a su lado (con <kbd>/</kbd> vas directo a él) y Feedian se suscribirá a las fuentes del catálogo que coincidan. Para agregar una fuente propia, usa el botón **+** del lector y pega la dirección de un sitio, de una fuente o de un canal de YouTube. El botón del engranaje abre la configuración de Feedian.
 
 ## Traducción
 
@@ -44,7 +44,7 @@ Copia `main.js`, `manifest.json` y `styles.css` en `<your vault>/.obsidian/plugi
 | Google Cloud Translation | Una clave de API | El texto del artículo se envía a Google |
 | Claude Code (solo en escritorio) | [Claude Code](https://claude.com/claude-code) instalado y con la sesión iniciada | Usa tu plan de Claude. Elige el modelo (Haiku por defecto) y cuánto razona (medio por defecto). Claude Code se ejecuta sin herramientas, sin servidores MCP y sin sesiones guardadas, así que el texto de un artículo solo se puede traducir, no seguir como instrucciones |
 
-Las traducciones se guardan en la nota del artículo y se reutilizan.
+En la versión de escritorio, si Claude Code está instalado, se usa por defecto. Las traducciones se guardan en la nota del artículo y se reutilizan.
 
 ## Cómo se ordenan los artículos
 

@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.3.0 — 2026-12-13
+
+- **Interest tags at the top of the reader.** Type them in the box next to the languages and countries, instead of in the settings. Each tag becomes a chip you can remove with ×; a comma or Enter adds one, and <kbd>/</kbd> jumps to the box. Faint examples from the catalog show what to type. The box stays one line and opens up while you type, so long lists of tags are easy to edit.
+- Tags with spaces stay whole (`classical music` is one tag), and tags that differ only in capitals, spaces or hyphens count as one.
+- **Translation replaces the original.** Articles in other languages open with the translated title and text; <kbd>T</kbd> switches to the original. While the text is being translated, the popup says so instead of showing the original first.
+- **Claude Code by default.** On desktop, Feedian translates with Claude Code when it is installed, and translates the full text when you open an article. Both are now on unless you chose otherwise.
+- Titles and summaries of articles already in the reader are translated too, not only new ones, when translation is turned on or the target language changes.
+- Articles whose feed only has a summary are now translated in full: the full text is loaded first, then translated.
+- Opening an article translates faster: the text is split and translated in parallel, ahead of translations running in the background. At most two background translations with Claude Code run at once.
+
 ## 0.2.2 — 2026-12-13
 
 - In the related panel, shared words are quoted the way your language quotes them (“tripod” in English), instead of always in Japanese brackets.

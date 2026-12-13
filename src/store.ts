@@ -178,17 +178,14 @@ export class ArticleStore extends Events {
     };
   }
 
-  /** 本文を置き換える（訳文は残す） */
+  /** 本文を置き換える。前の本文の訳文は合わなくなるので捨てる（次に訳すときに全文を訳し直す） */
   async replaceBody(path: string, body: string): Promise<void> {
     const f = this.app.vault.getFileByPath(path);
     if (!f) return;
     await this.app.vault.process(f, (text) => {
       const info = getFrontMatterInfo(text);
       const head = text.slice(0, info.contentStart);
-      const rest = text.slice(info.contentStart);
-      const s = rest.indexOf(TR_START);
-      const tr = s >= 0 ? "\n\n" + rest.slice(s).trim() : "";
-      return `${head}\n${body.trim()}${tr}\n`;
+      return `${head}\n${body.trim()}\n`;
     });
   }
 

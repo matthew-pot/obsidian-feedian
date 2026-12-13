@@ -25,9 +25,11 @@ export function sameLanguage(a: string, b: string): boolean {
   return norm(a) === norm(b);
 }
 
-export async function translateTexts(texts: string[], target: string, settings: FeedianSettings["translation"]): Promise<string[]> {
+/** urgent：利用者が待っている翻訳（開いた記事）。Claude Code では裏の翻訳より先に、細かく分けて並べて訳す */
+export async function translateTexts(texts: string[], target: string, settings: FeedianSettings["translation"], urgent = false): Promise<string[]> {
   if (!translationReady(settings)) throw new Error("no-key");
-  if (settings.provider === "claude") return claudeTranslate(texts, target, { path: settings.claudePath, model: settings.claudeModel, effort: settings.claudeEffort });
+  if (settings.provider === "claude")
+    return claudeTranslate(texts, target, { path: settings.claudePath, model: settings.claudeModel, effort: settings.claudeEffort, urgent });
   const out: string[] = [];
   for (let i = 0; i < texts.length; i += 40) {
     const chunk = texts.slice(i, i + 40);
@@ -64,7 +66,7 @@ async function google(texts: string[], target: string, key: string): Promise<str
 }
 
 /** Markdown の本文を段落ごとに訳す。コードブロックと画像だけの行は訳さない。 */
-export async function translateMarkdown(md: string, target: string, settings: FeedianSettings["translation"]): Promise<string> {
+export async function translateMarkdown(md: string, target: string, settings: FeedianSettings["translation"], urgent = false): Promise<string> {
   const blocks = md.split(/\n{2,}/);
   const idx: number[] = [];
   const texts: string[] = [];
@@ -74,7 +76,7 @@ export async function translateMarkdown(md: string, target: string, settings: Fe
     idx.push(i);
     texts.push(b);
   });
-  const tr = await translateTexts(texts, target, settings);
+  const tr = await translateTexts(texts, target, settings, urgent);
   const out = [...blocks];
   idx.forEach((bi, k) => (out[bi] = tr[k] ?? blocks[bi]!));
   return out.join("\n\n");

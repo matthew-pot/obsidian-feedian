@@ -24,8 +24,31 @@ const LANG_NAME: Record<string, string> = {
   it: "Italian",
 };
 
-/** 1回の呼び出しに入れる文字数の目安 */
+/**
+ * 同時に動かす Claude Code の数。フィードをまとめて取得したときに一度に何十も起動しないよう、裏の翻訳は 2 つまで。
+ * 利用者が開いた記事の翻訳は別の枠（3 つまで）にして、裏の翻訳の順番を待たせない。
+ */
+class Slots {
+  private running = 0;
+  private waiting: (() => void)[] = [];
+  constructor(private readonly max: number) {}
+  async run<T>(fn: () => Promise<T>): Promise<T> {
+    while (this.running >= this.max) await new Promise<void>((r) => this.waiting.push(r));
+    this.running++;
+    try {
+      return await fn();
+    } finally {
+      this.running--;
+      this.waiting.shift()?.();
+    }
+  }
+}
+const background = new Slots(2);
+const urgent = new Slots(3);
+
+/** 1回の呼び出しに入れる文字数の目安。開いた記事は小さく分けて並べて訳し、早く仕上げる */
 const CHUNK_CHARS = 12_000;
+const URGENT_CHUNK_CHARS = 4_000;
 const TIMEOUT_MS = 240_000;
 
 export interface ClaudeOptions {
@@ -35,6 +58,8 @@ export interface ClaudeOptions {
   model: string;
   /** 思考量（low・medium・high・xhigh・max） */
   effort?: string;
+  /** 利用者が待っている翻訳か（開いた記事の本文など） */
+  urgent?: boolean;
 }
 
 interface NodeLike {
@@ -141,21 +166,26 @@ export async function claudeTranslate(texts: string[], target: string, opts: Cla
   if (opts.model.trim()) args.push("--model", opts.model.trim());
   if (opts.effort) args.push("--effort", opts.effort);
 
-  const out: string[] = [];
-  let batch: string[] = [];
+  // 文字数の目安ごとにまとめ、まとまりごとに並べて訳す（同時に動かす数は枠で抑える）
+  const limit = opts.urgent ? URGENT_CHUNK_CHARS : CHUNK_CHARS;
+  const slots = opts.urgent ? urgent : background;
+  const batches: string[][] = [];
   let size = 0;
-  const flush = async () => {
-    if (!batch.length) return;
-    const reply = await run(n, cmd, args, JSON.stringify(batch));
-    out.push(...parseArray(reply, batch.length));
-    batch = [];
-    size = 0;
-  };
   for (const t of texts) {
-    if (size + t.length > CHUNK_CHARS && batch.length) await flush();
-    batch.push(t);
-    size += t.length;
+    const last = batches[batches.length - 1];
+    if (!last || (size + t.length > limit && last.length)) {
+      batches.push([t]);
+      size = t.length;
+    } else {
+      last.push(t);
+      size += t.length;
+    }
   }
-  await flush();
-  return out;
+  const replies = await Promise.all(
+    batches.map(async (batch) => {
+      const input = JSON.stringify(batch);
+      return parseArray(await slots.run(() => run(n, cmd, args, input)), batch.length);
+    }),
+  );
+  return replies.flat();
 }

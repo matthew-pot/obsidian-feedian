@@ -6,7 +6,7 @@ import { I18n, contentLangFor } from "./i18n";
 import { ArticleStore } from "./store";
 import { parseFeed, discoverFeeds, youtubeFeedUrl, htmlToText, type ParsedFeed } from "./feeds/parse";
 import { suggestFeeds, type Catalog, type CatalogFeed, type LanguageWeight, type Suggestion } from "./catalog/catalog";
-import { topField, CONTENT_LANGS } from "./catalog/vocab";
+import { topField, CONTENT_LANGS, normalizeTerm } from "./catalog/vocab";
 import { RelatedService } from "./related/service";
 import { RankService } from "./rank/service";
 import { ReaderView, VIEW_TYPE } from "./view/reader-view";
@@ -135,6 +135,7 @@ export default class FeedianPlugin extends Plugin {
     await this.updateCatalog();
     await this.autoRegister(false);
     await this.refreshAll(false);
+    await this.translatePending();
   }
 
   // ---- 設定と保存 ----
@@ -143,8 +144,14 @@ export default class FeedianPlugin extends Plugin {
     const raw = ((await this.loadData()) ?? {}) as Partial<FeedianData>;
     const defaults = defaultSettings(this.uiContentLang);
     this.settings = { ...defaults, ...(raw.settings ?? {}), translation: { ...defaults.translation, ...(raw.settings?.translation ?? {}) } };
+    // 0.2 までの既定（翻訳なし・全文の自動翻訳はオフ）のままの人を、今の既定に移す（一度だけ）
+    if (raw.settings && (raw.settingsVersion ?? 0) < 1) {
+      const tr = this.settings.translation;
+      if (tr.provider === "none") tr.provider = defaults.translation.provider;
+      tr.autoFullText = true;
+    }
     // 行動の記録など、設定以外の項目もそのまま引き継ぐ
-    this.data = { ...raw, settings: this.settings, seen: raw.seen ?? {} };
+    this.data = { ...raw, settings: this.settings, seen: raw.seen ?? {}, settingsVersion: 1 };
   }
 
   async saveAll(): Promise<void> {
@@ -360,6 +367,27 @@ export default class FeedianPlugin extends Plugin {
     else if (notify) this.rerender();
   }
 
+  /**
+   * 関心のタグを変える（リーダーの上の欄から）。カンマ・読点・改行で区切り、空白は区切らない（classical music は 1 つ）。
+   * 大文字小文字・空白・ハイフンだけが違うものは同じタグとみなし、先に入れた方を残す。変わったら購読に反映する
+   */
+  async setInterestTags(text: string): Promise<void> {
+    const seen = new Set<string>();
+    const tags: string[] = [];
+    for (const raw of text.split(/[,、，\n]/)) {
+      const tag = raw.trim().replace(/\s+/g, " ");
+      const key = normalizeTerm(tag);
+      if (!key || seen.has(key)) continue;
+      seen.add(key);
+      tags.push(tag);
+    }
+    const s = this.settings;
+    if (tags.join("\n") === s.interestTags.join("\n")) return;
+    s.interestTags = tags;
+    await this.saveAll();
+    await this.applyLocalePrefs();
+  }
+
   /** 言語と国・地域を変える（言語と国・地域の画面から） */
   async setLocalePrefs(languages: LanguageWeight[], regions: string[]): Promise<void> {
     this.settings.languages = languages.filter((l) => l.weight > 0);
@@ -487,6 +515,45 @@ export default class FeedianPlugin extends Plugin {
     this.settings.translation.target = lang === this.uiContentLang ? "" : lang;
     await this.saveAll();
     this.rerender();
+    void this.translatePending();
+  }
+
+  private translatingPending = false;
+
+  /**
+   * 取り込み済みで、まだ訳していない他の言語の記事のタイトルと要約を訳す（新しい記事から、最大 300 件）。
+   * 翻訳を使えるようにしたときや訳す先を変えたときに、もう並んでいる記事にも訳が付くように。
+   */
+  async translatePending(): Promise<void> {
+    const tr = this.settings.translation;
+    if (this.translatingPending || !tr.autoTitles || !translationReady(tr)) return;
+    this.translatingPending = true;
+    try {
+      const target = this.translateTarget();
+      const todo = this.store
+        .all()
+        .filter((m) => !(m.titleTr && this.translationCurrent(m)))
+        .filter((m) => {
+          const lang = this.articleLang(m);
+          return !!lang && !sameLanguage(lang, target);
+        })
+        .sort((a, b) => b.published - a.published)
+        .slice(0, 300);
+      for (let i = 0; i < todo.length; i += 20) {
+        // 途中で設定が変わったら、そこでやめる（変えたときに改めて呼ばれる）
+        if (!translationReady(tr) || !tr.autoTitles || this.translateTarget() !== target) break;
+        const batch = todo.slice(i, i + 20);
+        const out = await translateTexts(batch.flatMap((m) => [m.title || " ", m.summary || " "]), target, tr);
+        for (const [k, m] of batch.entries()) {
+          if (!this.store.get(m.path)) continue;
+          await this.store.setFields(m.path, { title_tr: out[k * 2]?.trim() ?? "", summary_tr: out[k * 2 + 1]?.trim() ?? "", tr_lang: target });
+        }
+      }
+    } catch (e) {
+      console.warn("Feedian: translate pending titles", e);
+    } finally {
+      this.translatingPending = false;
+    }
   }
 
   /** 記事の言語：本文から推定し、わからなければフィードの言語 */
@@ -590,11 +657,11 @@ export default class FeedianPlugin extends Plugin {
     }
     try {
       const target = this.translateTarget();
-      const out = await translateMarkdown(body, target, tr);
+      const out = await translateMarkdown(body, target, tr, true);
       await this.store.writeTranslation(path, out);
       const meta = this.store.get(path);
       if (meta && (!meta.titleTr || !this.translationCurrent(meta))) {
-        const [title, summary] = await translateTexts([meta.title, meta.summary || " "], target, tr);
+        const [title, summary] = await translateTexts([meta.title, meta.summary || " "], target, tr, true);
         await this.store.setFields(path, { title_tr: title?.trim() ?? "", summary_tr: summary?.trim() ?? "", tr_lang: target });
       } else {
         await this.store.setFields(path, { tr_lang: target });

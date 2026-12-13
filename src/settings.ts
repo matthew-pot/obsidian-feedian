@@ -39,7 +39,17 @@ export function defaultSettings(contentLang: string): FeedianSettings {
     localeConfirmed: false,
     dismissedFeeds: [],
     catalogAutoUpdate: false,
-    translation: { provider: "none", apiKey: "", target: "", autoTitles: true, autoFullText: false, claudePath: "", claudeModel: "haiku", claudeEffort: "medium" },
+    // 端末に Claude Code があれば、それで訳す（キーが要らないので最初から使える）
+    translation: {
+      provider: aiAvailable() && findClaude("") ? "claude" : "none",
+      apiKey: "",
+      target: "",
+      autoTitles: true,
+      autoFullText: true,
+      claudePath: "",
+      claudeModel: "haiku",
+      claudeEffort: "medium",
+    },
   };
 }
 
@@ -169,23 +179,6 @@ export class FeedianSettingTab extends PluginSettingTab {
 
     const catalogRows: Row[] = [
       {
-        name: t("settings.tags"),
-        desc: t("settings.tagsDesc"),
-        build: (st) =>
-          st.addTextArea((tx) => {
-            tx.setValue(s.interestTags.join(", ")).onChange((v) => {
-              s.interestTags = v
-                .split(/[,、，\n]/)
-                .map((x) => x.trim())
-                .filter(Boolean);
-              save();
-              tagsChanged();
-            });
-            tx.inputEl.rows = 2;
-            tx.inputEl.addClass("feedian-wide-input");
-          }),
-      },
-      {
         name: t("settings.autoRegister"),
         desc: t("settings.autoRegisterDesc"),
         build: (st) => st.addToggle((tg) => tg.setValue(s.autoRegister).onChange((v) => ((s.autoRegister = v), save()))),
@@ -312,6 +305,7 @@ export class FeedianSettingTab extends PluginSettingTab {
                   s.translation.provider = v as FeedianSettings["translation"]["provider"];
                   save();
                   this.redraw();
+                  void this.plugin.translatePending();
                 }),
             ),
         },
@@ -378,13 +372,24 @@ export class FeedianSettingTab extends PluginSettingTab {
             st.addDropdown((d) => {
               d.addOption("", t("settings.targetAuto", { lang: LANG_NAMES[this.plugin.uiContentLang] ?? this.plugin.uiContentLang }));
               for (const l of CONTENT_LANGS) d.addOption(l, LANG_NAMES[l] ?? l);
-              d.setValue(s.translation.target).onChange((v) => ((s.translation.target = v), save()));
+              d.setValue(s.translation.target).onChange((v) => {
+                s.translation.target = v;
+                save();
+                void this.plugin.translatePending();
+              });
             }),
         },
         {
           name: t("settings.autoTitles"),
           desc: t("settings.autoTitlesDesc"),
-          build: (st) => st.addToggle((tg) => tg.setValue(s.translation.autoTitles).onChange((v) => ((s.translation.autoTitles = v), save()))),
+          build: (st) =>
+            st.addToggle((tg) =>
+              tg.setValue(s.translation.autoTitles).onChange((v) => {
+                s.translation.autoTitles = v;
+                save();
+                void this.plugin.translatePending();
+              }),
+            ),
         },
         {
           name: t("settings.autoFullText"),

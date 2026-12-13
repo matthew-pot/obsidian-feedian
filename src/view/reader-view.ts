@@ -9,7 +9,7 @@ import { formatDateTime, timeAgo } from "./time";
 import { ItemView, WorkspaceLeaf, setIcon, debounce } from "obsidian";
 import type FeedianPlugin from "../main";
 import type { ArticleMeta } from "../types";
-import { conceptLabel, CONCEPTS } from "../catalog/vocab";
+import { conceptLabel, CONCEPTS, VOCAB, TERM_INDEX, normalizeTerm, topField, type ContentLang } from "../catalog/vocab";
 import { ArticleModal } from "./article-modal";
 
 export const VIEW_TYPE = "feedian-reader";
@@ -31,6 +31,10 @@ export class ReaderView extends ItemView {
   private width = 0;
   private columns: Column[] = [];
   private modal: ArticleModal | null = null;
+  /** 関心のタグの欄で入力中の文字（確定前に描き直しても消さない） */
+  private tagDraft: string | null = null;
+  /** タグの例の並び順（開くたびに変え、描き直しでは変えない） */
+  private readonly exampleSeed = Math.floor(Math.random() * 0x7fffffff);
   private resizeObserver: ResizeObserver | null = null;
   private trackEl!: HTMLElement;
   private bodyEl!: HTMLElement;
@@ -164,6 +168,9 @@ export class ReaderView extends ItemView {
 
     const root = this.contentEl;
     const hadFocus = root.contains(activeDocument.activeElement);
+    // 入力中に描き直しても、タグの欄のフォーカスとカーソルを保つ
+    const typing = activeDocument.activeElement?.hasClass("feedian-tags-input") ? (activeDocument.activeElement as HTMLInputElement) : null;
+    const caret = typing ? [typing.selectionStart, typing.selectionEnd] : null;
     this.hideTip();
     this.stopSeen();
     root.empty();
@@ -195,6 +202,7 @@ export class ReaderView extends ItemView {
     setIcon(localeBtn.createSpan({ cls: "feedian-sort-icon" }), "globe");
     localeBtn.createSpan({ cls: "feedian-locale-text", text: `${langText} ｜ ${regionText}` });
     localeBtn.onclick = () => this.plugin.openLocale();
+    const tagInput = this.renderTags(left);
     const right = head.createDiv("feedian-head-right");
     if (ex < 0 && this.columns.length > v) {
       right.createSpan({ cls: "feedian-status", text: t("view.range", { from: this.off + 1, to: this.off + v, total: this.columns.length }) });
@@ -217,6 +225,10 @@ export class ReaderView extends ItemView {
 
     if (this.columns.length === 0) {
       root.createDiv({ cls: "feedian-empty", text: t("view.empty") });
+      if (typing) {
+        tagInput.focus();
+        tagInput.setSelectionRange(caret?.[0] ?? null, caret?.[1] ?? null);
+      }
       return;
     }
 
@@ -281,7 +293,13 @@ export class ReaderView extends ItemView {
       hint(["Esc"], t("view.hint.collapse"));
     } else if (this.columns.length > v) hint(["[", "]"], t("view.hint.slide"));
 
-    if (hadFocus || !this.modal) this.focusSelected(hadFocus);
+    hint(["/"], t("view.hint.tags"));
+
+    if (typing) {
+      tagInput.focus();
+      tagInput.setSelectionRange(caret?.[0] ?? null, caret?.[1] ?? null);
+      this.focusSelected(false);
+    } else if (hadFocus || !this.modal) this.focusSelected(hadFocus);
     this.watchSeen();
   }
 
@@ -425,6 +443,120 @@ export class ReaderView extends ItemView {
     this.tipTimer = 0;
     this.tipEl?.remove();
     this.tipEl = null;
+  }
+
+  /**
+   * 関心のタグの欄。タグは札で並べ、× で外す。カンマ・読点・Enter で札にし、
+   * 空のまま Backspace で最後の札を外し、Esc で入力中の文字を捨てる。
+   * ふだんは 1 行に収め、入力するときだけ広げて下のカードに重ねる（並びは動かさない）。
+   */
+  private renderTags(parent: HTMLElement): HTMLInputElement {
+    const { t } = this.plugin.i18n;
+    const tags = this.plugin.settings.interestTags;
+    const set = (list: string[]) => void this.plugin.setInterestTags(list.join("\n"));
+    const slot = parent.createDiv({ cls: "feedian-tags" + (tags.length ? "" : " is-missing") });
+    const box = slot.createDiv("feedian-tags-box");
+    const head = box.createSpan({ cls: "feedian-tags-icon" });
+    setIcon(head.createSpan({ cls: "feedian-sort-icon" }), "tag");
+    if (tags.length) head.createSpan({ cls: "feedian-tags-count", text: String(tags.length) });
+    const list = box.createDiv("feedian-tags-list");
+    const input = list.createEl("input", {
+      type: "text",
+      cls: "feedian-tags-input",
+      attr: {
+        placeholder: t(tags.length ? "view.tagsAdd" : "view.tagsPlaceholder", { examples: this.tagExamples(tags).join(", ") }),
+        "aria-label": t("view.tags"),
+        title: t("view.tagsDesc"),
+        spellcheck: "false",
+      },
+    });
+    for (const tag of tags) {
+      const chip = list.createSpan({ cls: "feedian-tag" });
+      chip.createSpan({ cls: "feedian-tag-text", text: tag });
+      const x = chip.createEl("button", { cls: "feedian-tag-remove", attr: { "aria-label": t("view.tagRemove", { tag }) } });
+      setIcon(x, "x");
+      x.addEventListener("click", (e) => {
+        e.stopPropagation();
+        set(tags.filter((g) => g !== tag));
+      });
+    }
+    input.value = this.tagDraft ?? "";
+    // 広げたとき、入力欄が見えるところまで送る
+    input.addEventListener("focus", () => input.scrollIntoView({ block: "nearest" }));
+    box.addEventListener("click", (e) => {
+      if (e.target === box || e.target === list || head.contains(e.target as Node)) input.focus();
+    });
+    // 入力中の文字を札にする（二度呼ばれても一度だけ反映する）
+    const commit = (text: string | null = this.tagDraft) => {
+      this.tagDraft = null;
+      if (text?.trim()) set([...tags, text]);
+    };
+    // カンマ・読点を打つか貼り付けたら、そこまでを札にして続きは入力中に残す
+    const split = () => {
+      const m = /^(.*)[,、，\n]([^,、，\n]*)$/s.exec(input.value);
+      if (!m) return;
+      input.value = m[2] ?? "";
+      this.tagDraft = input.value || null;
+      commit(m[1] ?? "");
+    };
+    input.addEventListener("input", (e) => {
+      this.tagDraft = input.value || null;
+      if (!(e as InputEvent).isComposing) split();
+    });
+    input.addEventListener("compositionend", split);
+    input.addEventListener("keydown", (e) => {
+      if (e.isComposing) return;
+      if (e.key === "Enter") {
+        e.preventDefault();
+        commit();
+        input.value = "";
+      } else if (e.key === "Escape") {
+        e.preventDefault();
+        this.tagDraft = null;
+        input.value = "";
+        this.focusSelected();
+      } else if (e.key === "Backspace" && !input.value && tags.length) {
+        e.preventDefault();
+        set(tags.slice(0, -1));
+      }
+    });
+    input.addEventListener("blur", () => {
+      // 描き直しで外されたときは確定しない（入力中の文字は tagDraft に残る）
+      if (input.isConnected) commit();
+    });
+    return input;
+  }
+
+  /**
+   * 入力欄に薄く出すタグの例。カタログの話題から、表示の言語の名前があるものを、
+   * もう入れたタグとは別の分野から 2 つ選ぶ（例どおりに入れれば合うフィードが見つかる）。
+   * 1 行の欄で読み切れるよう、短い名前（「・」で並べたものを除く）を選ぶ。
+   */
+  private tagExamples(tags: string[]): string[] {
+    const lang = this.plugin.uiContentLang as ContentLang;
+    const taken = new Set(tags.map((g) => TERM_INDEX.get(normalizeTerm(g))).filter((id): id is string => !!id));
+    const usedFields = new Set([...taken].map(topField));
+    const hash = (s: string) => [...s].reduce((h, ch) => (Math.imul(h, 31) + ch.charCodeAt(0)) | 0, this.exampleSeed);
+    const short = (id: string) => {
+      const label = conceptLabel(id, lang);
+      const wide = /[\u3000-\u9fff\uac00-\ud7af]/.test(label);
+      return !/[・&/]/.test(label) && label.length <= (wide ? 5 : 12);
+    };
+    const pool = VOCAB.filter((c) => c.broader && !taken.has(c.id) && (c.labels[lang] || lang === "en") && short(c.id)).sort(
+      (a, b) => hash(a.id) - hash(b.id),
+    );
+    const picks: string[] = [];
+    for (const fresh of [true, false]) {
+      for (const c of pool) {
+        if (picks.length >= 2) break;
+        const field = topField(c.id);
+        if (fresh && usedFields.has(field)) continue;
+        if (picks.includes(c.id)) continue;
+        picks.push(c.id);
+        usedFields.add(field);
+      }
+    }
+    return picks.map((id) => conceptLabel(id, lang));
   }
 
   private cardEl(): HTMLElement | null {
@@ -623,6 +755,7 @@ export class ReaderView extends ItemView {
     else if (key === "m" || key === "M") void this.plugin.toggleRead(this.selected());
     else if (key === "r") void this.plugin.refreshAll(true);
     else if (key === "t" || key === "T") this.openSelected(true);
+    else if (key === "/") this.contentEl.querySelector<HTMLInputElement>(".feedian-tags-input")?.focus();
     else handled = false;
     if (handled) {
       e.preventDefault();

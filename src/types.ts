@@ -71,6 +71,8 @@ export interface FeedianSettings {
 
 export interface FeedianData {
   settings: FeedianSettings;
+  /** 済ませた設定の移行（loadAll を参照） */
+  settingsVersion?: number;
   /** 取り込んだ記事の guid（削除した記事を再び取り込まないため）。値は取り込んだ時刻 */
   seen: Record<string, number>;
   /** 取得した新しいカタログ（自動更新を有効にしたときだけ） */

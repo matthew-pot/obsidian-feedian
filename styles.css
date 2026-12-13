@@ -31,6 +31,7 @@
 .feedian-status {
   color: var(--text-muted);
   font-size: var(--font-ui-small);
+  white-space: nowrap;
 }
 .feedian-empty {
   margin: 40px auto;
@@ -376,10 +377,6 @@
   margin: 22px 0 4px;
   line-height: 1.35;
 }
-.feedian-article-subtitle {
-  color: var(--text-muted);
-  margin-bottom: 8px;
-}
 .feedian-article-notice {
   color: var(--text-muted);
   font-size: var(--font-ui-small);
@@ -688,6 +685,144 @@
 }
 .feedian-locale.is-missing {
   color: var(--text-warning);
+}
+
+/* 関心のタグ：言語・国の隣の入力欄 */
+.feedian-head-left {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+.feedian-head-left > .feedian-sort {
+  flex-shrink: 0;
+}
+.feedian-head-left > .feedian-locale {
+  flex-shrink: 1;
+  min-width: 9em;
+}
+/* ヘッダーが狭いときは、列と未読の数を隠して、言語・国とタグの欄に幅を回す */
+.feedian-head {
+  container-type: inline-size;
+}
+@container (max-width: 1000px) {
+  .feedian-head .feedian-status {
+    display: none;
+  }
+}
+/* 関心のタグ：ふだんは 1 行。入力するときだけ広げて、下のカードに重ねる */
+.feedian-tags {
+  position: relative;
+  flex: 1 1 22em;
+  min-width: 15em;
+  max-width: 32em;
+  height: 28px;
+  margin-inline-start: 8px;
+}
+.feedian-tags-box {
+  position: absolute;
+  inset: 0 0 auto 0;
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+  padding: 2px 6px 2px 8px;
+  border: 1px solid var(--background-modifier-border);
+  border-radius: 14px;
+  background: var(--background-modifier-form-field);
+  color: var(--text-muted);
+  cursor: text;
+}
+.feedian-tags.is-missing .feedian-tags-box {
+  border-color: var(--text-warning);
+}
+.feedian-tags:focus-within .feedian-tags-box {
+  z-index: var(--layer-popover);
+  inset-inline-end: auto;
+  width: max(100%, min(36em, 80vw));
+  padding-block: 6px;
+  border-color: var(--interactive-accent);
+  background: var(--background-primary);
+  box-shadow: var(--shadow-s);
+}
+.feedian-tags-icon {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  height: 22px;
+  font-size: var(--font-ui-smaller);
+  font-variant-numeric: tabular-nums;
+}
+.feedian-tags-list {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: 4px;
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+}
+.feedian-tags:focus-within .feedian-tags-list {
+  flex-wrap: wrap;
+  max-height: calc(22px * 8 + 4px * 7);
+  overflow-y: auto;
+}
+.feedian-tag {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 2px;
+  max-width: 16em;
+  height: 22px;
+  padding-inline: 8px 2px;
+  border-radius: 999px;
+  background: var(--background-modifier-hover);
+  color: var(--text-normal);
+  font-size: var(--font-ui-smaller);
+}
+.feedian-tag-text {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.feedian-tag button.feedian-tag-remove {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  height: 16px;
+  padding: 0;
+  border-radius: 50%;
+  background: transparent;
+  box-shadow: none;
+  color: var(--text-faint);
+  cursor: pointer;
+}
+.feedian-tag button.feedian-tag-remove:hover {
+  background: var(--background-modifier-hover);
+  color: var(--text-normal);
+}
+.feedian-tag-remove svg {
+  width: 12px;
+  height: 12px;
+}
+/* 入力の場所は札の前。ふだんは例が読める幅、入力中は 1 行目を全部使う */
+.feedian-tags input.feedian-tags-input,
+.feedian-tags input.feedian-tags-input:focus {
+  flex: 0 0 auto;
+  width: min(100%, 20em);
+  min-width: 6em;
+  height: 22px;
+  padding: 0 4px;
+  border: none;
+  background: transparent;
+  box-shadow: none;
+  font-size: var(--font-ui-smaller);
+  text-overflow: ellipsis;
+}
+.feedian-tags input.feedian-tags-input::placeholder {
+  color: var(--text-faint);
+}
+.feedian-tags:focus-within input.feedian-tags-input {
+  flex: 1 0 100%;
+  width: auto;
 }
 
 /* 言語と国・地域の画面 */

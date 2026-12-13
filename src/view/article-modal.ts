@@ -13,6 +13,8 @@ export class ArticleModal extends Modal {
   onClosed: (() => void) | null = null;
   private component = new Component();
   private showTranslation = false;
+  /** 利用者が原文に切り替えたか（見出しも原題にする） */
+  private showOriginal = false;
   private renderToken = 0;
 
   constructor(
@@ -58,6 +60,7 @@ export class ArticleModal extends Modal {
   async show(path: string): Promise<void> {
     this.path = path;
     this.showTranslation = false;
+    this.showOriginal = false;
     const token = ++this.renderToken;
     const meta = this.plugin.store.get(path);
     if (!meta) return;
@@ -79,33 +82,41 @@ export class ArticleModal extends Modal {
       const img = hero.createEl("img", { attr: { src: meta.thumbnail, alt: "", referrerpolicy: "no-referrer" } });
       img.onerror = () => hero.remove();
     }
-    const shown = this.plugin.displayTitle(meta);
-    scroller.createEl("h1", { cls: "feedian-article-title", text: shown });
-    if (shown !== meta.title) scroller.createDiv({ cls: "feedian-article-subtitle", text: meta.title });
+    // 見出しは訳題に置き換える（原題は、重ねると出る）
+    scroller.createEl("h1", { cls: "feedian-article-title" });
+    this.renderTitle();
     const notice = scroller.createDiv("feedian-article-notice");
     const bodyEl = scroller.createDiv("feedian-article-body markdown-rendered");
     const footer = scroller.createDiv("feedian-article-footer");
     const src = footer.createEl("a", { text: `${t("popup.original")} ↗`, href: meta.url });
     src.setAttr("target", "_blank");
     src.setAttr("rel", "noopener");
-
-    await this.renderBody(bodyEl, path);
     scroller.focus({ preventScroll: true });
-    if (this.translateOnOpen || this.plugin.shouldAutoTranslate(path)) {
-      this.translateOnOpen = false;
-      await this.toggleTranslation(false);
-    }
+    void this.renderRelated(aside, path, token);
 
-    // 要約しかない記事は、ページから全文を取得する
+    // 他の言語の記事は、本文を訳文に置き換えて見せる。訳しているあいだ原文は出さない
+    const translate = this.translateOnOpen || this.plugin.shouldAutoTranslate(path);
+    this.translateOnOpen = false;
+    if (!translate) await this.renderBody(bodyEl, path);
+
+    // 要約しかない記事は、先にページから全文を取得する（訳すのは全文）
     if (meta.fulltext === "page" && meta.url) {
       notice.setText(t("popup.loadingFull"));
       const ok = await this.plugin.loadFullText(path);
       if (token !== this.renderToken) return;
       notice.setText(ok ? "" : t("popup.fullFailed"));
-      if (ok) await this.renderBody(bodyEl, path);
+      if (ok && !translate) await this.renderBody(bodyEl, path);
     }
 
-    void this.renderRelated(aside, path, token);
+    if (translate) {
+      const failed = notice.getText();
+      notice.setText(t("popup.translating"));
+      const ok = await this.toggleTranslation(false, token);
+      if (token !== this.renderToken) return;
+      notice.setText(failed);
+      // 訳せなかったときは原文を出す（理由は通知で伝える）
+      if (!ok) await this.renderBody(bodyEl, path);
+    }
   }
 
   private renderTop(): void {
@@ -170,20 +181,38 @@ export class ArticleModal extends Modal {
     }
   }
 
-  /** 訳文と原文を切り替える。byUser は利用者が自分で翻訳を求めたか（関心の記録に使う） */
-  private async toggleTranslation(byUser = true): Promise<void> {
+  /** 見出し：訳文を見ているあいだ（と訳す前）は訳題、原文に切り替えたら原題 */
+  private renderTitle(): void {
+    const meta = this.plugin.store.get(this.path);
+    const h1 = this.contentEl.querySelector<HTMLElement>(".feedian-article-title");
+    if (!meta || !h1) return;
+    const shown = this.showOriginal ? meta.title : this.plugin.displayTitle(meta);
+    h1.setText(shown);
+    if (shown !== meta.title) h1.setAttr("title", meta.title);
+    else h1.removeAttribute("title");
+  }
+
+  /**
+   * 訳文と原文を切り替える。byUser は利用者が自分で翻訳を求めたか（関心の記録に使う）。
+   * 訳文を表示できたかを返す。token は開き直したときに古い結果を描かないため。
+   */
+  private async toggleTranslation(byUser = true, token = this.renderToken): Promise<boolean> {
     const body = this.contentEl.querySelector<HTMLElement>(".feedian-article-body");
-    if (!body) return;
+    if (!body) return false;
     if (this.showTranslation) {
       this.showTranslation = false;
+      this.showOriginal = true;
     } else {
       if (byUser) this.plugin.rank.log(this.path, "translate");
       const ok = await this.plugin.ensureTranslation(this.path);
-      if (!ok) return;
+      if (!ok || token !== this.renderToken) return false;
       this.showTranslation = true;
+      this.showOriginal = false;
     }
     this.renderTop();
+    this.renderTitle();
     await this.renderBody(body, this.path);
+    return this.showTranslation;
   }
 
   // ---- 関連 ----
