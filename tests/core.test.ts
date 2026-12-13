@@ -35,10 +35,10 @@ describe("feeds", () => {
       <description>short &lt;b&gt;sum&lt;/b&gt;</description><content:encoded><![CDATA[<p>Long body</p><img src="/i.png">]]></content:encoded></item></channel></rss>`;
     const f = parseFeed(xml, "https://ex.com/feed");
     expect(f.title).toBe("T");
-    expect(f.items[0]!.html).toContain("Long body");
-    expect(f.items[0]!.summary).toBe("short sum");
-    expect(f.items[0]!.thumbnail).toBe("https://ex.com/i.png");
-    expect(f.items[0]!.published).toBe("2026-12-11T10:00:00.000Z");
+    expect(f.items[0]?.html).toContain("Long body");
+    expect(f.items[0]?.summary).toBe("short sum");
+    expect(f.items[0]?.thumbnail).toBe("https://ex.com/i.png");
+    expect(f.items[0]?.published).toBe("2026-12-11T10:00:00.000Z");
   });
   it("parses a YouTube Atom feed", () => {
     const xml = `<?xml version="1.0"?><feed xmlns="http://www.w3.org/2005/Atom" xmlns:yt="http://www.youtube.com/xml/schemas/2015" xmlns:media="http://search.yahoo.com/mrss/">
@@ -47,9 +47,9 @@ describe("feeds", () => {
       <published>2026-12-01T00:00:00+00:00</published><media:group><media:thumbnail url="https://i.ytimg.com/vi/abc/hqdefault.jpg"/><media:description>Line1
 Line2</media:description></media:group></entry></feed>`;
     const f = parseFeed(xml, "https://www.youtube.com/feeds/videos.xml?channel_id=UCx");
-    expect(f.items[0]!.videoId).toBe("abc");
-    expect(f.items[0]!.thumbnail).toContain("ytimg");
-    expect(f.items[0]!.summary).toBe("Line1 Line2");
+    expect(f.items[0]?.videoId).toBe("abc");
+    expect(f.items[0]?.thumbnail).toContain("ytimg");
+    expect(f.items[0]?.summary).toBe("Line1 Line2");
   });
   it("discovers feeds and converts YouTube URLs", () => {
     expect(discoverFeeds(`<html><head><link rel="alternate" type="application/rss+xml" href="/feed"></head></html>`, "https://ex.com/x")).toEqual(["https://ex.com/feed"]);
@@ -96,7 +96,7 @@ describe("related", () => {
     e.upsert({ id: "other", kind: "note", title: "Board games", text: "Rules of board games and dice", lang: "en" });
     e.upsert({ id: "other2", kind: "note", title: "Dice", text: "dice rules", links: ["other"], lang: "en" });
     const r = e.query("art");
-    expect(r.notes[0]!.id).toBe("sleeplog");
+    expect(r.notes[0]?.id).toBe("sleeplog");
     expect(r.notes.map((n) => n.id)).not.toContain("other");
   });
 });

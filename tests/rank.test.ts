@@ -149,7 +149,7 @@ describe("ranking", () => {
     const { ctx } = setup();
     const list = [art("a-sleep1", 2), art("a-sleep2", 2), art("a-sleep3", 2), art("a-car1", 2, "f2"), art("a-cook", 2, "f3"), art("a-car2", 1, "f2", true)];
     const order = orderArticles(list, scoreArticles(list, ctx), ctx, { ...DEFAULT_PARAMS, exploreEvery: 3 });
-    expect(order[0]!.startsWith("a-sleep")).toBe(true);
+    expect(order[0]?.startsWith("a-sleep")).toBe(true);
     // 3件目は関心の外側の枠
     expect(["a-car1", "a-cook"]).toContain(order[2]);
     // 既読は最後
