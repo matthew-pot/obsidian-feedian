@@ -1338,6 +1338,15 @@
   border-radius: var(--radius-s);
   padding-inline: var(--size-4-3);
 }
+/* 重要なコマンドの行：背景をやや目立たせる。色だけに頼らず、左の線（3px）でも見分けられるようにする。
+   グループ（soft）の薄い背景の上に重ねるので、行の背景はそれより濃くする */
+.setting-items > .setting-item.feedian-settings-key,
+.vertical-tab-content .setting-item.feedian-settings-key {
+  background-color: color-mix(in srgb, var(--interactive-accent) 10%, transparent);
+  border-inline-start: 3px solid color-mix(in srgb, var(--interactive-accent) 70%, transparent);
+  border-radius: var(--radius-s);
+  padding-inline: var(--size-4-3);
+}
 /* 記事の上限：色に加えて太字にする（色が見分けにくくても目に留まる） */
 .feedian-settings-text .setting-item-name {
   color: var(--text-accent);

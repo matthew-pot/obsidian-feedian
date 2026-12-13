@@ -81,7 +81,6 @@ export default class FeedianPlugin extends Plugin {
 
     this.registerView(VIEW_TYPE, (leaf) => new ReaderView(leaf, this));
     this.addRibbonIcon("rss", "Feedian", () => void this.activateView());
-    this.addSettingTab(new FeedianSettingTab(this.app, this));
 
     this.addCommand({ id: "open-reader", name: t("cmd.open"), callback: () => void this.activateView() });
     this.addCommand({ id: "refresh", name: t("cmd.refresh"), callback: () => void this.refreshAll(true) });
@@ -101,17 +100,34 @@ export default class FeedianPlugin extends Plugin {
       },
     });
     // 記事の操作（Feedly・Inoreader と同じキーを、リーダーの画面の中で受け付ける。ここではコマンドとしても出す）
-    const viewCmd = (id: string, name: string, fn: (v: ReaderView) => void) =>
+    // when：その場で使えるときだけコマンドパレットに出す
+    const viewCmd = (id: string, name: string, fn: (v: ReaderView) => void, when: (v: ReaderView) => boolean = () => true) =>
       this.addCommand({
         id,
         name,
         checkCallback: (checking) => {
           const v = this.app.workspace.getActiveViewOfType(ReaderView);
-          if (!v) return false;
+          if (!v || !when(v)) return false;
           if (!checking) fn(v);
           return true;
         },
       });
+    // 選択を動かす・列を操作する（リーダーの中のキーと同じ動き。ホットキーを割り当てられる）
+    viewCmd("select-next-article", t("cmd.selectNext"), (v) => v.moveRow(1));
+    viewCmd("select-previous-article", t("cmd.selectPrev"), (v) => v.moveRow(-1));
+    viewCmd("select-next-column", t("cmd.selectNextColumn"), (v) => v.moveSideways(1));
+    viewCmd("select-previous-column", t("cmd.selectPrevColumn"), (v) => v.moveSideways(-1));
+    viewCmd("select-first-article", t("cmd.selectFirst"), (v) => v.moveToEdge(false));
+    viewCmd("select-last-article", t("cmd.selectLast"), (v) => v.moveToEdge(true));
+    viewCmd("next-article", t("cmd.next"), (v) => v.openStep(1));
+    viewCmd("previous-article", t("cmd.prev"), (v) => v.openStep(-1));
+    viewCmd("slide-columns-forward", t("cmd.slideNext"), (v) => v.slide(1));
+    viewCmd("slide-columns-back", t("cmd.slidePrev"), (v) => v.slide(-1));
+    viewCmd("toggle-expand-column", t("cmd.toggleExpand"), (v) => v.toggleExpand());
+    viewCmd("remove-column", t("cmd.removeColumn"), (v) => v.removeSelectedColumn(), (v) => !v.isFeedOnly());
+    viewCmd("clear-feed-filter", t("view.feedBarClear"), (v) => v.showFeed(null), (v) => v.isFeedOnly());
+    viewCmd("open-column-note", t("cmd.openColumnNote"), (v) => v.openSelectedColumnNote(), (v) => v.hasSelectedColumnNote());
+    viewCmd("focus-tags", t("cmd.focusTags"), (v) => v.focusTags());
     viewCmd("open-article", t("cmd.openArticle"), (v) => v.openSelected());
     this.addCommand({ id: "toggle-sort-order", name: t("cmd.toggleSort"), callback: () => void this.setSortOrder(this.settings.sortOrder === "personal" ? "time" : "personal") });
     this.addCommand({ id: "toggle-card-style", name: t("cmd.toggleCardStyle"), callback: () => void this.toggleCardStyle() });
@@ -125,10 +141,11 @@ export default class FeedianPlugin extends Plugin {
     this.addCommand({ id: "export-subscriptions-opml", name: t("io.cmdOpml"), callback: () => void this.exportSubscriptions("opml") });
     this.addCommand({ id: "import-subscriptions", name: t("io.cmdImport"), callback: () => this.pickImportFile() });
     viewCmd("rate-bad", t("cmd.bad"), (v) => void this.rate(this.currentArticle(v), "bad"));
-    viewCmd("translate-article", t("cmd.translate"), (v) => {
-      const a = this.currentArticle(v);
-      if (a) void this.ensureTranslation(a.path);
-    });
+    // T と同じ：記事を開いていれば訳文と原文を切り替え、開いていなければ訳して開く
+    viewCmd("translate-article", t("cmd.translate"), (v) => (v.articleModal ? v.articleModal.toggleTranslationNow() : v.openSelected(true)));
+
+    // 設定の画面は、コマンドを登録した後に足す（Obsidian 1.13 以降は addSettingTab の時点で行の定義を読み、コマンドの一覧もそこに入る）
+    this.addSettingTab(new FeedianSettingTab(this.app, this));
 
     // 記事のノートの索引と、関連度の索引を最新に保つ
     this.registerEvent(
@@ -968,6 +985,41 @@ export default class FeedianPlugin extends Plugin {
     if (!setting) return;
     setting.open();
     setting.openTabById(this.manifest.id);
+  }
+
+  /** コマンドのいまのホットキー（無ければ ""）。id は "feedian:" を除いたもの */
+  hotkeyOf(id: string): string {
+    const hm = (this.app as unknown as { hotkeyManager?: { printHotkeyForCommand?: (id: string) => string } }).hotkeyManager;
+    return hm?.printHotkeyForCommand?.(`${this.manifest.id}:${id}`) ?? "";
+  }
+
+  /** Feedian のコマンド（id は "feedian:" を除いたもの）と、いまのホットキー（無ければ ""） */
+  commandList(): { id: string; name: string; hotkey: string }[] {
+    // app.commands と app.hotkeyManager は公開の型にない（無ければ空の一覧）
+    const app = this.app as unknown as { commands?: { commands: Record<string, { id: string; name: string }> } };
+    const prefix = this.manifest.id + ":";
+    return Object.values(app.commands?.commands ?? {})
+      .filter((c) => c.id.startsWith(prefix))
+      .map((c) => ({
+        id: c.id.slice(prefix.length),
+        name: c.name.replace(/^Feedian: /, ""),
+        hotkey: this.hotkeyOf(c.id.slice(prefix.length)),
+      }));
+  }
+
+  /** Obsidian の「ホットキー」を、Feedian のコマンドだけ（query があればその名前）に絞って開く */
+  openHotkeys(query = "Feedian"): void {
+    // app.setting とホットキーの画面の検索欄は公開の型にない（無ければ、ホットキーの画面を開くだけにする）
+    type HotkeysTab = { searchComponent?: { setValue: (v: string) => void; inputEl?: HTMLInputElement }; updateHotkeyVisibility?: () => void };
+    const setting = (this.app as unknown as { setting?: { open: () => void; openTabById: (id: string) => HotkeysTab | undefined; activeTab?: HotkeysTab } }).setting;
+    if (!setting) return;
+    setting.open();
+    const tab = setting.openTabById("hotkeys") ?? setting.activeTab;
+    const search = tab?.searchComponent;
+    if (!search) return;
+    search.setValue(query);
+    if (tab.updateHotkeyVisibility) tab.updateHotkeyVisibility();
+    else search.inputEl?.dispatchEvent(new Event("input"));
   }
 
   /** 言語と国・地域の画面を開く */

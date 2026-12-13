@@ -551,15 +551,7 @@ export class ReaderView extends ItemView {
     const remove = col.feed ? null : tools.createEl("button", { cls: "clickable-icon feedian-column-remove", attr: { "aria-label": t("view.removeColumn") } });
     if (remove && hidden) remove.tabIndex = -1;
     if (remove) setIcon(remove, "x");
-    remove?.addEventListener("click", () => {
-      const done = () => {
-        if (isEx) this.collapse();
-      };
-      if (col.custom) {
-        done();
-        void this.plugin.removeColumn(col.key);
-      } else this.plugin.confirmRemoveFeedColumn(col.key, col.label, done);
-    });
+    remove?.addEventListener("click", () => this.removeColumnOf(col));
     if (!col.feed) this.makeDraggable(sec, h, col.key);
     const list = sec.createDiv("feedian-column-list");
     list.addEventListener("scroll", () => this.hideTip(), { passive: true });
@@ -1068,6 +1060,91 @@ export class ReaderView extends ItemView {
     img.src = known ?? `https://${host}/favicon.ico`;
   }
 
+  /** 列を消す（フィードの列は確かめてから）。拡大していたら元に戻す */
+  private removeColumnOf(col: Column): void {
+    const done = () => {
+      if (this.expanded === col.key) this.collapse();
+    };
+    if (col.custom) {
+      done();
+      void this.plugin.removeColumn(col.key);
+    } else this.plugin.confirmRemoveFeedColumn(col.key, col.label, done);
+  }
+
+  // ---- コマンドとキーの両方から使う操作 ----
+
+  /** 選択を上下に動かす（拡大表示ではグリッドの1行ぶん） */
+  moveRow(d: 1 | -1): void {
+    this.sel.i += d * (this.expanded !== null ? this.gridColumns() : 1);
+    this.clampSel();
+    this.focusSelected();
+  }
+
+  /** 選択を左右に動かす（拡大表示ではグリッドの中で1つ） */
+  moveSideways(d: 1 | -1): void {
+    if (this.expanded !== null) {
+      this.sel.i += d;
+      this.clampSel();
+      this.focusSelected();
+      return;
+    }
+    this.sel = { c: this.sel.c + d, i: this.sel.i };
+    this.clampSel();
+    this.follow();
+  }
+
+  /** 列の最初・最後の記事を選ぶ */
+  moveToEdge(last: boolean): void {
+    this.sel.i = last ? (this.columns[this.sel.c]?.items.length ?? 1) - 1 : 0;
+    this.focusSelected();
+  }
+
+  /** 次・前の記事を開く（記事を開いているときはその記事から、そうでなければ選択から） */
+  openStep(d: 1 | -1): void {
+    if (this.modal) return this.modal.go(d);
+    const a = this.selected();
+    if (a && this.step(a.path, d)) {
+      this.follow();
+      this.openSelected();
+    }
+  }
+
+  /** 選択した列を拡大する。拡大中なら元に戻す */
+  toggleExpand(): void {
+    if (this.expanded !== null) return this.collapse();
+    const col = this.columns[this.sel.c];
+    if (col && !col.feed) this.expand(col.key);
+  }
+
+  /** タグの欄に移る */
+  focusTags(): void {
+    this.contentEl.querySelector<HTMLInputElement>(".feedian-tags-input")?.focus();
+  }
+
+  /** 選択した列を消す。フィードだけを見ているときは、絞り込みを解く */
+  removeSelectedColumn(): void {
+    const col = this.columns[this.sel.c];
+    if (!col) return;
+    if (col.feed) this.showFeed(null);
+    else this.removeColumnOf(col);
+  }
+
+  /** 選択した列がノートの列か */
+  hasSelectedColumnNote(): boolean {
+    return !!this.columns[this.sel.c]?.note;
+  }
+
+  /** 選択した列がノートの列なら、そのノートを開く */
+  openSelectedColumnNote(): void {
+    const note = this.columns[this.sel.c]?.note;
+    if (note) void this.app.workspace.openLinkText(note, "", "tab");
+  }
+
+  /** フィードだけを見ているか */
+  isFeedOnly(): boolean {
+    return this.feedOnly !== null;
+  }
+
   /** その分野の列だけを、画面いっぱいのグリッドで表示する */
   expand(key: string): void {
     const c = this.columns.findIndex((col) => col.key === key);
@@ -1119,7 +1196,8 @@ export class ReaderView extends ItemView {
     else this.focusSelected();
   }
 
-  private slide(d: number): void {
+  /** 列を1つ横にずらす（拡大表示中は隣の分野を拡大する） */
+  slide(d: number): void {
     if (this.expanded !== null) {
       // 拡大表示中は、隣の分野の拡大に切り替える
       const c = this.columns.findIndex((col) => col.key === this.expanded) + d;
@@ -1185,57 +1263,26 @@ export class ReaderView extends ItemView {
     if (target && (target.tagName === "INPUT" || target.tagName === "TEXTAREA" || target.isContentEditable)) return;
     if (e.metaKey || e.ctrlKey || e.altKey) return;
     const key = e.key;
-    const col = this.columns[this.sel.c];
     let handled = true;
-    const ex = this.expanded !== null;
-    const row = ex && (key === "ArrowDown" || key === "ArrowUp" || key === "n" || key === "p") ? this.gridColumns() : 1;
-    if (key === "Escape" && ex) this.collapse();
-    else if (ex && !e.shiftKey && (key === "ArrowRight" || key === "ArrowLeft")) {
-      this.sel.i += key === "ArrowRight" ? 1 : -1;
-      this.clampSel();
-      this.focusSelected();
-    } else if (key === "[" || (e.shiftKey && key === "ArrowLeft")) this.slide(-1);
+    if (key === "Escape" && this.expanded !== null) this.collapse();
+    else if (key === "[" || (e.shiftKey && key === "ArrowLeft")) this.slide(-1);
     else if (key === "]" || (e.shiftKey && key === "ArrowRight")) this.slide(1);
-    else if (key === "ArrowDown" || key === "n") {
-      this.sel.i += row;
-      this.clampSel();
-      this.focusSelected();
-    } else if (key === "ArrowUp" || key === "p") {
-      this.sel.i -= row;
-      this.clampSel();
-      this.focusSelected();
-    } else if (key === "ArrowRight") {
-      this.sel = { c: this.sel.c + 1, i: this.sel.i };
-      this.clampSel();
-      this.follow();
-    } else if (key === "ArrowLeft") {
-      this.sel = { c: this.sel.c - 1, i: this.sel.i };
-      this.clampSel();
-      this.follow();
-    } else if (key === "Home") {
-      this.sel.i = 0;
-      this.focusSelected();
-    } else if (key === "End") {
-      this.sel.i = (col?.items.length ?? 1) - 1;
-      this.focusSelected();
-    } else if (key === "Enter" || key === "o" || key === "O") this.openSelected();
-    else if (key === "j" || key === "k") {
-      const a = this.selected();
-      if (a) {
-        const p = this.step(a.path, key === "j" ? 1 : -1);
-        if (p) {
-          this.follow();
-          this.openSelected();
-        }
-      }
-    } else if (key === "v" || key === "V") this.plugin.openOriginal(this.selected());
+    else if (key === "ArrowDown" || key === "n") this.moveRow(1);
+    else if (key === "ArrowUp" || key === "p") this.moveRow(-1);
+    else if (key === "ArrowRight") this.moveSideways(1);
+    else if (key === "ArrowLeft") this.moveSideways(-1);
+    else if (key === "Home") this.moveToEdge(false);
+    else if (key === "End") this.moveToEdge(true);
+    else if (key === "Enter" || key === "o" || key === "O") this.openSelected();
+    else if (key === "j" || key === "k") this.openStep(key === "j" ? 1 : -1);
+    else if (key === "v" || key === "V") this.plugin.openOriginal(this.selected());
     else if (key === "s" || key === "S") void this.plugin.toggleSaved(this.selected());
     else if (key === "m" || key === "M") void this.plugin.toggleRead(this.selected());
     else if (key === "+" || key === "=") void this.plugin.rate(this.selected(), "good");
     else if (key === "-") void this.plugin.rate(this.selected(), "bad");
     else if (key === "r") void this.plugin.refreshAll(true);
     else if (key === "t" || key === "T") this.openSelected(true);
-    else if (key === "/") this.contentEl.querySelector<HTMLInputElement>(".feedian-tags-input")?.focus();
+    else if (key === "/") this.focusTags();
     else handled = false;
     if (handled) {
       e.preventDefault();

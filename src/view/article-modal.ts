@@ -33,8 +33,8 @@ export class ArticleModal extends Modal {
       return false;
     };
     s.register([], "o", close);
-    s.register([], "j", () => (this.step(1), false));
-    s.register([], "k", () => (this.step(-1), false));
+    s.register([], "j", () => (this.go(1), false));
+    s.register([], "k", () => (this.go(-1), false));
     s.register([], "v", () => (this.plugin.openOriginal(this.plugin.store.get(this.path)), false));
     s.register([], "s", () => (void this.plugin.toggleSaved(this.plugin.store.get(this.path)).then(() => this.renderTop()), false));
     s.register([], "m", () => (void this.plugin.toggleRead(this.plugin.store.get(this.path)), false));
@@ -44,6 +44,11 @@ export class ArticleModal extends Modal {
     s.register([], "=", rate("good"));
     s.register([], "-", rate("bad"));
     s.register([], "t", () => (void this.toggleTranslation(), false));
+  }
+
+  /** 訳文と原文を切り替える（コマンドからも使う） */
+  toggleTranslationNow(): void {
+    void this.toggleTranslation();
   }
 
   onOpen(): void {
@@ -58,7 +63,8 @@ export class ArticleModal extends Modal {
     this.onClosed?.();
   }
 
-  private step(d: number): void {
+  /** 次・前の記事に切り替える（J・K とコマンド） */
+  go(d: number): void {
     const next = this.view.step(this.path, d);
     if (next) void this.show(next);
   }

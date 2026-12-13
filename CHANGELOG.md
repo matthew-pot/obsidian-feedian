@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.17.0 — 2026-12-14
+
+- **Every action is now a command,** so you can run it from the command palette or give it a hotkey of your own. New commands cover what was only on single keys or buttons in the reader: select the next or previous article, the article in the next or previous column, the first or last article in a column; move the columns forward or back; expand the selected column or go back; remove the selected column; go back to all columns from a single feed; open the note of a note column; and go to the interest tags. **Next article** and **Previous article** (J/K) are commands too. The single keys in the reader work as before.
+- **Translate article or show original** now does what <kbd>T</kbd> does: with an article open it switches between the translation and the original, and otherwise it opens the selected article translated.
+- New section in Settings, **Commands and hotkeys,** with a slightly tinted background: it lists the single keys and has a **Set hotkeys** button that opens Obsidian's Hotkeys filtered to Feedian. Below it, every Feedian command is listed with its current hotkey and a button that opens Hotkeys for just that command. The most-used commands (open reader, refresh, add feed, open article, next and previous article, save, read, translate, view original) come first, with a slightly stronger background and a thick line on their leading edge, so they stand out without relying on color alone.
+
 ## 0.16.0 — 2026-12-14
 
 - **Export and import subscriptions** is now its own section in Settings, just above **Subscriptions**, instead of the first row inside it.
