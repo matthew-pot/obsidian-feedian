@@ -1,3 +1,4 @@
+import type { Interaction } from "./rank/rank";
 import type { LanguageWeight } from "./catalog/catalog";
 
 export interface Subscription {
@@ -29,6 +30,8 @@ export interface FeedianSettings {
   visibleColumns: number;
   /** カードの見た目。large：サムネイルが大きいカード、compact：小さなサムネイルとタイトルだけの細長いカード */
   cardStyle: "large" | "compact";
+  /** 列の中の並べ方。time：届いた順（新しい順）、personal：関心に合う順 */
+  sortOrder: "time" | "personal";
   /** 列の並び順（group の配列） */
   columnOrder: string[];
   subscriptions: Subscription[];
@@ -56,6 +59,10 @@ export interface FeedianData {
   seen: Record<string, number>;
   /** 取得した新しいカタログ（自動更新を有効にしたときだけ） */
   remoteCatalog?: unknown;
+  /** 記事への行動の記録（パーソナライズ順に使う） */
+  interactions?: Interaction[];
+  /** 記事を目にしたが開かなかった回数 */
+  impressions?: Record<string, number>;
 }
 
 /** 記事のノートの frontmatter から読む情報 */

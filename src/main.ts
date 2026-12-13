@@ -1,4 +1,4 @@
-import { Notice, Plugin, TFile, getLanguage, requestUrl } from "obsidian";
+import { Notice, Plugin, TFile, debounce, getLanguage, requestUrl } from "obsidian";
 import bundledCatalog from "../catalog/feeds.json";
 import type { ArticleMeta, FeedianData, FeedianSettings, Subscription } from "./types";
 import { defaultSettings, FeedianSettingTab } from "./settings";
@@ -8,6 +8,7 @@ import { parseFeed, discoverFeeds, youtubeFeedUrl, htmlToText, type ParsedFeed }
 import { suggestFeeds, type Catalog, type CatalogFeed, type Suggestion } from "./catalog/catalog";
 import { topField, CONTENT_LANGS } from "./catalog/vocab";
 import { RelatedService } from "./related/service";
+import { RankService } from "./rank/service";
 import { ReaderView, VIEW_TYPE } from "./view/reader-view";
 import { AddFeedModal, SuggestModal } from "./view/modals";
 import { extractFullText } from "./fulltext";
@@ -40,6 +41,7 @@ export default class FeedianPlugin extends Plugin {
   uiContentLang = "en";
   store!: ArticleStore;
   related!: RelatedService;
+  rank!: RankService;
   private refreshing = false;
   private lastCatalogCheck = 0;
 
@@ -52,6 +54,7 @@ export default class FeedianPlugin extends Plugin {
 
     this.store = new ArticleStore(this.app, () => this.settings.folder);
     this.related = new RelatedService(this.app, (p) => this.store.inFolder(p));
+    this.rank = new RankService(this);
 
     this.registerView(VIEW_TYPE, (leaf) => new ReaderView(leaf, this));
     this.addRibbonIcon("rss", "Feedian", () => void this.activateView());
@@ -74,6 +77,7 @@ export default class FeedianPlugin extends Plugin {
         },
       });
     viewCmd("open-article", t("cmd.openArticle"), (v) => v.openSelected());
+    this.addCommand({ id: "toggle-sort-order", name: t("cmd.toggleSort"), callback: () => void this.setSortOrder(this.settings.sortOrder === "personal" ? "time" : "personal") });
     this.addCommand({ id: "toggle-card-style", name: t("cmd.toggleCardStyle"), callback: () => void this.toggleCardStyle() });
     viewCmd("close-article", t("cmd.closeArticle"), (v) => v.articleModal?.close());
     viewCmd("view-original", t("cmd.viewOriginal"), (v) => this.openOriginal(this.currentArticle(v)));
@@ -107,6 +111,7 @@ export default class FeedianPlugin extends Plugin {
 
     this.app.workspace.onLayoutReady(() => {
       this.store.rebuild();
+      this.scheduleRank();
       window.setTimeout(() => void this.startup(), 3000);
       this.registerInterval(window.setInterval(() => void this.refreshAll(false), 60_000));
     });
@@ -165,6 +170,17 @@ export default class FeedianPlugin extends Plugin {
     (leaf.view as ReaderView).contentEl.focus();
   }
 
+  /** 新しい記事が届いたあとなど：ノートへの書き込みが索引に届くのを少し待ってから並べ直す */
+  scheduleRank = debounce(() => void this.rank.recompute(), 2500, true);
+
+  /** 届いた順とパーソナライズ順を切り替える */
+  async setSortOrder(order: "time" | "personal"): Promise<void> {
+    this.settings.sortOrder = order;
+    await this.saveAll();
+    this.rerender();
+    if (order === "personal") void this.rank.recompute();
+  }
+
   /** 大きいカードと細長いカードを切り替える */
   async toggleCardStyle(): Promise<void> {
     this.settings.cardStyle = this.settings.cardStyle === "compact" ? "large" : "compact";
@@ -200,11 +216,14 @@ export default class FeedianPlugin extends Plugin {
   }
 
   openOriginal(a: ArticleMeta | undefined): void {
-    if (a?.url) window.open(a.url);
+    if (!a?.url) return;
+    this.rank.log(a.path, "original");
+    window.open(a.url);
   }
 
   async toggleSaved(a: ArticleMeta | undefined): Promise<void> {
     if (!a) return;
+    this.rank.log(a.path, a.saved ? "unsave" : "save");
     await this.store.setFlag(a.path, "saved", !a.saved);
     new Notice(this.i18n.t(a.saved ? "notice.savedOn" : "notice.savedOff"), 1500);
   }
@@ -379,6 +398,7 @@ export default class FeedianPlugin extends Plugin {
       this.refreshing = false;
     }
     if (manual || total > 0) new Notice(this.i18n.t("notice.refreshed", { count: total }), 2500);
+    if (manual || total > 0) this.scheduleRank();
   }
 
   private trimSeen(): void {

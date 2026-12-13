@@ -26,6 +26,7 @@ export function defaultSettings(contentLang: string): FeedianSettings {
     refreshMinutes: 60,
     visibleColumns: 5,
     cardStyle: "large",
+    sortOrder: "personal",
     columnOrder: [],
     subscriptions: [],
     interestTags: [],
@@ -91,7 +92,10 @@ export class FeedianSettingTab extends PluginSettingTab {
     const { t } = this.plugin.i18n;
     const s = this.plugin.settings;
     const save = () => void this.plugin.saveAll();
-    const tagsChanged = debounce(() => void this.plugin.autoRegister(true), 1500, true);
+    const tagsChanged = debounce(() => {
+      void this.plugin.autoRegister(true);
+      this.plugin.scheduleRank();
+    }, 1500, true);
     const num = (get: () => number, set: (n: number) => void, min: number) => (setting: Setting) =>
       setting.addText((tx) => {
         tx.inputEl.type = "number";
@@ -146,6 +150,19 @@ export class FeedianSettingTab extends PluginSettingTab {
               save();
               this.plugin.rerender();
             }),
+        ),
+    });
+
+    reading.rows.push({
+      name: t("settings.sortOrder"),
+      desc: t("settings.sortOrderDesc"),
+      build: (st) =>
+        st.addDropdown((d) =>
+          d
+            .addOption("personal", t("settings.sortPersonal"))
+            .addOption("time", t("settings.sortTime"))
+            .setValue(s.sortOrder)
+            .onChange((v) => void this.plugin.setSortOrder(v === "time" ? "time" : "personal")),
         ),
     });
 

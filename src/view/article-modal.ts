@@ -42,6 +42,7 @@ export class ArticleModal extends Modal {
   }
 
   onClose(): void {
+    this.plugin.rank.closing();
     this.component.unload();
     this.contentEl.empty();
     this.onClosed?.();
@@ -60,6 +61,7 @@ export class ArticleModal extends Modal {
     const meta = this.plugin.store.get(path);
     if (!meta) return;
     if (!meta.read) void this.plugin.store.setFlag(path, "read", true);
+    this.plugin.rank.opening(path);
 
     const { t } = this.plugin.i18n;
     this.contentEl.empty();
@@ -150,6 +152,7 @@ export class ArticleModal extends Modal {
     if (this.showTranslation) {
       this.showTranslation = false;
     } else {
+      this.plugin.rank.log(this.path, "translate");
       const ok = await this.plugin.ensureTranslation(this.path);
       if (!ok) return;
       this.showTranslation = true;

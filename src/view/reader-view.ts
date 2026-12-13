@@ -44,6 +44,9 @@ export class ReaderView extends ItemView {
   private tipEl: HTMLElement | null = null;
   private tipTimer = 0;
   private tipWin: Window = window;
+  /** カードが一定時間見えていたかを調べる（開かなかった記事の「慣れ」に使う） */
+  private seenObserver: IntersectionObserver | null = null;
+  private seenTimers = new Map<Element, number>();
 
   constructor(
     leaf: WorkspaceLeaf,
@@ -67,6 +70,7 @@ export class ReaderView extends ItemView {
     this.contentEl.setAttr("tabindex", "0");
     this.registerDomEvent(this.contentEl, "keydown", (e) => this.onKey(e));
     this.registerEvent(this.plugin.store.on("changed", this.scheduleRender));
+    this.registerEvent(this.plugin.rank.on("ranked", () => this.onRanked()));
     this.resizeObserver = new ResizeObserver(() => {
       const w = this.contentEl.clientWidth;
       if (Math.abs(w - this.width) > 4) {
@@ -81,6 +85,7 @@ export class ReaderView extends ItemView {
 
   async onClose(): Promise<void> {
     this.hideTip();
+    this.stopSeen();
     this.resizeObserver?.disconnect();
     this.modal?.close();
   }
@@ -113,8 +118,25 @@ export class ReaderView extends ItemView {
     return keys.map((k) => ({
       key: k,
       label: !k ? t("view.otherGroup") : CONCEPTS.has(k) ? conceptLabel(k, this.plugin.uiContentLang) : k,
-      items: groups.get(k)!.sort((a, b) => b.published - a.published).slice(0, PER_COLUMN),
+      items: this.sortItems(groups.get(k)!).slice(0, PER_COLUMN),
     }));
+  }
+
+  /** 新着順か、おすすめ順（計算がまだのものは新着順で後ろに） */
+  private sortItems(items: ArticleMeta[]): ArticleMeta[] {
+    const byTime = (a: ArticleMeta, b: ArticleMeta) => b.published - a.published;
+    if (this.plugin.settings.sortOrder !== "personal" || !this.plugin.rank.hasRanks) return items.sort(byTime);
+    // 計算のあとに届いた記事（順位なし）は、新しい順で先頭に置く
+    const r = (a: ArticleMeta) => this.plugin.rank.rankOf(a.path) ?? -1;
+    return items.sort((a, b) => r(a) - r(b) || byTime(a, b));
+  }
+
+  /** 並べ直した直後は、選択を列の先頭に戻す（読んでいる途中なら動かさない） */
+  private onRanked(): void {
+    if (this.plugin.settings.sortOrder !== "personal") return;
+    if (!this.modal) this.sel = { c: this.sel.c, i: 0 };
+    this.render();
+    if (!this.modal) this.contentEl.querySelectorAll(".feedian-column-list").forEach((l) => l.scrollTo({ top: 0 }));
   }
 
   private visible(): number {
@@ -149,6 +171,7 @@ export class ReaderView extends ItemView {
     const root = this.contentEl;
     const hadFocus = root.contains(activeDocument.activeElement);
     this.hideTip();
+    this.stopSeen();
     root.empty();
     const compact = this.plugin.settings.cardStyle === "compact";
     root.toggleClass("feedian-compact", compact);
@@ -158,6 +181,14 @@ export class ReaderView extends ItemView {
     left.createSpan({ cls: "feedian-brand", text: "Feedian" });
     const unread = this.plugin.store.all().filter((a) => !a.read).length;
     left.createSpan({ cls: "feedian-status", text: t("view.status", { columns: this.columns.length, unread }) });
+    const personal = this.plugin.settings.sortOrder === "personal";
+    const sortBtn = left.createEl("button", {
+      cls: "feedian-sort",
+      text: personal ? t("view.sortPersonal") : t("view.sortTime"),
+      attr: { "aria-label": personal ? t("view.toSortTime") : t("view.toSortPersonal") },
+    });
+    setIcon(sortBtn.createSpan({ cls: "feedian-sort-icon", prepend: true }), personal ? "sparkles" : "clock");
+    sortBtn.onclick = () => void this.plugin.setSortOrder(personal ? "time" : "personal");
     const right = head.createDiv("feedian-head-right");
     if (ex < 0 && this.columns.length > v) {
       right.createSpan({ cls: "feedian-status", text: t("view.range", { from: this.off + 1, to: this.off + v, total: this.columns.length }) });
@@ -242,6 +273,45 @@ export class ReaderView extends ItemView {
     } else if (this.columns.length > v) hint(["[", "]"], t("view.hint.slide"));
 
     if (hadFocus || !this.modal) this.focusSelected(hadFocus);
+    this.watchSeen();
+  }
+
+  /** 画面に 1.5 秒以上、6 割以上見えたカードを「目にした」と数える */
+  private watchSeen(): void {
+    const win = this.contentEl.win;
+    // 別ウィンドウに移したときも、そのウィンドウの画面で判定する
+    const IO = (win as unknown as typeof globalThis).IntersectionObserver ?? IntersectionObserver;
+    this.seenObserver = new IO(
+      (entries: IntersectionObserverEntry[]) => {
+        for (const e of entries) {
+          const el = e.target as HTMLElement;
+          if (e.isIntersecting) {
+            if (this.seenTimers.has(el)) continue;
+            this.seenTimers.set(
+              el,
+              win.setTimeout(() => {
+                this.seenTimers.delete(el);
+                const a = this.columns[Number(el.dataset.col)]?.items[Number(el.dataset.idx)];
+                if (a && !this.modal) this.plugin.rank.impression(a.path);
+              }, 1500),
+            );
+          } else {
+            const id = this.seenTimers.get(el);
+            if (id !== undefined) win.clearTimeout(id);
+            this.seenTimers.delete(el);
+          }
+        }
+      },
+      { threshold: 0.6 },
+    );
+    this.contentEl.querySelectorAll(".feedian-card").forEach((c) => this.seenObserver!.observe(c));
+  }
+
+  private stopSeen(): void {
+    this.seenObserver?.disconnect();
+    this.seenObserver = null;
+    for (const id of this.seenTimers.values()) this.contentEl.win.clearTimeout(id);
+    this.seenTimers.clear();
   }
 
   private renderColumn(col: Column, c: number, v: number): void {

@@ -633,3 +633,28 @@
 .feedian-tip.is-shown {
   visibility: visible;
 }
+
+/* 並べ方の切り替え（見出しの左） */
+.feedian-sort {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  height: auto;
+  padding: 2px 8px;
+  margin-inline-start: 8px;
+  border-radius: 999px;
+  font-size: var(--font-ui-smaller);
+  color: var(--text-muted);
+  background: var(--background-secondary);
+  box-shadow: none;
+}
+.feedian-sort:hover {
+  color: var(--text-normal);
+}
+.feedian-sort-icon {
+  display: inline-flex;
+}
+.feedian-sort-icon svg {
+  width: 13px;
+  height: 13px;
+}

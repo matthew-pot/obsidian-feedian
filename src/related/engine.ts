@@ -128,6 +128,44 @@ export class RelatedEngine {
     return g;
   }
 
+  /** ネットワークのノード名。語・概念・タグのうち、ネットワークにあるもの */
+  termNodes(term: string, concept: string | null): string[] {
+    const g = this.build();
+    const n = normalizeTerm(term);
+    const out: string[] = [];
+    if (concept && g.adj.has(`k:${concept}`)) out.push(`k:${concept}`);
+    if (n && g.adj.has(`g:${n}`)) out.push(`g:${n}`);
+    if (n && g.adj.has(`t:${n}`)) out.push(`t:${n}`);
+    return out;
+  }
+
+  /** 文書の特徴（つながっている語・概念・タグ）。並べ替えで似た記事が続かないようにするのに使う */
+  features(id: string): Set<string> {
+    const g = this.build();
+    const out = new Set<string>();
+    for (const v of g.neighbors(`d:${id}`).keys()) if (!v.startsWith("d:")) out.add(v);
+    return out;
+  }
+
+  /**
+   * 複数の出発点（ノード名と重み）からのランダムウォークで、各記事に届く確率を求める。
+   * 関心の「活性化の拡散」にあたる。ありふれた語ほど通りにくい（1/次数）。
+   */
+  spread(seeds: Map<string, number>): Map<string, number> {
+    const g = this.build();
+    const usable = new Map([...seeds].filter(([k, w]) => w > 0 && g.adj.has(k)));
+    if (!usable.size) return new Map();
+    const stepWeight = (v: string) => (v.startsWith("d:") ? 1 : 1 / Math.max(1, g.degree(v)));
+    const pr = personalizedPageRank(g, usable, { alpha: 0.25, iterations: 30, stepWeight });
+    const out = new Map<string, number>();
+    for (const [u, s] of pr) {
+      if (!u.startsWith("d:")) continue;
+      const id = u.slice(2);
+      if (this.docs.get(id)?.input.kind === "article") out.set(id, s);
+    }
+    return out;
+  }
+
   query(sourceId: string, limits = { notes: 3, articles: 3 }): RelatedResult {
     const empty: RelatedResult = { notes: [], articles: [], bridge: null };
     const src = this.docs.get(sourceId);
