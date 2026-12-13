@@ -179,3 +179,81 @@ function isUnder(id: string, ancestor: string): boolean {
   }
   return false;
 }
+
+export interface SearchHit {
+  feed: CatalogFeed;
+  score: number;
+  /** 合った話題（話題で見つかったとき） */
+  concept: string;
+}
+
+export interface SearchOptions {
+  languages: LanguageWeight[];
+  regions?: string[];
+  limit?: number;
+}
+
+function hostOf(url: string | undefined): string {
+  if (!url) return "";
+  try {
+    return new URL(url).hostname.replace(/^www\./, "");
+  } catch {
+    return "";
+  }
+}
+
+/**
+ * カタログを言葉で探す。話題（どの言語の名前・別名でも）・フィード名・ドメインに合うものを、
+ * 読む言語と国のものを上にして返す。読まない言語のフィードも、下の方に出す。
+ */
+export function searchCatalog(catalog: Catalog, query: string, opts: SearchOptions): SearchHit[] {
+  const q = normalizeTerm(query);
+  if (!q) return [];
+  // 話題：表記がそのまま合えば 1、一部が合えば少し下げる（短すぎる語の部分一致は拾わない）
+  const conceptScore = new Map<string, number>();
+  const note = (id: string, s: number) => conceptScore.set(id, Math.max(conceptScore.get(id) ?? 0, s));
+  for (const [term, id] of TERM_INDEX) {
+    if (term === q) note(id, 1);
+    else if (q.length >= 2 && term.startsWith(q)) note(id, 0.8);
+    else if (q.length >= 3 && term.includes(q)) note(id, 0.6);
+    else if (term.length >= 3 && q.includes(term)) note(id, 0.5);
+  }
+  // 名前がそのまま合う話題があれば、一部だけ合う話題（machine learning の learning など）は外す
+  const best = Math.max(0, ...conceptScore.values());
+  for (const [id, s] of conceptScore) if (s < best * 0.75) conceptScore.delete(id);
+  const weights = new Map(opts.languages.filter((l) => l.weight > 0).map((l) => [l.lang, l.weight]));
+  const maxWeight = Math.max(1, ...weights.values());
+  const hits: SearchHit[] = [];
+  for (const feed of catalog.feeds) {
+    if (feed.status === "stopped") continue;
+    const title = normalizeTerm(feed.title);
+    const host = hostOf(feed.siteUrl) || hostOf(feed.url);
+    let text = 0;
+    if (title === q) text = 1.2;
+    else if (title.startsWith(q)) text = 1;
+    else if (title.includes(q)) text = 0.85;
+    else if (q.length >= 3 && normalizeTerm(host).includes(q)) text = 0.8;
+    // 話題：フィードの話題か、その上位の話題が合えば（上位なら少し下げる）
+    let topic = 0;
+    let concept = "";
+    for (const t of feed.tags) {
+      for (const [id, s] of conceptScore) {
+        const v = t === id ? s : isUnder(t, id) ? s * 0.8 : 0;
+        if (v > topic) {
+          topic = v;
+          concept = t;
+        }
+      }
+    }
+    const match = Math.max(text, topic);
+    if (match <= 0) continue;
+    // 読む言語は比重に応じて上に。読まない言語は下に回す
+    const w = weights.get(feed.lang);
+    const lang = w ? 0.6 + 0.4 * (w / maxWeight) : 0.3;
+    const regional = feed.tags.some((t) => REGIONAL_FIELDS.has(topField(t)));
+    const place = Math.min(1.3, Math.max(0.5, regionFactor(feed.region, opts.regions ?? [], regional)));
+    const trial = feed.status === "trial" ? 0.9 : 1;
+    hits.push({ feed, score: match * lang * place * trial, concept: concept || feed.tags[0] || "" });
+  }
+  return hits.sort((a, b) => b.score - a.score || a.feed.title.localeCompare(b.feed.title)).slice(0, opts.limit ?? 40);
+}

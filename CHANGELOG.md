@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.4.0 — 2026-12-13
+
+- **Search the catalog to subscribe.** The **+** button now opens a search: type a topic in any language (`cooking`, `料理`, `Kochen`), a site name or a domain, and matching feeds from the catalog appear as you type. Subscribe from the results with one click or <kbd>Enter</kbd>; feeds you already follow show as subscribed. With nothing typed, it suggests feeds for your interest tags. Feeds in your languages and countries come first. A site that is not in the catalog can still be added by pasting its address.
+- Feeds you subscribe to from the search are kept when you change your languages or countries.
+- Claude now thinks little by default when translating (low instead of medium): translations are faster and just as good. If you had kept the old default, it changes to low once.
+
 ## 0.3.0 — 2026-12-13
 
 - **Interest tags at the top of the reader.** Type them in the box next to the languages and countries, instead of in the settings. Each tag becomes a chip you can remove with ×; a comma or Enter adds one, and <kbd>/</kbd> jumps to the box. Faint examples from the catalog show what to type. The box stays one line and opens up while you type, so long lists of tags are easy to edit.

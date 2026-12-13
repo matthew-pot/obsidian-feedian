@@ -867,3 +867,69 @@
   color: var(--text-on-accent);
   padding: 2px;
 }
+
+/* フィードを追加する画面：検索と候補 */
+.feedian-search-modal {
+  width: min(680px, 92vw);
+}
+.feedian-search-modal input.feedian-search-input {
+  width: 100%;
+  height: 36px;
+  font-size: var(--font-ui-medium);
+}
+.feedian-search-head {
+  min-height: 1.4em;
+  margin: 10px 2px 4px;
+  color: var(--text-muted);
+  font-size: var(--font-ui-smaller);
+}
+.feedian-search-list {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  height: min(52vh, 460px);
+  overflow-y: auto;
+}
+.feedian-search-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 7px 10px;
+  border-radius: var(--radius-s);
+  cursor: pointer;
+}
+.feedian-search-row:hover {
+  background: var(--background-modifier-hover);
+}
+.feedian-search-row.is-selected {
+  background: var(--background-modifier-active-hover);
+}
+.feedian-search-info {
+  flex: 1;
+  min-width: 0;
+}
+.feedian-search-title {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-weight: var(--font-semibold);
+}
+.feedian-search-meta {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--text-muted);
+  font-size: var(--font-ui-smaller);
+}
+.feedian-search-row.is-subscribed .feedian-search-title {
+  color: var(--text-muted);
+}
+.feedian-search-btn {
+  flex-shrink: 0;
+  min-width: 6em;
+}
+.feedian-search-foot {
+  margin-top: 8px;
+  color: var(--text-faint);
+  font-size: var(--font-ui-smaller);
+}

@@ -34,7 +34,7 @@ Copy `main.js`, `manifest.json` and `styles.css` into `<your vault>/.obsidian/pl
 
 1. Install Feedian and enable it.
 2. Open the reader from the RSS icon in the ribbon, or with the command **Feedian: Open reader**.
-3. The first time, Feedian asks which languages you read and which countries and regions you follow. Change them at any time from the globe button at the top of the reader. Then type a few interest tags in the box next to it (press <kbd>/</kbd> to jump there). Feedian subscribes to matching feeds from the catalog. To add a feed of your own, use the **+** button in the reader and paste the address of a site, a feed or a YouTube channel. The gear button opens Feedian's settings.
+3. The first time, Feedian asks which languages you read and which countries and regions you follow. Change them at any time from the globe button at the top of the reader. Then type a few interest tags in the box next to it (press <kbd>/</kbd> to jump there). Feedian subscribes to matching feeds from the catalog. To find more feeds, press the **+** button in the reader and search by topic, site name or address; subscribe right from the results. A site that is not in the catalog can be added by pasting its address, or that of its feed or YouTube channel. The gear button opens Feedian's settings.
 
 ## Translation
 
@@ -42,7 +42,7 @@ Copy `main.js`, `manifest.json` and `styles.css` into `<your vault>/.obsidian/pl
 |---|---|---|
 | DeepL | An API key (the free plan works) | Article text is sent to DeepL |
 | Google Cloud Translation | An API key | Article text is sent to Google |
-| Claude Code (desktop only) | [Claude Code](https://claude.com/claude-code) installed and signed in | Uses your Claude plan. Choose the model (Haiku by default) and how much it thinks (medium by default). Claude Code runs with no tools, MCP servers or saved sessions, so text in an article can only be translated, not followed |
+| Claude Code (desktop only) | [Claude Code](https://claude.com/claude-code) installed and signed in | Uses your Claude plan. Choose the model (Haiku by default) and how much it thinks (low by default). Claude Code runs with no tools, MCP servers or saved sessions, so text in an article can only be translated, not followed |
 
 On desktop, Claude Code is used by default when it is installed. Translations are saved in the article note and reused.
 

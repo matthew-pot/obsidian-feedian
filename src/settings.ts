@@ -48,7 +48,7 @@ export function defaultSettings(contentLang: string): FeedianSettings {
       autoFullText: true,
       claudePath: "",
       claudeModel: "haiku",
-      claudeEffort: "medium",
+      claudeEffort: "low",
     },
   };
 }

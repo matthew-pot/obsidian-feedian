@@ -5,7 +5,7 @@ import { defaultSettings, FeedianSettingTab } from "./settings";
 import { I18n, contentLangFor } from "./i18n";
 import { ArticleStore } from "./store";
 import { parseFeed, discoverFeeds, youtubeFeedUrl, htmlToText, type ParsedFeed } from "./feeds/parse";
-import { suggestFeeds, type Catalog, type CatalogFeed, type LanguageWeight, type Suggestion } from "./catalog/catalog";
+import { searchCatalog, suggestFeeds, type Catalog, type CatalogFeed, type LanguageWeight, type SearchHit, type Suggestion } from "./catalog/catalog";
 import { topField, CONTENT_LANGS, normalizeTerm } from "./catalog/vocab";
 import { RelatedService } from "./related/service";
 import { RankService } from "./rank/service";
@@ -17,6 +17,8 @@ import { extractFullText } from "./fulltext";
 import { sameLanguage, translateMarkdown, translateTexts, translationReady } from "./translate";
 import { detectLanguage } from "./langdetect";
 
+/** 設定の移行の番号（loadAll を参照） */
+const SETTINGS_VERSION = 2;
 const CATALOG_URL = "https://raw.githubusercontent.com/matthew-pot/obsidian-feedian/main/catalog/feeds.json";
 const FIRST_FETCH_LIMIT = 20;
 const SEEN_LIMIT = 30000;
@@ -144,14 +146,18 @@ export default class FeedianPlugin extends Plugin {
     const raw = ((await this.loadData()) ?? {}) as Partial<FeedianData>;
     const defaults = defaultSettings(this.uiContentLang);
     this.settings = { ...defaults, ...(raw.settings ?? {}), translation: { ...defaults.translation, ...(raw.settings?.translation ?? {}) } };
-    // 0.2 までの既定（翻訳なし・全文の自動翻訳はオフ）のままの人を、今の既定に移す（一度だけ）
-    if (raw.settings && (raw.settingsVersion ?? 0) < 1) {
-      const tr = this.settings.translation;
+    // 前の既定のままの人を、今の既定に移す（それぞれ一度だけ）
+    const version = raw.settings ? (raw.settingsVersion ?? 0) : SETTINGS_VERSION;
+    const tr = this.settings.translation;
+    if (version < 1) {
+      // 0.2 まで：翻訳なし・全文の自動翻訳はオフ
       if (tr.provider === "none") tr.provider = defaults.translation.provider;
       tr.autoFullText = true;
     }
+    // 0.3 まで：Claude の思考量は中（訳すだけなら低で足り、速い）
+    if (version < 2 && tr.claudeEffort === "medium") tr.claudeEffort = "low";
     // 行動の記録など、設定以外の項目もそのまま引き継ぐ
-    this.data = { ...raw, settings: this.settings, seen: raw.seen ?? {}, settingsVersion: 1 };
+    this.data = { ...raw, settings: this.settings, seen: raw.seen ?? {}, settingsVersion: SETTINGS_VERSION };
   }
 
   async saveAll(): Promise<void> {
@@ -222,6 +228,44 @@ export default class FeedianPlugin extends Plugin {
 
   private subscribedUrls(): Set<string> {
     return new Set(this.settings.subscriptions.map((s) => s.url));
+  }
+
+  isSubscribed(url: string): boolean {
+    return this.settings.subscriptions.some((s) => s.url === url);
+  }
+
+  /** フィードを追加する画面の検索：読む言語と国のものを上にして、カタログから探す */
+  searchCatalog(query: string): SearchHit[] {
+    const s = this.settings;
+    return searchCatalog(this.catalog(), query, { languages: s.languages, regions: s.regions, limit: 40 });
+  }
+
+  /** フィードを追加する画面で、何も入れていないときのおすすめ（関心のタグに合うもの） */
+  suggestForSearch(): SearchHit[] {
+    const s = this.settings;
+    return suggestFeeds(this.catalog(), s.interestTags, {
+      languages: s.languages,
+      regions: s.regions,
+      limit: 20,
+      exclude: new Set(s.dismissedFeeds),
+    }).map((x) => ({ feed: x.feed, score: x.score, concept: x.concept }));
+  }
+
+  /** 検索から購読する。自分で選んだフィードなので、言語や国を変えても自動では外さない */
+  async subscribeFromSearch(feed: CatalogFeed, concept: string): Promise<void> {
+    if (this.isSubscribed(feed.url)) return;
+    const sub = this.subFromCatalog(feed, "", concept);
+    delete sub.fromTag;
+    this.settings.subscriptions.push(sub);
+    this.settings.dismissedFeeds = this.settings.dismissedFeeds.filter((u) => u !== feed.url);
+    await this.saveAll();
+    this.rerender();
+    void this.refreshSubs([sub], false);
+  }
+
+  async unsubscribeUrl(url: string): Promise<void> {
+    const sub = this.settings.subscriptions.find((s) => s.url === url);
+    if (sub) await this.unsubscribe(sub.id);
   }
 
   openSuggestions(): void {

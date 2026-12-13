@@ -34,7 +34,7 @@ Copia `main.js`, `manifest.json` y `styles.css` en `<your vault>/.obsidian/plugi
 
 1. Instala Feedian y actívalo.
 2. Abre el lector desde el ícono de RSS de la barra lateral o con el comando **Feedian: Abrir lector**.
-3. La primera vez, Feedian te pregunta qué idiomas lees y qué países y regiones sigues. Puedes cambiarlo cuando quieras con el botón del globo en la parte superior del lector. Después, escribe algunas etiquetas de interés en el campo que está a su lado (con <kbd>/</kbd> vas directo a él) y Feedian se suscribirá a las fuentes del catálogo que coincidan. Para agregar una fuente propia, usa el botón **+** del lector y pega la dirección de un sitio, de una fuente o de un canal de YouTube. El botón del engranaje abre la configuración de Feedian.
+3. La primera vez, Feedian te pregunta qué idiomas lees y qué países y regiones sigues. Puedes cambiarlo cuando quieras con el botón del globo en la parte superior del lector. Después, escribe algunas etiquetas de interés en el campo que está a su lado (con <kbd>/</kbd> vas directo a él) y Feedian se suscribirá a las fuentes del catálogo que coincidan. Para encontrar más fuentes, usa el botón **+** del lector y busca por tema, nombre del sitio o dirección; te suscribes directamente desde los resultados. Un sitio que no está en el catálogo se agrega pegando su dirección, la de su fuente o la de su canal de YouTube. El botón del engranaje abre la configuración de Feedian.
 
 ## Traducción
 
@@ -42,7 +42,7 @@ Copia `main.js`, `manifest.json` y `styles.css` en `<your vault>/.obsidian/plugi
 |---|---|---|
 | DeepL | Una clave de API (sirve el plan gratuito) | El texto del artículo se envía a DeepL |
 | Google Cloud Translation | Una clave de API | El texto del artículo se envía a Google |
-| Claude Code (solo en escritorio) | [Claude Code](https://claude.com/claude-code) instalado y con la sesión iniciada | Usa tu plan de Claude. Elige el modelo (Haiku por defecto) y cuánto razona (medio por defecto). Claude Code se ejecuta sin herramientas, sin servidores MCP y sin sesiones guardadas, así que el texto de un artículo solo se puede traducir, no seguir como instrucciones |
+| Claude Code (solo en escritorio) | [Claude Code](https://claude.com/claude-code) instalado y con la sesión iniciada | Usa tu plan de Claude. Elige el modelo (Haiku por defecto) y cuánto razona (bajo por defecto). Claude Code se ejecuta sin herramientas, sin servidores MCP y sin sesiones guardadas, así que el texto de un artículo solo se puede traducir, no seguir como instrucciones |
 
 En la versión de escritorio, si Claude Code está instalado, se usa por defecto. Las traducciones se guardan en la nota del artículo y se reutilizan.
 
