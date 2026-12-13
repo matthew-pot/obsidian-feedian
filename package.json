@@ -1,7 +1,7 @@
 {
   "name": "obsidian-feedian",
   "version": "0.9.0",
-  "description": "Read RSS, YouTube and X API feeds in five columns of cards. Save every article as a note and see related notes from your vault.",
+  "description": "Read RSS and YouTube feeds in five columns of cards, save every article as a note, and see related notes from your vault. Also supports the X API.",
   "main": "main.js",
   "private": true,
   "scripts": {
