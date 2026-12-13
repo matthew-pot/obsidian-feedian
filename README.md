@@ -15,9 +15,9 @@
 - **Related notes from your vault.** Beside each article, Feedian shows the notes in your vault that are closest to it, a note from another part of your vault that connects to it, and similar articles, each with the reason it was chosen.
 - **Ordered by your interests, or by arrival.** Choose newest first, or let Feedian put first the articles closest to your interest tags, your recent notes and what you have read. It learns from what you open, read to the end, save and close at once. Everything it learns stays on your device.
 - **A catalog in 13 languages.** Type interest tags in any language (`machine learning`, `機械学習`, `Spiele` …) and Feedian subscribes to matching feeds from a checked catalog, in the languages you read and in the proportions you choose: for example 60% Japanese and 40% English. Choose your country and any others you follow, since interests differ by country even in one language: politics, sports and business from the US, the UK and India are not the same.
-- **Find feeds on the web by asking.** When the catalog has nothing for what you want, type it in plain words in the search (`Japanese home cooking`, `F1 technical analysis`) and choose **Search the web**. Claude Code looks for sites and YouTube channels in your languages and countries; Feedian then checks each one itself and lists only those with a working, updated feed. Desktop only, with Claude Code installed.
+- **Find feeds on the web by asking.** When the catalog has nothing for what you want, type it in plain words in the search (`Japanese home cooking`, `F1 technical analysis`) and choose **Search the web**. An AI (Claude Code, Codex, or any model through an API gateway) looks for sites and YouTube channels in your languages and countries; Feedian then checks each one itself and lists only those with a working, updated feed. Works with Claude Code or Codex on desktop, or with an API gateway anywhere.
 - **In your language.** The interface is in 13 languages: English, Japanese, Korean, Chinese (Simplified and Traditional), Spanish, Portuguese, Arabic, Hindi, Indonesian, French, German and Italian. Dates follow your language setting, and times are always 24-hour.
-- **Translation.** The language of each article is detected from its text. Articles in other languages are shown in your language: titles and summaries are translated when they arrive, and the full text when you open an article (<kbd>T</kbd> switches to the original). Feedian translates into Obsidian's language by default; change it from the language menu in the popup. Use DeepL or Google Cloud Translation with your own API key, or Claude Code on your computer.
+- **Translation.** The language of each article is detected from its text. Articles in other languages are shown in your language: titles and summaries are translated when they arrive, and the full text when you open an article (<kbd>T</kbd> switches to the original). Feedian translates into Obsidian's language by default; change it from the language menu in the popup. Use DeepL or Google Cloud Translation with your own API key, Claude Code or Codex on your computer, or any AI model through an OpenAI-compatible API gateway.
 
 ## Installation
 
@@ -45,6 +45,10 @@ Copy `main.js`, `manifest.json` and `styles.css` into `<your vault>/.obsidian/pl
 | DeepL | An API key (the free plan works) | Article text is sent to DeepL |
 | Google Cloud Translation | An API key | Article text is sent to Google |
 | Claude Code (desktop only) | [Claude Code](https://claude.com/claude-code) installed and signed in | Uses your Claude plan. Choose the model (Haiku by default) and how much it thinks (low by default). Claude Code runs with no tools, MCP servers or saved sessions, so text in an article can only be translated, not followed |
+| Codex (desktop only) | [Codex](https://developers.openai.com/codex) installed and signed in | Uses your ChatGPT plan or OpenAI key. Runs in a read-only sandbox with your own Codex settings, rules, apps and plugins turned off |
+| API gateway | The gateway URL, a model name, and a key if it needs one | Any OpenAI-compatible endpoint: OpenRouter, LiteLLM, Ollama (local) and others. Article text is sent to the gateway |
+
+The same AI can also search the web for feeds; choose which one in **AI for web search**.
 
 On desktop, Claude Code is used by default when it is installed. Translations are saved in the article note and reused.
 

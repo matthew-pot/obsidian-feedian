@@ -138,7 +138,7 @@ export function suggestFeeds(catalog: Catalog, tags: string[], opts: SuggestOpti
   ranked.sort((a, b) => b.score - a.score);
   if (ranked.length === 0) return [];
   // 弱すぎる候補は出さない（最上位の5%未満）
-  const floor = ranked[0]!.score * 0.05;
+  const floor = (ranked[0]?.score ?? 0) * 0.05;
   const strong = ranked.filter((r) => r.score >= floor);
 
   // 言語ごとの枠：比重に比例して割り当て、各言語の上位から交互に取る

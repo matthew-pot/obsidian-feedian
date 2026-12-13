@@ -2,7 +2,7 @@ import { App, PluginSettingTab, Setting, debounce, requireApiVersion, type Setti
 import type FeedianPlugin from "./main";
 import type { FeedianSettings } from "./types";
 import { CONTENT_LANGS } from "./catalog/vocab";
-import { aiAvailable, findClaude } from "./ai";
+import { aiAvailable, findClaude, findCodex } from "./ai";
 import { REGIONS, guessRegions, regionName } from "./catalog/regions";
 
 export const LANG_NAMES: Record<string, string> = {
@@ -50,6 +50,13 @@ export function defaultSettings(contentLang: string): FeedianSettings {
       claudePath: "",
       claudeModel: "haiku",
       claudeEffort: "low",
+      codexPath: "",
+      codexModel: "",
+      gatewayUrl: "",
+      gatewayKey: "",
+      gatewayModel: "",
+      gatewayWebSearch: false,
+      searchEngine: "auto",
     },
   };
 }
@@ -286,6 +293,8 @@ export class FeedianSettingTab extends PluginSettingTab {
       },
     ];
 
+    // 翻訳か、ウェブで探すのに使う AI の設定だけを出す
+    const uses = (e: "claude" | "codex" | "gateway") => s.translation.provider === e || s.translation.searchEngine === e;
     const translation: Group = {
       heading: t("settings.translation"),
       rows: [
@@ -299,7 +308,8 @@ export class FeedianSettingTab extends PluginSettingTab {
                 .addOption("deepl", "DeepL")
                 .addOption("google", "Google Cloud Translation")
                 .then((dd) => {
-                  if (aiAvailable()) dd.addOption("claude", t("settings.providerClaude"));
+                  if (aiAvailable()) dd.addOption("claude", t("settings.providerClaude")).addOption("codex", t("settings.providerCodex"));
+                  dd.addOption("gateway", t("settings.providerGateway"));
                 })
                 .setValue(s.translation.provider)
                 .onChange((v) => {
@@ -322,11 +332,82 @@ export class FeedianSettingTab extends PluginSettingTab {
               },
             ]
           : []),
-        ...(s.translation.provider === "claude"
+        {
+          name: t("settings.searchEngine"),
+          desc: t("settings.searchEngineDesc"),
+          build: (st: Setting) =>
+            st.addDropdown((d) =>
+              d
+                .addOption("auto", t("settings.engineAuto"))
+                .then((dd) => {
+                  if (aiAvailable()) dd.addOption("claude", "Claude Code").addOption("codex", "Codex");
+                  dd.addOption("gateway", t("settings.providerGateway"));
+                })
+                .setValue(s.translation.searchEngine)
+                .onChange((v) => {
+                  s.translation.searchEngine = v as FeedianSettings["translation"]["searchEngine"];
+                  save();
+                  this.redraw();
+                }),
+            ),
+        },
+        ...(uses("codex")
+          ? [
+              {
+                name: t("settings.codexPath"),
+                desc: ((p) => (p ? t("settings.codexFound", { path: p }) : t("settings.codexMissing")))(findCodex(s.translation.codexPath)),
+                build: (st: Setting) =>
+                  st.addText((tx) =>
+                    tx
+                      .setPlaceholder(t("settings.claudePathAuto"))
+                      .setValue(s.translation.codexPath)
+                      .onChange((v) => ((s.translation.codexPath = v.trim()), save())),
+                  ),
+              },
+              {
+                name: t("settings.codexModel"),
+                desc: t("settings.codexModelDesc"),
+                build: (st: Setting) =>
+                  st.addText((tx) => tx.setPlaceholder(t("settings.claudeModelDefault")).setValue(s.translation.codexModel).onChange((v) => ((s.translation.codexModel = v.trim()), save()))),
+              },
+            ]
+          : []),
+        ...(uses("gateway")
+          ? [
+              {
+                name: t("settings.gatewayUrl"),
+                desc: t("settings.gatewayUrlDesc"),
+                build: (st: Setting) =>
+                  st.addText((tx) => tx.setPlaceholder("https://openrouter.ai/api/v1").setValue(s.translation.gatewayUrl).onChange((v) => ((s.translation.gatewayUrl = v.trim()), save()))),
+              },
+              {
+                name: t("settings.gatewayKey"),
+                desc: t("settings.gatewayKeyDesc"),
+                build: (st: Setting) =>
+                  st.addText((tx) => {
+                    tx.inputEl.type = "password";
+                    tx.setValue(s.translation.gatewayKey).onChange((v) => ((s.translation.gatewayKey = v.trim()), save()));
+                  }),
+              },
+              {
+                name: t("settings.gatewayModel"),
+                desc: t("settings.gatewayModelDesc"),
+                build: (st: Setting) =>
+                  st.addText((tx) => tx.setValue(s.translation.gatewayModel).onChange((v) => ((s.translation.gatewayModel = v.trim()), save()))),
+              },
+              {
+                name: t("settings.gatewaySearch"),
+                desc: t("settings.gatewaySearchDesc"),
+                build: (st: Setting) =>
+                  st.addToggle((tg) => tg.setValue(s.translation.gatewayWebSearch).onChange((v) => ((s.translation.gatewayWebSearch = v), save()))),
+              },
+            ]
+          : []),
+        ...(uses("claude")
           ? [
               {
                 name: t("settings.claudePath"),
-                desc: findClaude(s.translation.claudePath) ? t("settings.claudeFound", { path: findClaude(s.translation.claudePath)! }) : t("settings.claudeMissing"),
+                desc: ((p) => (p ? t("settings.claudeFound", { path: p }) : t("settings.claudeMissing")))(findClaude(s.translation.claudePath)),
                 build: (st: Setting) =>
                   st.addText((tx) =>
                     tx

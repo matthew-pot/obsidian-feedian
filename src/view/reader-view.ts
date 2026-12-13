@@ -338,7 +338,8 @@ export class ReaderView extends ItemView {
     if (ex >= 0) {
       this.trackEl.addClass("is-expanded");
       this.trackEl.setCssProps({ "--feedian-visible": "1", "--feedian-offset": "0" });
-      this.renderColumn(this.columns[ex]!, ex, v);
+      const exCol = this.columns[ex];
+      if (exCol) this.renderColumn(exCol, ex, v);
     } else {
       // 列が表示できる数より少なければ、右端に「列を追加」の空き枠を置く（既定の5列のうち、1列を自分で足せるように）
       const slots = Math.max(1, Math.min(this.plugin.settings.visibleColumns, Math.floor((this.width + GAP) / (COL_MIN + GAP))));
@@ -680,7 +681,7 @@ export class ReaderView extends ItemView {
       return;
     }
     this.sel.c = Math.min(Math.max(0, this.sel.c), this.columns.length - 1);
-    const n = this.columns[this.sel.c]!.items.length;
+    const n = this.columns[this.sel.c]?.items.length ?? 0;
     this.sel.i = Math.min(Math.max(0, this.sel.i), Math.max(0, n - 1));
   }
 

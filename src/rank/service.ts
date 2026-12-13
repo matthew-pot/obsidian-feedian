@@ -150,7 +150,7 @@ export class RankService extends Events {
     if (arr.length > NOTE_USES) arr.splice(0, arr.length - NOTE_USES);
     const paths = Object.keys(this.noteUses);
     if (paths.length > NOTE_PATHS) {
-      const lastUse = (p: string) => this.noteUses[p]![this.noteUses[p]!.length - 1] ?? 0;
+      const lastUse = (p: string) => this.noteUses[p]?.slice(-1)[0] ?? 0;
       paths.sort((x, y) => lastUse(x) - lastUse(y));
       for (const p of paths.slice(0, paths.length - NOTE_PATHS)) delete this.noteUses[p];
     }
@@ -258,8 +258,8 @@ export class RankService extends Events {
     for (const [f, ts] of times) {
       if (ts.length < 3) continue;
       ts.sort((x, y) => x - y);
-      const gaps = ts.slice(1).map((t, i) => t - ts[i]!).sort((x, y) => x - y);
-      feedGapHours.set(f, gaps[Math.floor(gaps.length / 2)]! / 3600_000);
+      const gaps = ts.slice(1).map((t, i) => t - (ts[i] ?? t)).sort((x, y) => x - y);
+      feedGapHours.set(f, (gaps[Math.floor(gaps.length / 2)] ?? 0) / 3600_000);
     }
 
     const ctx: RankContext = {

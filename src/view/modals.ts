@@ -132,7 +132,13 @@ export class AddFeedModal extends Modal {
       btn.setAttr("disabled", "true");
     } else {
       meta.setText(
-        w.state === "done" ? (w.found.length ? t("search.webCount", { count: w.found.length }) : t("search.webNone")) : w.state === "error" ? t("search.webFailed", { error: w.error }) : t("search.webDesc"),
+        w.state === "done"
+          ? w.found.length
+            ? t("search.webCount", { count: w.found.length })
+            : t("search.webNone")
+          : w.state === "error"
+            ? t("search.webFailed", { error: w.error })
+            : t("search.webDesc", { engine: this.plugin.searchEngineName() }),
       );
       btn.setText(w.state === "idle" ? t("search.webButton") : t("search.webAgain"));
       btn.toggleClass("mod-cta", w.state === "idle");

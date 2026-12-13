@@ -269,7 +269,7 @@ export class RelatedEngine {
 
     const pick = (list: [string, number][], limit: number, ratio: number): [string, number][] => {
       if (!list.length) return [];
-      const best = list[0]![1];
+      const best = list[0]?.[1] ?? 0;
       return list.filter(([, s]) => s >= best * ratio && s > 1e-6).slice(0, limit);
     };
 
@@ -282,7 +282,7 @@ export class RelatedEngine {
     let bridge: RelatedHit | null = null;
     if (this.community && topNotes.length) {
       const used = new Set(topNotes.map(([u]) => this.community!.get(u)));
-      const best = noteList[0]![1];
+      const best = noteList[0]?.[1] ?? 0;
       const cand = noteList.find(([u, s]) => !topNotes.some(([t]) => t === u) && s >= best * 0.08 && !used.has(this.community!.get(u)) && close(explain(u)));
       if (cand) bridge = { id: cand[0].slice(2), kind: "note", score: cand[1], why: explain(cand[0]) };
     }

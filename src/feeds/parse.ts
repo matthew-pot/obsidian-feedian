@@ -130,7 +130,7 @@ export function parseFeed(xml: string, feedUrl: string): ParsedFeed {
         html,
         summary: clip(htmlToText(summaryRaw || mediaDesc || content), 300),
         thumbnail: mediaThumb(e) ?? firstImage(html, base),
-        author: childByLocal(e, "author") ? childText(childByLocal(e, "author")!, "name") || null : null,
+        author: ((a) => (a ? childText(a, "name") || null : null))(childByLocal(e, "author")),
         videoId,
       };
     });

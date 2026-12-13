@@ -7,7 +7,7 @@ import { ArticleStore } from "./store";
 import { parseFeed, discoverFeeds, youtubeFeedUrl, youtubeNoShorts, htmlToText, type ParsedFeed } from "./feeds/parse";
 import { resolveTag, searchCatalog, suggestFeeds, type Catalog, type CatalogFeed, type LanguageWeight, type SearchHit, type Suggestion } from "./catalog/catalog";
 import { topField, CONTENT_LANGS, normalizeTerm } from "./catalog/vocab";
-import { claudeFindSources, aiAvailable, findClaude } from "./ai";
+import { claudeFindSources, codexFindSources, gatewayFindSources, aiAvailable, findClaude, findCodex, gatewayReady } from "./ai";
 import { resolveSource, type FoundFeed } from "./feeds/discover";
 import { RelatedService } from "./related/service";
 import { RankService } from "./rank/service";
@@ -37,7 +37,7 @@ function normalizeLang(l: string | null | undefined): string | undefined {
   const lower = x.toLowerCase();
   if (lower.startsWith("zh")) return /hant|tw|hk|mo/.test(lower) ? "zh-Hant" : "zh-Hans";
   if (lower.startsWith("pt")) return "pt-BR";
-  const base = lower.split(/[-_]/)[0]!;
+  const base = lower.split(/[-_]/)[0] ?? lower;
   return (CONTENT_LANGS as readonly string[]).includes(base) ? base : undefined;
 }
 
@@ -231,9 +231,28 @@ export default class FeedianPlugin extends Plugin {
     new AddFeedModal(this.app, this, query).open();
   }
 
-  /** ウェブで探せるか（デスクトップで、Claude Code があるとき） */
+  /** ウェブで探すのに使う AI。使えるものが無ければ null */
+  searchEngine(): "claude" | "codex" | "gateway" | null {
+    const tr = this.settings.translation;
+    const usable = (e: string): e is "claude" | "codex" | "gateway" =>
+      e === "claude"
+        ? aiAvailable() && !!findClaude(tr.claudePath)
+        : e === "codex"
+          ? aiAvailable() && !!findCodex(tr.codexPath)
+          : e === "gateway" && gatewayReady({ url: tr.gatewayUrl, model: tr.gatewayModel });
+    if (tr.searchEngine !== "auto") return usable(tr.searchEngine) ? tr.searchEngine : null;
+    // 自動：翻訳に使っている AI、なければ使えるものを順に
+    return [tr.provider, "claude", "codex", "gateway"].find(usable) ?? null;
+  }
+
+  /** 画面に出す、探す AI の名前 */
+  searchEngineName(): string {
+    const e = this.searchEngine();
+    return e === "claude" ? "Claude Code" : e === "codex" ? "Codex" : e === "gateway" ? this.settings.translation.gatewayModel || "AI" : "";
+  }
+
   canSearchWeb(): boolean {
-    return aiAvailable() && !!findClaude(this.settings.translation.claudePath);
+    return this.searchEngine() !== null;
   }
 
   /**
@@ -244,7 +263,14 @@ export default class FeedianPlugin extends Plugin {
     const s = this.settings;
     const tr = s.translation;
     const langs = [...s.languages].sort((a, b) => b.weight - a.weight).map((l) => l.lang);
-    const sources = await claudeFindSources(query, langs, s.regions, { path: tr.claudePath, model: tr.claudeModel });
+    const engine = this.searchEngine();
+    if (!engine) throw new Error("no AI");
+    const sources =
+      engine === "claude"
+        ? await claudeFindSources(query, langs, s.regions, { path: tr.claudePath, model: tr.claudeModel })
+        : engine === "codex"
+          ? await codexFindSources(query, langs, s.regions, { path: tr.codexPath, model: tr.codexModel })
+          : await gatewayFindSources(query, langs, s.regions, { url: tr.gatewayUrl, key: tr.gatewayKey, model: tr.gatewayModel, webSearch: tr.gatewayWebSearch });
     const get = async (url: string) => {
       const r = await requestUrl({ url, throw: false });
       return { status: r.status, text: r.status === 200 ? r.text : "" };
@@ -440,7 +466,7 @@ export default class FeedianPlugin extends Plugin {
           new Notice(t("notice.noFeedFound"));
           return false;
         }
-        url = found[0]!;
+        url = found[0] ?? url;
         res = await this.fetchText(url);
         parsed = parseFeed(res.text, url);
       }
@@ -768,7 +794,7 @@ export default class FeedianPlugin extends Plugin {
     if (tr.autoTitles && translationReady(tr) && need.some(Boolean)) {
       const idx = items.flatMap((_, i) => (need[i] ? [i] : []));
       try {
-        const out = await translateTexts(idx.flatMap((i) => [items[i]!.title || " ", items[i]!.summary || " "]), target, tr);
+        const out = await translateTexts(idx.flatMap((i) => [items[i]?.title || " ", items[i]?.summary || " "]), target, tr);
         idx.forEach((i, k) => translated.set(i, [out[k * 2]?.trim() ?? "", out[k * 2 + 1]?.trim() ?? ""]));
       } catch (e) {
         console.warn("Feedian: translate titles", e);

@@ -295,7 +295,7 @@ export function scoreArticles(articles: RankArticle[], ctx: RankContext, p: Rank
   }
   // 上位 5% の値を 1 にそろえる（1本だけ飛び抜けた記事に全体が引きずられないようにする）
   const sorted = [...lift.values()].filter((v) => v > 0).sort((x, y) => x - y);
-  const ref = sorted.length ? sorted[Math.max(0, Math.ceil(sorted.length * 0.95) - 1)]! : 0;
+  const ref = sorted[Math.max(0, Math.ceil(sorted.length * 0.95) - 1)] ?? 0;
 
   const out = new Map<string, Scored>();
   for (const a of articles) {

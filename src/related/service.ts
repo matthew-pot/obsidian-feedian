@@ -65,8 +65,8 @@ export class RelatedService {
     if (!this.building) {
       this.building = (async () => {
         const files = this.app.vault.getMarkdownFiles();
-        for (let i = 0; i < files.length; i++) {
-          await this.load(files[i]!);
+        for (const [i, file] of files.entries()) {
+          await this.load(file);
           // 画面を止めないよう、ときどき手放す
           if (i % 200 === 199) await new Promise((r) => window.setTimeout(r, 0));
         }

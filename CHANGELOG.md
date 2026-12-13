@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.7.0 — 2026-12-13
+
+- **Codex and API gateways for translation and web search.** Besides Claude Code, Feedian can now use:
+  - **Codex** on your computer. It runs in a read-only sandbox in an empty folder, with your own Codex settings, rules, apps and plugins turned off.
+  - **Any AI model through an API gateway**: an OpenAI-compatible endpoint such as OpenRouter, LiteLLM or a local Ollama. Enter its URL, the model name and, if needed, a key. This also works on mobile. Turn on **Web search through the gateway** if your gateway and model can search the web; otherwise the AI suggests sources it already knows, and Feedian still checks each one.
+- **AI for web search.** A new setting chooses which AI searches the web for feeds. By default it is the one used for translation, or any that is available.
+- Fixed the warning "This assertion is unnecessary" for good: the code no longer uses `!` on array items and looked-up values, and gives each a fallback instead.
+
 ## 0.6.0 — 2026-12-13
 
 - **Search the web for feeds, in plain words.** In the search (**+**), type what you want to read about in your own words and choose **Search the web**. Claude Code looks for websites and YouTube channels in your languages and countries, using web search only. Feedian then checks each one itself: it follows the feed the page links to, tries the usual feed addresses when there is none, turns YouTube channels into their feed without Shorts, and keeps only feeds that work, are still updated and do not post too much. Subscribe right from the results; they go to a column for your topic. Desktop only, with Claude Code installed; it takes 20–60 seconds.

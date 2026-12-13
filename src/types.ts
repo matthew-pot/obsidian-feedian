@@ -24,7 +24,9 @@ export interface Subscription {
 /** claude：利用者の端末の Claude Code（デスクトップ版だけ） */
 export type ClaudeEffort = "low" | "medium" | "high" | "xhigh" | "max";
 
-export type TranslationProvider = "none" | "deepl" | "google" | "claude";
+export type TranslationProvider = "none" | "deepl" | "google" | "claude" | "codex" | "gateway";
+/** ウェブでフィードを探すのに使う AI（auto：翻訳に使っている AI、なければ使えるもの） */
+export type SearchEngine = "auto" | "claude" | "codex" | "gateway";
 
 export interface FeedianSettings {
   folder: string;
@@ -68,6 +70,18 @@ export interface FeedianSettings {
     claudeModel: string;
     /** Claude Code の思考量 */
     claudeEffort: ClaudeEffort;
+    /** Codex の場所（空なら、よくある場所から探す） */
+    codexPath: string;
+    /** Codex で使うモデル（空なら Codex の既定） */
+    codexModel: string;
+    /** API ゲートウェイ（OpenAI 互換）の URL（/chat/completions の手前まで） */
+    gatewayUrl: string;
+    gatewayKey: string;
+    gatewayModel: string;
+    /** ゲートウェイにウェブ検索を頼む（web_search_options） */
+    gatewayWebSearch: boolean;
+    /** ウェブでフィードを探すのに使う AI */
+    searchEngine: SearchEngine;
   };
 }
 

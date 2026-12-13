@@ -9,7 +9,7 @@ export function sharesOf(weights: number[]): number[] {
   const order = exact.map((x, i) => [x - Math.floor(x), i] as const).sort((a, b) => b[0] - a[0]);
   for (const [, i] of order) {
     if (rest <= 0) break;
-    out[i]!++;
+    out[i] = (out[i] ?? 0) + 1;
     rest--;
   }
   return out;

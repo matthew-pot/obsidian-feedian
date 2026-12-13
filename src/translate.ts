@@ -1,13 +1,14 @@
 // 翻訳：DeepL か Google Cloud Translation の公式 API を、利用者自身のキーで使う。
-// または、利用者の端末の Claude Code（AI）を使う（ai.ts）。
+// または AI を使う（ai.ts）：利用者の端末の Claude Code か Codex、または利用者が決めた API ゲートウェイ（OpenAI 互換）。
 
 import { requestUrl } from "obsidian";
 import type { FeedianSettings } from "./types";
-import { claudeTranslate } from "./ai";
+import { claudeTranslate, codexTranslate, gatewayTranslate, gatewayReady } from "./ai";
 
 /** 翻訳を使える設定になっているか（DeepL・Google はキーが要る。Claude Code は要らない） */
 export function translationReady(s: FeedianSettings["translation"]): boolean {
-  if (s.provider === "claude") return true;
+  if (s.provider === "claude" || s.provider === "codex") return true;
+  if (s.provider === "gateway") return gatewayReady({ url: s.gatewayUrl, model: s.gatewayModel });
   return s.provider !== "none" && !!s.apiKey;
 }
 
@@ -30,6 +31,9 @@ export async function translateTexts(texts: string[], target: string, settings: 
   if (!translationReady(settings)) throw new Error("no-key");
   if (settings.provider === "claude")
     return claudeTranslate(texts, target, { path: settings.claudePath, model: settings.claudeModel, effort: settings.claudeEffort, urgent });
+  if (settings.provider === "codex") return codexTranslate(texts, target, { path: settings.codexPath, model: settings.codexModel, urgent });
+  if (settings.provider === "gateway")
+    return gatewayTranslate(texts, target, { url: settings.gatewayUrl, key: settings.gatewayKey, model: settings.gatewayModel, urgent });
   const out: string[] = [];
   for (let i = 0; i < texts.length; i += 40) {
     const chunk = texts.slice(i, i + 40);
@@ -78,6 +82,6 @@ export async function translateMarkdown(md: string, target: string, settings: Fe
   });
   const tr = await translateTexts(texts, target, settings, urgent);
   const out = [...blocks];
-  idx.forEach((bi, k) => (out[bi] = tr[k] ?? blocks[bi]!));
+  idx.forEach((bi, k) => (out[bi] = tr[k] ?? blocks[bi] ?? ""));
   return out.join("\n\n");
 }
