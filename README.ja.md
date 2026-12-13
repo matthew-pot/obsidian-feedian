@@ -17,7 +17,7 @@
 
 ## インストール
 
-Feedian は、まだ Obsidian のコミュニティプラグインの一覧には載っていません。今すぐ試すときは、ソースからビルドします。
+Feedian は、まだ Obsidian のコミュニティプラグインの一覧には載っていません。[最新のリリース](https://github.com/matthew-pot/obsidian-feedian/releases/latest)から `main.js`・`manifest.json`・`styles.css` をダウンロードするか、ソースからビルドします。
 
 ```
 git clone https://github.com/matthew-pot/obsidian-feedian.git

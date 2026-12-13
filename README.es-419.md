@@ -17,7 +17,7 @@
 
 ## Instalación
 
-Feedian todavía no está en el directorio de complementos de la comunidad de Obsidian. Para probarlo ahora, compílalo desde el código fuente:
+Feedian todavía no está en el directorio de complementos de la comunidad de Obsidian. Descarga `main.js`, `manifest.json` y `styles.css` de la [versión más reciente](https://github.com/matthew-pot/obsidian-feedian/releases/latest), o compílalos desde el código fuente:
 
 ```
 git clone https://github.com/matthew-pot/obsidian-feedian.git

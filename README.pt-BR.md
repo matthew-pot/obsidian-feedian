@@ -17,7 +17,7 @@
 
 ## Instalação
 
-O Feedian ainda não está no diretório de plugins da comunidade do Obsidian. Para testar agora, compile a partir do código-fonte:
+O Feedian ainda não está no diretório de plugins da comunidade do Obsidian. Baixe `main.js`, `manifest.json` e `styles.css` da [versão mais recente](https://github.com/matthew-pot/obsidian-feedian/releases/latest) ou compile a partir do código-fonte:
 
 ```
 git clone https://github.com/matthew-pot/obsidian-feedian.git

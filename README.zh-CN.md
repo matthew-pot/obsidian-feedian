@@ -17,7 +17,7 @@
 
 ## 安装
 
-Feedian 尚未上架 Obsidian 的社区插件目录。如果现在就想试用，请从源代码构建：
+Feedian 尚未上架 Obsidian 的社区插件目录。请从[最新发布版本](https://github.com/matthew-pot/obsidian-feedian/releases/latest)下载 `main.js`、`manifest.json` 和 `styles.css`，或者从源代码构建：
 
 ```
 git clone https://github.com/matthew-pot/obsidian-feedian.git

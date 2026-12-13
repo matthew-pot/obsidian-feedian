@@ -17,7 +17,7 @@
 
 ## Installation
 
-Feedian is not yet in Obsidian's community plugin directory. To try it now, build it from source:
+Feedian is not yet in Obsidian's community plugin directory. Download `main.js`, `manifest.json` and `styles.css` from the [latest release](https://github.com/matthew-pot/obsidian-feedian/releases/latest), or build them from source:
 
 ```
 git clone https://github.com/matthew-pot/obsidian-feedian.git

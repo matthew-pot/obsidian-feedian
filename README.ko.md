@@ -17,7 +17,7 @@
 
 ## 설치
 
-Feedian은 아직 Obsidian 커뮤니티 플러그인 목록에 없습니다. 지금 써 보려면 소스에서 빌드하세요.
+Feedian은 아직 Obsidian 커뮤니티 플러그인 목록에 없습니다. [최신 릴리스](https://github.com/matthew-pot/obsidian-feedian/releases/latest)에서 `main.js`, `manifest.json`, `styles.css`를 내려받거나, 소스에서 빌드하세요.
 
 ```
 git clone https://github.com/matthew-pot/obsidian-feedian.git
