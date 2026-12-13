@@ -52,6 +52,8 @@ export interface FeedianSettings {
   feedsPerTag: number;
   /** 購読する言語。並べた順が優先順位（上の言語ほど多く購読する。比重は catalog.ts の rankedLanguages） */
   languages: string[];
+  /** 言語の配分：上の言語にどれだけ寄せるか。2言語のときの1番目の割合（%）で持つ（51〜90。priority.ts の LANGUAGE_LEAD） */
+  languageLead: number;
   /** 自分の国や、関心のある国・地域（ISO 3166-1 の国コード）。並べた順が優先順位。国ごとに違う話題のフィードを選ぶのに使う */
   regions: string[];
   /** 言語と国・地域を、利用者が一度確かめたか（まだなら、リーダーを開いたときに選ぶ画面を出す） */

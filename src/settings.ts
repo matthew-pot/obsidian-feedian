@@ -4,6 +4,7 @@ import type { FeedianSettings } from "./types";
 import { CONTENT_LANGS } from "./catalog/vocab";
 import { aiAvailable, findClaude, findCodex } from "./ai";
 import { REGIONS, guessRegions, regionName } from "./catalog/regions";
+import { LANGUAGE_LEAD } from "./catalog/priority";
 
 export const LANG_NAMES: Record<string, string> = {
   en: "English",
@@ -37,6 +38,7 @@ export function defaultSettings(contentLang: string): FeedianSettings {
     autoRegister: true,
     feedsPerTag: 3,
     languages: [contentLang],
+    languageLead: LANGUAGE_LEAD.default,
     regions: guessRegions(),
     localeConfirmed: false,
     dismissedFeeds: [],
@@ -239,6 +241,22 @@ export class FeedianSettingTab extends PluginSettingTab {
             ),
         }),
       ),
+      // 配分：上の言語にどれだけ寄せるか（2言語以上のとき）
+      ...(s.languages.length >= 2
+        ? [
+            {
+              name: t("locale.balance"),
+              desc: t("locale.balanceDesc"),
+              build: (st: Setting) =>
+                st.addSlider((sl) =>
+                  sl
+                    .setLimits(LANGUAGE_LEAD.min, LANGUAGE_LEAD.max, 1)
+                    .setValue(s.languageLead)
+                    .onChange((v) => ((s.languageLead = v), save(), tagsChanged())),
+                ),
+            } satisfies Row,
+          ]
+        : []),
       {
         name: "",
         build: (st) =>

@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { languageOrder, rankedLanguages, suggestFeeds, tagQuotas, tagWeight, type CatalogFeed } from "../src/catalog/catalog";
 import { moveItem } from "../src/view/ranked-list";
+import { leadFromWeights } from "../src/catalog/priority";
 
 const feed = (id: string, lang: string, tags: string[]): CatalogFeed => ({
   id, url: `https://${id}.example/feed`, title: id, lang, kind: "article", tags, fulltext: "feed", status: "active",
@@ -8,8 +9,24 @@ const feed = (id: string, lang: string, tags: string[]): CatalogFeed => ({
 
 describe("languages in order of priority", () => {
   it("weights languages by their place in the list", () => {
-    expect(rankedLanguages(["ja", "en"]).map((l) => l.weight)).toEqual([1, 0.5]);
+    // 既定の配分は 51:49、スライダーの 67 なら 2:1 に近く、90 なら 9:1
+    const share = (lead: number) => {
+      const w = rankedLanguages(["ja", "en"], lead).map((l) => l.weight);
+      return Math.round((100 * w[0]!) / (w[0]! + w[1]!));
+    };
+    expect(share(51)).toBe(51);
+    expect(share(67)).toBe(67);
+    expect(share(90)).toBe(90);
+    // 範囲の外は端にそろえる（50 では順位が意味を失うので 51 から）
+    expect(share(50)).toBe(51);
+    expect(share(99)).toBe(90);
     expect(rankedLanguages(["ja", "en", "ja"]).map((l) => l.lang)).toEqual(["ja", "en"]);
+  });
+  it("estimates the balance from 0.9 weights", () => {
+    expect(leadFromWeights([60, 40])).toBe(60);
+    expect(leadFromWeights([100, 50])).toBe(67);
+    expect(leadFromWeights([50, 50])).toBe(51);
+    expect(leadFromWeights([100])).toBeNull();
   });
   it("moves 0.9 settings (sliders) to a list ordered by weight", () => {
     expect(languageOrder([{ lang: "en", weight: 40 }, { lang: "ja", weight: 60 }])).toEqual(["ja", "en"]);
@@ -20,7 +37,7 @@ describe("languages in order of priority", () => {
   });
   it("gives the first language more of the catalog picks", () => {
     const feeds = [0, 1, 2, 3, 4, 5].flatMap((i) => [feed(`ja${i}`, "ja", ["machine-learning"]), feed(`en${i}`, "en", ["machine-learning"])]);
-    const pick = (languages: string[]) => suggestFeeds({ version: "t", feeds }, ["machine learning"], { languages, limit: 6 }).map((s) => s.feed.lang);
+    const pick = (languages: string[]) => suggestFeeds({ version: "t", feeds }, ["machine learning"], { languages, languageLead: 67, limit: 6 }).map((s) => s.feed.lang);
     expect(pick(["ja", "en"]).filter((l) => l === "ja").length).toBe(4);
     expect(pick(["en", "ja"]).filter((l) => l === "en").length).toBe(4);
   });

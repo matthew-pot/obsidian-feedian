@@ -6,6 +6,7 @@ import { I18n, contentLangFor } from "./i18n";
 import { ArticleStore } from "./store";
 import { parseXSource, xReady, xSourceUrl, isXUrl, fetchXPosts, xMe, xUserByName, xListName, compareIds, type XSource, type XFetcher } from "./feeds/x";
 import { parseFeed, discoverFeeds, discoverIcons, youtubeFeedUrl, youtubeNoShorts, htmlToText, type ParsedFeed } from "./feeds/parse";
+import { clampLead, leadFromWeights } from "./catalog/priority";
 import { languageOrder, resolveTag, tagQuotas, searchCatalog, suggestFeeds, type Catalog, type CatalogFeed, type SearchHit, type Suggestion } from "./catalog/catalog";
 import { topField, CONTENT_LANGS, normalizeTerm } from "./catalog/vocab";
 import { claudeFindSources, codexFindSources, gatewayFindSources, aiAvailable, findClaude, findCodex, gatewayReady } from "./ai";
@@ -166,6 +167,13 @@ export default class FeedianPlugin extends Plugin {
     // 0.5 まで：カタログの自動更新は既定でオフだった（それでは月ごとの見直しが届かない）
     if (version < 3) this.settings.catalogAutoUpdate = true;
     // 0.9 まで：言語は比重（スライダー）で持っていた。今は並べた順が優先順位なので、比重の大きい順に並べた言語の一覧にする
+    // 比重から、いちばん近い配分（スライダーの値）も見積もって引き継ぐ（60 と 40 なら 60:40）
+    const rawLangs: unknown = raw.settings?.languages;
+    if (Array.isArray(rawLangs) && rawLangs.some((x) => x && typeof x === "object")) {
+      const weights = (rawLangs as { weight?: unknown }[]).map((x) => Number(x?.weight ?? 0)).sort((a, b) => b - a);
+      this.settings.languageLead = leadFromWeights(weights) ?? defaults.languageLead;
+    }
+    this.settings.languageLead = clampLead(this.settings.languageLead);
     this.settings.languages = languageOrder(this.settings.languages);
     if (!this.settings.languages.length) this.settings.languages = defaults.languages;
     // 行動の記録など、設定以外の項目もそのまま引き継ぐ
@@ -522,7 +530,7 @@ export default class FeedianPlugin extends Plugin {
   /** フィードを追加する画面の検索：読む言語と国のものを上にして、カタログから探す */
   searchCatalog(query: string): SearchHit[] {
     const s = this.settings;
-    return searchCatalog(this.catalog(), query, { languages: s.languages, regions: s.regions, limit: 40 });
+    return searchCatalog(this.catalog(), query, { languages: s.languages, languageLead: s.languageLead, regions: s.regions, limit: 40 });
   }
 
   /** フィードを追加する画面で、何も入れていないときのおすすめ（関心のタグに合うもの） */
@@ -530,6 +538,7 @@ export default class FeedianPlugin extends Plugin {
     const s = this.settings;
     return suggestFeeds(this.catalog(), s.interestTags, {
       languages: s.languages,
+      languageLead: s.languageLead,
       regions: s.regions,
       limit: 20,
       exclude: new Set(s.dismissedFeeds),
@@ -557,6 +566,7 @@ export default class FeedianPlugin extends Plugin {
     const s = this.settings;
     const list = suggestFeeds(this.catalog(), s.interestTags, {
       languages: s.languages,
+      languageLead: s.languageLead,
       regions: s.regions,
       limit: Math.max(6, s.interestTags.length * s.feedsPerTag * 2),
       exclude: new Set([...this.subscribedUrls(), ...s.dismissedFeeds]),
@@ -712,7 +722,7 @@ export default class FeedianPlugin extends Plugin {
       const have = s.subscriptions.filter((x) => x.fromTag === tag).length;
       const need = (quotas[rank] ?? s.feedsPerTag) - have;
       if (need <= 0) continue;
-      const list = suggestFeeds(this.catalog(), [tag], { languages: s.languages, regions: s.regions, limit: need, exclude });
+      const list = suggestFeeds(this.catalog(), [tag], { languages: s.languages, languageLead: s.languageLead, regions: s.regions, limit: need, exclude });
       for (const p of list) {
         exclude.add(p.feed.url);
         picks.push(p);
@@ -745,8 +755,9 @@ export default class FeedianPlugin extends Plugin {
   }
 
   /** 言語と国・地域を変える（言語と国・地域の画面から） */
-  async setLocalePrefs(languages: string[], regions: string[]): Promise<void> {
+  async setLocalePrefs(languages: string[], languageLead: number, regions: string[]): Promise<void> {
     this.settings.languages = [...new Set(languages)];
+    this.settings.languageLead = clampLead(languageLead);
     this.settings.regions = [...new Set(regions)];
     this.settings.localeConfirmed = true;
     await this.saveAll();

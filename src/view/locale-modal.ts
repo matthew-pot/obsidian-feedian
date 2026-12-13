@@ -9,6 +9,7 @@ import { sharesOf } from "./shares";
 import { renderRankedList } from "./ranked-list";
 import type FeedianPlugin from "../main";
 import { rankedLanguages } from "../catalog/catalog";
+import { LANGUAGE_LEAD } from "../catalog/priority";
 import { CONTENT_LANGS } from "../catalog/vocab";
 import { LANG_NAMES } from "../settings";
 import {
@@ -21,6 +22,8 @@ import {
 export class LocaleModal extends Modal {
   /** 読む言語（優先順） */
   private languages: string[];
+  /** 言語の配分（2言語のときの1番目の割合 %） */
+  private lead: number;
   /** 関心のある国・地域（優先順） */
   private regions: string[];
 
@@ -31,6 +34,7 @@ export class LocaleModal extends Modal {
   ) {
     super(plugin.app);
     this.languages = [...plugin.settings.languages];
+    this.lead = plugin.settings.languageLead;
     this.regions = [...plugin.settings.regions];
     // 初めてのときは、端末から推定した国を最初から入れておく（外せる）
     if (first && !this.regions.length) this.regions = guessRegions();
@@ -66,12 +70,13 @@ export class LocaleModal extends Modal {
     // ---- 言語（並べた順が優先順位） ----
     el.createEl("h3", { cls: "feedian-locale-h", text: t("locale.languages") });
     el.createEl("p", { cls: "feedian-muted", text: t("locale.languagesDesc") });
-    // 順位から決まる割合も添えて、上に置くほど多くなることが見えるようにする
-    const shares = sharesOf(rankedLanguages(this.languages).map((l) => l.weight));
-    renderRankedList(el, {
+    // 順位と配分から決まる割合も添えて、上に置くほど多くなることが見えるようにする
+    const shares = () => sharesOf(rankedLanguages(this.languages, this.lead).map((l) => l.weight));
+    const initial = shares();
+    const langList = renderRankedList(el, {
       items: this.languages,
       label: (l) => LANG_NAMES[l] ?? l,
-      note: (i) => `${shares[i] ?? 0}%`,
+      note: (i) => `${initial[i] ?? 0}%`,
       minItems: 1,
       text: rankText,
       onChange: (next) => {
@@ -79,6 +84,25 @@ export class LocaleModal extends Modal {
         this.render();
       },
     });
+    // 配分：上の言語にどれだけ寄せるか（2言語以上のとき）。動かす間は画面を作り直さず、割合の表示だけを書き換える
+    if (this.languages.length >= 2) {
+      const row = new Setting(el)
+        .setClass("feedian-locale-balance")
+        .setName(t("locale.balance"))
+        .setDesc(t("locale.balanceDesc"));
+      row.controlEl.createSpan({ cls: "feedian-balance-end", text: t("locale.balanceEven") });
+      row.addSlider((sl) =>
+        sl
+          .setLimits(LANGUAGE_LEAD.min, LANGUAGE_LEAD.max, 1)
+          .setValue(this.lead)
+          .onChange((v) => {
+            this.lead = v;
+            const pct = shares();
+            langList.querySelectorAll(".feedian-rank-note").forEach((n, k) => n.setText(`${pct[k] ?? 0}%`));
+          }),
+      );
+      row.controlEl.createSpan({ cls: "feedian-balance-end", text: t("locale.balanceFocus") });
+    }
     const unused = CONTENT_LANGS.filter((l) => !this.languages.includes(l));
     if (unused.length) {
       new Setting(el).addDropdown((d) => {
@@ -148,7 +172,7 @@ export class LocaleModal extends Modal {
         .setButtonText(t("locale.save"))
         .setCta()
         .onClick(async () => {
-          await this.plugin.setLocalePrefs(this.languages, this.regions);
+          await this.plugin.setLocalePrefs(this.languages, this.lead, this.regions);
           this.close();
         }),
     );

@@ -927,6 +927,19 @@
   text-align: end;
   font-variant-numeric: tabular-nums;
 }
+/* 言語の配分のスライダー：両端に「ほぼ均等」「1番目に集中」 */
+.feedian-locale-modal .feedian-locale-balance .setting-item-control {
+  gap: var(--size-4-2);
+}
+/* スライダーの生の値（67 など）は出さない。効き目は各行の割合で見える */
+.feedian-locale-modal .feedian-locale-balance .slider-value {
+  display: none;
+}
+.feedian-balance-end {
+  color: var(--text-muted);
+  font-size: var(--font-ui-smaller);
+  white-space: nowrap;
+}
 .feedian-rank-btn:disabled {
   opacity: 0.3;
   cursor: default;

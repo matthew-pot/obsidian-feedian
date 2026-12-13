@@ -5,7 +5,7 @@
 import { Graph, personalizedPageRank } from "../graph/graph";
 import { CONCEPTS, TERM_INDEX, VOCAB, normalizeTerm, topField } from "./vocab";
 import { REGIONAL_FIELDS, regionFactor } from "./regions";
-import { PRIORITY_BETA, rankWeight } from "./priority";
+import { LANGUAGE_LEAD, PRIORITY_BETA, betaFromLead, rankWeight } from "./priority";
 
 export { PRIORITY_BETA, rankWeight };
 
@@ -40,10 +40,6 @@ export interface LanguageWeight {
   weight: number;
 }
 
-/**
- * 読む言語は、並べた順が優先順位。順位から比重を決める：1番目を 1、2番目を 1/2、3番目を 1/3…とする
- * （2言語なら 67% と 33%、3言語なら 55%・27%・18%）。上の言語ほど多く、下の言語も外れはしない。
- */
 /** 関心のタグの重み（前のタグほど重い） */
 export function tagWeight(index: number): number {
   return rankWeight(index, PRIORITY_BETA.tags);
@@ -70,8 +66,13 @@ export function tagQuotas(count: number, perTag: number): number[] {
   return out;
 }
 
-export function rankedLanguages(languages: readonly string[]): LanguageWeight[] {
-  return [...new Set(languages)].map((lang, i) => ({ lang, weight: rankWeight(i, PRIORITY_BETA.languages) }));
+/**
+ * 読む言語は、並べた順が優先順位。順位から比重を決める：重み = 順位^−β。β は利用者がスライダーで決める配分 lead から求める
+ * （既定の 67 なら 2言語で 67% と 33%、3言語で 55%・27%・18%。51 ならほぼ均等、90 なら 90% と 10%）。上の言語ほど多く、下の言語も外れはしない。
+ */
+export function rankedLanguages(languages: readonly string[], lead: number = LANGUAGE_LEAD.default): LanguageWeight[] {
+  const beta = betaFromLead(lead);
+  return [...new Set(languages)].map((lang, i) => ({ lang, weight: rankWeight(i, beta) }));
 }
 
 /**
@@ -137,6 +138,8 @@ function buildGraph(feeds: CatalogFeed[]): Graph {
 export interface SuggestOptions {
   /** 読む言語（優先順） */
   languages: readonly string[];
+  /** 言語の配分（2言語のときの1番目の割合 %。priority.ts の LANGUAGE_LEAD） */
+  languageLead?: number;
   /** 選ぶ件数の合計 */
   limit: number;
   /** 除外するフィードの URL（購読中・外したもの） */
@@ -146,7 +149,7 @@ export interface SuggestOptions {
 }
 
 export function suggestFeeds(catalog: Catalog, tags: string[], opts: SuggestOptions): Suggestion[] {
-  const langs = rankedLanguages(opts.languages);
+  const langs = rankedLanguages(opts.languages, opts.languageLead);
   const langSet = new Set(langs.map((l) => l.lang));
   const usable = catalog.feeds.filter((f) => f.status !== "stopped" && langSet.has(f.lang) && !opts.exclude?.has(f.url));
   if (usable.length === 0 || tags.length === 0) return [];
@@ -294,6 +297,8 @@ export interface SearchHit {
 export interface SearchOptions {
   /** 読む言語（優先順） */
   languages: readonly string[];
+  /** 言語の配分（2言語のときの1番目の割合 %） */
+  languageLead?: number;
   regions?: string[];
   limit?: number;
 }
@@ -326,7 +331,7 @@ export function searchCatalog(catalog: Catalog, query: string, opts: SearchOptio
   // 名前がそのまま合う話題があれば、一部だけ合う話題（machine learning の learning など）は外す
   const best = Math.max(0, ...conceptScore.values());
   for (const [id, s] of conceptScore) if (s < best * 0.75) conceptScore.delete(id);
-  const weights = new Map(rankedLanguages(opts.languages).map((l) => [l.lang, l.weight]));
+  const weights = new Map(rankedLanguages(opts.languages, opts.languageLead).map((l) => [l.lang, l.weight]));
   const hits: SearchHit[] = [];
   for (const feed of catalog.feeds) {
     if (feed.status === "stopped") continue;
