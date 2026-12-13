@@ -1,5 +1,5 @@
 {
-  "version": "2026-12-13T09:21:12.271Z",
+  "version": "2026-12-13T16:05:27.209Z",
   "feeds": [
     {
       "id": "3arrafni-com-feed-xml",
@@ -98,6 +98,25 @@
       "failures": 0
     },
     {
+      "id": "al-sharq-com-rss-latestnews",
+      "url": "https://www.al-sharq.com/rss/latestNews",
+      "title": "Al-Sharq",
+      "siteUrl": "https://al-sharq.com",
+      "lang": "ar",
+      "region": "QA",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "politics-society"
+      ],
+      "fulltext": "feed",
+      "perDay": 29,
+      "status": "trial",
+      "addedAt": "2026-12-13",
+      "lastPublished": "2026-12-13",
+      "failures": 0
+    },
+    {
       "id": "alhurra-com-feed",
       "url": "https://alhurra.com/feed",
       "title": "الحرة",
@@ -169,6 +188,25 @@
       ],
       "fulltext": "page",
       "perDay": 9,
+      "status": "trial",
+      "addedAt": "2026-12-13",
+      "lastPublished": "2026-12-13",
+      "failures": 0
+    },
+    {
+      "id": "alquds-com-ar-rss",
+      "url": "https://alquds.com/ar/rss",
+      "title": "خلاصة جريدة القدس",
+      "siteUrl": "https://alquds.com/ar/posts",
+      "lang": "ar",
+      "region": "",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "politics-society"
+      ],
+      "fulltext": "page",
+      "perDay": 29,
       "status": "trial",
       "addedAt": "2026-12-13",
       "lastPublished": "2026-12-13",
@@ -309,6 +347,25 @@
       "failures": 0
     },
     {
+      "id": "bbc-com-arabic-index-xml",
+      "url": "https://www.bbc.com/arabic/index.xml",
+      "title": "BBC Arabic",
+      "siteUrl": "https://www.bbc.co.uk/arabic",
+      "lang": "ar",
+      "region": "",
+      "kind": "article",
+      "nature": "news",
+      "tags": [
+        "world-news"
+      ],
+      "fulltext": "page",
+      "perDay": 0,
+      "status": "trial",
+      "addedAt": "2026-12-13",
+      "lastPublished": "2026-12-13",
+      "failures": 0
+    },
+    {
       "id": "bbci-co-uk-arabic-rss-xml",
       "url": "https://feeds.bbci.co.uk/arabic/rss.xml",
       "title": "BBC Arabic",
@@ -323,6 +380,25 @@
       ],
       "fulltext": "page",
       "perDay": 0,
+      "status": "trial",
+      "addedAt": "2026-12-13",
+      "lastPublished": "2026-12-13",
+      "failures": 0
+    },
+    {
+      "id": "echoroukonline-com-feed",
+      "url": "https://www.echoroukonline.com/feed",
+      "title": "الشروق أونلاين",
+      "siteUrl": "https://www.echoroukonline.com/",
+      "lang": "ar",
+      "region": "",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "politics-society"
+      ],
+      "fulltext": "page",
+      "perDay": 9,
       "status": "trial",
       "addedAt": "2026-12-13",
       "lastPublished": "2026-12-13",
@@ -654,6 +730,25 @@
       "failures": 0
     },
     {
+      "id": "news-un-org-feed-subscribe-ar-news-all-rss-xml",
+      "url": "https://news.un.org/feed/subscribe/ar/news/all/rss.xml",
+      "title": "أخبار الأمم المتحدة - منظور عالمي قصص إنسانية",
+      "siteUrl": "https://news.un.org/ar/",
+      "lang": "ar",
+      "region": "",
+      "kind": "article",
+      "nature": "official",
+      "tags": [
+        "world-news"
+      ],
+      "fulltext": "page",
+      "perDay": 9.7,
+      "status": "trial",
+      "addedAt": "2026-12-13",
+      "lastPublished": "2026-12-11",
+      "failures": 0
+    },
+    {
       "id": "nok6a-net-feed",
       "url": "https://www.nok6a.net/feed/",
       "title": "مجلة نقطة العلمية",
@@ -822,6 +917,45 @@
       "status": "trial",
       "addedAt": "2026-12-13",
       "lastPublished": null,
+      "failures": 0
+    },
+    {
+      "id": "youtube-com-feeds-videos-xml",
+      "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULFCv1Pd24oPErw5S7zJWltnQ",
+      "title": "Aljazeera Mubasher - الجزيرة مباشر",
+      "siteUrl": "http://www.youtube.com/feeds/videos.xml?playlist_id=UULFCv1Pd24oPErw5S7zJWltnQ",
+      "lang": "ar",
+      "region": "",
+      "kind": "video",
+      "nature": "news",
+      "ownership": "state",
+      "tags": [
+        "world-news"
+      ],
+      "fulltext": "feed",
+      "perDay": 0.2,
+      "status": "trial",
+      "addedAt": "2026-12-13",
+      "lastPublished": "2026-12-10",
+      "failures": 0
+    },
+    {
+      "id": "youtube-com-feeds-videos-xml",
+      "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULFxjpGbfoLy6oodYdiyzQE4g",
+      "title": "Asharq Bloomberg الشرق بلومبرغ",
+      "siteUrl": "http://www.youtube.com/feeds/videos.xml?playlist_id=UULFxjpGbfoLy6oodYdiyzQE4g",
+      "lang": "ar",
+      "region": "",
+      "kind": "video",
+      "nature": "news",
+      "tags": [
+        "world-news"
+      ],
+      "fulltext": "feed",
+      "perDay": 10.8,
+      "status": "trial",
+      "addedAt": "2026-12-13",
+      "lastPublished": "2026-12-13",
       "failures": 0
     },
     {
@@ -1172,6 +1306,44 @@
       "failures": 0
     },
     {
+      "id": "capital-de-rss",
+      "url": "https://www.capital.de/rss",
+      "title": "Capital.de",
+      "siteUrl": "https://www.capital.de/?utm_medium=standard&utm_source=rss",
+      "lang": "de",
+      "region": "DE",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "business"
+      ],
+      "fulltext": "page",
+      "perDay": 9.1,
+      "status": "trial",
+      "addedAt": "2026-12-13",
+      "lastPublished": "2026-12-13",
+      "failures": 0
+    },
+    {
+      "id": "cicero-de-rss-xml",
+      "url": "https://www.cicero.de/rss.xml",
+      "title": "Cicero Online - Magazin für politische Kultur",
+      "siteUrl": "https://www.cicero.de/",
+      "lang": "de",
+      "region": "DE",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "politics-society"
+      ],
+      "fulltext": "page",
+      "perDay": 0.9,
+      "status": "trial",
+      "addedAt": "2026-12-13",
+      "lastPublished": "2026-12-11",
+      "failures": 0
+    },
+    {
       "id": "computerbase-de-rss-news-xml",
       "url": "https://www.computerbase.de/rss/news.xml",
       "title": "ComputerBase",
@@ -1402,6 +1574,44 @@
       "failures": 0
     },
     {
+      "id": "falter-at-rss",
+      "url": "https://www.falter.at/rss",
+      "title": "FALTER.at",
+      "siteUrl": "https://www.falter.at/rss",
+      "lang": "de",
+      "region": "AT",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "politics-society"
+      ],
+      "fulltext": "page",
+      "perDay": 22.1,
+      "status": "trial",
+      "addedAt": "2026-12-13",
+      "lastPublished": "2026-12-13",
+      "failures": 0
+    },
+    {
+      "id": "faz-net-rss-aktuell",
+      "url": "https://www.faz.net/rss/aktuell/",
+      "title": "Aktuell - FAZ.NET",
+      "siteUrl": "https://www.faz.net/aktuell/",
+      "lang": "de",
+      "region": "DE",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "politics-society"
+      ],
+      "fulltext": "page",
+      "perDay": 0.2,
+      "status": "trial",
+      "addedAt": "2026-12-13",
+      "lastPublished": "2026-12-13",
+      "failures": 0
+    },
+    {
       "id": "faz-net-rss-aktuell-feuilleton",
       "url": "https://www.faz.net/rss/aktuell/feuilleton/",
       "title": "Feuilleton - FAZ.NET",
@@ -1415,6 +1625,44 @@
       ],
       "fulltext": "page",
       "perDay": 0.2,
+      "status": "trial",
+      "addedAt": "2026-12-13",
+      "lastPublished": "2026-12-13",
+      "failures": 0
+    },
+    {
+      "id": "fr-de-rssfeed-rdf",
+      "url": "https://www.fr.de/rssfeed.rdf",
+      "title": "Frankfurter Rundschau - Startseite",
+      "siteUrl": "https://www.fr.de/",
+      "lang": "de",
+      "region": "DE",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "politics-society"
+      ],
+      "fulltext": "page",
+      "perDay": 39,
+      "status": "trial",
+      "addedAt": "2026-12-13",
+      "lastPublished": "2026-12-13",
+      "failures": 0
+    },
+    {
+      "id": "freitag-de-rss",
+      "url": "https://www.freitag.de/@@RSS",
+      "title": "der Freitag",
+      "siteUrl": "https://www.freitag.de",
+      "lang": "de",
+      "region": "DE",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "politics-society"
+      ],
+      "fulltext": "page",
+      "perDay": 11.9,
       "status": "trial",
       "addedAt": "2026-12-13",
       "lastPublished": "2026-12-13",
@@ -1576,6 +1824,25 @@
       "failures": 0
     },
     {
+      "id": "mdr-de-nachrichten-index-rss-xml",
+      "url": "https://www.mdr.de/nachrichten/index-rss.xml",
+      "title": "MDR Aktuell – Nachrichten für Sachsen, Sachsen-Anhalt und Thüringen",
+      "siteUrl": "https://www.mdr.de/nachrichten",
+      "lang": "de",
+      "region": "DE",
+      "kind": "article",
+      "nature": "news",
+      "tags": [
+        "politics-society"
+      ],
+      "fulltext": "page",
+      "perDay": 20.3,
+      "status": "trial",
+      "addedAt": "2026-12-13",
+      "lastPublished": "2026-12-13",
+      "failures": 0
+    },
+    {
       "id": "monopol-magazin-de-rss-xml",
       "url": "https://www.monopol-magazin.de/rss.xml",
       "title": "Monopol - Magazin für Kunst und Leben",
@@ -1611,6 +1878,25 @@
       "status": "trial",
       "addedAt": "2026-12-13",
       "lastPublished": "2026-12-11",
+      "failures": 0
+    },
+    {
+      "id": "ndr-de-home-index-rss-xml",
+      "url": "https://www.ndr.de/home/index-rss.xml",
+      "title": "NDR.de - Das Beste am Norden - Radio - Fernsehen - Nachrichten",
+      "siteUrl": "https://www.ndr.de/",
+      "lang": "de",
+      "region": "DE",
+      "kind": "article",
+      "nature": "news",
+      "tags": [
+        "politics-society"
+      ],
+      "fulltext": "page",
+      "perDay": 0.1,
+      "status": "trial",
+      "addedAt": "2026-12-13",
+      "lastPublished": "2026-12-13",
       "failures": 0
     },
     {
@@ -1842,6 +2128,26 @@
       "status": "trial",
       "addedAt": "2026-12-13",
       "lastPublished": "2026-12-10",
+      "failures": 0
+    },
+    {
+      "id": "rss-dw-com-rdf-rss-de-all",
+      "url": "https://rss.dw.com/rdf/rss-de-all",
+      "title": "Deutsche Welle: DW.com Deutsch",
+      "siteUrl": "https://www.dw.com/german/?maca=de-rss-de-all-1119-rdf",
+      "lang": "de",
+      "region": "",
+      "kind": "article",
+      "nature": "news",
+      "ownership": "public",
+      "tags": [
+        "world-news"
+      ],
+      "fulltext": "page",
+      "perDay": 0.9,
+      "status": "trial",
+      "addedAt": "2026-12-13",
+      "lastPublished": "2026-12-13",
       "failures": 0
     },
     {
@@ -2116,6 +2422,25 @@
       "failures": 0
     },
     {
+      "id": "tagesanzeiger-ch-rss-html",
+      "url": "https://www.tagesanzeiger.ch/rss.html",
+      "title": "Tages-Anzeiger News-Briefing",
+      "siteUrl": "https://www.tagesanzeiger.ch",
+      "lang": "de",
+      "region": "CH",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "politics-society"
+      ],
+      "fulltext": "page",
+      "perDay": 0.1,
+      "status": "trial",
+      "addedAt": "2026-12-13",
+      "lastPublished": "2026-12-13",
+      "failures": 0
+    },
+    {
       "id": "tagesschau-de-wirtschaft-finanzen-index-rss2-xml",
       "url": "https://www.tagesschau.de/wirtschaft/finanzen/index~rss2.xml",
       "title": "Finanznachrichten und Marktberichte",
@@ -2150,6 +2475,25 @@
       ],
       "fulltext": "page",
       "perDay": 23.4,
+      "status": "trial",
+      "addedAt": "2026-12-13",
+      "lastPublished": "2026-12-13",
+      "failures": 0
+    },
+    {
+      "id": "tagesspiegel-de-contentexport-feed-home",
+      "url": "https://www.tagesspiegel.de/contentexport/feed/home",
+      "title": "tagesspiegel.de: News",
+      "siteUrl": "https://www.tagesspiegel.de",
+      "lang": "de",
+      "region": "DE",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "politics-society"
+      ],
+      "fulltext": "page",
+      "perDay": 0,
       "status": "trial",
       "addedAt": "2026-12-13",
       "lastPublished": "2026-12-13",
@@ -2233,6 +2577,25 @@
       "failures": 0
     },
     {
+      "id": "watson-ch-api-1-0-rss-index-xml",
+      "url": "https://www.watson.ch/api/1.0/rss/index.xml",
+      "title": "Watson: News ohne Bla Bla",
+      "siteUrl": "https://www.watson.ch/api/1.0/rss/index.xml",
+      "lang": "de",
+      "region": "CH",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "politics-society"
+      ],
+      "fulltext": "page",
+      "perDay": 0.4,
+      "status": "trial",
+      "addedAt": "2026-12-13",
+      "lastPublished": "2026-12-13",
+      "failures": 0
+    },
+    {
       "id": "welt-de-feeds-latest-rss",
       "url": "https://www.welt.de/feeds/latest.rss",
       "title": "Nachrichten - WELT",
@@ -2249,6 +2612,139 @@
       "status": "trial",
       "addedAt": "2026-12-13",
       "lastPublished": "2026-12-13",
+      "failures": 0
+    },
+    {
+      "id": "wiwo-de-contentexport-feed-rss-schlagzeilen",
+      "url": "https://www.wiwo.de/contentexport/feed/rss/schlagzeilen",
+      "title": "WirtschaftsWoche Online Schlagzeilen",
+      "siteUrl": "https://www.wiwo.de/",
+      "lang": "de",
+      "region": "DE",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "business"
+      ],
+      "fulltext": "page",
+      "perDay": 19,
+      "status": "trial",
+      "addedAt": "2026-12-13",
+      "lastPublished": "2026-12-13",
+      "failures": 0
+    },
+    {
+      "id": "www1-wdr-de-uebersicht-100-feed",
+      "url": "https://www1.wdr.de/uebersicht-100.feed",
+      "title": "WDR.de",
+      "siteUrl": "https://www1.wdr.de/uebersicht-100.html",
+      "lang": "de",
+      "region": "DE",
+      "kind": "article",
+      "nature": "news",
+      "tags": [
+        "politics-society"
+      ],
+      "fulltext": "page",
+      "perDay": 0,
+      "status": "trial",
+      "addedAt": "2026-12-13",
+      "lastPublished": "2026-12-13",
+      "failures": 0
+    },
+    {
+      "id": "youtube-com-feeds-videos-xml",
+      "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULFcweJsCV2TUP_kzMX25U-oQ",
+      "title": "BR24",
+      "siteUrl": "http://www.youtube.com/feeds/videos.xml?playlist_id=UULFcweJsCV2TUP_kzMX25U-oQ",
+      "lang": "de",
+      "region": "DE",
+      "kind": "video",
+      "nature": "news",
+      "tags": [
+        "politics-society"
+      ],
+      "fulltext": "feed",
+      "perDay": 5.2,
+      "status": "trial",
+      "addedAt": "2026-12-13",
+      "lastPublished": "2026-12-13",
+      "failures": 0
+    },
+    {
+      "id": "youtube-com-feeds-videos-xml",
+      "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULFMIgOXM2JEQ2Pv2d0_PVfcg",
+      "title": "DW Deutsch",
+      "siteUrl": "http://www.youtube.com/feeds/videos.xml?playlist_id=UULFMIgOXM2JEQ2Pv2d0_PVfcg",
+      "lang": "de",
+      "region": "",
+      "kind": "video",
+      "nature": "news",
+      "tags": [
+        "world-news"
+      ],
+      "fulltext": "feed",
+      "perDay": 2,
+      "status": "trial",
+      "addedAt": "2026-12-13",
+      "lastPublished": "2026-12-13",
+      "failures": 0
+    },
+    {
+      "id": "youtube-com-feeds-videos-xml",
+      "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULF1w6pNGiiLdZgyNpXUnA4Zw",
+      "title": "SPIEGEL TV & DER SPIEGEL",
+      "siteUrl": "http://www.youtube.com/feeds/videos.xml?playlist_id=UULF1w6pNGiiLdZgyNpXUnA4Zw",
+      "lang": "de",
+      "region": "DE",
+      "kind": "video",
+      "nature": "media",
+      "tags": [
+        "politics-society"
+      ],
+      "fulltext": "feed",
+      "perDay": 0.6,
+      "status": "trial",
+      "addedAt": "2026-12-13",
+      "lastPublished": "2026-12-13",
+      "failures": 0
+    },
+    {
+      "id": "youtube-com-feeds-videos-xml",
+      "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULFZMsvbAhhRblVGXmEXW8TSA",
+      "title": "WELT Nachrichtensender",
+      "siteUrl": "http://www.youtube.com/feeds/videos.xml?playlist_id=UULFZMsvbAhhRblVGXmEXW8TSA",
+      "lang": "de",
+      "region": "DE",
+      "kind": "video",
+      "nature": "news",
+      "tags": [
+        "politics-society"
+      ],
+      "fulltext": "feed",
+      "perDay": 14,
+      "status": "trial",
+      "addedAt": "2026-12-13",
+      "lastPublished": "2026-12-13",
+      "failures": 0
+    },
+    {
+      "id": "youtube-com-feeds-videos-xml",
+      "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULFLoWcRy-ZjA-Erh0p_VDLjQ",
+      "title": "Y-Kollektiv",
+      "siteUrl": "http://www.youtube.com/feeds/videos.xml?playlist_id=UULFLoWcRy-ZjA-Erh0p_VDLjQ",
+      "lang": "de",
+      "region": "DE",
+      "kind": "video",
+      "nature": "media",
+      "tags": [
+        "politics-society"
+      ],
+      "fulltext": "feed",
+      "perDay": 0.1,
+      "status": "trial",
+      "addedAt": "2026-12-13",
+      "lastPublished": "2026-12-07",
       "failures": 0
     },
     {
@@ -2516,6 +3012,25 @@
       "status": "trial",
       "addedAt": "2026-12-13",
       "lastPublished": "2026-12-03",
+      "failures": 0
+    },
+    {
+      "id": "zdf-de-rss-zdf-nachrichten",
+      "url": "https://www.zdf.de/rss/zdf/nachrichten",
+      "title": "ZDFheute",
+      "siteUrl": "https://www.zdfheute.de/rss/zdf/nachrichten",
+      "lang": "de",
+      "region": "DE",
+      "kind": "article",
+      "nature": "news",
+      "tags": [
+        "politics-society"
+      ],
+      "fulltext": "page",
+      "perDay": 0.1,
+      "status": "trial",
+      "addedAt": "2026-12-13",
+      "lastPublished": "2026-12-13",
       "failures": 0
     },
     {
@@ -9696,6 +10211,25 @@
       "failures": 0
     },
     {
+      "id": "timesofindia-indiatimes-com-rssfeedstopstories-cms",
+      "url": "https://timesofindia.indiatimes.com/rssfeedstopstories.cms",
+      "title": "Times of India",
+      "siteUrl": "https://timesofindia.indiatimes.com",
+      "lang": "en",
+      "region": "IN",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "politics-society"
+      ],
+      "fulltext": "page",
+      "perDay": 33.5,
+      "status": "trial",
+      "addedAt": "2026-12-13",
+      "lastPublished": "2026-12-13",
+      "failures": 0
+    },
+    {
       "id": "tomsguide-com-feeds-all",
       "url": "https://www.tomsguide.com/feeds/all",
       "title": "Latest from Tom's Guide",
@@ -10114,6 +10648,25 @@
       "status": "trial",
       "addedAt": "2026-12-13",
       "lastPublished": "2026-12-13",
+      "failures": 0
+    },
+    {
+      "id": "youtube-com-feeds-videos-xml",
+      "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULF2D2CMWXMOVWx7giW1n3LIg",
+      "title": "Andrew Huberman",
+      "siteUrl": "http://www.youtube.com/feeds/videos.xml?playlist_id=UULF2D2CMWXMOVWx7giW1n3LIg",
+      "lang": "en",
+      "region": "",
+      "kind": "video",
+      "nature": "personal",
+      "tags": [
+        "neuroscience"
+      ],
+      "fulltext": "feed",
+      "perDay": 0.3,
+      "status": "trial",
+      "addedAt": "2026-12-13",
+      "lastPublished": "2026-12-10",
       "failures": 0
     },
     {
@@ -14467,6 +15020,25 @@
       "failures": 0
     },
     {
+      "id": "cooperativa-cl-noticias-site-tax-port-all-rss-3-1-xml",
+      "url": "https://www.cooperativa.cl/noticias/site/tax/port/all/rss_3___1.xml",
+      "title": "Cooperativa.cl: Noticias de Chile y el mundo - País, Deportes y más",
+      "siteUrl": "https://www.cooperativa.cl/",
+      "lang": "es",
+      "region": "CL",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "politics-society"
+      ],
+      "fulltext": "feed",
+      "perDay": 14,
+      "status": "trial",
+      "addedAt": "2026-12-13",
+      "lastPublished": "2026-12-13",
+      "failures": 0
+    },
+    {
       "id": "criptonoticias-com-feed",
       "url": "https://www.criptonoticias.com/feed/",
       "title": "CriptoNoticias – Noticias de Bitcoin, Ethereum y criptomonedas",
@@ -14679,6 +15251,25 @@
       "failures": 0
     },
     {
+      "id": "elcomercio-pe-arcio-rss",
+      "url": "https://elcomercio.pe/arcio/rss/",
+      "title": "El Comercio",
+      "siteUrl": "https://elcomercio.pe",
+      "lang": "es",
+      "region": "PE",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "politics-society"
+      ],
+      "fulltext": "feed",
+      "perDay": 8.2,
+      "status": "trial",
+      "addedAt": "2026-12-13",
+      "lastPublished": "2026-12-13",
+      "failures": 0
+    },
+    {
       "id": "eldiario-es-rss",
       "url": "https://www.eldiario.es/rss/",
       "title": "elDiario.es - elDiario.es",
@@ -14714,6 +15305,25 @@
       "status": "trial",
       "addedAt": "2026-12-13",
       "lastPublished": "2026-12-10",
+      "failures": 0
+    },
+    {
+      "id": "elespanol-com-rss",
+      "url": "https://www.elespanol.com/rss/",
+      "title": "El Español - Home",
+      "siteUrl": "https://www.elespanol.com/",
+      "lang": "es",
+      "region": "ES",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "politics-society"
+      ],
+      "fulltext": "page",
+      "perDay": 9.5,
+      "status": "trial",
+      "addedAt": "2026-12-13",
+      "lastPublished": "2026-12-13",
       "failures": 0
     },
     {
@@ -15005,6 +15615,26 @@
       "failures": 0
     },
     {
+      "id": "france24-com-es-rss",
+      "url": "https://www.france24.com/es/rss",
+      "title": "France 24 - Noticias y actualidad internacional en vivo",
+      "siteUrl": "https://www.france24.com/es/",
+      "lang": "es",
+      "region": "",
+      "kind": "article",
+      "nature": "news",
+      "ownership": "public",
+      "tags": [
+        "world-news"
+      ],
+      "fulltext": "page",
+      "perDay": 22.4,
+      "status": "trial",
+      "addedAt": "2026-12-13",
+      "lastPublished": "2026-12-13",
+      "failures": 0
+    },
+    {
       "id": "genbeta-com-feedburner-xml",
       "url": "https://www.genbeta.com/feedburner.xml",
       "title": "Genbeta",
@@ -15113,6 +15743,25 @@
       ],
       "fulltext": "feed",
       "perDay": 28.5,
+      "status": "trial",
+      "addedAt": "2026-12-13",
+      "lastPublished": "2026-12-13",
+      "failures": 0
+    },
+    {
+      "id": "infolibre-es-rss",
+      "url": "https://www.infolibre.es/rss",
+      "title": "infoLibre - infoLibre",
+      "siteUrl": "https://www.infolibre.es/",
+      "lang": "es",
+      "region": "ES",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "politics-society"
+      ],
+      "fulltext": "feed",
+      "perDay": 1.8,
       "status": "trial",
       "addedAt": "2026-12-13",
       "lastPublished": "2026-12-13",
@@ -15483,6 +16132,45 @@
       "failures": 0
     },
     {
+      "id": "rss-dw-com-rdf-rss-sp-all",
+      "url": "https://rss.dw.com/rdf/rss-sp-all",
+      "title": "Deutsche Welle: DW.COM Spanish",
+      "siteUrl": "https://www.dw.com/spanish/?maca=spa-rss-sp-all-1122-rdf",
+      "lang": "es",
+      "region": "",
+      "kind": "article",
+      "nature": "news",
+      "ownership": "public",
+      "tags": [
+        "world-news"
+      ],
+      "fulltext": "page",
+      "perDay": 10.6,
+      "status": "trial",
+      "addedAt": "2026-12-13",
+      "lastPublished": "2026-12-13",
+      "failures": 0
+    },
+    {
+      "id": "rss-elconfidencial-com-espana",
+      "url": "https://rss.elconfidencial.com/espana/",
+      "title": "España",
+      "siteUrl": "https://rss.elconfidencial.com/espana/",
+      "lang": "es",
+      "region": "ES",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "politics-society"
+      ],
+      "fulltext": "feed",
+      "perDay": 0.6,
+      "status": "trial",
+      "addedAt": "2026-12-13",
+      "lastPublished": "2026-12-13",
+      "failures": 0
+    },
+    {
       "id": "sopitas-com-feed",
       "url": "https://www.sopitas.com/feed/",
       "title": "Sopitas.com",
@@ -15636,6 +16324,120 @@
       "status": "trial",
       "addedAt": "2026-12-13",
       "lastPublished": "2026-12-13",
+      "failures": 0
+    },
+    {
+      "id": "youtube-com-feeds-videos-xml",
+      "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULFnsvJeZO4RigQ898WdDNoBw",
+      "title": "EL PAÍS",
+      "siteUrl": "http://www.youtube.com/feeds/videos.xml?playlist_id=UULFnsvJeZO4RigQ898WdDNoBw",
+      "lang": "es",
+      "region": "ES",
+      "kind": "video",
+      "nature": "media",
+      "tags": [
+        "politics-society"
+      ],
+      "fulltext": "feed",
+      "perDay": 9.3,
+      "status": "trial",
+      "addedAt": "2026-12-13",
+      "lastPublished": "2026-12-13",
+      "failures": 0
+    },
+    {
+      "id": "youtube-com-feeds-videos-xml",
+      "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULFvsU0EGXN7Su7MfNqcTGNHg",
+      "title": "Infobae",
+      "siteUrl": "http://www.youtube.com/feeds/videos.xml?playlist_id=UULFvsU0EGXN7Su7MfNqcTGNHg",
+      "lang": "es",
+      "region": "AR",
+      "kind": "video",
+      "nature": "media",
+      "tags": [
+        "politics-society"
+      ],
+      "fulltext": "feed",
+      "perDay": 7.8,
+      "status": "trial",
+      "addedAt": "2026-12-13",
+      "lastPublished": "2026-12-13",
+      "failures": 0
+    },
+    {
+      "id": "youtube-com-feeds-videos-xml",
+      "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULFUsm-fannqOY02PNN67C0KA",
+      "title": "NMás",
+      "siteUrl": "http://www.youtube.com/feeds/videos.xml?playlist_id=UULFUsm-fannqOY02PNN67C0KA",
+      "lang": "es",
+      "region": "MX",
+      "kind": "video",
+      "nature": "news",
+      "tags": [
+        "politics-society"
+      ],
+      "fulltext": "feed",
+      "perDay": 14,
+      "status": "trial",
+      "addedAt": "2026-12-13",
+      "lastPublished": "2026-12-13",
+      "failures": 0
+    },
+    {
+      "id": "youtube-com-feeds-videos-xml",
+      "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULF7QZIf0dta-XPXsp9Hv4dTw",
+      "title": "RTVE Noticias",
+      "siteUrl": "http://www.youtube.com/feeds/videos.xml?playlist_id=UULF7QZIf0dta-XPXsp9Hv4dTw",
+      "lang": "es",
+      "region": "ES",
+      "kind": "video",
+      "nature": "news",
+      "tags": [
+        "politics-society"
+      ],
+      "fulltext": "feed",
+      "perDay": 11.8,
+      "status": "trial",
+      "addedAt": "2026-12-13",
+      "lastPublished": "2026-12-13",
+      "failures": 0
+    },
+    {
+      "id": "youtube-com-feeds-videos-xml",
+      "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULFj6PcyLvpnIRT_2W_mwa9Aw",
+      "title": "Todo Noticias",
+      "siteUrl": "http://www.youtube.com/feeds/videos.xml?playlist_id=UULFj6PcyLvpnIRT_2W_mwa9Aw",
+      "lang": "es",
+      "region": "AR",
+      "kind": "video",
+      "nature": "news",
+      "tags": [
+        "politics-society"
+      ],
+      "fulltext": "feed",
+      "perDay": 14,
+      "status": "trial",
+      "addedAt": "2026-12-13",
+      "lastPublished": "2026-12-13",
+      "failures": 0
+    },
+    {
+      "id": "youtube-com-feeds-videos-xml",
+      "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULFECJDeK0MNapZbpaOzxrUPA",
+      "title": "Luisito Comunica",
+      "siteUrl": "http://www.youtube.com/feeds/videos.xml?playlist_id=UULFECJDeK0MNapZbpaOzxrUPA",
+      "lang": "es",
+      "region": "",
+      "kind": "video",
+      "nature": "personal",
+      "tags": [
+        "travel"
+      ],
+      "fulltext": "feed",
+      "perDay": 0.1,
+      "status": "trial",
+      "addedAt": "2026-12-13",
+      "lastPublished": "2026-11-27",
       "failures": 0
     },
     {
@@ -15944,6 +16746,63 @@
       "failures": 0
     },
     {
+      "id": "01net-com-feed",
+      "url": "https://www.01net.com/feed/",
+      "title": "01net.com",
+      "siteUrl": "https://www.01net.com/",
+      "lang": "fr",
+      "region": "FR",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "technology"
+      ],
+      "fulltext": "page",
+      "perDay": 14.2,
+      "status": "trial",
+      "addedAt": "2026-12-13",
+      "lastPublished": "2026-12-13",
+      "failures": 0
+    },
+    {
+      "id": "20minutes-fr-feeds-rss-une-xml",
+      "url": "https://www.20minutes.fr/feeds/rss-une.xml",
+      "title": "20Minutes - Une",
+      "siteUrl": "https://www.20minutes.fr",
+      "lang": "fr",
+      "region": "FR",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "politics-society"
+      ],
+      "fulltext": "page",
+      "perDay": 6.9,
+      "status": "trial",
+      "addedAt": "2026-12-13",
+      "lastPublished": "2026-12-13",
+      "failures": 0
+    },
+    {
+      "id": "24heures-ch-rss-html",
+      "url": "https://www.24heures.ch/rss.html",
+      "title": "24 Heures L'essentiel du jour",
+      "siteUrl": "https://www.24heures.ch",
+      "lang": "fr",
+      "region": "CH",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "politics-society"
+      ],
+      "fulltext": "page",
+      "perDay": 5.3,
+      "status": "trial",
+      "addedAt": "2026-12-13",
+      "lastPublished": "2026-12-13",
+      "failures": 0
+    },
+    {
       "id": "7sur7-be-rss-xml",
       "url": "https://www.7sur7.be/rss.xml",
       "title": "7sur7:home",
@@ -16033,6 +16892,25 @@
       ],
       "fulltext": "page",
       "perDay": 7.1,
+      "status": "trial",
+      "addedAt": "2026-12-13",
+      "lastPublished": "2026-12-13",
+      "failures": 0
+    },
+    {
+      "id": "bfmtv-com-rss-news-24-7",
+      "url": "https://www.bfmtv.com/rss/news-24-7/",
+      "title": "Home Fil actu - actualités",
+      "siteUrl": "https://www.bfmtv.com/news-24-7/",
+      "lang": "fr",
+      "region": "FR",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "politics-society"
+      ],
+      "fulltext": "page",
+      "perDay": 29,
       "status": "trial",
       "addedAt": "2026-12-13",
       "lastPublished": "2026-12-13",
@@ -16136,6 +17014,25 @@
       "failures": 0
     },
     {
+      "id": "clubic-com-feed-news-rss",
+      "url": "https://www.clubic.com/feed/news.rss",
+      "title": "Feed Clubic",
+      "siteUrl": "https://www.clubic.com/",
+      "lang": "fr",
+      "region": "FR",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "technology"
+      ],
+      "fulltext": "page",
+      "perDay": 25.2,
+      "status": "trial",
+      "addedAt": "2026-12-13",
+      "lastPublished": "2026-12-13",
+      "failures": 0
+    },
+    {
       "id": "connaissancedesarts-com-feed",
       "url": "https://www.connaissancedesarts.com/feed/",
       "title": "Connaissance des Arts",
@@ -16149,6 +17046,25 @@
       ],
       "fulltext": "feed",
       "perDay": 4.5,
+      "status": "trial",
+      "addedAt": "2026-12-13",
+      "lastPublished": "2026-12-13",
+      "failures": 0
+    },
+    {
+      "id": "courrierinternational-com-feed-all-rss-xml",
+      "url": "https://www.courrierinternational.com/feed/all/rss.xml",
+      "title": "Courrier international - Actualités France et Monde, vidéos, infographies",
+      "siteUrl": "https://www.courrierinternational.com/feed/all/rss.xml",
+      "lang": "fr",
+      "region": "FR",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "world-news"
+      ],
+      "fulltext": "page",
+      "perDay": 19,
       "status": "trial",
       "addedAt": "2026-12-13",
       "lastPublished": "2026-12-13",
@@ -16289,6 +17205,26 @@
       "failures": 0
     },
     {
+      "id": "france24-com-fr-rss",
+      "url": "https://www.france24.com/fr/rss",
+      "title": "France 24 - Infos, news & actualités - L'information internationale en direct",
+      "siteUrl": "https://www.france24.com/fr/",
+      "lang": "fr",
+      "region": "",
+      "kind": "article",
+      "nature": "news",
+      "ownership": "public",
+      "tags": [
+        "world-news"
+      ],
+      "fulltext": "page",
+      "perDay": 23,
+      "status": "trial",
+      "addedAt": "2026-12-13",
+      "lastPublished": "2026-12-13",
+      "failures": 0
+    },
+    {
       "id": "francetvinfo-fr-sports-rss",
       "url": "https://www.francetvinfo.fr/sports.rss",
       "title": "franceinfo- Sports",
@@ -16367,6 +17303,25 @@
       "failures": 0
     },
     {
+      "id": "humanite-fr-feed",
+      "url": "https://www.humanite.fr/feed",
+      "title": "L'Humanité",
+      "siteUrl": "https://www.humanite.fr",
+      "lang": "fr",
+      "region": "FR",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "politics-society"
+      ],
+      "fulltext": "page",
+      "perDay": 19,
+      "status": "trial",
+      "addedAt": "2026-12-13",
+      "lastPublished": "2026-12-13",
+      "failures": 0
+    },
+    {
       "id": "ici-radio-canada-ca-rss-4159",
       "url": "https://ici.radio-canada.ca/rss/4159",
       "title": "Radio-Canada | À la une",
@@ -16422,6 +17377,25 @@
       "status": "trial",
       "addedAt": "2026-12-13",
       "lastPublished": "2026-12-10",
+      "failures": 0
+    },
+    {
+      "id": "jeuneafrique-com-feed",
+      "url": "https://www.jeuneafrique.com/feed/",
+      "title": "Jeune Afrique Feed - Contents - Jeune Afrique",
+      "siteUrl": "https://www.jeuneafrique.com/",
+      "lang": "fr",
+      "region": "",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "world-news"
+      ],
+      "fulltext": "page",
+      "perDay": 9.2,
+      "status": "trial",
+      "addedAt": "2026-12-13",
+      "lastPublished": "2026-12-13",
       "failures": 0
     },
     {
@@ -16552,6 +17526,25 @@
       ],
       "fulltext": "page",
       "perDay": 9,
+      "status": "trial",
+      "addedAt": "2026-12-13",
+      "lastPublished": "2026-12-13",
+      "failures": 0
+    },
+    {
+      "id": "latribune-fr-rss-rubriques-actualite-html",
+      "url": "https://www.latribune.fr/rss/rubriques/actualite.html",
+      "title": "La Tribune - rubriques/economie-2",
+      "siteUrl": "https://www.latribune.fr/rubriques/economie-2",
+      "lang": "fr",
+      "region": "FR",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "business"
+      ],
+      "fulltext": "page",
+      "perDay": 4.8,
       "status": "trial",
       "addedAt": "2026-12-13",
       "lastPublished": "2026-12-13",
@@ -16748,6 +17741,25 @@
       "failures": 0
     },
     {
+      "id": "lexpress-fr-arc-outboundfeeds-rss-alaune-xml",
+      "url": "https://www.lexpress.fr/arc/outboundfeeds/rss/alaune.xml",
+      "title": "L'Express.fr",
+      "siteUrl": "https://www.lexpress.fr",
+      "lang": "fr",
+      "region": "FR",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "politics-society"
+      ],
+      "fulltext": "feed",
+      "perDay": 18.8,
+      "status": "trial",
+      "addedAt": "2026-12-13",
+      "lastPublished": "2026-12-13",
+      "failures": 0
+    },
+    {
       "id": "linuxfr-org-news-atom",
       "url": "https://linuxfr.org/news.atom",
       "title": "LinuxFr.org : les dépêches",
@@ -16824,6 +17836,25 @@
       "failures": 0
     },
     {
+      "id": "marianne-net-rss-xml",
+      "url": "https://www.marianne.net/rss.xml",
+      "title": "Flux d'actualité Marianne.net",
+      "siteUrl": "https://www.marianne.net",
+      "lang": "fr",
+      "region": "FR",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "politics-society"
+      ],
+      "fulltext": "page",
+      "perDay": 9.1,
+      "status": "trial",
+      "addedAt": "2026-12-13",
+      "lastPublished": "2026-12-13",
+      "failures": 0
+    },
+    {
       "id": "mediapart-fr-articles-feed",
       "url": "https://www.mediapart.fr/articles/feed",
       "title": "Mediapart",
@@ -16843,6 +17874,25 @@
       "failures": 0
     },
     {
+      "id": "monde-diplomatique-fr-rss",
+      "url": "https://www.monde-diplomatique.fr/rss/",
+      "title": "Le Monde diplomatique",
+      "siteUrl": "https://www.monde-diplomatique.fr/",
+      "lang": "fr",
+      "region": "FR",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "world-news"
+      ],
+      "fulltext": "page",
+      "perDay": 1.7,
+      "status": "trial",
+      "addedAt": "2026-12-13",
+      "lastPublished": "2026-12-12",
+      "failures": 0
+    },
+    {
       "id": "next-ink-feed",
       "url": "https://next.ink/feed/",
       "title": "Next - Flux Complet",
@@ -16859,6 +17909,25 @@
       "status": "trial",
       "addedAt": "2026-12-13",
       "lastPublished": "2026-12-12",
+      "failures": 0
+    },
+    {
+      "id": "nouvelobs-com-a-la-une-rss-xml",
+      "url": "https://www.nouvelobs.com/a-la-une/rss.xml",
+      "title": "Le Nouvel Obs",
+      "siteUrl": "https://www.nouvelobs.com/a-la-une/rss.xml",
+      "lang": "fr",
+      "region": "FR",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "politics-society"
+      ],
+      "fulltext": "page",
+      "perDay": 0.6,
+      "status": "trial",
+      "addedAt": "2026-12-13",
+      "lastPublished": "2026-12-13",
       "failures": 0
     },
     {
@@ -16895,6 +17964,25 @@
       ],
       "fulltext": "page",
       "perDay": 14,
+      "status": "trial",
+      "addedAt": "2026-12-13",
+      "lastPublished": "2026-12-13",
+      "failures": 0
+    },
+    {
+      "id": "ouest-france-fr-rss-une",
+      "url": "https://www.ouest-france.fr/rss/une",
+      "title": "Ouest France.fr - L'actualité en direct, en continu et en images",
+      "siteUrl": "https://www.ouest-france.fr/rss/une",
+      "lang": "fr",
+      "region": "FR",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "politics-society"
+      ],
+      "fulltext": "page",
+      "perDay": 9,
       "status": "trial",
       "addedAt": "2026-12-13",
       "lastPublished": "2026-12-13",
@@ -16939,6 +18027,25 @@
       "failures": 0
     },
     {
+      "id": "radiofrance-fr-franceinter-rss",
+      "url": "https://www.radiofrance.fr/franceinter/rss",
+      "title": "France Inter - Actualités",
+      "siteUrl": "https://www.radiofrance.fr/franceinter/rss",
+      "lang": "fr",
+      "region": "FR",
+      "kind": "article",
+      "nature": "news",
+      "tags": [
+        "politics-society"
+      ],
+      "fulltext": "page",
+      "perDay": 19,
+      "status": "trial",
+      "addedAt": "2026-12-13",
+      "lastPublished": "2026-12-13",
+      "failures": 0
+    },
+    {
       "id": "reporterre-net-spip-php",
       "url": "https://reporterre.net/spip.php?page=backend",
       "title": "Reporterre, le média de l'écologie - Indépendant et en accès libre",
@@ -16971,6 +18078,46 @@
       ],
       "fulltext": "feed",
       "perDay": 1.4,
+      "status": "trial",
+      "addedAt": "2026-12-13",
+      "lastPublished": "2026-12-13",
+      "failures": 0
+    },
+    {
+      "id": "rfi-fr-fr-afrique-rss",
+      "url": "https://www.rfi.fr/fr/afrique/rss",
+      "title": "L'actualité économique et politique en Afrique et au Maghreb en direct - RFI",
+      "siteUrl": "https://www.rfi.fr/fr/afrique/",
+      "lang": "fr",
+      "region": "",
+      "kind": "article",
+      "nature": "news",
+      "ownership": "public",
+      "tags": [
+        "world-news"
+      ],
+      "fulltext": "page",
+      "perDay": 12.8,
+      "status": "trial",
+      "addedAt": "2026-12-13",
+      "lastPublished": "2026-12-13",
+      "failures": 0
+    },
+    {
+      "id": "rfi-fr-fr-rss",
+      "url": "https://www.rfi.fr/fr/rss",
+      "title": "RFI - Actualités, info, news en direct - Radio France Internationale",
+      "siteUrl": "https://www.rfi.fr/fr/",
+      "lang": "fr",
+      "region": "",
+      "kind": "article",
+      "nature": "news",
+      "ownership": "public",
+      "tags": [
+        "world-news"
+      ],
+      "fulltext": "page",
+      "perDay": 22,
       "status": "trial",
       "addedAt": "2026-12-13",
       "lastPublished": "2026-12-13",
@@ -17054,6 +18201,25 @@
       "failures": 0
     },
     {
+      "id": "tdg-ch-rss-html",
+      "url": "https://www.tdg.ch/rss.html",
+      "title": "Tribune de Genève Front 1 - 5",
+      "siteUrl": "https://www.tdg.ch",
+      "lang": "fr",
+      "region": "CH",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "politics-society"
+      ],
+      "fulltext": "page",
+      "perDay": 5.1,
+      "status": "trial",
+      "addedAt": "2026-12-13",
+      "lastPublished": "2026-12-13",
+      "failures": 0
+    },
+    {
       "id": "tourmag-com-xml-syndication-rss",
       "url": "https://www.tourmag.com/xml/syndication.rss",
       "title": "TourMaG.com, le média spécialiste du tourisme francophone",
@@ -17092,6 +18258,25 @@
       "failures": 0
     },
     {
+      "id": "valeursactuelles-com-feed",
+      "url": "https://www.valeursactuelles.com/feed",
+      "title": "Valeurs actuelles",
+      "siteUrl": "https://www.valeursactuelles.com",
+      "lang": "fr",
+      "region": "FR",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "politics-society"
+      ],
+      "fulltext": "feed",
+      "perDay": 9,
+      "status": "trial",
+      "addedAt": "2026-12-13",
+      "lastPublished": "2026-12-13",
+      "failures": 0
+    },
+    {
       "id": "village-justice-com-articles-spip-php",
       "url": "https://www.village-justice.com/articles/spip.php?page=backend",
       "title": "Village de la Justice",
@@ -17108,6 +18293,158 @@
       "status": "trial",
       "addedAt": "2026-12-13",
       "lastPublished": "2026-12-12",
+      "failures": 0
+    },
+    {
+      "id": "youtube-com-feeds-videos-xml",
+      "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULFXwDLMDV86ldKoFVc_g8P0g",
+      "title": "BFMTV",
+      "siteUrl": "http://www.youtube.com/feeds/videos.xml?playlist_id=UULFXwDLMDV86ldKoFVc_g8P0g",
+      "lang": "fr",
+      "region": "FR",
+      "kind": "video",
+      "nature": "news",
+      "tags": [
+        "politics-society"
+      ],
+      "fulltext": "feed",
+      "perDay": 8,
+      "status": "trial",
+      "addedAt": "2026-12-13",
+      "lastPublished": "2026-12-13",
+      "failures": 0
+    },
+    {
+      "id": "youtube-com-feeds-videos-xml",
+      "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULFCCPCZNChQdGa9EkATeye4g",
+      "title": "FRANCE 24",
+      "siteUrl": "http://www.youtube.com/feeds/videos.xml?playlist_id=UULFCCPCZNChQdGa9EkATeye4g",
+      "lang": "fr",
+      "region": "",
+      "kind": "video",
+      "nature": "news",
+      "tags": [
+        "world-news"
+      ],
+      "fulltext": "feed",
+      "perDay": 14,
+      "status": "trial",
+      "addedAt": "2026-12-13",
+      "lastPublished": "2026-12-13",
+      "failures": 0
+    },
+    {
+      "id": "youtube-com-feeds-videos-xml",
+      "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULFJldRgT_D7Am-ErRHQZ90uw",
+      "title": "France Inter",
+      "siteUrl": "http://www.youtube.com/feeds/videos.xml?playlist_id=UULFJldRgT_D7Am-ErRHQZ90uw",
+      "lang": "fr",
+      "region": "FR",
+      "kind": "video",
+      "nature": "news",
+      "tags": [
+        "politics-society"
+      ],
+      "fulltext": "feed",
+      "perDay": 5.2,
+      "status": "trial",
+      "addedAt": "2026-12-13",
+      "lastPublished": "2026-12-13",
+      "failures": 0
+    },
+    {
+      "id": "youtube-com-feeds-videos-xml",
+      "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULFUo1RqYV8tGjV38sQ8S5p9A",
+      "title": "HugoDécrypte - Grands formats",
+      "siteUrl": "http://www.youtube.com/feeds/videos.xml?playlist_id=UULFUo1RqYV8tGjV38sQ8S5p9A",
+      "lang": "fr",
+      "region": "FR",
+      "kind": "video",
+      "nature": "media",
+      "tags": [
+        "politics-society"
+      ],
+      "fulltext": "feed",
+      "perDay": 0.1,
+      "status": "trial",
+      "addedAt": "2026-12-13",
+      "lastPublished": "2026-12-06",
+      "failures": 0
+    },
+    {
+      "id": "youtube-com-feeds-videos-xml",
+      "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULFHQda5vLxrH0Ff0I0kMq4zw",
+      "title": "Konbini",
+      "siteUrl": "http://www.youtube.com/feeds/videos.xml?playlist_id=UULFHQda5vLxrH0Ff0I0kMq4zw",
+      "lang": "fr",
+      "region": "FR",
+      "kind": "video",
+      "nature": "media",
+      "tags": [
+        "culture-humanities"
+      ],
+      "fulltext": "feed",
+      "perDay": 0.5,
+      "status": "trial",
+      "addedAt": "2026-12-13",
+      "lastPublished": "2026-12-10",
+      "failures": 0
+    },
+    {
+      "id": "youtube-com-feeds-videos-xml",
+      "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULFewhc0fvja891XkpIPGRMxQ",
+      "title": "LCI",
+      "siteUrl": "http://www.youtube.com/feeds/videos.xml?playlist_id=UULFewhc0fvja891XkpIPGRMxQ",
+      "lang": "fr",
+      "region": "FR",
+      "kind": "video",
+      "nature": "news",
+      "tags": [
+        "politics-society"
+      ],
+      "fulltext": "feed",
+      "perDay": 6.3,
+      "status": "trial",
+      "addedAt": "2026-12-13",
+      "lastPublished": "2026-12-13",
+      "failures": 0
+    },
+    {
+      "id": "youtube-com-feeds-videos-xml",
+      "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULFCDz_XYeKWd0OIyjp95dqyQ",
+      "title": "Le Figaro",
+      "siteUrl": "http://www.youtube.com/feeds/videos.xml?playlist_id=UULFCDz_XYeKWd0OIyjp95dqyQ",
+      "lang": "fr",
+      "region": "FR",
+      "kind": "video",
+      "nature": "media",
+      "tags": [
+        "politics-society"
+      ],
+      "fulltext": "feed",
+      "perDay": 2.5,
+      "status": "trial",
+      "addedAt": "2026-12-13",
+      "lastPublished": "2026-12-13",
+      "failures": 0
+    },
+    {
+      "id": "youtube-com-feeds-videos-xml",
+      "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULFdnaDhU-LDQrIEEmSIfq0-Q",
+      "title": "Mediapart",
+      "siteUrl": "http://www.youtube.com/feeds/videos.xml?playlist_id=UULFdnaDhU-LDQrIEEmSIfq0-Q",
+      "lang": "fr",
+      "region": "FR",
+      "kind": "video",
+      "nature": "media",
+      "tags": [
+        "politics-society"
+      ],
+      "fulltext": "feed",
+      "perDay": 0.5,
+      "status": "trial",
+      "addedAt": "2026-12-13",
+      "lastPublished": "2026-12-13",
       "failures": 0
     },
     {
@@ -17359,6 +18696,25 @@
       "failures": 0
     },
     {
+      "id": "aajtak-in-rssfeeds",
+      "url": "https://www.aajtak.in/rssfeeds/?id=home",
+      "title": "आज तक",
+      "siteUrl": "https://www.aajtak.in/",
+      "lang": "hi",
+      "region": "IN",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "politics-society"
+      ],
+      "fulltext": "page",
+      "perDay": 17.7,
+      "status": "trial",
+      "addedAt": "2026-12-13",
+      "lastPublished": "2026-12-13",
+      "failures": 0
+    },
+    {
       "id": "abplive-com-home-feed",
       "url": "https://www.abplive.com/home/feed",
       "title": "home",
@@ -17372,6 +18728,25 @@
       ],
       "fulltext": "page",
       "perDay": 5.5,
+      "status": "trial",
+      "addedAt": "2026-12-13",
+      "lastPublished": "2026-12-13",
+      "failures": 0
+    },
+    {
+      "id": "amarujala-com-rss-breaking-news-xml",
+      "url": "https://www.amarujala.com/rss/breaking-news.xml",
+      "title": "Latest And Breaking Hindi News Headlines, News In Hindi | अमर उजाला हिंदी न्यूज़ | - Amar Ujala",
+      "siteUrl": "https://www.amarujala.com",
+      "lang": "hi",
+      "region": "IN",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "politics-society"
+      ],
+      "fulltext": "page",
+      "perDay": 10,
       "status": "trial",
       "addedAt": "2026-12-13",
       "lastPublished": "2026-12-13",
@@ -17743,6 +19118,26 @@
       "failures": 0
     },
     {
+      "id": "hindi-economictimes-com-sitemap-rssfeed-xml",
+      "url": "https://hindi.economictimes.com/sitemap/rssfeed.xml",
+      "title": "Business News, Business Samachar, शेयर बाजार, स्टॉक मार्केट न्यूज़, सेंसेक्स, निफ्टी, Gold Price",
+      "siteUrl": "https://hindi.economictimes.com/",
+      "lang": "hi",
+      "region": "IN",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "finance",
+        "business"
+      ],
+      "fulltext": "page",
+      "perDay": 29,
+      "status": "trial",
+      "addedAt": "2026-12-13",
+      "lastPublished": "2026-12-13",
+      "failures": 0
+    },
+    {
       "id": "hindi-gadgets360-com-rss-feeds",
       "url": "https://hindi.gadgets360.com/rss/feeds",
       "title": "RSS Feeds  : RSS Feeds - Gadgets360 Hindi",
@@ -17837,6 +19232,63 @@
       "failures": 0
     },
     {
+      "id": "navbharattimes-indiatimes-com-langapi-sitemap-gstandrssfeed-",
+      "url": "https://navbharattimes.indiatimes.com/langapi/sitemap/gstandrssfeed.xml",
+      "title": "Hindi News: आज की ताजा खबरें, ब्रेकिंग न्यूज़ और Top News Headlines | नवभारत टाइम्स",
+      "siteUrl": "https://navbharattimes.indiatimes.com",
+      "lang": "hi",
+      "region": "IN",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "politics-society"
+      ],
+      "fulltext": "page",
+      "perDay": 0.1,
+      "status": "trial",
+      "addedAt": "2026-12-13",
+      "lastPublished": "2026-12-13",
+      "failures": 0
+    },
+    {
+      "id": "navjivanindia-com-feed",
+      "url": "https://www.navjivanindia.com/feed/",
+      "title": "Navjivan",
+      "siteUrl": "https://www.navjivanindia.com",
+      "lang": "hi",
+      "region": "IN",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "politics-society"
+      ],
+      "fulltext": "feed",
+      "perDay": 6,
+      "status": "trial",
+      "addedAt": "2026-12-13",
+      "lastPublished": "2026-12-13",
+      "failures": 0
+    },
+    {
+      "id": "news-un-org-feed-subscribe-hi-news-all-rss-xml",
+      "url": "https://news.un.org/feed/subscribe/hi/news/all/rss.xml",
+      "title": "यूएन समाचार - वैश्विक परिप्रेक्ष्य मानव कहानियां",
+      "siteUrl": "https://news.un.org/hi/",
+      "lang": "hi",
+      "region": "",
+      "kind": "article",
+      "nature": "official",
+      "tags": [
+        "world-news"
+      ],
+      "fulltext": "page",
+      "perDay": 3.6,
+      "status": "trial",
+      "addedAt": "2026-12-13",
+      "lastPublished": "2026-12-11",
+      "failures": 0
+    },
+    {
       "id": "prabhatkhabar-com-feed",
       "url": "https://www.prabhatkhabar.com/feed/",
       "title": "Prabhat Khabar",
@@ -17853,6 +19305,25 @@
       "status": "trial",
       "addedAt": "2026-12-13",
       "lastPublished": "2026-12-13",
+      "failures": 0
+    },
+    {
+      "id": "satyagrah-com-feed",
+      "url": "https://www.satyagrah.com/feed",
+      "title": "सत्याग्रह । समाचार • लेख • रिपोर्ट्स",
+      "siteUrl": "https://www.satyagrah.com",
+      "lang": "hi",
+      "region": "IN",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "politics-society"
+      ],
+      "fulltext": "feed",
+      "perDay": 0.1,
+      "status": "trial",
+      "addedAt": "2026-12-13",
+      "lastPublished": "2026-12-02",
       "failures": 0
     },
     {
@@ -17891,6 +19362,120 @@
       "status": "trial",
       "addedAt": "2026-12-13",
       "lastPublished": "2026-12-13",
+      "failures": 0
+    },
+    {
+      "id": "youtube-com-feeds-videos-xml",
+      "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULFl8wUKzoUVzg7U6ky1ZR8hQ",
+      "title": "Navbharat Times नवभारत टाइम्स",
+      "siteUrl": "http://www.youtube.com/feeds/videos.xml?playlist_id=UULFl8wUKzoUVzg7U6ky1ZR8hQ",
+      "lang": "hi",
+      "region": "IN",
+      "kind": "video",
+      "nature": "media",
+      "tags": [
+        "politics-society"
+      ],
+      "fulltext": "feed",
+      "perDay": 12.9,
+      "status": "trial",
+      "addedAt": "2026-12-13",
+      "lastPublished": "2026-12-13",
+      "failures": 0
+    },
+    {
+      "id": "youtube-com-feeds-videos-xml",
+      "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULFPP3etACgdUWvizcES1dJ8Q",
+      "title": "News18 India",
+      "siteUrl": "http://www.youtube.com/feeds/videos.xml?playlist_id=UULFPP3etACgdUWvizcES1dJ8Q",
+      "lang": "hi",
+      "region": "IN",
+      "kind": "video",
+      "nature": "news",
+      "tags": [
+        "politics-society"
+      ],
+      "fulltext": "feed",
+      "perDay": 14,
+      "status": "trial",
+      "addedAt": "2026-12-13",
+      "lastPublished": "2026-12-13",
+      "failures": 0
+    },
+    {
+      "id": "youtube-com-feeds-videos-xml",
+      "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULF6WzPg6yxF9dQx2_O6R4lww",
+      "title": "Nitish Rajput",
+      "siteUrl": "http://www.youtube.com/feeds/videos.xml?playlist_id=UULF6WzPg6yxF9dQx2_O6R4lww",
+      "lang": "hi",
+      "region": "IN",
+      "kind": "video",
+      "nature": "personal",
+      "tags": [
+        "politics-society"
+      ],
+      "fulltext": "feed",
+      "perDay": 0,
+      "status": "trial",
+      "addedAt": "2026-12-13",
+      "lastPublished": "2026-12-04",
+      "failures": 0
+    },
+    {
+      "id": "youtube-com-feeds-videos-xml",
+      "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULFISgnSNwqQ2i8lhCun3KtQg",
+      "title": "Sansad TV",
+      "siteUrl": "http://www.youtube.com/feeds/videos.xml?playlist_id=UULFISgnSNwqQ2i8lhCun3KtQg",
+      "lang": "hi",
+      "region": "IN",
+      "kind": "video",
+      "nature": "official",
+      "tags": [
+        "politics-society"
+      ],
+      "fulltext": "feed",
+      "perDay": 12,
+      "status": "trial",
+      "addedAt": "2026-12-13",
+      "lastPublished": "2026-12-13",
+      "failures": 0
+    },
+    {
+      "id": "youtube-com-feeds-videos-xml",
+      "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULFCnvxw3fhw1Kx4uDOD-4xqA",
+      "title": "Science Journey",
+      "siteUrl": "http://www.youtube.com/feeds/videos.xml?playlist_id=UULFCnvxw3fhw1Kx4uDOD-4xqA",
+      "lang": "hi",
+      "region": "IN",
+      "kind": "video",
+      "nature": "personal",
+      "tags": [
+        "science"
+      ],
+      "fulltext": "feed",
+      "perDay": 0.1,
+      "status": "trial",
+      "addedAt": "2026-12-13",
+      "lastPublished": "2026-12-09",
+      "failures": 0
+    },
+    {
+      "id": "youtube-com-feeds-videos-xml",
+      "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULFVOTBwF0vnSxMRIbfSE_K_g",
+      "title": "Labour Law Advisor",
+      "siteUrl": "http://www.youtube.com/feeds/videos.xml?playlist_id=UULFVOTBwF0vnSxMRIbfSE_K_g",
+      "lang": "hi",
+      "region": "IN",
+      "kind": "video",
+      "nature": "personal",
+      "tags": [
+        "personal-finance"
+      ],
+      "fulltext": "feed",
+      "perDay": 0.1,
+      "status": "trial",
+      "addedAt": "2026-12-13",
+      "lastPublished": "2026-12-06",
       "failures": 0
     },
     {
@@ -18603,6 +20188,25 @@
       "failures": 0
     },
     {
+      "id": "hot-detik-com-rss",
+      "url": "https://hot.detik.com/rss",
+      "title": "Hot - Detikcom",
+      "siteUrl": "https://hot.detik.com/",
+      "lang": "id",
+      "region": "ID",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "entertainment"
+      ],
+      "fulltext": "page",
+      "perDay": 19.8,
+      "status": "trial",
+      "addedAt": "2026-12-13",
+      "lastPublished": "2026-12-13",
+      "failures": 0
+    },
+    {
       "id": "idxchannel-com-rss",
       "url": "https://www.idxchannel.com/rss",
       "title": "IDX Channel - Berita Ekonomi, Bisnis & Investasi Terkini Hari Ini",
@@ -18638,6 +20242,25 @@
       "status": "trial",
       "addedAt": "2026-12-13",
       "lastPublished": "2026-12-11",
+      "failures": 0
+    },
+    {
+      "id": "inet-detik-com-rss",
+      "url": "https://inet.detik.com/rss",
+      "title": "Inet - Detikcom",
+      "siteUrl": "https://inet.detik.com/",
+      "lang": "id",
+      "region": "ID",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "technology"
+      ],
+      "fulltext": "page",
+      "perDay": 30.4,
+      "status": "trial",
+      "addedAt": "2026-12-13",
+      "lastPublished": "2026-12-13",
       "failures": 0
     },
     {
@@ -18717,6 +20340,44 @@
       "failures": 0
     },
     {
+      "id": "lapi-kumparan-com-v2-0-rss",
+      "url": "https://lapi.kumparan.com/v2.0/rss/",
+      "title": "kumparan - #kumparanAdalahJawaban",
+      "siteUrl": "https://kumparan.com",
+      "lang": "id",
+      "region": "ID",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "politics-society"
+      ],
+      "fulltext": "feed",
+      "perDay": 24,
+      "status": "trial",
+      "addedAt": "2026-12-13",
+      "lastPublished": "2026-12-13",
+      "failures": 0
+    },
+    {
+      "id": "liputan6-com-rss-news",
+      "url": "https://feed.liputan6.com/rss/news",
+      "title": "Liputan6.com Peristiwa",
+      "siteUrl": "https://www.liputan6.com",
+      "lang": "id",
+      "region": "ID",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "politics-society"
+      ],
+      "fulltext": "page",
+      "perDay": 37.2,
+      "status": "trial",
+      "addedAt": "2026-12-13",
+      "lastPublished": "2026-12-13",
+      "failures": 0
+    },
+    {
       "id": "liputan6-com-rss-otosia",
       "url": "https://feed.liputan6.com/rss/otosia",
       "title": "Liputan6.com Otosia",
@@ -18768,6 +20429,25 @@
       ],
       "fulltext": "feed",
       "perDay": 8.4,
+      "status": "trial",
+      "addedAt": "2026-12-13",
+      "lastPublished": "2026-12-13",
+      "failures": 0
+    },
+    {
+      "id": "nasional-sindonews-com-rss",
+      "url": "https://nasional.sindonews.com/rss",
+      "title": "Berita Nasional Terkini dan Terbaru Hari Ini  - SINDOnews",
+      "siteUrl": "https://nasional.sindonews.com/",
+      "lang": "id",
+      "region": "ID",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "politics-society"
+      ],
+      "fulltext": "page",
+      "perDay": 29,
       "status": "trial",
       "addedAt": "2026-12-13",
       "lastPublished": "2026-12-13",
@@ -18987,6 +20667,82 @@
     },
     {
       "id": "youtube-com-feeds-videos-xml",
+      "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULF46q-QSvoJz-1iSxPeuOqWA",
+      "title": "BBC News Indonesia",
+      "siteUrl": "http://www.youtube.com/feeds/videos.xml?playlist_id=UULF46q-QSvoJz-1iSxPeuOqWA",
+      "lang": "id",
+      "region": "",
+      "kind": "video",
+      "nature": "news",
+      "tags": [
+        "world-news"
+      ],
+      "fulltext": "feed",
+      "perDay": 0.3,
+      "status": "trial",
+      "addedAt": "2026-12-13",
+      "lastPublished": "2026-12-11",
+      "failures": 0
+    },
+    {
+      "id": "youtube-com-feeds-videos-xml",
+      "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULFoSkllfpgmFHtbVK835QaQg",
+      "title": "Official iNews",
+      "siteUrl": "http://www.youtube.com/feeds/videos.xml?playlist_id=UULFoSkllfpgmFHtbVK835QaQg",
+      "lang": "id",
+      "region": "ID",
+      "kind": "video",
+      "nature": "news",
+      "tags": [
+        "politics-society"
+      ],
+      "fulltext": "feed",
+      "perDay": 14,
+      "status": "trial",
+      "addedAt": "2026-12-13",
+      "lastPublished": "2026-12-13",
+      "failures": 0
+    },
+    {
+      "id": "youtube-com-feeds-videos-xml",
+      "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULFm2Fz7aL464TC_0uG_yagng",
+      "title": "kumparan",
+      "siteUrl": "http://www.youtube.com/feeds/videos.xml?playlist_id=UULFm2Fz7aL464TC_0uG_yagng",
+      "lang": "id",
+      "region": "ID",
+      "kind": "video",
+      "nature": "media",
+      "tags": [
+        "politics-society"
+      ],
+      "fulltext": "feed",
+      "perDay": 0.4,
+      "status": "trial",
+      "addedAt": "2026-12-13",
+      "lastPublished": "2026-12-10",
+      "failures": 0
+    },
+    {
+      "id": "youtube-com-feeds-videos-xml",
+      "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULFER4rvDnRBPr_ncYW4UCZjg",
+      "title": "tvOneNews",
+      "siteUrl": "http://www.youtube.com/feeds/videos.xml?playlist_id=UULFER4rvDnRBPr_ncYW4UCZjg",
+      "lang": "id",
+      "region": "ID",
+      "kind": "video",
+      "nature": "news",
+      "tags": [
+        "politics-society"
+      ],
+      "fulltext": "feed",
+      "perDay": 14,
+      "status": "trial",
+      "addedAt": "2026-12-13",
+      "lastPublished": "2026-12-13",
+      "failures": 0
+    },
+    {
+      "id": "youtube-com-feeds-videos-xml",
       "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULFYk4LJI0Pr6RBDWowMm-KUw",
       "title": "Deddy Corbuzier",
       "siteUrl": "http://www.youtube.com/feeds/videos.xml?playlist_id=UULFYk4LJI0Pr6RBDWowMm-KUw",
@@ -19192,6 +20948,25 @@
       "status": "trial",
       "addedAt": "2026-12-13",
       "lastPublished": "2026-12-06",
+      "failures": 0
+    },
+    {
+      "id": "adnkronos-com-rss-ultimora-xml",
+      "url": "https://www.adnkronos.com/RSS_Ultimora.xml",
+      "title": "Adnkronos - ultimora",
+      "siteUrl": "https://www.adnkronos.com",
+      "lang": "it",
+      "region": "IT",
+      "kind": "article",
+      "nature": "news",
+      "tags": [
+        "politics-society"
+      ],
+      "fulltext": "page",
+      "perDay": 19,
+      "status": "trial",
+      "addedAt": "2026-12-13",
+      "lastPublished": "2026-12-13",
       "failures": 0
     },
     {
@@ -19441,6 +21216,25 @@
       "failures": 0
     },
     {
+      "id": "editorialedomani-it-rss",
+      "url": "https://www.editorialedomani.it/rss",
+      "title": "Domani",
+      "siteUrl": "https://www.editorialedomani.it",
+      "lang": "it",
+      "region": "IT",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "politics-society"
+      ],
+      "fulltext": "page",
+      "perDay": 33.7,
+      "status": "trial",
+      "addedAt": "2026-12-13",
+      "lastPublished": "2026-12-13",
+      "failures": 0
+    },
+    {
       "id": "everyeye-it-feed-news-rss-asp",
       "url": "https://www.everyeye.it/feed_news_rss.asp",
       "title": "Everyeye.it - Videogiochi",
@@ -19515,6 +21309,25 @@
       "status": "trial",
       "addedAt": "2026-12-13",
       "lastPublished": "2026-12-13",
+      "failures": 0
+    },
+    {
+      "id": "formiche-net-feed",
+      "url": "https://formiche.net/feed/",
+      "title": "Formiche.net",
+      "siteUrl": "https://formiche.net/",
+      "lang": "it",
+      "region": "IT",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "world-news"
+      ],
+      "fulltext": "feed",
+      "perDay": 9,
+      "status": "trial",
+      "addedAt": "2026-12-13",
+      "lastPublished": "2026-12-12",
       "failures": 0
     },
     {
@@ -19690,6 +21503,25 @@
       "failures": 0
     },
     {
+      "id": "ilsole24ore-com-rss-italia-xml",
+      "url": "https://www.ilsole24ore.com/rss/italia.xml",
+      "title": "Il Sole 24 ORE - Italia",
+      "siteUrl": "https://www.ilsole24ore.com",
+      "lang": "it",
+      "region": "IT",
+      "kind": "article",
+      "nature": "news",
+      "tags": [
+        "politics-society"
+      ],
+      "fulltext": "page",
+      "perDay": 11,
+      "status": "trial",
+      "addedAt": "2026-12-13",
+      "lastPublished": "2026-12-13",
+      "failures": 0
+    },
+    {
       "id": "indire-it-feed",
       "url": "https://www.indire.it/feed/",
       "title": "INDIRE",
@@ -19838,6 +21670,25 @@
       "status": "trial",
       "addedAt": "2026-12-13",
       "lastPublished": null,
+      "failures": 0
+    },
+    {
+      "id": "linkiesta-it-feed",
+      "url": "https://www.linkiesta.it/feed/",
+      "title": "Linkiesta.it",
+      "siteUrl": "https://www.linkiesta.it/",
+      "lang": "it",
+      "region": "IT",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "politics-society"
+      ],
+      "fulltext": "feed",
+      "perDay": 11,
+      "status": "trial",
+      "addedAt": "2026-12-13",
+      "lastPublished": "2026-12-12",
       "failures": 0
     },
     {
@@ -20015,6 +21866,25 @@
       "failures": 0
     },
     {
+      "id": "rainews-it-rss-tutti",
+      "url": "https://www.rainews.it/rss/tutti",
+      "title": "RaiNews",
+      "siteUrl": "https://www.rainews.it",
+      "lang": "it",
+      "region": "IT",
+      "kind": "article",
+      "nature": "news",
+      "tags": [
+        "politics-society"
+      ],
+      "fulltext": "page",
+      "perDay": 39,
+      "status": "trial",
+      "addedAt": "2026-12-13",
+      "lastPublished": "2026-12-13",
+      "failures": 0
+    },
+    {
       "id": "raspberryitaly-com-feed",
       "url": "https://www.raspberryitaly.com/feed/",
       "title": "RaspberryItaly",
@@ -20168,6 +22038,63 @@
       "failures": 0
     },
     {
+      "id": "sportmediaset-mediaset-it-rss",
+      "url": "https://www.sportmediaset.mediaset.it/rss",
+      "title": "SportMediaset",
+      "siteUrl": "https://www.sportmediaset.mediaset.it/",
+      "lang": "it",
+      "region": "IT",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "sports"
+      ],
+      "fulltext": "page",
+      "perDay": 29,
+      "status": "trial",
+      "addedAt": "2026-12-13",
+      "lastPublished": "2026-12-13",
+      "failures": 0
+    },
+    {
+      "id": "tgcom24-mediaset-it-rss-homepage-xml",
+      "url": "https://www.tgcom24.mediaset.it/rss/homepage.xml",
+      "title": "Tgcom24",
+      "siteUrl": "https://www.tgcom24.mediaset.it/",
+      "lang": "it",
+      "region": "IT",
+      "kind": "article",
+      "nature": "news",
+      "tags": [
+        "politics-society"
+      ],
+      "fulltext": "page",
+      "perDay": 29,
+      "status": "trial",
+      "addedAt": "2026-12-13",
+      "lastPublished": "2026-12-13",
+      "failures": 0
+    },
+    {
+      "id": "today-it-rss",
+      "url": "https://www.today.it/rss",
+      "title": "Today",
+      "siteUrl": "https://www.today.it/",
+      "lang": "it",
+      "region": "IT",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "politics-society"
+      ],
+      "fulltext": "page",
+      "perDay": 24,
+      "status": "trial",
+      "addedAt": "2026-12-13",
+      "lastPublished": "2026-12-13",
+      "failures": 0
+    },
+    {
       "id": "tomshw-it-feed",
       "url": "https://www.tomshw.it/feed/",
       "title": "Tom's Hardware",
@@ -20206,6 +22133,25 @@
       "failures": 0
     },
     {
+      "id": "tuttosport-com-rss",
+      "url": "https://www.tuttosport.com/rss/",
+      "title": "Tuttosport.com - Ts",
+      "siteUrl": "https://www.tuttosport.com/",
+      "lang": "it",
+      "region": "IT",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "sports"
+      ],
+      "fulltext": "page",
+      "perDay": 29,
+      "status": "trial",
+      "addedAt": "2026-12-13",
+      "lastPublished": "2026-12-13",
+      "failures": 0
+    },
+    {
       "id": "wallstreetitalia-com-feed",
       "url": "https://www.wallstreetitalia.com/feed/",
       "title": "Wall Street Italia",
@@ -20241,6 +22187,120 @@
       "status": "stopped",
       "addedAt": "2026-12-13",
       "lastPublished": "2026-07-01",
+      "failures": 0
+    },
+    {
+      "id": "youtube-com-feeds-videos-xml",
+      "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULF2lCxEqj8bfRfYbK1FNNNkQ",
+      "title": "Corriere della Sera",
+      "siteUrl": "http://www.youtube.com/feeds/videos.xml?playlist_id=UULF2lCxEqj8bfRfYbK1FNNNkQ",
+      "lang": "it",
+      "region": "IT",
+      "kind": "video",
+      "nature": "media",
+      "tags": [
+        "politics-society"
+      ],
+      "fulltext": "feed",
+      "perDay": 12.9,
+      "status": "trial",
+      "addedAt": "2026-12-13",
+      "lastPublished": "2026-12-13",
+      "failures": 0
+    },
+    {
+      "id": "youtube-com-feeds-videos-xml",
+      "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULFWJhBqnyVdHAuxexgjghNFw",
+      "title": "Fanpage.it",
+      "siteUrl": "http://www.youtube.com/feeds/videos.xml?playlist_id=UULFWJhBqnyVdHAuxexgjghNFw",
+      "lang": "it",
+      "region": "IT",
+      "kind": "video",
+      "nature": "media",
+      "tags": [
+        "politics-society"
+      ],
+      "fulltext": "feed",
+      "perDay": 2.7,
+      "status": "trial",
+      "addedAt": "2026-12-13",
+      "lastPublished": "2026-12-12",
+      "failures": 0
+    },
+    {
+      "id": "youtube-com-feeds-videos-xml",
+      "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULFCuZicOOisRgknWUSQArudg",
+      "title": "Il Sole 24 ORE",
+      "siteUrl": "http://www.youtube.com/feeds/videos.xml?playlist_id=UULFCuZicOOisRgknWUSQArudg",
+      "lang": "it",
+      "region": "IT",
+      "kind": "video",
+      "nature": "media",
+      "tags": [
+        "business"
+      ],
+      "fulltext": "feed",
+      "perDay": 14,
+      "status": "trial",
+      "addedAt": "2026-12-13",
+      "lastPublished": "2026-12-12",
+      "failures": 0
+    },
+    {
+      "id": "youtube-com-feeds-videos-xml",
+      "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULF9ePmjVRHLL8x8vq5fOKflg",
+      "title": "La Repubblica",
+      "siteUrl": "http://www.youtube.com/feeds/videos.xml?playlist_id=UULF9ePmjVRHLL8x8vq5fOKflg",
+      "lang": "it",
+      "region": "IT",
+      "kind": "video",
+      "nature": "media",
+      "tags": [
+        "politics-society"
+      ],
+      "fulltext": "feed",
+      "perDay": 11.8,
+      "status": "trial",
+      "addedAt": "2026-12-13",
+      "lastPublished": "2026-12-12",
+      "failures": 0
+    },
+    {
+      "id": "youtube-com-feeds-videos-xml",
+      "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULFxrPzaf2B_l6NvnmIRp5EKg",
+      "title": "La7",
+      "siteUrl": "http://www.youtube.com/feeds/videos.xml?playlist_id=UULFxrPzaf2B_l6NvnmIRp5EKg",
+      "lang": "it",
+      "region": "IT",
+      "kind": "video",
+      "nature": "news",
+      "tags": [
+        "politics-society"
+      ],
+      "fulltext": "feed",
+      "perDay": 1,
+      "status": "trial",
+      "addedAt": "2026-12-13",
+      "lastPublished": "2026-12-08",
+      "failures": 0
+    },
+    {
+      "id": "youtube-com-feeds-videos-xml",
+      "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULFZM5aON36Iw0o0ngTaQSWVA",
+      "title": "Will Media",
+      "siteUrl": "http://www.youtube.com/feeds/videos.xml?playlist_id=UULFZM5aON36Iw0o0ngTaQSWVA",
+      "lang": "it",
+      "region": "IT",
+      "kind": "video",
+      "nature": "media",
+      "tags": [
+        "politics-society"
+      ],
+      "fulltext": "feed",
+      "perDay": 1.5,
+      "status": "trial",
+      "addedAt": "2026-12-13",
+      "lastPublished": "2026-12-12",
       "failures": 0
     },
     {
@@ -20510,6 +22570,25 @@
       "failures": 0
     },
     {
+      "id": "assets-wor-jp-rss-rdf-nikkei-news-rdf",
+      "url": "https://assets.wor.jp/rss/rdf/nikkei/news.rdf",
+      "title": "日経新聞 速報",
+      "siteUrl": "https://www.nikkei.com/news/category/",
+      "lang": "ja",
+      "region": "JP",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "business"
+      ],
+      "fulltext": "page",
+      "perDay": 29,
+      "status": "trial",
+      "addedAt": "2026-12-13",
+      "lastPublished": "2026-12-13",
+      "failures": 0
+    },
+    {
       "id": "automaton-media-com-feed",
       "url": "https://automaton-media.com/feed/",
       "title": "AUTOMATON",
@@ -20526,6 +22605,25 @@
       "status": "trial",
       "addedAt": "2026-12-13",
       "lastPublished": "2026-12-13",
+      "failures": 0
+    },
+    {
+      "id": "av-watch-impress-co-jp-data-rss-1-0-avw-feed-rdf",
+      "url": "https://av.watch.impress.co.jp/data/rss/1.0/avw/feed.rdf",
+      "title": "AV Watch",
+      "siteUrl": "https://av.watch.impress.co.jp",
+      "lang": "ja",
+      "region": "JP",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "gadgets"
+      ],
+      "fulltext": "page",
+      "perDay": 14.7,
+      "status": "trial",
+      "addedAt": "2026-12-13",
+      "lastPublished": "2026-12-12",
       "failures": 0
     },
     {
@@ -20664,6 +22762,25 @@
       "failures": 0
     },
     {
+      "id": "business-nikkei-com-rss-all-nb-rdf",
+      "url": "https://business.nikkei.com/rss/all_nb.rdf",
+      "title": "日経ビジネス電子版　最新記事",
+      "siteUrl": "https://business.nikkeibp.co.jp/",
+      "lang": "ja",
+      "region": "JP",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "business"
+      ],
+      "fulltext": "page",
+      "perDay": 22.5,
+      "status": "trial",
+      "addedAt": "2026-12-13",
+      "lastPublished": "2026-12-11",
+      "failures": 0
+    },
+    {
       "id": "businesslawyers-jp-rss",
       "url": "https://www.businesslawyers.jp/rss",
       "title": "BUSINESS LAWYERS",
@@ -20721,6 +22838,25 @@
       "failures": 0
     },
     {
+      "id": "cinematoday-jp-index-xml",
+      "url": "https://www.cinematoday.jp/index.xml",
+      "title": "シネマトゥデイ",
+      "siteUrl": "https://www.cinematoday.jp/",
+      "lang": "ja",
+      "region": "JP",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "film"
+      ],
+      "fulltext": "page",
+      "perDay": 18,
+      "status": "trial",
+      "addedAt": "2026-12-13",
+      "lastPublished": "2026-12-13",
+      "failures": 0
+    },
+    {
       "id": "codezine-jp-rss-new-index-xml",
       "url": "https://codezine.jp/rss/new/index.xml",
       "title": "CodeZine:新着一覧",
@@ -20760,6 +22896,25 @@
       "failures": 0
     },
     {
+      "id": "current-ndl-go-jp-rss-xml",
+      "url": "https://current.ndl.go.jp/rss.xml",
+      "title": "カレントアウェアネス・ポータル　新規掲載コンテンツのRSS",
+      "siteUrl": "https://current.ndl.go.jp",
+      "lang": "ja",
+      "region": "JP",
+      "kind": "article",
+      "nature": "official",
+      "tags": [
+        "domestic-politics"
+      ],
+      "fulltext": "page",
+      "perDay": 6.9,
+      "status": "trial",
+      "addedAt": "2026-12-13",
+      "lastPublished": "2026-12-11",
+      "failures": 0
+    },
+    {
       "id": "dc-watch-impress-co-jp-data-rss-1-0-dcw-feed-rdf",
       "url": "https://dc.watch.impress.co.jp/data/rss/1.0/dcw/feed.rdf",
       "title": "デジカメ Watch",
@@ -20779,6 +22934,25 @@
       "failures": 0
     },
     {
+      "id": "diamond-jp-list-feed-rss-dol",
+      "url": "https://diamond.jp/list/feed/rss/dol",
+      "title": "ダイヤモンド・オンライン - 新着記事",
+      "siteUrl": "https://diamond.jp/",
+      "lang": "ja",
+      "region": "JP",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "business"
+      ],
+      "fulltext": "page",
+      "perDay": 24,
+      "status": "trial",
+      "addedAt": "2026-12-13",
+      "lastPublished": "2026-12-13",
+      "failures": 0
+    },
+    {
       "id": "football-zone-net-feed",
       "url": "https://www.football-zone.net/feed",
       "title": "FOOTBALL ZONE/フットボールゾーンFOOTBALL ZONE/フットボールゾーン",
@@ -20792,6 +22966,25 @@
       ],
       "fulltext": "page",
       "perDay": 28.3,
+      "status": "trial",
+      "addedAt": "2026-12-13",
+      "lastPublished": "2026-12-13",
+      "failures": 0
+    },
+    {
+      "id": "forest-watch-impress-co-jp-data-rss-1-0-wf-feed-rdf",
+      "url": "https://forest.watch.impress.co.jp/data/rss/1.0/wf/feed.rdf",
+      "title": "窓の杜",
+      "siteUrl": "https://forest.watch.impress.co.jp",
+      "lang": "ja",
+      "region": "JP",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "technology"
+      ],
+      "fulltext": "page",
+      "perDay": 9.5,
       "status": "trial",
       "addedAt": "2026-12-13",
       "lastPublished": "2026-12-13",
@@ -20830,6 +23023,25 @@
       ],
       "fulltext": "page",
       "perDay": 25.3,
+      "status": "trial",
+      "addedAt": "2026-12-13",
+      "lastPublished": "2026-12-13",
+      "failures": 0
+    },
+    {
+      "id": "gendai-media-list-feed-rss",
+      "url": "https://gendai.media/list/feed/rss",
+      "title": "現代ビジネス",
+      "siteUrl": "https://gendai.media/",
+      "lang": "ja",
+      "region": "JP",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "politics-society"
+      ],
+      "fulltext": "feed",
+      "perDay": 28.2,
       "status": "trial",
       "addedAt": "2026-12-13",
       "lastPublished": "2026-12-13",
@@ -20876,6 +23088,25 @@
       "failures": 0
     },
     {
+      "id": "gizmodo-jp-index-xml",
+      "url": "https://www.gizmodo.jp/index.xml",
+      "title": "ギズモード・ジャパン",
+      "siteUrl": "https://www.gizmodo.jp",
+      "lang": "ja",
+      "region": "JP",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "technology"
+      ],
+      "fulltext": "page",
+      "perDay": 19,
+      "status": "trial",
+      "addedAt": "2026-12-13",
+      "lastPublished": "2026-12-13",
+      "failures": 0
+    },
+    {
       "id": "hon-jp-news-feed",
       "url": "https://hon.jp/news/feed",
       "title": "HON[.]jp News Blog",
@@ -20892,6 +23123,25 @@
       "status": "trial",
       "addedAt": "2026-12-13",
       "lastPublished": "2026-12-12",
+      "failures": 0
+    },
+    {
+      "id": "huffingtonpost-jp-feeds-index-xml",
+      "url": "https://www.huffingtonpost.jp/feeds/index.xml",
+      "title": "HuffPost Japan - Athena2 - All Posts",
+      "siteUrl": "https://www.huffingtonpost.jp",
+      "lang": "ja",
+      "region": "JP",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "politics-society"
+      ],
+      "fulltext": "page",
+      "perDay": 24.1,
+      "status": "trial",
+      "addedAt": "2026-12-13",
+      "lastPublished": "2026-12-13",
       "failures": 0
     },
     {
@@ -20971,6 +23221,25 @@
       "failures": 0
     },
     {
+      "id": "jiji-com-rss-ranking-rdf",
+      "url": "https://www.jiji.com/rss/ranking.rdf",
+      "title": "jiji.comアクセスランキング",
+      "siteUrl": "https://www.jiji.com/",
+      "lang": "ja",
+      "region": "JP",
+      "kind": "article",
+      "nature": "news",
+      "tags": [
+        "politics-society"
+      ],
+      "fulltext": "page",
+      "perDay": 4.4,
+      "status": "trial",
+      "addedAt": "2026-12-13",
+      "lastPublished": "2026-12-13",
+      "failures": 0
+    },
+    {
       "id": "jpcert-or-jp-rss-jpcert-all-rdf",
       "url": "https://www.jpcert.or.jp/rss/jpcert-all.rdf",
       "title": "統合版 JPCERT/CC RSS",
@@ -21025,6 +23294,25 @@
       "status": "trial",
       "addedAt": "2026-12-13",
       "lastPublished": "2026-12-12",
+      "failures": 0
+    },
+    {
+      "id": "kyoto-u-ac-jp-ja-feed",
+      "url": "https://www.kyoto-u.ac.jp/ja/feed/",
+      "title": "京都大学",
+      "siteUrl": "https://www.kyoto-u.ac.jp/ja",
+      "lang": "ja",
+      "region": "JP",
+      "kind": "article",
+      "nature": "official",
+      "tags": [
+        "science"
+      ],
+      "fulltext": "page",
+      "perDay": 4.5,
+      "status": "trial",
+      "addedAt": "2026-12-13",
+      "lastPublished": "2026-12-11",
       "failures": 0
     },
     {
@@ -21159,6 +23447,63 @@
       "status": "trial",
       "addedAt": "2026-12-13",
       "lastPublished": "2026-12-11",
+      "failures": 0
+    },
+    {
+      "id": "nikkansports-com-atom-xml",
+      "url": "https://www.nikkansports.com/atom.xml",
+      "title": "日刊スポーツ - nikkansports.com",
+      "siteUrl": "https://www.nikkansports.com/index.html",
+      "lang": "ja",
+      "region": "JP",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "sports"
+      ],
+      "fulltext": "page",
+      "perDay": 3,
+      "status": "trial",
+      "addedAt": "2026-12-13",
+      "lastPublished": "2026-12-13",
+      "failures": 0
+    },
+    {
+      "id": "pc-watch-impress-co-jp-data-rss-1-0-pcw-feed-rdf",
+      "url": "https://pc.watch.impress.co.jp/data/rss/1.0/pcw/feed.rdf",
+      "title": "PC Watch",
+      "siteUrl": "https://pc.watch.impress.co.jp",
+      "lang": "ja",
+      "region": "JP",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "gadgets"
+      ],
+      "fulltext": "page",
+      "perDay": 17.8,
+      "status": "trial",
+      "addedAt": "2026-12-13",
+      "lastPublished": "2026-12-12",
+      "failures": 0
+    },
+    {
+      "id": "president-jp-list-rss",
+      "url": "https://president.jp/list/rss",
+      "title": "PRESIDENT Online：プレジデント社の総合情報サイト",
+      "siteUrl": "http://president.jp/",
+      "lang": "ja",
+      "region": "JP",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "business"
+      ],
+      "fulltext": "page",
+      "perDay": 19,
+      "status": "trial",
+      "addedAt": "2026-12-13",
+      "lastPublished": "2026-12-13",
       "failures": 0
     },
     {
@@ -21507,6 +23852,44 @@
       "failures": 0
     },
     {
+      "id": "wedge-ismedia-jp-list-feed-rss",
+      "url": "https://wedge.ismedia.jp/list/feed/rss",
+      "title": "Wedge ONLINE(ウェッジ・オンライン)　最新記事",
+      "siteUrl": "https://wedge.ismedia.jp",
+      "lang": "ja",
+      "region": "JP",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "business"
+      ],
+      "fulltext": "page",
+      "perDay": 3.8,
+      "status": "trial",
+      "addedAt": "2026-12-13",
+      "lastPublished": "2026-12-12",
+      "failures": 0
+    },
+    {
+      "id": "wired-jp-feed-rss",
+      "url": "https://wired.jp/feed/rss",
+      "title": "WIRED Japan",
+      "siteUrl": "https://wired.jp",
+      "lang": "ja",
+      "region": "JP",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "technology"
+      ],
+      "fulltext": "page",
+      "perDay": 4.5,
+      "status": "trial",
+      "addedAt": "2026-12-13",
+      "lastPublished": "2026-12-13",
+      "failures": 0
+    },
+    {
       "id": "www3-nhk-or-jp-rss-news-cat1-xml",
       "url": "https://www3.nhk.or.jp/rss/news/cat1.xml",
       "title": "NHKニュース|社会",
@@ -21647,6 +24030,139 @@
       "status": "stopped",
       "addedAt": "2026-12-13",
       "lastPublished": "2026-08-08",
+      "failures": 0
+    },
+    {
+      "id": "youtube-com-feeds-videos-xml",
+      "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULFoQBJMzcwmXrRSHBFAlTsIw",
+      "title": "FNNプライムオンライン",
+      "siteUrl": "http://www.youtube.com/feeds/videos.xml?playlist_id=UULFoQBJMzcwmXrRSHBFAlTsIw",
+      "lang": "ja",
+      "region": "JP",
+      "kind": "video",
+      "nature": "news",
+      "tags": [
+        "politics-society"
+      ],
+      "fulltext": "feed",
+      "perDay": 14,
+      "status": "trial",
+      "addedAt": "2026-12-13",
+      "lastPublished": "2026-12-13",
+      "failures": 0
+    },
+    {
+      "id": "youtube-com-feeds-videos-xml",
+      "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULFfTnJmRQP79C4y_BMF_XrlA",
+      "title": "NewsPicks /ニューズピックス",
+      "siteUrl": "http://www.youtube.com/feeds/videos.xml?playlist_id=UULFfTnJmRQP79C4y_BMF_XrlA",
+      "lang": "ja",
+      "region": "JP",
+      "kind": "video",
+      "nature": "media",
+      "tags": [
+        "business"
+      ],
+      "fulltext": "feed",
+      "perDay": 2.8,
+      "status": "trial",
+      "addedAt": "2026-12-13",
+      "lastPublished": "2026-12-12",
+      "failures": 0
+    },
+    {
+      "id": "youtube-com-feeds-videos-xml",
+      "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULFkKVQ_GNjd8FbAuT6xDcWgg",
+      "title": "テレ東BIZ ダイジェスト",
+      "siteUrl": "http://www.youtube.com/feeds/videos.xml?playlist_id=UULFkKVQ_GNjd8FbAuT6xDcWgg",
+      "lang": "ja",
+      "region": "JP",
+      "kind": "video",
+      "nature": "news",
+      "tags": [
+        "business"
+      ],
+      "fulltext": "feed",
+      "perDay": 13.8,
+      "status": "trial",
+      "addedAt": "2026-12-13",
+      "lastPublished": "2026-12-13",
+      "failures": 0
+    },
+    {
+      "id": "youtube-com-feeds-videos-xml",
+      "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULFwJXtk_1CKlCrh7YJDP2uPw",
+      "title": "共同通信  KYODO NEWS",
+      "siteUrl": "http://www.youtube.com/feeds/videos.xml?playlist_id=UULFwJXtk_1CKlCrh7YJDP2uPw",
+      "lang": "ja",
+      "region": "JP",
+      "kind": "video",
+      "nature": "news",
+      "tags": [
+        "politics-society"
+      ],
+      "fulltext": "feed",
+      "perDay": 7.8,
+      "status": "trial",
+      "addedAt": "2026-12-13",
+      "lastPublished": "2026-12-13",
+      "failures": 0
+    },
+    {
+      "id": "youtube-com-feeds-videos-xml",
+      "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULFuTAXTexrhetbOe3zgskJBQ",
+      "title": "日テレNEWS",
+      "siteUrl": "http://www.youtube.com/feeds/videos.xml?playlist_id=UULFuTAXTexrhetbOe3zgskJBQ",
+      "lang": "ja",
+      "region": "JP",
+      "kind": "video",
+      "nature": "news",
+      "tags": [
+        "politics-society"
+      ],
+      "fulltext": "feed",
+      "perDay": 14,
+      "status": "trial",
+      "addedAt": "2026-12-13",
+      "lastPublished": "2026-12-13",
+      "failures": 0
+    },
+    {
+      "id": "youtube-com-feeds-videos-xml",
+      "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULFHL12woHGeiqAqLrK-pJe7g",
+      "title": "日本経済新聞",
+      "siteUrl": "http://www.youtube.com/feeds/videos.xml?playlist_id=UULFHL12woHGeiqAqLrK-pJe7g",
+      "lang": "ja",
+      "region": "JP",
+      "kind": "video",
+      "nature": "news",
+      "tags": [
+        "politics-society"
+      ],
+      "fulltext": "feed",
+      "perDay": 1.6,
+      "status": "trial",
+      "addedAt": "2026-12-13",
+      "lastPublished": "2026-12-13",
+      "failures": 0
+    },
+    {
+      "id": "youtube-com-feeds-videos-xml",
+      "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULFMKvT0YVLufHMdGLH89J1oA",
+      "title": "朝日新聞",
+      "siteUrl": "http://www.youtube.com/feeds/videos.xml?playlist_id=UULFMKvT0YVLufHMdGLH89J1oA",
+      "lang": "ja",
+      "region": "JP",
+      "kind": "video",
+      "nature": "media",
+      "tags": [
+        "politics-society"
+      ],
+      "fulltext": "feed",
+      "perDay": 4.2,
+      "status": "trial",
+      "addedAt": "2026-12-13",
+      "lastPublished": "2026-12-13",
       "failures": 0
     },
     {
@@ -21897,6 +24413,25 @@
       "failures": 0
     },
     {
+      "id": "asiae-co-kr-news-rss-asia-rss-htm",
+      "url": "https://www.asiae.co.kr/news/rss/asia_rss.htm",
+      "title": "아시아경제신문 실시간 속보",
+      "siteUrl": "https://www.asiae.co.kr/",
+      "lang": "ko",
+      "region": "KR",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "business"
+      ],
+      "fulltext": "page",
+      "perDay": 29,
+      "status": "trial",
+      "addedAt": "2026-12-13",
+      "lastPublished": "2026-12-13",
+      "failures": 0
+    },
+    {
       "id": "autoherald-co-kr-rss-gns-allarticle-xml",
       "url": "https://www.autoherald.co.kr/rss/gns_allArticle.xml",
       "title": "오토헤럴드 - 전체기사",
@@ -22085,6 +24620,25 @@
       "status": "trial",
       "addedAt": "2026-12-13",
       "lastPublished": "2026-12-13",
+      "failures": 0
+    },
+    {
+      "id": "cdn-sisain-co-kr-rss-gns-allarticle-xml",
+      "url": "https://cdn.sisain.co.kr/rss/gns_allArticle.xml",
+      "title": "시사IN - 전체기사",
+      "siteUrl": "https://www.sisain.co.kr",
+      "lang": "ko",
+      "region": "KR",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "politics-society"
+      ],
+      "fulltext": "feed",
+      "perDay": 9.7,
+      "status": "trial",
+      "addedAt": "2026-12-13",
+      "lastPublished": "2026-12-12",
       "failures": 0
     },
     {
@@ -22356,6 +24910,44 @@
       "failures": 0
     },
     {
+      "id": "imnews-imbc-com-rss-google-news-narrativenews-rss",
+      "url": "https://imnews.imbc.com/rss/google_news/narrativeNews.rss",
+      "title": "MBC 주요뉴스",
+      "siteUrl": "https://imnews.imbc.com",
+      "lang": "ko",
+      "region": "KR",
+      "kind": "article",
+      "nature": "news",
+      "tags": [
+        "politics-society"
+      ],
+      "fulltext": "page",
+      "perDay": 18.2,
+      "status": "trial",
+      "addedAt": "2026-12-13",
+      "lastPublished": "2026-12-13",
+      "failures": 0
+    },
+    {
+      "id": "inews24-com-rss-news-it-xml",
+      "url": "https://www.inews24.com/rss/news_it.xml",
+      "title": "아이뉴스24::IT 뉴스",
+      "siteUrl": "https://www.inews24.com/list/it",
+      "lang": "ko",
+      "region": "KR",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "technology"
+      ],
+      "fulltext": "page",
+      "perDay": 29.1,
+      "status": "trial",
+      "addedAt": "2026-12-13",
+      "lastPublished": "2026-12-13",
+      "failures": 0
+    },
+    {
       "id": "interfootball-co-kr-rss-allarticle-xml",
       "url": "https://www.interfootball.co.kr/rss/allArticle.xml",
       "title": "인터풋볼 - 전체기사",
@@ -22509,6 +25101,25 @@
       "failures": 0
     },
     {
+      "id": "news-sbs-co-kr-news-sectionrssfeed-do",
+      "url": "https://news.sbs.co.kr/news/SectionRssFeed.do?sectionId=01",
+      "title": "정치 - SBS 뉴스 섹션",
+      "siteUrl": "https://news.sbs.co.kr",
+      "lang": "ko",
+      "region": "KR",
+      "kind": "article",
+      "nature": "news",
+      "tags": [
+        "politics-society"
+      ],
+      "fulltext": "feed",
+      "perDay": 28,
+      "status": "trial",
+      "addedAt": "2026-12-13",
+      "lastPublished": "2026-12-13",
+      "failures": 0
+    },
+    {
       "id": "news-unn-net-rss-allarticle-xml",
       "url": "https://news.unn.net/rss/allArticle.xml",
       "title": "한국대학신문 - 411개 대학을 연결하는 '힘' - 전체기사",
@@ -22547,10 +25158,48 @@
       "failures": 0
     },
     {
+      "id": "rss-etnews-com-section901-xml",
+      "url": "https://rss.etnews.com/Section901.xml",
+      "title": "오늘의뉴스 - 이티뉴스",
+      "siteUrl": "https://www.etnews.com",
+      "lang": "ko",
+      "region": "KR",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "technology"
+      ],
+      "fulltext": "page",
+      "perDay": 29,
+      "status": "trial",
+      "addedAt": "2026-12-13",
+      "lastPublished": "2026-12-13",
+      "failures": 0
+    },
+    {
       "id": "rss-ohmynews-com-rss-ohmynews-xml",
       "url": "http://rss.ohmynews.com/rss/ohmynews.xml",
       "title": "오마이뉴스 - 전체기사",
       "siteUrl": "https://www.ohmynews.com/",
+      "lang": "ko",
+      "region": "KR",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "politics-society"
+      ],
+      "fulltext": "page",
+      "perDay": 19,
+      "status": "trial",
+      "addedAt": "2026-12-13",
+      "lastPublished": "2026-12-13",
+      "failures": 0
+    },
+    {
+      "id": "segye-com-articles-rsslist-segye-recent-xml",
+      "url": "https://www.segye.com/Articles/RSSList/segye_recent.xml",
+      "title": "세계일보",
+      "siteUrl": "https://www.segye.com/",
       "lang": "ko",
       "region": "KR",
       "kind": "article",
@@ -22582,6 +25231,25 @@
       "status": "trial",
       "addedAt": "2026-12-13",
       "lastPublished": "2026-12-10",
+      "failures": 0
+    },
+    {
+      "id": "tenasia-co-kr-rss-topic",
+      "url": "https://www.tenasia.co.kr/rss/topic/",
+      "title": "tenasia | TOPIC",
+      "siteUrl": "https://www.tenasia.co.kr/topic",
+      "lang": "ko",
+      "region": "KR",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "entertainment"
+      ],
+      "fulltext": "page",
+      "perDay": 21.1,
+      "status": "trial",
+      "addedAt": "2026-12-13",
+      "lastPublished": "2026-12-13",
       "failures": 0
     },
     {
@@ -22769,6 +25437,120 @@
       ],
       "fulltext": "page",
       "perDay": 57.2,
+      "status": "trial",
+      "addedAt": "2026-12-13",
+      "lastPublished": "2026-12-13",
+      "failures": 0
+    },
+    {
+      "id": "youtube-com-feeds-videos-xml",
+      "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULFsU-I-vHLiaMfV_ceaYz5rQ",
+      "title": "JTBC News",
+      "siteUrl": "http://www.youtube.com/feeds/videos.xml?playlist_id=UULFsU-I-vHLiaMfV_ceaYz5rQ",
+      "lang": "ko",
+      "region": "KR",
+      "kind": "video",
+      "nature": "news",
+      "tags": [
+        "politics-society"
+      ],
+      "fulltext": "feed",
+      "perDay": 14,
+      "status": "trial",
+      "addedAt": "2026-12-13",
+      "lastPublished": "2026-12-13",
+      "failures": 0
+    },
+    {
+      "id": "youtube-com-feeds-videos-xml",
+      "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULFWlV3Lz_55UaX4JsMj-z__Q",
+      "title": "뉴스TVCHOSUN",
+      "siteUrl": "http://www.youtube.com/feeds/videos.xml?playlist_id=UULFWlV3Lz_55UaX4JsMj-z__Q",
+      "lang": "ko",
+      "region": "KR",
+      "kind": "video",
+      "nature": "news",
+      "tags": [
+        "politics-society"
+      ],
+      "fulltext": "feed",
+      "perDay": 14,
+      "status": "trial",
+      "addedAt": "2026-12-13",
+      "lastPublished": "2026-12-13",
+      "failures": 0
+    },
+    {
+      "id": "youtube-com-feeds-videos-xml",
+      "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULFoiydSu2BG9axZmoY8zpQrg",
+      "title": "머니투데이",
+      "siteUrl": "http://www.youtube.com/feeds/videos.xml?playlist_id=UULFoiydSu2BG9axZmoY8zpQrg",
+      "lang": "ko",
+      "region": "KR",
+      "kind": "video",
+      "nature": "media",
+      "tags": [
+        "business"
+      ],
+      "fulltext": "feed",
+      "perDay": 0.2,
+      "status": "trial",
+      "addedAt": "2026-12-13",
+      "lastPublished": "2026-12-09",
+      "failures": 0
+    },
+    {
+      "id": "youtube-com-feeds-videos-xml",
+      "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULFhlv4GSd7OQl3js-jkLOnFA",
+      "title": "삼프로TV 3PROTV",
+      "siteUrl": "http://www.youtube.com/feeds/videos.xml?playlist_id=UULFhlv4GSd7OQl3js-jkLOnFA",
+      "lang": "ko",
+      "region": "KR",
+      "kind": "video",
+      "nature": "media",
+      "tags": [
+        "business"
+      ],
+      "fulltext": "feed",
+      "perDay": 6.7,
+      "status": "trial",
+      "addedAt": "2026-12-13",
+      "lastPublished": "2026-12-13",
+      "failures": 0
+    },
+    {
+      "id": "youtube-com-feeds-videos-xml",
+      "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULFTHCOPwqNfZ0uiKOvFyhGwg",
+      "title": "연합뉴스TV",
+      "siteUrl": "http://www.youtube.com/feeds/videos.xml?playlist_id=UULFTHCOPwqNfZ0uiKOvFyhGwg",
+      "lang": "ko",
+      "region": "KR",
+      "kind": "video",
+      "nature": "news",
+      "tags": [
+        "politics-society"
+      ],
+      "fulltext": "feed",
+      "perDay": 14,
+      "status": "trial",
+      "addedAt": "2026-12-13",
+      "lastPublished": "2026-12-13",
+      "failures": 0
+    },
+    {
+      "id": "youtube-com-feeds-videos-xml",
+      "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULFfq4V1DAuaojnr2ryvWNysw",
+      "title": "채널A News",
+      "siteUrl": "http://www.youtube.com/feeds/videos.xml?playlist_id=UULFfq4V1DAuaojnr2ryvWNysw",
+      "lang": "ko",
+      "region": "KR",
+      "kind": "video",
+      "nature": "news",
+      "tags": [
+        "politics-society"
+      ],
+      "fulltext": "feed",
+      "perDay": 14,
       "status": "trial",
       "addedAt": "2026-12-13",
       "lastPublished": "2026-12-13",
@@ -23177,6 +25959,25 @@
       "failures": 0
     },
     {
+      "id": "brasildefato-com-br-feed",
+      "url": "https://www.brasildefato.com.br/feed",
+      "title": "Brasil de Fato",
+      "siteUrl": "https://www.brasildefato.com.br",
+      "lang": "pt-BR",
+      "region": "BR",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "politics-society"
+      ],
+      "fulltext": "page",
+      "perDay": 35.5,
+      "status": "trial",
+      "addedAt": "2026-12-13",
+      "lastPublished": "2026-12-13",
+      "failures": 0
+    },
+    {
       "id": "braziljournal-com-feed",
       "url": "https://braziljournal.com/feed/",
       "title": "Brazil Journal - Latest news",
@@ -23310,6 +26111,25 @@
       "failures": 0
     },
     {
+      "id": "cmjornal-pt-rss",
+      "url": "https://www.cmjornal.pt/rss",
+      "title": "Correio da Manh�",
+      "siteUrl": "https://www.cmjornal.pt/",
+      "lang": "pt-BR",
+      "region": "PT",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "politics-society"
+      ],
+      "fulltext": "page",
+      "perDay": 19,
+      "status": "trial",
+      "addedAt": "2026-12-13",
+      "lastPublished": "2026-12-13",
+      "failures": 0
+    },
+    {
       "id": "conjur-com-br-feed",
       "url": "https://conjur.com.br/feed/",
       "title": "Consultor Jurídico",
@@ -23345,6 +26165,25 @@
       "status": "trial",
       "addedAt": "2026-12-13",
       "lastPublished": "2026-12-07",
+      "failures": 0
+    },
+    {
+      "id": "dn-pt-feed",
+      "url": "https://www.dn.pt/feed",
+      "title": "dn",
+      "siteUrl": "https://www.dn.pt",
+      "lang": "pt-BR",
+      "region": "PT",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "politics-society"
+      ],
+      "fulltext": "feed",
+      "perDay": 12,
+      "status": "trial",
+      "addedAt": "2026-12-13",
+      "lastPublished": "2026-12-13",
       "failures": 0
     },
     {
@@ -23403,6 +26242,25 @@
       "status": "trial",
       "addedAt": "2026-12-13",
       "lastPublished": "2026-12-11",
+      "failures": 0
+    },
+    {
+      "id": "estadao-com-br-arc-outboundfeeds-feeds-rss-sections-politica",
+      "url": "https://www.estadao.com.br/arc/outboundfeeds/feeds/rss/sections/politica/",
+      "title": "Estadão | As Últimas Notícias do Brasil e do Mundo",
+      "siteUrl": "https://www.estadao.com.br",
+      "lang": "pt-BR",
+      "region": "BR",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "politics-society"
+      ],
+      "fulltext": "feed",
+      "perDay": 12.3,
+      "status": "trial",
+      "addedAt": "2026-12-13",
+      "lastPublished": "2026-12-13",
       "failures": 0
     },
     {
@@ -23559,6 +26417,63 @@
       "failures": 0
     },
     {
+      "id": "istoe-com-br-feed",
+      "url": "https://istoe.com.br/feed/",
+      "title": "ISTOÉ Independente",
+      "siteUrl": "https://istoe.com.br",
+      "lang": "pt-BR",
+      "region": "BR",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "politics-society"
+      ],
+      "fulltext": "feed",
+      "perDay": 9,
+      "status": "trial",
+      "addedAt": "2026-12-13",
+      "lastPublished": "2026-12-13",
+      "failures": 0
+    },
+    {
+      "id": "jornaldenegocios-pt-rss",
+      "url": "https://www.jornaldenegocios.pt/rss",
+      "title": "Jornal de Negocios",
+      "siteUrl": "https://www.jornaldenegocios.pt/",
+      "lang": "pt-BR",
+      "region": "PT",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "business"
+      ],
+      "fulltext": "page",
+      "perDay": 19,
+      "status": "trial",
+      "addedAt": "2026-12-13",
+      "lastPublished": "2026-12-13",
+      "failures": 0
+    },
+    {
+      "id": "jovempan-com-br-feed",
+      "url": "https://jovempan.com.br/feed",
+      "title": "Jovem Pan",
+      "siteUrl": "https://jovempan.com.br",
+      "lang": "pt-BR",
+      "region": "BR",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "politics-society"
+      ],
+      "fulltext": "feed",
+      "perDay": 9,
+      "status": "trial",
+      "addedAt": "2026-12-13",
+      "lastPublished": "2026-12-13",
+      "failures": 0
+    },
+    {
       "id": "livecoins-com-br-feed",
       "url": "https://livecoins.com.br/feed/",
       "title": "Livecoins",
@@ -23652,6 +26567,25 @@
       "status": "trial",
       "addedAt": "2026-12-13",
       "lastPublished": "2026-12-12",
+      "failures": 0
+    },
+    {
+      "id": "neofeed-com-br-feed",
+      "url": "https://neofeed.com.br/feed/",
+      "title": "NeoFeed",
+      "siteUrl": "https://neofeed.com.br/",
+      "lang": "pt-BR",
+      "region": "BR",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "business"
+      ],
+      "fulltext": "page",
+      "perDay": 4.8,
+      "status": "trial",
+      "addedAt": "2026-12-13",
+      "lastPublished": "2026-12-13",
       "failures": 0
     },
     {
@@ -23942,6 +26876,26 @@
       "failures": 0
     },
     {
+      "id": "rfi-fr-br-rss",
+      "url": "https://www.rfi.fr/br/rss",
+      "title": "Atualidades, notícias ao vivo - Rádio França Internacional - RFI",
+      "siteUrl": "https://www.rfi.fr/br/",
+      "lang": "pt-BR",
+      "region": "",
+      "kind": "article",
+      "nature": "news",
+      "ownership": "public",
+      "tags": [
+        "world-news"
+      ],
+      "fulltext": "page",
+      "perDay": 11,
+      "status": "trial",
+      "addedAt": "2026-12-13",
+      "lastPublished": "2026-12-13",
+      "failures": 0
+    },
+    {
       "id": "rollingstone-uol-com-br-feed",
       "url": "https://rollingstone.uol.com.br/feed/",
       "title": "Rolling Stone Brasil",
@@ -23958,6 +26912,26 @@
       "status": "trial",
       "addedAt": "2026-12-13",
       "lastPublished": "2026-12-12",
+      "failures": 0
+    },
+    {
+      "id": "rss-dw-com-rdf-rss-br-all",
+      "url": "https://rss.dw.com/rdf/rss-br-all",
+      "title": "Deutsche Welle: DW-WORLD.DE - Alemanha",
+      "siteUrl": "https://www.dw.com/brazil/?maca=bra-rss-br-all-1030-rdf",
+      "lang": "pt-BR",
+      "region": "",
+      "kind": "article",
+      "nature": "news",
+      "ownership": "public",
+      "tags": [
+        "world-news"
+      ],
+      "fulltext": "page",
+      "perDay": 1.1,
+      "status": "trial",
+      "addedAt": "2026-12-13",
+      "lastPublished": "2026-12-13",
       "failures": 0
     },
     {
@@ -24076,6 +27050,25 @@
       "failures": 0
     },
     {
+      "id": "terra-com-br-rss",
+      "url": "https://www.terra.com.br/rss",
+      "title": "Brasil",
+      "siteUrl": "https://www.terra.com.br/",
+      "lang": "pt-BR",
+      "region": "BR",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "politics-society"
+      ],
+      "fulltext": "page",
+      "perDay": 9,
+      "status": "trial",
+      "addedAt": "2026-12-13",
+      "lastPublished": "2026-12-13",
+      "failures": 0
+    },
+    {
       "id": "trivela-com-br-feed",
       "url": "https://trivela.com.br/feed/",
       "title": "Trivela",
@@ -24133,6 +27126,25 @@
       "failures": 0
     },
     {
+      "id": "veja-abril-com-br-feed",
+      "url": "https://veja.abril.com.br/feed/",
+      "title": "VEJA",
+      "siteUrl": "https://veja.abril.com.br",
+      "lang": "pt-BR",
+      "region": "BR",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "politics-society"
+      ],
+      "fulltext": "feed",
+      "perDay": 19,
+      "status": "trial",
+      "addedAt": "2026-12-13",
+      "lastPublished": "2026-12-13",
+      "failures": 0
+    },
+    {
       "id": "viajenaviagem-com-feed",
       "url": "https://www.viajenaviagem.com/feed/",
       "title": "Viaje na Viagem",
@@ -24149,6 +27161,177 @@
       "status": "trial",
       "addedAt": "2026-12-13",
       "lastPublished": "2026-12-03",
+      "failures": 0
+    },
+    {
+      "id": "youtube-com-feeds-videos-xml",
+      "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULFoa-D_VfMkFrCYodrOC9-mA",
+      "title": "Band Jornalismo",
+      "siteUrl": "http://www.youtube.com/feeds/videos.xml?playlist_id=UULFoa-D_VfMkFrCYodrOC9-mA",
+      "lang": "pt-BR",
+      "region": "BR",
+      "kind": "video",
+      "nature": "news",
+      "tags": [
+        "politics-society"
+      ],
+      "fulltext": "feed",
+      "perDay": 14,
+      "status": "trial",
+      "addedAt": "2026-12-13",
+      "lastPublished": "2026-12-13",
+      "failures": 0
+    },
+    {
+      "id": "youtube-com-feeds-videos-xml",
+      "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULFrtOL8bJsh-csozGS2aV77Q",
+      "title": "Estadão",
+      "siteUrl": "http://www.youtube.com/feeds/videos.xml?playlist_id=UULFrtOL8bJsh-csozGS2aV77Q",
+      "lang": "pt-BR",
+      "region": "BR",
+      "kind": "video",
+      "nature": "media",
+      "tags": [
+        "politics-society"
+      ],
+      "fulltext": "feed",
+      "perDay": 3.9,
+      "status": "trial",
+      "addedAt": "2026-12-13",
+      "lastPublished": "2026-12-13",
+      "failures": 0
+    },
+    {
+      "id": "youtube-com-feeds-videos-xml",
+      "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULFmYuiV9wAR3i8p19Ygc7izg",
+      "title": "Folha de S.Paulo",
+      "siteUrl": "http://www.youtube.com/feeds/videos.xml?playlist_id=UULFmYuiV9wAR3i8p19Ygc7izg",
+      "lang": "pt-BR",
+      "region": "BR",
+      "kind": "video",
+      "nature": "media",
+      "tags": [
+        "politics-society"
+      ],
+      "fulltext": "feed",
+      "perDay": 0.4,
+      "status": "trial",
+      "addedAt": "2026-12-13",
+      "lastPublished": "2026-12-11",
+      "failures": 0
+    },
+    {
+      "id": "youtube-com-feeds-videos-xml",
+      "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULFXdXYG8dUmEv6jhEji_lSHg",
+      "title": "Jornalismo TV Cultura",
+      "siteUrl": "http://www.youtube.com/feeds/videos.xml?playlist_id=UULFXdXYG8dUmEv6jhEji_lSHg",
+      "lang": "pt-BR",
+      "region": "BR",
+      "kind": "video",
+      "nature": "news",
+      "tags": [
+        "politics-society"
+      ],
+      "fulltext": "feed",
+      "perDay": 14,
+      "status": "trial",
+      "addedAt": "2026-12-13",
+      "lastPublished": "2026-12-13",
+      "failures": 0
+    },
+    {
+      "id": "youtube-com-feeds-videos-xml",
+      "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULFP391YRAjSOdM_bwievgaZA",
+      "title": "Jovem Pan News",
+      "siteUrl": "http://www.youtube.com/feeds/videos.xml?playlist_id=UULFP391YRAjSOdM_bwievgaZA",
+      "lang": "pt-BR",
+      "region": "BR",
+      "kind": "video",
+      "nature": "media",
+      "tags": [
+        "politics-society"
+      ],
+      "fulltext": "feed",
+      "perDay": 14,
+      "status": "trial",
+      "addedAt": "2026-12-13",
+      "lastPublished": "2026-12-13",
+      "failures": 0
+    },
+    {
+      "id": "youtube-com-feeds-videos-xml",
+      "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULFIM-wfyv9hg2oEiA81mQc2A",
+      "title": "RTP Notícias",
+      "siteUrl": "http://www.youtube.com/feeds/videos.xml?playlist_id=UULFIM-wfyv9hg2oEiA81mQc2A",
+      "lang": "pt-BR",
+      "region": "PT",
+      "kind": "video",
+      "nature": "news",
+      "tags": [
+        "politics-society"
+      ],
+      "fulltext": "feed",
+      "perDay": 4.3,
+      "status": "trial",
+      "addedAt": "2026-12-13",
+      "lastPublished": "2026-12-13",
+      "failures": 0
+    },
+    {
+      "id": "youtube-com-feeds-videos-xml",
+      "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULF376n347Ob5Lwzq2WGzF1AA",
+      "title": "SBT News",
+      "siteUrl": "http://www.youtube.com/feeds/videos.xml?playlist_id=UULF376n347Ob5Lwzq2WGzF1AA",
+      "lang": "pt-BR",
+      "region": "BR",
+      "kind": "video",
+      "nature": "news",
+      "tags": [
+        "politics-society"
+      ],
+      "fulltext": "feed",
+      "perDay": 14,
+      "status": "trial",
+      "addedAt": "2026-12-13",
+      "lastPublished": "2026-12-13",
+      "failures": 0
+    },
+    {
+      "id": "youtube-com-feeds-videos-xml",
+      "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULFVFbXI6Gu8U2f9Gjtxw4A-Q",
+      "title": "UOL",
+      "siteUrl": "http://www.youtube.com/feeds/videos.xml?playlist_id=UULFVFbXI6Gu8U2f9Gjtxw4A-Q",
+      "lang": "pt-BR",
+      "region": "BR",
+      "kind": "video",
+      "nature": "media",
+      "tags": [
+        "politics-society"
+      ],
+      "fulltext": "feed",
+      "perDay": 14,
+      "status": "trial",
+      "addedAt": "2026-12-13",
+      "lastPublished": "2026-12-13",
+      "failures": 0
+    },
+    {
+      "id": "youtube-com-feeds-videos-xml",
+      "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULFT4nDeU5pv1XIGySbSK-GgA",
+      "title": "O Primo Rico",
+      "siteUrl": "http://www.youtube.com/feeds/videos.xml?playlist_id=UULFT4nDeU5pv1XIGySbSK-GgA",
+      "lang": "pt-BR",
+      "region": "BR",
+      "kind": "video",
+      "nature": "personal",
+      "tags": [
+        "investing"
+      ],
+      "fulltext": "feed",
+      "perDay": 0.7,
+      "status": "trial",
+      "addedAt": "2026-12-13",
+      "lastPublished": "2026-12-09",
       "failures": 0
     },
     {
@@ -24755,6 +27938,25 @@
       "failures": 0
     },
     {
+      "id": "eeo-com-cn-rss-xml",
+      "url": "https://www.eeo.com.cn/rss.xml",
+      "title": "经济观察网_经济观察网",
+      "siteUrl": "http://www.eeo.com.cn/rss.xml",
+      "lang": "zh-Hans",
+      "region": "CN",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "business"
+      ],
+      "fulltext": "page",
+      "perDay": 8,
+      "status": "trial",
+      "addedAt": "2026-12-13",
+      "lastPublished": "2026-12-13",
+      "failures": 0
+    },
+    {
       "id": "ftchinese-com-rss-feed",
       "url": "https://www.ftchinese.com/rss/feed",
       "title": "FTChinese RSS - All Feed",
@@ -24969,6 +28171,25 @@
       "failures": 0
     },
     {
+      "id": "news-un-org-feed-subscribe-zh-news-all-rss-xml",
+      "url": "https://news.un.org/feed/subscribe/zh/news/all/rss.xml",
+      "title": "联合国新闻 - 全球视野, 常人故事",
+      "siteUrl": "https://news.un.org/zh/",
+      "lang": "zh-Hans",
+      "region": "",
+      "kind": "article",
+      "nature": "official",
+      "tags": [
+        "world-news"
+      ],
+      "fulltext": "page",
+      "perDay": 5.8,
+      "status": "trial",
+      "addedAt": "2026-12-13",
+      "lastPublished": "2026-12-12",
+      "failures": 0
+    },
+    {
       "id": "oschina-net-news-rss",
       "url": "https://www.oschina.net/news/rss",
       "title": "OSCHINA 社区最新新闻",
@@ -25005,6 +28226,25 @@
       "status": "trial",
       "addedAt": "2026-12-13",
       "lastPublished": "2026-12-12",
+      "failures": 0
+    },
+    {
+      "id": "rfa-org-mandarin-rss",
+      "url": "https://www.rfa.org/mandarin/rss",
+      "title": "自由亚洲电台普通话",
+      "siteUrl": "https://rfa.org",
+      "lang": "zh-Hans",
+      "region": "",
+      "kind": "article",
+      "nature": "news",
+      "tags": [
+        "world-news"
+      ],
+      "fulltext": "feed",
+      "perDay": 2,
+      "status": "trial",
+      "addedAt": "2026-12-13",
+      "lastPublished": "2026-12-13",
       "failures": 0
     },
     {
@@ -25108,6 +28348,25 @@
       "failures": 0
     },
     {
+      "id": "theinitium-com-rss",
+      "url": "https://theinitium.com/rss/",
+      "title": "端傳媒 Initium Media",
+      "siteUrl": "https://theinitium.com/",
+      "lang": "zh-Hans",
+      "region": "",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "world-news"
+      ],
+      "fulltext": "page",
+      "perDay": 4.7,
+      "status": "trial",
+      "addedAt": "2026-12-13",
+      "lastPublished": "2026-12-12",
+      "failures": 0
+    },
+    {
       "id": "voachinese-com-api",
       "url": "https://www.voachinese.com/api/",
       "title": "美国之音",
@@ -25143,6 +28402,44 @@
       "status": "trial",
       "addedAt": "2026-12-13",
       "lastPublished": "2026-12-01",
+      "failures": 0
+    },
+    {
+      "id": "youtube-com-feeds-videos-xml",
+      "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULFrbQxu0YkoVWu2dw5b1MzNg",
+      "title": "zaobaosg",
+      "siteUrl": "http://www.youtube.com/feeds/videos.xml?playlist_id=UULFrbQxu0YkoVWu2dw5b1MzNg",
+      "lang": "zh-Hans",
+      "region": "SG",
+      "kind": "video",
+      "nature": "media",
+      "tags": [
+        "world-news"
+      ],
+      "fulltext": "feed",
+      "perDay": 1,
+      "status": "trial",
+      "addedAt": "2026-12-13",
+      "lastPublished": "2026-12-13",
+      "failures": 0
+    },
+    {
+      "id": "youtube-com-feeds-videos-xml",
+      "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULF06ZfP4ru4C8uV6nkq58IuQ",
+      "title": "自由亚洲电台",
+      "siteUrl": "http://www.youtube.com/feeds/videos.xml?playlist_id=UULF06ZfP4ru4C8uV6nkq58IuQ",
+      "lang": "zh-Hans",
+      "region": "",
+      "kind": "video",
+      "nature": "news",
+      "tags": [
+        "world-news"
+      ],
+      "fulltext": "feed",
+      "perDay": 0.4,
+      "status": "trial",
+      "addedAt": "2026-12-13",
+      "lastPublished": "2026-12-11",
       "failures": 0
     },
     {
@@ -25297,6 +28594,25 @@
       "status": "trial",
       "addedAt": "2026-12-13",
       "lastPublished": "2026-11-11",
+      "failures": 0
+    },
+    {
+      "id": "bbc-com-zhongwen-trad-index-xml",
+      "url": "https://www.bbc.com/zhongwen/trad/index.xml",
+      "title": "BBC Chinese",
+      "siteUrl": "https://www.bbc.com/zhongwen/trad",
+      "lang": "zh-Hant",
+      "region": "",
+      "kind": "article",
+      "nature": "news",
+      "tags": [
+        "world-news"
+      ],
+      "fulltext": "page",
+      "perDay": 1.2,
+      "status": "trial",
+      "addedAt": "2026-12-13",
+      "lastPublished": "2026-12-13",
       "failures": 0
     },
     {
@@ -25789,6 +29105,25 @@
       "failures": 0
     },
     {
+      "id": "mirrormedia-mg-rss-rss-xml",
+      "url": "https://www.mirrormedia.mg/rss/rss.xml",
+      "title": "鏡週刊 Mirror Media",
+      "siteUrl": "https://www.mirrormedia.mg/",
+      "lang": "zh-Hant",
+      "region": "TW",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "politics-society"
+      ],
+      "fulltext": "page",
+      "perDay": 3,
+      "status": "trial",
+      "addedAt": "2026-12-13",
+      "lastPublished": "2026-12-13",
+      "failures": 0
+    },
+    {
       "id": "mobile01-com-rss-news-xml",
       "url": "https://www.mobile01.com/rss/news.xml",
       "title": "Mobile01 本站新聞",
@@ -25880,6 +29215,26 @@
       "status": "trial",
       "addedAt": "2026-12-13",
       "lastPublished": "2026-12-09",
+      "failures": 0
+    },
+    {
+      "id": "rfi-fr-tw-rss",
+      "url": "https://www.rfi.fr/tw/rss",
+      "title": "法廣 - 時事與新聞直播 - RFI - 法國國際廣播電台",
+      "siteUrl": "https://www.rfi.fr/tw/",
+      "lang": "zh-Hant",
+      "region": "",
+      "kind": "article",
+      "nature": "news",
+      "ownership": "public",
+      "tags": [
+        "world-news"
+      ],
+      "fulltext": "page",
+      "perDay": 22.1,
+      "status": "trial",
+      "addedAt": "2026-12-13",
+      "lastPublished": "2026-12-13",
       "failures": 0
     },
     {
@@ -26016,6 +29371,101 @@
       "status": "trial",
       "addedAt": "2026-12-13",
       "lastPublished": "2026-12-12",
+      "failures": 0
+    },
+    {
+      "id": "youtube-com-feeds-videos-xml",
+      "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULF8ROUUjHzEQm-ndb69CX8Ww",
+      "title": "台視新聞 TTV NEWS",
+      "siteUrl": "http://www.youtube.com/feeds/videos.xml?playlist_id=UULF8ROUUjHzEQm-ndb69CX8Ww",
+      "lang": "zh-Hant",
+      "region": "TW",
+      "kind": "video",
+      "nature": "news",
+      "tags": [
+        "politics-society"
+      ],
+      "fulltext": "feed",
+      "perDay": 14,
+      "status": "trial",
+      "addedAt": "2026-12-13",
+      "lastPublished": "2026-12-13",
+      "failures": 0
+    },
+    {
+      "id": "youtube-com-feeds-videos-xml",
+      "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULFk8a6ogkkg1EcVysur1Wb9A",
+      "title": "明報 Mingpao",
+      "siteUrl": "http://www.youtube.com/feeds/videos.xml?playlist_id=UULFk8a6ogkkg1EcVysur1Wb9A",
+      "lang": "zh-Hant",
+      "region": "HK",
+      "kind": "video",
+      "nature": "media",
+      "tags": [
+        "politics-society"
+      ],
+      "fulltext": "feed",
+      "perDay": 1.5,
+      "status": "trial",
+      "addedAt": "2026-12-13",
+      "lastPublished": "2026-12-13",
+      "failures": 0
+    },
+    {
+      "id": "youtube-com-feeds-videos-xml",
+      "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULFR3asjvr_WAaxwJYEDV_Bfw",
+      "title": "東森新聞 CH51",
+      "siteUrl": "http://www.youtube.com/feeds/videos.xml?playlist_id=UULFR3asjvr_WAaxwJYEDV_Bfw",
+      "lang": "zh-Hant",
+      "region": "TW",
+      "kind": "video",
+      "nature": "news",
+      "tags": [
+        "politics-society"
+      ],
+      "fulltext": "feed",
+      "perDay": 14,
+      "status": "trial",
+      "addedAt": "2026-12-13",
+      "lastPublished": "2026-12-13",
+      "failures": 0
+    },
+    {
+      "id": "youtube-com-feeds-videos-xml",
+      "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULF2VmWn8dAqkzlQqvy02E1PA",
+      "title": "民視新聞網 Formosa TV News network",
+      "siteUrl": "http://www.youtube.com/feeds/videos.xml?playlist_id=UULF2VmWn8dAqkzlQqvy02E1PA",
+      "lang": "zh-Hant",
+      "region": "TW",
+      "kind": "video",
+      "nature": "news",
+      "tags": [
+        "politics-society"
+      ],
+      "fulltext": "feed",
+      "perDay": 14,
+      "status": "trial",
+      "addedAt": "2026-12-13",
+      "lastPublished": "2026-12-13",
+      "failures": 0
+    },
+    {
+      "id": "youtube-com-feeds-videos-xml",
+      "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULFDCJyLpbfgeVE9iZiEam-Kg",
+      "title": "華視新聞 CH52",
+      "siteUrl": "http://www.youtube.com/feeds/videos.xml?playlist_id=UULFDCJyLpbfgeVE9iZiEam-Kg",
+      "lang": "zh-Hant",
+      "region": "TW",
+      "kind": "video",
+      "nature": "news",
+      "tags": [
+        "politics-society"
+      ],
+      "fulltext": "feed",
+      "perDay": 14,
+      "status": "trial",
+      "addedAt": "2026-12-13",
+      "lastPublished": "2026-12-13",
       "failures": 0
     },
     {
