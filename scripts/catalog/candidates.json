@@ -1,93 +1,4838 @@
 [
-  {"url": "https://feeds.arstechnica.com/arstechnica/index", "lang": "en", "tags": ["technology", "science"], "nature": "media"},
-  {"url": "https://www.theverge.com/rss/index.xml", "lang": "en", "tags": ["technology", "gadgets"], "nature": "media"},
-  {"url": "https://www.wired.com/feed/rss", "lang": "en", "tags": ["technology", "science"], "nature": "media"},
-  {"url": "https://techcrunch.com/feed/", "lang": "en", "tags": ["technology", "startups"], "nature": "media"},
-  {"url": "https://hnrss.org/frontpage", "lang": "en", "tags": ["technology", "software-dev"], "nature": "aggregator"},
-  {"url": "https://krebsonsecurity.com/feed/", "lang": "en", "tags": ["security"], "nature": "personal"},
-  {"url": "https://github.blog/feed/", "lang": "en", "tags": ["software-dev", "open-source"], "nature": "official"},
-  {"url": "https://blog.cloudflare.com/rss/", "lang": "en", "tags": ["software-dev", "devops-cloud", "security"], "nature": "official"},
-  {"url": "https://martinfowler.com/feed.atom", "lang": "en", "tags": ["software-dev"], "nature": "personal"},
-  {"url": "https://stackoverflow.blog/feed/", "lang": "en", "tags": ["software-dev"], "nature": "official"},
-  {"url": "https://css-tricks.com/feed/", "lang": "en", "tags": ["web-dev"], "nature": "media"},
-  {"url": "https://huggingface.co/blog/feed.xml", "lang": "en", "tags": ["machine-learning", "generative-ai"], "nature": "official"},
-  {"url": "https://bair.berkeley.edu/blog/feed.xml", "lang": "en", "tags": ["machine-learning"], "nature": "official"},
-  {"url": "https://simonwillison.net/atom/everything/", "lang": "en", "tags": ["generative-ai", "software-dev"], "nature": "personal"},
-  {"url": "https://www.quantamagazine.org/feed/", "lang": "en", "tags": ["science", "physics", "biology"], "nature": "media"},
-  {"url": "https://www.sciencedaily.com/rss/all.xml", "lang": "en", "tags": ["science"], "nature": "media"},
-  {"url": "https://www.nasa.gov/feed/", "lang": "en", "tags": ["space-astronomy"], "nature": "official"},
-  {"url": "https://feeds.bbci.co.uk/news/health/rss.xml", "lang": "en", "tags": ["health", "medicine"], "nature": "news"},
-  {"url": "https://www.theguardian.com/environment/rss", "lang": "en", "tags": ["environment", "climate"], "nature": "news"},
-  {"url": "https://feeds.bbci.co.uk/news/business/rss.xml", "lang": "en", "tags": ["business", "finance"], "nature": "news"},
-  {"url": "https://feeds.bbci.co.uk/news/world/rss.xml", "lang": "en", "tags": ["politics-society", "world-news"], "nature": "news"},
-  {"url": "https://www.theguardian.com/books/rss", "lang": "en", "tags": ["books-reading"], "nature": "news"},
-  {"url": "https://aeon.co/feed.rss", "lang": "en", "tags": ["philosophy", "culture-humanities"], "nature": "media"},
-  {"url": "https://www.smashingmagazine.com/feed/", "lang": "en", "tags": ["design-art", "ui-ux", "web-dev"], "nature": "media"},
-  {"url": "https://alistapart.com/main/feed/", "lang": "en", "tags": ["ui-ux", "web-dev"], "nature": "media"},
-  {"url": "https://www.theguardian.com/film/rss", "lang": "en", "tags": ["film", "entertainment"], "nature": "news"},
-  {"url": "https://www.polygon.com/rss/index.xml", "lang": "en", "tags": ["video-games"], "nature": "media"},
-  {"url": "https://www.rockpapershotgun.com/feed", "lang": "en", "tags": ["video-games"], "nature": "media"},
-  {"url": "https://feeds.bbci.co.uk/sport/rss.xml", "lang": "en", "tags": ["sports"], "nature": "news"},
-  {"url": "https://www.theguardian.com/food/rss", "lang": "en", "tags": ["food-cooking"], "nature": "news"},
-  {"url": "https://www.theguardian.com/travel/rss", "lang": "en", "tags": ["travel"], "nature": "news"},
-  {"url": "https://www.edsurge.com/articles_rss", "lang": "en", "tags": ["education", "edtech"], "nature": "media"},
-  {"url": "https://hackaday.com/blog/feed/", "lang": "en", "tags": ["hobbies-making", "diy-electronics"], "nature": "media"},
-  {"url": "https://petapixel.com/feed/", "lang": "en", "tags": ["photography"], "nature": "media"},
-
-  {"url": "https://rss.itmedia.co.jp/rss/2.0/itmedia_all.xml", "lang": "ja", "tags": ["technology"], "nature": "media"},
-  {"url": "https://gigazine.net/news/rss_2.0/", "lang": "ja", "tags": ["technology", "science"], "nature": "media"},
-  {"url": "https://www.publickey1.jp/atom.xml", "lang": "ja", "tags": ["software-dev", "devops-cloud"], "nature": "media"},
-  {"url": "https://zenn.dev/feed", "lang": "ja", "tags": ["software-dev"], "nature": "aggregator"},
-  {"url": "https://qiita.com/popular-items/feed", "lang": "ja", "tags": ["software-dev"], "nature": "aggregator"},
-  {"url": "https://b.hatena.ne.jp/hotentry/it.rss", "lang": "ja", "tags": ["technology", "software-dev"], "nature": "aggregator"},
-  {"url": "https://www3.nhk.or.jp/rss/news/cat1.xml", "lang": "ja", "tags": ["politics-society"], "nature": "news"},
-  {"url": "https://www3.nhk.or.jp/rss/news/cat3.xml", "lang": "ja", "tags": ["science", "health"], "nature": "news"},
-  {"url": "https://www3.nhk.or.jp/rss/news/cat4.xml", "lang": "ja", "tags": ["domestic-politics"], "nature": "news"},
-  {"url": "https://www3.nhk.or.jp/rss/news/cat5.xml", "lang": "ja", "tags": ["business", "finance"], "nature": "news"},
-  {"url": "https://www3.nhk.or.jp/rss/news/cat6.xml", "lang": "ja", "tags": ["world-news"], "nature": "news"},
-  {"url": "https://www3.nhk.or.jp/rss/news/cat7.xml", "lang": "ja", "tags": ["sports"], "nature": "news"},
-  {"url": "https://www3.nhk.or.jp/rss/news/cat2.xml", "lang": "ja", "tags": ["culture-humanities", "entertainment"], "nature": "news"},
-  {"url": "https://www.4gamer.net/rss/index.xml", "lang": "ja", "tags": ["video-games"], "nature": "media"},
-  {"url": "https://www.webcreatorbox.com/feed", "lang": "ja", "tags": ["design-art", "web-dev"], "nature": "personal"},
-  {"url": "https://b.hatena.ne.jp/hotentry/life.rss", "lang": "ja", "tags": ["lifestyle"], "nature": "aggregator"},
-  {"url": "https://natgeo.nikkeibp.co.jp/rss/index.rdf", "lang": "ja", "tags": ["science", "travel", "environment"], "nature": "media"},
-
-  {"url": "https://www.yna.co.kr/rss/news.xml", "lang": "ko", "tags": ["politics-society"], "nature": "news"},
-  {"url": "https://feeds.bbci.co.uk/korean/rss.xml", "lang": "ko", "tags": ["world-news"], "nature": "news"},
-  {"url": "https://www.bloter.net/rss/allArticle.xml", "lang": "ko", "tags": ["technology"], "nature": "media"},
-
-  {"url": "https://sspai.com/feed", "lang": "zh-Hans", "tags": ["technology", "productivity"], "nature": "media"},
-  {"url": "https://www.ifanr.com/feed", "lang": "zh-Hans", "tags": ["technology", "gadgets"], "nature": "media"},
-  {"url": "https://feeds.bbci.co.uk/zhongwen/simp/rss.xml", "lang": "zh-Hans", "tags": ["world-news"], "nature": "news"},
-
-  {"url": "https://www.inside.com.tw/feed", "lang": "zh-Hant", "tags": ["technology", "startups"], "nature": "media"},
-  {"url": "https://technews.tw/feed/", "lang": "zh-Hant", "tags": ["technology"], "nature": "media"},
-  {"url": "https://feeds.bbci.co.uk/zhongwen/trad/rss.xml", "lang": "zh-Hant", "tags": ["world-news"], "nature": "news"},
-
-  {"url": "https://feeds.elpais.com/mrss-s/pages/ep/site/elpais.com/portada", "lang": "es", "tags": ["politics-society"], "nature": "news"},
-  {"url": "https://www.xataka.com/feedburner.xml", "lang": "es", "tags": ["technology", "gadgets"], "nature": "media"},
-  {"url": "https://feeds.bbci.co.uk/mundo/rss.xml", "lang": "es", "tags": ["world-news"], "nature": "news"},
-
-  {"url": "https://g1.globo.com/rss/g1/", "lang": "pt-BR", "tags": ["politics-society"], "nature": "news"},
-  {"url": "https://tecnoblog.net/feed/", "lang": "pt-BR", "tags": ["technology"], "nature": "media"},
-  {"url": "https://feeds.bbci.co.uk/portuguese/rss.xml", "lang": "pt-BR", "tags": ["world-news"], "nature": "news"},
-
-  {"url": "https://feeds.bbci.co.uk/arabic/rss.xml", "lang": "ar", "tags": ["world-news"], "nature": "news"},
-  {"url": "https://www.aljazeera.net/aljazeerarss/a7c186be-1baa-4bd4-9d80-a84db769f779/73d0e1b4-532f-45ef-b135-bfdff8b8cab9", "lang": "ar", "tags": ["world-news"], "nature": "news"},
-
-  {"url": "https://feeds.bbci.co.uk/hindi/rss.xml", "lang": "hi", "tags": ["world-news"], "nature": "news"},
-
-  {"url": "https://www.antaranews.com/rss/terkini.xml", "lang": "id", "tags": ["politics-society"], "nature": "news"},
-  {"url": "https://feeds.bbci.co.uk/indonesia/rss.xml", "lang": "id", "tags": ["world-news"], "nature": "news"},
-
-  {"url": "https://www.lemonde.fr/rss/une.xml", "lang": "fr", "tags": ["politics-society"], "nature": "news"},
-  {"url": "https://www.numerama.com/feed/", "lang": "fr", "tags": ["technology", "science"], "nature": "media"},
-
-  {"url": "https://www.heise.de/rss/heise-atom.xml", "lang": "de", "tags": ["technology", "software-dev"], "nature": "media"},
-  {"url": "https://www.tagesschau.de/xml/rss2/", "lang": "de", "tags": ["politics-society"], "nature": "news"},
-  {"url": "https://www.spektrum.de/alias/rss/spektrum-de-rss-feed/996406", "lang": "de", "tags": ["science"], "nature": "media"},
-
-  {"url": "https://www.ansa.it/sito/ansait_rss.xml", "lang": "it", "tags": ["politics-society"], "nature": "news"},
-  {"url": "https://www.wired.it/feed/rss", "lang": "it", "tags": ["technology"], "nature": "media"},
-  {"url": "https://www.hwupgrade.it/rss_news.xml", "lang": "it", "tags": ["technology", "gadgets"], "nature": "media"}
+  {
+    "url": "https://feeds.arstechnica.com/arstechnica/index",
+    "lang": "en",
+    "tags": [
+      "technology",
+      "science"
+    ],
+    "nature": "media",
+    "region": ""
+  },
+  {
+    "url": "https://www.theverge.com/rss/index.xml",
+    "lang": "en",
+    "tags": [
+      "technology",
+      "gadgets"
+    ],
+    "nature": "media",
+    "region": ""
+  },
+  {
+    "url": "https://www.wired.com/feed/rss",
+    "lang": "en",
+    "tags": [
+      "technology",
+      "science"
+    ],
+    "nature": "media",
+    "region": ""
+  },
+  {
+    "url": "https://techcrunch.com/feed/",
+    "lang": "en",
+    "tags": [
+      "technology",
+      "startups"
+    ],
+    "nature": "media",
+    "region": ""
+  },
+  {
+    "url": "https://hnrss.org/frontpage",
+    "lang": "en",
+    "tags": [
+      "technology",
+      "software-dev"
+    ],
+    "nature": "aggregator",
+    "region": ""
+  },
+  {
+    "url": "https://krebsonsecurity.com/feed/",
+    "lang": "en",
+    "tags": [
+      "security"
+    ],
+    "nature": "personal",
+    "region": ""
+  },
+  {
+    "url": "https://github.blog/feed/",
+    "lang": "en",
+    "tags": [
+      "software-dev",
+      "open-source"
+    ],
+    "nature": "official",
+    "region": ""
+  },
+  {
+    "url": "https://blog.cloudflare.com/rss/",
+    "lang": "en",
+    "tags": [
+      "software-dev",
+      "devops-cloud",
+      "security"
+    ],
+    "nature": "official",
+    "region": ""
+  },
+  {
+    "url": "https://martinfowler.com/feed.atom",
+    "lang": "en",
+    "tags": [
+      "software-dev"
+    ],
+    "nature": "personal",
+    "region": ""
+  },
+  {
+    "url": "https://stackoverflow.blog/feed/",
+    "lang": "en",
+    "tags": [
+      "software-dev"
+    ],
+    "nature": "official",
+    "region": ""
+  },
+  {
+    "url": "https://css-tricks.com/feed/",
+    "lang": "en",
+    "tags": [
+      "web-dev"
+    ],
+    "nature": "media",
+    "region": ""
+  },
+  {
+    "url": "https://huggingface.co/blog/feed.xml",
+    "lang": "en",
+    "tags": [
+      "machine-learning",
+      "generative-ai"
+    ],
+    "nature": "official",
+    "region": ""
+  },
+  {
+    "url": "https://bair.berkeley.edu/blog/feed.xml",
+    "lang": "en",
+    "tags": [
+      "machine-learning"
+    ],
+    "nature": "official",
+    "region": ""
+  },
+  {
+    "url": "https://simonwillison.net/atom/everything/",
+    "lang": "en",
+    "tags": [
+      "generative-ai",
+      "software-dev"
+    ],
+    "nature": "personal",
+    "region": ""
+  },
+  {
+    "url": "https://www.quantamagazine.org/feed/",
+    "lang": "en",
+    "tags": [
+      "science",
+      "physics",
+      "biology"
+    ],
+    "nature": "media",
+    "region": ""
+  },
+  {
+    "url": "https://www.sciencedaily.com/rss/all.xml",
+    "lang": "en",
+    "tags": [
+      "science"
+    ],
+    "nature": "media",
+    "region": ""
+  },
+  {
+    "url": "https://www.nasa.gov/feed/",
+    "lang": "en",
+    "tags": [
+      "space-astronomy"
+    ],
+    "nature": "official",
+    "region": ""
+  },
+  {
+    "url": "https://feeds.bbci.co.uk/news/health/rss.xml",
+    "lang": "en",
+    "tags": [
+      "health",
+      "medicine"
+    ],
+    "nature": "news",
+    "region": "GB"
+  },
+  {
+    "url": "https://www.theguardian.com/environment/rss",
+    "lang": "en",
+    "tags": [
+      "environment",
+      "climate"
+    ],
+    "nature": "news",
+    "region": "GB"
+  },
+  {
+    "url": "https://feeds.bbci.co.uk/news/business/rss.xml",
+    "lang": "en",
+    "tags": [
+      "business",
+      "finance"
+    ],
+    "nature": "news",
+    "region": "GB"
+  },
+  {
+    "url": "https://feeds.bbci.co.uk/news/world/rss.xml",
+    "lang": "en",
+    "tags": [
+      "politics-society",
+      "world-news"
+    ],
+    "nature": "news",
+    "region": ""
+  },
+  {
+    "url": "https://www.theguardian.com/books/rss",
+    "lang": "en",
+    "tags": [
+      "books-reading"
+    ],
+    "nature": "news",
+    "region": "GB"
+  },
+  {
+    "url": "https://aeon.co/feed.rss",
+    "lang": "en",
+    "tags": [
+      "philosophy",
+      "culture-humanities"
+    ],
+    "nature": "media",
+    "region": ""
+  },
+  {
+    "url": "https://www.smashingmagazine.com/feed/",
+    "lang": "en",
+    "tags": [
+      "design-art",
+      "ui-ux",
+      "web-dev"
+    ],
+    "nature": "media",
+    "region": ""
+  },
+  {
+    "url": "https://alistapart.com/main/feed/",
+    "lang": "en",
+    "tags": [
+      "ui-ux",
+      "web-dev"
+    ],
+    "nature": "media",
+    "region": ""
+  },
+  {
+    "url": "https://www.theguardian.com/film/rss",
+    "lang": "en",
+    "tags": [
+      "film",
+      "entertainment"
+    ],
+    "nature": "news",
+    "region": "GB"
+  },
+  {
+    "url": "https://www.polygon.com/rss/index.xml",
+    "lang": "en",
+    "tags": [
+      "video-games"
+    ],
+    "nature": "media",
+    "region": ""
+  },
+  {
+    "url": "https://www.rockpapershotgun.com/feed",
+    "lang": "en",
+    "tags": [
+      "video-games"
+    ],
+    "nature": "media",
+    "region": ""
+  },
+  {
+    "url": "https://feeds.bbci.co.uk/sport/rss.xml",
+    "lang": "en",
+    "tags": [
+      "sports"
+    ],
+    "nature": "news",
+    "region": "GB"
+  },
+  {
+    "url": "https://www.theguardian.com/food/rss",
+    "lang": "en",
+    "tags": [
+      "food-cooking"
+    ],
+    "nature": "news",
+    "region": "GB"
+  },
+  {
+    "url": "https://www.theguardian.com/travel/rss",
+    "lang": "en",
+    "tags": [
+      "travel"
+    ],
+    "nature": "news",
+    "region": "GB"
+  },
+  {
+    "url": "https://www.edsurge.com/articles_rss",
+    "lang": "en",
+    "tags": [
+      "education",
+      "edtech"
+    ],
+    "nature": "media",
+    "region": "US"
+  },
+  {
+    "url": "https://hackaday.com/blog/feed/",
+    "lang": "en",
+    "tags": [
+      "hobbies-making",
+      "diy-electronics"
+    ],
+    "nature": "media",
+    "region": ""
+  },
+  {
+    "url": "https://petapixel.com/feed/",
+    "lang": "en",
+    "tags": [
+      "photography"
+    ],
+    "nature": "media",
+    "region": ""
+  },
+  {
+    "url": "https://rss.itmedia.co.jp/rss/2.0/itmedia_all.xml",
+    "lang": "ja",
+    "tags": [
+      "technology"
+    ],
+    "nature": "media",
+    "region": "JP"
+  },
+  {
+    "url": "https://gigazine.net/news/rss_2.0/",
+    "lang": "ja",
+    "tags": [
+      "technology",
+      "science"
+    ],
+    "nature": "media",
+    "region": "JP"
+  },
+  {
+    "url": "https://www.publickey1.jp/atom.xml",
+    "lang": "ja",
+    "tags": [
+      "software-dev",
+      "devops-cloud"
+    ],
+    "nature": "media",
+    "region": "JP"
+  },
+  {
+    "url": "https://zenn.dev/feed",
+    "lang": "ja",
+    "tags": [
+      "software-dev"
+    ],
+    "nature": "aggregator",
+    "region": "JP"
+  },
+  {
+    "url": "https://qiita.com/popular-items/feed",
+    "lang": "ja",
+    "tags": [
+      "software-dev"
+    ],
+    "nature": "aggregator",
+    "region": "JP"
+  },
+  {
+    "url": "https://b.hatena.ne.jp/hotentry/it.rss",
+    "lang": "ja",
+    "tags": [
+      "technology",
+      "software-dev"
+    ],
+    "nature": "aggregator",
+    "region": "JP"
+  },
+  {
+    "url": "https://www3.nhk.or.jp/rss/news/cat1.xml",
+    "lang": "ja",
+    "tags": [
+      "politics-society"
+    ],
+    "nature": "news",
+    "region": "JP"
+  },
+  {
+    "url": "https://www3.nhk.or.jp/rss/news/cat3.xml",
+    "lang": "ja",
+    "tags": [
+      "science",
+      "health"
+    ],
+    "nature": "news",
+    "region": "JP"
+  },
+  {
+    "url": "https://www3.nhk.or.jp/rss/news/cat4.xml",
+    "lang": "ja",
+    "tags": [
+      "domestic-politics"
+    ],
+    "nature": "news",
+    "region": "JP"
+  },
+  {
+    "url": "https://www3.nhk.or.jp/rss/news/cat5.xml",
+    "lang": "ja",
+    "tags": [
+      "business",
+      "finance"
+    ],
+    "nature": "news",
+    "region": "JP"
+  },
+  {
+    "url": "https://www3.nhk.or.jp/rss/news/cat6.xml",
+    "lang": "ja",
+    "tags": [
+      "world-news"
+    ],
+    "nature": "news",
+    "region": "JP"
+  },
+  {
+    "url": "https://www3.nhk.or.jp/rss/news/cat7.xml",
+    "lang": "ja",
+    "tags": [
+      "sports"
+    ],
+    "nature": "news",
+    "region": "JP"
+  },
+  {
+    "url": "https://www3.nhk.or.jp/rss/news/cat2.xml",
+    "lang": "ja",
+    "tags": [
+      "culture-humanities",
+      "entertainment"
+    ],
+    "nature": "news",
+    "region": "JP"
+  },
+  {
+    "url": "https://www.4gamer.net/rss/index.xml",
+    "lang": "ja",
+    "tags": [
+      "video-games"
+    ],
+    "nature": "media",
+    "region": "JP"
+  },
+  {
+    "url": "https://www.webcreatorbox.com/feed",
+    "lang": "ja",
+    "tags": [
+      "design-art",
+      "web-dev"
+    ],
+    "nature": "personal",
+    "region": "JP"
+  },
+  {
+    "url": "https://b.hatena.ne.jp/hotentry/life.rss",
+    "lang": "ja",
+    "tags": [
+      "lifestyle"
+    ],
+    "nature": "aggregator",
+    "region": "JP"
+  },
+  {
+    "url": "https://natgeo.nikkeibp.co.jp/rss/index.rdf",
+    "lang": "ja",
+    "tags": [
+      "science",
+      "travel",
+      "environment"
+    ],
+    "nature": "media",
+    "region": "JP"
+  },
+  {
+    "url": "https://www.yna.co.kr/rss/news.xml",
+    "lang": "ko",
+    "tags": [
+      "politics-society"
+    ],
+    "nature": "news",
+    "region": "KR"
+  },
+  {
+    "url": "https://feeds.bbci.co.uk/korean/rss.xml",
+    "lang": "ko",
+    "tags": [
+      "world-news"
+    ],
+    "nature": "news",
+    "region": ""
+  },
+  {
+    "url": "https://www.bloter.net/rss/allArticle.xml",
+    "lang": "ko",
+    "tags": [
+      "technology"
+    ],
+    "nature": "media",
+    "region": "KR"
+  },
+  {
+    "url": "https://sspai.com/feed",
+    "lang": "zh-Hans",
+    "tags": [
+      "technology",
+      "productivity"
+    ],
+    "nature": "media",
+    "region": "CN"
+  },
+  {
+    "url": "https://www.ifanr.com/feed",
+    "lang": "zh-Hans",
+    "tags": [
+      "technology",
+      "gadgets"
+    ],
+    "nature": "media",
+    "region": "CN"
+  },
+  {
+    "url": "https://feeds.bbci.co.uk/zhongwen/simp/rss.xml",
+    "lang": "zh-Hans",
+    "tags": [
+      "world-news"
+    ],
+    "nature": "news",
+    "region": ""
+  },
+  {
+    "url": "https://www.inside.com.tw/feed",
+    "lang": "zh-Hant",
+    "tags": [
+      "technology",
+      "startups"
+    ],
+    "nature": "media",
+    "region": "TW"
+  },
+  {
+    "url": "https://technews.tw/feed/",
+    "lang": "zh-Hant",
+    "tags": [
+      "technology"
+    ],
+    "nature": "media",
+    "region": "TW"
+  },
+  {
+    "url": "https://feeds.bbci.co.uk/zhongwen/trad/rss.xml",
+    "lang": "zh-Hant",
+    "tags": [
+      "world-news"
+    ],
+    "nature": "news",
+    "region": ""
+  },
+  {
+    "url": "https://feeds.elpais.com/mrss-s/pages/ep/site/elpais.com/portada",
+    "lang": "es",
+    "tags": [
+      "politics-society"
+    ],
+    "nature": "news",
+    "region": "ES"
+  },
+  {
+    "url": "https://www.xataka.com/feedburner.xml",
+    "lang": "es",
+    "tags": [
+      "technology",
+      "gadgets"
+    ],
+    "nature": "media",
+    "region": "ES"
+  },
+  {
+    "url": "https://feeds.bbci.co.uk/mundo/rss.xml",
+    "lang": "es",
+    "tags": [
+      "world-news"
+    ],
+    "nature": "news",
+    "region": ""
+  },
+  {
+    "url": "https://g1.globo.com/rss/g1/",
+    "lang": "pt-BR",
+    "tags": [
+      "politics-society"
+    ],
+    "nature": "news",
+    "region": "BR"
+  },
+  {
+    "url": "https://tecnoblog.net/feed/",
+    "lang": "pt-BR",
+    "tags": [
+      "technology"
+    ],
+    "nature": "media",
+    "region": "BR"
+  },
+  {
+    "url": "https://feeds.bbci.co.uk/portuguese/rss.xml",
+    "lang": "pt-BR",
+    "tags": [
+      "world-news"
+    ],
+    "nature": "news",
+    "region": "BR"
+  },
+  {
+    "url": "https://feeds.bbci.co.uk/arabic/rss.xml",
+    "lang": "ar",
+    "tags": [
+      "world-news"
+    ],
+    "nature": "news",
+    "region": ""
+  },
+  {
+    "url": "https://www.aljazeera.net/aljazeerarss/a7c186be-1baa-4bd4-9d80-a84db769f779/73d0e1b4-532f-45ef-b135-bfdff8b8cab9",
+    "lang": "ar",
+    "tags": [
+      "world-news"
+    ],
+    "nature": "news",
+    "region": ""
+  },
+  {
+    "url": "https://feeds.bbci.co.uk/hindi/rss.xml",
+    "lang": "hi",
+    "tags": [
+      "world-news"
+    ],
+    "nature": "news",
+    "region": ""
+  },
+  {
+    "url": "https://www.antaranews.com/rss/terkini.xml",
+    "lang": "id",
+    "tags": [
+      "politics-society"
+    ],
+    "nature": "news",
+    "region": "ID"
+  },
+  {
+    "url": "https://feeds.bbci.co.uk/indonesia/rss.xml",
+    "lang": "id",
+    "tags": [
+      "world-news"
+    ],
+    "nature": "news",
+    "region": "ID"
+  },
+  {
+    "url": "https://www.lemonde.fr/rss/une.xml",
+    "lang": "fr",
+    "tags": [
+      "politics-society"
+    ],
+    "nature": "news",
+    "region": "FR"
+  },
+  {
+    "url": "https://www.numerama.com/feed/",
+    "lang": "fr",
+    "tags": [
+      "technology",
+      "science"
+    ],
+    "nature": "media",
+    "region": "FR"
+  },
+  {
+    "url": "https://www.heise.de/rss/heise-atom.xml",
+    "lang": "de",
+    "tags": [
+      "technology",
+      "software-dev"
+    ],
+    "nature": "media",
+    "region": "DE"
+  },
+  {
+    "url": "https://www.tagesschau.de/xml/rss2/",
+    "lang": "de",
+    "tags": [
+      "politics-society"
+    ],
+    "nature": "news",
+    "region": "DE"
+  },
+  {
+    "url": "https://www.spektrum.de/alias/rss/spektrum-de-rss-feed/996406",
+    "lang": "de",
+    "tags": [
+      "science"
+    ],
+    "nature": "media",
+    "region": "DE"
+  },
+  {
+    "url": "https://www.ansa.it/sito/ansait_rss.xml",
+    "lang": "it",
+    "tags": [
+      "politics-society"
+    ],
+    "nature": "news",
+    "region": "IT"
+  },
+  {
+    "url": "https://www.wired.it/feed/rss",
+    "lang": "it",
+    "tags": [
+      "technology"
+    ],
+    "nature": "media",
+    "region": "IT"
+  },
+  {
+    "url": "https://www.hwupgrade.it/rss_news.xml",
+    "lang": "it",
+    "tags": [
+      "technology",
+      "gadgets"
+    ],
+    "nature": "media",
+    "region": "IT"
+  },
+  {
+    "url": "https://www.statnews.com/feed/",
+    "lang": "en",
+    "region": "US",
+    "tags": [
+      "health",
+      "medicine"
+    ],
+    "nature": "media"
+  },
+  {
+    "url": "https://sciencebasedmedicine.org/feed/",
+    "lang": "en",
+    "region": "",
+    "tags": [
+      "health",
+      "medicine"
+    ],
+    "nature": "media"
+  },
+  {
+    "url": "https://feeds.npr.org/1128/rss.xml",
+    "lang": "en",
+    "region": "US",
+    "tags": [
+      "health"
+    ],
+    "nature": "news"
+  },
+  {
+    "url": "https://grist.org/feed/",
+    "lang": "en",
+    "region": "US",
+    "tags": [
+      "climate"
+    ],
+    "nature": "media"
+  },
+  {
+    "url": "https://www.carbonbrief.org/feed/",
+    "lang": "en",
+    "region": "",
+    "tags": [
+      "climate",
+      "energy"
+    ],
+    "nature": "media"
+  },
+  {
+    "url": "https://cleantechnica.com/feed/",
+    "lang": "en",
+    "region": "",
+    "tags": [
+      "energy"
+    ],
+    "nature": "media"
+  },
+  {
+    "url": "https://www.nerdwallet.com/blog/feed/",
+    "lang": "en",
+    "region": "US",
+    "tags": [
+      "personal-finance"
+    ],
+    "nature": "media"
+  },
+  {
+    "url": "https://feeds.npr.org/1017/rss.xml",
+    "lang": "en",
+    "region": "US",
+    "tags": [
+      "business"
+    ],
+    "nature": "news"
+  },
+  {
+    "url": "https://feeds.npr.org/1014/rss.xml",
+    "lang": "en",
+    "region": "US",
+    "tags": [
+      "domestic-politics"
+    ],
+    "nature": "news"
+  },
+  {
+    "url": "https://www.propublica.org/feeds/propublica/main",
+    "lang": "en",
+    "region": "US",
+    "tags": [
+      "politics-society"
+    ],
+    "nature": "media"
+  },
+  {
+    "url": "https://www.dezeen.com/feed/",
+    "lang": "en",
+    "region": "",
+    "tags": [
+      "architecture",
+      "design-art"
+    ],
+    "nature": "media"
+  },
+  {
+    "url": "https://variety.com/feed/",
+    "lang": "en",
+    "region": "US",
+    "tags": [
+      "film",
+      "tv"
+    ],
+    "nature": "media"
+  },
+  {
+    "url": "https://pitchfork.com/rss/news/",
+    "lang": "en",
+    "region": "US",
+    "tags": [
+      "music"
+    ],
+    "nature": "media"
+  },
+  {
+    "url": "https://www.rogerebert.com/feed",
+    "lang": "en",
+    "region": "US",
+    "tags": [
+      "film"
+    ],
+    "nature": "media"
+  },
+  {
+    "url": "https://www.animenewsnetwork.com/news/rss.xml",
+    "lang": "en",
+    "region": "",
+    "tags": [
+      "anime-manga"
+    ],
+    "nature": "media"
+  },
+  {
+    "url": "https://www.apartmenttherapy.com/main.rss",
+    "lang": "en",
+    "region": "US",
+    "tags": [
+      "home"
+    ],
+    "nature": "media"
+  },
+  {
+    "url": "https://www.thekitchn.com/main.rss",
+    "lang": "en",
+    "region": "US",
+    "tags": [
+      "food-cooking"
+    ],
+    "nature": "media"
+  },
+  {
+    "url": "https://lifehacker.com/feed/rss",
+    "lang": "en",
+    "region": "US",
+    "tags": [
+      "productivity"
+    ],
+    "nature": "media"
+  },
+  {
+    "url": "https://www.atlasobscura.com/feeds/latest",
+    "lang": "en",
+    "region": "",
+    "tags": [
+      "travel"
+    ],
+    "nature": "media"
+  },
+  {
+    "url": "https://www.nomadicmatt.com/feed/",
+    "lang": "en",
+    "region": "",
+    "tags": [
+      "travel"
+    ],
+    "nature": "personal"
+  },
+  {
+    "url": "https://www.cntraveler.com/feed/rss",
+    "lang": "en",
+    "region": "US",
+    "tags": [
+      "travel"
+    ],
+    "nature": "media"
+  },
+  {
+    "url": "https://hechingerreport.org/feed/",
+    "lang": "en",
+    "region": "US",
+    "tags": [
+      "education"
+    ],
+    "nature": "media"
+  },
+  {
+    "url": "https://www.scotthyoung.com/blog/feed/",
+    "lang": "en",
+    "region": "",
+    "tags": [
+      "learning"
+    ],
+    "nature": "personal"
+  },
+  {
+    "url": "https://www.insidehighered.com/rss.xml",
+    "lang": "en",
+    "region": "US",
+    "tags": [
+      "education",
+      "higher-ed"
+    ],
+    "nature": "media"
+  },
+  {
+    "url": "https://rss.itmedia.co.jp/rss/2.0/aiplus.xml",
+    "lang": "ja",
+    "region": "JP",
+    "tags": [
+      "generative-ai",
+      "machine-learning"
+    ],
+    "nature": "media"
+  },
+  {
+    "url": "https://ainow.ai/feed/",
+    "lang": "ja",
+    "region": "JP",
+    "tags": [
+      "ai-data"
+    ],
+    "nature": "media"
+  },
+  {
+    "url": "https://scienceportal.jst.go.jp/feed/",
+    "lang": "ja",
+    "region": "JP",
+    "tags": [
+      "science"
+    ],
+    "nature": "official"
+  },
+  {
+    "url": "https://sorae.info/feed",
+    "lang": "ja",
+    "region": "JP",
+    "tags": [
+      "space-astronomy"
+    ],
+    "nature": "media"
+  },
+  {
+    "url": "https://www.mhlw.go.jp/stf/news.rdf",
+    "lang": "ja",
+    "region": "JP",
+    "tags": [
+      "health"
+    ],
+    "nature": "official"
+  },
+  {
+    "url": "https://sustainablejapan.jp/feed",
+    "lang": "ja",
+    "region": "JP",
+    "tags": [
+      "environment"
+    ],
+    "nature": "media"
+  },
+  {
+    "url": "https://toyokeizai.net/list/feed/rss",
+    "lang": "ja",
+    "region": "JP",
+    "tags": [
+      "business"
+    ],
+    "nature": "media"
+  },
+  {
+    "url": "https://rss.itmedia.co.jp/rss/2.0/business.xml",
+    "lang": "ja",
+    "region": "JP",
+    "tags": [
+      "business"
+    ],
+    "nature": "media"
+  },
+  {
+    "url": "https://www.asahi.com/rss/asahi/newsheadlines.rdf",
+    "lang": "ja",
+    "region": "JP",
+    "tags": [
+      "politics-society"
+    ],
+    "nature": "media"
+  },
+  {
+    "url": "https://mainichi.jp/rss/etc/mainichi-flash.rss",
+    "lang": "ja",
+    "region": "JP",
+    "tags": [
+      "politics-society"
+    ],
+    "nature": "media"
+  },
+  {
+    "url": "https://bunshun.jp/list/feed/rss",
+    "lang": "ja",
+    "region": "JP",
+    "tags": [
+      "culture-humanities"
+    ],
+    "nature": "media"
+  },
+  {
+    "url": "https://hon.jp/news/feed",
+    "lang": "ja",
+    "region": "JP",
+    "tags": [
+      "books-reading"
+    ],
+    "nature": "media"
+  },
+  {
+    "url": "https://www.japandesign.ne.jp/feed/",
+    "lang": "ja",
+    "region": "JP",
+    "tags": [
+      "design-art"
+    ],
+    "nature": "media"
+  },
+  {
+    "url": "https://natalie.mu/music/feed/news",
+    "lang": "ja",
+    "region": "JP",
+    "tags": [
+      "music"
+    ],
+    "nature": "media"
+  },
+  {
+    "url": "https://natalie.mu/eiga/feed/news",
+    "lang": "ja",
+    "region": "JP",
+    "tags": [
+      "film"
+    ],
+    "nature": "media"
+  },
+  {
+    "url": "https://animeanime.jp/rss/index.rdf",
+    "lang": "ja",
+    "region": "JP",
+    "tags": [
+      "anime-manga"
+    ],
+    "nature": "media"
+  },
+  {
+    "url": "https://automaton-media.com/feed/",
+    "lang": "ja",
+    "region": "JP",
+    "tags": [
+      "video-games"
+    ],
+    "nature": "media"
+  },
+  {
+    "url": "https://www.gamespark.jp/rss/index.rdf",
+    "lang": "ja",
+    "region": "JP",
+    "tags": [
+      "video-games"
+    ],
+    "nature": "media"
+  },
+  {
+    "url": "https://www.football-zone.net/feed",
+    "lang": "ja",
+    "region": "JP",
+    "tags": [
+      "football"
+    ],
+    "nature": "media"
+  },
+  {
+    "url": "https://www.lifehacker.jp/feed/index.xml",
+    "lang": "ja",
+    "region": "JP",
+    "tags": [
+      "productivity"
+    ],
+    "nature": "media"
+  },
+  {
+    "url": "https://www.roomie.jp/feed/",
+    "lang": "ja",
+    "region": "JP",
+    "tags": [
+      "home"
+    ],
+    "nature": "media"
+  },
+  {
+    "url": "https://travel.watch.impress.co.jp/data/rss/1.0/trw/feed.rdf",
+    "lang": "ja",
+    "region": "JP",
+    "tags": [
+      "travel"
+    ],
+    "nature": "media"
+  },
+  {
+    "url": "https://resemom.jp/rss/index.rdf",
+    "lang": "ja",
+    "region": "JP",
+    "tags": [
+      "education"
+    ],
+    "nature": "media"
+  },
+  {
+    "url": "https://dc.watch.impress.co.jp/data/rss/1.0/dcw/feed.rdf",
+    "lang": "ja",
+    "region": "JP",
+    "tags": [
+      "photography"
+    ],
+    "nature": "media"
+  },
+  {
+    "url": "https://byline.network/feed/",
+    "lang": "ko",
+    "region": "KR",
+    "tags": [
+      "technology"
+    ],
+    "nature": "media"
+  },
+  {
+    "url": "https://techblog.woowahan.com/feed/",
+    "lang": "ko",
+    "region": "KR",
+    "tags": [
+      "software-dev"
+    ],
+    "nature": "official"
+  },
+  {
+    "url": "https://d2.naver.com/d2.atom",
+    "lang": "ko",
+    "region": "KR",
+    "tags": [
+      "software-dev"
+    ],
+    "nature": "official"
+  },
+  {
+    "url": "https://www.aitimes.com/rss/allArticle.xml",
+    "lang": "ko",
+    "region": "KR",
+    "tags": [
+      "ai-data"
+    ],
+    "nature": "media"
+  },
+  {
+    "url": "https://www.aitimes.kr/rss/allArticle.xml",
+    "lang": "ko",
+    "region": "KR",
+    "tags": [
+      "ai-data"
+    ],
+    "nature": "media"
+  },
+  {
+    "url": "https://www.hellodd.com/rss/allArticle.xml",
+    "lang": "ko",
+    "region": "KR",
+    "tags": [
+      "science"
+    ],
+    "nature": "media"
+  },
+  {
+    "url": "https://www.docdocdoc.co.kr/rss/allArticle.xml",
+    "lang": "ko",
+    "region": "KR",
+    "tags": [
+      "health",
+      "medicine"
+    ],
+    "nature": "media"
+  },
+  {
+    "url": "https://www.yna.co.kr/rss/health.xml",
+    "lang": "ko",
+    "region": "KR",
+    "tags": [
+      "health"
+    ],
+    "nature": "news"
+  },
+  {
+    "url": "https://www.greenpostkorea.co.kr/rss/allArticle.xml",
+    "lang": "ko",
+    "region": "KR",
+    "tags": [
+      "environment"
+    ],
+    "nature": "media"
+  },
+  {
+    "url": "https://www.e2news.com/rss/allArticle.xml",
+    "lang": "ko",
+    "region": "KR",
+    "tags": [
+      "energy"
+    ],
+    "nature": "media"
+  },
+  {
+    "url": "https://www.yna.co.kr/rss/economy.xml",
+    "lang": "ko",
+    "region": "KR",
+    "tags": [
+      "business"
+    ],
+    "nature": "news"
+  },
+  {
+    "url": "https://www.hankyung.com/feed/economy",
+    "lang": "ko",
+    "region": "KR",
+    "tags": [
+      "business"
+    ],
+    "nature": "media"
+  },
+  {
+    "url": "https://www.hankyung.com/feed/finance",
+    "lang": "ko",
+    "region": "KR",
+    "tags": [
+      "finance"
+    ],
+    "nature": "media"
+  },
+  {
+    "url": "https://www.blockmedia.co.kr/feed",
+    "lang": "ko",
+    "region": "KR",
+    "tags": [
+      "crypto"
+    ],
+    "nature": "media"
+  },
+  {
+    "url": "https://www.yna.co.kr/rss/culture.xml",
+    "lang": "ko",
+    "region": "KR",
+    "tags": [
+      "culture-humanities"
+    ],
+    "nature": "news"
+  },
+  {
+    "url": "https://www.yna.co.kr/rss/entertainment.xml",
+    "lang": "ko",
+    "region": "KR",
+    "tags": [
+      "entertainment"
+    ],
+    "nature": "news"
+  },
+  {
+    "url": "https://www.hankyung.com/feed/entertainment",
+    "lang": "ko",
+    "region": "KR",
+    "tags": [
+      "entertainment"
+    ],
+    "nature": "media"
+  },
+  {
+    "url": "https://www.inven.co.kr/webzine/news/rss.php",
+    "lang": "ko",
+    "region": "KR",
+    "tags": [
+      "video-games"
+    ],
+    "nature": "media"
+  },
+  {
+    "url": "https://www.gametoc.co.kr/rss/allArticle.xml",
+    "lang": "ko",
+    "region": "KR",
+    "tags": [
+      "video-games"
+    ],
+    "nature": "media"
+  },
+  {
+    "url": "https://www.yna.co.kr/rss/sports.xml",
+    "lang": "ko",
+    "region": "KR",
+    "tags": [
+      "sports"
+    ],
+    "nature": "news"
+  },
+  {
+    "url": "https://www.interfootball.co.kr/rss/allArticle.xml",
+    "lang": "ko",
+    "region": "KR",
+    "tags": [
+      "football"
+    ],
+    "nature": "media"
+  },
+  {
+    "url": "https://www.hankyung.com/feed/life",
+    "lang": "ko",
+    "region": "KR",
+    "tags": [
+      "lifestyle"
+    ],
+    "nature": "media"
+  },
+  {
+    "url": "https://www.traveltimes.co.kr/rss/allArticle.xml",
+    "lang": "ko",
+    "region": "KR",
+    "tags": [
+      "travel"
+    ],
+    "nature": "media"
+  },
+  {
+    "url": "https://www.ttlnews.com/rss/allArticle.xml",
+    "lang": "ko",
+    "region": "KR",
+    "tags": [
+      "travel"
+    ],
+    "nature": "media"
+  },
+  {
+    "url": "https://news.unn.net/rss/allArticle.xml",
+    "lang": "ko",
+    "region": "KR",
+    "tags": [
+      "education"
+    ],
+    "nature": "media"
+  },
+  {
+    "url": "https://www.veritas-a.com/rss/allArticle.xml",
+    "lang": "ko",
+    "region": "KR",
+    "tags": [
+      "education"
+    ],
+    "nature": "media"
+  },
+  {
+    "url": "https://www.oschina.net/news/rss",
+    "lang": "zh-Hans",
+    "region": "CN",
+    "tags": [
+      "software-dev",
+      "open-source"
+    ],
+    "nature": "media"
+  },
+  {
+    "url": "https://www.ruanyifeng.com/blog/atom.xml",
+    "lang": "zh-Hans",
+    "region": "CN",
+    "tags": [
+      "software-dev",
+      "web-dev"
+    ],
+    "nature": "personal"
+  },
+  {
+    "url": "https://www.qbitai.com/feed",
+    "lang": "zh-Hans",
+    "region": "CN",
+    "tags": [
+      "ai-data"
+    ],
+    "nature": "media"
+  },
+  {
+    "url": "https://chinadialogue.net/zh/feed/",
+    "lang": "zh-Hans",
+    "region": "",
+    "tags": [
+      "environment",
+      "climate"
+    ],
+    "nature": "media"
+  },
+  {
+    "url": "https://rss.dw.com/rdf/rss-chi-all",
+    "lang": "zh-Hans",
+    "region": "",
+    "tags": [
+      "politics-society"
+    ],
+    "nature": "media"
+  },
+  {
+    "url": "https://www.chinanews.com.cn/rss/scroll-news.xml",
+    "lang": "zh-Hans",
+    "region": "CN",
+    "tags": [
+      "politics-society"
+    ],
+    "nature": "news"
+  },
+  {
+    "url": "https://www.chinanews.com.cn/rss/culture.xml",
+    "lang": "zh-Hans",
+    "region": "CN",
+    "tags": [
+      "culture-humanities"
+    ],
+    "nature": "news"
+  },
+  {
+    "url": "https://www.gcores.com/rss",
+    "lang": "zh-Hans",
+    "region": "CN",
+    "tags": [
+      "video-games"
+    ],
+    "nature": "media"
+  },
+  {
+    "url": "https://www.yystv.cn/rss/feed",
+    "lang": "zh-Hans",
+    "region": "CN",
+    "tags": [
+      "video-games"
+    ],
+    "nature": "media"
+  },
+  {
+    "url": "https://www.chinanews.com.cn/rss/sports.xml",
+    "lang": "zh-Hans",
+    "region": "CN",
+    "tags": [
+      "sports"
+    ],
+    "nature": "news"
+  },
+  {
+    "url": "https://www.ithome.com.tw/rss",
+    "lang": "zh-Hant",
+    "region": "TW",
+    "tags": [
+      "technology",
+      "software-dev"
+    ],
+    "nature": "media"
+  },
+  {
+    "url": "https://pansci.asia/feed",
+    "lang": "zh-Hant",
+    "region": "TW",
+    "tags": [
+      "science"
+    ],
+    "nature": "media"
+  },
+  {
+    "url": "https://research.sinica.edu.tw/feed/",
+    "lang": "zh-Hant",
+    "region": "TW",
+    "tags": [
+      "science"
+    ],
+    "nature": "official"
+  },
+  {
+    "url": "https://heho.com.tw/feed",
+    "lang": "zh-Hant",
+    "region": "TW",
+    "tags": [
+      "health"
+    ],
+    "nature": "media"
+  },
+  {
+    "url": "https://feeds.feedburner.com/rsscna/lifehealth",
+    "lang": "zh-Hant",
+    "region": "TW",
+    "tags": [
+      "health"
+    ],
+    "nature": "news"
+  },
+  {
+    "url": "https://feeds.feedburner.com/rsscna/finance",
+    "lang": "zh-Hant",
+    "region": "TW",
+    "tags": [
+      "business",
+      "finance"
+    ],
+    "nature": "news"
+  },
+  {
+    "url": "https://feeds.feedburner.com/rsscna/politics",
+    "lang": "zh-Hant",
+    "region": "TW",
+    "tags": [
+      "politics-society"
+    ],
+    "nature": "news"
+  },
+  {
+    "url": "https://www.twreporter.org/a/rss2.xml",
+    "lang": "zh-Hant",
+    "region": "TW",
+    "tags": [
+      "politics-society"
+    ],
+    "nature": "media"
+  },
+  {
+    "url": "https://feeds.feedburner.com/rsscna/culture",
+    "lang": "zh-Hant",
+    "region": "TW",
+    "tags": [
+      "culture-humanities"
+    ],
+    "nature": "news"
+  },
+  {
+    "url": "https://feeds.feedburner.com/rsscna/stars",
+    "lang": "zh-Hant",
+    "region": "TW",
+    "tags": [
+      "entertainment"
+    ],
+    "nature": "news"
+  },
+  {
+    "url": "https://gnn.gamer.com.tw/rss.xml",
+    "lang": "zh-Hant",
+    "region": "TW",
+    "tags": [
+      "video-games"
+    ],
+    "nature": "media"
+  },
+  {
+    "url": "https://feeds.feedburner.com/rsscna/sport",
+    "lang": "zh-Hant",
+    "region": "TW",
+    "tags": [
+      "sports"
+    ],
+    "nature": "news"
+  },
+  {
+    "url": "https://feeds.feedburner.com/rsscna/local",
+    "lang": "zh-Hant",
+    "region": "TW",
+    "tags": [
+      "local"
+    ],
+    "nature": "news"
+  },
+  {
+    "url": "https://rthk.hk/rthk/news/rss/c_expressnews_clocal.xml",
+    "lang": "zh-Hant",
+    "region": "HK",
+    "tags": [
+      "politics-society"
+    ],
+    "nature": "news"
+  },
+  {
+    "url": "https://hindi.gadgets360.com/rss/feeds",
+    "lang": "hi",
+    "region": "IN",
+    "tags": [
+      "technology"
+    ],
+    "nature": "media"
+  },
+  {
+    "url": "https://www.amarujala.com/rss/technology.xml",
+    "lang": "hi",
+    "region": "IN",
+    "tags": [
+      "technology"
+    ],
+    "nature": "media"
+  },
+  {
+    "url": "https://www.amarujala.com/rss/business.xml",
+    "lang": "hi",
+    "region": "IN",
+    "tags": [
+      "business"
+    ],
+    "nature": "news"
+  },
+  {
+    "url": "https://www.amarujala.com/rss/sports.xml",
+    "lang": "hi",
+    "region": "IN",
+    "tags": [
+      "sports"
+    ],
+    "nature": "news"
+  },
+  {
+    "url": "https://www.amarujala.com/rss/entertainment.xml",
+    "lang": "hi",
+    "region": "IN",
+    "tags": [
+      "entertainment"
+    ],
+    "nature": "news"
+  },
+  {
+    "url": "https://www.amarujala.com/rss/lifestyle.xml",
+    "lang": "hi",
+    "region": "IN",
+    "tags": [
+      "lifestyle"
+    ],
+    "nature": "news"
+  },
+  {
+    "url": "https://www.amarujala.com/rss/education.xml",
+    "lang": "hi",
+    "region": "IN",
+    "tags": [
+      "education"
+    ],
+    "nature": "news"
+  },
+  {
+    "url": "https://feeds.feedburner.com/ndtvkhabar-latest",
+    "lang": "hi",
+    "region": "IN",
+    "tags": [
+      "politics-society"
+    ],
+    "nature": "news"
+  },
+  {
+    "url": "https://aitnews.com/feed/",
+    "lang": "ar",
+    "region": "",
+    "tags": [
+      "technology"
+    ],
+    "nature": "media"
+  },
+  {
+    "url": "https://arabhardware.net/feed",
+    "lang": "ar",
+    "region": "",
+    "tags": [
+      "technology"
+    ],
+    "nature": "media"
+  },
+  {
+    "url": "https://www.skynewsarabia.com/web/rss",
+    "lang": "ar",
+    "region": "AE",
+    "tags": [
+      "politics-society"
+    ],
+    "nature": "news"
+  },
+  {
+    "url": "https://www.arageek.com/feed",
+    "lang": "ar",
+    "region": "",
+    "tags": [
+      "culture-humanities"
+    ],
+    "nature": "media"
+  },
+  {
+    "url": "https://www.true-gaming.net/home/feed/",
+    "lang": "ar",
+    "region": "",
+    "tags": [
+      "video-games"
+    ],
+    "nature": "media"
+  },
+  {
+    "url": "https://www.new-educ.com/feed",
+    "lang": "ar",
+    "region": "",
+    "tags": [
+      "education"
+    ],
+    "nature": "media"
+  },
+  {
+    "url": "https://www.hespress.com/feed",
+    "lang": "ar",
+    "region": "MA",
+    "tags": [
+      "politics-society"
+    ],
+    "nature": "media"
+  },
+  {
+    "url": "https://www.cbssports.com/rss/headlines/",
+    "lang": "en",
+    "region": "US",
+    "tags": [
+      "sports"
+    ],
+    "nature": "media"
+  },
+  {
+    "url": "https://www.skysports.com/rss/12040",
+    "lang": "en",
+    "region": "GB",
+    "tags": [
+      "football"
+    ],
+    "nature": "media"
+  },
+  {
+    "url": "https://coinpost.jp/?feed=rss2",
+    "lang": "ja",
+    "region": "JP",
+    "tags": [
+      "crypto"
+    ],
+    "nature": "media"
+  },
+  {
+    "url": "https://full-count.jp/feed/",
+    "lang": "ja",
+    "region": "JP",
+    "tags": [
+      "baseball"
+    ],
+    "nature": "media"
+  },
+  {
+    "url": "https://tabi-labo.com/feed",
+    "lang": "ja",
+    "region": "JP",
+    "tags": [
+      "travel"
+    ],
+    "nature": "media"
+  },
+  {
+    "url": "https://www.mext.go.jp/b_menu/news/index.rdf",
+    "lang": "ja",
+    "region": "JP",
+    "tags": [
+      "education"
+    ],
+    "nature": "official"
+  },
+  {
+    "url": "https://makezine.jp/feed/",
+    "lang": "ja",
+    "region": "JP",
+    "tags": [
+      "diy-electronics"
+    ],
+    "nature": "media"
+  },
+  {
+    "url": "https://www.khan.co.kr/rss/rssdata/culture_news.xml",
+    "lang": "ko",
+    "region": "KR",
+    "tags": [
+      "culture-humanities"
+    ],
+    "nature": "media"
+  },
+  {
+    "url": "https://www.khan.co.kr/rss/rssdata/life_news.xml",
+    "lang": "ko",
+    "region": "KR",
+    "tags": [
+      "lifestyle"
+    ],
+    "nature": "media"
+  },
+  {
+    "url": "https://www.leiphone.com/feed",
+    "lang": "zh-Hans",
+    "region": "CN",
+    "tags": [
+      "technology",
+      "ai-data"
+    ],
+    "nature": "media"
+  },
+  {
+    "url": "https://www.infoq.cn/feed",
+    "lang": "zh-Hans",
+    "region": "CN",
+    "tags": [
+      "software-dev",
+      "devops-cloud"
+    ],
+    "nature": "media"
+  },
+  {
+    "url": "https://www.chinanews.com.cn/rss/health.xml",
+    "lang": "zh-Hans",
+    "region": "CN",
+    "tags": [
+      "health"
+    ],
+    "nature": "news"
+  },
+  {
+    "url": "https://www.chinanews.com.cn/rss/finance.xml",
+    "lang": "zh-Hans",
+    "region": "CN",
+    "tags": [
+      "business",
+      "finance"
+    ],
+    "nature": "news"
+  },
+  {
+    "url": "https://www.36kr.com/feed",
+    "lang": "zh-Hans",
+    "region": "CN",
+    "tags": [
+      "business",
+      "startups"
+    ],
+    "nature": "media"
+  },
+  {
+    "url": "https://www.ftchinese.com/rss/feed",
+    "lang": "zh-Hans",
+    "region": "",
+    "tags": [
+      "business"
+    ],
+    "nature": "media"
+  },
+  {
+    "url": "https://aiacademy.tw/feed/",
+    "lang": "zh-Hant",
+    "region": "TW",
+    "tags": [
+      "ai-data"
+    ],
+    "nature": "media"
+  },
+  {
+    "url": "https://www.4gamers.com.tw/rss/latest-news",
+    "lang": "zh-Hant",
+    "region": "TW",
+    "tags": [
+      "video-games"
+    ],
+    "nature": "media"
+  },
+  {
+    "url": "https://hindi.news18.com/rss/khabar/lifestyle/lifestyle.xml",
+    "lang": "hi",
+    "region": "IN",
+    "tags": [
+      "lifestyle"
+    ],
+    "nature": "news"
+  },
+  {
+    "url": "https://www.nok6a.net/feed/",
+    "lang": "ar",
+    "region": "",
+    "tags": [
+      "science"
+    ],
+    "nature": "media"
+  },
+  {
+    "url": "https://me.ign.com/ar/feed.xml",
+    "lang": "ar",
+    "region": "",
+    "tags": [
+      "video-games"
+    ],
+    "nature": "media"
+  },
+  {
+    "url": "https://feeds.skynews.com/feeds/rss/uk.xml",
+    "lang": "en",
+    "region": "GB",
+    "tags": [
+      "politics-society"
+    ],
+    "nature": "news"
+  },
+  {
+    "url": "https://feeds.skynews.com/feeds/rss/business.xml",
+    "lang": "en",
+    "region": "GB",
+    "tags": [
+      "business"
+    ],
+    "nature": "news"
+  },
+  {
+    "url": "https://www.independent.co.uk/news/uk/rss",
+    "lang": "en",
+    "region": "GB",
+    "tags": [
+      "politics-society"
+    ],
+    "nature": "media"
+  },
+  {
+    "url": "https://www.thisismoney.co.uk/money/index.rss",
+    "lang": "en",
+    "region": "GB",
+    "tags": [
+      "personal-finance"
+    ],
+    "nature": "media"
+  },
+  {
+    "url": "https://www.moneysavingexpert.com/news/feeds/news.rss",
+    "lang": "en",
+    "region": "GB",
+    "tags": [
+      "personal-finance"
+    ],
+    "nature": "media"
+  },
+  {
+    "url": "https://www.nme.com/feed",
+    "lang": "en",
+    "region": "GB",
+    "tags": [
+      "music"
+    ],
+    "nature": "media"
+  },
+  {
+    "url": "https://www.radiotimes.com/feed/",
+    "lang": "en",
+    "region": "GB",
+    "tags": [
+      "tv"
+    ],
+    "nature": "media"
+  },
+  {
+    "url": "https://www.thehindu.com/news/national/feeder/default.rss",
+    "lang": "en",
+    "region": "IN",
+    "tags": [
+      "domestic-politics"
+    ],
+    "nature": "media"
+  },
+  {
+    "url": "https://economictimes.indiatimes.com/rssfeedsdefault.cms",
+    "lang": "en",
+    "region": "IN",
+    "tags": [
+      "business"
+    ],
+    "nature": "media"
+  },
+  {
+    "url": "https://www.livemint.com/rss/markets",
+    "lang": "en",
+    "region": "IN",
+    "tags": [
+      "investing"
+    ],
+    "nature": "media"
+  },
+  {
+    "url": "https://www.espncricinfo.com/rss/content/story/feeds/0.xml",
+    "lang": "en",
+    "region": "IN",
+    "tags": [
+      "sports",
+      "cricket"
+    ],
+    "nature": "media"
+  },
+  {
+    "url": "https://feeds.feedburner.com/ScrollinArticles.rss",
+    "lang": "en",
+    "region": "IN",
+    "tags": [
+      "politics-society"
+    ],
+    "nature": "media"
+  },
+  {
+    "url": "https://www.thehindu.com/education/feeder/default.rss",
+    "lang": "en",
+    "region": "IN",
+    "tags": [
+      "education"
+    ],
+    "nature": "media"
+  },
+  {
+    "url": "https://www.thehindu.com/entertainment/feeder/default.rss",
+    "lang": "en",
+    "region": "IN",
+    "tags": [
+      "entertainment"
+    ],
+    "nature": "media"
+  },
+  {
+    "url": "https://www.thehindu.com/life-and-style/feeder/default.rss",
+    "lang": "en",
+    "region": "IN",
+    "tags": [
+      "lifestyle",
+      "fashion-beauty"
+    ],
+    "nature": "media"
+  },
+  {
+    "url": "https://www.abc.net.au/news/feed/51120/rss.xml",
+    "lang": "en",
+    "region": "AU",
+    "tags": [
+      "politics-society"
+    ],
+    "nature": "news"
+  },
+  {
+    "url": "https://www.abc.net.au/news/feed/45924/rss.xml",
+    "lang": "en",
+    "region": "AU",
+    "tags": [
+      "sports"
+    ],
+    "nature": "news"
+  },
+  {
+    "url": "https://theconversation.com/au/articles.atom",
+    "lang": "en",
+    "region": "AU",
+    "tags": [
+      "politics-society"
+    ],
+    "nature": "media"
+  },
+  {
+    "url": "https://www.cbc.ca/webfeed/rss/rss-canada",
+    "lang": "en",
+    "region": "CA",
+    "tags": [
+      "politics-society"
+    ],
+    "nature": "news"
+  },
+  {
+    "url": "https://www.cbc.ca/webfeed/rss/rss-business",
+    "lang": "en",
+    "region": "CA",
+    "tags": [
+      "business"
+    ],
+    "nature": "news"
+  },
+  {
+    "url": "https://www.cbc.ca/webfeed/rss/rss-sports",
+    "lang": "en",
+    "region": "CA",
+    "tags": [
+      "sports"
+    ],
+    "nature": "news"
+  },
+  {
+    "url": "https://www.cbc.ca/webfeed/rss/rss-arts",
+    "lang": "en",
+    "region": "CA",
+    "tags": [
+      "entertainment"
+    ],
+    "nature": "news"
+  },
+  {
+    "url": "https://www.chalkbeat.org/arc/outboundfeeds/rss/",
+    "lang": "en",
+    "region": "US",
+    "tags": [
+      "education",
+      "schools"
+    ],
+    "nature": "media"
+  },
+  {
+    "url": "https://www.independent.co.uk/travel/rss",
+    "lang": "en",
+    "region": "GB",
+    "tags": [
+      "travel"
+    ],
+    "nature": "media"
+  },
+  {
+    "url": "https://www.independent.co.uk/life-style/rss",
+    "lang": "en",
+    "region": "GB",
+    "tags": [
+      "lifestyle"
+    ],
+    "nature": "media"
+  },
+  {
+    "url": "https://www.thehindu.com/life-and-style/travel/feeder/default.rss",
+    "lang": "en",
+    "region": "IN",
+    "tags": [
+      "travel"
+    ],
+    "nature": "media"
+  },
+  {
+    "url": "https://www.masrawy.com/rss/feed/603/%D8%B3%D9%81%D8%B1-%D9%88%D8%B3%D9%8A%D8%A7%D8%AD%D8%A9",
+    "lang": "ar",
+    "region": "EG",
+    "tags": [
+      "travel"
+    ],
+    "nature": "media"
+  },
+  {
+    "url": "https://www.masrawy.com/rss/feed/254/%D8%B3%D9%8A%D9%86%D9%85%D8%A7",
+    "lang": "ar",
+    "region": "EG",
+    "tags": [
+      "film"
+    ],
+    "nature": "media"
+  },
+  {
+    "url": "https://www.masrawy.com/rss/feed/217/%D9%84%D8%A7%D9%8A%D9%81-%D8%B3%D8%AA%D8%A7%D9%8A%D9%84",
+    "lang": "ar",
+    "region": "EG",
+    "tags": [
+      "lifestyle"
+    ],
+    "nature": "media"
+  },
+  {
+    "url": "https://www.sayidaty.net/rss.xml",
+    "lang": "ar",
+    "region": "SA",
+    "tags": [
+      "lifestyle",
+      "fashion-beauty"
+    ],
+    "nature": "media"
+  },
+  {
+    "url": "https://altibbi.com/rss/editorial",
+    "lang": "ar",
+    "region": "",
+    "tags": [
+      "health"
+    ],
+    "nature": "media"
+  },
+  {
+    "url": "https://feeds.footballco.com/kooora/feed/6p5bsxot7te8yick",
+    "lang": "ar",
+    "region": "",
+    "tags": [
+      "football"
+    ],
+    "nature": "media"
+  },
+  {
+    "url": "https://www.bhaskar.com/rss-v1--category-1051.xml",
+    "lang": "hi",
+    "region": "IN",
+    "tags": [
+      "business"
+    ],
+    "nature": "news"
+  },
+  {
+    "url": "https://www.bhaskar.com/rss-v1--category-1053.xml",
+    "lang": "hi",
+    "region": "IN",
+    "tags": [
+      "sports"
+    ],
+    "nature": "news"
+  },
+  {
+    "url": "https://www.bhaskar.com/rss-v1--category-1061.xml",
+    "lang": "hi",
+    "region": "IN",
+    "tags": [
+      "politics-society"
+    ],
+    "nature": "news"
+  },
+  {
+    "url": "https://www.bhaskar.com/rss-v1--category-11215.xml",
+    "lang": "hi",
+    "region": "IN",
+    "tags": [
+      "film"
+    ],
+    "nature": "news"
+  },
+  {
+    "url": "https://www.bhaskar.com/rss-v1--category-11945.xml",
+    "lang": "hi",
+    "region": "IN",
+    "tags": [
+      "education"
+    ],
+    "nature": "news"
+  },
+  {
+    "url": "https://www.bhaskar.com/rss-v1--category-7911.xml",
+    "lang": "hi",
+    "region": "IN",
+    "tags": [
+      "science",
+      "health"
+    ],
+    "nature": "news"
+  },
+  {
+    "url": "https://www.amarujala.com/rss/world-news.xml",
+    "lang": "hi",
+    "region": "IN",
+    "tags": [
+      "world-news"
+    ],
+    "nature": "news"
+  },
+  {
+    "url": "https://www.ithome.com/rss/",
+    "lang": "zh-Hans",
+    "region": "",
+    "tags": [
+      "technology"
+    ],
+    "nature": "media"
+  },
+  {
+    "url": "https://kormedi.com/feed/",
+    "lang": "ko",
+    "region": "KR",
+    "tags": [
+      "health"
+    ],
+    "nature": "media"
+  },
+  {
+    "url": "https://www.mobile01.com/rss/news.xml",
+    "lang": "zh-Hant",
+    "region": "TW",
+    "tags": [
+      "gadgets"
+    ],
+    "nature": "media"
+  },
+  {
+    "url": "https://www.huanqiukexue.com/?feed=rss2",
+    "lang": "zh-Hans",
+    "region": "CN",
+    "tags": [
+      "science"
+    ],
+    "nature": "media"
+  },
+  {
+    "url": "https://www.archdaily.cn/cn/feed",
+    "lang": "zh-Hans",
+    "region": "",
+    "tags": [
+      "architecture",
+      "design-art"
+    ],
+    "nature": "media"
+  },
+  {
+    "url": "https://www.chinanews.com.cn/rss/edu.xml",
+    "lang": "zh-Hans",
+    "region": "CN",
+    "tags": [
+      "education"
+    ],
+    "nature": "news"
+  },
+  {
+    "url": "https://www.chinanews.com.cn/rss/life.xml",
+    "lang": "zh-Hans",
+    "region": "CN",
+    "tags": [
+      "lifestyle"
+    ],
+    "nature": "news"
+  },
+  {
+    "url": "https://ithelp.ithome.com.tw/rss/articles/",
+    "lang": "zh-Hant",
+    "region": "TW",
+    "tags": [
+      "software-dev"
+    ],
+    "nature": "media"
+  },
+  {
+    "url": "https://feeds.feedburner.com/womany",
+    "lang": "zh-Hant",
+    "region": "TW",
+    "tags": [
+      "lifestyle",
+      "fashion-beauty"
+    ],
+    "nature": "media"
+  },
+  {
+    "url": "https://www.edu.tw/Rss_News.aspx?n=9E7AC85F1954DDA8",
+    "lang": "zh-Hant",
+    "region": "TW",
+    "tags": [
+      "education"
+    ],
+    "nature": "official"
+  },
+  {
+    "url": "https://cdn.nc.press/rss/gn_rss_allArticle.xml",
+    "lang": "ko",
+    "region": "KR",
+    "tags": [
+      "culture-humanities"
+    ],
+    "nature": "media"
+  },
+  {
+    "url": "https://www.carenet.com/rss/news/index.xml",
+    "lang": "ja",
+    "region": "JP",
+    "tags": [
+      "medicine"
+    ],
+    "nature": "media"
+  },
+  {
+    "url": "https://limo.media/list/feed/rss",
+    "lang": "ja",
+    "region": "JP",
+    "tags": [
+      "personal-finance",
+      "investing"
+    ],
+    "nature": "media"
+  },
+  {
+    "url": "https://ideasforgood.jp/feed/",
+    "lang": "ja",
+    "region": "JP",
+    "tags": [
+      "environment"
+    ],
+    "nature": "media"
+  },
+  {
+    "url": "https://www.masrawy.com/rss/feed/382/%D8%B9%D9%84%D9%88%D9%85-%D9%88%D8%AA%D9%83%D9%86%D9%88%D9%84%D9%88%D8%AC%D9%8A%D8%A7",
+    "lang": "ar",
+    "region": "EG",
+    "tags": [
+      "science",
+      "technology"
+    ],
+    "nature": "media"
+  },
+  {
+    "url": "https://www.masrawy.com/rss/feed/206/%D8%A5%D9%82%D8%AA%D8%B5%D8%A7%D8%AF",
+    "lang": "ar",
+    "region": "EG",
+    "tags": [
+      "business"
+    ],
+    "nature": "media"
+  },
+  {
+    "url": "https://www.masrawy.com/rss/feed/27/%D8%B1%D9%8A%D8%A7%D8%B6%D8%A9",
+    "lang": "ar",
+    "region": "EG",
+    "tags": [
+      "sports"
+    ],
+    "nature": "media"
+  },
+  {
+    "url": "https://www.masrawy.com/rss/feed/255/%D9%85%D9%88%D8%B3%D9%8A%D9%82%D9%89",
+    "lang": "ar",
+    "region": "EG",
+    "tags": [
+      "music"
+    ],
+    "nature": "media"
+  },
+  {
+    "url": "https://www.masrawy.com/rss/feed/219/%D9%86%D8%B5%D8%A7%D8%A6%D8%AD-%D8%B7%D8%A8%D9%8A%D8%A9",
+    "lang": "ar",
+    "region": "EG",
+    "tags": [
+      "health"
+    ],
+    "nature": "media"
+  },
+  {
+    "url": "https://www.amarujala.com/rss/travel.xml",
+    "lang": "hi",
+    "region": "IN",
+    "tags": [
+      "travel"
+    ],
+    "nature": "news"
+  },
+  {
+    "url": "https://www.amarujala.com/rss/kavya.xml",
+    "lang": "hi",
+    "region": "IN",
+    "tags": [
+      "books-reading",
+      "culture-humanities"
+    ],
+    "nature": "news"
+  },
+  {
+    "url": "https://www.chinanews.com.cn/rss/chuangyi.xml",
+    "lang": "zh-Hans",
+    "region": "CN",
+    "tags": [
+      "design-art"
+    ],
+    "nature": "news"
+  },
+  {
+    "url": "https://finance.technews.tw/feed/",
+    "lang": "zh-Hant",
+    "region": "TW",
+    "tags": [
+      "finance",
+      "investing"
+    ],
+    "nature": "media"
+  },
+  {
+    "url": "https://www.vogue.com.tw/feed/rss",
+    "lang": "zh-Hant",
+    "region": "TW",
+    "tags": [
+      "lifestyle",
+      "fashion-beauty"
+    ],
+    "nature": "media"
+  },
+  {
+    "url": "https://technews.tw/category/ai/feed/",
+    "lang": "zh-Hant",
+    "region": "TW",
+    "tags": [
+      "ai-data"
+    ],
+    "nature": "media"
+  },
+  {
+    "url": "https://news.mingpao.com/rss/pns/s00004.xml",
+    "lang": "zh-Hant",
+    "region": "HK",
+    "tags": [
+      "business",
+      "finance"
+    ],
+    "nature": "news"
+  },
+  {
+    "url": "https://news.mingpao.com/rss/pns/s00016.xml",
+    "lang": "zh-Hant",
+    "region": "HK",
+    "tags": [
+      "entertainment"
+    ],
+    "nature": "news"
+  },
+  {
+    "url": "https://news.mingpao.com/rss/pns/s00015.xml",
+    "lang": "zh-Hant",
+    "region": "HK",
+    "tags": [
+      "sports"
+    ],
+    "nature": "news"
+  },
+  {
+    "url": "https://news.mingpao.com/rss/pns/s00005.xml",
+    "lang": "zh-Hant",
+    "region": "HK",
+    "tags": [
+      "culture-humanities"
+    ],
+    "nature": "news"
+  },
+  {
+    "url": "https://cdn.artkoreatv.com/rss/gns_allArticle.xml",
+    "lang": "ko",
+    "region": "KR",
+    "tags": [
+      "design-art"
+    ],
+    "nature": "media"
+  },
+  {
+    "url": "https://www.misulin.co.kr/rss/allArticle.xml",
+    "lang": "ko",
+    "region": "KR",
+    "tags": [
+      "design-art"
+    ],
+    "nature": "media"
+  },
+  {
+    "url": "https://www.hankyung.com/feed/it",
+    "lang": "ko",
+    "region": "KR",
+    "tags": [
+      "technology",
+      "science"
+    ],
+    "nature": "media"
+  },
+  {
+    "url": "https://arabic.cnn.com/api/v1/rss/travel/rss.xml",
+    "lang": "ar",
+    "region": "",
+    "tags": [
+      "travel"
+    ],
+    "nature": "media"
+  },
+  {
+    "url": "https://raseef22.net/feed",
+    "lang": "ar",
+    "region": "",
+    "tags": [
+      "culture-humanities"
+    ],
+    "nature": "media"
+  },
+  {
+    "url": "https://www.greenpeace.org/taiwan/feed/",
+    "lang": "zh-Hant",
+    "region": "TW",
+    "tags": [
+      "environment"
+    ],
+    "nature": "official"
+  },
+  {
+    "url": "https://feeds.feedburner.com/ettoday/travel",
+    "lang": "zh-Hant",
+    "region": "TW",
+    "tags": [
+      "travel"
+    ],
+    "nature": "media"
+  },
+  {
+    "url": "https://www.greenpeace.org/mena/ar/feed/",
+    "lang": "ar",
+    "region": "",
+    "tags": [
+      "environment"
+    ],
+    "nature": "official"
+  },
+  {
+    "url": "https://hipertextual.com/feed",
+    "lang": "es",
+    "region": "ES",
+    "tags": [
+      "technology"
+    ],
+    "nature": "media"
+  },
+  {
+    "url": "https://www.genbeta.com/feedburner.xml",
+    "lang": "es",
+    "region": "ES",
+    "tags": [
+      "software-dev"
+    ],
+    "nature": "media"
+  },
+  {
+    "url": "https://www.paradigmadigital.com/feed/",
+    "lang": "es",
+    "region": "ES",
+    "tags": [
+      "software-dev",
+      "devops-cloud"
+    ],
+    "nature": "official"
+  },
+  {
+    "url": "https://canaldeml.com/rss/",
+    "lang": "es",
+    "region": "",
+    "tags": [
+      "ai-data"
+    ],
+    "nature": "media"
+  },
+  {
+    "url": "https://wwwhatsnew.com/feed/",
+    "lang": "es",
+    "region": "",
+    "tags": [
+      "generative-ai",
+      "technology"
+    ],
+    "nature": "media"
+  },
+  {
+    "url": "https://naukas.com/feed/",
+    "lang": "es",
+    "region": "ES",
+    "tags": [
+      "science"
+    ],
+    "nature": "media"
+  },
+  {
+    "url": "https://feeds.elpais.com/mrss-s/pages/ep/site/elpais.com/section/ciencia/portada",
+    "lang": "es",
+    "region": "ES",
+    "tags": [
+      "science"
+    ],
+    "nature": "media"
+  },
+  {
+    "url": "https://feeds.elpais.com/mrss-s/pages/ep/site/elpais.com/section/salud-y-bienestar/portada",
+    "lang": "es",
+    "region": "ES",
+    "tags": [
+      "health"
+    ],
+    "nature": "media"
+  },
+  {
+    "url": "https://www.redaccionmedica.com/rss",
+    "lang": "es",
+    "region": "ES",
+    "tags": [
+      "medicine"
+    ],
+    "nature": "media"
+  },
+  {
+    "url": "https://elperiodicodelaenergia.com/feed/",
+    "lang": "es",
+    "region": "ES",
+    "tags": [
+      "energy"
+    ],
+    "nature": "media"
+  },
+  {
+    "url": "https://feeds.elpais.com/mrss-s/pages/ep/site/elpais.com/section/clima-y-medio-ambiente/portada",
+    "lang": "es",
+    "region": "ES",
+    "tags": [
+      "climate",
+      "environment"
+    ],
+    "nature": "media"
+  },
+  {
+    "url": "https://e00-expansion.uecdn.es/rss/portada.xml",
+    "lang": "es",
+    "region": "ES",
+    "tags": [
+      "business"
+    ],
+    "nature": "media"
+  },
+  {
+    "url": "https://feeds.elpais.com/mrss-s/pages/ep/site/cincodias.elpais.com/portada",
+    "lang": "es",
+    "region": "ES",
+    "tags": [
+      "business"
+    ],
+    "nature": "media"
+  },
+  {
+    "url": "https://www.elfinanciero.com.mx/arc/outboundfeeds/rss/?outputType=xml",
+    "lang": "es",
+    "region": "MX",
+    "tags": [
+      "business"
+    ],
+    "nature": "media"
+  },
+  {
+    "url": "https://expansion.mx/rss",
+    "lang": "es",
+    "region": "MX",
+    "tags": [
+      "business"
+    ],
+    "nature": "media"
+  },
+  {
+    "url": "https://www.cronista.com/files/rss/news.xml",
+    "lang": "es",
+    "region": "AR",
+    "tags": [
+      "business"
+    ],
+    "nature": "media"
+  },
+  {
+    "url": "https://www.larepublica.co/rss/",
+    "lang": "es",
+    "region": "CO",
+    "tags": [
+      "business"
+    ],
+    "nature": "media"
+  },
+  {
+    "url": "https://www.elblogsalmon.com/feedburner.xml",
+    "lang": "es",
+    "region": "ES",
+    "tags": [
+      "finance",
+      "personal-finance"
+    ],
+    "nature": "media"
+  },
+  {
+    "url": "https://www.criptonoticias.com/feed/",
+    "lang": "es",
+    "region": "",
+    "tags": [
+      "crypto"
+    ],
+    "nature": "media"
+  },
+  {
+    "url": "https://www.cronista.com/files/rss/finanzas.xml",
+    "lang": "es",
+    "region": "AR",
+    "tags": [
+      "finance",
+      "investing"
+    ],
+    "nature": "media"
+  },
+  {
+    "url": "https://www.elfinanciero.com.mx/arc/outboundfeeds/rss/category/mercados/?outputType=xml",
+    "lang": "es",
+    "region": "MX",
+    "tags": [
+      "finance",
+      "investing"
+    ],
+    "nature": "media"
+  },
+  {
+    "url": "https://www.eldiario.es/rss/",
+    "lang": "es",
+    "region": "ES",
+    "tags": [
+      "politics-society"
+    ],
+    "nature": "media"
+  },
+  {
+    "url": "https://www.abc.es/rss/2.0/portada/",
+    "lang": "es",
+    "region": "ES",
+    "tags": [
+      "politics-society"
+    ],
+    "nature": "media"
+  },
+  {
+    "url": "https://www.jornada.com.mx/rss/edicion.xml",
+    "lang": "es",
+    "region": "MX",
+    "tags": [
+      "politics-society"
+    ],
+    "nature": "media"
+  },
+  {
+    "url": "https://www.lanacion.com.ar/arc/outboundfeeds/rss/?outputType=xml",
+    "lang": "es",
+    "region": "AR",
+    "tags": [
+      "politics-society"
+    ],
+    "nature": "media"
+  },
+  {
+    "url": "https://www.infobae.com/arc/outboundfeeds/rss/",
+    "lang": "es",
+    "region": "AR",
+    "tags": [
+      "politics-society"
+    ],
+    "nature": "media"
+  },
+  {
+    "url": "https://www.latercera.com/arc/outboundfeeds/rss/?outputType=xml",
+    "lang": "es",
+    "region": "CL",
+    "tags": [
+      "politics-society"
+    ],
+    "nature": "media"
+  },
+  {
+    "url": "https://www.zendalibros.com/feed/",
+    "lang": "es",
+    "region": "ES",
+    "tags": [
+      "books-reading"
+    ],
+    "nature": "media"
+  },
+  {
+    "url": "https://feeds.elpais.com/mrss-s/pages/ep/site/elpais.com/section/cultura/portada",
+    "lang": "es",
+    "region": "ES",
+    "tags": [
+      "culture-humanities"
+    ],
+    "nature": "media"
+  },
+  {
+    "url": "https://graffica.info/feed/",
+    "lang": "es",
+    "region": "ES",
+    "tags": [
+      "design-art"
+    ],
+    "nature": "media"
+  },
+  {
+    "url": "https://www.metalocus.es/es/rss.xml",
+    "lang": "es",
+    "region": "ES",
+    "tags": [
+      "architecture"
+    ],
+    "nature": "media"
+  },
+  {
+    "url": "https://www.espinof.com/feedburner.xml",
+    "lang": "es",
+    "region": "ES",
+    "tags": [
+      "film",
+      "tv"
+    ],
+    "nature": "media"
+  },
+  {
+    "url": "https://www.mondosonoro.com/feed/",
+    "lang": "es",
+    "region": "ES",
+    "tags": [
+      "music"
+    ],
+    "nature": "media"
+  },
+  {
+    "url": "https://www.sopitas.com/feed/",
+    "lang": "es",
+    "region": "MX",
+    "tags": [
+      "entertainment"
+    ],
+    "nature": "media"
+  },
+  {
+    "url": "https://www.clarin.com/rss/espectaculos/",
+    "lang": "es",
+    "region": "AR",
+    "tags": [
+      "entertainment"
+    ],
+    "nature": "media"
+  },
+  {
+    "url": "https://www.3djuegos.com/feedburner.xml",
+    "lang": "es",
+    "region": "ES",
+    "tags": [
+      "video-games"
+    ],
+    "nature": "media"
+  },
+  {
+    "url": "https://www.anaitgames.com/feed",
+    "lang": "es",
+    "region": "ES",
+    "tags": [
+      "video-games"
+    ],
+    "nature": "media"
+  },
+  {
+    "url": "https://e00-marca.uecdn.es/rss/portada.xml",
+    "lang": "es",
+    "region": "ES",
+    "tags": [
+      "sports"
+    ],
+    "nature": "news"
+  },
+  {
+    "url": "https://www.ole.com.ar/rss/ultimas-noticias/",
+    "lang": "es",
+    "region": "AR",
+    "tags": [
+      "sports",
+      "football"
+    ],
+    "nature": "media"
+  },
+  {
+    "url": "https://www.eluniversal.com.mx/arc/outboundfeeds/rss/category/deportes/?outputType=xml",
+    "lang": "es",
+    "region": "MX",
+    "tags": [
+      "sports"
+    ],
+    "nature": "media"
+  },
+  {
+    "url": "https://www.directoalpaladar.com/feedburner.xml",
+    "lang": "es",
+    "region": "ES",
+    "tags": [
+      "food-cooking"
+    ],
+    "nature": "media"
+  },
+  {
+    "url": "https://www.bebesymas.com/feedburner.xml",
+    "lang": "es",
+    "region": "ES",
+    "tags": [
+      "parenting"
+    ],
+    "nature": "media"
+  },
+  {
+    "url": "https://www.chilango.com/feed/",
+    "lang": "es",
+    "region": "MX",
+    "tags": [
+      "lifestyle",
+      "local"
+    ],
+    "nature": "media"
+  },
+  {
+    "url": "https://www.lanacion.com.ar/arc/outboundfeeds/rss/category/lifestyle/?outputType=xml",
+    "lang": "es",
+    "region": "AR",
+    "tags": [
+      "lifestyle"
+    ],
+    "nature": "media"
+  },
+  {
+    "url": "https://www.traveler.es/feed/rss",
+    "lang": "es",
+    "region": "ES",
+    "tags": [
+      "travel"
+    ],
+    "nature": "media"
+  },
+  {
+    "url": "https://www.mochileandoporelmundo.com/feed/",
+    "lang": "es",
+    "region": "ES",
+    "tags": [
+      "travel"
+    ],
+    "nature": "personal"
+  },
+  {
+    "url": "https://www.mexicodesconocido.com.mx/feed",
+    "lang": "es",
+    "region": "MX",
+    "tags": [
+      "travel",
+      "local"
+    ],
+    "nature": "media"
+  },
+  {
+    "url": "https://www.lanacion.com.ar/arc/outboundfeeds/rss/category/turismo/?outputType=xml",
+    "lang": "es",
+    "region": "AR",
+    "tags": [
+      "travel"
+    ],
+    "nature": "media"
+  },
+  {
+    "url": "https://eldiariodelaeducacion.com/feed/",
+    "lang": "es",
+    "region": "ES",
+    "tags": [
+      "education"
+    ],
+    "nature": "media"
+  },
+  {
+    "url": "https://www.educaciontrespuntocero.com/feed/",
+    "lang": "es",
+    "region": "ES",
+    "tags": [
+      "education",
+      "edtech"
+    ],
+    "nature": "media"
+  },
+  {
+    "url": "https://www.educacionfutura.org/feed/",
+    "lang": "es",
+    "region": "MX",
+    "tags": [
+      "education"
+    ],
+    "nature": "media"
+  },
+  {
+    "url": "https://www.infobae.com/arc/outboundfeeds/rss/category/educacion/",
+    "lang": "es",
+    "region": "AR",
+    "tags": [
+      "education"
+    ],
+    "nature": "media"
+  },
+  {
+    "url": "https://www.dzoom.org.es/feed/",
+    "lang": "es",
+    "region": "ES",
+    "tags": [
+      "photography"
+    ],
+    "nature": "media"
+  },
+  {
+    "url": "https://www.hwlibre.com/feed/",
+    "lang": "es",
+    "region": "ES",
+    "tags": [
+      "diy-electronics"
+    ],
+    "nature": "media"
+  },
+  {
+    "url": "https://canaltech.com.br/rss/",
+    "lang": "pt-BR",
+    "region": "BR",
+    "tags": [
+      "technology"
+    ],
+    "nature": "media"
+  },
+  {
+    "url": "https://olhardigital.com.br/feed/",
+    "lang": "pt-BR",
+    "region": "BR",
+    "tags": [
+      "technology"
+    ],
+    "nature": "media"
+  },
+  {
+    "url": "https://imasters.com.br/feed",
+    "lang": "pt-BR",
+    "region": "BR",
+    "tags": [
+      "software-dev"
+    ],
+    "nature": "media"
+  },
+  {
+    "url": "https://www.tabnews.com.br/recentes/rss",
+    "lang": "pt-BR",
+    "region": "BR",
+    "tags": [
+      "software-dev"
+    ],
+    "nature": "aggregator"
+  },
+  {
+    "url": "https://www.datahackers.news/feed",
+    "lang": "pt-BR",
+    "region": "BR",
+    "tags": [
+      "data-science"
+    ],
+    "nature": "media"
+  },
+  {
+    "url": "https://mittechreview.com.br/feed/",
+    "lang": "pt-BR",
+    "region": "BR",
+    "tags": [
+      "ai-data",
+      "technology"
+    ],
+    "nature": "media"
+  },
+  {
+    "url": "https://revistapesquisa.fapesp.br/feed/",
+    "lang": "pt-BR",
+    "region": "BR",
+    "tags": [
+      "science"
+    ],
+    "nature": "media"
+  },
+  {
+    "url": "https://super.abril.com.br/feed/",
+    "lang": "pt-BR",
+    "region": "BR",
+    "tags": [
+      "science"
+    ],
+    "nature": "media"
+  },
+  {
+    "url": "https://drauziovarella.uol.com.br/feed/",
+    "lang": "pt-BR",
+    "region": "BR",
+    "tags": [
+      "health",
+      "medicine"
+    ],
+    "nature": "personal"
+  },
+  {
+    "url": "https://agencia.fiocruz.br/rss.xml",
+    "lang": "pt-BR",
+    "region": "BR",
+    "tags": [
+      "health",
+      "medicine"
+    ],
+    "nature": "official"
+  },
+  {
+    "url": "https://oeco.org.br/feed/",
+    "lang": "pt-BR",
+    "region": "BR",
+    "tags": [
+      "environment"
+    ],
+    "nature": "media"
+  },
+  {
+    "url": "https://climainfo.org.br/feed/",
+    "lang": "pt-BR",
+    "region": "BR",
+    "tags": [
+      "climate"
+    ],
+    "nature": "media"
+  },
+  {
+    "url": "https://braziljournal.com/feed/",
+    "lang": "pt-BR",
+    "region": "BR",
+    "tags": [
+      "business"
+    ],
+    "nature": "media"
+  },
+  {
+    "url": "https://exame.com/feed/",
+    "lang": "pt-BR",
+    "region": "BR",
+    "tags": [
+      "business"
+    ],
+    "nature": "media"
+  },
+  {
+    "url": "https://eco.sapo.pt/feed/",
+    "lang": "pt-BR",
+    "region": "PT",
+    "tags": [
+      "business"
+    ],
+    "nature": "media"
+  },
+  {
+    "url": "https://www.infomoney.com.br/feed/",
+    "lang": "pt-BR",
+    "region": "BR",
+    "tags": [
+      "investing"
+    ],
+    "nature": "media"
+  },
+  {
+    "url": "https://livecoins.com.br/feed/",
+    "lang": "pt-BR",
+    "region": "BR",
+    "tags": [
+      "crypto"
+    ],
+    "nature": "media"
+  },
+  {
+    "url": "https://www.poder360.com.br/feed/",
+    "lang": "pt-BR",
+    "region": "BR",
+    "tags": [
+      "politics-society"
+    ],
+    "nature": "media"
+  },
+  {
+    "url": "https://observador.pt/feed/",
+    "lang": "pt-BR",
+    "region": "PT",
+    "tags": [
+      "politics-society"
+    ],
+    "nature": "media"
+  },
+  {
+    "url": "https://www.rtp.pt/noticias/rss",
+    "lang": "pt-BR",
+    "region": "PT",
+    "tags": [
+      "politics-society"
+    ],
+    "nature": "news"
+  },
+  {
+    "url": "https://revistacult.uol.com.br/home/feed/",
+    "lang": "pt-BR",
+    "region": "BR",
+    "tags": [
+      "culture-humanities",
+      "philosophy"
+    ],
+    "nature": "media"
+  },
+  {
+    "url": "https://quatrocincoum.com.br/feed/",
+    "lang": "pt-BR",
+    "region": "BR",
+    "tags": [
+      "books-reading"
+    ],
+    "nature": "media"
+  },
+  {
+    "url": "https://www.archdaily.com.br/br/rss",
+    "lang": "pt-BR",
+    "region": "BR",
+    "tags": [
+      "architecture"
+    ],
+    "nature": "media"
+  },
+  {
+    "url": "https://select.art.br/feed/",
+    "lang": "pt-BR",
+    "region": "BR",
+    "tags": [
+      "design-art"
+    ],
+    "nature": "media"
+  },
+  {
+    "url": "https://rollingstone.uol.com.br/feed/",
+    "lang": "pt-BR",
+    "region": "BR",
+    "tags": [
+      "music"
+    ],
+    "nature": "media"
+  },
+  {
+    "url": "https://noticiasdatv.uol.com.br/feed/",
+    "lang": "pt-BR",
+    "region": "BR",
+    "tags": [
+      "tv"
+    ],
+    "nature": "media"
+  },
+  {
+    "url": "https://br.ign.com/feed.xml",
+    "lang": "pt-BR",
+    "region": "BR",
+    "tags": [
+      "video-games"
+    ],
+    "nature": "media"
+  },
+  {
+    "url": "https://www.gamevicio.com/rss/noticias.xml",
+    "lang": "pt-BR",
+    "region": "BR",
+    "tags": [
+      "video-games"
+    ],
+    "nature": "media"
+  },
+  {
+    "url": "https://ge.globo.com/rss/ge/",
+    "lang": "pt-BR",
+    "region": "BR",
+    "tags": [
+      "sports"
+    ],
+    "nature": "news"
+  },
+  {
+    "url": "https://trivela.com.br/feed/",
+    "lang": "pt-BR",
+    "region": "BR",
+    "tags": [
+      "football"
+    ],
+    "nature": "media"
+  },
+  {
+    "url": "https://www.record.pt/rss",
+    "lang": "pt-BR",
+    "region": "PT",
+    "tags": [
+      "sports"
+    ],
+    "nature": "media"
+  },
+  {
+    "url": "https://casa.abril.com.br/feed/",
+    "lang": "pt-BR",
+    "region": "BR",
+    "tags": [
+      "home"
+    ],
+    "nature": "media"
+  },
+  {
+    "url": "https://claudia.abril.com.br/feed/",
+    "lang": "pt-BR",
+    "region": "BR",
+    "tags": [
+      "lifestyle"
+    ],
+    "nature": "media"
+  },
+  {
+    "url": "https://www.melhoresdestinos.com.br/feed",
+    "lang": "pt-BR",
+    "region": "BR",
+    "tags": [
+      "travel"
+    ],
+    "nature": "media"
+  },
+  {
+    "url": "https://www.viajenaviagem.com/feed/",
+    "lang": "pt-BR",
+    "region": "BR",
+    "tags": [
+      "travel"
+    ],
+    "nature": "personal"
+  },
+  {
+    "url": "https://porvir.org/feed/",
+    "lang": "pt-BR",
+    "region": "BR",
+    "tags": [
+      "education",
+      "edtech"
+    ],
+    "nature": "media"
+  },
+  {
+    "url": "https://www.estudarfora.org.br/feed/",
+    "lang": "pt-BR",
+    "region": "BR",
+    "tags": [
+      "education",
+      "higher-ed"
+    ],
+    "nature": "media"
+  },
+  {
+    "url": "https://embarcados.com.br/feed/",
+    "lang": "pt-BR",
+    "region": "BR",
+    "tags": [
+      "diy-electronics"
+    ],
+    "nature": "media"
+  },
+  {
+    "url": "https://blog.eletrogate.com/feed/",
+    "lang": "pt-BR",
+    "region": "BR",
+    "tags": [
+      "diy-electronics"
+    ],
+    "nature": "official"
+  },
+  {
+    "url": "https://www.cnnindonesia.com/teknologi/rss",
+    "lang": "id",
+    "region": "ID",
+    "tags": [
+      "technology"
+    ],
+    "nature": "media"
+  },
+  {
+    "url": "https://jagatreview.com/feed/",
+    "lang": "id",
+    "region": "ID",
+    "tags": [
+      "gadgets"
+    ],
+    "nature": "media"
+  },
+  {
+    "url": "https://www.hostinger.co.id/tutorial/feed",
+    "lang": "id",
+    "region": "ID",
+    "tags": [
+      "web-dev"
+    ],
+    "nature": "official"
+  },
+  {
+    "url": "https://theconversation.com/id/sains/articles.atom",
+    "lang": "id",
+    "region": "ID",
+    "tags": [
+      "science"
+    ],
+    "nature": "media"
+  },
+  {
+    "url": "https://health.detik.com/rss",
+    "lang": "id",
+    "region": "ID",
+    "tags": [
+      "health"
+    ],
+    "nature": "media"
+  },
+  {
+    "url": "https://theconversation.com/id/kesehatan/articles.atom",
+    "lang": "id",
+    "region": "ID",
+    "tags": [
+      "health"
+    ],
+    "nature": "media"
+  },
+  {
+    "url": "https://www.mongabay.co.id/feed/",
+    "lang": "id",
+    "region": "ID",
+    "tags": [
+      "environment"
+    ],
+    "nature": "media"
+  },
+  {
+    "url": "https://www.antaranews.com/rss/warta-bumi.xml",
+    "lang": "id",
+    "region": "ID",
+    "tags": [
+      "environment"
+    ],
+    "nature": "news"
+  },
+  {
+    "url": "https://www.cnbcindonesia.com/news/rss",
+    "lang": "id",
+    "region": "ID",
+    "tags": [
+      "business"
+    ],
+    "nature": "media"
+  },
+  {
+    "url": "https://dailysocial.id/feed",
+    "lang": "id",
+    "region": "ID",
+    "tags": [
+      "startups"
+    ],
+    "nature": "media"
+  },
+  {
+    "url": "https://www.cnbcindonesia.com/market/rss",
+    "lang": "id",
+    "region": "ID",
+    "tags": [
+      "investing"
+    ],
+    "nature": "media"
+  },
+  {
+    "url": "https://www.idxchannel.com/rss",
+    "lang": "id",
+    "region": "ID",
+    "tags": [
+      "investing"
+    ],
+    "nature": "media"
+  },
+  {
+    "url": "https://www.cnnindonesia.com/nasional/rss",
+    "lang": "id",
+    "region": "ID",
+    "tags": [
+      "politics-society"
+    ],
+    "nature": "media"
+  },
+  {
+    "url": "https://www.indonesiakaya.com/feed/",
+    "lang": "id",
+    "region": "ID",
+    "tags": [
+      "culture-humanities"
+    ],
+    "nature": "media"
+  },
+  {
+    "url": "https://lsfdiscourse.org/feed/",
+    "lang": "id",
+    "region": "ID",
+    "tags": [
+      "philosophy"
+    ],
+    "nature": "media"
+  },
+  {
+    "url": "https://www.whiteboardjournal.com/feed/",
+    "lang": "id",
+    "region": "ID",
+    "tags": [
+      "design-art",
+      "culture-humanities"
+    ],
+    "nature": "media"
+  },
+  {
+    "url": "https://www.kapanlagi.com/feed/",
+    "lang": "id",
+    "region": "ID",
+    "tags": [
+      "entertainment"
+    ],
+    "nature": "media"
+  },
+  {
+    "url": "https://pophariini.com/feed/",
+    "lang": "id",
+    "region": "ID",
+    "tags": [
+      "music"
+    ],
+    "nature": "media"
+  },
+  {
+    "url": "https://www.jagatplay.com/feed/",
+    "lang": "id",
+    "region": "ID",
+    "tags": [
+      "video-games"
+    ],
+    "nature": "media"
+  },
+  {
+    "url": "https://gamebrott.com/feed",
+    "lang": "id",
+    "region": "ID",
+    "tags": [
+      "video-games"
+    ],
+    "nature": "media"
+  },
+  {
+    "url": "https://sport.detik.com/rss",
+    "lang": "id",
+    "region": "ID",
+    "tags": [
+      "sports"
+    ],
+    "nature": "news"
+  },
+  {
+    "url": "https://www.cnnindonesia.com/olahraga/rss",
+    "lang": "id",
+    "region": "ID",
+    "tags": [
+      "sports"
+    ],
+    "nature": "media"
+  },
+  {
+    "url": "https://food.detik.com/rss",
+    "lang": "id",
+    "region": "ID",
+    "tags": [
+      "food-cooking"
+    ],
+    "nature": "media"
+  },
+  {
+    "url": "https://wolipop.detik.com/rss",
+    "lang": "id",
+    "region": "ID",
+    "tags": [
+      "lifestyle",
+      "fashion-beauty"
+    ],
+    "nature": "media"
+  },
+  {
+    "url": "https://travel.detik.com/rss",
+    "lang": "id",
+    "region": "ID",
+    "tags": [
+      "travel"
+    ],
+    "nature": "media"
+  },
+  {
+    "url": "https://www.backpackerjakarta.com/feed/",
+    "lang": "id",
+    "region": "ID",
+    "tags": [
+      "travel"
+    ],
+    "nature": "personal"
+  },
+  {
+    "url": "https://www.detik.com/edu/rss",
+    "lang": "id",
+    "region": "ID",
+    "tags": [
+      "education"
+    ],
+    "nature": "media"
+  },
+  {
+    "url": "https://theconversation.com/id/pendidikan/articles.atom",
+    "lang": "id",
+    "region": "ID",
+    "tags": [
+      "education"
+    ],
+    "nature": "media"
+  },
+  {
+    "url": "https://next.ink/feed/",
+    "lang": "fr",
+    "region": "FR",
+    "tags": [
+      "technology"
+    ],
+    "nature": "media"
+  },
+  {
+    "url": "https://korben.info/feed",
+    "lang": "fr",
+    "region": "FR",
+    "tags": [
+      "technology"
+    ],
+    "nature": "personal"
+  },
+  {
+    "url": "https://linuxfr.org/news.atom",
+    "lang": "fr",
+    "region": "FR",
+    "tags": [
+      "open-source"
+    ],
+    "nature": "aggregator"
+  },
+  {
+    "url": "https://www.alsacreations.com/rss/actualites.xml",
+    "lang": "fr",
+    "region": "FR",
+    "tags": [
+      "web-dev"
+    ],
+    "nature": "media"
+  },
+  {
+    "url": "https://www.actuia.com/feed/",
+    "lang": "fr",
+    "region": "FR",
+    "tags": [
+      "ai-data"
+    ],
+    "nature": "media"
+  },
+  {
+    "url": "https://www.blogdumoderateur.com/feed/",
+    "lang": "fr",
+    "region": "FR",
+    "tags": [
+      "ai-data",
+      "marketing"
+    ],
+    "nature": "media"
+  },
+  {
+    "url": "https://www.futura-sciences.com/rss/actualites.xml",
+    "lang": "fr",
+    "region": "FR",
+    "tags": [
+      "science"
+    ],
+    "nature": "media"
+  },
+  {
+    "url": "https://lejournal.cnrs.fr/rss",
+    "lang": "fr",
+    "region": "FR",
+    "tags": [
+      "science"
+    ],
+    "nature": "official"
+  },
+  {
+    "url": "https://www.santemagazine.fr/feeds/rss",
+    "lang": "fr",
+    "region": "FR",
+    "tags": [
+      "health"
+    ],
+    "nature": "media"
+  },
+  {
+    "url": "https://www.inserm.fr/feed/",
+    "lang": "fr",
+    "region": "FR",
+    "tags": [
+      "medicine"
+    ],
+    "nature": "official"
+  },
+  {
+    "url": "https://reporterre.net/spip.php?page=backend",
+    "lang": "fr",
+    "region": "FR",
+    "tags": [
+      "environment"
+    ],
+    "nature": "media"
+  },
+  {
+    "url": "https://www.revolution-energetique.com/feed/",
+    "lang": "fr",
+    "region": "FR",
+    "tags": [
+      "energy"
+    ],
+    "nature": "media"
+  },
+  {
+    "url": "https://www.challenges.fr/rss.xml",
+    "lang": "fr",
+    "region": "FR",
+    "tags": [
+      "business"
+    ],
+    "nature": "media"
+  },
+  {
+    "url": "https://www.maddyness.com/feed/",
+    "lang": "fr",
+    "region": "FR",
+    "tags": [
+      "startups"
+    ],
+    "nature": "media"
+  },
+  {
+    "url": "https://www.lafinancepourtous.com/feed/",
+    "lang": "fr",
+    "region": "FR",
+    "tags": [
+      "personal-finance"
+    ],
+    "nature": "official"
+  },
+  {
+    "url": "https://journalducoin.com/feed/",
+    "lang": "fr",
+    "region": "FR",
+    "tags": [
+      "crypto"
+    ],
+    "nature": "media"
+  },
+  {
+    "url": "https://www.lefigaro.fr/rss/figaro_actualites.xml",
+    "lang": "fr",
+    "region": "FR",
+    "tags": [
+      "politics-society"
+    ],
+    "nature": "media"
+  },
+  {
+    "url": "https://www.ledevoir.com/rss/manchettes.xml",
+    "lang": "fr",
+    "region": "CA",
+    "tags": [
+      "politics-society"
+    ],
+    "nature": "media"
+  },
+  {
+    "url": "https://ici.radio-canada.ca/rss/4159",
+    "lang": "fr",
+    "region": "CA",
+    "tags": [
+      "politics-society"
+    ],
+    "nature": "news"
+  },
+  {
+    "url": "https://www.rts.ch/info/?format=rss/news",
+    "lang": "fr",
+    "region": "CH",
+    "tags": [
+      "politics-society"
+    ],
+    "nature": "news"
+  },
+  {
+    "url": "https://laviedesidees.fr/spip.php?page=backend",
+    "lang": "fr",
+    "region": "FR",
+    "tags": [
+      "culture-humanities"
+    ],
+    "nature": "media"
+  },
+  {
+    "url": "https://www.philomag.com/rss.xml",
+    "lang": "fr",
+    "region": "FR",
+    "tags": [
+      "philosophy"
+    ],
+    "nature": "media"
+  },
+  {
+    "url": "https://www.connaissancedesarts.com/feed/",
+    "lang": "fr",
+    "region": "FR",
+    "tags": [
+      "design-art"
+    ],
+    "nature": "media"
+  },
+  {
+    "url": "https://www.etapes.com/feed",
+    "lang": "fr",
+    "region": "FR",
+    "tags": [
+      "design-art",
+      "typography"
+    ],
+    "nature": "media"
+  },
+  {
+    "url": "https://www.ecranlarge.com/rss",
+    "lang": "fr",
+    "region": "FR",
+    "tags": [
+      "film"
+    ],
+    "nature": "media"
+  },
+  {
+    "url": "https://www.tsugi.fr/feed/",
+    "lang": "fr",
+    "region": "FR",
+    "tags": [
+      "music"
+    ],
+    "nature": "media"
+  },
+  {
+    "url": "https://www.gamekult.com/feed.xml",
+    "lang": "fr",
+    "region": "FR",
+    "tags": [
+      "video-games"
+    ],
+    "nature": "media"
+  },
+  {
+    "url": "https://www.ludovox.fr/feed/",
+    "lang": "fr",
+    "region": "FR",
+    "tags": [
+      "board-games"
+    ],
+    "nature": "media"
+  },
+  {
+    "url": "https://dwh.lequipe.fr/api/edito/rss?path=/",
+    "lang": "fr",
+    "region": "FR",
+    "tags": [
+      "sports"
+    ],
+    "nature": "media"
+  },
+  {
+    "url": "https://www.francetvinfo.fr/sports.rss",
+    "lang": "fr",
+    "region": "FR",
+    "tags": [
+      "sports"
+    ],
+    "nature": "media"
+  },
+  {
+    "url": "https://www.madmoizelle.com/feed",
+    "lang": "fr",
+    "region": "FR",
+    "tags": [
+      "lifestyle"
+    ],
+    "nature": "media"
+  },
+  {
+    "url": "https://www.lemonde.fr/m-le-mag/rss_full.xml",
+    "lang": "fr",
+    "region": "FR",
+    "tags": [
+      "lifestyle"
+    ],
+    "nature": "media"
+  },
+  {
+    "url": "https://www.tourmag.com/xml/syndication.rss",
+    "lang": "fr",
+    "region": "FR",
+    "tags": [
+      "travel"
+    ],
+    "nature": "media"
+  },
+  {
+    "url": "https://www.novo-monde.com/feed/",
+    "lang": "fr",
+    "region": "FR",
+    "tags": [
+      "travel"
+    ],
+    "nature": "personal"
+  },
+  {
+    "url": "https://www.cafepedagogique.net/feed/",
+    "lang": "fr",
+    "region": "FR",
+    "tags": [
+      "education",
+      "schools"
+    ],
+    "nature": "media"
+  },
+  {
+    "url": "https://www.letudiant.fr/rss.xml",
+    "lang": "fr",
+    "region": "FR",
+    "tags": [
+      "education"
+    ],
+    "nature": "media"
+  },
+  {
+    "url": "https://www.framboise314.fr/feed/",
+    "lang": "fr",
+    "region": "FR",
+    "tags": [
+      "diy-electronics"
+    ],
+    "nature": "personal"
+  },
+  {
+    "url": "https://www.phototrend.fr/feed/",
+    "lang": "fr",
+    "region": "FR",
+    "tags": [
+      "photography"
+    ],
+    "nature": "media"
+  },
+  {
+    "url": "https://rss.golem.de/rss.php?feed=RSS2.0",
+    "lang": "de",
+    "region": "DE",
+    "tags": [
+      "technology"
+    ],
+    "nature": "media"
+  },
+  {
+    "url": "https://netzpolitik.org/feed/",
+    "lang": "de",
+    "region": "DE",
+    "tags": [
+      "web",
+      "security"
+    ],
+    "nature": "media"
+  },
+  {
+    "url": "https://www.dev-insider.de/rss/news.xml",
+    "lang": "de",
+    "region": "DE",
+    "tags": [
+      "software-dev",
+      "devops-cloud"
+    ],
+    "nature": "media"
+  },
+  {
+    "url": "https://www.heise.de/developer/rss/news-atom.xml",
+    "lang": "de",
+    "region": "DE",
+    "tags": [
+      "software-dev"
+    ],
+    "nature": "media"
+  },
+  {
+    "url": "https://the-decoder.de/feed/",
+    "lang": "de",
+    "region": "DE",
+    "tags": [
+      "ai-data",
+      "generative-ai"
+    ],
+    "nature": "media"
+  },
+  {
+    "url": "https://www.bigdata-insider.de/rss/news.xml",
+    "lang": "de",
+    "region": "DE",
+    "tags": [
+      "data-science"
+    ],
+    "nature": "media"
+  },
+  {
+    "url": "https://www.scinexx.de/feed/",
+    "lang": "de",
+    "region": "DE",
+    "tags": [
+      "science"
+    ],
+    "nature": "media"
+  },
+  {
+    "url": "https://scienceblogs.de/feed/",
+    "lang": "de",
+    "region": "DE",
+    "tags": [
+      "science"
+    ],
+    "nature": "aggregator"
+  },
+  {
+    "url": "https://www.aerzteblatt.de/rss/news.asp",
+    "lang": "de",
+    "region": "DE",
+    "tags": [
+      "medicine"
+    ],
+    "nature": "media"
+  },
+  {
+    "url": "https://www.stern.de/feed/standard/gesundheit/",
+    "lang": "de",
+    "region": "DE",
+    "tags": [
+      "health"
+    ],
+    "nature": "media"
+  },
+  {
+    "url": "https://www.pv-magazine.de/feed/",
+    "lang": "de",
+    "region": "DE",
+    "tags": [
+      "energy"
+    ],
+    "nature": "media"
+  },
+  {
+    "url": "https://utopia.de/feed/",
+    "lang": "de",
+    "region": "DE",
+    "tags": [
+      "environment"
+    ],
+    "nature": "media"
+  },
+  {
+    "url": "https://www.manager-magazin.de/index.rss",
+    "lang": "de",
+    "region": "DE",
+    "tags": [
+      "business",
+      "management"
+    ],
+    "nature": "media"
+  },
+  {
+    "url": "https://www.deutsche-startups.de/feed/",
+    "lang": "de",
+    "region": "DE",
+    "tags": [
+      "startups"
+    ],
+    "nature": "media"
+  },
+  {
+    "url": "https://www.derstandard.at/rss/wirtschaft",
+    "lang": "de",
+    "region": "AT",
+    "tags": [
+      "business"
+    ],
+    "nature": "media"
+  },
+  {
+    "url": "https://www.nzz.ch/wirtschaft.rss",
+    "lang": "de",
+    "region": "CH",
+    "tags": [
+      "business"
+    ],
+    "nature": "media"
+  },
+  {
+    "url": "https://www.tagesschau.de/wirtschaft/finanzen/index~rss2.xml",
+    "lang": "de",
+    "region": "DE",
+    "tags": [
+      "finance"
+    ],
+    "nature": "news"
+  },
+  {
+    "url": "https://www.handelsblatt.com/contentexport/feed/finanzen",
+    "lang": "de",
+    "region": "DE",
+    "tags": [
+      "investing"
+    ],
+    "nature": "media"
+  },
+  {
+    "url": "https://www.btc-echo.de/feed/",
+    "lang": "de",
+    "region": "DE",
+    "tags": [
+      "crypto"
+    ],
+    "nature": "media"
+  },
+  {
+    "url": "https://www.spiegel.de/schlagzeilen/index.rss",
+    "lang": "de",
+    "region": "DE",
+    "tags": [
+      "politics-society"
+    ],
+    "nature": "media"
+  },
+  {
+    "url": "https://newsfeed.zeit.de/index",
+    "lang": "de",
+    "region": "DE",
+    "tags": [
+      "politics-society"
+    ],
+    "nature": "media"
+  },
+  {
+    "url": "https://www.derstandard.at/rss",
+    "lang": "de",
+    "region": "AT",
+    "tags": [
+      "politics-society"
+    ],
+    "nature": "media"
+  },
+  {
+    "url": "https://rss.orf.at/news.xml",
+    "lang": "de",
+    "region": "AT",
+    "tags": [
+      "politics-society"
+    ],
+    "nature": "news"
+  },
+  {
+    "url": "https://www.nzz.ch/recent.rss",
+    "lang": "de",
+    "region": "CH",
+    "tags": [
+      "politics-society"
+    ],
+    "nature": "media"
+  },
+  {
+    "url": "https://www.srf.ch/news/bnf/rss/1646",
+    "lang": "de",
+    "region": "CH",
+    "tags": [
+      "politics-society"
+    ],
+    "nature": "news"
+  },
+  {
+    "url": "https://www.faz.net/rss/aktuell/feuilleton/",
+    "lang": "de",
+    "region": "DE",
+    "tags": [
+      "culture-humanities"
+    ],
+    "nature": "media"
+  },
+  {
+    "url": "https://geschichtedergegenwart.ch/feed/",
+    "lang": "de",
+    "region": "CH",
+    "tags": [
+      "history",
+      "culture-humanities"
+    ],
+    "nature": "media"
+  },
+  {
+    "url": "https://www.philomag.de/rss.xml",
+    "lang": "de",
+    "region": "DE",
+    "tags": [
+      "philosophy"
+    ],
+    "nature": "media"
+  },
+  {
+    "url": "https://www.designtagebuch.de/feed/",
+    "lang": "de",
+    "region": "DE",
+    "tags": [
+      "design-art"
+    ],
+    "nature": "personal"
+  },
+  {
+    "url": "https://www.monopol-magazin.de/rss.xml",
+    "lang": "de",
+    "region": "DE",
+    "tags": [
+      "design-art"
+    ],
+    "nature": "media"
+  },
+  {
+    "url": "https://www.dwdl.de/rss/allethemen.xml",
+    "lang": "de",
+    "region": "DE",
+    "tags": [
+      "tv"
+    ],
+    "nature": "media"
+  },
+  {
+    "url": "https://www.musikexpress.de/feed/",
+    "lang": "de",
+    "region": "DE",
+    "tags": [
+      "music"
+    ],
+    "nature": "media"
+  },
+  {
+    "url": "https://www.pcgames.de/feed.cfm",
+    "lang": "de",
+    "region": "DE",
+    "tags": [
+      "video-games"
+    ],
+    "nature": "media"
+  },
+  {
+    "url": "https://www.reich-der-spiele.de/rss",
+    "lang": "de",
+    "region": "DE",
+    "tags": [
+      "board-games"
+    ],
+    "nature": "media"
+  },
+  {
+    "url": "https://www.sportschau.de/index~rss2.xml",
+    "lang": "de",
+    "region": "DE",
+    "tags": [
+      "sports"
+    ],
+    "nature": "news"
+  },
+  {
+    "url": "https://11freunde.de/feed",
+    "lang": "de",
+    "region": "DE",
+    "tags": [
+      "football"
+    ],
+    "nature": "media"
+  },
+  {
+    "url": "https://rss.orf.at/sport.xml",
+    "lang": "de",
+    "region": "AT",
+    "tags": [
+      "sports"
+    ],
+    "nature": "news"
+  },
+  {
+    "url": "https://www.essen-und-trinken.de/feed/rss",
+    "lang": "de",
+    "region": "DE",
+    "tags": [
+      "food-cooking"
+    ],
+    "nature": "media"
+  },
+  {
+    "url": "https://www.brigitte.de/feed.rss",
+    "lang": "de",
+    "region": "DE",
+    "tags": [
+      "lifestyle",
+      "fashion-beauty"
+    ],
+    "nature": "media"
+  },
+  {
+    "url": "https://www.spiegel.de/reise/index.rss",
+    "lang": "de",
+    "region": "DE",
+    "tags": [
+      "travel"
+    ],
+    "nature": "media"
+  },
+  {
+    "url": "https://www.reisedepeschen.de/feed/",
+    "lang": "de",
+    "region": "DE",
+    "tags": [
+      "travel"
+    ],
+    "nature": "personal"
+  },
+  {
+    "url": "https://newsfeed.zeit.de/campus/index",
+    "lang": "de",
+    "region": "DE",
+    "tags": [
+      "education",
+      "higher-ed"
+    ],
+    "nature": "media"
+  },
+  {
+    "url": "https://www.heise.de/make/rss/hardware-hacks-atom.xml",
+    "lang": "de",
+    "region": "DE",
+    "tags": [
+      "diy-electronics"
+    ],
+    "nature": "media"
+  },
+  {
+    "url": "https://www.photoscala.de/feed/",
+    "lang": "de",
+    "region": "DE",
+    "tags": [
+      "photography"
+    ],
+    "nature": "media"
+  },
+  {
+    "url": "https://www.html.it/feed/",
+    "lang": "it",
+    "region": "IT",
+    "tags": [
+      "software-dev"
+    ],
+    "nature": "media"
+  },
+  {
+    "url": "https://www.codemotion.com/magazine/it/feed/",
+    "lang": "it",
+    "region": "IT",
+    "tags": [
+      "software-dev"
+    ],
+    "nature": "media"
+  },
+  {
+    "url": "https://www.ai4business.it/feed/",
+    "lang": "it",
+    "region": "IT",
+    "tags": [
+      "ai-data"
+    ],
+    "nature": "media"
+  },
+  {
+    "url": "https://www.bigdata4innovation.it/feed/",
+    "lang": "it",
+    "region": "IT",
+    "tags": [
+      "data-science"
+    ],
+    "nature": "media"
+  },
+  {
+    "url": "https://www.media.inaf.it/feed/",
+    "lang": "it",
+    "region": "IT",
+    "tags": [
+      "space-astronomy"
+    ],
+    "nature": "official"
+  },
+  {
+    "url": "https://www.galileonet.it/feed/",
+    "lang": "it",
+    "region": "IT",
+    "tags": [
+      "science"
+    ],
+    "nature": "media"
+  },
+  {
+    "url": "https://www.repubblica.it/rss/salute/rss2.0.xml",
+    "lang": "it",
+    "region": "IT",
+    "tags": [
+      "health"
+    ],
+    "nature": "media"
+  },
+  {
+    "url": "https://www.ok-salute.it/feed/",
+    "lang": "it",
+    "region": "IT",
+    "tags": [
+      "health"
+    ],
+    "nature": "media"
+  },
+  {
+    "url": "https://www.rinnovabili.it/feed/",
+    "lang": "it",
+    "region": "IT",
+    "tags": [
+      "energy"
+    ],
+    "nature": "media"
+  },
+  {
+    "url": "https://www.qualenergia.it/feed/",
+    "lang": "it",
+    "region": "IT",
+    "tags": [
+      "energy"
+    ],
+    "nature": "media"
+  },
+  {
+    "url": "https://www.lavoce.info/feed/",
+    "lang": "it",
+    "region": "IT",
+    "tags": [
+      "business"
+    ],
+    "nature": "media"
+  },
+  {
+    "url": "https://www.economyup.it/feed/",
+    "lang": "it",
+    "region": "IT",
+    "tags": [
+      "startups"
+    ],
+    "nature": "media"
+  },
+  {
+    "url": "https://www.money.it/spip.php?page=backend",
+    "lang": "it",
+    "region": "IT",
+    "tags": [
+      "finance",
+      "personal-finance"
+    ],
+    "nature": "media"
+  },
+  {
+    "url": "https://www.wallstreetitalia.com/feed/",
+    "lang": "it",
+    "region": "IT",
+    "tags": [
+      "investing"
+    ],
+    "nature": "media"
+  },
+  {
+    "url": "https://www.ilfattoquotidiano.it/feed/",
+    "lang": "it",
+    "region": "IT",
+    "tags": [
+      "politics-society"
+    ],
+    "nature": "media"
+  },
+  {
+    "url": "https://www.repubblica.it/rss/homepage/rss2.0.xml",
+    "lang": "it",
+    "region": "IT",
+    "tags": [
+      "politics-society"
+    ],
+    "nature": "media"
+  },
+  {
+    "url": "https://www.rsi.ch/info/?f=rss",
+    "lang": "it",
+    "region": "CH",
+    "tags": [
+      "politics-society"
+    ],
+    "nature": "news"
+  },
+  {
+    "url": "https://www.doppiozero.com/rss.xml",
+    "lang": "it",
+    "region": "IT",
+    "tags": [
+      "culture-humanities"
+    ],
+    "nature": "media"
+  },
+  {
+    "url": "https://www.illibraio.it/feed/",
+    "lang": "it",
+    "region": "IT",
+    "tags": [
+      "books-reading"
+    ],
+    "nature": "media"
+  },
+  {
+    "url": "https://www.artribune.com/feed/",
+    "lang": "it",
+    "region": "IT",
+    "tags": [
+      "design-art"
+    ],
+    "nature": "media"
+  },
+  {
+    "url": "https://www.exibart.com/feed/",
+    "lang": "it",
+    "region": "IT",
+    "tags": [
+      "design-art"
+    ],
+    "nature": "media"
+  },
+  {
+    "url": "https://www.rockit.it/rss",
+    "lang": "it",
+    "region": "IT",
+    "tags": [
+      "music"
+    ],
+    "nature": "media"
+  },
+  {
+    "url": "https://movieplayer.it/rss/news.xml",
+    "lang": "it",
+    "region": "IT",
+    "tags": [
+      "film",
+      "tv"
+    ],
+    "nature": "media"
+  },
+  {
+    "url": "https://www.everyeye.it/feed_news_rss.asp",
+    "lang": "it",
+    "region": "IT",
+    "tags": [
+      "video-games"
+    ],
+    "nature": "media"
+  },
+  {
+    "url": "https://www.giochisulnostrotavolo.it/feed/",
+    "lang": "it",
+    "region": "IT",
+    "tags": [
+      "board-games"
+    ],
+    "nature": "media"
+  },
+  {
+    "url": "https://www.ultimouomo.com/feed/",
+    "lang": "it",
+    "region": "IT",
+    "tags": [
+      "football"
+    ],
+    "nature": "media"
+  },
+  {
+    "url": "https://www.corrieredellosport.it/rss/",
+    "lang": "it",
+    "region": "IT",
+    "tags": [
+      "sports"
+    ],
+    "nature": "media"
+  },
+  {
+    "url": "https://www.dissapore.com/feed/",
+    "lang": "it",
+    "region": "IT",
+    "tags": [
+      "food-cooking"
+    ],
+    "nature": "media"
+  },
+  {
+    "url": "https://www.cosedicasa.com/feed/",
+    "lang": "it",
+    "region": "IT",
+    "tags": [
+      "home"
+    ],
+    "nature": "media"
+  },
+  {
+    "url": "https://siviaggia.it/feed/",
+    "lang": "it",
+    "region": "IT",
+    "tags": [
+      "travel"
+    ],
+    "nature": "media"
+  },
+  {
+    "url": "https://www.zingarate.com/feed",
+    "lang": "it",
+    "region": "IT",
+    "tags": [
+      "travel"
+    ],
+    "nature": "media"
+  },
+  {
+    "url": "https://www.orizzontescuola.it/feed/",
+    "lang": "it",
+    "region": "IT",
+    "tags": [
+      "education",
+      "schools"
+    ],
+    "nature": "media"
+  },
+  {
+    "url": "https://www.indire.it/feed/",
+    "lang": "it",
+    "region": "IT",
+    "tags": [
+      "education"
+    ],
+    "nature": "official"
+  },
+  {
+    "url": "https://www.fotografiamoderna.it/feed/",
+    "lang": "it",
+    "region": "IT",
+    "tags": [
+      "photography"
+    ],
+    "nature": "media"
+  },
+  {
+    "url": "https://www.raspberryitaly.com/feed/",
+    "lang": "it",
+    "region": "IT",
+    "tags": [
+      "diy-electronics"
+    ],
+    "nature": "aggregator"
+  }
 ]

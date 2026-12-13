@@ -3,6 +3,7 @@
 // 各フィードに接続し、形式・記事数・本文の有無・最新記事の日付を調べる。
 // 出力: { checkedAt, results: [{ ...入力, ok, status, title, siteUrl, items, fulltext, lastPublished, error }] }
 import { readFileSync, writeFileSync } from "fs";
+import { parseFeedDate } from "./dates.mjs";
 
 const [, , input, output] = process.argv;
 if (!input) {
@@ -67,7 +68,7 @@ async function check(entry) {
     res.fulltext = avg >= 1200 ? "feed" : "page";
     const dates = items
       .map((it) => first(/<(?:pubDate|updated|published|dc:date)>([\s\S]*?)<\/(?:pubDate|updated|published|dc:date)>/i, it))
-      .map((d) => Date.parse(d))
+      .map((d) => parseFeedDate(d))
       .filter((n) => !Number.isNaN(n));
     res.lastPublished = dates.length ? new Date(Math.max(...dates)).toISOString() : null;
     res.ok = true;

@@ -42,7 +42,8 @@ export function regionName(code: string, uiLang: string): string {
 export function regionFactor(feedRegion: string | undefined, userRegions: readonly string[], regional: boolean): number {
   if (!feedRegion || userRegions.length === 0) return 1;
   if (userRegions.includes(feedRegion)) return regional ? 1.6 : 1.2;
-  return regional ? 0.15 : 0.7;
+  // 国ごとの差が大きい分野では、選んでいない国のものは事実上外す（上位の5%未満になり、候補に出ない）
+  return regional ? 0.02 : 0.7;
 }
 
 function navigatorLocales(): readonly string[] {

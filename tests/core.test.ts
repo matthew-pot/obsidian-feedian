@@ -93,3 +93,15 @@ describe("related", () => {
     expect(r.notes.map((n) => n.id)).not.toContain("other");
   });
 });
+
+import { parseFeedDate } from "../src/feeds/dates";
+describe("feed dates in other languages", () => {
+  it.each([
+    ["Sen, 13 Des 2026 08:00:00 +0700", "2026-12-13"],
+    ["13 Des 2026 08:00:00 +0700", "2026-12-13"],
+    ["Mon, 05 Mai 2026 10:00:00 +0200", "2026-05-05"],
+    ["mar., 03 févr. 2026 10:00:00 +0100", "2026-02-03"],
+    ["Tue, 01 Dec 2026 10:00:00 GMT", "2026-12-01"],
+    ["2026-12-01T10:00:00Z", "2026-12-01"],
+  ])("%s", (s, day) => expect(new Date(parseFeedDate(s)).toISOString().slice(0, 10)).toBe(day));
+});

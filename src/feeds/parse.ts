@@ -1,5 +1,7 @@
 // RSS 2.0・RSS 1.0（RDF）・Atom・YouTube のフィードを読む。DOMParser を使う（Obsidian とテストの jsdom の両方にある）。
 
+import { parseFeedDate } from "./dates";
+
 export interface ParsedItem {
   guid: string;
   title: string;
@@ -69,7 +71,7 @@ export function absolutize(url: string, base: string): string | null {
 
 function toIso(s: string): string | null {
   if (!s) return null;
-  const t = Date.parse(s);
+  const t = parseFeedDate(s);
   return Number.isNaN(t) ? null : new Date(t).toISOString();
 }
 

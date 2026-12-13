@@ -25,3 +25,17 @@ describe("regions", () => {
     expect(pick(["US", "GB"]).sort()).toEqual(["uk-pol", "us-pol"]);
   });
 });
+
+import real from "../catalog/feeds.json";
+describe("regions with the real catalog", () => {
+  const pick = (regions: string[]) =>
+    suggestFeeds(real as never, ["politics"], { languages: [{ lang: "en", weight: 100 }], limit: 4, regions }).map((s) => s.feed.region ?? "");
+  it("English politics follows the chosen country", () => {
+    expect(pick(["IN"]).filter((r) => r === "IN").length).toBeGreaterThanOrEqual(2);
+    expect(pick(["US"]).filter((r) => r === "US").length).toBeGreaterThanOrEqual(2);
+    expect(pick(["GB"]).filter((r) => r === "GB").length).toBeGreaterThanOrEqual(2);
+    for (const r of ["US", "GB", "IN"]) expect(pick([r]).every((x) => x === r || x === "")).toBe(true);
+    // 複数選べば、どちらの国のものも出る
+    expect(new Set(pick(["US", "IN"]).filter(Boolean))).toEqual(new Set(["US", "IN"]));
+  });
+});

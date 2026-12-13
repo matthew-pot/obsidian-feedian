@@ -106,6 +106,16 @@ const SUBS: Sub[] = [
   ["diy-electronics", "hobbies-making", "DIY electronics", "電子工作", ["Arduino", "Raspberry Pi", "ラズパイ", "maker"]],
   ["photography", "hobbies-making", "Photography", "写真", ["カメラ", "camera"]],
   ["crafts", "hobbies-making", "Crafts", "手芸・クラフト", ["手芸", "craft", "工作"]],
+  ["cars", "lifestyle", "Cars & mobility", "自動車・モビリティ", ["cars", "automotive", "EV", "電気自動車", "車", "クルマ"], ["technology", "energy"]],
+  ["fashion-beauty", "lifestyle", "Fashion & beauty", "ファッション・美容", ["fashion", "beauty", "ファッション", "美容", "コスメ"]],
+  ["fitness", "health", "Fitness", "フィットネス", ["exercise", "workout", "運動", "筋トレ", "ランニング"], ["sports"]],
+  ["literature", "culture-humanities", "Literature", "文学", ["poetry", "詩", "小説", "fiction"], ["books-reading"]],
+  ["religion", "culture-humanities", "Religion & spirituality", "宗教・精神文化", ["religion", "spirituality", "宗教", "astrology", "占い"], ["philosophy"]],
+  ["schools", "education", "Schools & teaching", "学校・教育現場", ["school", "teachers", "学校", "教員", "教師"]],
+  ["higher-ed", "education", "Universities & study abroad", "大学・留学", ["university", "college", "study abroad", "大学", "留学"]],
+  ["careers", "business", "Jobs & careers", "仕事・キャリア", ["jobs", "careers", "就職", "転職", "キャリア"], ["education"]],
+  ["cricket", "sports", "Cricket", "クリケット", ["IPL"]],
+  ["basketball", "sports", "Basketball", "バスケットボール", ["NBA", "バスケ"]],
 ];
 
 export const VOCAB: Concept[] = [
