@@ -49,8 +49,13 @@ describe("country names", () => {
     expect(regionName("KR", "ko")).toBe("한국");
     expect(regionName("HK", "zh-Hant")).toBe("香港");
   });
+  it("uses US and UK in English, where space is short", () => {
+    expect(regionName("US", "en")).toBe("US");
+    expect(regionName("GB", "en")).toBe("UK");
+    expect(regionName("HK", "en")).toBe("Hong Kong");
+    expect(regionName("IN", "en")).toBe("India");
+  });
   it("keeps the full name where the short one is an abbreviation", () => {
-    expect(regionName("US", "en")).toBe("United States");
     expect(regionName("US", "es")).toBe("Estados Unidos");
     expect(regionName("US", "fr")).toBe("États-Unis");
     expect(regionName("US", "de")).toBe("Vereinigte Staaten");
