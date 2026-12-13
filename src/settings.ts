@@ -642,9 +642,18 @@ export class FeedianSettingTab extends PluginSettingTab {
       ],
     };
 
+    const io: Row = {
+      name: t("io.name"),
+      desc: t("io.desc"),
+      build: (st: Setting) =>
+        st
+          .addButton((b) => b.setButtonText(t("io.exportJson")).onClick(() => void this.plugin.exportSubscriptions("json")))
+          .addButton((b) => b.setButtonText(t("io.exportCsv")).onClick(() => void this.plugin.exportSubscriptions("csv")))
+          .addButton((b) => b.setButtonText(t("io.import")).onClick(() => this.plugin.pickImportFile())),
+    };
     const subs: Group = {
       heading: t("settings.subscriptions"),
-      rows: [...s.subscriptions]
+      rows: [io, ...[...s.subscriptions]
         .sort((a, b) => a.title.localeCompare(b.title))
         .map((sub) => ({
           name: sub.title || sub.url,
@@ -659,7 +668,7 @@ export class FeedianSettingTab extends PluginSettingTab {
                   this.redraw();
                 }),
             ),
-        })),
+        }))],
     };
 
     // X：利用者自身の API の鍵で、ホームのタイムライン・リスト・アカウントを購読する

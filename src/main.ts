@@ -1,4 +1,4 @@
-import { Notice, Plugin, TFile, debounce, getLanguage, requestUrl } from "obsidian";
+import { Notice, Plugin, TFile, debounce, getLanguage, normalizePath, requestUrl } from "obsidian";
 import bundledCatalog from "../catalog/feeds.json";
 import type { ArticleMeta, FeedianData, FeedianSettings, Rating, Subscription } from "./types";
 import { defaultSettings, FeedianSettingTab } from "./settings";
@@ -12,6 +12,7 @@ import { topField, CONTENT_LANGS, normalizeTerm } from "./catalog/vocab";
 import { claudeFindSources, codexFindSources, gatewayFindSources, aiAvailable, findClaude, findCodex, gatewayReady, LOCAL_MIN_CHARS_PER_SEC, markLocalSlow, onLocalSlow } from "./ai";
 import { resolveSource, type FoundFeed } from "./feeds/discover";
 import { newsFeedUrl, newsLanguage, newsMarket } from "./feeds/news";
+import { exportCsv, exportJson, parseImport } from "./feeds/subs-io";
 import { RelatedService } from "./related/service";
 import { RankService } from "./rank/service";
 import { ReaderView, VIEW_TYPE } from "./view/reader-view";
@@ -119,6 +120,9 @@ export default class FeedianPlugin extends Plugin {
     viewCmd("save-article", t("cmd.save"), (v) => void this.toggleSaved(this.currentArticle(v)));
     viewCmd("read-article", t("cmd.read"), (v) => void this.toggleRead(this.currentArticle(v)));
     viewCmd("rate-good", t("cmd.good"), (v) => void this.rate(this.currentArticle(v), "good"));
+    this.addCommand({ id: "export-subscriptions-json", name: t("io.cmdJson"), callback: () => void this.exportSubscriptions("json") });
+    this.addCommand({ id: "export-subscriptions-csv", name: t("io.cmdCsv"), callback: () => void this.exportSubscriptions("csv") });
+    this.addCommand({ id: "import-subscriptions", name: t("io.cmdImport"), callback: () => this.pickImportFile() });
     viewCmd("rate-bad", t("cmd.bad"), (v) => void this.rate(this.currentArticle(v), "bad"));
     viewCmd("translate-article", t("cmd.translate"), (v) => {
       const a = this.currentArticle(v);
@@ -772,6 +776,75 @@ export default class FeedianPlugin extends Plugin {
       fulltext: f.fulltext,
       fromTag: viaTag,
     };
+  }
+
+  /** 読み込むファイルを選ばせる（JSON か CSV） */
+  pickImportFile(): void {
+    const input = createEl("input", { type: "file", attr: { accept: ".json,.csv,application/json,text/csv" } });
+    input.addEventListener("change", () => {
+      const file = input.files?.[0];
+      if (file) void file.text().then((text) => this.importSubscriptions(text));
+    });
+    input.click();
+  }
+
+  /** 購読を JSON か CSV で書き出す（Vault の直下に日付付きのファイルを作る）。作ったファイルのパスを返す */
+  async exportSubscriptions(format: "json" | "csv"): Promise<string | null> {
+    const { t } = this.i18n;
+    const subs = this.settings.subscriptions;
+    if (!subs.length) {
+      new Notice(t("io.nothing"));
+      return null;
+    }
+    const d = new Date();
+    const date = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+    const base = `Feedian subscriptions ${date}`;
+    let path = normalizePath(`${base}.${format}`);
+    for (let n = 2; this.app.vault.getAbstractFileByPath(path); n++) path = normalizePath(`${base} ${n}.${format}`);
+    await this.app.vault.create(path, format === "json" ? exportJson(subs, d) : exportCsv(subs));
+    new Notice(t("io.exported", { count: subs.length, path }), 6000);
+    return path;
+  }
+
+  /** 購読を JSON か CSV から読み込む。購読済みの URL は飛ばす。追加した分は、すぐに取得する */
+  async importSubscriptions(text: string): Promise<{ added: number; skipped: number }> {
+    const { t } = this.i18n;
+    let list;
+    try {
+      list = parseImport(text);
+    } catch (e) {
+      new Notice(t("io.failed", { error: e instanceof Error ? e.message : String(e) }));
+      return { added: 0, skipped: 0 };
+    }
+    const have = this.subscribedUrls();
+    const added: Subscription[] = [];
+    for (const it of list) {
+      if (have.has(it.url)) continue;
+      const lang = normalizeLang(it.lang);
+      const sub: Subscription = {
+        id: newId(),
+        url: it.url,
+        title: it.title || new URL(it.url).hostname,
+        ...(it.siteUrl ? { siteUrl: it.siteUrl } : {}),
+        ...(lang ? { lang } : {}),
+        kind: it.kind,
+        // 列が分からなければ、カタログにあるフィードはその分野の列にする
+        group: it.group || topField(this.catalogTagsByUrl().get(it.url)?.[0] ?? ""),
+        ...(it.fulltext ? { fulltext: it.fulltext } : {}),
+      };
+      this.settings.subscriptions.push(sub);
+      this.settings.dismissedFeeds = this.settings.dismissedFeeds.filter((u) => u !== it.url);
+      have.add(sub.url);
+      added.push(sub);
+    }
+    const skipped = list.length - added.length;
+    new Notice(list.length ? t("io.imported", { added: added.length, skipped }) : t("io.none"), 6000);
+    if (added.length) {
+      await this.saveAll();
+      this.rerender();
+      void this.refreshSubs(added, false);
+    }
+    return { added: added.length, skipped };
   }
 
   async subscribeCatalog(list: Suggestion[]): Promise<number> {

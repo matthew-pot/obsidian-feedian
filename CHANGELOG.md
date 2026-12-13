@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.14.0 — 2026-12-14
+
+- **Export and import subscriptions as JSON or CSV.** In Settings → **Subscriptions**, or from the command palette, **Export JSON** and **Export CSV** save your subscriptions to a file at the top of your vault: each feed's address, title, site, language, kind, column and full-text setting (not fetch state or internal ids). The settings recommend JSON: a CSV opened in a spreadsheet app can have cells read as formulas. **Import…** adds the subscriptions in a JSON or CSV file; feeds you already follow are skipped, and new ones are fetched at once. Import also reads JSON lists and CSV files from other readers: a `url`, `xmlUrl` or `feed` column (or the first column without a header), plus `title`, `category` and `htmlUrl`; a folder name such as “Tech” goes to the matching column, and unknown ones go by the catalog’s topic, so an import does not add columns of its own. The CSV has a byte-order mark so Excel opens it correctly, and values a spreadsheet could take as formulas are prefixed with `'`, which import removes.
+
 ## 0.13.0 — 2026-12-14
 
 - **Subscribe to news on any keywords.** Type words in the search (**+**) and choose **Subscribe to news on “…”**: Feedian subscribes to Bing News results for them, newest first, as a feed of its own. You can follow a topic even when no site offers a feed for it. The language and country of the results come from the keywords and your reading languages and countries (Simplified Chinese uses Singapore, as Bing returns nothing for mainland China). The keywords are sent to Bing; this uses Bing’s public RSS output, not an official API, so it may change.
