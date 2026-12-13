@@ -1,6 +1,7 @@
 // リーダーの画面：分野ごとの列にカードを並べる。原則5列で、6列以上はスライダーで見る。
 // キー操作（Feedly・Inoreader と同じ）：O/Enter 開く、V 元記事、J/K 次・前、N/P 選択の上下、
 // S 保存、M 既読、T 翻訳、[ ] と Shift+←/→ でスライド、矢印で移動、Home/End。
+// 列の見出しの拡大ボタンで、その分野だけを画面いっぱいのグリッドで表示する（Esc か縮小ボタンで戻る）。
 
 import { ItemView, WorkspaceLeaf, setIcon, debounce } from "obsidian";
 import type FeedianPlugin from "../main";
@@ -31,6 +32,8 @@ export function timeAgo(ts: number, lang: string): string {
 export class ReaderView extends ItemView {
   private sel = { c: 0, i: 0 };
   private off = 0;
+  /** 拡大表示している列の key。null なら通常の列表示 */
+  private expanded: string | null = null;
   private width = 0;
   private columns: Column[] = [];
   private modal: ArticleModal | null = null;
@@ -131,6 +134,9 @@ export class ReaderView extends ItemView {
         if (i >= 0) this.sel = { c, i };
       });
     }
+    const ex = this.expanded === null ? -1 : this.columns.findIndex((col) => col.key === this.expanded);
+    if (ex < 0) this.expanded = null;
+    else if (this.sel.c !== ex) this.sel = { c: ex, i: 0 };
     this.clampSel();
     const v = this.visible();
     this.off = Math.min(this.off, this.maxOff());
@@ -145,7 +151,7 @@ export class ReaderView extends ItemView {
     const unread = this.plugin.store.all().filter((a) => !a.read).length;
     left.createSpan({ cls: "feedian-status", text: t("view.status", { columns: this.columns.length, unread }) });
     const right = head.createDiv("feedian-head-right");
-    if (this.columns.length > v) {
+    if (ex < 0 && this.columns.length > v) {
       right.createSpan({ cls: "feedian-status", text: t("view.range", { from: this.off + 1, to: this.off + v, total: this.columns.length }) });
     }
     const refresh = right.createEl("button", { cls: "clickable-icon", attr: { "aria-label": t("view.refresh") } });
@@ -160,8 +166,18 @@ export class ReaderView extends ItemView {
       return;
     }
 
+    // 拡大表示中：列の地図はタブになり、押した分野を拡大する
+    if (ex >= 0 && this.columns.length > 1) {
+      const bar = root.createDiv("feedian-slider is-tabs");
+      const map = bar.createDiv({ cls: "feedian-slider-map", attr: { role: "tablist" } });
+      this.columns.forEach((col, c) => {
+        const tab = map.createEl("button", { cls: "feedian-slider-seg", text: col.label, attr: { role: "tab", "aria-selected": String(c === ex) } });
+        if (c === ex) tab.addClass("is-visible", "is-active");
+        tab.addEventListener("click", () => this.expand(col.key));
+      });
+    }
     // スライダー：全列の地図と、見えている範囲の窓
-    if (this.columns.length > v) {
+    else if (this.columns.length > v) {
       const bar = root.createDiv("feedian-slider");
       const map = bar.createDiv("feedian-slider-map");
       this.columns.forEach((col, c) => {
@@ -185,8 +201,14 @@ export class ReaderView extends ItemView {
 
     this.bodyEl = root.createDiv("feedian-columns-viewport");
     this.trackEl = this.bodyEl.createDiv("feedian-track");
-    this.trackEl.setCssProps({ "--feedian-visible": String(v), "--feedian-offset": String(this.off) });
-    this.columns.forEach((col, c) => this.renderColumn(col, c, v));
+    if (ex >= 0) {
+      this.trackEl.addClass("is-expanded");
+      this.trackEl.setCssProps({ "--feedian-visible": "1", "--feedian-offset": "0" });
+      this.renderColumn(this.columns[ex]!, ex, v);
+    } else {
+      this.trackEl.setCssProps({ "--feedian-visible": String(v), "--feedian-offset": String(this.off) });
+      this.columns.forEach((col, c) => this.renderColumn(col, c, v));
+    }
 
     const foot = root.createDiv("feedian-hints");
     const hint = (keys: string[], label: string) => {
@@ -200,26 +222,39 @@ export class ReaderView extends ItemView {
     hint(["S"], t("view.hint.save"));
     hint(["M"], t("view.hint.read"));
     hint(["T"], t("view.hint.translate"));
-    if (this.columns.length > v) hint(["[", "]"], t("view.hint.slide"));
+    if (ex >= 0) {
+      if (this.columns.length > 1) hint(["[", "]"], t("view.hint.switchGenre"));
+      hint(["Esc"], t("view.hint.collapse"));
+    } else if (this.columns.length > v) hint(["[", "]"], t("view.hint.slide"));
 
     if (hadFocus || !this.modal) this.focusSelected(hadFocus);
   }
 
   private renderColumn(col: Column, c: number, v: number): void {
     const { t } = this.plugin.i18n;
-    const sec = this.trackEl.createEl("section", { cls: "feedian-column" });
-    if (c < this.off || c >= this.off + v) sec.setAttr("aria-hidden", "true");
+    const isEx = this.expanded === col.key;
+    const hidden = !isEx && (c < this.off || c >= this.off + v);
+    const sec = this.trackEl.createEl("section", { cls: "feedian-column" + (isEx ? " is-expanded" : "") });
+    if (hidden) sec.setAttr("aria-hidden", "true");
     const h = sec.createDiv("feedian-column-head");
     h.createSpan({ cls: "feedian-column-title", text: col.label });
+    const tools = h.createDiv("feedian-column-tools");
     const unread = col.items.filter((a) => !a.read).length;
-    if (unread) h.createSpan({ cls: "feedian-column-count", text: String(unread) });
+    if (unread) tools.createSpan({ cls: "feedian-column-count", text: String(unread) });
+    const zoom = tools.createEl("button", {
+      cls: "clickable-icon feedian-column-zoom",
+      attr: { "aria-label": isEx ? t("view.collapse") : t("view.expand") },
+    });
+    if (hidden) zoom.tabIndex = -1;
+    setIcon(zoom, isEx ? "minimize-2" : "maximize-2");
+    zoom.addEventListener("click", () => (isEx ? this.collapse() : this.expand(col.key)));
     const list = sec.createDiv("feedian-column-list");
     if (!col.items.length) list.createDiv({ cls: "feedian-column-empty", text: t("view.columnEmpty") });
     col.items.forEach((a, i) => {
       const card = list.createEl("button", { cls: "feedian-card" });
       card.dataset.col = String(c);
       card.dataset.idx = String(i);
-      if (c < this.off || c >= this.off + v) card.tabIndex = -1;
+      if (hidden) card.tabIndex = -1;
       if (this.sel.c === c && this.sel.i === i) card.addClass("is-selected");
       if (a.read) card.addClass("is-read");
       const thumb = card.createDiv("feedian-thumb");
@@ -286,8 +321,48 @@ export class ReaderView extends ItemView {
     this.sel.i = Math.min(Math.max(0, this.sel.i), Math.max(0, n - 1));
   }
 
+  /** その分野の列だけを、画面いっぱいのグリッドで表示する */
+  expand(key: string): void {
+    const c = this.columns.findIndex((col) => col.key === key);
+    if (c < 0) return;
+    if (this.sel.c !== c) this.sel = { c, i: 0 };
+    this.expanded = key;
+    this.render();
+    this.focusSelected();
+  }
+
+  /** 通常の列表示に戻す。拡大していた列が見える位置にずらす */
+  collapse(): void {
+    if (this.expanded === null) return;
+    this.expanded = null;
+    const v = this.visible();
+    if (this.sel.c < this.off || this.sel.c >= this.off + v) this.off = Math.min(this.maxOff(), Math.max(0, this.sel.c - Math.floor(v / 2)));
+    this.render();
+    this.focusSelected();
+  }
+
+  isExpanded(): boolean {
+    return this.expanded !== null;
+  }
+
+  /** 拡大表示のグリッドの1行あたりのカード数 */
+  private gridColumns(): number {
+    const list = this.contentEl.querySelector<HTMLElement>(".feedian-column.is-expanded .feedian-column-list");
+    if (!list) return 1;
+    return Math.max(1, getComputedStyle(list).gridTemplateColumns.split(" ").filter(Boolean).length);
+  }
+
   /** 選択した列が見える範囲に入るよう、表示をずらす */
   private follow(): void {
+    if (this.expanded !== null) {
+      // 拡大表示中に J/K で別の分野の記事へ移ったら、その分野を拡大する
+      const key = this.columns[this.sel.c]?.key;
+      if (key !== undefined && key !== this.expanded) {
+        this.expanded = key;
+        this.render();
+      } else this.focusSelected();
+      return;
+    }
     const v = this.visible();
     const before = this.off;
     if (this.sel.c < this.off) this.off = this.sel.c;
@@ -297,6 +372,13 @@ export class ReaderView extends ItemView {
   }
 
   private slide(d: number): void {
+    if (this.expanded !== null) {
+      // 拡大表示中は、隣の分野の拡大に切り替える
+      const c = this.columns.findIndex((col) => col.key === this.expanded) + d;
+      const next = this.columns[c];
+      if (next) this.expand(next.key);
+      return;
+    }
     const v = this.visible();
     this.off = Math.min(this.maxOff(), Math.max(0, this.off + d));
     if (this.sel.c < this.off) this.sel = { c: this.off, i: 0 };
@@ -357,14 +439,21 @@ export class ReaderView extends ItemView {
     const key = e.key;
     const col = this.columns[this.sel.c];
     let handled = true;
-    if (key === "[" || (e.shiftKey && key === "ArrowLeft")) this.slide(-1);
+    const ex = this.expanded !== null;
+    const row = ex && (key === "ArrowDown" || key === "ArrowUp" || key === "n" || key === "p") ? this.gridColumns() : 1;
+    if (key === "Escape" && ex) this.collapse();
+    else if (ex && !e.shiftKey && (key === "ArrowRight" || key === "ArrowLeft")) {
+      this.sel.i += key === "ArrowRight" ? 1 : -1;
+      this.clampSel();
+      this.focusSelected();
+    } else if (key === "[" || (e.shiftKey && key === "ArrowLeft")) this.slide(-1);
     else if (key === "]" || (e.shiftKey && key === "ArrowRight")) this.slide(1);
     else if (key === "ArrowDown" || key === "n") {
-      this.sel.i++;
+      this.sel.i += row;
       this.clampSel();
       this.focusSelected();
     } else if (key === "ArrowUp" || key === "p") {
-      this.sel.i--;
+      this.sel.i -= row;
       this.clampSel();
       this.focusSelected();
     } else if (key === "ArrowRight") {

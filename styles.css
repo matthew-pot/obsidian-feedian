@@ -501,3 +501,49 @@
 .feedian-modal > .modal-close-button {
   display: none;
 }
+
+/* 列の見出しの右側：未読の数と拡大ボタン */
+.feedian-column-tools {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.feedian-column-zoom {
+  padding: 2px;
+  color: var(--text-muted);
+}
+
+/* 拡大表示：その分野のカードを画面いっぱいのグリッドに並べる */
+.feedian-track.is-expanded {
+  transform: none;
+}
+.feedian-column.is-expanded {
+  flex: 1 1 auto;
+}
+.feedian-column.is-expanded .feedian-column-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  align-content: start;
+  grid-auto-rows: max-content;
+  gap: 12px;
+}
+
+/* 拡大表示中のタブ */
+.feedian-slider.is-tabs .feedian-slider-seg {
+  border: none;
+  border-right: 1px solid var(--background-modifier-border);
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  height: 100%;
+  cursor: pointer;
+}
+.feedian-slider.is-tabs .feedian-slider-seg:hover {
+  color: var(--text-normal);
+  background: var(--background-modifier-hover);
+}
+.feedian-slider.is-tabs .feedian-slider-seg.is-active {
+  color: var(--text-on-accent);
+  background: var(--interactive-accent);
+  font-weight: 600;
+}
