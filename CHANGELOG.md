@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.10.1 — 2026-12-13
+
+- Fixed the warning "This assertion is unnecessary since it does not change the type of the expression" in the tag box. Newer TypeScript types already give the input event its exact type, so the code now checks for the property instead of asserting the type. Nothing changes in use.
+
 ## 0.10.0 — 2026-12-13
 
 - **Order is priority: languages, countries and tags.** Languages, countries and regions, and interest tags are now ranked by their order: drag them (or use ↑↓, and <kbd>Alt</kbd>+<kbd>←</kbd>/<kbd>→</kbd> on a tag) to put the most important first. Each row shows its rank, and each language its share. With two languages you get 67% and 33% of feeds by default; the **Balance** slider sets how much to favour the languages higher in the list, from almost even (51:49) to mostly the first (90:10). With two countries, topics that differ by country (politics, sports, business…) come 2:1 from the first, and the second still gets its share. Earlier tags get more feeds when Feedian subscribes from the catalog (on average still **Feeds per tag**: with three tags and 3 per tag, 4, 3 and 2), and count more in **Recommended** order. Your current languages are kept, ordered by their old shares, and the slider is set to match them (60 and 40 become 60:40).
