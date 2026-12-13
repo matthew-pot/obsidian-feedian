@@ -175,16 +175,6 @@
     "region": "GB"
   },
   {
-    "url": "https://www.theguardian.com/environment/rss",
-    "lang": "en",
-    "tags": [
-      "environment",
-      "climate"
-    ],
-    "nature": "news",
-    "region": "GB"
-  },
-  {
     "url": "https://feeds.bbci.co.uk/news/business/rss.xml",
     "lang": "en",
     "tags": [
@@ -203,15 +193,6 @@
     ],
     "nature": "news",
     "region": ""
-  },
-  {
-    "url": "https://www.theguardian.com/books/rss",
-    "lang": "en",
-    "tags": [
-      "books-reading"
-    ],
-    "nature": "news",
-    "region": "GB"
   },
   {
     "url": "https://aeon.co/feed.rss",
@@ -480,17 +461,6 @@
     "region": "JP"
   },
   {
-    "url": "https://natgeo.nikkeibp.co.jp/rss/index.rdf",
-    "lang": "ja",
-    "tags": [
-      "science",
-      "travel",
-      "environment"
-    ],
-    "nature": "media",
-    "region": "JP"
-  },
-  {
     "url": "https://www.yna.co.kr/rss/news.xml",
     "lang": "ko",
     "tags": [
@@ -545,16 +515,6 @@
     ],
     "nature": "news",
     "region": ""
-  },
-  {
-    "url": "https://www.inside.com.tw/feed",
-    "lang": "zh-Hant",
-    "tags": [
-      "technology",
-      "startups"
-    ],
-    "nature": "media",
-    "region": "TW"
   },
   {
     "url": "https://technews.tw/feed/",
@@ -735,16 +695,6 @@
     "lang": "it",
     "tags": [
       "technology"
-    ],
-    "nature": "media",
-    "region": "IT"
-  },
-  {
-    "url": "https://www.hwupgrade.it/rss_news.xml",
-    "lang": "it",
-    "tags": [
-      "technology",
-      "gadgets"
     ],
     "nature": "media",
     "region": "IT"
@@ -1090,24 +1040,6 @@
     "nature": "media"
   },
   {
-    "url": "https://natalie.mu/music/feed/news",
-    "lang": "ja",
-    "region": "JP",
-    "tags": [
-      "music"
-    ],
-    "nature": "media"
-  },
-  {
-    "url": "https://natalie.mu/eiga/feed/news",
-    "lang": "ja",
-    "region": "JP",
-    "tags": [
-      "film"
-    ],
-    "nature": "media"
-  },
-  {
     "url": "https://animeanime.jp/rss/index.rdf",
     "lang": "ja",
     "region": "JP",
@@ -1196,15 +1128,6 @@
       "technology"
     ],
     "nature": "media"
-  },
-  {
-    "url": "https://techblog.woowahan.com/feed/",
-    "lang": "ko",
-    "region": "KR",
-    "tags": [
-      "software-dev"
-    ],
-    "nature": "official"
   },
   {
     "url": "https://d2.naver.com/d2.atom",
@@ -2552,43 +2475,6 @@
     "nature": "media"
   },
   {
-    "url": "https://news.mingpao.com/rss/pns/s00004.xml",
-    "lang": "zh-Hant",
-    "region": "HK",
-    "tags": [
-      "business",
-      "finance"
-    ],
-    "nature": "news"
-  },
-  {
-    "url": "https://news.mingpao.com/rss/pns/s00016.xml",
-    "lang": "zh-Hant",
-    "region": "HK",
-    "tags": [
-      "entertainment"
-    ],
-    "nature": "news"
-  },
-  {
-    "url": "https://news.mingpao.com/rss/pns/s00015.xml",
-    "lang": "zh-Hant",
-    "region": "HK",
-    "tags": [
-      "sports"
-    ],
-    "nature": "news"
-  },
-  {
-    "url": "https://news.mingpao.com/rss/pns/s00005.xml",
-    "lang": "zh-Hant",
-    "region": "HK",
-    "tags": [
-      "culture-humanities"
-    ],
-    "nature": "news"
-  },
-  {
     "url": "https://cdn.artkoreatv.com/rss/gns_allArticle.xml",
     "lang": "ko",
     "region": "KR",
@@ -2953,15 +2839,6 @@
     "tags": [
       "film",
       "tv"
-    ],
-    "nature": "media"
-  },
-  {
-    "url": "https://www.mondosonoro.com/feed/",
-    "lang": "es",
-    "region": "ES",
-    "tags": [
-      "music"
     ],
     "nature": "media"
   },
@@ -3406,15 +3283,6 @@
     "nature": "media"
   },
   {
-    "url": "https://www.gamevicio.com/rss/noticias.xml",
-    "lang": "pt-BR",
-    "region": "BR",
-    "tags": [
-      "video-games"
-    ],
-    "nature": "media"
-  },
-  {
     "url": "https://ge.globo.com/rss/ge/",
     "lang": "pt-BR",
     "region": "BR",
@@ -3697,15 +3565,6 @@
     "nature": "media"
   },
   {
-    "url": "https://sport.detik.com/rss",
-    "lang": "id",
-    "region": "ID",
-    "tags": [
-      "sports"
-    ],
-    "nature": "news"
-  },
-  {
     "url": "https://www.cnnindonesia.com/olahraga/rss",
     "lang": "id",
     "region": "ID",
@@ -3720,25 +3579,6 @@
     "region": "ID",
     "tags": [
       "food-cooking"
-    ],
-    "nature": "media"
-  },
-  {
-    "url": "https://wolipop.detik.com/rss",
-    "lang": "id",
-    "region": "ID",
-    "tags": [
-      "lifestyle",
-      "fashion-beauty"
-    ],
-    "nature": "media"
-  },
-  {
-    "url": "https://travel.detik.com/rss",
-    "lang": "id",
-    "region": "ID",
-    "tags": [
-      "travel"
     ],
     "nature": "media"
   },
@@ -3956,15 +3796,6 @@
     "region": "FR",
     "tags": [
       "culture-humanities"
-    ],
-    "nature": "media"
-  },
-  {
-    "url": "https://www.philomag.com/rss.xml",
-    "lang": "fr",
-    "region": "FR",
-    "tags": [
-      "philosophy"
     ],
     "nature": "media"
   },
@@ -4745,15 +4576,6 @@
     "nature": "media"
   },
   {
-    "url": "https://www.ultimouomo.com/feed/",
-    "lang": "it",
-    "region": "IT",
-    "tags": [
-      "football"
-    ],
-    "nature": "media"
-  },
-  {
     "url": "https://www.corrieredellosport.it/rss/",
     "lang": "it",
     "region": "IT",
@@ -4834,5 +4656,53 @@
       "diy-electronics"
     ],
     "nature": "aggregator"
+  },
+  {
+    "url": "https://www.punto-informatico.it/feed/",
+    "lang": "it",
+    "region": "IT",
+    "tags": [
+      "technology"
+    ],
+    "nature": "media"
+  },
+  {
+    "url": "https://www.tomshw.it/feed/",
+    "lang": "it",
+    "region": "IT",
+    "tags": [
+      "technology",
+      "gadgets"
+    ],
+    "nature": "media"
+  },
+  {
+    "url": "https://aawsat.com/feed/economy",
+    "lang": "ar",
+    "region": "",
+    "tags": [
+      "finance",
+      "business"
+    ],
+    "nature": "media"
+  },
+  {
+    "url": "https://arabic.cnn.com/api/v1/rss/business/rss.xml",
+    "lang": "ar",
+    "region": "",
+    "tags": [
+      "finance",
+      "business"
+    ],
+    "nature": "media"
+  },
+  {
+    "url": "https://www.shoppingdesign.com.tw/rss",
+    "lang": "zh-Hant",
+    "region": "TW",
+    "tags": [
+      "design-art"
+    ],
+    "nature": "media"
   }
 ]

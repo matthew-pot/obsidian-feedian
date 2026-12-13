@@ -2,6 +2,25 @@
   "version": "2026-12-13",
   "feeds": [
     {
+      "id": "aawsat-com-feed-economy",
+      "url": "https://aawsat.com/feed/economy",
+      "title": "الاقتصاد",
+      "siteUrl": "https://aawsat.com/",
+      "lang": "ar",
+      "region": "",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "finance",
+        "business"
+      ],
+      "fulltext": "page",
+      "status": "trial",
+      "addedAt": "2026-12-13",
+      "lastPublished": "2026-12-13",
+      "failures": 0
+    },
+    {
       "id": "aitnews-com-feed",
       "url": "https://aitnews.com/feed/",
       "title": "البوابة التقنية",
@@ -16,7 +35,7 @@
       "fulltext": "page",
       "status": "trial",
       "addedAt": "2026-12-13",
-      "lastPublished": "2026-12-11",
+      "lastPublished": "2026-12-13",
       "failures": 0
     },
     {
@@ -34,7 +53,7 @@
       "fulltext": "page",
       "status": "trial",
       "addedAt": "2026-12-13",
-      "lastPublished": "2026-12-12",
+      "lastPublished": "2026-12-13",
       "failures": 0
     },
     {
@@ -71,6 +90,25 @@
       "status": "trial",
       "addedAt": "2026-12-13",
       "lastPublished": "2026-12-12",
+      "failures": 0
+    },
+    {
+      "id": "arabic-cnn-com-api-v1-rss-business-rss-xml",
+      "url": "https://arabic.cnn.com/api/v1/rss/business/rss.xml",
+      "title": "",
+      "siteUrl": "https://arabic.cnn.com/business",
+      "lang": "ar",
+      "region": "",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "finance",
+        "business"
+      ],
+      "fulltext": "page",
+      "status": "stopped",
+      "addedAt": "2026-12-13",
+      "lastPublished": "2023-01-17",
       "failures": 0
     },
     {
@@ -196,7 +234,7 @@
       "fulltext": "page",
       "status": "trial",
       "addedAt": "2026-12-13",
-      "lastPublished": "2026-12-12",
+      "lastPublished": "2026-12-13",
       "failures": 0
     },
     {
@@ -214,7 +252,7 @@
       "fulltext": "page",
       "status": "trial",
       "addedAt": "2026-12-13",
-      "lastPublished": "2026-12-12",
+      "lastPublished": "2026-12-13",
       "failures": 0
     },
     {
@@ -232,7 +270,7 @@
       "fulltext": "page",
       "status": "trial",
       "addedAt": "2026-12-13",
-      "lastPublished": "2026-12-12",
+      "lastPublished": "2026-12-13",
       "failures": 0
     },
     {
@@ -286,7 +324,7 @@
       "fulltext": "page",
       "status": "trial",
       "addedAt": "2026-12-13",
-      "lastPublished": "2026-12-12",
+      "lastPublished": "2026-12-13",
       "failures": 0
     },
     {
@@ -305,7 +343,7 @@
       "fulltext": "page",
       "status": "trial",
       "addedAt": "2026-12-13",
-      "lastPublished": "2026-12-11",
+      "lastPublished": "2026-12-12",
       "failures": 0
     },
     {
@@ -540,7 +578,7 @@
       "fulltext": "page",
       "status": "trial",
       "addedAt": "2026-12-13",
-      "lastPublished": "2026-12-12",
+      "lastPublished": "2026-12-13",
       "failures": 0
     },
     {
@@ -1381,6 +1419,24 @@
       "failures": 0
     },
     {
+      "id": "animenewsnetwork-com-news-rss-xml",
+      "url": "https://www.animenewsnetwork.com/news/rss.xml",
+      "title": "Anime News Network - News",
+      "siteUrl": "https://www.animenewsnetwork.com/news/",
+      "lang": "en",
+      "region": "",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "anime-manga"
+      ],
+      "fulltext": "page",
+      "status": "trial",
+      "addedAt": "2026-12-13",
+      "lastPublished": "2026-12-13",
+      "failures": 0
+    },
+    {
       "id": "apartmenttherapy-com-main-rss",
       "url": "https://www.apartmenttherapy.com/main.rss",
       "title": "Apartment Therapy| Saving the world, one room at a time",
@@ -1939,7 +1995,7 @@
       "id": "independent-co-uk-life-style-rss",
       "url": "https://www.independent.co.uk/life-style/rss",
       "title": "The Independent Lifestyle",
-      "siteUrl": "https://www.independent.co.uk/life-style/rss",
+      "siteUrl": "https://www.the-independent.com/life-style/rss",
       "lang": "en",
       "region": "GB",
       "kind": "article",
@@ -2604,10 +2660,65 @@
         "books-reading"
       ],
       "fulltext": "page",
+      "status": "stopped",
+      "addedAt": "2026-12-13",
+      "lastPublished": "2026-12-12",
+      "failures": 3
+    },
+    {
+      "id": "theguardian-com-film-rss",
+      "url": "https://www.theguardian.com/film/rss",
+      "title": "Film | The Guardian",
+      "siteUrl": "https://www.theguardian.com/us/film",
+      "lang": "en",
+      "region": "GB",
+      "kind": "article",
+      "nature": "news",
+      "tags": [
+        "film",
+        "entertainment"
+      ],
+      "fulltext": "page",
       "status": "trial",
       "addedAt": "2026-12-13",
       "lastPublished": "2026-12-12",
-      "failures": 1
+      "failures": 0
+    },
+    {
+      "id": "theguardian-com-food-rss",
+      "url": "https://www.theguardian.com/food/rss",
+      "title": "Food | The Guardian",
+      "siteUrl": "https://www.theguardian.com/food",
+      "lang": "en",
+      "region": "GB",
+      "kind": "article",
+      "nature": "news",
+      "tags": [
+        "food-cooking"
+      ],
+      "fulltext": "page",
+      "status": "trial",
+      "addedAt": "2026-12-13",
+      "lastPublished": "2026-12-12",
+      "failures": 0
+    },
+    {
+      "id": "theguardian-com-travel-rss",
+      "url": "https://www.theguardian.com/travel/rss",
+      "title": "Travel | The Guardian",
+      "siteUrl": "https://www.theguardian.com/us/travel",
+      "lang": "en",
+      "region": "GB",
+      "kind": "article",
+      "nature": "news",
+      "tags": [
+        "travel"
+      ],
+      "fulltext": "page",
+      "status": "trial",
+      "addedAt": "2026-12-13",
+      "lastPublished": "2026-12-12",
+      "failures": 0
     },
     {
       "id": "thehindu-com-education-feeder-default-rss",
@@ -2972,7 +3083,7 @@
       "fulltext": "feed",
       "status": "trial",
       "addedAt": "2026-12-13",
-      "lastPublished": "2026-12-12",
+      "lastPublished": "2026-12-13",
       "failures": 0
     },
     {
@@ -3227,7 +3338,7 @@
       "fulltext": "page",
       "status": "trial",
       "addedAt": "2026-12-13",
-      "lastPublished": "2026-12-12",
+      "lastPublished": "2026-12-13",
       "failures": 0
     },
     {
@@ -3535,7 +3646,7 @@
       "fulltext": "feed",
       "status": "trial",
       "addedAt": "2026-12-13",
-      "lastPublished": "2026-12-12",
+      "lastPublished": "2026-12-13",
       "failures": 0
     },
     {
@@ -3663,7 +3774,7 @@
       "status": "trial",
       "addedAt": "2026-12-13",
       "lastPublished": "2026-12-12",
-      "failures": 0
+      "failures": 2
     },
     {
       "id": "naukas-com-feed",
@@ -4245,7 +4356,7 @@
       "fulltext": "page",
       "status": "trial",
       "addedAt": "2026-12-13",
-      "lastPublished": "2026-12-12",
+      "lastPublished": "2026-12-13",
       "failures": 0
     },
     {
@@ -4427,7 +4538,7 @@
       "status": "trial",
       "addedAt": "2026-12-13",
       "lastPublished": "2026-12-12",
-      "failures": 0
+      "failures": 2
     },
     {
       "id": "phototrend-fr-feed",
@@ -5058,7 +5169,7 @@
       "fulltext": "page",
       "status": "trial",
       "addedAt": "2026-12-13",
-      "lastPublished": "2026-12-12",
+      "lastPublished": "2026-12-13",
       "failures": 0
     },
     {
@@ -5077,6 +5188,24 @@
       "status": "trial",
       "addedAt": "2026-12-13",
       "lastPublished": "2026-12-07",
+      "failures": 0
+    },
+    {
+      "id": "detik-com-edu-rss",
+      "url": "https://www.detik.com/edu/rss",
+      "title": "Www - Detikcom",
+      "siteUrl": "https://www.detik.com/edu",
+      "lang": "id",
+      "region": "ID",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "education"
+      ],
+      "fulltext": "page",
+      "status": "trial",
+      "addedAt": "2026-12-13",
+      "lastPublished": "2026-12-13",
       "failures": 0
     },
     {
@@ -5311,7 +5440,7 @@
       "status": "trial",
       "addedAt": "2026-12-13",
       "lastPublished": "2026-12-13",
-      "failures": 0
+      "failures": 2
     },
     {
       "id": "theconversation-com-id-kesehatan-articles-atom",
@@ -5383,7 +5512,7 @@
       "status": "trial",
       "addedAt": "2026-12-13",
       "lastPublished": "2026-12-13",
-      "failures": 0
+      "failures": 2
     },
     {
       "id": "whiteboardjournal-com-feed",
@@ -5421,7 +5550,7 @@
       "status": "trial",
       "addedAt": "2026-12-13",
       "lastPublished": "2026-12-13",
-      "failures": 0
+      "failures": 2
     },
     {
       "id": "ai4business-it-feed",
@@ -5455,7 +5584,7 @@
       "fulltext": "page",
       "status": "trial",
       "addedAt": "2026-12-13",
-      "lastPublished": "2026-12-12",
+      "lastPublished": "2026-12-13",
       "failures": 0
     },
     {
@@ -5876,6 +6005,24 @@
       "failures": 0
     },
     {
+      "id": "punto-informatico-it-feed",
+      "url": "https://www.punto-informatico.it/feed/",
+      "title": "Punto Informatico",
+      "siteUrl": "https://www.punto-informatico.it/",
+      "lang": "it",
+      "region": "IT",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "technology"
+      ],
+      "fulltext": "page",
+      "status": "trial",
+      "addedAt": "2026-12-13",
+      "lastPublished": "2026-12-12",
+      "failures": 0
+    },
+    {
       "id": "qualenergia-it-feed",
       "url": "https://www.qualenergia.it/feed/",
       "title": "QualEnergia.it",
@@ -6020,6 +6167,24 @@
       "failures": 0
     },
     {
+      "id": "tomshw-it-feed",
+      "url": "https://www.tomshw.it/feed/",
+      "title": "Tom's Hardware",
+      "lang": "it",
+      "region": "IT",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "technology",
+        "gadgets"
+      ],
+      "fulltext": "page",
+      "status": "trial",
+      "addedAt": "2026-12-13",
+      "lastPublished": "2026-12-12",
+      "failures": 0
+    },
+    {
       "id": "ultimouomo-com-feed",
       "url": "https://www.ultimouomo.com/feed/",
       "title": "UltimoUomo",
@@ -6035,7 +6200,7 @@
       "status": "trial",
       "addedAt": "2026-12-13",
       "lastPublished": "2026-12-12",
-      "failures": 0
+      "failures": 2
     },
     {
       "id": "wallstreetitalia-com-feed",
@@ -6178,7 +6343,7 @@
       "fulltext": "page",
       "status": "trial",
       "addedAt": "2026-12-13",
-      "lastPublished": "2026-12-12",
+      "lastPublished": "2026-12-13",
       "failures": 0
     },
     {
@@ -6197,7 +6362,7 @@
       "fulltext": "page",
       "status": "trial",
       "addedAt": "2026-12-13",
-      "lastPublished": "2026-12-12",
+      "lastPublished": "2026-12-13",
       "failures": 0
     },
     {
@@ -6287,7 +6452,7 @@
       "fulltext": "page",
       "status": "trial",
       "addedAt": "2026-12-13",
-      "lastPublished": "2026-12-12",
+      "lastPublished": "2026-12-13",
       "failures": 0
     },
     {
@@ -6542,7 +6707,7 @@
       "status": "trial",
       "addedAt": "2026-12-13",
       "lastPublished": "2026-12-12",
-      "failures": 0
+      "failures": 2
     },
     {
       "id": "natalie-mu-music-feed-news",
@@ -6560,7 +6725,7 @@
       "status": "trial",
       "addedAt": "2026-12-13",
       "lastPublished": "2026-12-12",
-      "failures": 0
+      "failures": 2
     },
     {
       "id": "publickey1-jp-atom-xml",
@@ -6961,7 +7126,7 @@
       "fulltext": "page",
       "status": "trial",
       "addedAt": "2026-12-13",
-      "lastPublished": "2026-12-11",
+      "lastPublished": "2026-12-12",
       "failures": 0
     },
     {
@@ -7087,7 +7252,7 @@
       "fulltext": "feed",
       "status": "trial",
       "addedAt": "2026-12-13",
-      "lastPublished": "2026-12-12",
+      "lastPublished": "2026-12-13",
       "failures": 0
     },
     {
@@ -7142,7 +7307,7 @@
       "fulltext": "page",
       "status": "trial",
       "addedAt": "2026-12-13",
-      "lastPublished": "2026-12-12",
+      "lastPublished": "2026-12-13",
       "failures": 0
     },
     {
@@ -7160,7 +7325,7 @@
       "fulltext": "page",
       "status": "trial",
       "addedAt": "2026-12-13",
-      "lastPublished": "2026-12-12",
+      "lastPublished": "2026-12-13",
       "failures": 0
     },
     {
@@ -7178,7 +7343,7 @@
       "fulltext": "page",
       "status": "trial",
       "addedAt": "2026-12-13",
-      "lastPublished": "2026-12-12",
+      "lastPublished": "2026-12-13",
       "failures": 0
     },
     {
@@ -7413,7 +7578,7 @@
       "fulltext": "page",
       "status": "trial",
       "addedAt": "2026-12-13",
-      "lastPublished": "2026-12-12",
+      "lastPublished": "2026-12-13",
       "failures": 0
     },
     {
@@ -7450,7 +7615,7 @@
       "status": "trial",
       "addedAt": "2026-12-13",
       "lastPublished": "2026-12-08",
-      "failures": 0
+      "failures": 2
     },
     {
       "id": "traveltimes-co-kr-rss-allarticle-xml",
@@ -7702,7 +7867,7 @@
       "fulltext": "page",
       "status": "trial",
       "addedAt": "2026-12-13",
-      "lastPublished": "2026-12-12",
+      "lastPublished": "2026-12-13",
       "failures": 0
     },
     {
@@ -7939,7 +8104,7 @@
       "status": "trial",
       "addedAt": "2026-12-13",
       "lastPublished": "2026-12-12",
-      "failures": 0
+      "failures": 2
     },
     {
       "id": "ge-globo-com-rss-ge",
@@ -8429,7 +8594,7 @@
       "fulltext": "page",
       "status": "trial",
       "addedAt": "2026-12-13",
-      "lastPublished": "2026-12-11",
+      "lastPublished": "2026-12-13",
       "failures": 0
     },
     {
@@ -8666,7 +8831,7 @@
       "fulltext": "feed",
       "status": "trial",
       "addedAt": "2026-12-13",
-      "lastPublished": "2026-12-12",
+      "lastPublished": "2026-12-13",
       "failures": 0
     },
     {
@@ -8763,6 +8928,24 @@
       "failures": 0
     },
     {
+      "id": "rss-dw-com-rdf-rss-chi-all",
+      "url": "https://rss.dw.com/rdf/rss-chi-all",
+      "title": "Deutsche Welle: DW-WORLD.DE",
+      "siteUrl": "https://www.dw.com/chinese/?maca=chi-rss-chi-all-1127-rdf",
+      "lang": "zh-Hans",
+      "region": "",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "politics-society"
+      ],
+      "fulltext": "page",
+      "status": "trial",
+      "addedAt": "2026-12-13",
+      "lastPublished": "2026-12-12",
+      "failures": 0
+    },
+    {
       "id": "ruanyifeng-com-blog-atom-xml",
       "url": "https://www.ruanyifeng.com/blog/atom.xml",
       "title": "阮一峰的网络日志",
@@ -8797,7 +8980,7 @@
       "fulltext": "page",
       "status": "trial",
       "addedAt": "2026-12-13",
-      "lastPublished": "2026-12-12",
+      "lastPublished": "2026-12-13",
       "failures": 0
     },
     {
@@ -8833,7 +9016,7 @@
       "fulltext": "feed",
       "status": "trial",
       "addedAt": "2026-12-13",
-      "lastPublished": "2026-12-12",
+      "lastPublished": "2026-12-13",
       "failures": 0
     },
     {
@@ -8869,7 +9052,7 @@
       "fulltext": "page",
       "status": "trial",
       "addedAt": "2026-12-13",
-      "lastPublished": "2026-12-11",
+      "lastPublished": "2026-12-13",
       "failures": 0
     },
     {
@@ -9142,7 +9325,7 @@
       "fulltext": "feed",
       "status": "trial",
       "addedAt": "2026-12-13",
-      "lastPublished": "2026-12-12",
+      "lastPublished": "2026-12-13",
       "failures": 0
     },
     {
@@ -9199,7 +9382,7 @@
       "status": "trial",
       "addedAt": "2026-12-13",
       "lastPublished": "2026-12-12",
-      "failures": 0
+      "failures": 2
     },
     {
       "id": "news-mingpao-com-rss-pns-s00005-xml",
@@ -9217,7 +9400,7 @@
       "status": "trial",
       "addedAt": "2026-12-13",
       "lastPublished": "2026-12-12",
-      "failures": 0
+      "failures": 2
     },
     {
       "id": "news-mingpao-com-rss-pns-s00015-xml",
@@ -9235,7 +9418,7 @@
       "status": "trial",
       "addedAt": "2026-12-13",
       "lastPublished": "2026-12-12",
-      "failures": 0
+      "failures": 2
     },
     {
       "id": "news-mingpao-com-rss-pns-s00016-xml",
@@ -9253,7 +9436,7 @@
       "status": "trial",
       "addedAt": "2026-12-13",
       "lastPublished": "2026-12-12",
-      "failures": 0
+      "failures": 2
     },
     {
       "id": "pansci-asia-feed",
@@ -9307,6 +9490,24 @@
       "status": "trial",
       "addedAt": "2026-12-13",
       "lastPublished": "2026-12-13",
+      "failures": 0
+    },
+    {
+      "id": "shoppingdesign-com-tw-rss",
+      "url": "https://www.shoppingdesign.com.tw/rss",
+      "title": "ShoppingDesign",
+      "siteUrl": "https://www.shoppingdesign.com.tw",
+      "lang": "zh-Hant",
+      "region": "TW",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "design-art"
+      ],
+      "fulltext": "page",
+      "status": "trial",
+      "addedAt": "2026-12-13",
+      "lastPublished": "2026-12-11",
       "failures": 0
     },
     {
