@@ -3,7 +3,8 @@
 // 言語ごとの比重に合わせて枠を割り当てる。
 
 import { Graph, personalizedPageRank } from "../graph/graph";
-import { CONCEPTS, TERM_INDEX, VOCAB, normalizeTerm } from "./vocab";
+import { CONCEPTS, TERM_INDEX, VOCAB, normalizeTerm, topField } from "./vocab";
+import { REGIONAL_FIELDS, regionFactor } from "./regions";
 
 export interface CatalogFeed {
   id: string;
@@ -11,6 +12,8 @@ export interface CatalogFeed {
   title: string;
   siteUrl?: string;
   lang: string;
+  /** 主な読者の国（ISO 3166-1）。国際的に読まれるものは空 */
+  region?: string;
   kind: "article" | "video";
   nature?: string;
   tags: string[];
@@ -77,6 +80,8 @@ export interface SuggestOptions {
   limit: number;
   /** 除外するフィードの URL（購読中・外したもの） */
   exclude?: Set<string>;
+  /** 利用者が選んだ国・地域 */
+  regions?: readonly string[];
 }
 
 export function suggestFeeds(catalog: Catalog, tags: string[], opts: SuggestOptions): Suggestion[] {
@@ -119,10 +124,12 @@ export function suggestFeeds(catalog: Catalog, tags: string[], opts: SuggestOpti
     const feed = byId.get(node);
     if (!feed || s <= 0) continue;
     const trial = feed.status === "trial" ? 0.85 : 1;
+    const regional = feed.tags.some((t) => REGIONAL_FIELDS.has(topField(t)));
+    const place = regionFactor(feed.region, opts.regions ?? [], regional);
     const tag = via.get(node)!.tag;
     const c = resolveTag(tag);
     const concept = c && feed.tags.includes(c) ? c : (feed.tags.find((t) => c && isUnder(t, c)) ?? feed.tags[0] ?? "");
-    ranked.push({ feed, score: s * trial, viaTag: tag, concept });
+    ranked.push({ feed, score: s * trial * place, viaTag: tag, concept });
   }
   ranked.sort((a, b) => b.score - a.score);
   if (ranked.length === 0) return [];

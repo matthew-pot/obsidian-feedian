@@ -658,3 +658,11 @@
   width: 13px;
   height: 13px;
 }
+
+/* ポップアップの、訳す先の言語 */
+.feedian-target {
+  font-size: var(--font-ui-smaller);
+  height: auto;
+  padding-block: 2px;
+  max-width: 11em;
+}

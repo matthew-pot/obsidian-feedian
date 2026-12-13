@@ -1,0 +1,55 @@
+<h1 align="center">Feedian</h1>
+
+<p align="center">A feed reader for Obsidian that reads articles as cards, keeps them as notes, and connects them to what you already know.</p>
+
+<p align="center">English · <a href="README.ja.md">日本語</a></p>
+
+## What it does
+
+- **Cards in columns.** Articles from your feeds appear as cards with a thumbnail, sorted into columns by topic. Five columns fit by default; a slider moves through the rest. Expand one column to fill the view with its cards, or switch to compact cards that show a small thumbnail, the title, the source and the date.
+- **Read inside Obsidian.** An article opens in a popup with its full text, even when the feed only has a summary. The keys are the ones Feedly and Inoreader use: <kbd>O</kbd> or <kbd>Enter</kbd> to open and close, <kbd>J</kbd>/<kbd>K</kbd> for the next and previous article, <kbd>V</kbd> for the original page, <kbd>S</kbd> to save, <kbd>M</kbd> to mark read, <kbd>T</kbd> to translate.
+- **Articles are notes.** Each article is a Markdown note in the `Feedian` folder, so you can link to it, search it and edit it. Old articles are removed when the limit is reached, except the ones you saved and the ones your notes link to.
+- **Related notes from your vault.** Beside each article, Feedian shows the notes in your vault that are closest to it, a note from another part of your vault that connects to it, and similar articles, each with the reason it was chosen.
+- **Ordered by your interests, or by arrival.** Choose newest first, or let Feedian put first the articles closest to your interest tags, your recent notes and what you have read. It learns from what you open, read to the end, save and close at once. Everything it learns stays on your device.
+- **A catalog in 13 languages.** Type interest tags in any language (`machine learning`, `機械学習`, `Spiele` …) and Feedian subscribes to matching feeds from a checked catalog, in the languages you read and in the proportions you choose: for example 60% Japanese and 40% English. Choose your country and any others you follow, since interests differ by country even in one language: politics, sports and business from the US, the UK and India are not the same.
+- **Translation.** The language of each article is detected from its text. Titles and summaries in other languages can be translated when they arrive, and the full text when you open an article, into Obsidian's language by default; change it from the language menu in the popup. Use DeepL or Google Cloud Translation with your own API key, or Claude Code on your computer.
+
+## Getting started
+
+1. Install Feedian and enable it.
+2. Open the reader from the RSS icon in the ribbon, or with the command **Feedian: Open reader**.
+3. In the settings, enter a few interest tags, the languages you read, and your country and the others you follow. Feedian subscribes to matching feeds from the catalog. To add a feed of your own, use the **+** button in the reader and paste the address of a site, a feed or a YouTube channel.
+
+## Translation
+
+| Service | What you need | Notes |
+|---|---|---|
+| DeepL | An API key (the free plan works) | Article text is sent to DeepL |
+| Google Cloud Translation | An API key | Article text is sent to Google |
+| Claude Code (desktop only) | [Claude Code](https://claude.com/claude-code) installed and signed in | Uses your Claude plan. Choose the model (Haiku by default) and how much it thinks (medium by default). Claude Code runs with no tools, MCP servers or saved sessions, so text in an article can only be translated, not followed |
+
+Translations are saved in the article note and reused.
+
+## How articles are ordered
+
+The order "for you" combines findings from three fields:
+
+- **Cognitive psychology.** How strongly a note or an article counts follows ACT-R's base-level activation: the more often and the more recently you used it, the stronger it is, fading as a power of time. Interest spreads from there to related terms and concepts (spreading activation), and articles you scrolled past several times without opening fade (habituation).
+- **Network theory.** Articles, notes, terms and concepts form one network. Interest spreads over it by personalized PageRank, through rare terms more than common ones, and is divided by what an unbiased walk would give, so well-connected articles are not favoured for that alone.
+- **Information science.** Reading time is judged against the length of the article; opens lower in a column count more, to offset position bias; each feed's chance of being opened is estimated from the articles you actually saw, with extra room for feeds you have seen little of; similar articles are kept apart (maximal marginal relevance), and every sixth place goes to a fresh article outside your current interests, so the order does not close in on itself.
+
+The order is recomputed only when new articles arrive or you change the settings, so cards do not move while you read.
+
+## The catalog
+
+The catalog (`catalog/feeds.json`) lists feeds that were checked to work, with their language and topics. Every week a script checks each feed again; feeds that stop updating or stop responding are marked as stopped. Every month Claude looks for languages and topics with few feeds and adds good ones, following [`scripts/catalog/REVIEW.md`](scripts/catalog/REVIEW.md). Sites that refuse automated requests are left out.
+
+## Privacy
+
+- Feedian fetches feeds and article pages directly from your device.
+- Article text leaves your device only for the translation service you choose.
+- What Feedian learns about your interests is stored in the plugin's data on your device.
+
+## License
+
+[MIT](LICENSE)

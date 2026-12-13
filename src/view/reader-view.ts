@@ -357,11 +357,12 @@ export class ReaderView extends ItemView {
         const s = thumb.createDiv({ cls: "feedian-badge feedian-badge-saved", attr: { "aria-label": t("card.saved") } });
         setIcon(s, "bookmark");
       }
-      const summary = a.summaryTr || a.summary;
+      const summary = this.plugin.displaySummary(a);
       if (summary) thumb.createDiv({ cls: "feedian-overlay", text: summary });
       const text = card.createDiv("feedian-card-text");
-      const title = text.createDiv({ cls: "feedian-card-title", text: a.titleTr || a.title });
-      if (a.titleTr) title.setAttr("title", a.title);
+      const shownTitle = this.plugin.displayTitle(a);
+      const title = text.createDiv({ cls: "feedian-card-title", text: shownTitle });
+      if (shownTitle !== a.title) title.setAttr("title", a.title);
       const meta = text.createDiv("feedian-card-meta");
       meta.createSpan({ text: a.feedTitle });
       meta.createSpan({ text: "·" });

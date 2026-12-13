@@ -1,7 +1,15 @@
 // 翻訳：DeepL か Google Cloud Translation の公式 API を、利用者自身のキーで使う。
+// または、利用者の端末の Claude Code（AI）を使う（ai.ts）。
 
 import { requestUrl } from "obsidian";
 import type { FeedianSettings } from "./types";
+import { claudeTranslate } from "./ai";
+
+/** 翻訳を使える設定になっているか（DeepL・Google はキーが要る。Claude Code は要らない） */
+export function translationReady(s: FeedianSettings["translation"]): boolean {
+  if (s.provider === "claude") return true;
+  return s.provider !== "none" && !!s.apiKey;
+}
 
 const DEEPL_TARGET: Record<string, string> = { en: "EN-US", "pt-BR": "PT-BR", "zh-Hans": "ZH-HANS", "zh-Hant": "ZH-HANT" };
 const GOOGLE_TARGET: Record<string, string> = { "zh-Hans": "zh-CN", "zh-Hant": "zh-TW", "pt-BR": "pt" };
@@ -18,7 +26,8 @@ export function sameLanguage(a: string, b: string): boolean {
 }
 
 export async function translateTexts(texts: string[], target: string, settings: FeedianSettings["translation"]): Promise<string[]> {
-  if (settings.provider === "none" || !settings.apiKey) throw new Error("no-key");
+  if (!translationReady(settings)) throw new Error("no-key");
+  if (settings.provider === "claude") return claudeTranslate(texts, target, { path: settings.claudePath, model: settings.claudeModel, effort: settings.claudeEffort });
   const out: string[] = [];
   for (let i = 0; i < texts.length; i += 40) {
     const chunk = texts.slice(i, i + 40);

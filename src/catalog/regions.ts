@@ -1,0 +1,71 @@
+// 地域：同じ言語でも、国によって関心は違う（英語なら米国・英国・インド、スペイン語ならスペイン・メキシコ・アルゼンチン）。
+// 政治・社会、スポーツ、経済、教育、暮らし、旅行・地域、エンタメは特に国ごとの差が大きい。
+// 利用者は自分の国や関心のある国・地域を（複数）選び、カタログの各フィードには主な読者の国（region）を付ける。
+// 国際的に読まれる媒体（テクノロジー・科学など）は region を空にする。
+
+/** 選べる国・地域（ISO 3166-1 の国コード）。13言語の主な読者の国 */
+export const REGIONS = [
+  "US", "GB", "IN", "CA", "AU", "IE", "NZ", "SG", "ZA", "NG", "PH",
+  "JP", "KR", "CN", "TW", "HK",
+  "ES", "MX", "AR", "CO", "CL", "PE", "BR", "PT",
+  "FR", "BE", "CH", "DE", "AT", "IT",
+  "SA", "EG", "AE", "MA", "QA", "JO", "ID",
+];
+
+/** 国によって関心が大きく違う分野 */
+export const REGIONAL_FIELDS = new Set(["politics-society", "sports", "business", "finance", "education", "lifestyle", "travel-regional", "entertainment"]);
+
+/** 端末の言語設定とタイムゾーンから、利用者の国を推定する（初期値。わからなければ空） */
+export function guessRegions(locales: readonly string[] = navigatorLocales(), timeZone = currentTimeZone()): string[] {
+  for (const loc of locales) {
+    const r = loc.split(/[-_]/).slice(1).find((x) => /^[A-Za-z]{2}$/.test(x))?.toUpperCase();
+    if (r && REGIONS.includes(r)) return [r];
+  }
+  const tz = TZ_REGION[timeZone];
+  return tz ? [tz] : [];
+}
+
+/** 国の名前（表示の言語で） */
+export function regionName(code: string, uiLang: string): string {
+  try {
+    return new Intl.DisplayNames([uiLang], { type: "region" }).of(code) ?? code;
+  } catch {
+    return code;
+  }
+}
+
+/**
+ * カタログの候補の重み。利用者が選んだ国・地域のフィードは上げ、それ以外の国のフィードは下げる。
+ * 国ごとの差が大きい分野のフィードほど、選んでいない国のものを強く下げる（例：英国の政治ニュースは、米国だけを選んだ利用者にはまず要らない）。
+ * 国・地域を選んでいないとき・国際的なフィード（region が空）は 1。
+ */
+export function regionFactor(feedRegion: string | undefined, userRegions: readonly string[], regional: boolean): number {
+  if (!feedRegion || userRegions.length === 0) return 1;
+  if (userRegions.includes(feedRegion)) return regional ? 1.6 : 1.2;
+  return regional ? 0.15 : 0.7;
+}
+
+function navigatorLocales(): readonly string[] {
+  return typeof navigator !== "undefined" ? (navigator.languages ?? [navigator.language]) : [];
+}
+function currentTimeZone(): string {
+  try {
+    return Intl.DateTimeFormat().resolvedOptions().timeZone;
+  } catch {
+    return "";
+  }
+}
+
+/** 主なタイムゾーン → 国（端末の言語設定に国が入っていないときの手がかり） */
+const TZ_REGION: Record<string, string> = {
+  "America/New_York": "US", "America/Chicago": "US", "America/Denver": "US", "America/Los_Angeles": "US", "America/Phoenix": "US", "America/Anchorage": "US", "Pacific/Honolulu": "US",
+  "Europe/London": "GB", "Europe/Dublin": "IE", "Asia/Kolkata": "IN", "Asia/Calcutta": "IN",
+  "America/Toronto": "CA", "America/Vancouver": "CA", "America/Edmonton": "CA", "America/Winnipeg": "CA", "America/Halifax": "CA", "America/Montreal": "CA",
+  "Australia/Sydney": "AU", "Australia/Melbourne": "AU", "Australia/Brisbane": "AU", "Australia/Perth": "AU", "Australia/Adelaide": "AU",
+  "Pacific/Auckland": "NZ", "Asia/Singapore": "SG", "Africa/Johannesburg": "ZA", "Africa/Lagos": "NG", "Asia/Manila": "PH",
+  "Europe/Madrid": "ES", "America/Mexico_City": "MX", "America/Argentina/Buenos_Aires": "AR", "America/Buenos_Aires": "AR", "America/Bogota": "CO", "America/Santiago": "CL", "America/Lima": "PE",
+  "America/Sao_Paulo": "BR", "Europe/Lisbon": "PT", "Europe/Paris": "FR", "Europe/Brussels": "BE", "Europe/Zurich": "CH",
+  "Europe/Berlin": "DE", "Europe/Vienna": "AT", "Europe/Rome": "IT",
+  "Asia/Shanghai": "CN", "Asia/Taipei": "TW", "Asia/Hong_Kong": "HK",
+  "Asia/Riyadh": "SA", "Africa/Cairo": "EG", "Asia/Dubai": "AE", "Africa/Casablanca": "MA", "Asia/Qatar": "QA", "Asia/Amman": "JO",
+};

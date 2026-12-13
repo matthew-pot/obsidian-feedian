@@ -12,7 +12,8 @@ import { RankService } from "./rank/service";
 import { ReaderView, VIEW_TYPE } from "./view/reader-view";
 import { AddFeedModal, SuggestModal } from "./view/modals";
 import { extractFullText } from "./fulltext";
-import { sameLanguage, translateMarkdown, translateTexts } from "./translate";
+import { sameLanguage, translateMarkdown, translateTexts, translationReady } from "./translate";
+import { detectLanguage } from "./langdetect";
 
 const CATALOG_URL = "https://raw.githubusercontent.com/matthew-pot/obsidian-feedian/main/catalog/feeds.json";
 const FIRST_FETCH_LIMIT = 20;
@@ -214,6 +215,7 @@ export default class FeedianPlugin extends Plugin {
     const s = this.settings;
     const list = suggestFeeds(this.catalog(), s.interestTags, {
       languages: s.languages,
+      regions: s.regions,
       limit: Math.max(6, s.interestTags.length * s.feedsPerTag * 2),
       exclude: new Set([...this.subscribedUrls(), ...s.dismissedFeeds]),
     });
@@ -341,7 +343,7 @@ export default class FeedianPlugin extends Plugin {
       const have = s.subscriptions.filter((x) => x.fromTag === tag).length;
       const need = s.feedsPerTag - have;
       if (need <= 0) continue;
-      const list = suggestFeeds(this.catalog(), [tag], { languages: s.languages, limit: need, exclude });
+      const list = suggestFeeds(this.catalog(), [tag], { languages: s.languages, regions: s.regions, limit: need, exclude });
       for (const p of list) {
         exclude.add(p.feed.url);
         picks.push(p);
@@ -418,8 +420,34 @@ export default class FeedianPlugin extends Plugin {
     this.data.seen = Object.fromEntries(entries.slice(0, SEEN_LIMIT));
   }
 
-  private translateTarget(): string {
+  /** 訳す先の言語：設定で選んだ言語、選んでいなければ Obsidian の表示言語 */
+  translateTarget(): string {
     return this.settings.translation.target || this.uiContentLang;
+  }
+
+  /** 訳す先の言語を変える（"" で Obsidian の表示言語に戻す） */
+  async setTranslateTarget(lang: string): Promise<void> {
+    this.settings.translation.target = lang === this.uiContentLang ? "" : lang;
+    await this.saveAll();
+    this.rerender();
+  }
+
+  /** 記事の言語：本文から推定し、わからなければフィードの言語 */
+  articleLang(meta: ArticleMeta, body = ""): string {
+    return detectLanguage(`${meta.title}\n${meta.summary}\n${body.slice(0, 2000)}`) || meta.lang;
+  }
+
+  /** 保存してある訳文が、今の訳す先の言語のものか（言語を記録していない古い訳文は、そのまま使う） */
+  translationCurrent(meta: ArticleMeta): boolean {
+    return !meta.trLang || sameLanguage(meta.trLang, this.translateTarget());
+  }
+
+  /** カードやポップアップに出すタイトル（訳す先の言語の訳があればそれ） */
+  displayTitle(meta: ArticleMeta): string {
+    return meta.titleTr && this.translationCurrent(meta) ? meta.titleTr : meta.title;
+  }
+  displaySummary(meta: ArticleMeta): string {
+    return meta.summaryTr && this.translationCurrent(meta) ? meta.summaryTr : meta.summary;
   }
 
   /** 新しい記事をノートにする。初めて取得するフィードは最新の数件だけ。 */
@@ -433,13 +461,17 @@ export default class FeedianPlugin extends Plugin {
     }
     if (!items.length) return 0;
 
-    // 他の言語の記事は、タイトルと要約を自動で訳す
+    // 記事ごとに言語を推定し（フィードの言語は当てにしない）、他の言語の記事はタイトルと要約を自動で訳す
     const tr = this.settings.translation;
     const target = this.translateTarget();
-    let translated: string[] | null = null;
-    if (tr.autoTitles && tr.provider !== "none" && tr.apiKey && sub.lang && !sameLanguage(sub.lang, target)) {
+    const langs = items.map((it) => detectLanguage(`${it.title}\n${it.summary}`) || sub.lang || "");
+    const need = items.map((_, i) => !!langs[i] && !sameLanguage(langs[i] ?? "", target));
+    const translated = new Map<number, [string, string]>();
+    if (tr.autoTitles && translationReady(tr) && need.some(Boolean)) {
+      const idx = items.flatMap((_, i) => (need[i] ? [i] : []));
       try {
-        translated = await translateTexts(items.flatMap((it) => [it.title || " ", it.summary || " "]), target, tr);
+        const out = await translateTexts(idx.flatMap((i) => [items[i]!.title || " ", items[i]!.summary || " "]), target, tr);
+        idx.forEach((i, k) => translated.set(i, [out[k * 2]?.trim() ?? "", out[k * 2 + 1]?.trim() ?? ""]));
       } catch (e) {
         console.warn("Feedian: translate titles", e);
       }
@@ -447,7 +479,8 @@ export default class FeedianPlugin extends Plugin {
     let n = 0;
     for (const [i, it] of items.entries()) {
       try {
-        await this.store.create(sub, it, translated ? { titleTr: translated[i * 2]?.trim(), summaryTr: translated[i * 2 + 1]?.trim() } : {});
+        const tt = translated.get(i);
+        await this.store.create(sub, it, { lang: langs[i], ...(tt ? { titleTr: tt[0], summaryTr: tt[1], trLang: target } : {}) });
         this.data.seen[`${sub.id}|${it.guid}`] = Date.now();
         n++;
       } catch (e) {
@@ -479,12 +512,22 @@ export default class FeedianPlugin extends Plugin {
     }
   }
 
+  /** 記事を開いたとき、本文を自動で翻訳するか（他の言語の記事で、設定がオンのとき） */
+  shouldAutoTranslate(path: string): boolean {
+    const tr = this.settings.translation;
+    const meta = this.store.get(path);
+    if (!meta || !tr.autoFullText || !translationReady(tr)) return false;
+    const lang = this.articleLang(meta);
+    return !!lang && !sameLanguage(lang, this.translateTarget());
+  }
+
   async ensureTranslation(path: string): Promise<boolean> {
     const { t } = this.i18n;
     const tr = this.settings.translation;
     const { body, translation } = await this.store.readBody(path);
-    if (translation) return true;
-    if (tr.provider === "none" || !tr.apiKey) {
+    const before = this.store.get(path);
+    if (translation && before && this.translationCurrent(before)) return true;
+    if (!translationReady(tr)) {
       new Notice(t("notice.translateNoKey"));
       return false;
     }
@@ -493,9 +536,11 @@ export default class FeedianPlugin extends Plugin {
       const out = await translateMarkdown(body, target, tr);
       await this.store.writeTranslation(path, out);
       const meta = this.store.get(path);
-      if (meta && !meta.titleTr) {
-        const [title] = await translateTexts([meta.title], target, tr);
-        if (title) await this.store.setFields(path, { title_tr: title });
+      if (meta && (!meta.titleTr || !this.translationCurrent(meta))) {
+        const [title, summary] = await translateTexts([meta.title, meta.summary || " "], target, tr);
+        await this.store.setFields(path, { title_tr: title?.trim() ?? "", summary_tr: summary?.trim() ?? "", tr_lang: target });
+      } else {
+        await this.store.setFields(path, { tr_lang: target });
       }
       return true;
     } catch (e) {

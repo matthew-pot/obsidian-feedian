@@ -4,3 +4,4 @@ main.js
 dist/
 .DS_Store
 catalog/.last-check.json
+catalog/.cand-check.json

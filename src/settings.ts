@@ -2,6 +2,8 @@ import { App, PluginSettingTab, Setting, debounce, type SettingDefinitionItem } 
 import type FeedianPlugin from "./main";
 import type { FeedianSettings } from "./types";
 import { CONTENT_LANGS } from "./catalog/vocab";
+import { aiAvailable, findClaude } from "./ai";
+import { REGIONS, guessRegions, regionName } from "./catalog/regions";
 
 export const LANG_NAMES: Record<string, string> = {
   en: "English",
@@ -33,9 +35,10 @@ export function defaultSettings(contentLang: string): FeedianSettings {
     autoRegister: true,
     feedsPerTag: 3,
     languages: [{ lang: contentLang, weight: 100 }],
+    regions: guessRegions(),
     dismissedFeeds: [],
     catalogAutoUpdate: false,
-    translation: { provider: "none", apiKey: "", target: "", autoTitles: true },
+    translation: { provider: "none", apiKey: "", target: "", autoTitles: true, autoFullText: false, claudePath: "", claudeModel: "haiku", claudeEffort: "medium" },
   };
 }
 
@@ -236,6 +239,49 @@ export class FeedianSettingTab extends PluginSettingTab {
             )
             .addButton((b) => b.setButtonText(t("settings.showSuggestions")).onClick(() => this.plugin.openSuggestions())),
       },
+      { name: t("settings.regions"), desc: t("settings.regionsDesc"), build: () => undefined },
+      ...s.regions.map(
+        (code, i): Row => ({
+          name: regionName(code, this.plugin.i18n.lang),
+          build: (st) =>
+            st
+              .addDropdown((d) => {
+                for (const r of regionOptions(this.plugin.i18n.lang)) d.addOption(r.code, r.name);
+                d.setValue(code).onChange((v) => {
+                  s.regions[i] = v;
+                  s.regions = [...new Set(s.regions)];
+                  save();
+                  tagsChanged();
+                  this.redraw();
+                });
+              })
+              .addExtraButton((b) =>
+                b
+                  .setIcon("trash")
+                  .setTooltip(t("settings.remove"))
+                  .onClick(() => {
+                    s.regions.splice(i, 1);
+                    save();
+                    tagsChanged();
+                    this.redraw();
+                  }),
+              ),
+        }),
+      ),
+      {
+        name: s.regions.length ? "" : t("settings.regionsNone"),
+        build: (st) =>
+          st.addButton((b) =>
+            b.setButtonText(t("settings.addRegion")).onClick(() => {
+              const next = guessRegions().find((r) => !s.regions.includes(r)) ?? REGIONS.find((r) => !s.regions.includes(r));
+              if (!next) return;
+              s.regions.push(next);
+              save();
+              tagsChanged();
+              this.redraw();
+            }),
+          ),
+      },
       {
         name: t("settings.catalogUpdate"),
         desc: t("settings.catalogUpdateDesc"),
@@ -255,24 +301,79 @@ export class FeedianSettingTab extends PluginSettingTab {
                 .addOption("none", t("settings.providerNone"))
                 .addOption("deepl", "DeepL")
                 .addOption("google", "Google Cloud Translation")
+                .then((dd) => {
+                  if (aiAvailable()) dd.addOption("claude", t("settings.providerClaude"));
+                })
                 .setValue(s.translation.provider)
-                .onChange((v) => ((s.translation.provider = v as FeedianSettings["translation"]["provider"]), save())),
+                .onChange((v) => {
+                  s.translation.provider = v as FeedianSettings["translation"]["provider"];
+                  save();
+                  this.redraw();
+                }),
             ),
         },
-        {
-          name: t("settings.apiKey"),
-          build: (st) =>
-            st.addText((tx) => {
-              tx.inputEl.type = "password";
-              tx.setValue(s.translation.apiKey).onChange((v) => ((s.translation.apiKey = v.trim()), save()));
-            }),
-        },
+        ...(s.translation.provider === "deepl" || s.translation.provider === "google"
+          ? [
+              {
+                name: t("settings.apiKey"),
+                build: (st: Setting) =>
+                  st.addText((tx) => {
+                    tx.inputEl.type = "password";
+                    tx.setValue(s.translation.apiKey).onChange((v) => ((s.translation.apiKey = v.trim()), save()));
+                  }),
+              },
+            ]
+          : []),
+        ...(s.translation.provider === "claude"
+          ? [
+              {
+                name: t("settings.claudePath"),
+                desc: findClaude(s.translation.claudePath) ? t("settings.claudeFound", { path: findClaude(s.translation.claudePath)! }) : t("settings.claudeMissing"),
+                build: (st: Setting) =>
+                  st.addText((tx) =>
+                    tx
+                      .setPlaceholder(t("settings.claudePathAuto"))
+                      .setValue(s.translation.claudePath)
+                      .onChange((v) => ((s.translation.claudePath = v.trim()), save())),
+                  ),
+              },
+              {
+                name: t("settings.claudeModel"),
+                desc: t("settings.claudeModelDesc"),
+                build: (st: Setting) =>
+                  st.addDropdown((d) =>
+                    d
+                      .addOption("haiku", "Haiku")
+                      .addOption("sonnet", "Sonnet")
+                      .addOption("opus", "Opus")
+                      .addOption("", t("settings.claudeModelDefault"))
+                      .setValue(s.translation.claudeModel)
+                      .onChange((v) => ((s.translation.claudeModel = v), save())),
+                  ),
+              },
+              {
+                name: t("settings.claudeEffort"),
+                desc: t("settings.claudeEffortDesc"),
+                build: (st: Setting) =>
+                  st.addDropdown((d) =>
+                    d
+                      .addOption("low", t("settings.effortLow"))
+                      .addOption("medium", t("settings.effortMedium"))
+                      .addOption("high", t("settings.effortHigh"))
+                      .addOption("xhigh", t("settings.effortXhigh"))
+                      .addOption("max", t("settings.effortMax"))
+                      .setValue(s.translation.claudeEffort)
+                      .onChange((v) => ((s.translation.claudeEffort = v as FeedianSettings["translation"]["claudeEffort"]), save())),
+                  ),
+              },
+            ]
+          : []),
         {
           name: t("settings.target"),
           desc: t("settings.targetDesc"),
           build: (st) =>
             st.addDropdown((d) => {
-              d.addOption("", "—");
+              d.addOption("", t("settings.targetAuto", { lang: LANG_NAMES[this.plugin.uiContentLang] ?? this.plugin.uiContentLang }));
               for (const l of CONTENT_LANGS) d.addOption(l, LANG_NAMES[l] ?? l);
               d.setValue(s.translation.target).onChange((v) => ((s.translation.target = v), save()));
             }),
@@ -281,6 +382,11 @@ export class FeedianSettingTab extends PluginSettingTab {
           name: t("settings.autoTitles"),
           desc: t("settings.autoTitlesDesc"),
           build: (st) => st.addToggle((tg) => tg.setValue(s.translation.autoTitles).onChange((v) => ((s.translation.autoTitles = v), save()))),
+        },
+        {
+          name: t("settings.autoFullText"),
+          desc: t("settings.autoFullTextDesc"),
+          build: (st) => st.addToggle((tg) => tg.setValue(s.translation.autoFullText).onChange((v) => ((s.translation.autoFullText = v), save()))),
         },
       ],
     };
@@ -307,4 +413,9 @@ export class FeedianSettingTab extends PluginSettingTab {
 
     return [reading, { heading: t("settings.catalog"), rows: catalogRows }, translation, subs];
   }
+}
+
+/** 国・地域の選択肢（表示の言語での名前の順） */
+function regionOptions(uiLang: string): { code: string; name: string }[] {
+  return REGIONS.map((code) => ({ code, name: regionName(code, uiLang) })).sort((a, b) => a.name.localeCompare(b.name, uiLang));
 }

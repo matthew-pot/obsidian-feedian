@@ -2,6 +2,8 @@
 // 最上位は18分野で、13言語の表記を持つ。下位の話題は当面、英語と日本語の表記と別名だけを持ち、
 // 他の言語では英語の表記を使う。
 
+import { SUB_LABELS } from "./sub-labels";
+
 export const CONTENT_LANGS = ["en", "ja", "ko", "zh-Hans", "zh-Hant", "es", "pt-BR", "ar", "hi", "id", "fr", "de", "it"] as const;
 export type ContentLang = (typeof CONTENT_LANGS)[number];
 
@@ -108,7 +110,18 @@ const SUBS: Sub[] = [
 
 export const VOCAB: Concept[] = [
   ...FIELDS,
-  ...SUBS.map(([id, broader, en, ja, alt, related]) => ({ id, broader, related, labels: { en, ja }, alt })),
+  ...SUBS.map(([id, broader, en, ja, alt, related]) => {
+    // 英語と日本語以外の表記と別名は sub-labels.ts にある
+    const more = SUB_LABELS[id] ?? {};
+    const labels: Concept["labels"] = { en, ja };
+    const extra: string[] = [];
+    for (const [lang, v] of Object.entries(more)) {
+      if (!v) continue;
+      labels[lang as ContentLang] = v.label;
+      extra.push(...(v.alt ?? []));
+    }
+    return { id, broader, related, labels, alt: [...(alt ?? []), ...extra] };
+  }),
 ];
 
 export const CONCEPTS = new Map(VOCAB.map((c) => [c.id, c]));

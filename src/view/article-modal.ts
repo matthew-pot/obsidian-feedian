@@ -6,7 +6,8 @@ import type FeedianPlugin from "../main";
 import type { ReaderView } from "./reader-view";
 import { timeAgo } from "./reader-view";
 import type { RelatedHit, Why } from "../related/engine";
-import { conceptLabel } from "../catalog/vocab";
+import { conceptLabel, CONTENT_LANGS } from "../catalog/vocab";
+import { LANG_NAMES } from "../settings";
 
 export class ArticleModal extends Modal {
   onClosed: (() => void) | null = null;
@@ -78,8 +79,9 @@ export class ArticleModal extends Modal {
       const img = hero.createEl("img", { attr: { src: meta.thumbnail, alt: "", referrerpolicy: "no-referrer" } });
       img.onerror = () => hero.remove();
     }
-    scroller.createEl("h1", { cls: "feedian-article-title", text: meta.titleTr || meta.title });
-    if (meta.titleTr) scroller.createDiv({ cls: "feedian-article-subtitle", text: meta.title });
+    const shown = this.plugin.displayTitle(meta);
+    scroller.createEl("h1", { cls: "feedian-article-title", text: shown });
+    if (shown !== meta.title) scroller.createDiv({ cls: "feedian-article-subtitle", text: meta.title });
     const notice = scroller.createDiv("feedian-article-notice");
     const bodyEl = scroller.createDiv("feedian-article-body markdown-rendered");
     const footer = scroller.createDiv("feedian-article-footer");
@@ -89,9 +91,9 @@ export class ArticleModal extends Modal {
 
     await this.renderBody(bodyEl, path);
     scroller.focus({ preventScroll: true });
-    if (this.translateOnOpen) {
+    if (this.translateOnOpen || this.plugin.shouldAutoTranslate(path)) {
       this.translateOnOpen = false;
-      await this.toggleTranslation();
+      await this.toggleTranslation(false);
     }
 
     // 要約しかない記事は、ページから全文を取得する
@@ -126,6 +128,11 @@ export class ArticleModal extends Modal {
       return b;
     };
     btn("languages", this.showTranslation ? t("popup.showOriginal") : t("popup.translate"), () => void this.toggleTranslation());
+    // 訳す先の言語（ここで変えると設定も変わる。初期値は Obsidian の表示言語）
+    const sel = actions.createEl("select", { cls: "dropdown feedian-target", attr: { "aria-label": t("popup.translateTo") } });
+    for (const l of CONTENT_LANGS) sel.createEl("option", { value: l, text: `→ ${LANG_NAMES[l] ?? l}` });
+    sel.value = this.plugin.translateTarget();
+    sel.onchange = () => void this.changeTarget(sel.value);
     btn("bookmark", meta.saved ? t("popup.saved") : t("popup.save"), () => void this.plugin.toggleSaved(meta).then(() => this.renderTop()), meta.saved);
     btn("external-link", t("popup.original"), () => this.plugin.openOriginal(meta));
     const close = actions.createEl("button", { cls: "clickable-icon feedian-close", attr: { "aria-label": t("popup.close") } });
@@ -148,13 +155,26 @@ export class ArticleModal extends Modal {
     info?.createSpan({ cls: "feedian-minutes", text: this.plugin.i18n.t("popup.minutes", { n: minutes }) });
   }
 
-  private async toggleTranslation(): Promise<void> {
+  /** 訳す先の言語を変える。訳文を表示中なら、その言語で訳し直す */
+  private async changeTarget(lang: string): Promise<void> {
+    await this.plugin.setTranslateTarget(lang);
+    const body = this.contentEl.querySelector<HTMLElement>(".feedian-article-body");
+    if (this.showTranslation && body) {
+      this.showTranslation = false;
+      await this.toggleTranslation(false);
+    } else {
+      this.renderTop();
+    }
+  }
+
+  /** 訳文と原文を切り替える。byUser は利用者が自分で翻訳を求めたか（関心の記録に使う） */
+  private async toggleTranslation(byUser = true): Promise<void> {
     const body = this.contentEl.querySelector<HTMLElement>(".feedian-article-body");
     if (!body) return;
     if (this.showTranslation) {
       this.showTranslation = false;
     } else {
-      this.plugin.rank.log(this.path, "translate");
+      if (byUser) this.plugin.rank.log(this.path, "translate");
       const ok = await this.plugin.ensureTranslation(this.path);
       if (!ok) return;
       this.showTranslation = true;
@@ -201,7 +221,7 @@ export class ArticleModal extends Modal {
     const b = parent.createEl("button", { cls: "feedian-related" + (bridge ? " is-bridge" : "") });
     const row = b.createDiv("feedian-related-title");
     setIcon(row.createSpan(), hit.kind === "article" ? "newspaper" : "file-text");
-    row.createSpan({ text: meta?.titleTr || file.basename });
+    row.createSpan({ text: meta ? this.plugin.displayTitle(meta) : file.basename });
     b.createDiv({ cls: "feedian-related-path", text: meta ? meta.feedTitle : (file.parent?.path ?? "") });
     b.createDiv({ cls: "feedian-related-why", text: this.formatWhy(hit.why) });
     b.onclick = () => {

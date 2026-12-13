@@ -21,7 +21,10 @@ export interface Subscription {
   lastError?: string;
 }
 
-export type TranslationProvider = "none" | "deepl" | "google";
+/** claude：利用者の端末の Claude Code（デスクトップ版だけ） */
+export type ClaudeEffort = "low" | "medium" | "high" | "xhigh" | "max";
+
+export type TranslationProvider = "none" | "deepl" | "google" | "claude";
 
 export interface FeedianSettings {
   folder: string;
@@ -42,6 +45,8 @@ export interface FeedianSettings {
   feedsPerTag: number;
   /** 購読する言語と比重 */
   languages: LanguageWeight[];
+  /** 自分の国や、関心のある国・地域（ISO 3166-1 の国コード）。国ごとに違う話題のフィードを選ぶのに使う */
+  regions: string[];
   /** 利用者が外した、カタログのフィードの URL（再び自動登録しない） */
   dismissedFeeds: string[];
   catalogAutoUpdate: boolean;
@@ -51,6 +56,14 @@ export interface FeedianSettings {
     /** 訳す先の言語（空なら Obsidian の表示言語） */
     target: string;
     autoTitles: boolean;
+    /** 記事を開いたとき、他の言語なら本文を自動で翻訳する */
+    autoFullText: boolean;
+    /** Claude Code の場所（空なら、よくある場所から探す） */
+    claudePath: string;
+    /** Claude Code で使うモデル（haiku・sonnet・opus。空なら Claude Code の既定） */
+    claudeModel: string;
+    /** Claude Code の思考量 */
+    claudeEffort: ClaudeEffort;
   };
 }
 
@@ -85,6 +98,8 @@ export interface ArticleMeta {
   summary: string;
   titleTr: string;
   summaryTr: string;
+  /** 訳文（title_tr・summary_tr・本文の訳）の言語。空なら古い記事（言語は記録していない） */
+  trLang: string;
   read: boolean;
   saved: boolean;
   fulltext: string;

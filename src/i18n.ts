@@ -1,4 +1,17 @@
-// 表示の文言（当面は英語と日本語。他の言語は英語を使う）。
+// 表示の文言。英語（en）が基準で、13言語に訳してある（日本語はこのファイル、他は locales/）。
+// 訳のない文言は英語を使う。
+
+import ko from "./locales/ko";
+import zhHans from "./locales/zh-Hans";
+import zhHant from "./locales/zh-Hant";
+import es from "./locales/es";
+import ptBR from "./locales/pt-BR";
+import ar from "./locales/ar";
+import hi from "./locales/hi";
+import id from "./locales/id";
+import fr from "./locales/fr";
+import de from "./locales/de";
+import it from "./locales/it";
 
 const en = {
   "view.title": "Feedian",
@@ -44,6 +57,12 @@ const en = {
   "popup.saved": "Saved",
   "popup.original": "Read the original",
   "popup.translate": "Translate",
+  "popup.translateTo": "Translate into",
+  "settings.targetAuto": "Obsidian's language ({lang})",
+  "settings.regions": "Countries and regions",
+  "settings.regionsDesc": "Your own country and any others you follow. Even in one language, interests differ by country: politics, sports, business and local news from the countries you choose come first, and those from other countries are left out. International sources, such as most technology and science sites, are not affected.",
+  "settings.regionsNone": "None chosen: feeds from every country are treated alike.",
+  "settings.addRegion": "Add a country or region",
   "popup.showOriginal": "Show original",
   "popup.loadingFull": "Loading the full article…",
   "popup.fullFailed": "Could not load the full article. Showing the text from the feed.",
@@ -58,7 +77,7 @@ const en = {
   "why.shared": "Shared: {items}",
   "why.path": "Via {items}",
   "why.mention": "Mentioned in the article",
-  "notice.translateNoKey": "Set a translation service and API key in the Feedian settings first.",
+  "notice.translateNoKey": "Choose a translation service in the Feedian settings first.",
   "notice.translateFailed": "Translation failed: {error}",
   "notice.refreshed": "Feedian: {count} new articles",
   "notice.autoRegistered": "Feedian: subscribed to {count} feeds from the catalog",
@@ -117,11 +136,28 @@ const en = {
   "settings.showSuggestions": "Show matching feeds",
   "settings.translation": "Translation",
   "settings.provider": "Translation service",
-  "settings.providerDesc": "Uses your own API key. Article text is sent to the service you choose.",
+  "settings.providerDesc": "DeepL and Google use your own API key; Claude Code uses your own Claude sign-in. Article text is sent to the service you choose.",
   "settings.providerNone": "None",
   "settings.apiKey": "API key",
+  "settings.providerClaude": "Claude Code (AI)",
+  "settings.claudePath": "Location of Claude Code",
+  "settings.claudePathAuto": "Find automatically",
+  "settings.claudeFound": "Found: {path}. Translation uses your Claude Code sign-in and plan. Claude Code runs with no tools, so text in an article cannot make it do anything other than translate.",
+  "settings.claudeMissing": "Claude Code was not found. Install it, or enter the full path to the claude command.",
+  "settings.claudeModel": "Model",
+  "settings.claudeModelDesc": "Haiku is fast and inexpensive, and is enough for most translations. Sonnet and Opus translate more carefully, but take longer and use more of your plan.",
+  "settings.claudeModelDefault": "Claude Code default",
+  "settings.claudeEffort": "Thinking",
+  "settings.claudeEffortDesc": "How much Claude thinks before translating. More thinking can help with difficult text, but takes longer.",
+  "settings.effortLow": "Low",
+  "settings.effortMedium": "Medium",
+  "settings.effortHigh": "High",
+  "settings.effortXhigh": "Very high",
+  "settings.effortMax": "Maximum",
+  "settings.autoFullText": "Translate the full text when opening an article",
+  "settings.autoFullTextDesc": "Articles in other languages open translated. Press T to switch to the original. Translations are saved in the article note and reused.",
   "settings.target": "Translate into",
-  "settings.targetDesc": "Empty: Obsidian's display language.",
+  "settings.targetDesc": "The language of the original is detected automatically. You can also change this from the language menu in the article popup.",
   "settings.autoTitles": "Translate titles and summaries automatically",
   "settings.autoTitlesDesc": "Titles and summaries of articles in other languages are translated when they are fetched.",
 } as const;
@@ -171,6 +207,12 @@ const ja: Partial<Record<MessageKey, string>> = {
   "popup.saved": "保存済み",
   "popup.original": "元の記事を読む",
   "popup.translate": "翻訳",
+  "popup.translateTo": "翻訳先の言語",
+  "settings.targetAuto": "Obsidian の表示言語（{lang}）",
+  "settings.regions": "国・地域",
+  "settings.regionsDesc": "自分の国と、関心のある国・地域。同じ言語でも、国によって関心は違います。選んだ国の政治・スポーツ・経済・地域のニュースなどを優先し、選んでいない国のものは外します。テクノロジーや科学の多くのように、国を問わず読まれる媒体には影響しません。",
+  "settings.regionsNone": "選んでいないときは、どの国のフィードも同じに扱います。",
+  "settings.addRegion": "国・地域を追加",
   "popup.showOriginal": "原文を表示",
   "popup.loadingFull": "記事の全文を読み込んでいます…",
   "popup.fullFailed": "全文を読み込めませんでした。フィードの本文を表示しています。",
@@ -185,7 +227,7 @@ const ja: Partial<Record<MessageKey, string>> = {
   "why.shared": "共通：{items}",
   "why.path": "つながり：{items}",
   "why.mention": "記事の中に名前が出てきます",
-  "notice.translateNoKey": "先に Feedian の設定で翻訳サービスと API キーを指定してください。",
+  "notice.translateNoKey": "先に Feedian の設定で翻訳サービスを選んでください。",
   "notice.translateFailed": "翻訳できませんでした：{error}",
   "notice.refreshed": "Feedian：新しい記事 {count} 件",
   "notice.autoRegistered": "Feedian：カタログから {count} 件のフィードを購読しました",
@@ -243,21 +285,54 @@ const ja: Partial<Record<MessageKey, string>> = {
   "settings.showSuggestions": "合うフィードを表示",
   "settings.translation": "翻訳",
   "settings.provider": "翻訳サービス",
-  "settings.providerDesc": "ご自身の API キーを使います。記事の本文は、選んだサービスに送られます。",
+  "settings.providerDesc": "DeepL と Google はご自身の API キーを、Claude Code はご自身の Claude のログインを使います。記事の本文は、選んだサービスに送られます。",
   "settings.providerNone": "使わない",
   "settings.apiKey": "API キー",
+  "settings.providerClaude": "Claude Code（AI）",
+  "settings.claudePath": "Claude Code の場所",
+  "settings.claudePathAuto": "自動で探す",
+  "settings.claudeFound": "見つかりました：{path}。翻訳には、ご自身の Claude Code のログインとプランを使います。Claude Code はツールを使えない状態で動かすので、記事の中の文章が翻訳以外のことをさせることはできません。",
+  "settings.claudeMissing": "Claude Code が見つかりません。インストールするか、claude コマンドの場所をフルパスで入力してください。",
+  "settings.claudeModel": "モデル",
+  "settings.claudeModelDesc": "Haiku は速く、使用量も少なく、ふだんの翻訳には十分です。Sonnet と Opus はより丁寧に訳しますが、時間がかかり、プランの使用量も増えます。",
+  "settings.claudeModelDefault": "Claude Code の既定",
+  "settings.claudeEffort": "思考量",
+  "settings.claudeEffortDesc": "訳す前に Claude がどれだけ考えるか。多いほど難しい文章に強くなりますが、時間がかかります。",
+  "settings.effortLow": "少",
+  "settings.effortMedium": "中",
+  "settings.effortHigh": "多",
+  "settings.effortXhigh": "とても多い",
+  "settings.effortMax": "最大",
+  "settings.autoFullText": "記事を開いたときに本文を翻訳する",
+  "settings.autoFullTextDesc": "他の言語の記事は、訳した状態で開きます。T キーで原文に切り替えられます。訳文は記事のノートに保存し、次からはそれを使います。",
   "settings.target": "訳す先の言語",
-  "settings.targetDesc": "空のときは Obsidian の表示言語。",
+  "settings.targetDesc": "原文の言語は自動で判定します。記事のポップアップの言語メニューからも変えられます。",
   "settings.autoTitles": "タイトルと要約を自動で翻訳する",
   "settings.autoTitlesDesc": "他の言語の記事は、取り込むときにタイトルと要約を翻訳します。",
 };
 
+const DICTS: Record<string, Partial<Record<MessageKey, string>>> = {
+  ja,
+  ko,
+  "zh-Hans": zhHans,
+  "zh-Hant": zhHant,
+  es,
+  "pt-BR": ptBR,
+  ar,
+  hi,
+  id,
+  fr,
+  de,
+  it,
+};
+
 export class I18n {
+  /** 表示の言語（13言語のどれか。Intl の日付の表記にも使う） */
   readonly lang: string;
   private dict: Partial<Record<MessageKey, string>>;
   constructor(language: string) {
-    this.lang = language.toLowerCase().startsWith("ja") ? "ja" : "en";
-    this.dict = this.lang === "ja" ? ja : {};
+    this.lang = contentLangFor(language);
+    this.dict = DICTS[this.lang] ?? {};
   }
   t = (key: MessageKey, vars: Record<string, string | number> = {}): string => {
     const s = this.dict[key] ?? en[key];

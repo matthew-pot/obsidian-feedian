@@ -96,6 +96,7 @@ export class ArticleStore extends Events {
       summary: str(fm.summary),
       titleTr: str(fm.title_tr),
       summaryTr: str(fm.summary_tr),
+      trLang: str(fm.tr_lang),
       read: fm.read === true,
       saved: fm.saved === true,
       fulltext: str(fm.fulltext),
@@ -108,7 +109,7 @@ export class ArticleStore extends Events {
     if (this.index.delete(path)) this.trigger("changed");
   }
 
-  async create(sub: Subscription, item: ParsedItem, extra: { titleTr?: string; summaryTr?: string }): Promise<TFile> {
+  async create(sub: Subscription, item: ParsedItem, extra: { titleTr?: string; summaryTr?: string; trLang?: string; lang?: string }): Promise<TFile> {
     const folder = normalizePath(`${this.folder()}/${safeName(sub.title || new URL(sub.url).hostname, 60)}`);
     if (!this.app.vault.getAbstractFileByPath(folder)) await this.app.vault.createFolder(folder).catch(() => undefined);
     const base = safeName(item.title || item.link || "Untitled");
@@ -121,7 +122,7 @@ export class ArticleStore extends Events {
       feed_id: sub.id,
       url: item.link,
       published: item.published ?? new Date().toISOString(),
-      lang: sub.lang ?? "",
+      lang: extra.lang || sub.lang || "",
       thumbnail: item.thumbnail ?? "",
       summary: item.summary,
       read: false,
@@ -132,6 +133,7 @@ export class ArticleStore extends Events {
     if (item.videoId) fm.video = item.videoId;
     if (extra.titleTr) fm.title_tr = extra.titleTr;
     if (extra.summaryTr) fm.summary_tr = extra.summaryTr;
+    if (extra.trLang && (extra.titleTr || extra.summaryTr)) fm.tr_lang = extra.trLang;
 
     let body = item.html ? htmlToMarkdown(cleanHtml(item.html, item.link || sub.url)).trim() : "";
     if (item.videoId) body = `![](https://www.youtube.com/watch?v=${item.videoId})\n\n${body}`;

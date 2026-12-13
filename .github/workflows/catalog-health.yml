@@ -1,0 +1,29 @@
+# 毎週：カタログの全フィードに接続し、止まったもの・つながらないものを反映する（AI は使わない）
+name: catalog-health
+
+on:
+  schedule:
+    - cron: "17 3 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Check every feed and rebuild the catalog
+        run: |
+          node scripts/catalog/verify.mjs catalog/feeds.json catalog/.last-check.json
+          node scripts/catalog/build.mjs catalog/.last-check.json
+      - name: Commit the catalog if it changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add catalog/feeds.json
+          git diff --cached --quiet || (git commit -m "Catalog health check" && git push)
