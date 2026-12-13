@@ -28,3 +28,15 @@ export function formatDate(ts: number, locale: string, style: DateStyle): string
   if (style === "dmy") return `${day}/${m}/${y}`;
   return d.toLocaleDateString(locale, { year: "numeric", month: "short", day: "numeric" });
 }
+
+/** 時刻は、どの言語でも 24 時間制の HH:MM（午前・午後や AM/PM を使わない） */
+export function formatTime(ts: number): string {
+  const d = new Date(ts);
+  const p = (n: number) => String(n).padStart(2, "0");
+  return `${p(d.getHours())}:${p(d.getMinutes())}`;
+}
+
+/** 日付と時刻（記事の正確な日時。例：2026-12-13 14:05、Dec 13, 2026 14:05） */
+export function formatDateTime(ts: number, locale: string, style: DateStyle): string {
+  return `${formatDate(ts, locale, style)} ${formatTime(ts)}`;
+}

@@ -666,3 +666,9 @@
   padding-block: 2px;
   max-width: 11em;
 }
+
+/* ポップアップの、記事の正確な日時（24 時間制） */
+.feedian-article-info .feedian-datetime {
+  color: var(--text-faint);
+  font-variant-numeric: tabular-nums;
+}

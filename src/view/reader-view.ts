@@ -3,7 +3,7 @@
 // S 保存、M 既読、T 翻訳、[ ] と Shift+←/→ でスライド、矢印で移動、Home/End。
 // 列の見出しの拡大ボタンで、その分野だけを画面いっぱいのグリッドで表示する（Esc か縮小ボタンで戻る）。
 
-import { timeAgo } from "./time";
+import { formatDateTime, timeAgo } from "./time";
 import { ItemView, WorkspaceLeaf, setIcon, debounce } from "obsidian";
 import type FeedianPlugin from "../main";
 import type { ArticleMeta } from "../types";
@@ -358,7 +358,8 @@ export class ReaderView extends ItemView {
       const meta = text.createDiv("feedian-card-meta");
       meta.createSpan({ text: a.feedTitle });
       meta.createSpan({ text: "·" });
-      meta.createSpan({ text: timeAgo(a.published, this.plugin.i18n.locale, this.plugin.i18n.dateStyle) });
+      const { locale, dateStyle } = this.plugin.i18n;
+      meta.createSpan({ text: timeAgo(a.published, locale, dateStyle), attr: { title: formatDateTime(a.published, locale, dateStyle) } });
       if (a.lang) meta.createSpan({ cls: "feedian-lang", text: a.lang.toUpperCase() });
       if (summary && this.plugin.settings.cardStyle === "compact") {
         card.addEventListener("mouseenter", () => this.showTip(card, summary));

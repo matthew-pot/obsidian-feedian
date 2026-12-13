@@ -4,7 +4,7 @@
 import { Component, MarkdownRenderer, Modal, setIcon } from "obsidian";
 import type FeedianPlugin from "../main";
 import type { ReaderView } from "./reader-view";
-import { timeAgo } from "./time";
+import { formatDateTime, timeAgo } from "./time";
 import type { RelatedHit, Why } from "../related/engine";
 import { conceptLabel, CONTENT_LANGS } from "../catalog/vocab";
 import { LANG_NAMES } from "../settings";
@@ -116,7 +116,10 @@ export class ArticleModal extends Modal {
     top.empty();
     const info = top.createDiv("feedian-article-info");
     info.createSpan({ cls: "feedian-article-feed", text: meta.feedTitle });
-    info.createSpan({ text: timeAgo(meta.published, this.plugin.i18n.locale, this.plugin.i18n.dateStyle) });
+    const { locale, dateStyle } = this.plugin.i18n;
+    info.createSpan({ text: timeAgo(meta.published, locale, dateStyle), attr: { title: formatDateTime(meta.published, locale, dateStyle) } });
+    // 正確な日時（24 時間制）
+    info.createSpan({ cls: "feedian-datetime", text: formatDateTime(meta.published, locale, dateStyle) });
     if (meta.lang) info.createSpan({ cls: "feedian-lang", text: meta.lang.toUpperCase() });
     const actions = top.createDiv("feedian-article-actions");
     const btn = (icon: string, label: string, onClick: () => void, active = false) => {

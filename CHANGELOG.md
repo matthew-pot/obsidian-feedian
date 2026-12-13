@@ -12,6 +12,7 @@
 - **A much larger catalog.** 507 feeds (up from 63) across 13 languages and 18 fields, with the main countries of each language: the US, the UK, India, Canada and Australia for English; Spain, Mexico and Argentina for Spanish; and so on.
 - New topics: cars, fashion and beauty, fitness, literature, religion, schools, universities, jobs, cricket and basketball.
 - Dates follow your language setting: ISO (2026-12-13) for Japanese, Chinese and Mongolian, 2026. 12. 13. for Korean, Feb 3, 2026 for English and 3 Feb 2026 for English (GB), and DD/MM/YYYY when the interface falls back to English.
+- Times are 24-hour in every language (14:05, never 2:05 PM). The article popup shows the exact date and time, and hovering a card's age shows it too.
 - Dates written with month names in other languages (such as "13 Des 2026") are now read.
 - New feeds leave the "trial" state after four weeks without problems.
 

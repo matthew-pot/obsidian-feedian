@@ -107,7 +107,7 @@ describe("feed dates in other languages", () => {
 });
 
 import { I18n, dateLocale } from "../src/i18n";
-import { timeAgo } from "../src/view/time";
+import { formatDateTime, formatTime, timeAgo } from "../src/view/time";
 describe("date notation follows Obsidian's language", () => {
   const old = Date.UTC(2026, 1, 3, 12);
   it("tells English from English (GB)", () => {
@@ -137,5 +137,23 @@ describe("date notation follows Obsidian's language", () => {
     }
     expect(new I18n("en").dateStyle).toBe("locale");
     expect(new I18n("en-GB").dateStyle).toBe("locale");
+  });
+});
+
+describe("times are 24-hour everywhere", () => {
+  const evening = new Date(2026, 11, 13, 21, 5).getTime();
+  const morning = new Date(2026, 11, 13, 9, 5).getTime();
+  it.each(["en", "en-GB", "ja", "ko", "zh", "ar", "hi", "ru", "mn"])("%s", (lang) => {
+    const i = new I18n(lang);
+    expect(formatTime(evening)).toBe("21:05");
+    expect(formatTime(morning)).toBe("09:05");
+    const s = formatDateTime(evening, i.locale, i.dateStyle);
+    expect(s.endsWith(" 21:05")).toBe(true);
+    expect(s).not.toMatch(/AM|PM|午後|오후|下午|م\b/);
+  });
+  it("puts the time after the date", () => {
+    expect(formatDateTime(evening, "ja", "iso")).toBe("2026-12-13 21:05");
+    expect(formatDateTime(evening, "ko", "ko")).toBe("2026. 12. 13. 21:05");
+    expect(formatDateTime(evening, "en-US", "locale")).toBe("Dec 13, 2026 21:05");
   });
 });
