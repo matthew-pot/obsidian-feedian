@@ -4,6 +4,7 @@ import type { ArticleMeta, FeedianData, FeedianSettings, Subscription } from "./
 import { defaultSettings, FeedianSettingTab } from "./settings";
 import { I18n, contentLangFor } from "./i18n";
 import { ArticleStore } from "./store";
+import { parseXSource, xReady, xSourceUrl, isXUrl, fetchXPosts, xMe, xUserByName, xListName, compareIds, type XSource, type XFetcher } from "./feeds/x";
 import { parseFeed, discoverFeeds, discoverIcons, youtubeFeedUrl, youtubeNoShorts, htmlToText, type ParsedFeed } from "./feeds/parse";
 import { resolveTag, searchCatalog, suggestFeeds, type Catalog, type CatalogFeed, type LanguageWeight, type SearchHit, type Suggestion } from "./catalog/catalog";
 import { topField, CONTENT_LANGS, normalizeTerm } from "./catalog/vocab";
@@ -151,7 +152,7 @@ export default class FeedianPlugin extends Plugin {
   async loadAll(): Promise<void> {
     const raw = ((await this.loadData()) ?? {}) as Partial<FeedianData>;
     const defaults = defaultSettings(this.uiContentLang);
-    this.settings = { ...defaults, ...(raw.settings ?? {}), translation: { ...defaults.translation, ...(raw.settings?.translation ?? {}) } };
+    this.settings = { ...defaults, ...(raw.settings ?? {}), translation: { ...defaults.translation, ...(raw.settings?.translation ?? {}) }, x: { ...defaults.x, ...(raw.settings?.x ?? {}) } };
     // 前の既定のままの人を、今の既定に移す（それぞれ一度だけ）
     const version = raw.settings ? (raw.settingsVersion ?? 0) : SETTINGS_VERSION;
     const tr = this.settings.translation;
@@ -200,6 +201,100 @@ export default class FeedianPlugin extends Plugin {
       }
     } catch (e) {
       console.warn("Feedian: catalog update failed", e);
+    }
+  }
+
+  // ---- X ----
+
+  private xFetcher: XFetcher = async (r) => {
+    const res = await requestUrl({ url: r.url, headers: r.headers, throw: false });
+    let json: unknown = null;
+    try {
+      json = res.json;
+    } catch {
+      json = null;
+    }
+    return { status: res.status, json };
+  };
+
+  xReady(): boolean {
+    return xReady(this.settings.x);
+  }
+
+  /** X の投稿を取りに行く（前回のいちばん新しい投稿より新しいものだけ） */
+  private async fetchX(sub: Subscription): Promise<ParsedFeed> {
+    const x = this.settings.x;
+    if (!xReady(x)) throw new Error("X: set your API keys in the settings");
+    const src = parseXSource(sub.url);
+    if (!src) throw new Error("X: unknown source");
+    let target: Parameters<typeof fetchXPosts>[0];
+    if (src.kind === "home") {
+      if (!x.meId) {
+        x.meId = (await xMe(x, this.xFetcher)).id;
+        await this.saveAll();
+      }
+      target = { kind: "home", me: x.meId };
+    } else if (src.kind === "list") target = { kind: "list", id: src.id };
+    else target = { kind: "user", id: src.id ?? "" };
+    const known = Object.keys(this.data.seen).some((k) => k.startsWith(sub.id + "|"));
+    const { feed, newestId } = await fetchXPosts(
+      target,
+      {
+        // 初めての取得は、取り込む分（FIRST_FETCH_LIMIT）だけを読む。読んでも取り込まない投稿にお金を払わない
+        max: known ? x.maxPosts : Math.min(x.maxPosts, FIRST_FETCH_LIMIT),
+        sinceId: sub.sinceId,
+        // リストは since_id が使えないので、取り込み済みの投稿に届いたところで止める
+        isKnown: known ? (id) => !!this.data.seen[`${sub.id}|${id}`] : undefined,
+        title: sub.title,
+        siteUrl: sub.siteUrl ?? "https://x.com/",
+      },
+      x,
+      this.xFetcher,
+    );
+    if (newestId && (!sub.sinceId || compareIds(newestId, sub.sinceId) > 0)) sub.sinceId = newestId;
+    return feed;
+  }
+
+  /** X のホームのタイムライン・リスト・アカウントを購読する */
+  async addX(src: XSource, group: string): Promise<boolean> {
+    const { t } = this.i18n;
+    const x = this.settings.x;
+    if (!xReady(x)) {
+      new Notice(t("notice.xNoKeys"));
+      this.openSettings();
+      return false;
+    }
+    try {
+      let title: string;
+      let siteUrl: string;
+      let resolved: XSource = src;
+      if (src.kind === "home") {
+        title = t("x.home");
+        siteUrl = "https://x.com/home";
+      } else if (src.kind === "list") {
+        title = `${await xListName(src.id, x, this.xFetcher).catch(() => "")}` || t("x.list", { id: src.id });
+        siteUrl = `https://x.com/i/lists/${src.id}`;
+      } else {
+        const u = src.username ? await xUserByName(src.username, x, this.xFetcher) : null;
+        resolved = { kind: "user", id: u?.id ?? src.id };
+        title = u ? `${u.name} (@${u.username})` : `X ${src.id ?? ""}`;
+        siteUrl = u ? `https://x.com/${u.username}` : "https://x.com/";
+      }
+      const url = xSourceUrl(resolved);
+      if (this.subscribedUrls().has(url)) return true;
+      const sub: Subscription = { id: newId(), url, title, siteUrl, kind: "article", group: group || "X", fulltext: "none" };
+      const parsed = await this.fetchX(sub);
+      sub.lastFetched = Date.now();
+      this.settings.subscriptions.push(sub);
+      await this.saveAll();
+      new Notice(t("notice.feedAdded", { title: sub.title }));
+      await this.ingest(sub, parsed);
+      await this.saveAll();
+      this.rerender();
+      return true;
+    } catch (e) {
+      new Notice(t("notice.feedFailed", { error: e instanceof Error ? e.message : String(e) }));
+      return false;
     }
   }
 
@@ -503,6 +598,8 @@ export default class FeedianPlugin extends Plugin {
 
   async addFeed(input: string, group: string): Promise<boolean> {
     const { t } = this.i18n;
+    const xs = parseXSource(input);
+    if (xs) return this.addX(xs, group);
     let url = youtubeFeedUrl(input) ?? input;
     try {
       let res = await this.fetchText(url);
@@ -710,7 +807,9 @@ export default class FeedianPlugin extends Plugin {
 
   async refreshAll(manual: boolean): Promise<void> {
     const now = Date.now();
-    const due = this.settings.subscriptions.filter((s) => manual || !s.lastFetched || now - s.lastFetched >= this.settings.refreshMinutes * 60_000);
+    // X はリアルタイム性が大事なので、ふつうのフィードとは別の（短い）間隔にする。読むのは新しい投稿だけなので、短くしても費用はほぼ増えない
+    const every = (s: Subscription) => (manual ? 0 : isXUrl(s.url) ? this.settings.x.refreshMinutes : this.settings.refreshMinutes);
+    const due = this.settings.subscriptions.filter((s) => !s.lastFetched || now - s.lastFetched >= every(s) * 60_000);
     if (!due.length) return;
     await this.updateCatalog();
     await this.refreshSubs(due, manual);
@@ -720,13 +819,25 @@ export default class FeedianPlugin extends Plugin {
     if (this.refreshing) return;
     this.refreshing = true;
     let total = 0;
+    // X は2分ごとに届くので、自動の取得で X の分だけなら通知を出さない
+    let xTotal = 0;
     try {
       const queue = [...subs];
       await Promise.all(
         Array.from({ length: 4 }, async () => {
           while (queue.length) {
-            const sub = queue.shift()!;
+            const sub = queue.shift();
+            if (!sub) break;
             try {
+              if (isXUrl(sub.url)) {
+                const parsed = await this.fetchX(sub);
+                sub.lastFetched = Date.now();
+                const n = await this.ingest(sub, parsed);
+                total += n;
+                xTotal += n;
+                sub.lastError = undefined;
+                continue;
+              }
               const res = await this.fetchText(sub.url, sub);
               sub.lastFetched = Date.now();
               if (res.status === 304) continue;
@@ -750,7 +861,7 @@ export default class FeedianPlugin extends Plugin {
     } finally {
       this.refreshing = false;
     }
-    if (manual || total > 0) new Notice(this.i18n.t("notice.refreshed", { count: total }), 2500);
+    if (manual || total > xTotal) new Notice(this.i18n.t("notice.refreshed", { count: total }), 2500);
     if (manual || total > 0) this.scheduleRank();
   }
 

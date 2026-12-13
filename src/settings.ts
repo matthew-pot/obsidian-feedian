@@ -41,6 +41,7 @@ export function defaultSettings(contentLang: string): FeedianSettings {
     localeConfirmed: false,
     dismissedFeeds: [],
     catalogAutoUpdate: true,
+    x: { apiKey: "", apiSecret: "", accessToken: "", accessSecret: "", refreshMinutes: 2, maxPosts: 100, meId: "" },
     // 端末に Claude Code があれば、それで訳す（キーが要らないので最初から使える）
     translation: {
       provider: aiAvailable() && findClaude("") ? "claude" : "none",
@@ -515,7 +516,49 @@ export class FeedianSettingTab extends PluginSettingTab {
         })),
     };
 
-    return [reading, { heading: t("settings.catalog"), rows: catalogRows }, translation, subs];
+    // X：利用者自身の API の鍵で、ホームのタイムライン・リスト・アカウントを購読する
+    const xs = s.x;
+    const secret = (name: string, get: () => string, set: (v: string) => void) => ({
+      name,
+      build: (st: Setting) =>
+        st.addText((tx) => {
+          tx.inputEl.type = "password";
+          tx.inputEl.autocomplete = "off";
+          tx.setValue(get()).onChange((v) => {
+            set(v.trim());
+            // 鍵を替えたら、自分のアカウントの id を調べ直す
+            xs.meId = "";
+            save();
+          });
+        }),
+    });
+    const x: Group = {
+      heading: t("settings.x"),
+      rows: [
+        { name: t("settings.xKeys"), desc: t("settings.xKeysDesc"), build: () => undefined },
+        secret(t("settings.xApiKey"), () => xs.apiKey, (v) => (xs.apiKey = v)),
+        secret(t("settings.xApiSecret"), () => xs.apiSecret, (v) => (xs.apiSecret = v)),
+        secret(t("settings.xAccessToken"), () => xs.accessToken, (v) => (xs.accessToken = v)),
+        secret(t("settings.xAccessSecret"), () => xs.accessSecret, (v) => (xs.accessSecret = v)),
+        { name: t("settings.xRefresh"), desc: t("settings.xRefreshDesc"), build: num(() => xs.refreshMinutes, (n) => (xs.refreshMinutes = n), 1) },
+        { name: t("settings.xMax"), desc: t("settings.xMaxDesc"), build: num(() => xs.maxPosts, (n) => (xs.maxPosts = Math.min(800, n)), 5) },
+        {
+          name: t("settings.xHome"),
+          desc: t("settings.xHomeDesc"),
+          build: (st: Setting) =>
+            st.addButton((b) =>
+              b.setButtonText(t("settings.xHomeButton")).onClick(async () => {
+                b.setDisabled(true);
+                await this.plugin.addX({ kind: "home" }, "");
+                b.setDisabled(false);
+                this.redraw();
+              }),
+            ),
+        },
+      ],
+    };
+
+    return [reading, { heading: t("settings.catalog"), rows: catalogRows }, translation, x, subs];
   }
 }
 

@@ -19,6 +19,8 @@ export interface Subscription {
   lastModified?: string;
   lastFetched?: number;
   lastError?: string;
+  /** X：前回取り込んだいちばん新しい投稿の id（次はそれより新しいものだけを取る） */
+  sinceId?: string;
 }
 
 /** claude：利用者の端末の Claude Code（デスクトップ版だけ） */
@@ -58,6 +60,19 @@ export interface FeedianSettings {
   /** 利用者が外した、カタログのフィードの URL（再び自動登録しない） */
   dismissedFeeds: string[];
   catalogAutoUpdate: boolean;
+  /** X（利用者自身の X の API の鍵。OAuth 1.0a のユーザーの認証） */
+  x: {
+    apiKey: string;
+    apiSecret: string;
+    accessToken: string;
+    accessSecret: string;
+    /** X を取りに行く間隔（分）。X の API は読んだ投稿の数で課金されるので、ふつうのフィードとは別に長めにする */
+    refreshMinutes: number;
+    /** 1回に取る投稿の数の上限 */
+    maxPosts: number;
+    /** 自分のアカウントの id（ホームのタイムラインに要る。一度調べたら覚えておく） */
+    meId: string;
+  };
   translation: {
     provider: TranslationProvider;
     apiKey: string;

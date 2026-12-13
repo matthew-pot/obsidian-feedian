@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.9.0 — 2026-12-13
+
+- **X timelines, lists and accounts.** Subscribe to your X home timeline, any X list, or any account's posts, using your own X API keys. Create an app in the X Developer Portal with Read permission and enter its four keys (API Key and Secret, Access Token and Secret) in Settings → **X**. Then paste an x.com address (`x.com/home`, `x.com/i/lists/…`, `x.com/handle`) or type `@handle` in the search (**+**), or use **Home timeline → Subscribe** in the settings. Posts appear as cards with the author, the text with full links, and the images.
+- **Close to real time.** Feedian checks X every 2 minutes by default (set it in Settings → **X**). X bills your developer account per post read (about $0.005 a post in 2026), not per request, so Feedian reads only posts newer than the last one it has: when nothing is new, a check costs nothing. Lists cannot ask for only newer posts, so Feedian reads the latest 10 and reads on only if all of them are new. The first check of a new source reads 20 posts. Feedian signs requests on your device; the keys never leave it except to X.
+
 ## 0.8.1 — 2026-12-13
 
 - **Favicons in the feed bar.** Each feed in a folder now shows its site's favicon before its name, as in a browser's bookmarks bar. Feedian takes the icon from the site itself (its `/favicon.ico`, or the icon its home page names), never from a third-party icon service, and remembers it. Sites with no icon show their initial. The folder list now opens as Feedian's own dropdown, so the icons also show on macOS, where Obsidian's menus are the system's. Move the pointer to the next folder while one is open to switch to it; use the arrow keys, <kbd>Enter</kbd> and <kbd>Esc</kbd> in the list.

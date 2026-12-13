@@ -1,3 +1,4 @@
+import { parseXSource } from "../feeds/x";
 import { App, Modal, Setting, debounce } from "obsidian";
 import type FeedianPlugin from "../main";
 import type { CatalogFeed, Suggestion } from "../catalog/catalog";
@@ -79,8 +80,29 @@ export class AddFeedModal extends Modal {
     const q = this.query;
     this.listEl.empty();
     this.rows = [];
+    // X のホーム・リスト・アカウント（x.com の URL か @ハンドル）なら、X として購読できるようにする
+    const xs = parseXSource(q);
+    if (xs && !q.startsWith("x:")) {
+      const row = this.listEl.createDiv({ cls: "feedian-search-row feedian-search-url", attr: { role: "option" } });
+      const info = row.createDiv("feedian-search-info");
+      info.createDiv({
+        cls: "feedian-search-title",
+        text: xs.kind === "home" ? t("search.xHome") : xs.kind === "list" ? t("search.xList", { id: xs.id }) : t("search.xUser", { name: xs.username ?? xs.id ?? "" }),
+      });
+      info.createDiv({ cls: "feedian-search-meta", text: this.plugin.xReady() ? t("search.xDesc") : t("search.xNoKeys") });
+      const btn = row.createEl("button", { cls: "mod-cta feedian-search-btn", text: t("search.subscribe") });
+      const act = () => {
+        btn.setAttr("disabled", "true");
+        void this.plugin.addX(xs, "").then((ok) => (ok ? this.close() : btn.removeAttribute("disabled")));
+      };
+      btn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        act();
+      });
+      this.addRow(row, act);
+    }
     // アドレスらしい入力なら、カタログにないサイトとして追加できるようにする
-    const url = /^https?:\/\/\S+$/i.test(q) ? q : /^[\w-]+(\.[\w-]+)+(\/\S*)?$/.test(q) ? `https://${q}` : "";
+    const url = xs ? "" : /^https?:\/\/\S+$/i.test(q) ? q : /^[\w-]+(\.[\w-]+)+(\/\S*)?$/.test(q) ? `https://${q}` : "";
     if (url) {
       const row = this.listEl.createDiv({ cls: "feedian-search-row feedian-search-url", attr: { role: "option" } });
       const info = row.createDiv("feedian-search-info");
@@ -103,7 +125,7 @@ export class AddFeedModal extends Modal {
     else this.headEl.setText(url ? "" : t("search.none", { query: q }));
     // ウェブで探す（Claude）。カタログの候補より上に置くが、Enter で勝手に動かないよう、選択はカタログの候補に置く
     const webStart = this.rows.length;
-    if (q && !url && this.plugin.canSearchWeb()) this.renderWeb(q);
+    if (q && !url && !xs && this.plugin.canSearchWeb()) this.renderWeb(q);
     const firstHit = this.rows.length;
     for (const h of hits) this.renderHit(h.feed, h.concept);
     this.select(hits.length ? firstHit : webStart);
