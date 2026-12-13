@@ -4,7 +4,7 @@ import type { ArticleMeta, FeedianData, FeedianSettings, Subscription } from "./
 import { defaultSettings, FeedianSettingTab } from "./settings";
 import { I18n, contentLangFor } from "./i18n";
 import { ArticleStore } from "./store";
-import { parseFeed, discoverFeeds, youtubeFeedUrl, youtubeNoShorts, htmlToText, type ParsedFeed } from "./feeds/parse";
+import { parseFeed, discoverFeeds, discoverIcons, youtubeFeedUrl, youtubeNoShorts, htmlToText, type ParsedFeed } from "./feeds/parse";
 import { resolveTag, searchCatalog, suggestFeeds, type Catalog, type CatalogFeed, type LanguageWeight, type SearchHit, type Suggestion } from "./catalog/catalog";
 import { topField, CONTENT_LANGS, normalizeTerm } from "./catalog/vocab";
 import { claudeFindSources, codexFindSources, gatewayFindSources, aiAvailable, findClaude, findCodex, gatewayReady } from "./ai";
@@ -201,6 +201,52 @@ export default class FeedianPlugin extends Plugin {
     } catch (e) {
       console.warn("Feedian: catalog update failed", e);
     }
+  }
+
+  // ---- ファビコン ----
+
+  /** フィードのサイトのホスト名（ファビコンを取る先） */
+  siteHost(sub: Subscription): string {
+    try {
+      return new URL(sub.siteUrl || sub.url).hostname;
+    } catch {
+      return "";
+    }
+  }
+
+  /** 覚えているファビコン（undefined：まだ探していない、""：見つからなかった） */
+  knownFavicon(host: string): string | undefined {
+    return this.data.favicons?.[host];
+  }
+
+  rememberFavicon(host: string, url: string): void {
+    if (!host || this.data.favicons?.[host] === url) return;
+    (this.data.favicons ??= {})[host] = url;
+    this.saveFavicons();
+  }
+
+  private saveFavicons = debounce(() => void this.saveAll(), 2000, true);
+  private faviconLookups = new Map<string, Promise<string>>();
+
+  /** /favicon.ico が無いサイト：トップページの <link rel="icon"> から探す（外のサービスは使わない） */
+  findFavicon(sub: Subscription): Promise<string> {
+    const host = this.siteHost(sub);
+    const running = this.faviconLookups.get(host);
+    if (running) return running;
+    const job = (async () => {
+      let url = "";
+      try {
+        const page = sub.siteUrl || `https://${host}/`;
+        const res = await requestUrl({ url: page, throw: false });
+        if (res.status === 200) url = discoverIcons(res.text, page)[0] ?? "";
+      } catch {
+        url = "";
+      }
+      this.rememberFavicon(host, url);
+      return url;
+    })();
+    this.faviconLookups.set(host, job);
+    return job;
   }
 
   // ---- 画面 ----

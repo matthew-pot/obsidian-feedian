@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 import { describe, expect, it } from "vitest";
 import { Graph, labelPropagation, personalizedPageRank } from "../src/graph/graph";
-import { parseFeed, discoverFeeds, youtubeFeedUrl, youtubeNoShorts } from "../src/feeds/parse";
+import { parseFeed, discoverFeeds, discoverIcons, youtubeFeedUrl, youtubeNoShorts } from "../src/feeds/parse";
 import { resolveTag, suggestFeeds, type Catalog } from "../src/catalog/catalog";
 import { RelatedEngine } from "../src/related/engine";
 import { tokenize } from "../src/related/terms";
@@ -162,5 +162,26 @@ describe("times are 24-hour everywhere", () => {
     expect(formatDateTime(evening, "ja", "iso")).toBe("2026-12-13 21:05");
     expect(formatDateTime(evening, "ko", "ko")).toBe("2026. 12. 13. 21:05");
     expect(formatDateTime(evening, "en-US", "locale")).toBe("Dec 13, 2026 21:05");
+  });
+});
+
+describe("discoverIcons", () => {
+  it("prefers a small square icon, then other icons, then apple-touch-icon", () => {
+    const html = `<head>
+      <link rel="apple-touch-icon" href="/apple.png">
+      <link rel="icon" sizes="192x192" href="/big.png">
+      <link rel="shortcut icon" href="/favicon.ico">
+      <link rel="icon" type="image/png" sizes="32x32" href="https://cdn.ex.com/32.png">
+      <link rel="stylesheet" href="/style.css">
+    </head>`;
+    expect(discoverIcons(html, "https://ex.com/news/")).toEqual([
+      "https://cdn.ex.com/32.png",
+      "https://ex.com/favicon.ico",
+      "https://ex.com/big.png",
+      "https://ex.com/apple.png",
+    ]);
+  });
+  it("returns nothing when the page has no icon", () => {
+    expect(discoverIcons("<head><title>x</title></head>", "https://ex.com/")).toEqual([]);
   });
 });

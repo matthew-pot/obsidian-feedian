@@ -105,6 +105,8 @@ export interface FeedianData {
   noteUses?: Record<string, number[]>;
   /** フィードごとの、目にした記事の数と開いた数 */
   feedStats?: Record<string, StoredFeedStat>;
+  /** サイト（ホスト名）ごとのファビコンの URL。"" は見つからなかったもの */
+  favicons?: Record<string, string>;
 }
 
 /** 記事のノートの frontmatter から読む情報 */

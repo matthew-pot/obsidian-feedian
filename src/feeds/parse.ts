@@ -191,6 +191,25 @@ export function discoverFeeds(html: string, pageUrl: string): string[] {
   return out;
 }
 
+/** ページの <link rel="icon"> などから、ファビコンの URL を良い順に返す（小さな正方形の icon を先に、apple-touch-icon を後に） */
+export function discoverIcons(html: string, pageUrl: string): string[] {
+  const doc = new DOMParser().parseFromString(html, "text/html");
+  const found: { url: string; score: number }[] = [];
+  doc.querySelectorAll("link[rel][href]").forEach((l) => {
+    const rel = (l.getAttribute("rel") ?? "").toLowerCase().split(/\s+/);
+    const isIcon = rel.includes("icon");
+    const isTouch = rel.includes("apple-touch-icon") || rel.includes("apple-touch-icon-precomposed");
+    if (!isIcon && !isTouch) return;
+    const abs = absolutize(l.getAttribute("href") ?? "", pageUrl);
+    if (!abs || found.some((f) => f.url === abs)) return;
+    const size = Number(/(\d+)x\d+/.exec(l.getAttribute("sizes") ?? "")?.[1] ?? 0);
+    // 16〜64px の icon が一番よい。大きすぎるものや apple-touch-icon は後
+    const score = (isIcon ? 0 : 100) + (size === 0 ? 10 : size < 16 ? 50 : size <= 64 ? 0 : 20 + size / 100);
+    found.push({ url: abs, score });
+  });
+  return found.sort((a, b) => a.score - b.score).map((f) => f.url);
+}
+
 /** YouTube のチャンネル・再生リストの URL をフィードの URL に変える（分かる形のときだけ）。 */
 export function youtubeFeedUrl(url: string): string | null {
   try {

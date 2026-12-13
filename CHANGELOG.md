@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.8.1 — 2026-12-13
+
+- **Favicons in the feed bar.** Each feed in a folder now shows its site's favicon before its name, as in a browser's bookmarks bar. Feedian takes the icon from the site itself (its `/favicon.ico`, or the icon its home page names), never from a third-party icon service, and remembers it. Sites with no icon show their initial. The folder list now opens as Feedian's own dropdown, so the icons also show on macOS, where Obsidian's menus are the system's. Move the pointer to the next folder while one is open to switch to it; use the arrow keys, <kbd>Enter</kbd> and <kbd>Esc</kbd> in the list.
+
 ## 0.8.0 — 2026-12-13
 
 - **Feed bar.** Below the tag box, your subscribed feeds now sit in a folder for each genre, like the bookmarks bar in a browser. Click a folder to see its feeds with their unread counts, and choose one to see only that feed's articles; **×** or <kbd>Esc</kbd> brings back all columns. The folder menu can also open the genre's whole column. Folders that do not fit go under **»**. Turn it off in Settings → **Feed bar**.

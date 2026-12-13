@@ -6,9 +6,9 @@
 import { LANG_NAMES } from "../settings";
 import { regionName } from "../catalog/regions";
 import { formatDateTime, timeAgo } from "./time";
-import { ItemView, Menu, WorkspaceLeaf, setIcon, debounce } from "obsidian";
+import { ItemView, WorkspaceLeaf, setIcon, debounce } from "obsidian";
 import type FeedianPlugin from "../main";
-import type { ArticleMeta } from "../types";
+import type { ArticleMeta, Subscription } from "../types";
 import { conceptLabel, CONCEPTS, VOCAB, TERM_INDEX, normalizeTerm, topField, type ContentLang } from "../catalog/vocab";
 import { ArticleModal } from "./article-modal";
 import { columnLabel, makeColumnMatcher } from "./columns";
@@ -17,6 +17,10 @@ export const VIEW_TYPE = "feedian-reader";
 const COL_MIN = 240;
 const GAP = 12;
 const PER_COLUMN = 80;
+/** フィードのバーの「»」のドロップダウンの key */
+const MORE_KEY = "\u0000more";
+/** フィードのバーのドロップダウンの1行（"sep" は区切り線） */
+type PopRow = { icon: (box: HTMLElement) => void; text: string; count?: number; checked?: boolean; pick: () => void } | "sep";
 /** フィードだけを見る列の key の頭 */
 const FEED_KEY = "feed:";
 
@@ -39,6 +43,8 @@ export class ReaderView extends ItemView {
   private feedOnly: string | null = null;
   /** ふだんの列の順（フィードのバーのフォルダを同じ順に並べる） */
   private normalOrder: string[] = [];
+  /** 開いているフィードのバーのドロップダウン */
+  private pop: { key: string; el: HTMLElement; anchor: HTMLElement; off: () => void } | null = null;
   private width = 0;
   private columns: Column[] = [];
   /** ドラッグ中の列の鍵 */
@@ -95,6 +101,7 @@ export class ReaderView extends ItemView {
   }
 
   async onClose(): Promise<void> {
+    this.closePop();
     this.hideTip();
     this.stopSeen();
     this.resizeObserver?.disconnect();
@@ -253,6 +260,7 @@ export class ReaderView extends ItemView {
     const caret = typing ? [typing.selectionStart, typing.selectionEnd] : null;
     this.hideTip();
     this.stopSeen();
+    this.closePop();
     root.empty();
     const compact = this.plugin.settings.cardStyle === "compact";
     root.toggleClass("feedian-compact", compact);
@@ -746,37 +754,34 @@ export class ReaderView extends ItemView {
 
     const bar = root.createDiv({ cls: "feedian-feedbar", attr: { role: "toolbar", "aria-label": t("view.feedBar") } });
     const openFolder = (k: string, at: HTMLElement) => {
-      const menu = new Menu();
       const subs = [...(folders.get(k) ?? [])].sort((a, b) => a.title.localeCompare(b.title));
-      for (const sub of subs) {
-        const n = unread.get(sub.id) ?? 0;
-        menu.addItem((it) =>
-          it
-            .setTitle(n ? `${sub.title}（${n}）` : sub.title)
-            .setIcon(sub.kind === "video" ? "youtube" : "rss")
-            .setChecked(sub.id === this.feedOnly)
-            .onClick(() => this.showFeed(sub.id)),
-        );
-      }
+      const rows: PopRow[] = subs.map((sub) => ({
+        icon: (box) => this.favicon(box, sub),
+        text: sub.title,
+        count: unread.get(sub.id) ?? 0,
+        checked: sub.id === this.feedOnly,
+        pick: () => this.showFeed(sub.id),
+      }));
       // そのジャンルの列があれば、列ごと広げて見ることもできる
-      const col = this.columns.findIndex((c) => c.key === k);
-      if (!this.feedOnly && col >= 0) {
-        menu.addSeparator();
-        menu.addItem((it) => it.setTitle(t("view.feedBarOpenColumn")).setIcon("maximize-2").onClick(() => this.expand(k)));
+      if (!this.feedOnly && this.columns.some((c) => c.key === k)) {
+        rows.push("sep", { icon: (box) => setIcon(box, "maximize-2"), text: t("view.feedBarOpenColumn"), pick: () => this.expand(k) });
       }
-      const r = at.getBoundingClientRect();
-      menu.showAtPosition({ x: r.left, y: r.bottom + 2 });
+      this.openPop(k, at, rows);
     };
     const buttons = keys.map((k) => {
-      const btn = bar.createEl("button", { cls: "feedian-feedbar-folder", attr: { title: label(k) } });
+      const btn = bar.createEl("button", { cls: "feedian-feedbar-folder", attr: { title: label(k), "aria-haspopup": "menu" } });
       if (current && current.group === k) btn.addClass("is-active");
       setIcon(btn.createSpan({ cls: "feedian-feedbar-icon" }), current && current.group === k ? "folder-open" : "folder");
       btn.createSpan({ cls: "feedian-feedbar-label", text: label(k) });
-      btn.addEventListener("click", () => openFolder(k, btn));
+      // 開いているフォルダをもう一度押すと閉じる。開いたまま隣のフォルダに動くと、そちらに切り替わる（ブラウザのブックマークバーと同じ）
+      btn.addEventListener("click", () => (this.pop?.key === k ? this.closePop() : openFolder(k, btn)));
+      btn.addEventListener("mouseenter", () => {
+        if (this.pop && this.pop.key !== k && this.pop.key !== MORE_KEY) openFolder(k, btn);
+      });
       return { k, btn };
     });
     // 入りきらないフォルダを「»」にまとめる（描いたあとに幅を測る）
-    const more = bar.createEl("button", { cls: "feedian-feedbar-more clickable-icon", attr: { "aria-label": t("view.feedBarMore") } });
+    const more = bar.createEl("button", { cls: "feedian-feedbar-more clickable-icon", attr: { "aria-label": t("view.feedBarMore"), "aria-haspopup": "menu" } });
     setIcon(more, "chevrons-right");
     more.hide();
     window.requestAnimationFrame(() => {
@@ -786,13 +791,113 @@ export class ReaderView extends ItemView {
       if (!hidden.length) return;
       hidden.forEach(({ btn }) => btn.hide());
       more.show();
-      more.onclick = () => {
-        const menu = new Menu();
-        for (const { k } of hidden) menu.addItem((it) => it.setTitle(label(k)).setIcon("folder").onClick(() => openFolder(k, more)));
-        const r = more.getBoundingClientRect();
-        menu.showAtPosition({ x: r.left, y: r.bottom + 2 });
-      };
+      more.onclick = () =>
+        this.pop?.key === MORE_KEY
+          ? this.closePop()
+          : this.openPop(
+              MORE_KEY,
+              more,
+              hidden.map(({ k }) => ({ icon: (box) => setIcon(box, "folder"), text: label(k), pick: () => openFolder(k, more) })),
+            );
     });
+  }
+
+  /** フィードのバーのドロップダウンを閉じる */
+  private closePop(): void {
+    if (!this.pop) return;
+    this.pop.off();
+    this.pop.el.remove();
+    this.pop.anchor.removeClass("is-open");
+    this.pop = null;
+  }
+
+  /** フィードのバーのドロップダウンを開く。ファビコンを出すため、Obsidian のメニュー（macOS では OS のメニューになり画像を出せない）ではなく自前で描く */
+  private openPop(key: string, anchor: HTMLElement, rows: PopRow[]): void {
+    this.closePop();
+    const doc = anchor.doc;
+    const win = doc.defaultView ?? window;
+    const el = doc.body.createDiv({ cls: "feedian-feedbar-pop", attr: { role: "menu" } });
+    const items: HTMLButtonElement[] = [];
+    for (const row of rows) {
+      if (row === "sep") {
+        el.createDiv({ cls: "feedian-feedbar-pop-sep", attr: { role: "separator" } });
+        continue;
+      }
+      const item = el.createEl("button", { cls: "feedian-feedbar-pop-item", attr: { role: "menuitem", title: row.text } });
+      if (row.checked) item.addClass("is-checked");
+      row.icon(item.createSpan({ cls: "feedian-feedbar-pop-icon" }));
+      item.createSpan({ cls: "feedian-feedbar-pop-text", text: row.text });
+      if (row.count) item.createSpan({ cls: "feedian-feedbar-pop-count", text: String(row.count) });
+      item.addEventListener("click", () => {
+        this.closePop();
+        row.pick();
+      });
+      items.push(item);
+    }
+    // フォルダの真下に出し、画面の右端と下端からはみ出さないようにする
+    const r = anchor.getBoundingClientRect();
+    const top = r.bottom + 4;
+    el.setCssProps({ "--feedian-pop-left": `${r.left}px`, "--feedian-pop-top": `${top}px`, "--feedian-pop-max": `${Math.max(160, win.innerHeight - top - 12)}px` });
+    const w = el.getBoundingClientRect().width;
+    if (r.left + w > win.innerWidth - 8) el.setCssProps({ "--feedian-pop-left": `${Math.max(8, win.innerWidth - w - 8)}px` });
+    anchor.addClass("is-open");
+
+    const onDown = (e: MouseEvent) => {
+      const target = e.target as Node | null;
+      if (!el.contains(target) && !anchor.contains(target)) this.closePop();
+    };
+    const onKey = (e: KeyboardEvent) => {
+      const i = items.indexOf(doc.activeElement as HTMLButtonElement);
+      const go = (n: number) => items[(n + items.length) % items.length]?.focus();
+      if (e.key === "ArrowDown") go(i + 1);
+      else if (e.key === "ArrowUp") go(i < 0 ? -1 : i - 1);
+      else if (e.key === "Home") go(0);
+      else if (e.key === "End") go(-1);
+      else if (e.key === "Escape") {
+        this.closePop();
+        anchor.focus();
+      } else return;
+      e.preventDefault();
+      e.stopPropagation();
+    };
+    const onLeave = () => this.closePop();
+    doc.addEventListener("mousedown", onDown, true);
+    el.addEventListener("keydown", onKey);
+    win.addEventListener("resize", onLeave);
+    win.addEventListener("blur", onLeave);
+    this.pop = {
+      key,
+      el,
+      anchor,
+      off: () => {
+        doc.removeEventListener("mousedown", onDown, true);
+        win.removeEventListener("resize", onLeave);
+        win.removeEventListener("blur", onLeave);
+      },
+    };
+    items[0]?.focus({ preventScroll: true });
+  }
+
+  /** フィードのファビコン。サイトの /favicon.ico、無ければページの <link rel="icon">、それも無ければ頭文字。見つけた先は覚えておく */
+  private favicon(box: HTMLElement, sub: Subscription): void {
+    const host = this.plugin.siteHost(sub);
+    const letter = () => {
+      box.empty();
+      box.addClass("is-letter");
+      box.setText((sub.title.trim()[0] ?? "?").toUpperCase());
+    };
+    const known = this.plugin.knownFavicon(host);
+    if (!host || known === "") return letter();
+    const img = box.createEl("img", { attr: { alt: "", referrerpolicy: "no-referrer", draggable: "false" } });
+    let searched = false;
+    const fail = () => {
+      if (searched) return letter();
+      searched = true;
+      void this.plugin.findFavicon(sub).then((u) => (u && u !== img.src && img.isConnected ? (img.src = u) : letter()));
+    };
+    img.addEventListener("load", () => (img.naturalWidth > 1 ? this.plugin.rememberFavicon(host, img.src) : fail()));
+    img.addEventListener("error", fail);
+    img.src = known ?? `https://${host}/favicon.ico`;
   }
 
   /** その分野の列だけを、画面いっぱいのグリッドで表示する */
