@@ -105,3 +105,16 @@ describe("feed dates in other languages", () => {
     ["2026-12-01T10:00:00Z", "2026-12-01"],
   ])("%s", (s, day) => expect(new Date(parseFeedDate(s)).toISOString().slice(0, 10)).toBe(day));
 });
+
+import { dateLocale } from "../src/i18n";
+import { timeAgo } from "../src/view/time";
+describe("date notation follows Obsidian's language", () => {
+  const old = Date.UTC(2026, 1, 3, 12);
+  it("tells English from English (GB)", () => {
+    expect(dateLocale("en")).toBe("en-US");
+    expect(dateLocale("en-GB")).toBe("en-GB");
+    expect(timeAgo(old, dateLocale("en"))).toBe("Feb 3, 2026");
+    expect(timeAgo(old, dateLocale("en-GB"))).toBe("3 Feb 2026");
+    expect(timeAgo(old, dateLocale("ja"))).toBe("2026年2月3日");
+  });
+});

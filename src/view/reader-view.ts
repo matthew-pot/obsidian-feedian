@@ -3,6 +3,7 @@
 // S 保存、M 既読、T 翻訳、[ ] と Shift+←/→ でスライド、矢印で移動、Home/End。
 // 列の見出しの拡大ボタンで、その分野だけを画面いっぱいのグリッドで表示する（Esc か縮小ボタンで戻る）。
 
+import { timeAgo } from "./time";
 import { ItemView, WorkspaceLeaf, setIcon, debounce } from "obsidian";
 import type FeedianPlugin from "../main";
 import type { ArticleMeta } from "../types";
@@ -18,15 +19,6 @@ export interface Column {
   key: string;
   label: string;
   items: ArticleMeta[];
-}
-
-export function timeAgo(ts: number, lang: string): string {
-  const s = Math.max(0, (Date.now() - ts) / 1000);
-  const rtf = new Intl.RelativeTimeFormat(lang, { numeric: "auto", style: "short" });
-  if (s < 3600) return rtf.format(-Math.max(1, Math.round(s / 60)), "minute");
-  if (s < 86400) return rtf.format(-Math.round(s / 3600), "hour");
-  if (s < 86400 * 30) return rtf.format(-Math.round(s / 86400), "day");
-  return new Date(ts).toLocaleDateString(lang);
 }
 
 export class ReaderView extends ItemView {
@@ -366,7 +358,7 @@ export class ReaderView extends ItemView {
       const meta = text.createDiv("feedian-card-meta");
       meta.createSpan({ text: a.feedTitle });
       meta.createSpan({ text: "·" });
-      meta.createSpan({ text: timeAgo(a.published, this.plugin.i18n.lang) });
+      meta.createSpan({ text: timeAgo(a.published, this.plugin.i18n.locale) });
       if (a.lang) meta.createSpan({ cls: "feedian-lang", text: a.lang.toUpperCase() });
       if (summary && this.plugin.settings.cardStyle === "compact") {
         card.addEventListener("mouseenter", () => this.showTip(card, summary));

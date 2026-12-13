@@ -327,11 +327,14 @@ const DICTS: Record<string, Partial<Record<MessageKey, string>>> = {
 };
 
 export class I18n {
-  /** 表示の言語（13言語のどれか。Intl の日付の表記にも使う） */
+  /** 表示の言語（13言語のどれか） */
   readonly lang: string;
+  /** 日付などの表記に使うロケール。Obsidian の言語設定どおり（English → en-US、English (GB) → en-GB） */
+  readonly locale: string;
   private dict: Partial<Record<MessageKey, string>>;
   constructor(language: string) {
     this.lang = contentLangFor(language);
+    this.locale = dateLocale(language);
     this.dict = DICTS[this.lang] ?? {};
   }
   t = (key: MessageKey, vars: Record<string, string | number> = {}): string => {
@@ -348,4 +351,17 @@ export function contentLangFor(obsidianLang: string): string {
   if (l.startsWith("pt")) return "pt-BR";
   const base = l.split("-")[0] ?? "en";
   return ["en", "ja", "ko", "es", "ar", "hi", "id", "fr", "de", "it"].includes(base) ? base : "en";
+}
+
+/** Obsidian の言語設定 → 日付の表記のロケール。国の付かない設定は、その言語の代表の国にする */
+export function dateLocale(obsidianLang: string): string {
+  const l = obsidianLang.replace("_", "-");
+  const lower = l.toLowerCase();
+  const DEFAULT: Record<string, string> = { en: "en-US", zh: "zh-CN", pt: "pt-PT", es: "es-ES", fr: "fr-FR", de: "de-DE", ar: "ar" };
+  if (DEFAULT[lower]) return DEFAULT[lower];
+  try {
+    return Intl.getCanonicalLocales(l)[0] ?? "en-US";
+  } catch {
+    return "en-US";
+  }
 }
