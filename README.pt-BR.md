@@ -66,7 +66,7 @@ A ordem só é recalculada quando chegam artigos novos ou quando você muda as c
 
 ## Mover suas assinaturas
 
-Em Configurações → **Assinaturas** (ou pela paleta de comandos), **Exportar JSON**, **Exportar CSV** e **Exportar OPML** salvam suas assinaturas em um arquivo na raiz do cofre: o endereço de cada feed, título, site, idioma, tipo (artigos ou vídeos), coluna e configuração de texto completo. **Importar…** adiciona as assinaturas de um arquivo JSON, CSV ou OPML. Feeds que você já segue são ignorados, e os novos são buscados na hora. **Por segurança, exporte em JSON: um CSV aberto em uma planilha pode ter células lidas como fórmulas.**
+Em Configurações → **Assinaturas** (ou pela paleta de comandos), **Exportar JSON**, **Exportar CSV** e **Exportar OPML** salvam suas assinaturas em um arquivo na raiz do cofre: o endereço de cada feed, título, site, idioma, tipo (artigos ou vídeos), coluna e configuração de texto completo. **Importar…** adiciona as assinaturas de um arquivo JSON, CSV ou OPML. Feeds que você já segue são ignorados, e os novos são buscados na hora. **Um CSV aberto em uma planilha pode ter células lidas como fórmulas, então por segurança exporte em JSON ou OPML. Para seu próprio backup, o JSON guarda tudo, inclusive as assinaturas do X.**
 
 **OPML** é o formato padrão para mover assinaturas entre leitores de feeds. O OPML do Feedian coloca cada coluna em uma pasta com o nome dela; as pastas de outros leitores viram colunas do Feedian quando o Feedian conhece o tema (“Tech”, “Esportes”), e os feeds de outras pastas vão para a coluna do seu tema no catálogo, então a importação não cria colunas por conta própria. As assinaturas do X ficam fora do OPML, pois outros leitores não conseguem lê-las.
 

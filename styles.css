@@ -1283,3 +1283,23 @@
   overflow: hidden;
   text-overflow: ellipsis;
 }
+
+/* 設定：購読の書き出しと読み込み。説明、ボタン、注意書きの順に縦に並べる */
+.feedian-io-setting {
+  flex-wrap: wrap;
+}
+.feedian-io-setting .setting-item-info {
+  flex: 1 1 100%;
+  margin-inline-end: 0;
+}
+.feedian-io-setting .setting-item-control {
+  flex: 1 1 100%;
+  justify-content: flex-start;
+  flex-wrap: wrap;
+  gap: var(--size-4-2);
+  margin-top: var(--size-4-2);
+}
+.feedian-io-note {
+  flex: 1 1 100%;
+  margin-top: var(--size-4-2);
+}

@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.15.1 — 2026-12-14
+
+- The export and import row in Settings → **Subscriptions** no longer stretches tall and narrow: the description, the buttons and the note now sit one under another, with the note below the buttons.
+- **The note now recommends JSON or OPML, not JSON alone.** The safety concern is only with CSV, whose cells a spreadsheet app can read as formulas; JSON and OPML are equally safe. JSON remains the better choice for your own backup, as it keeps everything, X subscriptions included.
+
 ## 0.15.0 — 2026-12-14
 
 - **Export and import subscriptions as OPML,** the standard format for moving subscriptions between feed readers (Feedly, Inoreader, NetNewsWire and most others). **Export OPML** sits next to Export JSON and Export CSV in Settings → **Subscriptions** and in the command palette, and **Import…** now also takes OPML files. Feedian's OPML puts each column in a folder named after it, and keeps the column, kind and full-text setting in its own attributes, which other readers ignore, so a round trip through Feedian loses nothing. In other readers' OPML, nested folders are read, and the innermost folder becomes a Feedian column when Feedian knows its topic (“Tech”, “Sports”); feeds in other folders go to the column of their topic in the catalog. X subscriptions are left out of OPML, as other readers cannot read them. JSON stays the recommended format for backups.

@@ -66,7 +66,7 @@ The order is recomputed only when new articles arrive or you change the settings
 
 ## Moving your subscriptions
 
-In Settings → **Subscriptions** (or from the command palette), **Export JSON**, **Export CSV** and **Export OPML** save your subscriptions as a file at the top of your vault: each feed's address, title, site, language, kind (articles or videos), column and full-text setting. **Import…** adds the subscriptions in a JSON, CSV or OPML file. Feeds you already follow are skipped, and the new ones are fetched at once. **For security, export as JSON: a CSV opened in a spreadsheet app can have cells read as formulas.**
+In Settings → **Subscriptions** (or from the command palette), **Export JSON**, **Export CSV** and **Export OPML** save your subscriptions as a file at the top of your vault: each feed's address, title, site, language, kind (articles or videos), column and full-text setting. **Import…** adds the subscriptions in a JSON, CSV or OPML file. Feeds you already follow are skipped, and the new ones are fetched at once. **A CSV opened in a spreadsheet app can have cells read as formulas, so for security export as JSON or OPML. For your own backup, JSON keeps everything, X subscriptions included.**
 
 **OPML** is the standard format for moving subscriptions between feed readers. Feedian's OPML puts each column in a folder named after it; other readers' folders become Feedian columns when Feedian knows the topic (“Tech”, “Sports”), and feeds in other folders go to the column of their topic in the catalog, so an import does not add columns of its own. X subscriptions are left out of OPML, as other readers cannot read them.
 

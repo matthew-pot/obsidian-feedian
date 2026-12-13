@@ -650,7 +650,12 @@ export class FeedianSettingTab extends PluginSettingTab {
           .addButton((b) => b.setButtonText(t("io.exportJson")).onClick(() => void this.plugin.exportSubscriptions("json")))
           .addButton((b) => b.setButtonText(t("io.exportCsv")).onClick(() => void this.plugin.exportSubscriptions("csv")))
           .addButton((b) => b.setButtonText(t("io.exportOpml")).onClick(() => void this.plugin.exportSubscriptions("opml")))
-          .addButton((b) => b.setButtonText(t("io.import")).onClick(() => this.plugin.pickImportFile())),
+          .addButton((b) => b.setButtonText(t("io.import")).onClick(() => this.plugin.pickImportFile()))
+          .then((st) => {
+            // 説明・ボタン・注意書きを縦に並べる（ボタンが4つあり、横に並べると説明が細く縦に伸びる）
+            st.settingEl.addClass("feedian-io-setting");
+            st.settingEl.createDiv({ cls: "setting-item-description feedian-io-note", text: t("io.note") });
+          }),
     };
     const subs: Group = {
       heading: t("settings.subscriptions"),
