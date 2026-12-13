@@ -1258,3 +1258,7 @@
 .feedian-tag:focus {
   outline: none;
 }
+/* 設定の説明で改行を生かす（ローカル LLM の検出の結果など） */
+.feedian-pre-line {
+  white-space: pre-line;
+}

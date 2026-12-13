@@ -2,7 +2,8 @@ import { App, PluginSettingTab, Setting, debounce, requireApiVersion, type Setti
 import type FeedianPlugin from "./main";
 import type { FeedianSettings } from "./types";
 import { CONTENT_LANGS } from "./catalog/vocab";
-import { aiAvailable, findClaude, findCodex } from "./ai";
+import { aiAvailable, detectLocalServers, findClaude, findCodex, LOCAL_MIN_CHARS_PER_SEC, markLocalSlow, type LocalServer } from "./ai";
+import { localTooSlow } from "./translate";
 import { REGIONS, guessRegions, regionName } from "./catalog/regions";
 import { LANGUAGE_LEAD } from "./catalog/priority";
 
@@ -60,6 +61,10 @@ export function defaultSettings(contentLang: string): FeedianSettings {
       gatewayKey: "",
       gatewayModel: "",
       gatewayWebSearch: false,
+      localUrl: "http://localhost:11434/v1",
+      localModel: "",
+      localKey: "",
+      localSlow: null,
       searchEngine: "auto",
     },
   };
@@ -108,10 +113,138 @@ export class FeedianSettingTab extends PluginSettingTab {
     }
   }
 
+  /** 見つかったローカルの AI のサーバー（null はまだ探していない） */
+  private localServers: LocalServer[] | null = null;
+  private detecting = false;
+
+  /** ローカルの AI のサーバーを探し、見つかったら描き直す。いま入っている URL のサーバーが無く、ほかが見つかればそちらにする */
+  private async detectLocal(): Promise<void> {
+    if (this.detecting) return;
+    this.detecting = true;
+    this.redraw();
+    const tr = this.plugin.settings.translation;
+    try {
+      this.localServers = await detectLocalServers(tr.localUrl, tr.localKey);
+      const here = this.localServers.find((x) => sameServer(x.url, tr.localUrl));
+      const first = this.localServers[0];
+      if (!here && first) tr.localUrl = first.url;
+      const models = (here ?? first)?.models ?? [];
+      if (models.length && !models.includes(tr.localModel)) tr.localModel = models[0] ?? "";
+      await this.plugin.saveAll();
+    } finally {
+      this.detecting = false;
+      this.redraw();
+    }
+  }
+
   /** 行が増減したときに描き直す */
   private redraw(): void {
     if (requireApiVersion("1.13.0")) this.update();
     else this.display();
+  }
+
+  /** ローカル LLM の行：サーバー（検出）・モデル・キー */
+  private localRows(): Row[] {
+    const { t } = this.plugin.i18n;
+    const tr = this.plugin.settings.translation;
+    const save = () => void this.plugin.saveAll();
+    // 遅いという判定を解く（モデルやサーバーを変えたとき、「もう一度試す」を押したとき）
+    const clearSlow = () => {
+      if (tr.localSlow) markLocalSlow(tr.localSlow.url, tr.localSlow.model, false);
+      tr.localSlow = null;
+      save();
+    };
+    // 開いたときに一度、自動で探す
+    if (this.localServers === null && !this.detecting) void this.detectLocal();
+    const servers = this.localServers ?? [];
+    const here = servers.find((x) => sameServer(x.url, tr.localUrl));
+    const status = this.detecting
+      ? t("settings.localDetecting")
+      : here
+        ? t("settings.localFound", { name: here.name, count: here.models.length })
+        : this.localServers !== null
+          ? servers.length
+            ? t("settings.localOther", { names: servers.map((x) => x.name).join(", ") })
+            : t("settings.localNotFound")
+          : "";
+    const models = here?.models ?? [];
+    return [
+      {
+        name: t("settings.localUrl"),
+        desc: `${t("settings.localUrlDesc")}${status ? `\n${status}` : ""}`,
+        build: (st) => {
+          st.descEl.addClass("feedian-pre-line");
+          st.addText((tx) =>
+            tx
+              .setPlaceholder("http://localhost:11434/v1")
+              .setValue(tr.localUrl)
+              .onChange((v) => ((tr.localUrl = v.trim()), clearSlow())),
+          ).addButton((b) =>
+            b
+              .setButtonText(t("settings.localDetect"))
+              .setDisabled(this.detecting)
+              .onClick(() => void this.detectLocal()),
+          );
+          // 見つかったほかのサーバーに切り替える
+          if (servers.length > 1 || (servers.length && !here))
+            st.addDropdown((d) => {
+              d.addOption("", t("settings.localSwitch"));
+              for (const x of servers) if (!sameServer(x.url, tr.localUrl)) d.addOption(x.url, x.name);
+              d.setValue("").onChange((v) => {
+                if (!v) return;
+                tr.localUrl = v;
+                tr.localModel = servers.find((x) => x.url === v)?.models[0] ?? "";
+                clearSlow();
+                this.redraw();
+              });
+            });
+        },
+      },
+      {
+        name: t("settings.localModel"),
+        desc: t("settings.localModelDesc"),
+        build: (st) => {
+          if (models.length)
+            st.addDropdown((d) => {
+              if (!models.includes(tr.localModel)) d.addOption(tr.localModel, tr.localModel || t("settings.localModelPick"));
+              for (const m of models) d.addOption(m, m);
+              d.setValue(tr.localModel).onChange((v) => {
+                tr.localModel = v;
+                clearSlow();
+                this.redraw();
+                void this.plugin.translatePending();
+              });
+            });
+          else st.addText((tx) => tx.setPlaceholder("gemma3:12b").setValue(tr.localModel).onChange((v) => ((tr.localModel = v.trim()), clearSlow())));
+        },
+      },
+      // 自動翻訳には遅すぎると判定したとき：理由と「もう一度試す」
+      ...(localTooSlow(tr) && tr.localSlow
+        ? [
+            {
+              name: t("settings.localSpeed"),
+              desc: t("settings.localSlowDesc", { model: tr.localSlow.model, cps: String(tr.localSlow.charsPerSec), min: String(LOCAL_MIN_CHARS_PER_SEC) }),
+              build: (st: Setting) =>
+                st.addButton((b) =>
+                  b.setButtonText(t("settings.localRetry")).onClick(() => {
+                    clearSlow();
+                    this.redraw();
+                    void this.plugin.translatePending();
+                  }),
+                ),
+            } satisfies Row,
+          ]
+        : []),
+      {
+        name: t("settings.localKey"),
+        desc: t("settings.localKeyDesc"),
+        build: (st) =>
+          st.addText((tx) => {
+            tx.inputEl.type = "password";
+            tx.setValue(tr.localKey).onChange((v) => ((tr.localKey = v.trim()), save()));
+          }),
+      },
+    ];
   }
 
   private groups(): Group[] {
@@ -334,13 +467,16 @@ export class FeedianSettingTab extends PluginSettingTab {
                 .then((dd) => {
                   if (aiAvailable()) dd.addOption("claude", t("settings.providerClaude")).addOption("codex", t("settings.providerCodex"));
                   dd.addOption("gateway", t("settings.providerGateway"));
+                  dd.addOption("local", t("settings.providerLocal"));
                 })
                 .setValue(s.translation.provider)
                 .onChange((v) => {
                   s.translation.provider = v as FeedianSettings["translation"]["provider"];
                   save();
                   this.redraw();
-                  void this.plugin.translatePending();
+                  // ローカル LLM を選んだら、動いているサーバーとモデルを探す
+                  if (v === "local" && this.localServers === null) void this.detectLocal().then(() => this.plugin.translatePending());
+                  else void this.plugin.translatePending();
                 }),
             ),
         },
@@ -396,6 +532,7 @@ export class FeedianSettingTab extends PluginSettingTab {
               },
             ]
           : []),
+        ...(s.translation.provider === "local" ? this.localRows() : []),
         ...(uses("gateway")
           ? [
               {
@@ -592,6 +729,12 @@ function rankButtons(st: Setting, t: FeedianPlugin["i18n"]["t"], list: string[],
           changed();
         }),
     );
+}
+
+/** 同じサーバーのアドレスか（末尾の / と localhost・127.0.0.1 の違いは無視する） */
+function sameServer(a: string, b: string): boolean {
+  const norm = (u: string) => u.trim().replace(/\/+$/, "").replace("//127.0.0.1", "//localhost").toLowerCase();
+  return norm(a) === norm(b);
 }
 
 function regionOptions(uiLang: string): { code: string; name: string }[] {

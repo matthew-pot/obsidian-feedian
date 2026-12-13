@@ -9,7 +9,7 @@ import { parseFeed, discoverFeeds, discoverIcons, youtubeFeedUrl, youtubeNoShort
 import { clampLead, leadFromWeights } from "./catalog/priority";
 import { languageOrder, resolveTag, tagQuotas, searchCatalog, suggestFeeds, type Catalog, type CatalogFeed, type SearchHit, type Suggestion } from "./catalog/catalog";
 import { topField, CONTENT_LANGS, normalizeTerm } from "./catalog/vocab";
-import { claudeFindSources, codexFindSources, gatewayFindSources, aiAvailable, findClaude, findCodex, gatewayReady } from "./ai";
+import { claudeFindSources, codexFindSources, gatewayFindSources, aiAvailable, findClaude, findCodex, gatewayReady, LOCAL_MIN_CHARS_PER_SEC, markLocalSlow, onLocalSlow } from "./ai";
 import { resolveSource, type FoundFeed } from "./feeds/discover";
 import { RelatedService } from "./related/service";
 import { RankService } from "./rank/service";
@@ -18,7 +18,7 @@ import { LocaleModal } from "./view/locale-modal";
 import { REGIONAL_FIELDS } from "./catalog/regions";
 import { AddFeedModal, ColumnModal, ConfirmModal, SuggestModal } from "./view/modals";
 import { extractFullText } from "./fulltext";
-import { sameLanguage, translateMarkdown, translateTexts, translationReady } from "./translate";
+import { autoTranslationReady, sameLanguage, translateMarkdown, translateTexts, translationReady } from "./translate";
 import { detectLanguage } from "./langdetect";
 
 /** 設定の移行の番号（loadAll を参照） */
@@ -62,6 +62,15 @@ export default class FeedianPlugin extends Plugin {
     this.uiContentLang = contentLangFor(obsidianLang);
     await this.loadAll();
     const { t } = this.i18n;
+
+    // ローカル LLM：自動翻訳には遅すぎると判定したら、記録して知らせる（手動の翻訳には使い続ける）
+    const slow = this.settings.translation.localSlow;
+    if (slow) markLocalSlow(slow.url, slow.model, true);
+    onLocalSlow((sp) => {
+      this.settings.translation.localSlow = sp;
+      void this.saveAll();
+      new Notice(t("notice.localSlow", { model: sp.model, cps: String(sp.charsPerSec), min: String(LOCAL_MIN_CHARS_PER_SEC) }), 15000);
+    });
 
     this.store = new ArticleStore(this.app, () => this.settings.folder);
     this.related = new RelatedService(this.app, (p) => this.store.inFolder(p));
@@ -911,7 +920,7 @@ export default class FeedianPlugin extends Plugin {
    */
   async translatePending(): Promise<void> {
     const tr = this.settings.translation;
-    if (this.translatingPending || !tr.autoTitles || !translationReady(tr)) return;
+    if (this.translatingPending || !tr.autoTitles || !autoTranslationReady(tr)) return;
     this.translatingPending = true;
     try {
       const target = this.translateTarget();
@@ -926,7 +935,7 @@ export default class FeedianPlugin extends Plugin {
         .slice(0, 300);
       for (let i = 0; i < todo.length; i += 20) {
         // 途中で設定が変わったら、そこでやめる（変えたときに改めて呼ばれる）
-        if (!translationReady(tr) || !tr.autoTitles || this.translateTarget() !== target) break;
+        if (!autoTranslationReady(tr) || !tr.autoTitles || this.translateTarget() !== target) break;
         const batch = todo.slice(i, i + 20);
         const out = await translateTexts(batch.flatMap((m) => [m.title || " ", m.summary || " "]), target, tr);
         for (const [k, m] of batch.entries()) {
@@ -976,7 +985,7 @@ export default class FeedianPlugin extends Plugin {
     const langs = items.map((it) => detectLanguage(`${it.title}\n${it.summary}`) || sub.lang || "");
     const need = items.map((_, i) => !!langs[i] && !sameLanguage(langs[i] ?? "", target));
     const translated = new Map<number, [string, string]>();
-    if (tr.autoTitles && translationReady(tr) && need.some(Boolean)) {
+    if (tr.autoTitles && autoTranslationReady(tr) && need.some(Boolean)) {
       const idx = items.flatMap((_, i) => (need[i] ? [i] : []));
       try {
         const out = await translateTexts(idx.flatMap((i) => [items[i]?.title || " ", items[i]?.summary || " "]), target, tr);
@@ -1025,7 +1034,7 @@ export default class FeedianPlugin extends Plugin {
   shouldAutoTranslate(path: string): boolean {
     const tr = this.settings.translation;
     const meta = this.store.get(path);
-    if (!meta || !tr.autoFullText || !translationReady(tr)) return false;
+    if (!meta || !tr.autoFullText || !autoTranslationReady(tr)) return false;
     const lang = this.articleLang(meta);
     return !!lang && !sameLanguage(lang, this.translateTarget());
   }

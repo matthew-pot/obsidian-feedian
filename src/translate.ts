@@ -1,14 +1,27 @@
 // 翻訳：DeepL か Google Cloud Translation の公式 API を、利用者自身のキーで使う。
-// または AI を使う（ai.ts）：利用者の端末の Claude Code か Codex、または利用者が決めた API ゲートウェイ（OpenAI 互換）。
+// または AI を使う（ai.ts）：利用者の端末の Claude Code か Codex、利用者が決めた API ゲートウェイ（OpenAI 互換）、
+// または端末で動くローカル LLM（Ollama・LM Studio など。記事は端末の外に出ない）。
 
 import { requestUrl } from "obsidian";
 import type { FeedianSettings } from "./types";
-import { claudeTranslate, codexTranslate, gatewayTranslate, gatewayReady } from "./ai";
+import { claudeTranslate, codexTranslate, gatewayTranslate, gatewayReady, localReady, localTranslate } from "./ai";
+
+/** ローカル LLM を、遅すぎるとして自動翻訳から外しているか（いま選んでいるサーバーとモデルについて） */
+export function localTooSlow(s: FeedianSettings["translation"]): boolean {
+  const norm = (u: string) => u.trim().replace(/\/+$/, "").replace("//127.0.0.1", "//localhost").toLowerCase();
+  return s.provider === "local" && !!s.localSlow && norm(s.localSlow.url) === norm(s.localUrl) && s.localSlow.model === s.localModel.trim();
+}
+
+/** 自動翻訳（裏のタイトル・開いたときの全文）に使えるか。手動の翻訳は translationReady で決める */
+export function autoTranslationReady(s: FeedianSettings["translation"]): boolean {
+  return translationReady(s) && !localTooSlow(s);
+}
 
 /** 翻訳を使える設定になっているか（DeepL・Google はキーが要る。Claude Code は要らない） */
 export function translationReady(s: FeedianSettings["translation"]): boolean {
   if (s.provider === "claude" || s.provider === "codex") return true;
   if (s.provider === "gateway") return gatewayReady({ url: s.gatewayUrl, model: s.gatewayModel });
+  if (s.provider === "local") return localReady({ url: s.localUrl, model: s.localModel });
   return s.provider !== "none" && !!s.apiKey;
 }
 
@@ -34,6 +47,7 @@ export async function translateTexts(texts: string[], target: string, settings: 
   if (settings.provider === "codex") return codexTranslate(texts, target, { path: settings.codexPath, model: settings.codexModel, urgent });
   if (settings.provider === "gateway")
     return gatewayTranslate(texts, target, { url: settings.gatewayUrl, key: settings.gatewayKey, model: settings.gatewayModel, urgent });
+  if (settings.provider === "local") return localTranslate(texts, target, { url: settings.localUrl, model: settings.localModel, key: settings.localKey, urgent });
   const out: string[] = [];
   for (let i = 0; i < texts.length; i += 40) {
     const chunk = texts.slice(i, i + 40);

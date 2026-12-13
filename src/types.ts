@@ -25,7 +25,7 @@ export interface Subscription {
 /** claude：利用者の端末の Claude Code（デスクトップ版だけ） */
 export type ClaudeEffort = "low" | "medium" | "high" | "xhigh" | "max";
 
-export type TranslationProvider = "none" | "deepl" | "google" | "claude" | "codex" | "gateway";
+export type TranslationProvider = "none" | "deepl" | "google" | "claude" | "codex" | "gateway" | "local";
 /** ウェブでフィードを探すのに使う AI（auto：翻訳に使っている AI、なければ使えるもの） */
 export type SearchEngine = "auto" | "claude" | "codex" | "gateway";
 
@@ -98,6 +98,14 @@ export interface FeedianSettings {
     gatewayModel: string;
     /** ゲートウェイにウェブ検索を頼む（web_search_options） */
     gatewayWebSearch: boolean;
+    /** ローカル LLM のサーバー（OpenAI 互換。/chat/completions の手前まで）。例：Ollama は http://localhost:11434/v1 */
+    localUrl: string;
+    /** ローカル LLM のモデル */
+    localModel: string;
+    /** ローカル LLM の API キー（求めるサーバーだけ） */
+    localKey: string;
+    /** 自動翻訳には遅すぎると判定した、サーバーとモデル（ai.ts の LOCAL_MIN_CHARS_PER_SEC）。手動の翻訳には使う */
+    localSlow: { url: string; model: string; charsPerSec: number } | null;
     /** ウェブでフィードを探すのに使う AI */
     searchEngine: SearchEngine;
   };

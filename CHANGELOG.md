@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.11.0 — 2026-12-13
+
+- **Translate with a local LLM.** Choose **Local LLM** as the translator in Settings → **Translation** to translate with an AI running on your own computer or network, so articles never leave it. Feedian finds Ollama, LM Studio, llama.cpp, llamafile, LocalAI, MLX, vLLM, Jan, GPT4All, KoboldCpp, text-generation-webui, TabbyAPI and SGLang on their usual ports, lists their models, and works with any other server that speaks the OpenAI API: enter its address. An API key is needed only for servers that ask for one. Small models that break the reply format are retried in smaller pieces, and the thinking of reasoning models is removed.
+- **Slow models are kept for the Translate button.** A local model that translates fewer than 10 characters a second (slower than you read) can't keep up with automatic translation and would hold the server so that the article you open waits. When Feedian measures that twice in a row, or one request takes over two minutes, it stops using that model for automatic translation and tells you why; the Translate button still uses it. Models that think before answering are usually the slow ones. Choose another model, or press **Try again** in the settings, to translate automatically again.
+
 ## 0.10.1 — 2026-12-13
 
 - Fixed the warning "This assertion is unnecessary since it does not change the type of the expression" in the tag box. Newer TypeScript types already give the input event its exact type, so the code now checks for the property instead of asserting the type. Nothing changes in use.
