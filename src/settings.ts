@@ -1,3 +1,4 @@
+import { compareCommands } from "./command-order";
 import { App, PluginSettingTab, Setting, debounce, requireApiVersion, type SettingDefinitionItem } from "obsidian";
 import type FeedianPlugin from "./main";
 import type { FeedianSettings } from "./types";
@@ -78,12 +79,9 @@ const EMPHASIS = {
   soft: "feedian-settings-soft",
   /** 名前の文字をアクセントの色に */
   text: "feedian-settings-text",
-  /** 重要なコマンドの行：背景をやや目立たせる */
-  key: "feedian-settings-key",
 } as const;
 
-/** 重要なコマンド（よく使う操作）。設定の一覧で先に並べ、背景をやや目立たせる */
-const KEY_COMMANDS = ["open-reader", "refresh", "add-feed", "open-article", "next-article", "previous-article", "save-article", "read-article", "translate-article", "view-original"];
+
 
 interface Row {
   name: string;
@@ -757,15 +755,13 @@ export class FeedianSettingTab extends PluginSettingTab {
           desc: t("settings.commandsDesc"),
           build: (st) => st.addButton((b) => b.setButtonText(t("settings.commandsButton")).setCta().onClick(() => this.plugin.openHotkeys())),
         },
-        // コマンドごとの行：いまのホットキーと、そのコマンドに絞ってホットキーを開くボタン。重要なものを先に
+        // コマンドごとの行：いまのホットキーと、そのコマンドに絞ってホットキーを開くボタン。重要な順に並べる
         ...this.plugin
           .commandList()
-          .map((c) => ({ ...c, rank: KEY_COMMANDS.indexOf(c.id) }))
-          .sort((a, b) => (a.rank < 0 ? 99 : a.rank) - (b.rank < 0 ? 99 : b.rank) || a.name.localeCompare(b.name))
+          .sort(compareCommands)
           .map((c) => ({
             name: c.name,
             desc: c.hotkey || t("settings.hotkeyNone"),
-            cls: c.rank >= 0 ? EMPHASIS.key : undefined,
             // ホットキーはホットキーの画面で変わるので、描くたびに読み直す
             build: (st: Setting) =>
               st.setDesc(this.plugin.hotkeyOf(c.id) || t("settings.hotkeyNone")).addExtraButton((b) =>

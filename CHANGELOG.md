@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.17.1 — 2026-12-14
+
+- In Settings → **Commands and hotkeys,** commands are now listed in order of importance, from opening the reader and moving between articles down to export and import, instead of picking out the most-used ones with a stronger background. Every row now looks the same.
+
 ## 0.17.0 — 2026-12-14
 
 - **Every action is now a command,** so you can run it from the command palette or give it a hotkey of your own. New commands cover what was only on single keys or buttons in the reader: select the next or previous article, the article in the next or previous column, the first or last article in a column; move the columns forward or back; expand the selected column or go back; remove the selected column; go back to all columns from a single feed; open the note of a note column; and go to the interest tags. **Next article** and **Previous article** (J/K) are commands too. The single keys in the reader work as before.
