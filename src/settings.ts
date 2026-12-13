@@ -25,6 +25,7 @@ export function defaultSettings(contentLang: string): FeedianSettings {
     maxArticles: 2000,
     refreshMinutes: 60,
     visibleColumns: 5,
+    cardStyle: "large",
     columnOrder: [],
     subscriptions: [],
     interestTags: [],
@@ -130,6 +131,23 @@ export class FeedianSettingTab extends PluginSettingTab {
         },
       ],
     };
+
+    reading.rows.push({
+      name: t("settings.cardStyle"),
+      desc: t("settings.cardStyleDesc"),
+      build: (st) =>
+        st.addDropdown((d) =>
+          d
+            .addOption("large", t("settings.cardLarge"))
+            .addOption("compact", t("settings.cardCompact"))
+            .setValue(s.cardStyle)
+            .onChange((v) => {
+              s.cardStyle = v === "compact" ? "compact" : "large";
+              save();
+              this.plugin.rerender();
+            }),
+        ),
+    });
 
     const catalogRows: Row[] = [
       {

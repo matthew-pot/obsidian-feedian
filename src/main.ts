@@ -74,6 +74,7 @@ export default class FeedianPlugin extends Plugin {
         },
       });
     viewCmd("open-article", t("cmd.openArticle"), (v) => v.openSelected());
+    this.addCommand({ id: "toggle-card-style", name: t("cmd.toggleCardStyle"), callback: () => void this.toggleCardStyle() });
     viewCmd("close-article", t("cmd.closeArticle"), (v) => v.articleModal?.close());
     viewCmd("view-original", t("cmd.viewOriginal"), (v) => this.openOriginal(this.currentArticle(v)));
     viewCmd("save-article", t("cmd.save"), (v) => void this.toggleSaved(this.currentArticle(v)));
@@ -162,6 +163,13 @@ export default class FeedianPlugin extends Plugin {
     if (!existing) await leaf.setViewState({ type: VIEW_TYPE, active: true });
     await this.app.workspace.revealLeaf(leaf);
     (leaf.view as ReaderView).contentEl.focus();
+  }
+
+  /** 大きいカードと細長いカードを切り替える */
+  async toggleCardStyle(): Promise<void> {
+    this.settings.cardStyle = this.settings.cardStyle === "compact" ? "large" : "compact";
+    await this.saveAll();
+    this.rerender();
   }
 
   rerender(): void {

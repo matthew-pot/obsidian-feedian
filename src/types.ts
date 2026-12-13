@@ -27,6 +27,8 @@ export interface FeedianSettings {
   maxArticles: number;
   refreshMinutes: number;
   visibleColumns: number;
+  /** カードの見た目。large：サムネイルが大きいカード、compact：小さなサムネイルとタイトルだけの細長いカード */
+  cardStyle: "large" | "compact";
   /** 列の並び順（group の配列） */
   columnOrder: string[];
   subscriptions: Subscription[];

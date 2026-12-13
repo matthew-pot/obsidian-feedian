@@ -144,6 +144,8 @@ export class ReaderView extends ItemView {
     const root = this.contentEl;
     const hadFocus = root.contains(activeDocument.activeElement);
     root.empty();
+    const compact = this.plugin.settings.cardStyle === "compact";
+    root.toggleClass("feedian-compact", compact);
 
     const head = root.createDiv("feedian-head");
     const left = head.createDiv("feedian-head-left");
@@ -154,6 +156,12 @@ export class ReaderView extends ItemView {
     if (ex < 0 && this.columns.length > v) {
       right.createSpan({ cls: "feedian-status", text: t("view.range", { from: this.off + 1, to: this.off + v, total: this.columns.length }) });
     }
+    const style = right.createEl("button", {
+      cls: "clickable-icon",
+      attr: { "aria-label": compact ? t("view.cardLarge") : t("view.cardCompact") },
+    });
+    setIcon(style, compact ? "layout-grid" : "list");
+    style.onclick = () => void this.plugin.toggleCardStyle();
     const refresh = right.createEl("button", { cls: "clickable-icon", attr: { "aria-label": t("view.refresh") } });
     setIcon(refresh, "refresh-cw");
     refresh.onclick = () => void this.plugin.refreshAll(true);
@@ -274,9 +282,10 @@ export class ReaderView extends ItemView {
       }
       const summary = a.summaryTr || a.summary;
       if (summary) thumb.createDiv({ cls: "feedian-overlay", text: summary });
-      const title = card.createDiv({ cls: "feedian-card-title", text: a.titleTr || a.title });
+      const text = card.createDiv("feedian-card-text");
+      const title = text.createDiv({ cls: "feedian-card-title", text: a.titleTr || a.title });
       if (a.titleTr) title.setAttr("title", a.title);
-      const meta = card.createDiv("feedian-card-meta");
+      const meta = text.createDiv("feedian-card-meta");
       meta.createSpan({ text: a.feedTitle });
       meta.createSpan({ text: "·" });
       meta.createSpan({ text: timeAgo(a.published, this.plugin.i18n.lang) });
