@@ -1,6 +1,7 @@
 // RSS 2.0・RSS 1.0（RDF）・Atom・YouTube のフィードを読む。DOMParser を使う（Obsidian とテストの jsdom の両方にある）。
 
 import { parseFeedDate } from "./dates";
+import { unwrapNewsLink } from "./news";
 
 export interface ParsedItem {
   guid: string;
@@ -143,7 +144,8 @@ export function parseFeed(xml: string, feedUrl: string): ParsedFeed {
   const siteUrl = channel ? childText(channel, "link") || null : null;
   const itemEls = kind === "rss" && channel ? Array.from(channel.children).filter((c) => c.localName === "item") : byLocal(root, "item");
   const items = itemEls.map((e): ParsedItem => {
-    const link = childText(e, "link") || e.getAttribute("rdf:about") || "";
+    // Bing ニュースの経由のリンクは、元の記事に戻す（経由のたびに変わる値を含むので、識別子にも元の URL を使う）
+    const link = unwrapNewsLink(childText(e, "link") || e.getAttribute("rdf:about") || "");
     const encoded = childText(e, "encoded"); // content:encoded
     const description = childText(e, "description");
     const html = longest(encoded, description);
@@ -155,8 +157,9 @@ export function parseFeed(xml: string, feedUrl: string): ParsedFeed {
       published: toIso(childText(e, "pubDate") || childText(e, "date") || childText(e, "published") || childText(e, "updated")),
       html,
       summary: clip(htmlToText(description || encoded), 300),
-      thumbnail: mediaThumb(e) ?? enclosureImage(e) ?? firstImage(html, base),
-      author: childText(e, "creator") || childText(e, "author") || null,
+      // News:Image・News:Source は Bing ニュースの、記事の画像と配信元
+      thumbnail: mediaThumb(e) ?? enclosureImage(e) ?? firstImage(html, base) ?? (childText(e, "Image").replace(/^http:\/\//, "https://") || null),
+      author: childText(e, "creator") || childText(e, "author") || childText(e, "Source") || null,
       videoId: null,
     };
   });

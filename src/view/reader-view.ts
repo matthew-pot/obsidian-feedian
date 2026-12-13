@@ -588,6 +588,13 @@ export class ReaderView extends ItemView {
           const find = empty.createEl("button", { cls: "feedian-column-find", text: t("columns.findTopic", { topic }) });
           if (hidden) find.tabIndex = -1;
           find.addEventListener("click", () => this.plugin.openAddFeed(topic));
+          // その話題のニュース（Bing ニュースの検索結果）を、その話題の分野の列として購読する
+          const news = empty.createEl("button", { cls: "feedian-column-find", text: t("news.columnButton", { topic }) });
+          if (hidden) news.tabIndex = -1;
+          news.addEventListener("click", () => {
+            news.setAttr("disabled", "true");
+            void this.plugin.subscribeNews(topic, topField(concept)).finally(() => news.removeAttribute("disabled"));
+          });
         }
       }
     }

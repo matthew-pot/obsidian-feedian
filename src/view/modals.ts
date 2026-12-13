@@ -126,9 +126,37 @@ export class AddFeedModal extends Modal {
     // ウェブで探す（Claude）。カタログの候補より上に置くが、Enter で勝手に動かないよう、選択はカタログの候補に置く
     const webStart = this.rows.length;
     if (q && !url && !xs && this.plugin.canSearchWeb()) this.renderWeb(q);
+    // キーワードのニュース（Bing ニュースの検索結果）を購読する
+    if (q && !url && !xs) this.renderNews(q);
     const firstHit = this.rows.length;
     for (const h of hits) this.renderHit(h.feed, h.concept);
     this.select(hits.length ? firstHit : webStart);
+  }
+
+  /** キーワードのニュースを購読する行 */
+  private renderNews(q: string): void {
+    const { t, locale } = this.plugin.i18n;
+    const { market } = this.plugin.newsTarget(q);
+    let where = market;
+    try {
+      where = new Intl.DisplayNames([locale], { type: "language" }).of(market) ?? market;
+    } catch {
+      // 表示名が分からなければ市場のコードのまま
+    }
+    const row = this.listEl.createDiv({ cls: "feedian-search-row feedian-search-news", attr: { role: "option" } });
+    const info = row.createDiv("feedian-search-info");
+    info.createDiv({ cls: "feedian-search-title", text: t("news.row", { query: q }) });
+    info.createDiv({ cls: "feedian-search-meta", text: t("news.rowMeta", { market: where }) });
+    const btn = row.createEl("button", { cls: "feedian-search-btn", text: t("search.subscribe") });
+    const act = () => {
+      btn.setAttr("disabled", "true");
+      void this.plugin.subscribeNews(q).then((ok) => (ok ? this.close() : btn.removeAttribute("disabled")));
+    };
+    btn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      act();
+    });
+    this.addRow(row, act);
   }
 
   /** ウェブ検索の状態（問い合わせが変わったら最初から） */

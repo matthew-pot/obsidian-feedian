@@ -11,6 +11,7 @@ import { languageOrder, resolveTag, tagQuotas, searchCatalog, suggestFeeds, type
 import { topField, CONTENT_LANGS, normalizeTerm } from "./catalog/vocab";
 import { claudeFindSources, codexFindSources, gatewayFindSources, aiAvailable, findClaude, findCodex, gatewayReady, LOCAL_MIN_CHARS_PER_SEC, markLocalSlow, onLocalSlow } from "./ai";
 import { resolveSource, type FoundFeed } from "./feeds/discover";
+import { newsFeedUrl, newsLanguage, newsMarket } from "./feeds/news";
 import { RelatedService } from "./related/service";
 import { RankService } from "./rank/service";
 import { ReaderView, VIEW_TYPE } from "./view/reader-view";
@@ -674,7 +675,26 @@ export default class FeedianPlugin extends Plugin {
     return { status: res.status, text: res.status === 200 ? res.text : "", etag: h["etag"], lastModified: h["last-modified"] };
   }
 
-  async addFeed(input: string, group: string): Promise<boolean> {
+  /** キーワードのニュースの、言語と市場（検索語の文字と、読む言語・国から） */
+  newsTarget(query: string): { lang: string; market: string } {
+    const lang = newsLanguage(query, detectLanguage(query), this.settings.languages, this.uiContentLang);
+    return { lang, market: newsMarket(lang, this.settings.regions) };
+  }
+
+  /**
+   * キーワードのニュースを購読する（Bing ニュースの検索結果の RSS）。
+   * 列は group（なければ、検索語が語彙にあればその分野、なければ検索語）
+   */
+  async subscribeNews(query: string, group?: string): Promise<boolean> {
+    const q = query.trim();
+    if (!q) return false;
+    const { market } = this.newsTarget(q);
+    const concept = resolveTag(q);
+    const g = group ?? (concept ? topField(concept) : q.slice(0, 40));
+    return this.addFeed(newsFeedUrl(q, market), g, this.i18n.t("news.feedTitle", { query: q }));
+  }
+
+  async addFeed(input: string, group: string, title?: string): Promise<boolean> {
     const { t } = this.i18n;
     const xs = parseXSource(input);
     if (xs) return this.addX(xs, group);
@@ -719,7 +739,7 @@ export default class FeedianPlugin extends Plugin {
       const sub: Subscription = {
         id: newId(),
         url,
-        title: parsed.title || new URL(url).hostname,
+        title: title || parsed.title || new URL(url).hostname,
         siteUrl: parsed.siteUrl ?? undefined,
         lang: normalizeLang(parsed.language),
         kind: parsed.items.some((i) => i.videoId) ? "video" : "article",
@@ -1028,6 +1048,10 @@ export default class FeedianPlugin extends Plugin {
   private async ingest(sub: Subscription, parsed: ParsedFeed): Promise<number> {
     const first = !Object.keys(this.data.seen).some((k) => k.startsWith(sub.id + "|"));
     let items = parsed.items.filter((it) => !this.data.seen[`${sub.id}|${it.guid}`]);
+    // 別のフィード（キーワードのニュースと、その記事を出したサイトのフィードなど）で取り込み済みの記事は、取り込まない
+    const have = new Set(this.store.all().map((a) => a.url).filter(Boolean));
+    for (const it of items) if (it.link && have.has(it.link)) this.data.seen[`${sub.id}|${it.guid}`] = Date.now();
+    items = items.filter((it) => !it.link || !have.has(it.link));
     if (first) {
       items = items.sort((a, b) => (b.published ?? "").localeCompare(a.published ?? "")).slice(0, FIRST_FETCH_LIMIT);
       // 取り込まなかった古いものも「見た」ことにする

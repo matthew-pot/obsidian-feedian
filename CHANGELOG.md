@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.13.0 — 2026-12-14
+
+- **Subscribe to news on any keywords.** Type words in the search (**+**) and choose **Subscribe to news on “…”**: Feedian subscribes to Bing News results for them, newest first, as a feed of its own. You can follow a topic even when no site offers a feed for it. The language and country of the results come from the keywords and your reading languages and countries (Simplified Chinese uses Singapore, as Bing returns nothing for mainland China). The keywords are sent to Bing; this uses Bing’s public RSS output, not an official API, so it may change.
+- **An empty tag or note column** also offers **Subscribe to news on …** for each of its main topics, so the column can fill at once.
+- **Links go straight to the article.** Bing’s click-through links are replaced by the original article’s address, so opening an article does not pass through Bing, and an article is never taken in twice because the link changed. Each article keeps its outlet’s name and image.
+- **The same article from two feeds is taken in once.** An article whose address is already in your vault (from a site’s own feed and a news search, for example) is skipped.
+
 ## 0.12.0 — 2026-12-14
 
 - **Good and bad.** Rate an article with 👍 or 👎 in the article window, or press **+** or **−** (in the reader too). Ratings are only for you: they shape your Recommended order and are never shared. A bad rating tells Feedian clearly that you do not want more like it, which closing an article quickly cannot. Saving still counts like a good rating; rating a saved article bad takes the save out of the picture. Press the same button again to undo. A bad rating also lowers the feed a little in Recommended order (a bad article counts like three you passed over), and undoing it restores the feed. The rating is also written to the article note’s `rating` property (`good` or `bad`), so Bases can use it. Rated cards show a thumb in the corner.
