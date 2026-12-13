@@ -237,6 +237,15 @@
   right: 8px;
   top: 8px;
 }
+/* 自分の評価（Good・Bad） */
+.feedian-badge-rating {
+  left: 8px;
+  top: 8px;
+}
+/* 評価のボタンはアイコンだけ（ラベルは読み上げ用に残す） */
+.feedian-action-icon > span:last-child {
+  display: none;
+}
 .feedian-card-title {
   padding: 8px 10px 2px;
   font-weight: 600;
@@ -589,6 +598,10 @@
 .feedian-compact .feedian-badge svg {
   width: 10px;
   height: 10px;
+}
+.feedian-compact .feedian-badge-rating {
+  left: 3px;
+  top: 3px;
 }
 .feedian-compact .feedian-badge-video {
   left: 3px;
@@ -1261,4 +1274,12 @@
 /* 設定の説明で改行を生かす（ローカル LLM の検出の結果など） */
 .feedian-pre-line {
   white-space: pre-line;
+}
+/* ノートの列：ノートとつながる理由 */
+.feedian-card-why {
+  font-size: var(--font-ui-smaller);
+  color: var(--text-accent);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }

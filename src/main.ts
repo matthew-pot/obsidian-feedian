@@ -1,6 +1,6 @@
 import { Notice, Plugin, TFile, debounce, getLanguage, requestUrl } from "obsidian";
 import bundledCatalog from "../catalog/feeds.json";
-import type { ArticleMeta, FeedianData, FeedianSettings, Subscription } from "./types";
+import type { ArticleMeta, FeedianData, FeedianSettings, Rating, Subscription } from "./types";
 import { defaultSettings, FeedianSettingTab } from "./settings";
 import { I18n, contentLangFor } from "./i18n";
 import { ArticleStore } from "./store";
@@ -14,6 +14,7 @@ import { resolveSource, type FoundFeed } from "./feeds/discover";
 import { RelatedService } from "./related/service";
 import { RankService } from "./rank/service";
 import { ReaderView, VIEW_TYPE } from "./view/reader-view";
+import { NOTE_PREFIX } from "./view/columns";
 import { LocaleModal } from "./view/locale-modal";
 import { REGIONAL_FIELDS } from "./catalog/regions";
 import { AddFeedModal, ColumnModal, ConfirmModal, SuggestModal } from "./view/modals";
@@ -87,6 +88,16 @@ export default class FeedianPlugin extends Plugin {
     this.addCommand({ id: "open-settings", name: t("cmd.settings"), callback: () => this.openSettings() });
     this.addCommand({ id: "suggest-feeds", name: t("cmd.suggest"), callback: () => this.openSuggestions() });
     this.addCommand({ id: "add-column", name: t("view.addColumn"), callback: () => this.openColumns() });
+    this.addCommand({
+      id: "add-note-column",
+      name: t("columns.noteCommand"),
+      checkCallback: (checking) => {
+        const f = this.app.workspace.getActiveFile();
+        if (!f || !this.canBeNoteColumn(f) || this.settings.customColumns.includes(NOTE_PREFIX + f.path)) return false;
+        if (!checking) void this.addColumn(NOTE_PREFIX + f.path).then(() => this.activateView());
+        return true;
+      },
+    });
     // 記事の操作（Feedly・Inoreader と同じキーを、リーダーの画面の中で受け付ける。ここではコマンドとしても出す）
     const viewCmd = (id: string, name: string, fn: (v: ReaderView) => void) =>
       this.addCommand({
@@ -106,6 +117,8 @@ export default class FeedianPlugin extends Plugin {
     viewCmd("view-original", t("cmd.viewOriginal"), (v) => this.openOriginal(this.currentArticle(v)));
     viewCmd("save-article", t("cmd.save"), (v) => void this.toggleSaved(this.currentArticle(v)));
     viewCmd("read-article", t("cmd.read"), (v) => void this.toggleRead(this.currentArticle(v)));
+    viewCmd("rate-good", t("cmd.good"), (v) => void this.rate(this.currentArticle(v), "good"));
+    viewCmd("rate-bad", t("cmd.bad"), (v) => void this.rate(this.currentArticle(v), "bad"));
     viewCmd("translate-article", t("cmd.translate"), (v) => {
       const a = this.currentArticle(v);
       if (a) void this.ensureTranslation(a.path);
@@ -131,6 +144,30 @@ export default class FeedianPlugin extends Plugin {
         if (f instanceof TFile) this.store.refreshFile(f);
         this.related.rename(old, f.path);
         this.rank.renamed(old, f.path);
+        // ノートの列は、ノートの名前を変えても付いていく
+        const from = NOTE_PREFIX + old;
+        const s = this.settings;
+        if (s.customColumns.includes(from)) {
+          const to = NOTE_PREFIX + f.path;
+          s.customColumns = s.customColumns.map((k) => (k === from ? to : k));
+          s.columnOrder = s.columnOrder.map((k) => (k === from ? to : k));
+          void this.saveAll();
+          this.rerender();
+        }
+      }),
+    );
+    // ノートの右クリック：そのノートに近い記事の列を足す
+    this.registerEvent(
+      this.app.workspace.on("file-menu", (menu, file) => {
+        if (!(file instanceof TFile) || !this.canBeNoteColumn(file)) return;
+        const key = NOTE_PREFIX + file.path;
+        if (this.settings.customColumns.includes(key)) return;
+        menu.addItem((i) =>
+          i
+            .setTitle(t("columns.noteMenu"))
+            .setIcon("columns-3")
+            .onClick(() => void this.addColumn(key)),
+        );
       }),
     );
 
@@ -463,6 +500,11 @@ export default class FeedianPlugin extends Plugin {
     return this.addFeed(feed.url, group);
   }
 
+  /** ノートの列にできるノートか（Markdown のノートで、記事のノートではない） */
+  canBeNoteColumn(file: TFile): boolean {
+    return file.extension === "md" && !this.store.inFolder(file.path);
+  }
+
   openColumns(): void {
     new ColumnModal(this.app, this).open();
   }
@@ -599,6 +641,20 @@ export default class FeedianPlugin extends Plugin {
     this.rank.log(a.path, a.saved ? "unsave" : "save");
     await this.store.setFlag(a.path, "saved", !a.saved);
     new Notice(this.i18n.t(a.saved ? "notice.savedOn" : "notice.savedOff"), 1500);
+  }
+
+  /** 評価を付ける。同じ評価をもう一度付けると取り消す */
+  async rate(a: ArticleMeta | undefined, value: Rating): Promise<void> {
+    if (!a) return;
+    const next = a.rating === value ? undefined : value;
+    this.rank.log(a.path, next ?? "unrate");
+    await this.store.setRating(a.path, next);
+    // 評価が何に使われるかの説明は、最初の1回だけ出す。あとはカードとボタンの表示で分かる
+    if (next && !this.data.ratingHintShown) {
+      this.data.ratingHintShown = true;
+      new Notice(this.i18n.t(next === "good" ? "notice.goodOn" : "notice.badOn"), 4000);
+      await this.saveAll();
+    }
   }
 
   async toggleRead(a: ArticleMeta | undefined): Promise<void> {

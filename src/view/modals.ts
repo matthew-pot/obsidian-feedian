@@ -4,7 +4,7 @@ import type FeedianPlugin from "../main";
 import type { CatalogFeed, Suggestion } from "../catalog/catalog";
 import type { FoundFeed } from "../feeds/discover";
 import { conceptLabel, CONCEPTS, VOCAB, normalizeTerm, topField } from "../catalog/vocab";
-import { columnKeyFor, columnLabel, VIDEO_COLUMN, WORD_PREFIX } from "./columns";
+import { columnKeyFor, columnLabel, NOTE_PREFIX, noteName, TAG_PREFIX, VIDEO_COLUMN, WORD_PREFIX } from "./columns";
 import { regionName } from "../catalog/regions";
 
 /**
@@ -328,6 +328,8 @@ export class ColumnModal extends Modal {
   private rows: { act: () => void; el: HTMLElement }[] = [];
   private sel = 0;
   private listEl!: HTMLElement;
+  /** Vault を読み込み始めたか（タグの候補のため） */
+  private loadingTags = false;
   /** 概念 id → カタログでその話題（とその下位）を扱うフィードの数 */
   private counts = new Map<string, number>();
 
@@ -431,6 +433,16 @@ export class ColumnModal extends Modal {
     // 足した列のうち、語彙にないもの（自由な言葉）は、検索語がないときに先頭に出して外せるようにする
     const words = this.query ? [] : custom.filter((k) => k.startsWith(WORD_PREFIX));
     for (const k of words) this.renderRow(k, columnLabel(k, ui, t("columns.video")), t("columns.wordMeta"));
+    // ノートの列：足したものは検索語がないときに先頭に。検索語があれば、名前の合うノートを出す
+    const notes = this.query ? this.noteMatches() : custom.filter((k) => k.startsWith(NOTE_PREFIX)).map((k) => k.slice(NOTE_PREFIX.length));
+    for (const p of notes) this.renderRow(NOTE_PREFIX + p, t("columns.note", { name: noteName(p) }), t("columns.noteMeta", { folder: p.includes("/") ? p.slice(0, p.lastIndexOf("/")) : "/" }));
+    // Vault のタグ：意味（話題）の分かるタグを、付いているノートの多い順に。検索語があれば名前の合うもの
+    for (const x of this.tagMatches())
+      this.renderRow(
+        TAG_PREFIX + x.tag,
+        `#${x.tag}`,
+        t("columns.tagMeta", { topics: x.senses.map((s) => conceptLabel(s.concept, ui)).join(t("why.sep")), count: x.notes }),
+      );
     for (const id of this.candidates()) {
       if (id === VIDEO_COLUMN) {
         this.renderRow(id, t("columns.video"), t("columns.videoMeta"));
@@ -446,6 +458,37 @@ export class ColumnModal extends Modal {
     if (wordKey.startsWith(WORD_PREFIX)) this.renderRow(wordKey, t("columns.word", { text: this.query }), t("columns.wordMeta"));
     if (!this.rows.length) this.listEl.createDiv({ cls: "feedian-search-empty", text: t("search.none") });
     this.select(Math.min(this.sel, this.rows.length - 1));
+  }
+
+  /** 列の候補にする Vault のタグ。検索語がなければ、足したものと、ノートの多い順に 8 個。Vault の読み込みが済むまでは空 */
+  private tagMatches(): { tag: string; notes: number; senses: { concept: string }[] }[] {
+    const related = this.plugin.related;
+    const all = related.meaningfulTags();
+    if (!all) {
+      if (!this.loadingTags) {
+        this.loadingTags = true;
+        void related.ensure().then(() => this.renderList());
+      }
+      return [];
+    }
+    const added = new Set(this.plugin.settings.customColumns.filter((k) => k.startsWith(TAG_PREFIX)).map((k) => normalizeTerm(k.slice(TAG_PREFIX.length))));
+    const q = normalizeTerm(this.query);
+    if (q) return all.filter((x) => normalizeTerm(x.tag).includes(q)).slice(0, 5);
+    return [...all.filter((x) => added.has(normalizeTerm(x.tag))), ...all.filter((x) => !added.has(normalizeTerm(x.tag))).slice(0, 8)];
+  }
+
+  /** 検索語が名前に入っているノート（記事のノートは除く）。前方一致を先に、同じなら最近変えたものから5件 */
+  private noteMatches(): string[] {
+    const q = normalizeTerm(this.query);
+    if (q.length < 2) return [];
+    return this.app.vault
+      .getMarkdownFiles()
+      .filter((f) => this.plugin.canBeNoteColumn(f))
+      .map((f) => ({ f, n: normalizeTerm(f.basename) }))
+      .filter((x) => x.n.includes(q))
+      .sort((a, b) => Number(b.n.startsWith(q)) - Number(a.n.startsWith(q)) || b.f.stat.mtime - a.f.stat.mtime)
+      .slice(0, 5)
+      .map((x) => x.f.path);
   }
 
   private renderRow(key: string, title: string, meta: string, indent = false): void {

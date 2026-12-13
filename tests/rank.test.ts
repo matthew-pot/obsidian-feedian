@@ -72,6 +72,34 @@ describe("ranking", () => {
     expect(s2.get("a-car2")!.interest).toBeLessThan(s2.get("a-sleep2")!.interest);
   });
 
+  it("learns from Good and Bad, counting only the last rating of an article", () => {
+    const base = setup({ noteUses: new Map() }).ctx;
+    const ev = (p: string, k: "good" | "bad" | "unrate" | "save" | "read", h: number) => ({ p, f: "f1", k, t: NOW - h * H });
+    // Bad はすぐ閉じたより強い否定：読んだ記事が1本あっても、Bad の話題は下がる
+    const bad = { ...base, interactions: [ev("a-sleep1", "read", 3), ev("a-car1", "bad", 1)] };
+    const s1 = scoreArticles([art("a-car2", 3), art("a-sleep2", 3)], bad);
+    expect(s1.get("a-car2")!.interest).toBeLessThan(s1.get("a-sleep2")!.interest);
+    expect(buildSeeds(bad, DEFAULT_PARAMS).negCoef).toBeGreaterThan(buildSeeds({ ...base, interactions: [ev("a-sleep1", "read", 3), { ...ev("a-car1", "read", 1), k: "bounce" as const }] }, DEFAULT_PARAMS).negCoef);
+    // Bad を取り消すと、否定は残らない
+    const undone = { ...base, interactions: [ev("a-car1", "bad", 2), ev("a-car1", "unrate", 1)] };
+    expect(buildSeeds(undone, DEFAULT_PARAMS).neg.size).toBe(0);
+    // Bad から Good に付け直すと、Good だけが数えられる
+    const changed = { ...base, interactions: [ev("a-car1", "bad", 2), ev("a-car1", "good", 1)] };
+    const seeds = buildSeeds(changed, DEFAULT_PARAMS);
+    expect(seeds.neg.size).toBe(0);
+    expect(seeds.pos.size).toBeGreaterThan(0);
+  });
+
+  it("counts a save like Good, but not once the article is rated Bad", () => {
+    const base = setup({ noteUses: new Map() }).ctx;
+    const ev = (k: "save" | "bad", h: number) => ({ p: "a-car1", f: "f1", k, t: NOW - h * H });
+    expect(buildSeeds({ ...base, interactions: [ev("save", 1)] }, DEFAULT_PARAMS).pos.size).toBeGreaterThan(0);
+    // 保存したあと Bad：保存の分は数えず、否定だけが残る
+    const seeds = buildSeeds({ ...base, interactions: [ev("save", 2), ev("bad", 1)] }, DEFAULT_PARAMS);
+    expect(seeds.pos.size).toBe(0);
+    expect(seeds.neg.size).toBeGreaterThan(0);
+  });
+
   it("does not let one quick close outweigh much positive evidence", () => {
     const base = setup({ noteUses: new Map() }).ctx;
     const reads = ["a-car1", "a-car2"].flatMap((p) => [1, 2, 3].map((h) => ({ p, f: "f1", k: "read" as const, t: NOW - h * H })));
@@ -128,6 +156,15 @@ describe("ranking", () => {
     const aff = feedAffinity(["liked", "ignored", "new"], { ...ctx, feedStats: stats }, DEFAULT_PARAMS);
     expect(aff.get("liked")!).toBeGreaterThan(aff.get("new")!);
     expect(aff.get("new")!).toBeGreaterThan(aff.get("ignored")!);
+  });
+
+  it("lowers a feed whose articles were rated Bad, and restores it when the rating is undone", () => {
+    const { ctx } = setup({ noteUses: new Map() });
+    const ev = (p: string, f: string, k: "bad" | "unrate", h: number) => ({ p, f, k, t: NOW - h * H });
+    const bad = feedAffinity(["a", "b"], { ...ctx, interactions: [ev("x1", "a", "bad", 2), ev("x2", "a", "bad", 1)] }, DEFAULT_PARAMS);
+    expect(bad.get("a")!).toBeLessThan(bad.get("b")!);
+    const undone = feedAffinity(["a", "b"], { ...ctx, interactions: [ev("x1", "a", "bad", 2), ev("x1", "a", "unrate", 1)] }, DEFAULT_PARAMS);
+    expect(undone.get("a")!).toBeCloseTo(undone.get("b")!);
   });
 
   it("lets articles from slow feeds stay fresh longer", () => {

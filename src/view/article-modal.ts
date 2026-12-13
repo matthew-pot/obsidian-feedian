@@ -6,8 +6,9 @@ import { Component, MarkdownRenderer, Modal, setIcon } from "obsidian";
 import type FeedianPlugin from "../main";
 import type { ReaderView } from "./reader-view";
 import { formatDateTime, timeAgo } from "./time";
-import type { RelatedHit, Why } from "../related/engine";
-import { conceptLabel, CONTENT_LANGS } from "../catalog/vocab";
+import type { RelatedHit } from "../related/engine";
+import { formatWhy } from "./why";
+import { CONTENT_LANGS } from "../catalog/vocab";
 import { LANG_NAMES } from "../settings";
 
 export class ArticleModal extends Modal {
@@ -37,6 +38,11 @@ export class ArticleModal extends Modal {
     s.register([], "v", () => (this.plugin.openOriginal(this.plugin.store.get(this.path)), false));
     s.register([], "s", () => (void this.plugin.toggleSaved(this.plugin.store.get(this.path)).then(() => this.renderTop()), false));
     s.register([], "m", () => (void this.plugin.toggleRead(this.plugin.store.get(this.path)), false));
+    const rate = (value: "good" | "bad") => () => (void this.plugin.rate(this.plugin.store.get(this.path), value).then(() => this.renderTop()), false);
+    s.register([], "+", rate("good"));
+    s.register(["Shift"], "+", rate("good"));
+    s.register([], "=", rate("good"));
+    s.register([], "-", rate("bad"));
     s.register([], "t", () => (void this.toggleTranslation(), false));
   }
 
@@ -150,6 +156,13 @@ export class ArticleModal extends Modal {
     sel.value = this.plugin.translateTarget();
     sel.onchange = () => void this.changeTarget(sel.value);
     btn("bookmark", meta.saved ? t("popup.saved") : t("popup.save"), () => void this.plugin.toggleSaved(meta).then(() => this.renderTop()), meta.saved);
+    // 評価（自分の並び順にだけ使う）。ラベルは画面を狭くしないよう、アイコンだけにする
+    const rateBtn = (value: "good" | "bad") => {
+      const b = btn(value === "good" ? "thumbs-up" : "thumbs-down", t(value === "good" ? "popup.good" : "popup.bad"), () => void this.plugin.rate(this.plugin.store.get(this.path), value).then(() => this.renderTop()), meta.rating === value);
+      b.addClass("feedian-action-icon");
+    };
+    rateBtn("good");
+    rateBtn("bad");
     btn("external-link", t("popup.original"), () => this.plugin.openOriginal(meta));
     const close = actions.createEl("button", { cls: "clickable-icon feedian-close", attr: { "aria-label": t("popup.close") } });
     setIcon(close, "x");
@@ -259,7 +272,7 @@ export class ArticleModal extends Modal {
     setIcon(row.createSpan(), hit.kind === "article" ? "newspaper" : "file-text");
     row.createSpan({ text: meta ? this.plugin.displayTitle(meta) : file.basename });
     b.createDiv({ cls: "feedian-related-path", text: meta ? meta.feedTitle : (file.parent?.path ?? "") });
-    b.createDiv({ cls: "feedian-related-why", text: this.formatWhy(hit.why) });
+    b.createDiv({ cls: "feedian-related-why", text: formatWhy(hit.why, this.app, this.plugin.i18n, this.plugin.uiContentLang) });
     b.onclick = () => {
       if (hit.kind === "article" && meta) {
         void this.show(hit.id);
@@ -270,18 +283,4 @@ export class ArticleModal extends Modal {
     };
   }
 
-  private formatWhy(why: Why): string {
-    const { t } = this.plugin.i18n;
-    if (why.kind === "mention") return t("why.mention");
-    const label = (it: { type: string; value: string }) => {
-      if (it.type === "term") return t("why.term", { term: it.value });
-      if (it.type === "concept") return conceptLabel(it.value, this.plugin.uiContentLang);
-      if (it.type === "tag") return `#${it.value}`;
-      const f = this.app.vault.getFileByPath(it.value);
-      return `[[${f?.basename ?? it.value}]]`;
-    };
-    const items = why.items.map(label);
-    if (why.kind === "shared") return t("why.shared", { items: items.join(t("why.sep")) });
-    return t("why.path", { items: items.join(" → ") || "…" });
-  }
 }

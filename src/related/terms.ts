@@ -39,13 +39,38 @@ function segmenter(lang: string): Intl.Segmenter {
 }
 
 const CJK = /[぀-ヿ㐀-鿿가-힯]/;
+const KATAKANA = /^[゠-ヿｦ-ﾟ]+$/u;
+
+/**
+ * 語のように見える区切りを順に返す。続けて並んだカタカナの区切りは1語につなぐ。
+ * Intl.Segmenter は辞書にないカタカナ語を途中で切る（「プラグイン」→「プラグ」「イン」）ので、
+ * そのままだと「イン」のような切れ端が別の語（「カーネイジ」の一部など）と一致してしまう。
+ */
+function* joinKatakana(segments: Iterable<Intl.SegmentData>): Generator<string> {
+  let run = "";
+  let end = -1;
+  for (const seg of segments) {
+    const kata = seg.isWordLike && KATAKANA.test(seg.segment);
+    if (kata && run && seg.index === end) {
+      run += seg.segment;
+      end = seg.index + seg.segment.length;
+      continue;
+    }
+    if (run) yield run;
+    run = "";
+    if (kata) {
+      run = seg.segment;
+      end = seg.index + seg.segment.length;
+    } else if (seg.isWordLike) yield seg.segment;
+  }
+  if (run) yield run;
+}
 
 /** 語の一覧（正規化済み、重複あり＝出現回数に使う） */
 export function tokenize(text: string, lang = "und"): string[] {
   const out: string[] = [];
-  for (const seg of segmenter(lang).segment(text)) {
-    if (!seg.isWordLike) continue;
-    const w = normalizeTerm(seg.segment);
+  for (const segment of joinKatakana(segmenter(lang).segment(text))) {
+    const w = normalizeTerm(segment);
     if (!w || STOP.has(w)) continue;
     if (/^[\d.,]+$/.test(w)) continue;
     // ひらがなだけの語は機能語が多いので除く
@@ -60,25 +85,43 @@ export function tokenize(text: string, lang = "und"): string[] {
  * 本文から概念を拾うときに使わない、意味の広すぎる表記。利用者のタグの解決には使う。
  * 例：英語の reading や memory は「読書」「記憶」以外の意味でもよく出てくる。
  */
-const AMBIGUOUS = new Set(
+export const AMBIGUOUS = new Set(
   ["reading", "books", "learning", "memory", "study", "life", "home", "local", "news", "world", "international", "research", "money",
     "budget", "diet", "stress", "brain", "trip", "food", "art", "design", "energy", "space", "cloud", "game", "games", "sport", "drama",
     "camera", "drawing", "craft", "habits", "tax", "law", "legal", "font", "devices", "web", "internet", "mobile", "music", "film",
-    "本", "研究", "生活", "地方"].map((w) => normalizeTerm(w)),
+    "本", "研究", "生活", "地方", "ローカル"].map((w) => normalizeTerm(w)),
 );
 
 /** 文章に現れる語彙の概念（どの言語の表記でも）。 */
 export function conceptsIn(text: string, tokens: string[]): Set<string> {
-  const found = new Set<string>();
-  const tokenSet = new Set(tokens);
+  return new Set(conceptCounts(text, tokens).keys());
+}
+
+/**
+ * 文章に現れる語彙の概念と、その表記が出てくる回数（どの言語の表記でも、合計）。
+ * 空白で区切られる言語は語として一致、CJK は部分一致（3文字以上の表記、または2文字の表記が語として一致）
+ */
+export function conceptCounts(text: string, tokens: string[]): Map<string, number> {
+  const found = new Map<string, number>();
+  const tf = new Map<string, number>();
+  for (const t of tokens) tf.set(t, (tf.get(t) ?? 0) + 1);
   const flat = normalizeTerm(text);
   for (const [term, id] of TERM_INDEX) {
     if (term.length < 2 || AMBIGUOUS.has(term)) continue;
-    // 空白で区切られる言語は語として一致、CJK は部分一致（3文字以上の表記、または2文字の表記が語として一致）
-    if (tokenSet.has(term)) found.add(id);
-    else if (CJK.test(term) && term.length >= 3 && flat.includes(term)) found.add(id);
+    let n = tf.get(term) ?? 0;
+    if (!n && CJK.test(term) && term.length >= 3) n = flat.split(term).length - 1;
+    if (n) found.set(id, (found.get(id) ?? 0) + n);
   }
   return found;
+}
+
+/**
+ * そのノートの話題といえる概念：2回以上出てくるもの（ルーンの有意語の考え方）。
+ * 一度だけの言及は「その会社の歴史」のように、たまたま触れただけのことが多い。
+ * 題名は文章の先頭に2回入れてあるので、題名にある概念はここに入る。
+ */
+export function salientConcepts(counts: Map<string, number>): Set<string> {
+  return new Set([...counts].filter(([, n]) => n >= 2).map(([id]) => id));
 }
 
 /** tf-idf で上位の語を選ぶ。df は全文書での出現文書数、n は文書数。 */

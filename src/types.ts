@@ -131,7 +131,12 @@ export interface FeedianData {
   feedStats?: Record<string, StoredFeedStat>;
   /** サイト（ホスト名）ごとのファビコンの URL。"" は見つからなかったもの */
   favicons?: Record<string, string>;
+  /** 評価（Good・Bad）の説明の通知を出したか（最初の1回だけ出す） */
+  ratingHintShown?: boolean;
 }
+
+/** 利用者の評価 */
+export type Rating = "good" | "bad";
 
 /** 記事のノートの frontmatter から読む情報 */
 export interface ArticleMeta {
@@ -150,6 +155,8 @@ export interface ArticleMeta {
   trLang: string;
   read: boolean;
   saved: boolean;
+  /** 利用者の評価（Good・Bad）。付けていなければ undefined。外には出さず、並び順だけに使う */
+  rating?: Rating;
   fulltext: string;
   video: string;
 }

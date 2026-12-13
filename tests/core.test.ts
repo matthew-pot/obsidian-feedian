@@ -185,3 +185,12 @@ describe("discoverIcons", () => {
     expect(discoverIcons("<head><title>x</title></head>", "https://ex.com/")).toEqual([]);
   });
 });
+
+describe("katakana words", () => {
+  it("keeps a katakana word whole, so a fragment does not match other words", () => {
+    expect(tokenize("プラグインの使い方", "ja")).toContain("プラグイン");
+    expect(tokenize("プラグインの使い方", "ja")).not.toContain("イン");
+    // 間に別の文字があれば、つながない
+    expect(tokenize("ローカル・ファースト", "ja")).not.toContain("ローカルファースト");
+  });
+});

@@ -6,7 +6,7 @@
 
 import { Graph, labelPropagation, personalizedPageRank } from "../graph/graph";
 import { normalizeTerm } from "../catalog/vocab";
-import { conceptsIn, tokenize, topTerms } from "./terms";
+import { conceptCounts, salientConcepts, tokenize, topTerms } from "./terms";
 
 export interface DocInput {
   id: string;
@@ -51,6 +51,8 @@ interface DocState {
   input: DocInput;
   tokens: string[];
   concepts: Set<string>;
+  /** 話題といえる概念（2回以上出てくるもの。題名にあるものを含む） */
+  salient: Set<string>;
   titleKey: string;
   key: string;
 }
@@ -65,6 +67,8 @@ export class RelatedEngine {
   private community: Map<string, string> | null = null;
   /** 出発点を偏らせない場合に各記事へ届く量（ネットワークを作り直したら計算し直す） */
   private base: Map<string, number> | null = null;
+  /** ネットワークが変わるたびに増える（タグの意味の計算結果を使い回してよいかの判断に使う） */
+  revision = 0;
 
   get size(): number {
     return this.docs.size;
@@ -81,18 +85,24 @@ export class RelatedEngine {
     if (prev && doc.version !== undefined && prev.key === key) return;
     const text = `${doc.title}\n${doc.title}\n${doc.text.slice(0, TEXT_LIMIT)}`;
     const tokens = tokenize(text, doc.lang);
+    const counts = conceptCounts(text, tokens);
     this.docs.set(doc.id, {
       input: doc,
       tokens,
-      concepts: conceptsIn(text, tokens),
+      concepts: new Set(counts.keys()),
+      salient: salientConcepts(counts),
       titleKey: normalizeTerm(doc.title),
       key,
     });
     this.graph = null;
+    this.revision++;
   }
 
   remove(id: string): void {
-    if (this.docs.delete(id)) this.graph = null;
+    if (this.docs.delete(id)) {
+      this.graph = null;
+      this.revision++;
+    }
   }
 
   rename(oldId: string, newId: string): void {
@@ -102,6 +112,7 @@ export class RelatedEngine {
     d.input = { ...d.input, id: newId };
     this.docs.set(newId, d);
     this.graph = null;
+    this.revision++;
   }
 
   private build(): Graph {
@@ -150,6 +161,13 @@ export class RelatedEngine {
     const out = new Set<string>();
     for (const v of g.neighbors(`d:${id}`).keys()) if (!v.startsWith("d:")) out.add(v);
     return out;
+  }
+
+  /** Vault のノート（記事を除く）の、タグ・話題といえる概念・リンク先。タグの意味を求めるのに使う */
+  notes(): { id: string; tags: string[]; concepts: Set<string>; links: string[] }[] {
+    return [...this.docs.values()]
+      .filter((d) => d.input.kind === "note")
+      .map((d) => ({ id: d.input.id, tags: d.input.tags ?? [], concepts: d.salient, links: d.input.links ?? [] }));
   }
 
   /** 文書がネットワークにあるか */

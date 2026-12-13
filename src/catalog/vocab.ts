@@ -17,6 +17,19 @@ export interface Concept {
   labels: Partial<Record<ContentLang, string>> & { en: string };
   /** 別の表記（言語を問わない） */
   alt?: string[];
+  /**
+   * 分類の軸（ランガナタンのファセット）。ふつうは主題（何について）。"scope" は報道の範囲（国際・地域）で、
+   * 主題とは別の軸なので、タグの意味を推定するときには使わない（「国際」という語が出てくるだけで「国際ニュース」にしない）
+   */
+  facet?: "scope";
+}
+
+/** 報道の範囲を表す概念（主題ではない） */
+const SCOPE_CONCEPTS = new Set(["world-news", "local"]);
+
+/** 主題の概念か（範囲の軸でない） */
+export function isSubject(id: string): boolean {
+  return !!CONCEPTS.get(id) && CONCEPTS.get(id)?.facet !== "scope";
 }
 
 type L13 = [string, string, string, string, string, string, string, string, string, string, string, string, string];
@@ -34,7 +47,7 @@ const FIELDS: Concept[] = [
   { id: "science", labels: l13(["Science", "科学", "과학", "科学", "科學", "Ciencia", "Ciência", "العلوم", "विज्ञान", "Sains", "Science", "Wissenschaft", "Scienza"]), alt: ["サイエンス", "research", "研究"] },
   { id: "health", labels: l13(["Health & medicine", "健康・医療", "건강·의료", "健康与医疗", "健康與醫療", "Salud y medicina", "Saúde e medicina", "الصحة والطب", "स्वास्थ्य और चिकित्सा", "Kesehatan", "Santé et médecine", "Gesundheit & Medizin", "Salute e medicina"]), alt: ["health", "健康", "医療", "medical"], related: ["science"] },
   { id: "environment", labels: l13(["Environment & energy", "環境・エネルギー", "환경·에너지", "环境与能源", "環境與能源", "Medio ambiente y energía", "Meio ambiente e energia", "البيئة والطاقة", "पर्यावरण और ऊर्जा", "Lingkungan & energi", "Environnement et énergie", "Umwelt & Energie", "Ambiente ed energia"]), alt: ["環境", "エネルギー", "environment", "energy"], related: ["science"] },
-  { id: "business", labels: l13(["Business & economy", "ビジネス・経済", "비즈니스·경제", "商业与经济", "商業與經濟", "Negocios y economía", "Negócios e economia", "الأعمال والاقتصاد", "व्यापार और अर्थव्यवस्था", "Bisnis & ekonomi", "Économie et entreprises", "Wirtschaft", "Economia e impresa"]), alt: ["ビジネス", "経済", "business", "economy", "economics"] },
+  { id: "business", labels: l13(["Business & economy", "ビジネス・経済", "비즈니스·경제", "商业与经济", "商業與經濟", "Negocios y economía", "Negócios e economia", "الأعمال والاقتصاد", "व्यापार और अर्थव्यवस्था", "Bisnis & ekonomi", "Économie et entreprises", "Wirtschaft", "Economia e impresa"]), alt: ["ビジネス", "経済", "business", "economy"] },
   { id: "finance", labels: l13(["Finance & investing", "金融・投資", "금융·투자", "金融与投资", "金融與投資", "Finanzas e inversión", "Finanças e investimentos", "المال والاستثمار", "वित्त और निवेश", "Keuangan & investasi", "Finance et investissement", "Finanzen & Geldanlage", "Finanza e investimenti"]), alt: ["金融", "投資", "finance", "money", "お金"], related: ["business"] },
   { id: "politics-society", labels: l13(["Politics & society", "政治・社会", "정치·사회", "政治与社会", "政治與社會", "Política y sociedad", "Política e sociedade", "السياسة والمجتمع", "राजनीति और समाज", "Politik & masyarakat", "Politique et société", "Politik & Gesellschaft", "Politica e società"]), alt: ["政治", "社会", "politics", "society", "news", "ニュース", "時事"] },
   { id: "culture-humanities", labels: l13(["Culture & humanities", "文化・人文", "문화·인문", "文化与人文", "文化與人文", "Cultura y humanidades", "Cultura e humanidades", "الثقافة والعلوم الإنسانية", "संस्कृति और मानविकी", "Budaya & humaniora", "Culture et sciences humaines", "Kultur & Geisteswissenschaften", "Cultura e scienze umane"]), alt: ["文化", "人文", "culture", "humanities"] },
@@ -63,6 +76,8 @@ const SUBS: Sub[] = [
   ["data-science", "ai-data", "Data science", "データサイエンス", ["データ分析", "data analysis", "statistics", "統計"]],
   ["space-astronomy", "science", "Space & astronomy", "宇宙・天文", ["宇宙", "天文", "space", "astronomy", "天体観測"]],
   ["physics", "science", "Physics", "物理学", ["物理", "quantum", "量子"]],
+  ["mathematics", "science", "Mathematics", "数学", ["math", "maths", "mathematics", "数理", "定理", "theorem"]],
+  ["psychology", "science", "Psychology", "心理学", ["psychology", "心理", "行動科学", "behavioral science"], ["neuroscience", "mental-health"]],
   ["biology", "science", "Biology", "生物学", ["生物", "genetics", "遺伝"], ["medicine"]],
   ["neuroscience", "science", "Neuroscience", "脳科学", ["脳", "brain", "認知科学", "cognitive science"], ["sleep", "mental-health"]],
   ["medicine", "health", "Medicine", "医学", ["医療", "医学研究"]],
@@ -74,6 +89,7 @@ const SUBS: Sub[] = [
   ["startups", "business", "Startups", "スタートアップ", ["起業", "venture", "ベンチャー"], ["technology"]],
   ["management", "business", "Management", "マネジメント", ["経営", "組織", "leadership", "リーダーシップ", "意思決定"]],
   ["marketing", "business", "Marketing", "マーケティング", ["広告", "branding", "ブランディング"]],
+  ["economics", "business", "Economics", "経済学", ["economics", "経済政策", "インフレ", "inflation", "GDP"], ["finance"]],
   ["investing", "finance", "Investing", "投資", ["株式", "stocks", "資産運用"]],
   ["personal-finance", "finance", "Personal finance", "家計・個人の金融", ["家計", "節約", "確定申告", "税金", "tax", "帳簿", "budget"]],
   ["crypto", "finance", "Crypto", "暗号資産", ["bitcoin", "ビットコイン", "blockchain", "ブロックチェーン", "仮想通貨"]],
@@ -83,6 +99,7 @@ const SUBS: Sub[] = [
   ["books-reading", "culture-humanities", "Books & reading", "本・読書", ["読書", "本", "books", "reading", "書評", "読書ノート"], ["education"]],
   ["history", "culture-humanities", "History", "歴史", ["歴史学"]],
   ["philosophy", "culture-humanities", "Philosophy", "哲学", ["倫理", "ethics", "思想", "古典"]],
+  ["linguistics", "culture-humanities", "Linguistics", "言語学", ["linguistics", "語源", "etymology", "文法", "grammar"], ["language-learning"]],
   ["ui-ux", "design-art", "UI/UX", "UI・UX", ["UX", "UI", "user experience", "ユーザー体験", "インターフェース"], ["web-dev"]],
   ["typography", "design-art", "Typography", "タイポグラフィ", ["フォント", "font", "書体"]],
   ["illustration", "design-art", "Illustration", "イラスト", ["drawing", "絵"]],
@@ -137,7 +154,7 @@ export const VOCAB: Concept[] = [
       labels[lang as ContentLang] = v.label;
       extra.push(...(v.alt ?? []));
     }
-    return { id, broader, related, labels, alt: [...(alt ?? []), ...extra] };
+    return { id, broader, related, labels, alt: [...(alt ?? []), ...extra], ...(SCOPE_CONCEPTS.has(id) ? { facet: "scope" as const } : {}) };
   }),
 ];
 

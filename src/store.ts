@@ -3,7 +3,7 @@
 
 import { looksPartial } from "./fulltext";
 import { App, TFile, normalizePath, stringifyYaml, htmlToMarkdown, getFrontMatterInfo, Events } from "obsidian";
-import type { ArticleMeta, Subscription } from "./types";
+import type { ArticleMeta, Rating, Subscription } from "./types";
 import type { ParsedItem } from "./feeds/parse";
 
 export const TR_START = "%% feedian:translation %%";
@@ -100,6 +100,7 @@ export class ArticleStore extends Events {
       trLang: str(fm.tr_lang),
       read: fm.read === true,
       saved: fm.saved === true,
+      ...(fm.rating === "good" || fm.rating === "bad" ? { rating: fm.rating as Rating } : {}),
       fulltext: str(fm.fulltext),
       video: str(fm.video),
     });
@@ -153,6 +154,22 @@ export class ArticleStore extends Events {
     const m = this.index.get(path);
     if (m) {
       m[key] = value;
+      this.trigger("changed");
+    }
+  }
+
+  /** 評価を書く（プロパティ rating）。undefined なら消す */
+  async setRating(path: string, value: Rating | undefined): Promise<void> {
+    const f = this.app.vault.getFileByPath(path);
+    if (!f) return;
+    await this.app.fileManager.processFrontMatter(f, (fm: Record<string, unknown>) => {
+      if (value) fm.rating = value;
+      else delete fm.rating;
+    });
+    const m = this.index.get(path);
+    if (m) {
+      if (value) m.rating = value;
+      else delete m.rating;
       this.trigger("changed");
     }
   }

@@ -11,7 +11,8 @@ import type FeedianPlugin from "../main";
 import type { ArticleMeta, Subscription } from "../types";
 import { conceptLabel, CONCEPTS, VOCAB, TERM_INDEX, normalizeTerm, topField, type ContentLang } from "../catalog/vocab";
 import { ArticleModal } from "./article-modal";
-import { columnLabel, makeColumnMatcher } from "./columns";
+import { columnLabel, makeColumnMatcher, makeNoteMatcher, NOTE_PREFIX, scoreNoteMatches, TAG_PREFIX, type NoteMatch } from "./columns";
+import type { NoteSpec } from "../related/service";
 import { moveItem } from "./ranked-list";
 
 export const VIEW_TYPE = "feedian-reader";
@@ -32,12 +33,22 @@ export interface Column {
   custom?: boolean;
   /** フィードのバーで選んだ一つのフィードの列か */
   feed?: boolean;
+  /** ノートの列：起点のノートのパス */
+  note?: string;
+  /** タグの列：タグ名（# なし） */
+  tag?: string;
+  /** ノートの列の条件（タグとその意味）。null は Vault をまだ読み込んでいない */
+  spec?: NoteSpec | null;
+  /** ノートの列：記事ごとの当てはまり（カードに理由を出す） */
+  hits?: Map<string, NoteMatch>;
   items: ArticleMeta[];
 }
 
 export class ReaderView extends ItemView {
   private sel = { c: 0, i: 0 };
   private off = 0;
+  /** ノートの列のために Vault を読み込んでいる */
+  private nearLoading = false;
   /** 拡大表示している列の key。null なら通常の列表示 */
   private expanded: string | null = null;
   /** フィードのバーで選んだフィード（購読の id）。その記事だけを1列で見せる */
@@ -132,7 +143,20 @@ export class ReaderView extends ItemView {
     }
     if (this.expanded?.startsWith(FEED_KEY)) this.expanded = null;
     const custom = settings.customColumns;
-    const match = makeColumnMatcher(custom);
+    // ノートの列：Vault を読み込み終えるまでは空にしておき、終わったら描き直す
+    const related = this.plugin.related;
+    let waiting = false;
+    // ノートの列・タグの列は分類ではなく見方なので、記事をジャンルの列から取らない（両方に出す）
+    const isLens = (k: string) => k.startsWith(NOTE_PREFIX) || k.startsWith(TAG_PREFIX);
+    const match = makeColumnMatcher(custom.filter((k) => !isLens(k)));
+    let total = 0;
+    const noteRules = custom
+      .filter(isLens)
+      .map((k) => {
+        const spec = k.startsWith(NOTE_PREFIX) ? related.noteSpec(k.slice(NOTE_PREFIX.length)) : related.tagSpec(k.slice(TAG_PREFIX.length));
+        if (!spec) waiting = true;
+        return { k, spec, test: spec ? makeNoteMatcher(spec.senses) : null, hits: new Map<string, NoteMatch>() };
+      });
     const sources = new Map(settings.subscriptions.map((s) => [s.id, { tags: this.plugin.feedTags(s), kind: s.kind }]));
     const groups = new Map<string, ArticleMeta[]>();
     // 足した列は、記事がなくても出す（何が入るかを見せる）
@@ -142,11 +166,21 @@ export class ReaderView extends ItemView {
       // 購読をやめたフィードの記事は出さない（保存した記事は保管庫に残っている）。「その他」の列が残らないように
       if (!sub) continue;
       const src = sources.get(a.subId);
+      total++;
       const g = (src && custom.length ? match(a, src) : null) ?? sub?.group ?? "";
       const arr = groups.get(g) ?? [];
       arr.push(a);
       groups.set(g, arr);
+      if (src)
+        for (const r of noteRules) {
+          const m = r.test?.(a, src);
+          if (!m) continue;
+          r.hits.set(a.path, m);
+          groups.get(r.k)?.push(a);
+        }
     }
+    // 広い話題で当たった記事ほど点を低くする（情報量）
+    for (const r of noteRules) scoreNoteMatches(r.hits, total);
     // 購読中で記事がまだない列も出す
     for (const s of settings.subscriptions) if (!groups.has(s.group)) groups.set(s.group, []);
     const order = settings.columnOrder;
@@ -162,13 +196,25 @@ export class ReaderView extends ItemView {
       if (!b) return -1;
       return (groups.get(b)!.length - groups.get(a)!.length) || a.localeCompare(b);
     });
+    if (waiting && !this.nearLoading) {
+      this.nearLoading = true;
+      void related.ensure().then(() => {
+        this.nearLoading = false;
+        this.render();
+      });
+    }
     const ui = this.plugin.uiContentLang;
-    return keys.map((k) => ({
-      key: k,
-      label: !k ? t("view.otherGroup") : custom.includes(k) || CONCEPTS.has(k) ? columnLabel(k, ui, t("columns.video")) : k,
-      custom: custom.includes(k),
-      items: this.sortItems(groups.get(k)!).slice(0, PER_COLUMN),
-    }));
+    return keys.map((k) => {
+      const rule = noteRules.find((r) => r.k === k);
+      const items = groups.get(k)!;
+      return {
+        key: k,
+        label: !k ? t("view.otherGroup") : custom.includes(k) || CONCEPTS.has(k) ? columnLabel(k, ui, t("columns.video")) : k,
+        custom: custom.includes(k),
+        ...(rule ? { ...(k.startsWith(NOTE_PREFIX) ? { note: k.slice(NOTE_PREFIX.length) } : { tag: k.slice(TAG_PREFIX.length) }), spec: rule.spec, hits: rule.hits } : {}),
+        items: (rule ? this.sortNote(items, rule.hits) : this.sortItems(items)).slice(0, PER_COLUMN),
+      };
+    });
   }
 
   /** 列の見出しをドラッグして、列を並べ替える。離した位置（列の左半分か右半分か）の前か後ろに入れる */
@@ -214,6 +260,14 @@ export class ReaderView extends ItemView {
   }
 
   /** 新着順か、おすすめ順（計算がまだのものは新着順で後ろに） */
+  /** ノートの列：おすすめ順なら当てはまるタグの意味が多く重い順（同じならおすすめ順）、新着順なら新しい順 */
+  private sortNote(items: ArticleMeta[], hits: Map<string, NoteMatch>): ArticleMeta[] {
+    if (this.plugin.settings.sortOrder !== "personal") return this.sortItems(items);
+    const score = (a: ArticleMeta) => hits.get(a.path)?.score ?? 0;
+    const rest = new Map(this.sortItems([...items]).map((a, i) => [a.path, i]));
+    return items.sort((a, b) => score(b) - score(a) || (rest.get(a.path) ?? 0) - (rest.get(b.path) ?? 0));
+  }
+
   private sortItems(items: ArticleMeta[]): ArticleMeta[] {
     const byTime = (a: ArticleMeta, b: ArticleMeta) => b.published - a.published;
     if (this.plugin.settings.sortOrder !== "personal" || !this.plugin.rank.hasRanks) return items.sort(byTime);
@@ -244,13 +298,17 @@ export class ReaderView extends ItemView {
   render(): void {
     const { t } = this.plugin.i18n;
     const selPath = this.columns[this.sel.c]?.items[this.sel.i]?.path;
+    const selKey = this.columns[this.sel.c]?.key;
     this.columns = this.buildColumns();
-    // 選択を同じ記事に保つ
+    // 選択を同じ記事に保つ。ノートの列とジャンルの列の両方にある記事は、選んでいた列のほうを優先する
     if (selPath) {
-      this.columns.forEach((col, c) => {
-        const i = col.items.findIndex((a) => a.path === selPath);
-        if (i >= 0) this.sel = { c, i };
-      });
+      const at = (c: number) => this.columns[c]?.items.findIndex((a) => a.path === selPath) ?? -1;
+      const same = this.columns.findIndex((col) => col.key === selKey);
+      if (same >= 0 && at(same) >= 0) this.sel = { c: same, i: at(same) };
+      else {
+        const c = this.columns.findIndex((_, k) => at(k) >= 0);
+        if (c >= 0) this.sel = { c, i: at(c) };
+      }
     }
     const ex = this.expanded === null ? -1 : this.columns.findIndex((col) => col.key === this.expanded);
     if (ex < 0) this.expanded = null;
@@ -398,6 +456,7 @@ export class ReaderView extends ItemView {
     hint(["V"], t("view.hint.original"));
     hint(["S"], t("view.hint.save"));
     hint(["M"], t("view.hint.read"));
+    hint(["+", "−"], t("view.hint.rate"));
     hint(["T"], t("view.hint.translate"));
     if (ex >= 0) {
       if (this.columns.length > 1) hint(["[", "]"], t("view.hint.switchGenre"));
@@ -459,8 +518,20 @@ export class ReaderView extends ItemView {
     const sec = this.trackEl.createEl("section", { cls: "feedian-column" + (isEx ? " is-expanded" : "") });
     if (hidden) sec.setAttr("aria-hidden", "true");
     const h = sec.createDiv("feedian-column-head");
-    h.createSpan({ cls: "feedian-column-title", text: col.label });
+    const title = h.createSpan({ cls: "feedian-column-title", text: col.label });
+    if ((col.note || col.tag) && col.spec?.senses.length) {
+      const items = col.spec.senses.map((s) => `#${s.tag} → ${conceptLabel(s.concept, this.plugin.uiContentLang)}`).join(t("why.sep"));
+      title.setAttr("title", t(col.tag ? "columns.tagTip" : col.spec.linked ? "columns.noteTipLinked" : "columns.noteTip", { items }));
+    }
     const tools = h.createDiv("feedian-column-tools");
+    // ノートの列：起点のノートを開く
+    if (col.note) {
+      const path = col.note;
+      const open = tools.createEl("button", { cls: "clickable-icon feedian-column-note", attr: { "aria-label": t("columns.openNote") } });
+      if (hidden) open.tabIndex = -1;
+      setIcon(open, "file-text");
+      open.addEventListener("click", () => void this.app.workspace.openLinkText(path, "", "tab"));
+    }
     const unread = col.items.filter((a) => !a.read).length;
     if (unread) tools.createSpan({ cls: "feedian-column-count", text: String(unread) });
     const zoom = tools.createEl("button", {
@@ -493,14 +564,35 @@ export class ReaderView extends ItemView {
     const list = sec.createDiv("feedian-column-list");
     list.addEventListener("scroll", () => this.hideTip(), { passive: true });
     if (!col.items.length) {
-      const empty = list.createDiv({ cls: "feedian-column-empty", text: t("view.columnEmpty") });
-      // 足した列が空なら、その話題のフィードをカタログから探せるようにする
-      if (col.custom && col.key !== "video") {
+      const emptyText = !col.note && !col.tag
+        ? t("view.columnEmpty")
+        : col.spec === null
+          ? t("columns.noteLoading")
+          : col.spec?.senses.length
+            ? t("columns.noteEmpty")
+            : col.tag
+              ? t("columns.tagNoMeaning")
+              : t("columns.noteNoTags");
+      const empty = list.createDiv({ cls: "feedian-column-empty", text: emptyText });
+      // 足した列が空なら、その話題のフィードをカタログから探せるようにする（ノートの列は、リンクを足すと近い記事が増える）
+      if (col.custom && col.key !== "video" && !col.note && !col.tag) {
         const find = empty.createEl("button", { cls: "feedian-column-find", text: t("view.findFeeds") });
         if (hidden) find.tabIndex = -1;
         find.addEventListener("click", () => this.plugin.openAddFeed(col.label));
       }
+      // タグの列・ノートの列が空なら、読み取った話題ごとに、その話題のフィードを探せるようにする（重いものから3つまで）
+      if ((col.note || col.tag) && col.spec?.senses.length) {
+        const topics = [...new Set([...col.spec.senses].sort((x, y) => y.weight - x.weight).map((x) => x.concept))].slice(0, 3);
+        for (const concept of topics) {
+          const topic = conceptLabel(concept, this.plugin.uiContentLang);
+          const find = empty.createEl("button", { cls: "feedian-column-find", text: t("columns.findTopic", { topic }) });
+          if (hidden) find.tabIndex = -1;
+          find.addEventListener("click", () => this.plugin.openAddFeed(topic));
+        }
+      }
     }
+    // ノートの列：カードに、当てはまったタグとその意味を一行で出す
+    const hits = col.hits;
     col.items.forEach((a, i) => {
       const card = list.createEl("button", { cls: "feedian-card" });
       card.dataset.col = String(c);
@@ -523,6 +615,10 @@ export class ReaderView extends ItemView {
         const s = thumb.createDiv({ cls: "feedian-badge feedian-badge-saved", attr: { "aria-label": t("card.saved") } });
         setIcon(s, "bookmark");
       }
+      if (a.rating) {
+        const r = thumb.createDiv({ cls: `feedian-badge feedian-badge-rating is-${a.rating}`, attr: { "aria-label": t(a.rating === "good" ? "card.good" : "card.bad") } });
+        setIcon(r, a.rating === "good" ? "thumbs-up" : "thumbs-down");
+      }
       const summary = this.plugin.displaySummary(a);
       if (summary) thumb.createDiv({ cls: "feedian-overlay", text: summary });
       const text = card.createDiv("feedian-card-text");
@@ -537,6 +633,8 @@ export class ReaderView extends ItemView {
       // 正確な日時（時刻まで）は大きいカードだけ。細長いカードは経過時間か日付で十分
       if (this.plugin.settings.cardStyle !== "compact") age.setAttr("title", formatDateTime(a.published, locale, dateStyle));
       if (a.lang) meta.createSpan({ cls: "feedian-lang", text: a.lang.toUpperCase() });
+      const hit = hits?.get(a.path);
+      if (hit) text.createDiv({ cls: "feedian-card-why", text: t("columns.noteWhy", { tag: hit.tag, topic: conceptLabel(hit.concept, this.plugin.uiContentLang) }) });
       if (summary && this.plugin.settings.cardStyle === "compact") {
         card.addEventListener("mouseenter", () => this.showTip(card, summary));
         card.addEventListener("mouseleave", () => this.hideTip());
@@ -1032,11 +1130,6 @@ export class ReaderView extends ItemView {
 
   // ---- 記事 ----
 
-  /** 読む順の一覧（列の順、列の中は新しい順） */
-  flatList(): ArticleMeta[] {
-    return this.columns.flatMap((c) => c.items);
-  }
-
   selected(): ArticleMeta | undefined {
     return this.columns[this.sel.c]?.items[this.sel.i];
   }
@@ -1056,15 +1149,14 @@ export class ReaderView extends ItemView {
 
   /** 記事のポップアップの J/K から呼ぶ：次・前の記事へ選択を移し、その path を返す */
   step(path: string, d: number): string | null {
-    const list = this.flatList();
-    const i = list.findIndex((a) => a.path === path);
-    const next = list[i + d];
-    if (!next) return null;
-    this.columns.forEach((col, c) => {
-      const j = col.items.findIndex((a) => a.path === next.path);
-      if (j >= 0) this.sel = { c, i: j };
-    });
-    return next.path;
+    // 同じ記事が2つの列にあることがあるので、記事ではなく選択の位置から進む
+    const spots = this.columns.flatMap((col, c) => col.items.map((a, i) => ({ c, i, a })));
+    let k = spots.findIndex((x) => x.c === this.sel.c && x.i === this.sel.i);
+    if (spots[k]?.a.path !== path) k = spots.findIndex((x) => x.a.path === path);
+    const next = spots[k + d];
+    if (k < 0 || !next) return null;
+    this.sel = { c: next.c, i: next.i };
+    return next.a.path;
   }
 
   /** 選択中の記事の、列の中での位置 */
@@ -1132,6 +1224,8 @@ export class ReaderView extends ItemView {
     } else if (key === "v" || key === "V") this.plugin.openOriginal(this.selected());
     else if (key === "s" || key === "S") void this.plugin.toggleSaved(this.selected());
     else if (key === "m" || key === "M") void this.plugin.toggleRead(this.selected());
+    else if (key === "+" || key === "=") void this.plugin.rate(this.selected(), "good");
+    else if (key === "-") void this.plugin.rate(this.selected(), "bad");
     else if (key === "r") void this.plugin.refreshAll(true);
     else if (key === "t" || key === "T") this.openSelected(true);
     else if (key === "/") this.contentEl.querySelector<HTMLInputElement>(".feedian-tags-input")?.focus();

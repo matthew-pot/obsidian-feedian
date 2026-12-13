@@ -11,6 +11,7 @@ import {
   classifyDwell,
   orderArticles,
   scoreArticles,
+  FEED_HALF_LIFE,
   type EventKind,
   type FeedStat,
   type Interaction,
@@ -30,8 +31,6 @@ const NOTE_PATHS = 300;
 const NOTE_GAP = 10 * 60_000;
 /** 記事が消えたあとも関心を保つために、記事ごとに覚えておく特徴の数 */
 const SNAPSHOT = 8;
-/** フィードの観測を割り引く半減期 */
-const STAT_HALF_LIFE = 60 * 86400_000;
 
 /** 保存する形：目にした数・開いた数・最後に更新した時刻 */
 export interface StoredFeedStat {
@@ -41,7 +40,7 @@ export interface StoredFeedStat {
 }
 
 function decayed(st: StoredFeedStat, now: number): FeedStat {
-  const k = Math.pow(0.5, Math.max(0, now - st.t) / STAT_HALF_LIFE);
+  const k = Math.pow(0.5, Math.max(0, now - st.t) / FEED_HALF_LIFE);
   return { shown: st.s * k, opened: st.o * k };
 }
 
@@ -54,6 +53,22 @@ export class RankService extends Events {
     const last = this.lastInput;
     if (!last) return out;
     for (const [g, list] of last.byGroup) out.set(g, orderArticles(list, last.scores, last.ctx, { ...DEFAULT_PARAMS, ...overrides }));
+    return out;
+  }
+
+  /**
+   * 評価・診断用：直前の入力から、行動の一部（たとえば評価）がなかったものとして並べ直す（列 → 記事のパスの順）。
+   * 記録は書き換えない
+   */
+  orderWithout(kinds: EventKind[]): Map<string, string[]> {
+    const out = new Map<string, string[]>();
+    const last = this.lastInput;
+    if (!last) return out;
+    const skip = new Set(kinds);
+    const ctx = { ...last.ctx, interactions: last.ctx.interactions.filter((e) => !skip.has(e.k)) };
+    const all = [...last.byGroup.values()].flat();
+    const scores = scoreArticles(all, ctx, DEFAULT_PARAMS);
+    for (const [g, list] of last.byGroup) out.set(g, orderArticles(list, scores, ctx, DEFAULT_PARAMS));
     return out;
   }
 

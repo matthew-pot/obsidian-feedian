@@ -21,11 +21,18 @@
 //  - 上にある記事ほど開かれやすい（位置バイアス）。開いた位置が下であるほど重く数えて補正する
 //    （Joachims ほか 2017 の逆傾向重み付け。重みは上限つき）。
 //  - 目にしていない記事は「開かなかった」に数えない（検討仮説：Craswell ほか 2008）。
+//  - 利用者が付けた評価（Good・Bad）は、行動から推し量る評価よりはっきりした証拠なので、保存と同じ強さにする。
+//    とくに Bad は、すぐ閉じた（理由があいまい）では伝わらない「関心がない」をはっきり示す。
+//    付け直し・取り消しができるので、記事ごとに最後の評価だけを数える。
+//    保存も Good と同じ強さの証拠として数える（保存と Good の両方なら足し合わせる）。ただし Bad を付けた記事では、
+//    保存の分を数えない（あとから付けたはっきりした評価のほうを信じる。保存は「あとで読む」のこともある）。
 //
 // 【フィードの開かれやすさ】
 //  - 目にした記事のうち開いた割合を、ベータ分布で見積もる。事前分布は全フィードの平均（経験ベイズ）。
 //    観測の少ないフィードには、事後分布の標準偏差の分だけ上乗せする（Bayes-UCB：Kaufmann ほか 2012）。
 //  - 好みは変わるので、古い観測は割り引く（割引 UCB：Garivier & Moulines 2011）。
+//  - Bad を付けた記事は、そのフィードの「目にしたが開かなかった」観測 BAD_FEED_MISSES 本分に数える。
+//    行動の記録から毎回数えるので、評価を取り消せばフィードの見積もりも元に戻る。
 //
 // 【鮮度】時間のべき乗で下がる。速さはフィードの更新の間隔に合わせる（週に1本のブログの3日前の記事は新しい）。
 // 【慣れ】目にして開かなかった記事は、回数に応じて下げる（馴化）。
@@ -36,7 +43,22 @@
 //  見積もりが今の関心に閉じていく：Jiang ほか 2019 の退化的フィードバックループ）。
 
 /** 記事に対する利用者の行動 */
-export type EventKind = "open" | "read" | "bounce" | "save" | "unsave" | "original" | "translate";
+export type EventKind = "open" | "read" | "bounce" | "save" | "unsave" | "original" | "translate" | "good" | "bad" | "unrate";
+
+/** 評価の行動（記事ごとに最後のものだけを数える） */
+const RATING_KINDS = new Set<EventKind>(["good", "bad", "unrate"]);
+
+/** 記事ごとの最後の評価の行動 */
+function latestRatings(interactions: Interaction[]): Map<string, Interaction> {
+  const m = new Map<string, Interaction>();
+  for (const e of interactions) if (RATING_KINDS.has(e.k)) m.set(e.p, e);
+  return m;
+}
+
+/** フィードの観測を割り引く半減期 */
+export const FEED_HALF_LIFE = 60 * 86400_000;
+/** Bad 1本を、そのフィードの「開かなかった」観測の何本分に数えるか */
+export const BAD_FEED_MISSES = 3;
 
 export interface Interaction {
   /** 記事のパス */
@@ -62,6 +84,9 @@ export const EVENT_WEIGHT: Record<EventKind, number> = {
   unsave: -1.5,
   original: 1.5,
   translate: 1,
+  good: 3,
+  bad: -3,
+  unrate: 0,
 };
 
 /** 位置バイアスの補正つきの重み。下の方で開いたものほど重い（上限 2 倍） */
@@ -211,7 +236,11 @@ export function buildSeeds(ctx: RankContext, p: RankParams): Seeds {
   }
   // 記事への行動：記事ごとに基底活性をまとめ、正負に分ける
   const byArticle = new Map<string, { t: number; w: number }[]>();
+  // 評価は記事ごとに最後のものだけ
+  const lastRating = latestRatings(ctx.interactions);
   for (const e of ctx.interactions) {
+    if (RATING_KINDS.has(e.k) && lastRating.get(e.p) !== e) continue;
+    if ((e.k === "save" || e.k === "unsave") && lastRating.get(e.p)?.k === "bad") continue;
     const arr = byArticle.get(e.p) ?? [];
     arr.push({ t: e.t, w: eventWeight(e) });
     byArticle.set(e.p, arr);
@@ -262,12 +291,19 @@ export function feedAffinity(feeds: Iterable<string>, ctx: RankContext, p: RankP
   const g = (opened + 1) / (shown + 10);
   const a0 = g * p.priorStrength;
   const b0 = (1 - g) * p.priorStrength;
+  // Bad を付けた記事：そのフィードの「開かなかった」観測に足す（古いものは割り引く）
+  const badMiss = new Map<string, number>();
+  for (const e of latestRatings(ctx.interactions).values()) {
+    if (e.k !== "bad") continue;
+    const k = Math.pow(0.5, Math.max(0, ctx.now - e.t) / FEED_HALF_LIFE);
+    badMiss.set(e.f, (badMiss.get(e.f) ?? 0) + BAD_FEED_MISSES * k);
+  }
   const raw = new Map<string, number>();
   for (const f of feeds) {
     const s = ctx.feedStats.get(f);
     const o = s ? Math.min(s.opened, s.shown) : 0;
     const a = a0 + o;
-    const b = b0 + (s ? s.shown - o : 0);
+    const b = b0 + (s ? s.shown - o : 0) + (badMiss.get(f) ?? 0);
     const mean = a / (a + b);
     const sd = Math.sqrt((a * b) / ((a + b) ** 2 * (a + b + 1)));
     raw.set(f, mean + p.explore * sd);
