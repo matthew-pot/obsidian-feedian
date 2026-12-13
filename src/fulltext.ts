@@ -9,9 +9,8 @@ export async function extractFullText(url: string): Promise<string | null> {
   const res = await requestUrl({ url, throw: false });
   if (res.status >= 400) return null;
   const doc = new DOMParser().parseFromString(res.text, "text/html");
-  const base = doc.createElement("base");
-  base.setAttribute("href", url);
-  doc.head.prepend(base);
+  // 相対リンクを記事の URL から解決させる。ページ自身の <base> より先に置く
+  doc.head.prepend(doc.head.createEl("base", { attr: { href: url } }));
   const article = new Readability(doc).parse();
   if (!article?.content) return null;
   const md = htmlToMarkdown(cleanHtml(article.content, url)).trim();

@@ -289,7 +289,7 @@ export class ReaderView extends ItemView {
   private watchSeen(): void {
     const win = this.contentEl.win;
     // 別ウィンドウに移したときも、そのウィンドウの画面で判定する
-    const IO = (win as unknown as typeof globalThis).IntersectionObserver ?? IntersectionObserver;
+    const IO = (win as Window & { IntersectionObserver?: typeof IntersectionObserver }).IntersectionObserver ?? IntersectionObserver;
     this.seenObserver = new IO(
       (entries: IntersectionObserverEntry[]) => {
         for (const e of entries) {

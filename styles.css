@@ -1,10 +1,14 @@
 /* Feedian：5列のカード表示と記事のポップアップ */
 
+/* Obsidian の .view-content の余白より強い指定にする */
+.workspace-leaf-content[data-type="feedian-reader"] .view-content.feedian-root {
+  padding: 12px 14px 8px;
+}
+
 .feedian-root {
   display: flex;
   flex-direction: column;
   gap: 10px;
-  padding: 12px 14px 8px !important;
   outline: none;
 }
 

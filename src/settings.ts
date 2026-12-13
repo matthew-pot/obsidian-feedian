@@ -1,4 +1,4 @@
-import { App, PluginSettingTab, Setting, debounce, type SettingDefinitionItem } from "obsidian";
+import { App, PluginSettingTab, Setting, debounce, requireApiVersion, type SettingDefinitionItem } from "obsidian";
 import type FeedianPlugin from "./main";
 import type { FeedianSettings } from "./types";
 import { CONTENT_LANGS } from "./catalog/vocab";
@@ -88,7 +88,7 @@ export class FeedianSettingTab extends PluginSettingTab {
 
   /** 行が増減したときに描き直す */
   private redraw(): void {
-    if (typeof this.update === "function") this.update();
+    if (requireApiVersion("1.13.0")) this.update();
     else this.display();
   }
 
