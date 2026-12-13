@@ -11,6 +11,7 @@
 - **Catalog upkeep.** A weekly check of every feed, and a monthly review by Claude that adds feeds for languages and topics with few of them.
 - **A much larger catalog.** 507 feeds (up from 63) across 13 languages and 18 fields, with the main countries of each language: the US, the UK, India, Canada and Australia for English; Spain, Mexico and Argentina for Spanish; and so on.
 - New topics: cars, fashion and beauty, fitness, literature, religion, schools, universities, jobs, cricket and basketball.
+- Dates follow your language setting: ISO (2026-12-13) for Japanese and Chinese, 2026. 12. 13. for Korean, Feb 3, 2026 for English and 3 Feb 2026 for English (GB), and DD/MM/YYYY when the interface falls back to English.
 - Dates written with month names in other languages (such as "13 Des 2026") are now read.
 - New feeds leave the "trial" state after four weeks without problems.
 

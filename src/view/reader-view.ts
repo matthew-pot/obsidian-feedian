@@ -358,7 +358,7 @@ export class ReaderView extends ItemView {
       const meta = text.createDiv("feedian-card-meta");
       meta.createSpan({ text: a.feedTitle });
       meta.createSpan({ text: "·" });
-      meta.createSpan({ text: timeAgo(a.published, this.plugin.i18n.locale, this.plugin.i18n.numericDates) });
+      meta.createSpan({ text: timeAgo(a.published, this.plugin.i18n.locale, this.plugin.i18n.dateStyle) });
       if (a.lang) meta.createSpan({ cls: "feedian-lang", text: a.lang.toUpperCase() });
       if (summary && this.plugin.settings.cardStyle === "compact") {
         card.addEventListener("mouseenter", () => this.showTip(card, summary));

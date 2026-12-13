@@ -115,17 +115,25 @@ describe("date notation follows Obsidian's language", () => {
     expect(dateLocale("en-GB")).toBe("en-GB");
     expect(timeAgo(old, dateLocale("en"))).toBe("Feb 3, 2026");
     expect(timeAgo(old, dateLocale("en-GB"))).toBe("3 Feb 2026");
-    expect(timeAgo(old, dateLocale("ja"))).toBe("2026年2月3日");
+  });
+  it("writes ISO dates for Japanese and Chinese, and periods for Korean", () => {
+    const at = (lang: string) => {
+      const i = new I18n(lang);
+      return timeAgo(old, i.locale, i.dateStyle);
+    };
+    for (const lang of ["ja", "zh", "zh-TW", "zh-HK", "yue", "nan-TW"]) expect(at(lang)).toBe("2026-02-03");
+    expect(at("ko")).toBe("2026. 02. 03.");
+    expect(new I18n("yue").t("popup.translate")).toBe(new I18n("zh-TW").t("popup.translate"));
   });
   it("uses DD/MM/YYYY when Obsidian's language is not translated (the interface falls back to English)", () => {
     for (const lang of ["ru", "pl", "tr", "vi"]) {
       const i = new I18n(lang);
       expect(i.t("popup.translate")).toBe("Translate");
-      expect(i.numericDates).toBe(true);
-      expect(timeAgo(old, i.locale, i.numericDates)).toBe("03/02/2026");
-      expect(timeAgo(Date.now() - 2 * 3600e3, i.locale, i.numericDates)).toBe("2 hr ago");
+      expect(i.dateStyle).toBe("dmy");
+      expect(timeAgo(old, i.locale, i.dateStyle)).toBe("03/02/2026");
+      expect(timeAgo(Date.now() - 2 * 3600e3, i.locale, i.dateStyle)).toBe("2 hr ago");
     }
-    expect(new I18n("en").numericDates).toBe(false);
-    expect(new I18n("en-GB").numericDates).toBe(false);
+    expect(new I18n("en").dateStyle).toBe("locale");
+    expect(new I18n("en-GB").dateStyle).toBe("locale");
   });
 });

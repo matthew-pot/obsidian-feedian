@@ -116,7 +116,7 @@ export class ArticleModal extends Modal {
     top.empty();
     const info = top.createDiv("feedian-article-info");
     info.createSpan({ cls: "feedian-article-feed", text: meta.feedTitle });
-    info.createSpan({ text: timeAgo(meta.published, this.plugin.i18n.locale, this.plugin.i18n.numericDates) });
+    info.createSpan({ text: timeAgo(meta.published, this.plugin.i18n.locale, this.plugin.i18n.dateStyle) });
     if (meta.lang) info.createSpan({ cls: "feedian-lang", text: meta.lang.toUpperCase() });
     const actions = top.createDiv("feedian-article-actions");
     const btn = (icon: string, label: string, onClick: () => void, active = false) => {

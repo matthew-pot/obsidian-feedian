@@ -1,6 +1,7 @@
 // 表示の文言。英語（en）が基準で、13言語に訳してある（日本語はこのファイル、他は locales/）。
 // 訳のない文言は英語を使う。
 
+import type { DateStyle } from "./view/time";
 import ko from "./locales/ko";
 import zhHans from "./locales/zh-Hans";
 import zhHant from "./locales/zh-Hant";
@@ -331,14 +332,14 @@ export class I18n {
   readonly lang: string;
   /** 日付などの表記に使うロケール。Obsidian の言語設定どおり（English → en-US、English (GB) → en-GB） */
   readonly locale: string;
-  /** Feedian が訳していない言語の設定（表示は英語）。日付は DD/MM/YYYY で書く */
-  readonly numericDates: boolean;
+  /** 日付の書き方 */
+  readonly dateStyle: DateStyle;
   private dict: Partial<Record<MessageKey, string>>;
   constructor(language: string) {
     this.lang = contentLangFor(language);
     const localized = isLocalized(language);
     this.locale = localized ? dateLocale(language) : "en-GB";
-    this.numericDates = !localized;
+    this.dateStyle = dateStyleFor(language);
     this.dict = DICTS[this.lang] ?? {};
   }
   t = (key: MessageKey, vars: Record<string, string | number> = {}): string => {
@@ -350,7 +351,8 @@ export class I18n {
 /** Obsidian の表示言語 → 購読する言語の初期値 */
 export function contentLangFor(obsidianLang: string): string {
   const l = obsidianLang.toLowerCase();
-  if (l === "zh-tw" || l === "zh-hk") return "zh-Hant";
+  // 粵語（yue）・台湾語（nan）の利用者は、繁体字の中国語で読む
+  if (l === "zh-tw" || l === "zh-hk" || l.startsWith("yue") || l.startsWith("nan")) return "zh-Hant";
   if (l.startsWith("zh")) return "zh-Hans";
   if (l.startsWith("pt")) return "pt-BR";
   const base = l.split("-")[0] ?? "en";
@@ -373,5 +375,13 @@ export function dateLocale(obsidianLang: string): string {
 /** Feedian の表示を訳してある言語の設定か（そうでなければ表示は英語になる） */
 export function isLocalized(obsidianLang: string): boolean {
   const base = obsidianLang.toLowerCase().split(/[-_]/)[0] ?? "";
-  return ["en", "ja", "ko", "zh", "es", "pt", "ar", "hi", "id", "fr", "de", "it"].includes(base);
+  return ["en", "ja", "ko", "zh", "yue", "nan", "es", "pt", "ar", "hi", "id", "fr", "de", "it"].includes(base);
+}
+
+/** 日付の書き方：日本語・中国語（簡体字・繁体字）・粵語・台湾語は ISO、韓国語はピリオド、訳していない言語は DD/MM/YYYY */
+export function dateStyleFor(obsidianLang: string): DateStyle {
+  const base = obsidianLang.toLowerCase().split(/[-_]/)[0] ?? "";
+  if (["ja", "zh", "yue", "nan"].includes(base)) return "iso";
+  if (base === "ko") return "ko";
+  return isLocalized(obsidianLang) ? "locale" : "dmy";
 }
