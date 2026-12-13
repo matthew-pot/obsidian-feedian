@@ -359,7 +359,9 @@ export class ReaderView extends ItemView {
       meta.createSpan({ text: a.feedTitle });
       meta.createSpan({ text: "·" });
       const { locale, dateStyle } = this.plugin.i18n;
-      meta.createSpan({ text: timeAgo(a.published, locale, dateStyle), attr: { title: formatDateTime(a.published, locale, dateStyle) } });
+      const age = meta.createSpan({ text: timeAgo(a.published, locale, dateStyle) });
+      // 正確な日時（時刻まで）は大きいカードだけ。細長いカードは経過時間か日付で十分
+      if (this.plugin.settings.cardStyle !== "compact") age.setAttr("title", formatDateTime(a.published, locale, dateStyle));
       if (a.lang) meta.createSpan({ cls: "feedian-lang", text: a.lang.toUpperCase() });
       if (summary && this.plugin.settings.cardStyle === "compact") {
         card.addEventListener("mouseenter", () => this.showTip(card, summary));
