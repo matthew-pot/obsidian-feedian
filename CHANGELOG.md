@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.5.2 — 2026-12-13
+
+- **Drag columns to reorder them.** Grab a column by its header and drop it to the left or right of another.
+- **Every column can be removed** with × on its header, not only the ones you added. Removing a column of your subscriptions asks first, then unsubscribes from its feeds; feeds from the catalog are not subscribed again automatically.
+- The **Add column** button now shows its name, so it is easier to find. When there are fewer columns than fit (four of five, for example), the free place on the right is an **Add column** slot.
+- Removing an interest tag also unsubscribes from the feeds it added, so its column goes away. One-letter tags such as `A` no longer subscribe to unrelated feeds.
+- Articles from feeds you unsubscribed from no longer collect in an “Other” column.
+- **Full text, article by article.** Some feeds carry the full text for some articles and only an excerpt for others (The Verge, for example). Feedian now checks each article: when its text is short or ends with “Read more”, the full text is loaded from the page when you open it. This also applies to articles already in the reader.
+
 ## 0.5.1 — 2026-12-13
 
 - The feed catalog now updates from GitHub by default, once a day, so feeds added by the catalog reviews reach you without a new release. It was off before; it is turned on once for everyone. Turn it off in the settings to keep the catalog bundled with the plugin.

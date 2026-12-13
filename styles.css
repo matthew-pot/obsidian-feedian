@@ -943,3 +943,66 @@
   display: block;
   margin-top: 8px;
 }
+
+/* 列の並べ替え：見出しをつかんで動かす */
+.feedian-column-head[draggable="true"] {
+  cursor: grab;
+}
+.feedian-column.is-dragging {
+  opacity: 0.5;
+}
+.feedian-column.is-drop-before {
+  box-shadow: inset 3px 0 0 var(--interactive-accent);
+}
+.feedian-column.is-drop-after {
+  box-shadow: inset -3px 0 0 var(--interactive-accent);
+}
+
+/* 「列を追加」：狭い画面では文字を隠してアイコンだけにする */
+@container (max-width: 760px) {
+  .feedian-add-column-text {
+    display: none;
+  }
+}
+
+/* 右端の空き枠：ここに列を足せる */
+.feedian-column-spare {
+  background: transparent;
+  border: 2px dashed var(--background-modifier-border);
+  align-items: center;
+  justify-content: center;
+}
+.feedian-column-spare-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  height: auto;
+  padding: 16px 20px;
+  background: transparent;
+  box-shadow: none;
+  color: var(--text-muted);
+}
+.feedian-column-spare-btn:hover {
+  color: var(--text-normal);
+  background: var(--background-modifier-hover);
+}
+.feedian-column-spare-icon .svg-icon {
+  width: 24px;
+  height: 24px;
+}
+
+/* 「列を追加」のアイコン：列の形に、右下の小さな「＋」を重ねる */
+.feedian-add-column-icon {
+  position: relative;
+}
+.feedian-add-column-icon::after {
+  content: "+";
+  position: absolute;
+  right: -5px;
+  bottom: -6px;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--interactive-accent);
+}

@@ -1,6 +1,7 @@
 // 記事のポップアップ：全文をこの中で読む。外側のクリックと Esc・O で閉じる。
 // 右側に、Vault の関連ノート・意外なつながり・似ている記事を、理由つきで出す。
 
+import { looksPartial } from "../fulltext";
 import { Component, MarkdownRenderer, Modal, setIcon } from "obsidian";
 import type FeedianPlugin from "../main";
 import type { ReaderView } from "./reader-view";
@@ -100,7 +101,8 @@ export class ArticleModal extends Modal {
     if (!translate) await this.renderBody(bodyEl, path);
 
     // 要約しかない記事は、先にページから全文を取得する（訳すのは全文）
-    if (meta.fulltext === "page" && meta.url) {
+    const partial = meta.fulltext === "feed" && !meta.video && looksPartial((await this.plugin.store.readBody(path)).body);
+    if ((meta.fulltext === "page" || partial) && meta.url) {
       notice.setText(t("popup.loadingFull"));
       const ok = await this.plugin.loadFullText(path);
       if (token !== this.renderToken) return;

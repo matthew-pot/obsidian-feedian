@@ -12,7 +12,7 @@ import { RankService } from "./rank/service";
 import { ReaderView, VIEW_TYPE } from "./view/reader-view";
 import { LocaleModal } from "./view/locale-modal";
 import { REGIONAL_FIELDS } from "./catalog/regions";
-import { AddFeedModal, ColumnModal, SuggestModal } from "./view/modals";
+import { AddFeedModal, ColumnModal, ConfirmModal, SuggestModal } from "./view/modals";
 import { extractFullText } from "./fulltext";
 import { sameLanguage, translateMarkdown, translateTexts, translationReady } from "./translate";
 import { detectLanguage } from "./langdetect";
@@ -241,6 +241,38 @@ export default class FeedianPlugin extends Plugin {
     this.rerender();
   }
 
+  /** 列の並び（全部の列の鍵）を保存する */
+  async setColumnOrder(keys: string[]): Promise<void> {
+    this.settings.columnOrder = keys;
+    await this.saveAll();
+    this.rerender();
+  }
+
+  /**
+   * 購読から出来た列を外す：確かめてから、その列のフィードの購読をやめる。
+   * カタログのフィードは「要らない」と記録するので、関心のタグから自動で購読し直すことはない。
+   */
+  confirmRemoveFeedColumn(key: string, label: string, onDone: () => void): void {
+    const subs = this.settings.subscriptions.filter((s) => s.group === key);
+    new ConfirmModal(this.app, {
+      title: this.i18n.t("columns.removeTitle", { name: label }),
+      body: this.i18n.t("columns.removeDesc", { count: subs.length }),
+      confirm: this.i18n.t("columns.removeConfirm"),
+      cancel: this.i18n.t("locale.cancel"),
+      onConfirm: async () => {
+        const urls = new Set(subs.map((s) => s.url));
+        const s = this.settings;
+        s.subscriptions = s.subscriptions.filter((x) => !urls.has(x.url));
+        const catalogUrls = new Set(this.catalog().feeds.map((f) => f.url));
+        for (const u of urls) if (catalogUrls.has(u) && !s.dismissedFeeds.includes(u)) s.dismissedFeeds.push(u);
+        s.columnOrder = s.columnOrder.filter((k) => k !== key);
+        onDone();
+        await this.saveAll();
+        this.rerender();
+      },
+    }).open();
+  }
+
   async removeColumn(key: string): Promise<void> {
     const s = this.settings;
     s.customColumns = s.customColumns.filter((k) => k !== key);
@@ -452,6 +484,8 @@ export default class FeedianPlugin extends Plugin {
     const picks: Suggestion[] = [];
     const exclude = new Set([...this.subscribedUrls(), ...s.dismissedFeeds]);
     for (const tag of s.interestTags) {
+      // 1文字のラテン文字（"A" など）は、どの話題にも当たらず、無関係なフィードを拾うだけなので使わない
+      if (/^[\p{Script=Latin}\d]$/u.test(normalizeTerm(tag))) continue;
       const have = s.subscriptions.filter((x) => x.fromTag === tag).length;
       const need = s.feedsPerTag - have;
       if (need <= 0) continue;
@@ -505,6 +539,12 @@ export default class FeedianPlugin extends Plugin {
     const s = this.settings;
     const langs = new Set(s.languages.filter((l) => l.weight > 0).map((l) => l.lang));
     const byUrl = new Map(this.catalog().feeds.map((f) => [f.url, f]));
+    // 消したタグから自動で購読したフィードは、やめる（タグを消せば、その列も消える）。「要らない」とは記録しない
+    const tagKeys = new Set(s.interestTags.map(normalizeTerm));
+    const beforeTags = s.subscriptions.length;
+    s.subscriptions = s.subscriptions.filter((sub) => !sub.fromTag || tagKeys.has(normalizeTerm(sub.fromTag)));
+    const tagRemoved = beforeTags - s.subscriptions.length;
+    if (tagRemoved) new Notice(this.i18n.t("notice.tagRemoved", { count: tagRemoved }));
     const before = s.subscriptions.length;
     s.subscriptions = s.subscriptions.filter((sub) => {
       if (!sub.fromTag) return true;
@@ -515,10 +555,8 @@ export default class FeedianPlugin extends Plugin {
       return !(regional && f.region && s.regions.length && !s.regions.includes(f.region));
     });
     const removed = before - s.subscriptions.length;
-    if (removed) {
-      await this.saveAll();
-      new Notice(this.i18n.t("notice.localeRemoved", { count: removed }));
-    }
+    if (removed) new Notice(this.i18n.t("notice.localeRemoved", { count: removed }));
+    if (removed || tagRemoved) await this.saveAll();
     await this.autoRegister(true);
     this.rerender();
     this.scheduleRank();

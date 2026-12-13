@@ -1,6 +1,7 @@
 // 記事のノートの保存と索引。すべての記事を1件ずつノートにし、上限を超えたら古いものから削除する。
 // 削除しないもの: 保存した記事（saved: true）、記事フォルダの外のノートからリンクされた記事。
 
+import { looksPartial } from "./fulltext";
 import { App, TFile, normalizePath, stringifyYaml, htmlToMarkdown, getFrontMatterInfo, Events } from "obsidian";
 import type { ArticleMeta, Subscription } from "./types";
 import type { ParsedItem } from "./feeds/parse";
@@ -136,6 +137,8 @@ export class ArticleStore extends Events {
     if (extra.trLang && (extra.titleTr || extra.summaryTr)) fm.tr_lang = extra.trLang;
 
     let body = item.html ? htmlToMarkdown(cleanHtml(item.html, item.link || sub.url)).trim() : "";
+    // フィードが全文入りでも、記事ごとに抜粋のことがある。抜粋らしければ、開いたときにページから全文を取る
+    if (fm.fulltext === "feed" && !item.videoId && item.link && looksPartial(body)) fm.fulltext = "page";
     if (item.videoId) body = `![](https://www.youtube.com/watch?v=${item.videoId})\n\n${body}`;
     const content = `---\n${stringifyYaml(fm)}---\n\n${body}\n`;
     return this.app.vault.create(path, content);

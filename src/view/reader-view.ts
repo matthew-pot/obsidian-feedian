@@ -33,6 +33,8 @@ export class ReaderView extends ItemView {
   private expanded: string | null = null;
   private width = 0;
   private columns: Column[] = [];
+  /** ドラッグ中の列の鍵 */
+  private dragKey: string | null = null;
   private modal: ArticleModal | null = null;
   /** 関心のタグの欄で入力中の文字（確定前に描き直しても消さない） */
   private tagDraft: string | null = null;
@@ -107,6 +109,8 @@ export class ReaderView extends ItemView {
     for (const k of custom) groups.set(k, []);
     for (const a of this.plugin.store.all()) {
       const sub = subs.get(a.subId);
+      // 購読をやめたフィードの記事は出さない（保存した記事は保管庫に残っている）。「その他」の列が残らないように
+      if (!sub) continue;
       const src = sources.get(a.subId);
       const g = (src && custom.length ? match(a, src) : null) ?? sub?.group ?? "";
       const arr = groups.get(g) ?? [];
@@ -135,6 +139,48 @@ export class ReaderView extends ItemView {
       custom: custom.includes(k),
       items: this.sortItems(groups.get(k)!).slice(0, PER_COLUMN),
     }));
+  }
+
+  /** 列の見出しをドラッグして、列を並べ替える。離した位置（列の左半分か右半分か）の前か後ろに入れる */
+  private makeDraggable(sec: HTMLElement, head: HTMLElement, key: string): void {
+    head.draggable = true;
+    head.setAttr("title", this.plugin.i18n.t("view.dragColumn"));
+    head.addEventListener("dragstart", (e) => {
+      this.dragKey = key;
+      e.dataTransfer?.setData("text/plain", key);
+      if (e.dataTransfer) e.dataTransfer.effectAllowed = "move";
+      sec.addClass("is-dragging");
+    });
+    head.addEventListener("dragend", () => {
+      this.dragKey = null;
+      sec.removeClass("is-dragging");
+      this.trackEl.querySelectorAll(".is-drop-before, .is-drop-after").forEach((el) => el.removeClasses(["is-drop-before", "is-drop-after"]));
+    });
+    const side = (e: DragEvent) => {
+      const r = sec.getBoundingClientRect();
+      return e.clientX < r.left + r.width / 2 ? "before" : "after";
+    };
+    sec.addEventListener("dragover", (e) => {
+      if (this.dragKey === null || this.dragKey === key) return;
+      e.preventDefault();
+      if (e.dataTransfer) e.dataTransfer.dropEffect = "move";
+      const s = side(e);
+      sec.toggleClass("is-drop-before", s === "before");
+      sec.toggleClass("is-drop-after", s === "after");
+    });
+    sec.addEventListener("dragleave", (e) => {
+      if (!sec.contains(e.relatedTarget as Node | null)) sec.removeClasses(["is-drop-before", "is-drop-after"]);
+    });
+    sec.addEventListener("drop", (e) => {
+      const from = this.dragKey;
+      if (from === null || from === key) return;
+      e.preventDefault();
+      const keys = this.columns.map((c) => c.key).filter((k) => k !== from);
+      const at = keys.indexOf(key) + (side(e) === "after" ? 1 : 0);
+      keys.splice(at, 0, from);
+      this.dragKey = null;
+      void this.plugin.setColumnOrder(keys);
+    });
   }
 
   /** 新着順か、おすすめ順（計算がまだのものは新着順で後ろに） */
@@ -233,8 +279,10 @@ export class ReaderView extends ItemView {
     const refresh = right.createEl("button", { cls: "clickable-icon", attr: { "aria-label": t("view.refresh") } });
     setIcon(refresh, "refresh-cw");
     refresh.onclick = () => void this.plugin.refreshAll(true);
-    const addCol = right.createEl("button", { cls: "clickable-icon", attr: { "aria-label": t("view.addColumn") } });
-    setIcon(addCol, "list-plus");
+    const addCol = right.createEl("button", { cls: "feedian-sort feedian-add-column", attr: { "aria-label": t("view.addColumn") } });
+    // 列の形のアイコンに「＋」を重ねて、「列を足す」と分かるようにする
+    setIcon(addCol.createSpan({ cls: "feedian-sort-icon feedian-add-column-icon" }), "columns-3");
+    addCol.createSpan({ cls: "feedian-add-column-text", text: t("view.addColumn") });
     addCol.onclick = () => this.plugin.openColumns();
     const add = right.createEl("button", { cls: "clickable-icon", attr: { "aria-label": t("view.addFeed") } });
     setIcon(add, "plus");
@@ -292,8 +340,18 @@ export class ReaderView extends ItemView {
       this.trackEl.setCssProps({ "--feedian-visible": "1", "--feedian-offset": "0" });
       this.renderColumn(this.columns[ex]!, ex, v);
     } else {
-      this.trackEl.setCssProps({ "--feedian-visible": String(v), "--feedian-offset": String(this.off) });
+      // 列が表示できる数より少なければ、右端に「列を追加」の空き枠を置く（既定の5列のうち、1列を自分で足せるように）
+      const slots = Math.max(1, Math.min(this.plugin.settings.visibleColumns, Math.floor((this.width + GAP) / (COL_MIN + GAP))));
+      const spare = this.columns.length > 0 && this.columns.length < slots;
+      this.trackEl.setCssProps({ "--feedian-visible": String(spare ? this.columns.length + 1 : v), "--feedian-offset": String(this.off) });
       this.columns.forEach((col, c) => this.renderColumn(col, c, v));
+      if (spare) {
+        const slot = this.trackEl.createEl("section", { cls: "feedian-column feedian-column-spare" });
+        const add = slot.createEl("button", { cls: "feedian-column-spare-btn", attr: { "aria-label": t("view.addColumn") } });
+        setIcon(add.createSpan({ cls: "feedian-column-spare-icon" }), "plus");
+        add.createSpan({ text: t("view.addColumn") });
+        add.addEventListener("click", () => this.plugin.openColumns());
+      }
     }
 
     const foot = root.createDiv("feedian-hints");
@@ -379,15 +437,19 @@ export class ReaderView extends ItemView {
     if (hidden) zoom.tabIndex = -1;
     setIcon(zoom, isEx ? "minimize-2" : "maximize-2");
     zoom.addEventListener("click", () => (isEx ? this.collapse() : this.expand(col.key)));
-    if (col.custom) {
-      const remove = tools.createEl("button", { cls: "clickable-icon feedian-column-remove", attr: { "aria-label": t("view.removeColumn") } });
-      if (hidden) remove.tabIndex = -1;
-      setIcon(remove, "x");
-      remove.addEventListener("click", () => {
+    const remove = tools.createEl("button", { cls: "clickable-icon feedian-column-remove", attr: { "aria-label": t("view.removeColumn") } });
+    if (hidden) remove.tabIndex = -1;
+    setIcon(remove, "x");
+    remove.addEventListener("click", () => {
+      const done = () => {
         if (isEx) this.collapse();
+      };
+      if (col.custom) {
+        done();
         void this.plugin.removeColumn(col.key);
-      });
-    }
+      } else this.plugin.confirmRemoveFeedColumn(col.key, col.label, done);
+    });
+    this.makeDraggable(sec, h, col.key);
     const list = sec.createDiv("feedian-column-list");
     list.addEventListener("scroll", () => this.hideTip(), { passive: true });
     if (!col.items.length) {

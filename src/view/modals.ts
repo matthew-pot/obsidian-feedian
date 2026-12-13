@@ -357,3 +357,33 @@ export class ColumnModal extends Modal {
     el.addEventListener("click", () => this.select(i));
   }
 }
+
+/** 取り消せない操作の前に確かめる画面 */
+export class ConfirmModal extends Modal {
+  constructor(
+    app: App,
+    private opts: { title: string; body: string; confirm: string; cancel: string; onConfirm: () => Promise<void> | void },
+  ) {
+    super(app);
+  }
+
+  onOpen(): void {
+    this.setTitle(this.opts.title);
+    this.contentEl.createEl("p", { text: this.opts.body });
+    new Setting(this.contentEl)
+      .addButton((b) => b.setButtonText(this.opts.cancel).onClick(() => this.close()))
+      .addButton((b) =>
+        b
+          .setButtonText(this.opts.confirm)
+          .then((btn) => btn.buttonEl.addClass("mod-warning"))
+          .onClick(() => {
+            this.close();
+            void this.opts.onConfirm();
+          }),
+      );
+  }
+
+  onClose(): void {
+    this.contentEl.empty();
+  }
+}
