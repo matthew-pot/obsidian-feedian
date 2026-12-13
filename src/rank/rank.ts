@@ -30,6 +30,8 @@
 // 【鮮度】時間のべき乗で下がる。速さはフィードの更新の間隔に合わせる（週に1本のブログの3日前の記事は新しい）。
 // 【慣れ】目にして開かなかった記事は、回数に応じて下げる（馴化）。
 // 【並べ方】最大限界適合性（MMR：Carbonell & Goldstein 1998）で、似た記事が続かないようにする。
+//  代わりに、スライド窓つきの決定点過程（DPP：Macchi 1975、Kulesza & Taskar 2012、窓つきの貪欲法は Chen ほか 2018）も選べる。
+//  DPP はフェルミ粒子が互いを避ける統計力学の模型に由来し、直前の記事の組と合わせた多様さ（類似度の行列式）で選ぶ。
 //  一定の間隔で、今の関心の外側の記事を差しはさむ。目的は探索（関心の外の反応を観測しないと、
 //  見積もりが今の関心に閉じていく：Jiang ほか 2019 の退化的フィードバックループ）。
 
@@ -141,7 +143,9 @@ export interface RankParams {
   explore: number;
   /** 事前分布の強さ（何件ぶんの観測に当たるか） */
   priorStrength: number;
-  /** MMR：関連度と多様性の比重（1 なら関連度だけ） */
+  /** 似た記事を離す方法。mmr：直前の記事との最大の類似度を引く。dpp：直前の記事の組と合わせた多様さ（行列式）で選ぶ */
+  diversity: "mmr" | "dpp";
+  /** MMR・DPP：関連度と多様性の比重（1 なら関連度だけ） */
   lambda: number;
   /** 何件ごとに関心の外側の記事を差しはさむか（0 で使わない） */
   exploreEvery: number;
@@ -159,6 +163,7 @@ export const DEFAULT_PARAMS: RankParams = {
   habituation: 0.8,
   explore: 1,
   priorStrength: 10,
+  diversity: "mmr",
   lambda: 0.72,
   exploreEvery: 6,
   window: 6,
@@ -314,6 +319,48 @@ export function scoreArticles(articles: RankArticle[], ctx: RankContext, p: Rank
 }
 
 const MMR_LIMIT = 150;
+/** 同じフィードの記事どうしに足す類似度 */
+const SAME_FEED = 0.35;
+
+/**
+ * スライド窓つき DPP の貪欲法で次の1件を選ぶ。
+ * 窓の記事の組 W に候補 i を足したときの log det の増え方は、log q_i² + log(1 − s_iᵀ K_W⁻¹ s_i)。
+ * 後ろの項は、候補の特徴のうち窓の記事で説明できない残り（0〜1）。窓の記事のどれとも似ていなければ 1、
+ * どれかとそっくりなら 0 に近づく。q は関連度で、比重 lambda で関連度と多様さを混ぜる（Chen ほか 2018 の θ と同じ）。
+ */
+export function dppPick<T>(candidates: Iterable<T>, window: T[], relevance: (x: T) => number, sim: (a: T, b: T) => number, lambda: number): T | null {
+  const w = window.length;
+  // 窓の核行列のコレスキー分解（数値の安定のため、対角にわずかに足す）
+  const L: number[][] = [];
+  for (let r = 0; r < w; r++) {
+    L.push(new Array<number>(w).fill(0));
+    for (let c = 0; c <= r; c++) {
+      let s = sim(window[r]!, window[c]!) + (r === c ? 1e-6 : 0);
+      for (let k = 0; k < c; k++) s -= L[r]![k]! * L[c]![k]!;
+      L[r]![c] = r === c ? Math.sqrt(Math.max(s, 1e-9)) : s / L[c]![c]!;
+    }
+  }
+  let pick: T | null = null;
+  let best = -Infinity;
+  const y = new Array<number>(w).fill(0);
+  for (const x of candidates) {
+    // L y = s を解き、残り = 1 − |y|²
+    let norm = 0;
+    for (let r = 0; r < w; r++) {
+      let s = sim(x, window[r]!);
+      for (let k = 0; k < r; k++) s -= L[r]![k]! * y[k]!;
+      y[r] = s / L[r]![r]!;
+      norm += y[r]! * y[r]!;
+    }
+    const residual = Math.max(1e-6, 1 - norm);
+    const gain = lambda * relevance(x) + (1 - lambda) * Math.log(residual);
+    if (gain > best) {
+      best = gain;
+      pick = x;
+    }
+  }
+  return pick;
+}
 
 function jaccard(a: Set<string>, b: Set<string>): number {
   if (!a.size || !b.size) return 0;
@@ -344,6 +391,9 @@ export function orderArticles(articles: RankArticle[], scores: Map<string, Score
     return f;
   };
   const top = Math.max(1e-9, ...unread.map((a) => scoreOf(a.path)));
+  // DPP の核：対角が 1 の半正定値行列になるよう、Jaccard（Tanimoto 核）と「同じフィード」（ブロック行列）の和を割る
+  const similarity = (a: RankArticle, b: RankArticle) =>
+    a === b ? 1 : (jaccard(featOf(a.path), featOf(b.path)) + (a.subId === b.subId ? SAME_FEED : 0)) / (1 + SAME_FEED);
 
   const chosen: RankArticle[] = [];
   while (remaining.size) {
@@ -361,13 +411,16 @@ export function orderArticles(articles: RankArticle[], scores: Map<string, Score
         }
       }
     }
+    if (!pick && p.diversity === "dpp") {
+      pick = dppPick(remaining.values(), chosen.slice(-p.window), (x) => scoreOf(x.path) / top, (x, y) => similarity(x, y), p.lambda);
+    }
     if (!pick) {
       const recent = chosen.slice(-p.window);
       let best = -Infinity;
       for (const a of remaining.values()) {
         let sim = 0;
         for (const b of recent) {
-          const s = jaccard(featOf(a.path), featOf(b.path)) + (a.subId === b.subId ? 0.35 : 0);
+          const s = jaccard(featOf(a.path), featOf(b.path)) + (a.subId === b.subId ? SAME_FEED : 0);
           if (s > sim) sim = s;
         }
         const mmr = p.lambda * (scoreOf(a.path) / top) - (1 - p.lambda) * Math.min(1, sim);

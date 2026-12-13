@@ -14,7 +14,10 @@ import {
   type EventKind,
   type FeedStat,
   type Interaction,
+  type RankArticle,
   type RankContext,
+  type RankParams,
+  type Scored,
 } from "./rank";
 
 const MAX_EVENTS = 5000;
@@ -45,6 +48,17 @@ function decayed(st: StoredFeedStat, now: number): FeedStat {
 export class RankService extends Events {
   /** 記事のパス → 列の中での順位 */
   private ranks = new Map<string, number>();
+  /** 評価用：直前の入力を、別のパラメータで並べ直す（列 → 記事のパスの順） */
+  orderWith(overrides: Partial<RankParams>): Map<string, string[]> {
+    const out = new Map<string, string[]>();
+    const last = this.lastInput;
+    if (!last) return out;
+    for (const [g, list] of last.byGroup) out.set(g, orderArticles(list, last.scores, last.ctx, { ...DEFAULT_PARAMS, ...overrides }));
+    return out;
+  }
+
+  /** 直前の並べ替えの入力（評価・診断用） */
+  lastInput: { byGroup: Map<string, RankArticle[]>; scores: Map<string, Scored>; ctx: RankContext } | null = null;
   private running: Promise<void> | null = null;
   private again = false;
   /** 今回の計算以降に数えた表示（同じ記事を何度も数えない） */
@@ -286,6 +300,8 @@ export class RankService extends Events {
       arr.push(a);
       byGroup.set(g, arr);
     }
+    // 評価・診断用に、直前の入力を覚えておく（並べ方を比べるとき、開発者が使う）
+    this.lastInput = { byGroup, scores, ctx };
     const ranks = new Map<string, number>();
     for (const list of byGroup.values()) {
       orderArticles(list, scores, ctx, DEFAULT_PARAMS).forEach((p, i) => ranks.set(p, i));

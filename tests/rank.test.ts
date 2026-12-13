@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { RelatedEngine } from "../src/related/engine";
-import { baseLevel, buildSeeds, classifyDwell, eventWeight, feedAffinity, orderArticles, scoreArticles, DEFAULT_PARAMS, type RankArticle, type RankContext } from "../src/rank/rank";
+import { baseLevel, buildSeeds, classifyDwell, dppPick, eventWeight, feedAffinity, orderArticles, scoreArticles, DEFAULT_PARAMS, type RankArticle, type RankContext } from "../src/rank/rank";
 
 const H = 3600_000;
 const NOW = Date.UTC(2026, 11, 13, 12);
@@ -154,5 +154,38 @@ describe("ranking", () => {
     expect(["a-car1", "a-cook"]).toContain(order[2]);
     // 既読は最後
     expect(order[order.length - 1]).toBe("a-car2");
+  });
+});
+
+describe("DPP with a sliding window", () => {
+  // 特徴の集合どうしの Jaccard を類似度にする
+  const feats: Record<string, string[]> = {
+    a: ["x", "y", "z"],
+    dup: ["x", "y", "z"],
+    near: ["x", "y", "w"],
+    other: ["p", "q", "r"],
+  };
+  const sim = (u: string, v: string) => {
+    if (u === v) return 1;
+    const A = new Set(feats[u]), B = new Set(feats[v]);
+    const inter = [...A].filter((x) => B.has(x)).length;
+    return inter / (A.size + B.size - inter);
+  };
+  it("keeps a near-duplicate away even when it is the most relevant", () => {
+    const rel: Record<string, number> = { dup: 1, near: 0.9, other: 0.8 };
+    expect(dppPick(["dup", "near", "other"], ["a"], (x) => rel[x] ?? 0, sim, 0.72)).toBe("other");
+  });
+  it("picks by relevance alone when the window is empty or lambda is 1", () => {
+    const rel: Record<string, number> = { dup: 1, near: 0.9, other: 0.8 };
+    expect(dppPick(["near", "dup", "other"], [], (x) => rel[x] ?? 0, sim, 0.72)).toBe("dup");
+    expect(dppPick(["near", "dup", "other"], ["a"], (x) => rel[x] ?? 0, sim, 1)).toBe("dup");
+  });
+  it("orders a column with dpp and keeps every article", () => {
+    const list = [0, 1, 2, 3, 4, 5].map((i) => ({ path: `p${i}`, subId: i % 2 ? "f1" : "f2", published: i, read: false }));
+    const ctx2 = { features: (p: string) => new Set([p.slice(0, 1), p]) } as unknown as RankContext;
+    const scores = new Map(list.map((a, i) => [a.path, { path: a.path, score: 1 - i / 10, interest: 1, fresh: 1 }]));
+    const order = orderArticles(list, scores, ctx2, { ...DEFAULT_PARAMS, diversity: "dpp", exploreEvery: 0 });
+    expect([...order].sort()).toEqual(list.map((a) => a.path).sort());
+    expect(order[0]).toBe("p0");
   });
 });
