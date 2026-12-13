@@ -331,10 +331,14 @@ export class I18n {
   readonly lang: string;
   /** 日付などの表記に使うロケール。Obsidian の言語設定どおり（English → en-US、English (GB) → en-GB） */
   readonly locale: string;
+  /** Feedian が訳していない言語の設定（表示は英語）。日付は DD/MM/YYYY で書く */
+  readonly numericDates: boolean;
   private dict: Partial<Record<MessageKey, string>>;
   constructor(language: string) {
     this.lang = contentLangFor(language);
-    this.locale = dateLocale(language);
+    const localized = isLocalized(language);
+    this.locale = localized ? dateLocale(language) : "en-GB";
+    this.numericDates = !localized;
     this.dict = DICTS[this.lang] ?? {};
   }
   t = (key: MessageKey, vars: Record<string, string | number> = {}): string => {
@@ -364,4 +368,10 @@ export function dateLocale(obsidianLang: string): string {
   } catch {
     return "en-US";
   }
+}
+
+/** Feedian の表示を訳してある言語の設定か（そうでなければ表示は英語になる） */
+export function isLocalized(obsidianLang: string): boolean {
+  const base = obsidianLang.toLowerCase().split(/[-_]/)[0] ?? "";
+  return ["en", "ja", "ko", "zh", "es", "pt", "ar", "hi", "id", "fr", "de", "it"].includes(base);
 }
