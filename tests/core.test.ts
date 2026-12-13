@@ -73,7 +73,7 @@ describe("catalog", () => {
     expect(resolveTag("Wissenschaft")).toBe("science");
   });
   it("suggests feeds by tag with language quotas", () => {
-    const s = suggestFeeds(catalog, ["機械学習", "ゲーム"], { languages: [{ lang: "ja", weight: 1 }, { lang: "en", weight: 1 }], limit: 6 });
+    const s = suggestFeeds(catalog, ["機械学習", "ゲーム"], { languages: ["ja", "en"], limit: 6 });
     expect(s.length).toBe(6);
     expect(s.some((x) => x.feed.lang === "ja")).toBe(true);
     expect(s.some((x) => x.feed.lang === "en")).toBe(true);

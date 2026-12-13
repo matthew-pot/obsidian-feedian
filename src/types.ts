@@ -1,6 +1,5 @@
 import type { Interaction } from "./rank/rank";
 import type { StoredFeedStat } from "./rank/service";
-import type { LanguageWeight } from "./catalog/catalog";
 
 export interface Subscription {
   id: string;
@@ -51,9 +50,9 @@ export interface FeedianSettings {
   interestTags: string[];
   autoRegister: boolean;
   feedsPerTag: number;
-  /** 購読する言語と比重 */
-  languages: LanguageWeight[];
-  /** 自分の国や、関心のある国・地域（ISO 3166-1 の国コード）。国ごとに違う話題のフィードを選ぶのに使う */
+  /** 購読する言語。並べた順が優先順位（上の言語ほど多く購読する。比重は catalog.ts の rankedLanguages） */
+  languages: string[];
+  /** 自分の国や、関心のある国・地域（ISO 3166-1 の国コード）。並べた順が優先順位。国ごとに違う話題のフィードを選ぶのに使う */
   regions: string[];
   /** 言語と国・地域を、利用者が一度確かめたか（まだなら、リーダーを開いたときに選ぶ画面を出す） */
   localeConfirmed: boolean;

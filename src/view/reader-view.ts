@@ -12,6 +12,7 @@ import type { ArticleMeta, Subscription } from "../types";
 import { conceptLabel, CONCEPTS, VOCAB, TERM_INDEX, normalizeTerm, topField, type ContentLang } from "../catalog/vocab";
 import { ArticleModal } from "./article-modal";
 import { columnLabel, makeColumnMatcher } from "./columns";
+import { moveItem } from "./ranked-list";
 
 export const VIEW_TYPE = "feedian-reader";
 const COL_MIN = 240;
@@ -52,6 +53,11 @@ export class ReaderView extends ItemView {
   private modal: ArticleModal | null = null;
   /** 関心のタグの欄で入力中の文字（確定前に描き直しても消さない） */
   private tagDraft: string | null = null;
+  /**
+   * フォーカスのあるタグの札の位置。キーボードで札を動かすと、購読の反映で欄が何度か描き直されるので、そのたびにここへ戻す。
+   * 利用者がほかへフォーカスを移したら（札が描き直しで消えたのではなく）null にする
+   */
+  private tagFocus: number | null = null;
   /** タグの例の並び順（開くたびに変え、描き直しでは変えない） */
   private readonly exampleSeed = Math.floor(Math.random() * 0x7fffffff);
   private resizeObserver: ResizeObserver | null = null;
@@ -281,7 +287,7 @@ export class ReaderView extends ItemView {
     // 読む言語と国・地域（タグと並ぶ大事な入力なので、いつも見えるところに置く）
     const s = this.plugin.settings;
     const ui = this.plugin.i18n.lang;
-    const langText = s.languages.map((l) => LANG_NAMES[l.lang] ?? l.lang).join("・");
+    const langText = s.languages.map((l) => LANG_NAMES[l] ?? l).join("・");
     const regionText = s.regions.length ? s.regions.map((r) => regionName(r, ui)).join("・") : t("view.noRegions");
     const localeBtn = left.createEl("button", {
       cls: "feedian-sort feedian-locale" + (s.regions.length ? "" : " is-missing"),
@@ -579,7 +585,7 @@ export class ReaderView extends ItemView {
   }
 
   /**
-   * 関心のタグの欄。タグは札で並べ、× で外す。カンマ・読点・Enter で札にし、
+   * 関心のタグの欄。タグは札で並べ、× で外す。札の並び順が優先順位で、ドラッグで並べ替える。カンマ・読点・Enter で札にし、
    * 空のまま Backspace で最後の札を外し、Esc で入力中の文字を捨てる。
    * ふだんは 1 行に収め、入力するときだけ広げて下のカードに重ねる（並びは動かさない）。
    */
@@ -603,9 +609,63 @@ export class ReaderView extends ItemView {
         spellcheck: "false",
       },
     });
-    for (const tag of tags) {
-      const chip = list.createSpan({ cls: "feedian-tag" });
+    // 札は並べた順が優先順位（左ほど優先）。ドラッグで並べ替える。順位の番号は、欄を広げたときだけ出す
+    let dragFrom = -1;
+    const clearMarks = () => list.querySelectorAll(".is-drop-before, .is-drop-after").forEach((e) => e.removeClass("is-drop-before", "is-drop-after"));
+    for (const [i, tag] of tags.entries()) {
+      // 札を掴んだときにフォーカスが欄の外へ出ると、広げた欄が閉じてドラッグの途中で並びが跳ねる。札自体にフォーカスを受けさせる
+      const chip = list.createSpan({ cls: "feedian-tag", attr: { title: t("view.tagDrag"), tabindex: "0" } });
+      chip.draggable = tags.length > 1;
+      chip.createSpan({ cls: "feedian-tag-num", text: String(i + 1) });
       chip.createSpan({ cls: "feedian-tag-text", text: tag });
+      // 札の後ろ半分に落とせばその後ろへ（右から左へ書く言語では向きが逆）
+      const after = (e: DragEvent) => {
+        const r = chip.getBoundingClientRect();
+        const right = e.clientX > r.left + r.width / 2;
+        return getComputedStyle(chip).direction === "rtl" ? !right : right;
+      };
+      chip.addEventListener("dragstart", (e) => {
+        dragFrom = i;
+        chip.addClass("is-dragging");
+        e.dataTransfer?.setData("text/plain", tag);
+        if (e.dataTransfer) e.dataTransfer.effectAllowed = "move";
+      });
+      chip.addEventListener("dragend", () => {
+        dragFrom = -1;
+        chip.removeClass("is-dragging");
+        clearMarks();
+      });
+      chip.addEventListener("dragover", (e) => {
+        if (dragFrom < 0) return;
+        e.preventDefault();
+        clearMarks();
+        chip.addClass(after(e) ? "is-drop-after" : "is-drop-before");
+      });
+      chip.addEventListener("drop", (e) => {
+        if (dragFrom < 0) return;
+        e.preventDefault();
+        let to = after(e) ? i + 1 : i;
+        if (dragFrom < to) to--;
+        const from = dragFrom;
+        dragFrom = -1;
+        clearMarks();
+        if (to !== from) set(moveItem(tags, from, to));
+      });
+      // キーボード：Alt+← / Alt+→ で前後へ（右から左へ書く言語では向きが逆）
+      chip.addEventListener("keydown", (e) => {
+        if (!e.altKey || (e.key !== "ArrowLeft" && e.key !== "ArrowRight")) return;
+        e.preventDefault();
+        const rtl = getComputedStyle(chip).direction === "rtl";
+        const to = i + ((e.key === "ArrowRight") !== rtl ? 1 : -1);
+        if (to < 0 || to >= tags.length) return;
+        this.tagFocus = to;
+        set(moveItem(tags, i, to));
+      });
+      chip.addEventListener("focus", () => (this.tagFocus = i));
+      chip.addEventListener("blur", () => {
+        if (chip.isConnected) this.tagFocus = null;
+      });
+      if (this.tagFocus === i) window.setTimeout(() => chip.isConnected && chip.focus(), 0);
       const x = chip.createEl("button", { cls: "feedian-tag-remove", attr: { "aria-label": t("view.tagRemove", { tag }) } });
       setIcon(x, "x");
       x.addEventListener("click", (e) => {
@@ -613,6 +673,8 @@ export class ReaderView extends ItemView {
         set(tags.filter((g) => g !== tag));
       });
     }
+    // 欄を広げたとき（入力中）だけ出す説明：どう入れるか、並び順が優先順位であること
+    box.createDiv({ cls: "feedian-tags-hint", text: t("view.tagsDesc") });
     input.value = this.tagDraft ?? "";
     // 広げたとき、入力欄が見えるところまで送る
     input.addEventListener("focus", () => input.scrollIntoView({ block: "nearest" }));

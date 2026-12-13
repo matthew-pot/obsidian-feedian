@@ -5,6 +5,9 @@
 import { Graph, personalizedPageRank } from "../graph/graph";
 import { CONCEPTS, TERM_INDEX, VOCAB, normalizeTerm, topField } from "./vocab";
 import { REGIONAL_FIELDS, regionFactor } from "./regions";
+import { PRIORITY_BETA, rankWeight } from "./priority";
+
+export { PRIORITY_BETA, rankWeight };
 
 export interface CatalogFeed {
   id: string;
@@ -35,6 +38,59 @@ export interface Catalog {
 export interface LanguageWeight {
   lang: string;
   weight: number;
+}
+
+/**
+ * 読む言語は、並べた順が優先順位。順位から比重を決める：1番目を 1、2番目を 1/2、3番目を 1/3…とする
+ * （2言語なら 67% と 33%、3言語なら 55%・27%・18%）。上の言語ほど多く、下の言語も外れはしない。
+ */
+/** 関心のタグの重み（前のタグほど重い） */
+export function tagWeight(index: number): number {
+  return rankWeight(index, PRIORITY_BETA.tags);
+}
+
+/**
+ * 自動購読の件数を、タグの優先順位で配る。合計（タグの数 × タグあたりの件数）は変えず、比重 tagWeight に比例させ、
+ * 端数は大きいものから足す（最大剰余法）。どのタグにも最低 1 件。例：3 タグ × 3 件 → 4・3・2 件。
+ */
+export function tagQuotas(count: number, perTag: number): number[] {
+  if (count <= 0) return [];
+  const total = count * perTag;
+  const w = Array.from({ length: count }, (_, i) => tagWeight(i));
+  const sum = w.reduce((a, x) => a + x, 0);
+  const exact = w.map((x) => Math.max(1, (total * x) / sum));
+  const out = exact.map(Math.floor);
+  let rest = total - out.reduce((a, n) => a + n, 0);
+  const order = exact.map((x, i) => [x - Math.floor(x), i] as const).sort((a, b) => b[0] - a[0] || a[1] - b[1]);
+  for (const [, i] of order) {
+    if (rest <= 0) break;
+    out[i] = (out[i] ?? 0) + 1;
+    rest--;
+  }
+  return out;
+}
+
+export function rankedLanguages(languages: readonly string[]): LanguageWeight[] {
+  return [...new Set(languages)].map((lang, i) => ({ lang, weight: rankWeight(i, PRIORITY_BETA.languages) }));
+}
+
+/**
+ * 保存された言語の設定を、優先順の言語コードの一覧にする。
+ * 0.9 までは { lang, weight } の一覧（スライダーの比重）だったので、比重の大きい順に並べ、比重 0 のものは外す。
+ */
+export function languageOrder(raw: unknown): string[] {
+  if (!Array.isArray(raw)) return [];
+  const items = raw
+    .map((x: unknown, i) =>
+      typeof x === "string"
+        ? { lang: x, weight: Infinity, i }
+        : x && typeof x === "object" && typeof (x as { lang?: unknown }).lang === "string"
+          ? { lang: (x as { lang: string }).lang, weight: Number((x as { weight?: unknown }).weight ?? 1), i }
+          : null,
+    )
+    .filter((x): x is { lang: string; weight: number; i: number } => !!x && x.weight > 0);
+  items.sort((a, b) => (a.weight === b.weight ? a.i - b.i : b.weight - a.weight));
+  return [...new Set(items.map((x) => x.lang))];
 }
 
 export interface Suggestion {
@@ -79,7 +135,8 @@ function buildGraph(feeds: CatalogFeed[]): Graph {
 }
 
 export interface SuggestOptions {
-  languages: LanguageWeight[];
+  /** 読む言語（優先順） */
+  languages: readonly string[];
   /** 選ぶ件数の合計 */
   limit: number;
   /** 除外するフィードの URL（購読中・外したもの） */
@@ -89,7 +146,7 @@ export interface SuggestOptions {
 }
 
 export function suggestFeeds(catalog: Catalog, tags: string[], opts: SuggestOptions): Suggestion[] {
-  const langs = opts.languages.filter((l) => l.weight > 0);
+  const langs = rankedLanguages(opts.languages);
   const langSet = new Set(langs.map((l) => l.lang));
   const usable = catalog.feeds.filter((f) => f.status !== "stopped" && langSet.has(f.lang) && !opts.exclude?.has(f.url));
   if (usable.length === 0 || tags.length === 0) return [];
@@ -98,7 +155,8 @@ export function suggestFeeds(catalog: Catalog, tags: string[], opts: SuggestOpti
   // タグごとに歩き、合計する（どのタグから来たかを理由に使う）
   const total = new Map<string, number>();
   const via = new Map<string, { tag: string; score: number }>();
-  for (const tag of tags) {
+  for (const [rank, tag] of tags.entries()) {
+    const w = tagWeight(rank);
     const concept = resolveTag(tag);
     let seeds: Map<string, number>;
     if (concept) {
@@ -116,19 +174,21 @@ export function suggestFeeds(catalog: Catalog, tags: string[], opts: SuggestOpti
     });
     for (const [node, s] of pr) {
       if (!node.startsWith("f:")) continue;
-      total.set(node, (total.get(node) ?? 0) + s);
+      total.set(node, (total.get(node) ?? 0) + s * w);
       const cur = via.get(node);
-      if (!cur || s > cur.score) via.set(node, { tag, score: s });
+      if (!cur || s * w > cur.score) via.set(node, { tag, score: s * w });
     }
   }
 
   const byId = new Map(usable.map((f) => [`f:${f.id}`, f]));
+  const regionalFeeds = new Set<CatalogFeed>();
   const ranked: Suggestion[] = [];
   for (const [node, s] of total) {
     const feed = byId.get(node);
     if (!feed || s <= 0) continue;
     const trial = feed.status === "trial" ? 0.85 : 1;
     const regional = feed.tags.some((t) => REGIONAL_FIELDS.has(topField(t)));
+    if (regional) regionalFeeds.add(feed);
     const place = regionFactor(feed.region, opts.regions ?? [], regional);
     const tag = via.get(node)!.tag;
     const c = resolveTag(tag);
@@ -139,7 +199,11 @@ export function suggestFeeds(catalog: Catalog, tags: string[], opts: SuggestOpti
   if (ranked.length === 0) return [];
   // 弱すぎる候補は出さない（最上位の5%未満）
   const floor = (ranked[0]?.score ?? 0) * 0.05;
-  const strong = ranked.filter((r) => r.score >= floor);
+  const strong = spreadRegions(
+    ranked.filter((r) => r.score >= floor),
+    opts.regions ?? [],
+    (f) => regionalFeeds.has(f),
+  );
 
   // 言語ごとの枠：比重に比例して割り当て、各言語の上位から交互に取る
   const sum = langs.reduce((a, l) => a + l.weight, 0);
@@ -166,13 +230,49 @@ export function suggestFeeds(catalog: Catalog, tags: string[], opts: SuggestOpti
   }
   // 枠が余った言語の分は、残りの上位で埋める
   if (out.length < opts.limit) {
-    const rest = [...perLang.values()].flat().sort((a, b) => b.score - a.score);
+    const rest = strong.filter((r) => !out.includes(r));
     for (const r of rest) {
       if (out.length >= opts.limit) break;
       out.push(r);
     }
   }
   return out;
+}
+
+/**
+ * 国ごとに違う分野の候補（選んだ国・地域のもの）を、国の優先順位に沿って並べ直す。
+ * 点を掛けるだけでは、点の高いフィードを持つ国がいつも先に来て、優先順位が効かない。そこで
+ * ① その候補たちが占めていた位置（点）はそのままにし、② どの国のものを入れるかを、国の順位の比重（1、1/2、1/3…）による
+ * 議席配分（ドント方式）で決める。2か国なら 2:1 の割合で、1番目の国が先。国の中では点の高い順。
+ * 国際的なフィード・選んでいない国のものは動かさない。
+ */
+export function spreadRegions(list: Suggestion[], regions: readonly string[], regional: (f: CatalogFeed) => boolean): Suggestion[] {
+  if (regions.length < 2) return list;
+  const counted = (s: Suggestion) => !!s.feed.region && regions.includes(s.feed.region) && regional(s.feed);
+  const queues = new Map<string, Suggestion[]>(regions.map((r) => [r, []]));
+  for (const s of list) if (counted(s)) queues.get(s.feed.region!)!.push(s);
+  const taken = new Map<string, number>();
+  const nextRegional = (): Suggestion | undefined => {
+    let best: string | null = null;
+    let bestValue = -1;
+    for (const [rank, r] of regions.entries()) {
+      if (!queues.get(r)?.length) continue;
+      const v = rankWeight(rank, PRIORITY_BETA.regions) / ((taken.get(r) ?? 0) + 1);
+      if (v > bestValue) {
+        best = r;
+        bestValue = v;
+      }
+    }
+    if (best === null) return undefined;
+    taken.set(best, (taken.get(best) ?? 0) + 1);
+    return queues.get(best)!.shift();
+  };
+  // 選んだ国の候補がいた位置に、配分の順で入れ直す（入れた候補は、その位置の点を受け継ぐ）
+  return list.map((s) => {
+    if (!counted(s)) return s;
+    const next = nextRegional()!;
+    return next === s ? s : { ...next, score: s.score };
+  });
 }
 
 export function isUnder(id: string, ancestor: string): boolean {
@@ -192,7 +292,8 @@ export interface SearchHit {
 }
 
 export interface SearchOptions {
-  languages: LanguageWeight[];
+  /** 読む言語（優先順） */
+  languages: readonly string[];
   regions?: string[];
   limit?: number;
 }
@@ -225,8 +326,7 @@ export function searchCatalog(catalog: Catalog, query: string, opts: SearchOptio
   // 名前がそのまま合う話題があれば、一部だけ合う話題（machine learning の learning など）は外す
   const best = Math.max(0, ...conceptScore.values());
   for (const [id, s] of conceptScore) if (s < best * 0.75) conceptScore.delete(id);
-  const weights = new Map(opts.languages.filter((l) => l.weight > 0).map((l) => [l.lang, l.weight]));
-  const maxWeight = Math.max(1, ...weights.values());
+  const weights = new Map(rankedLanguages(opts.languages).map((l) => [l.lang, l.weight]));
   const hits: SearchHit[] = [];
   for (const feed of catalog.feeds) {
     if (feed.status === "stopped") continue;
@@ -251,9 +351,9 @@ export function searchCatalog(catalog: Catalog, query: string, opts: SearchOptio
     }
     const match = Math.max(text, topic);
     if (match <= 0) continue;
-    // 読む言語は比重に応じて上に。読まない言語は下に回す
+    // 読む言語は、上に並べた言語ほど上に。読まない言語は下に回す
     const w = weights.get(feed.lang);
-    const lang = w ? 0.6 + 0.4 * (w / maxWeight) : 0.3;
+    const lang = w ? 0.6 + 0.4 * w : 0.3;
     const regional = feed.tags.some((t) => REGIONAL_FIELDS.has(topField(t)));
     const place = Math.min(1.3, Math.max(0.5, regionFactor(feed.region, opts.regions ?? [], regional)));
     const trial = feed.status === "trial" ? 0.9 : 1;

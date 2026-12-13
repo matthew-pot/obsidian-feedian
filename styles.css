@@ -803,6 +803,45 @@
   width: 12px;
   height: 12px;
 }
+/* 札の並び順が優先順位。ドラッグで並べ替え、欄を広げたときは順位の番号と説明を出す */
+.feedian-tag[draggable="true"] {
+  cursor: grab;
+}
+.feedian-tag.is-dragging {
+  opacity: 0.4;
+}
+.feedian-tag.is-drop-before {
+  box-shadow: inset 2px 0 0 var(--interactive-accent);
+}
+.feedian-tag.is-drop-after {
+  box-shadow: inset -2px 0 0 var(--interactive-accent);
+}
+.feedian-tag-num {
+  display: none;
+  min-width: 1.4em;
+  margin-inline-start: -4px;
+  color: var(--text-faint);
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+}
+.feedian-tags:focus-within .feedian-tag-num {
+  display: inline;
+}
+.feedian-tags-hint {
+  display: none;
+  flex: 1 0 100%;
+  padding: 2px 4px 0;
+  color: var(--text-muted);
+  font-size: var(--font-ui-smaller);
+  line-height: 1.4;
+  cursor: default;
+}
+.feedian-tags:focus-within .feedian-tags-box {
+  flex-wrap: wrap;
+}
+.feedian-tags:focus-within .feedian-tags-hint {
+  display: block;
+}
 /* 入力の場所は札の前。ふだんは例が読める幅、入力中は 1 行目を全部使う */
 .feedian-tags input.feedian-tags-input,
 .feedian-tags input.feedian-tags-input:focus {
@@ -829,17 +868,68 @@
 .feedian-locale-modal .feedian-locale-h {
   margin-block: var(--size-4-4) var(--size-4-1);
 }
-.feedian-locale-modal .feedian-locale-lang .setting-item-info {
-  display: none;
+/* 優先順位のある一覧（読む言語、国・地域）：順位の番号、ドラッグの取っ手、↑↓ */
+.feedian-rank-list {
+  margin: var(--size-4-2) 0;
+  padding: 0;
+  list-style: none;
 }
-.feedian-locale-modal .feedian-locale-lang .slider-value {
-  display: none;
+.feedian-rank-row {
+  display: flex;
+  align-items: center;
+  gap: var(--size-4-2);
+  padding: var(--size-4-1) var(--size-4-2);
+  border-radius: var(--radius-s);
 }
-.feedian-locale-modal .feedian-locale-share {
+.feedian-rank-row:hover {
+  background: var(--background-modifier-hover);
+}
+.feedian-rank-row.is-dragging {
+  opacity: 0.4;
+}
+.feedian-rank-row.is-drop-before {
+  box-shadow: inset 0 2px 0 var(--interactive-accent);
+}
+.feedian-rank-row.is-drop-after {
+  box-shadow: inset 0 -2px 0 var(--interactive-accent);
+}
+.feedian-rank-grip {
+  display: inline-flex;
+  color: var(--text-faint);
+  cursor: grab;
+}
+.feedian-rank-row[draggable="false"] .feedian-rank-grip {
+  visibility: hidden;
+}
+.feedian-rank-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.6em;
+  height: 1.6em;
+  border-radius: 50%;
+  background: var(--background-modifier-border);
+  color: var(--text-muted);
+  font-size: var(--font-ui-smaller);
+  font-variant-numeric: tabular-nums;
+}
+.feedian-rank-row.is-first .feedian-rank-num {
+  background: var(--interactive-accent);
+  color: var(--text-on-accent);
+}
+.feedian-rank-label {
+  flex: 1;
+  min-width: 0;
+}
+.feedian-rank-note {
   min-width: 3.5em;
   color: var(--text-muted);
   text-align: end;
   font-variant-numeric: tabular-nums;
+}
+.feedian-rank-btn:disabled {
+  opacity: 0.3;
+  cursor: default;
 }
 .feedian-chips {
   display: flex;
@@ -1151,4 +1241,7 @@
   height: 1px;
   margin: 4px 6px;
   background: var(--background-modifier-border);
+}
+.feedian-tag:focus {
+  outline: none;
 }

@@ -20,7 +20,7 @@ describe("regions", () => {
   });
   it("prefers politics from the chosen countries, including ones you do not live in", () => {
     const catalog = { version: "t", feeds: [feed("us-pol", "US", ["politics-society"]), feed("uk-pol", "GB", ["politics-society"]), feed("in-pol", "IN", ["politics-society"])] };
-    const pick = (regions: string[]) => suggestFeeds(catalog, ["politics"], { languages: [{ lang: "en", weight: 100 }], limit: 2, regions }).map((s) => s.feed.id);
+    const pick = (regions: string[]) => suggestFeeds(catalog, ["politics"], { languages: ["en"], limit: 2, regions }).map((s) => s.feed.id);
     expect(pick(["IN"])[0]).toBe("in-pol");
     expect(pick(["US", "GB"]).sort()).toEqual(["uk-pol", "us-pol"]);
   });
@@ -29,7 +29,7 @@ describe("regions", () => {
 import real from "../catalog/feeds.json";
 describe("regions with the real catalog", () => {
   const pick = (regions: string[]) =>
-    suggestFeeds(real as never, ["politics"], { languages: [{ lang: "en", weight: 100 }], limit: 4, regions }).map((s) => s.feed.region ?? "");
+    suggestFeeds(real as never, ["politics"], { languages: ["en"], limit: 4, regions }).map((s) => s.feed.region ?? "");
   it("English politics follows the chosen country", () => {
     expect(pick(["IN"]).filter((r) => r === "IN").length).toBeGreaterThanOrEqual(2);
     expect(pick(["US"]).filter((r) => r === "US").length).toBeGreaterThanOrEqual(2);
@@ -59,5 +59,27 @@ describe("country names", () => {
     expect(regionName("US", "es")).toBe("Estados Unidos");
     expect(regionName("US", "fr")).toBe("États-Unis");
     expect(regionName("US", "de")).toBe("Vereinigte Staaten");
+  });
+});
+
+describe("priority by order", () => {
+  it("boosts the first country most, later ones less, and never drops them", () => {
+    const first = regionFactor("US", ["US", "IN", "GB"], true);
+    const second = regionFactor("IN", ["US", "IN", "GB"], true);
+    const third = regionFactor("GB", ["US", "IN", "GB"], true);
+    expect(first).toBeGreaterThan(second);
+    expect(second).toBeGreaterThan(third);
+    expect(third).toBeGreaterThan(1);
+  });
+  it("gives more picks to the first country but still some to the second", () => {
+    const picks = (regions: string[]) =>
+      suggestFeeds(real as never, ["politics"], { languages: ["en"], limit: 4, regions }).map((s) => s.feed.region ?? "");
+    const usFirst = picks(["US", "IN"]);
+    const inFirst = picks(["IN", "US"]);
+    expect(usFirst[0]).toBe("US");
+    expect(inFirst[0]).toBe("IN");
+    const count = (list: string[], r: string) => list.filter((x) => x === r).length;
+    expect(count(usFirst, "US")).toBeGreaterThanOrEqual(count(usFirst, "IN"));
+    expect(count(inFirst, "IN")).toBeGreaterThanOrEqual(count(inFirst, "US"));
   });
 });

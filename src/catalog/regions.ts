@@ -3,6 +3,8 @@
 // 利用者は自分の国や関心のある国・地域を（複数）選び、カタログの各フィードには主な読者の国（region）を付ける。
 // 国際的に読まれる媒体（テクノロジー・科学など）は region を空にする。
 
+import { PRIORITY_BETA, rankWeight } from "./priority";
+
 /** 選べる国・地域（ISO 3166-1 の国コード）。13言語の主な読者の国 */
 export const REGIONS = [
   "US", "GB", "IN", "CA", "AU", "IE", "NZ", "SG", "ZA", "NG", "PH",
@@ -67,12 +69,14 @@ export function regionName(code: string, uiLang: string): string {
 
 /**
  * カタログの候補の重み。利用者が選んだ国・地域のフィードは上げ、それ以外の国のフィードは下げる。
+ * 選んだ国・地域は、並べた順が優先順位：1番目の国をいちばん上げ、2番目はその半分、3番目は3分の1…だけ上げる。
  * 国ごとの差が大きい分野のフィードほど、選んでいない国のものを強く下げる（例：イギリスの政治ニュースは、アメリカだけを選んだ利用者にはまず要らない）。
  * 国・地域を選んでいないとき・国際的なフィード（region が空）は 1。
  */
 export function regionFactor(feedRegion: string | undefined, userRegions: readonly string[], regional: boolean): number {
   if (!feedRegion || userRegions.length === 0) return 1;
-  if (userRegions.includes(feedRegion)) return regional ? 1.6 : 1.2;
+  const rank = userRegions.indexOf(feedRegion);
+  if (rank >= 0) return 1 + (regional ? 0.6 : 0.2) * rankWeight(rank, PRIORITY_BETA.regions);
   // 国ごとの差が大きい分野では、選んでいない国のものは事実上外す（上位の5%未満になり、候補に出ない）
   return regional ? 0.02 : 0.7;
 }

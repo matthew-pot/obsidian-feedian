@@ -36,7 +36,7 @@ export function defaultSettings(contentLang: string): FeedianSettings {
     interestTags: [],
     autoRegister: true,
     feedsPerTag: 3,
-    languages: [{ lang: contentLang, weight: 100 }],
+    languages: [contentLang],
     regions: guessRegions(),
     localeConfirmed: false,
     dismissedFeeds: [],
@@ -208,6 +208,7 @@ export class FeedianSettingTab extends PluginSettingTab {
       },
       {
         name: t("settings.perTag"),
+        desc: t("settings.perTagDesc"),
         build: (st) => st.addSlider((sl) => sl.setLimits(1, 10, 1).setValue(s.feedsPerTag).onChange((v) => ((s.feedsPerTag = v), save()))),
       },
       {
@@ -217,31 +218,25 @@ export class FeedianSettingTab extends PluginSettingTab {
       },
       { name: t("settings.languages"), desc: t("settings.languagesDesc"), build: () => undefined },
       ...s.languages.map(
-        (lw, i): Row => ({
-          name: LANG_NAMES[lw.lang] ?? lw.lang,
+        (lang, i): Row => ({
+          name: `${i + 1}. ${LANG_NAMES[lang] ?? lang}`,
           build: (st) =>
-            st
-              .addDropdown((d) => {
-                for (const l of CONTENT_LANGS) d.addOption(l, LANG_NAMES[l] ?? l);
-                d.setValue(lw.lang).onChange((v) => {
-                  lw.lang = v;
+            rankButtons(
+              st.addDropdown((d) => {
+                for (const l of CONTENT_LANGS) if (l === lang || !s.languages.includes(l)) d.addOption(l, LANG_NAMES[l] ?? l);
+                d.setValue(lang).onChange((v) => {
+                  s.languages[i] = v;
                   save();
                   tagsChanged();
                   this.redraw();
                 });
-              })
-              .addSlider((sl) => sl.setLimits(0, 100, 5).setValue(lw.weight).onChange((v) => ((lw.weight = v), save(), tagsChanged())))
-              .addExtraButton((b) =>
-                b
-                  .setIcon("trash")
-                  .setTooltip(t("settings.remove"))
-                  .setDisabled(s.languages.length <= 1)
-                  .onClick(() => {
-                    s.languages.splice(i, 1);
-                    save();
-                    this.redraw();
-                  }),
-              ),
+              }),
+              t,
+              s.languages,
+              i,
+              1,
+              () => (save(), tagsChanged(), this.redraw()),
+            ),
         }),
       ),
       {
@@ -250,9 +245,11 @@ export class FeedianSettingTab extends PluginSettingTab {
           st
             .addButton((b) =>
               b.setButtonText(t("settings.addLanguage")).onClick(() => {
-                const unused = CONTENT_LANGS.find((l) => !s.languages.some((x) => x.lang === l)) ?? "en";
-                s.languages.push({ lang: unused, weight: 50 });
+                const unused = CONTENT_LANGS.find((l) => !s.languages.includes(l));
+                if (!unused) return;
+                s.languages.push(unused);
                 save();
+                tagsChanged();
                 this.redraw();
               }),
             )
@@ -261,30 +258,24 @@ export class FeedianSettingTab extends PluginSettingTab {
       { name: t("settings.regions"), desc: t("settings.regionsDesc"), build: () => undefined },
       ...s.regions.map(
         (code, i): Row => ({
-          name: regionName(code, this.plugin.i18n.lang),
+          name: `${i + 1}. ${regionName(code, this.plugin.i18n.lang)}`,
           build: (st) =>
-            st
-              .addDropdown((d) => {
-                for (const r of regionOptions(this.plugin.i18n.lang)) d.addOption(r.code, r.name);
+            rankButtons(
+              st.addDropdown((d) => {
+                for (const r of regionOptions(this.plugin.i18n.lang)) if (r.code === code || !s.regions.includes(r.code)) d.addOption(r.code, r.name);
                 d.setValue(code).onChange((v) => {
                   s.regions[i] = v;
-                  s.regions = [...new Set(s.regions)];
                   save();
                   tagsChanged();
                   this.redraw();
                 });
-              })
-              .addExtraButton((b) =>
-                b
-                  .setIcon("trash")
-                  .setTooltip(t("settings.remove"))
-                  .onClick(() => {
-                    s.regions.splice(i, 1);
-                    save();
-                    tagsChanged();
-                    this.redraw();
-                  }),
-              ),
+              }),
+              t,
+              s.regions,
+              i,
+              0,
+              () => (save(), tagsChanged(), this.redraw()),
+            ),
         }),
       ),
       {
@@ -563,6 +554,28 @@ export class FeedianSettingTab extends PluginSettingTab {
 }
 
 /** 国・地域の選択肢（表示の言語での名前の順） */
+/** 優先順の一覧（言語、国・地域）の行に、↑・↓・削除のボタンを付ける。並べた順が優先順位 */
+function rankButtons(st: Setting, t: FeedianPlugin["i18n"]["t"], list: string[], i: number, minItems: number, changed: () => void): Setting {
+  const move = (to: number) => {
+    const [x] = list.splice(i, 1);
+    list.splice(to, 0, x as string);
+    changed();
+  };
+  return st
+    .addExtraButton((b) => b.setIcon("arrow-up").setTooltip(t("rank.up")).setDisabled(i === 0).onClick(() => move(i - 1)))
+    .addExtraButton((b) => b.setIcon("arrow-down").setTooltip(t("rank.down")).setDisabled(i === list.length - 1).onClick(() => move(i + 1)))
+    .addExtraButton((b) =>
+      b
+        .setIcon("trash")
+        .setTooltip(t("settings.remove"))
+        .setDisabled(list.length <= minItems)
+        .onClick(() => {
+          list.splice(i, 1);
+          changed();
+        }),
+    );
+}
+
 function regionOptions(uiLang: string): { code: string; name: string }[] {
   return REGIONS.map((code) => ({ code, name: regionName(code, uiLang) })).sort((a, b) => a.name.localeCompare(b.name, uiLang));
 }

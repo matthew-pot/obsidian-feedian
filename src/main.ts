@@ -6,7 +6,7 @@ import { I18n, contentLangFor } from "./i18n";
 import { ArticleStore } from "./store";
 import { parseXSource, xReady, xSourceUrl, isXUrl, fetchXPosts, xMe, xUserByName, xListName, compareIds, type XSource, type XFetcher } from "./feeds/x";
 import { parseFeed, discoverFeeds, discoverIcons, youtubeFeedUrl, youtubeNoShorts, htmlToText, type ParsedFeed } from "./feeds/parse";
-import { resolveTag, searchCatalog, suggestFeeds, type Catalog, type CatalogFeed, type LanguageWeight, type SearchHit, type Suggestion } from "./catalog/catalog";
+import { languageOrder, resolveTag, tagQuotas, searchCatalog, suggestFeeds, type Catalog, type CatalogFeed, type SearchHit, type Suggestion } from "./catalog/catalog";
 import { topField, CONTENT_LANGS, normalizeTerm } from "./catalog/vocab";
 import { claudeFindSources, codexFindSources, gatewayFindSources, aiAvailable, findClaude, findCodex, gatewayReady } from "./ai";
 import { resolveSource, type FoundFeed } from "./feeds/discover";
@@ -21,7 +21,7 @@ import { sameLanguage, translateMarkdown, translateTexts, translationReady } fro
 import { detectLanguage } from "./langdetect";
 
 /** 設定の移行の番号（loadAll を参照） */
-const SETTINGS_VERSION = 3;
+const SETTINGS_VERSION = 4;
 const CATALOG_URL = "https://raw.githubusercontent.com/matthew-pot/obsidian-feedian/main/catalog/feeds.json";
 const FIRST_FETCH_LIMIT = 20;
 const SEEN_LIMIT = 30000;
@@ -165,6 +165,9 @@ export default class FeedianPlugin extends Plugin {
     if (version < 2 && tr.claudeEffort === "medium") tr.claudeEffort = "low";
     // 0.5 まで：カタログの自動更新は既定でオフだった（それでは月ごとの見直しが届かない）
     if (version < 3) this.settings.catalogAutoUpdate = true;
+    // 0.9 まで：言語は比重（スライダー）で持っていた。今は並べた順が優先順位なので、比重の大きい順に並べた言語の一覧にする
+    this.settings.languages = languageOrder(this.settings.languages);
+    if (!this.settings.languages.length) this.settings.languages = defaults.languages;
     // 行動の記録など、設定以外の項目もそのまま引き継ぐ
     this.data = { ...raw, settings: this.settings, seen: raw.seen ?? {}, settingsVersion: SETTINGS_VERSION };
   }
@@ -413,7 +416,7 @@ export default class FeedianPlugin extends Plugin {
   async searchWeb(query: string): Promise<FoundFeed[]> {
     const s = this.settings;
     const tr = s.translation;
-    const langs = [...s.languages].sort((a, b) => b.weight - a.weight).map((l) => l.lang);
+    const langs = s.languages;
     const engine = this.searchEngine();
     if (!engine) throw new Error("no AI");
     const sources =
@@ -693,17 +696,21 @@ export default class FeedianPlugin extends Plugin {
     return added.length;
   }
 
-  /** 関心のタグに合わせて、カタログから自動で購読する。タグごとに feedsPerTag 件まで。 */
+  /**
+   * 関心のタグに合わせて、カタログから自動で購読する。件数は平均で feedsPerTag 件で、前のタグほど多く配る（tagQuotas）。
+   * 前のタグから順に選ぶので、同じフィードが複数のタグに合うときも前のタグのものになる。
+   */
   async autoRegister(notify: boolean): Promise<void> {
     const s = this.settings;
     if (!s.autoRegister || !s.interestTags.length) return;
     const picks: Suggestion[] = [];
     const exclude = new Set([...this.subscribedUrls(), ...s.dismissedFeeds]);
-    for (const tag of s.interestTags) {
+    const quotas = tagQuotas(s.interestTags.length, s.feedsPerTag);
+    for (const [rank, tag] of s.interestTags.entries()) {
       // 1文字のラテン文字（"A" など）は、どの話題にも当たらず、無関係なフィードを拾うだけなので使わない
       if (/^[\p{Script=Latin}\d]$/u.test(normalizeTerm(tag))) continue;
       const have = s.subscriptions.filter((x) => x.fromTag === tag).length;
-      const need = s.feedsPerTag - have;
+      const need = (quotas[rank] ?? s.feedsPerTag) - have;
       if (need <= 0) continue;
       const list = suggestFeeds(this.catalog(), [tag], { languages: s.languages, regions: s.regions, limit: need, exclude });
       for (const p of list) {
@@ -738,8 +745,8 @@ export default class FeedianPlugin extends Plugin {
   }
 
   /** 言語と国・地域を変える（言語と国・地域の画面から） */
-  async setLocalePrefs(languages: LanguageWeight[], regions: string[]): Promise<void> {
-    this.settings.languages = languages.filter((l) => l.weight > 0);
+  async setLocalePrefs(languages: string[], regions: string[]): Promise<void> {
+    this.settings.languages = [...new Set(languages)];
     this.settings.regions = [...new Set(regions)];
     this.settings.localeConfirmed = true;
     await this.saveAll();
@@ -753,7 +760,7 @@ export default class FeedianPlugin extends Plugin {
    */
   async applyLocalePrefs(): Promise<void> {
     const s = this.settings;
-    const langs = new Set(s.languages.filter((l) => l.weight > 0).map((l) => l.lang));
+    const langs = new Set(s.languages);
     const byUrl = new Map(this.catalog().feeds.map((f) => [f.url, f]));
     // 消したタグから自動で購読したフィードは、やめる（タグを消せば、その列も消える）。「要らない」とは記録しない
     const tagKeys = new Set(s.interestTags.map(normalizeTerm));
@@ -1040,3 +1047,4 @@ export default class FeedianPlugin extends Plugin {
     }
   }
 }
+

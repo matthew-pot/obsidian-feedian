@@ -1,12 +1,14 @@
 // 読む言語と、関心のある国・地域を選ぶ画面。
 // 言語と国・地域は、関心のタグと並んで「どのフィードを読むか」を決める大事な入力なので、
 // リーダーのヘッダーからいつでも開けるようにし、初めてリーダーを開いたときにも出す。
+// どちらも並べた順が優先順位（上ほど優先）。順位の番号を出し、ドラッグか ↑↓ で並べ替える。
 // 「保存」を押すまでは設定を変えない（作業用の写しを編集する）。
 
-import { Modal, Setting, setIcon } from "obsidian";
+import { Modal, Setting } from "obsidian";
 import { sharesOf } from "./shares";
+import { renderRankedList } from "./ranked-list";
 import type FeedianPlugin from "../main";
-import type { LanguageWeight } from "../catalog/catalog";
+import { rankedLanguages } from "../catalog/catalog";
 import { CONTENT_LANGS } from "../catalog/vocab";
 import { LANG_NAMES } from "../settings";
 import {
@@ -17,7 +19,9 @@ import {
 } from "../catalog/regions";
 
 export class LocaleModal extends Modal {
-  private languages: LanguageWeight[];
+  /** 読む言語（優先順） */
+  private languages: string[];
+  /** 関心のある国・地域（優先順） */
   private regions: string[];
 
   constructor(
@@ -26,7 +30,7 @@ export class LocaleModal extends Modal {
     private first = false,
   ) {
     super(plugin.app);
-    this.languages = plugin.settings.languages.map((l) => ({ ...l }));
+    this.languages = [...plugin.settings.languages];
     this.regions = [...plugin.settings.regions];
     // 初めてのときは、端末から推定した国を最初から入れておく（外せる）
     if (first && !this.regions.length) this.regions = guessRegions();
@@ -52,88 +56,60 @@ export class LocaleModal extends Modal {
       text: this.first ? t("locale.introFirst") : t("locale.intro"),
     });
 
-    // ---- 言語 ----
+    const rankText = {
+      drag: t("rank.drag"),
+      up: t("rank.up"),
+      down: t("rank.down"),
+      remove: t("settings.remove"),
+    };
+
+    // ---- 言語（並べた順が優先順位） ----
     el.createEl("h3", { cls: "feedian-locale-h", text: t("locale.languages") });
     el.createEl("p", { cls: "feedian-muted", text: t("locale.languagesDesc") });
-    // 割合の表示は、スライダーを動かすたびにその場で書き換える（画面を作り直すとドラッグが途切れる）
-    const shareEls: HTMLElement[] = [];
-    const updateShares = () => {
-      const pct = sharesOf(this.languages.map((l) => l.weight));
-      pct.forEach((n, k) => shareEls[k]?.setText(`${n}%`));
-    };
-    for (const [i, lw] of this.languages.entries()) {
-      const row = new Setting(el)
-        .setClass("feedian-locale-lang")
-        .addDropdown((d) => {
-          for (const l of CONTENT_LANGS)
-            if (l === lw.lang || !this.languages.some((x) => x.lang === l))
-              d.addOption(l, LANG_NAMES[l] ?? l);
-          d.setValue(lw.lang).onChange((v) => {
-            lw.lang = v;
-            this.render();
-          });
-        })
-        .addSlider((sl) =>
-          sl
-            .setLimits(5, 100, 5)
-            .setValue(lw.weight)
-            .onChange((v) => {
-              lw.weight = v;
-              updateShares();
-            }),
-        );
-      // スライダーの値そのものではなく、全体に占める割合を出す（重み 100 と 50 なら 67% と 33%）
-      shareEls.push(row.controlEl.createSpan({ cls: "feedian-locale-share" }));
-      row.addExtraButton((b) =>
-        b
-          .setIcon("x")
-          .setTooltip(t("settings.remove"))
-          .setDisabled(this.languages.length <= 1)
-          .onClick(() => {
-            this.languages.splice(i, 1);
-            this.render();
-          }),
-      );
-    }
-    updateShares();
-    const unused = CONTENT_LANGS.filter(
-      (l) => !this.languages.some((x) => x.lang === l),
-    );
+    // 順位から決まる割合も添えて、上に置くほど多くなることが見えるようにする
+    const shares = sharesOf(rankedLanguages(this.languages).map((l) => l.weight));
+    renderRankedList(el, {
+      items: this.languages,
+      label: (l) => LANG_NAMES[l] ?? l,
+      note: (i) => `${shares[i] ?? 0}%`,
+      minItems: 1,
+      text: rankText,
+      onChange: (next) => {
+        this.languages = next;
+        this.render();
+      },
+    });
+    const unused = CONTENT_LANGS.filter((l) => !this.languages.includes(l));
     if (unused.length) {
       new Setting(el).addDropdown((d) => {
         d.addOption("", t("locale.addLanguage"));
         for (const l of unused) d.addOption(l, LANG_NAMES[l] ?? l);
         d.setValue("").onChange((v) => {
           if (!v) return;
-          this.languages.push({ lang: v, weight: 50 });
+          this.languages.push(v);
           this.render();
         });
       });
     }
 
-    // ---- 国・地域 ----
+    // ---- 国・地域（並べた順が優先順位） ----
     el.createEl("h3", { cls: "feedian-locale-h", text: t("locale.regions") });
     el.createEl("p", { cls: "feedian-muted", text: t("locale.regionsDesc") });
-    const chips = el.createDiv("feedian-chips");
     if (!this.regions.length)
-      chips.createSpan({ cls: "feedian-muted", text: t("locale.noRegions") });
-    for (const code of this.regions) {
-      const chip = chips.createSpan({ cls: "feedian-chip is-on" });
-      chip.createSpan({ text: regionName(code, ui) });
-      const x = chip.createEl("button", {
-        cls: "clickable-icon",
-        attr: { "aria-label": t("settings.remove") },
-      });
-      setIcon(x, "x");
-      x.onclick = () => {
-        this.regions = this.regions.filter((r) => r !== code);
+      el.createEl("p", { cls: "feedian-muted", text: t("locale.noRegions") });
+    renderRankedList(el, {
+      items: this.regions,
+      label: (code) => regionName(code, ui),
+      text: rankText,
+      onChange: (next) => {
+        this.regions = next;
         this.render();
-      };
-    }
+      },
+    });
 
     // 選んだ言語の主な国を、すぐ足せる候補として出す
     const hints = [
-      ...new Set(this.languages.flatMap((l) => MAIN_REGIONS[l.lang] ?? [])),
+      ...new Set(this.languages.flatMap((l) => MAIN_REGIONS[l] ?? [])),
     ].filter((r) => !this.regions.includes(r));
     if (hints.length) {
       const row = el.createDiv("feedian-chips feedian-chips-hint");

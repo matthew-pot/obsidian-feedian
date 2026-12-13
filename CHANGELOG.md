@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- **Order is priority: languages, countries and tags.** The sliders for languages are gone. Languages, countries and regions, and interest tags are now ranked by their order: drag them (or use ↑↓, and <kbd>Alt</kbd>+<kbd>←</kbd>/<kbd>→</kbd> on a tag) to put the most important first. Each row shows its rank, and each language its share. With two languages you get about 67% and 33% of feeds; with two countries, topics that differ by country (politics, sports, business…) come 2:1 from the first, and the second still gets its share. Earlier tags get more feeds when Feedian subscribes from the catalog (on average still **Feeds per tag**: with three tags and 3 per tag, 4, 3 and 2), and count more in **Recommended** order. Your current languages are kept, ordered by their old shares.
+
 ## 0.9.0 — 2026-12-13
 
 - **X timelines, lists and accounts.** Subscribe to your X home timeline, any X list, or any account's posts, using your own X API keys. Create an app in the X Developer Portal with Read permission and enter its four keys (API Key and Secret, Access Token and Secret) in Settings → **X**. Then paste an x.com address (`x.com/home`, `x.com/i/lists/…`, `x.com/handle`) or type `@handle` in the search (**+**), or use **Home timeline → Subscribe** in the settings. Posts appear as cards with the author, the text with full links, and the images.

@@ -4,7 +4,7 @@
 
 import { Events, debounce } from "obsidian";
 import type FeedianPlugin from "../main";
-import { resolveTag } from "../catalog/catalog";
+import { resolveTag, tagWeight } from "../catalog/catalog";
 import {
   DEFAULT_PARAMS,
   baseLevel,
@@ -214,11 +214,11 @@ export class RankService extends Events {
     const subIds = new Set(plugin.settings.subscriptions.map((s) => s.id));
     for (const f of Object.keys(this.feedStats)) if (!subIds.has(f)) delete this.feedStats[f];
 
-    // 関心のタグ → 概念・タグ・語のノード
+    // 関心のタグ → 概念・タグ・語のノード。並べた順が優先順位なので、前のタグほど重くする
     const tagSeeds = new Map<string, number>();
-    for (const tag of plugin.settings.interestTags) {
+    for (const [rank, tag] of plugin.settings.interestTags.entries()) {
       const nodes = engine.termNodes(tag, resolveTag(tag));
-      for (const n of nodes) tagSeeds.set(n, (tagSeeds.get(n) ?? 0) + 1 / nodes.length);
+      for (const n of nodes) tagSeeds.set(n, (tagSeeds.get(n) ?? 0) + tagWeight(rank) / nodes.length);
     }
 
     // ノートを使った時刻：作成・更新と、実際に開いた時刻

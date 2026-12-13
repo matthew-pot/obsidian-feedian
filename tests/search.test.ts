@@ -3,7 +3,7 @@ import { readFileSync } from "fs";
 import { searchCatalog, type Catalog } from "../src/catalog/catalog";
 
 const catalog = JSON.parse(readFileSync(new URL("../catalog/feeds.json", import.meta.url), "utf8")) as Catalog;
-const ja = { languages: [{ lang: "ja", weight: 60 }, { lang: "en", weight: 40 }], regions: ["JP", "US"] };
+const ja = { languages: ["ja", "en"], regions: ["JP", "US"] };
 
 describe("searchCatalog", () => {
   it("finds feeds by topic in any language", () => {
@@ -26,7 +26,7 @@ describe("searchCatalog", () => {
   });
 
   it("puts the languages you read first, but still shows others", () => {
-    const hits = searchCatalog(catalog, "science", { languages: [{ lang: "ja", weight: 100 }], regions: ["JP"] });
+    const hits = searchCatalog(catalog, "science", { languages: ["ja"], regions: ["JP"] });
     expect(hits[0]?.feed.lang).toBe("ja");
     expect(hits.some((h) => h.feed.lang !== "ja")).toBe(true);
   });
