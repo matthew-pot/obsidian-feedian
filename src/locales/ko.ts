@@ -83,6 +83,8 @@ const messages: Partial<Record<MessageKey, string>> = {
   "why.shared": "공통: {items}",
   "why.path": "연결: {items}",
   "why.mention": "기사 안에서 언급됨",
+  "why.term": "‘{term}’",
+  "why.sep": ", ",
   "notice.translateNoKey": "먼저 Feedian 설정에서 번역 서비스를 선택하세요.",
   "notice.translateFailed": "번역하지 못했습니다: {error}",
   "notice.refreshed": "Feedian: 새 기사 {count}개",

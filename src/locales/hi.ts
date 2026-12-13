@@ -83,6 +83,8 @@ const messages: Partial<Record<MessageKey, string>> = {
   "why.shared": "साझा: {items}",
   "why.path": "{items} के ज़रिए",
   "why.mention": "लेख में उल्लेख है",
+  "why.term": "“{term}”",
+  "why.sep": ", ",
   "notice.translateNoKey": "पहले Feedian की सेटिंग्स में कोई अनुवाद सेवा चुनें।",
   "notice.translateFailed": "अनुवाद विफल रहा: {error}",
   "notice.refreshed": "Feedian: {count} नए लेख",

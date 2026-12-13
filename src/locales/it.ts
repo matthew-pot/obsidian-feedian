@@ -83,6 +83,8 @@ const messages: Partial<Record<MessageKey, string>> = {
   "why.shared": "In comune: {items}",
   "why.path": "Tramite {items}",
   "why.mention": "Citato nell’articolo",
+  "why.term": "«{term}»",
+  "why.sep": ", ",
   "notice.translateNoKey": "Scegli prima un servizio di traduzione nelle impostazioni di Feedian.",
   "notice.translateFailed": "Traduzione non riuscita: {error}",
   "notice.refreshed": "Feedian: {count} nuovi articoli",

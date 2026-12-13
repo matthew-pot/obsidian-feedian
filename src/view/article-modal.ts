@@ -241,14 +241,14 @@ export class ArticleModal extends Modal {
     const { t } = this.plugin.i18n;
     if (why.kind === "mention") return t("why.mention");
     const label = (it: { type: string; value: string }) => {
-      if (it.type === "term") return `「${it.value}」`;
+      if (it.type === "term") return t("why.term", { term: it.value });
       if (it.type === "concept") return conceptLabel(it.value, this.plugin.uiContentLang);
       if (it.type === "tag") return `#${it.value}`;
       const f = this.app.vault.getFileByPath(it.value);
       return `[[${f?.basename ?? it.value}]]`;
     };
     const items = why.items.map(label);
-    if (why.kind === "shared") return t("why.shared", { items: items.join("・") });
+    if (why.kind === "shared") return t("why.shared", { items: items.join(t("why.sep")) });
     return t("why.path", { items: items.join(" → ") || "…" });
   }
 }
