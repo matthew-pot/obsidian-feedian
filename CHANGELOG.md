@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.22.0 — 2026-12-15
+
+- **Rename columns and feeds.** Click the pencil in a column's heading (it shows when you point at the heading) or double-click the heading to give the column your own name; the feed bar's folders follow. Feeds can be renamed from the pencil beside each feed in Settings → Subscriptions, or from the heading while viewing a single feed. The new name shows on cards, in the article view and in exports; leave the name empty to go back to the original. Both also have commands (**Rename selected column**, **Rename the feed of the article**).
+- **Move between articles without leaving the full-text view.** ↑ and ↓ open the previous and next article in the same column, ← and → open an article in the column to the left or right (at the same height, or that column's last article). Triangle buttons around the article do the same; each one names the article it leads to and is dimmed when there is none. While an article is open, the arrow keys move between articles, so scroll with Space, Shift+Space, Page Up/Down or the mouse. Each direction is also a command.
+- **Japanese and other non-English articles no longer turn into garbled text.** Pages in Shift_JIS, EUC-JP and other encodings (ITmedia's articles, for example) were read as UTF-8. Feedian now reads each page and feed in the encoding it declares (the HTTP header, a byte-order mark, the page's meta charset or the feed's XML declaration), and tries the common ones when nothing is declared. Articles that were already saved garbled are fetched again when you open them.
+- **Good and Bad show clearly when pressed:** the pressed button gets a filled icon, a tinted background and an outline (not only a colour change), gives a short bounce, and its label says it is on and that pressing again undoes it.
+- **Thinking levels read the same in every AI setting:** in Japanese 低・中・高・超高・最大 (Low, Medium, High, Very high, Maximum); Korean and Hindi also switch from amounts to levels.
+
 ## 0.21.0 — 2026-12-15
 
 - **Twelve more languages to read in:** Russian, Turkish, Persian, Urdu, Bengali, Vietnamese, Thai, Filipino, Swahili, Marathi, Telugu and Tamil. Each can be chosen as a reading language and as a translation target, the catalog's fields have names in each, and Feedian recognizes articles written in them (so it knows when to translate). The catalog gains 152 feeds in these languages, from the same hand-checked list as 0.20.0: independent and exile media, public broadcasters, fact-checkers, think tanks and official sources. The interface itself stays in its 13 languages.

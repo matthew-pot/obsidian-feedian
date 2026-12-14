@@ -28,7 +28,8 @@ export interface ImportedSub {
 function row(s: Subscription): Record<(typeof FIELDS)[number], string> {
   return {
     url: s.url,
-    title: s.title ?? "",
+    // 利用者が付けた名前があれば、それを題として書き出す（ほかのリーダーに移しても同じ名前で見えるように）
+    title: s.name?.trim() || (s.title ?? ""),
     site_url: s.siteUrl ?? "",
     lang: s.lang ?? "",
     kind: s.kind,

@@ -373,6 +373,84 @@
 .feedian-action.is-active {
   color: var(--interactive-accent);
 }
+/* 押した評価（Good・Bad）と保存：色だけに頼らず、アイコンを塗りつぶし、背景と枠でも分かるようにする */
+.feedian-action.is-active svg {
+  fill: currentColor;
+}
+.feedian-action-icon.is-active {
+  background-color: color-mix(in srgb, var(--interactive-accent) 16%, transparent);
+  box-shadow: inset 0 0 0 1px var(--interactive-accent);
+}
+.feedian-action-icon.is-just-rated svg {
+  animation: feedian-rated 260ms ease-out;
+}
+@keyframes feedian-rated {
+  0% { transform: scale(1); }
+  45% { transform: scale(1.35); }
+  100% { transform: scale(1); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .feedian-action-icon.is-just-rated svg {
+    animation: none;
+  }
+}
+
+/* 記事のポップアップの外側の、上下左右の記事へ移る三角のボタン（ポップアップの周りの余白に置く） */
+.feedian-nav {
+  position: fixed;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border-radius: 50%;
+  background-color: var(--background-primary);
+  color: var(--text-muted);
+  box-shadow: var(--shadow-s);
+}
+.feedian-nav svg {
+  width: 14px;
+  height: 14px;
+  fill: currentColor;
+}
+.feedian-nav:hover {
+  color: var(--text-normal);
+}
+.feedian-nav.is-disabled {
+  opacity: 0.3;
+  cursor: default;
+}
+.feedian-nav-up,
+.feedian-nav-down {
+  left: calc(50% - 16px);
+}
+.feedian-nav-up {
+  top: max(4px, calc(6vh - 38px));
+}
+.feedian-nav-down {
+  bottom: max(4px, calc(6vh - 38px));
+}
+.feedian-nav-down svg {
+  transform: rotate(180deg);
+}
+.feedian-nav-left,
+.feedian-nav-right {
+  top: calc(50% - 16px);
+}
+.feedian-nav-left {
+  left: max(4px, calc((100vw - min(1160px, 94vw)) / 2 - 40px));
+}
+.feedian-nav-right {
+  right: max(4px, calc((100vw - min(1160px, 94vw)) / 2 - 40px));
+}
+.feedian-nav-left svg {
+  transform: rotate(-90deg);
+}
+.feedian-nav-right svg {
+  transform: rotate(90deg);
+}
 .feedian-article-scroll {
   flex: 1 1 auto;
   overflow-y: auto;
@@ -527,9 +605,18 @@
   align-items: center;
   gap: 4px;
 }
-.feedian-column-zoom {
+.feedian-column-zoom,
+.feedian-column-rename {
   padding: 2px;
   color: var(--text-muted);
+}
+/* 名前を変えるボタンは、見出しに乗せたとき・キーボードで移ったときだけ出す（見出しを狭くしない） */
+.feedian-column-rename {
+  opacity: 0;
+}
+.feedian-column-head:hover .feedian-column-rename,
+.feedian-column-rename:focus-visible {
+  opacity: 1;
 }
 
 /* 拡大表示：その分野のカードを画面いっぱいのグリッドに並べる */

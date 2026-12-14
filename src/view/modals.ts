@@ -594,3 +594,43 @@ export class ConfirmModal extends Modal {
     this.contentEl.empty();
   }
 }
+
+/** 名前を変える画面（列・購読フィード）。空にして保存すると、もとの名前に戻る */
+export class RenameModal extends Modal {
+  constructor(
+    app: App,
+    private opts: { title: string; value: string; original: string; hint: string; save: string; cancel: string; onSave: (name: string) => Promise<void> | void },
+  ) {
+    super(app);
+  }
+
+  onOpen(): void {
+    this.setTitle(this.opts.title);
+    let value = this.opts.value;
+    const submit = () => {
+      this.close();
+      void this.opts.onSave(value.trim());
+    };
+    new Setting(this.contentEl).setDesc(this.opts.hint).addText((tx) => {
+      tx.setPlaceholder(this.opts.original).setValue(value).onChange((v) => (value = v));
+      tx.inputEl.addClass("feedian-rename-input");
+      tx.inputEl.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" && !e.isComposing) {
+          e.preventDefault();
+          submit();
+        }
+      });
+      window.setTimeout(() => {
+        tx.inputEl.focus();
+        tx.inputEl.select();
+      }, 0);
+    });
+    new Setting(this.contentEl)
+      .addButton((b) => b.setButtonText(this.opts.cancel).onClick(() => this.close()))
+      .addButton((b) => b.setButtonText(this.opts.save).setCta().onClick(submit));
+  }
+
+  onClose(): void {
+    this.contentEl.empty();
+  }
+}

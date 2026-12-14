@@ -47,6 +47,7 @@ export function defaultSettings(contentLang: string): FeedianSettings {
     showFeedBar: true,
     sortOrder: "personal",
     columnOrder: [],
+    columnNames: {},
     customColumns: [],
     subscriptions: [],
     interestTags: [],
@@ -711,20 +712,28 @@ export class FeedianSettingTab extends PluginSettingTab {
       heading: t("settings.subscriptions"),
       cls: EMPHASIS.strong,
       rows: [...s.subscriptions]
-        .sort((a, b) => a.title.localeCompare(b.title))
+        .sort((a, b) => this.plugin.feedName(a).localeCompare(this.plugin.feedName(b)))
         .map((sub) => ({
-          name: sub.title || sub.url,
-          desc: `${sub.lang ? sub.lang.toUpperCase() + " · " : ""}${sub.url}${sub.lastError ? " — " + sub.lastError : ""}`,
+          name: this.plugin.feedName(sub),
+          // 名前を変えたフィードは、もとの題も出す
+          desc: `${sub.name?.trim() && sub.title ? sub.title + " · " : ""}${sub.lang ? sub.lang.toUpperCase() + " · " : ""}${sub.url}${sub.lastError ? " — " + sub.lastError : ""}`,
           build: (st: Setting) =>
-            st.addExtraButton((b) =>
-              b
-                .setIcon("trash")
-                .setTooltip(t("settings.unsubscribe"))
-                .onClick(async () => {
-                  await this.plugin.unsubscribe(sub.id);
-                  this.redraw();
-                }),
-            ),
+            st
+              .addExtraButton((b) =>
+                b
+                  .setIcon("pencil")
+                  .setTooltip(t("rename.feedTitle"))
+                  .onClick(() => this.plugin.promptRenameFeed(sub.id, () => this.redraw())),
+              )
+              .addExtraButton((b) =>
+                b
+                  .setIcon("trash")
+                  .setTooltip(t("settings.unsubscribe"))
+                  .onClick(async () => {
+                    await this.plugin.unsubscribe(sub.id);
+                    this.redraw();
+                  }),
+              ),
         })),
     };
 

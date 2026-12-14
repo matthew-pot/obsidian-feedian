@@ -28,7 +28,10 @@ const FEED_KEY = "feed:";
 
 export interface Column {
   key: string;
+  /** 見出しに出す名前（利用者が付けた名前があればそれ） */
   label: string;
+  /** もとの名前（利用者が名前を変えても、フィードを探すときなどはこちら） */
+  base: string;
   /** 利用者が足した列か */
   custom?: boolean;
   /** フィードのバーで選んだ一つのフィードの列か */
@@ -43,6 +46,9 @@ export interface Column {
   hits?: Map<string, NoteMatch>;
   items: ArticleMeta[];
 }
+
+/** 記事のポップアップで移る方向 */
+export type GridDir = "up" | "down" | "left" | "right";
 
 export class ReaderView extends ItemView {
   private sel = { c: 0, i: 0 };
@@ -140,7 +146,8 @@ export class ReaderView extends ItemView {
     if (only) {
       const key = FEED_KEY + only.id;
       this.expanded = key;
-      return [{ key, label: only.title, custom: false, feed: true, items: this.sortItems(this.plugin.store.all().filter((a) => a.subId === only.id)) }];
+      const name = this.plugin.feedName(only);
+      return [{ key, label: name, base: only.title || name, custom: false, feed: true, items: this.sortItems(this.plugin.store.all().filter((a) => a.subId === only.id)) }];
     }
     if (this.expanded?.startsWith(FEED_KEY)) this.expanded = null;
     const custom = settings.customColumns;
@@ -208,9 +215,11 @@ export class ReaderView extends ItemView {
     return keys.map((k) => {
       const rule = noteRules.find((r) => r.k === k);
       const items = groups.get(k)!;
+      const base = !k ? t("view.otherGroup") : custom.includes(k) || CONCEPTS.has(k) ? columnLabel(k, ui, t("columns.video")) : k;
       return {
         key: k,
-        label: !k ? t("view.otherGroup") : custom.includes(k) || CONCEPTS.has(k) ? columnLabel(k, ui, t("columns.video")) : k,
+        label: this.plugin.columnName(k, base),
+        base,
         custom: custom.includes(k),
         ...(rule ? { ...(k.startsWith(NOTE_PREFIX) ? { note: k.slice(NOTE_PREFIX.length) } : { tag: k.slice(TAG_PREFIX.length) }), spec: rule.spec, hits: rule.hits } : {}),
         items: (rule ? this.sortNote(items, rule.hits) : this.sortItems(items)).slice(0, PER_COLUMN),
@@ -535,6 +544,15 @@ export class ReaderView extends ItemView {
     }
     const unread = col.items.filter((a) => !a.read).length;
     if (unread) tools.createSpan({ cls: "feedian-column-count", text: String(unread) });
+    // 名前を変える（鉛筆のボタンと、見出しのダブルクリック）。フィードだけを見ているときは、そのフィードの名前
+    const rename = tools.createEl("button", {
+      cls: "clickable-icon feedian-column-rename",
+      attr: { "aria-label": col.feed ? t("rename.feedTitle") : t("rename.columnTitle") },
+    });
+    if (hidden) rename.tabIndex = -1;
+    setIcon(rename, "pencil");
+    rename.addEventListener("click", () => this.renameColumnOf(col));
+    title.addEventListener("dblclick", () => this.renameColumnOf(col));
     const zoom = tools.createEl("button", {
       cls: "clickable-icon feedian-column-zoom",
       attr: { "aria-label": isEx ? t("view.collapse") : t("view.expand") },
@@ -571,7 +589,7 @@ export class ReaderView extends ItemView {
       if (col.custom && col.key !== "video" && !col.note && !col.tag) {
         const find = empty.createEl("button", { cls: "feedian-column-find", text: t("view.findFeeds") });
         if (hidden) find.tabIndex = -1;
-        find.addEventListener("click", () => this.plugin.openAddFeed(col.label));
+        find.addEventListener("click", () => this.plugin.openAddFeed(col.base));
       }
       // タグの列・ノートの列が空なら、読み取った話題ごとに、その話題のフィードを探せるようにする（重いものから3つまで）
       if ((col.note || col.tag) && col.spec?.senses.length) {
@@ -601,7 +619,7 @@ export class ReaderView extends ItemView {
       if (this.sel.c === c && this.sel.i === i) card.addClass("is-selected");
       if (a.read) card.addClass("is-read");
       const thumb = card.createDiv("feedian-thumb");
-      const placeholder = () => thumb.prepend(createDiv({ cls: "feedian-thumb-placeholder", text: (a.feedTitle || "?").slice(0, 1) }));
+      const placeholder = () => thumb.prepend(createDiv({ cls: "feedian-thumb-placeholder", text: (this.plugin.feedNameOf(a) || "?").slice(0, 1) }));
       if (a.thumbnail) {
         // サイトのロゴは、写真のように切り抜かず、枠の中に収める
         if (a.thumbPage === "logo") thumb.addClass("is-logo");
@@ -633,7 +651,7 @@ export class ReaderView extends ItemView {
       const title = text.createDiv({ cls: "feedian-card-title", text: shownTitle });
       if (shownTitle !== a.title) title.setAttr("title", a.title);
       const meta = text.createDiv("feedian-card-meta");
-      meta.createSpan({ text: a.feedTitle });
+      meta.createSpan({ text: this.plugin.feedNameOf(a) });
       meta.createSpan({ text: "·" });
       const { locale, dateStyle } = this.plugin.i18n;
       const age = meta.createSpan({ text: timeAgo(a.published, locale, dateStyle) });
@@ -917,15 +935,16 @@ export class ReaderView extends ItemView {
       if (!b) return -1;
       return (folders.get(b)?.length ?? 0) - (folders.get(a)?.length ?? 0) || a.localeCompare(b);
     });
-    const label = (k: string) => (!k ? t("view.otherGroup") : CONCEPTS.has(k) ? columnLabel(k, ui, t("columns.video")) : k);
+    const label = (k: string) => this.plugin.columnName(k, !k ? t("view.otherGroup") : CONCEPTS.has(k) ? columnLabel(k, ui, t("columns.video")) : k);
     const current = this.feedOnly ? s.subscriptions.find((x) => x.id === this.feedOnly) : undefined;
 
     const bar = root.createDiv({ cls: "feedian-feedbar", attr: { role: "toolbar", "aria-label": t("view.feedBar") } });
     const openFolder = (k: string, at: HTMLElement) => {
-      const subs = [...(folders.get(k) ?? [])].sort((a, b) => a.title.localeCompare(b.title));
+      const name = (sub: Subscription) => this.plugin.feedName(sub);
+      const subs = [...(folders.get(k) ?? [])].sort((a, b) => name(a).localeCompare(name(b)));
       const rows: PopRow[] = subs.map((sub) => ({
         icon: (box) => this.favicon(box, sub),
-        text: sub.title,
+        text: name(sub),
         count: unread.get(sub.id) ?? 0,
         checked: sub.id === this.feedOnly,
         pick: () => this.showFeed(sub.id),
@@ -1052,7 +1071,7 @@ export class ReaderView extends ItemView {
     const letter = () => {
       box.empty();
       box.addClass("is-letter");
-      box.setText((sub.title.trim()[0] ?? "?").toUpperCase());
+      box.setText((this.plugin.feedName(sub).trim()[0] ?? "?").toUpperCase());
     };
     const known = this.plugin.knownFavicon(host);
     if (!host || known === "") return letter();
@@ -1069,6 +1088,18 @@ export class ReaderView extends ItemView {
   }
 
   /** 列を消す（フィードの列は確かめてから）。拡大していたら元に戻す */
+  /** 列の名前を変える画面を開く（フィードだけを見ているときは、そのフィードの名前） */
+  private renameColumnOf(col: Column): void {
+    if (col.feed && this.feedOnly) this.plugin.promptRenameFeed(this.feedOnly);
+    else this.plugin.promptRenameColumn(col.key, col.base);
+  }
+
+  /** 選択した列の名前を変える（コマンドから） */
+  renameSelectedColumn(): void {
+    const col = this.columns[this.sel.c];
+    if (col) this.renameColumnOf(col);
+  }
+
   private removeColumnOf(col: Column): void {
     const done = () => {
       if (this.expanded === col.key) this.collapse();
@@ -1250,6 +1281,46 @@ export class ReaderView extends ItemView {
     if (k < 0 || !next) return null;
     this.sel = { c: next.c, i: next.i };
     return next.a.path;
+  }
+
+  /**
+   * 記事のポップアップの方向（↑↓←→・画面の三角のボタン）で移る先。↑↓は同じ列の前後の記事、
+   * ←→は隣の列（空の列は飛ばす）の同じ高さの記事（その列が短ければ最後の記事）。無ければ null
+   */
+  private gridTarget(path: string, dir: GridDir): { c: number; i: number } | null {
+    let { c, i } = this.sel;
+    if (this.columns[c]?.items[i]?.path !== path) {
+      c = this.columns.findIndex((col) => col.items.some((a) => a.path === path));
+      if (c < 0) return null;
+      i = this.columns[c]!.items.findIndex((a) => a.path === path);
+    }
+    if (dir === "up" || dir === "down") {
+      const n = i + (dir === "down" ? 1 : -1);
+      return this.columns[c]?.items[n] ? { c, i: n } : null;
+    }
+    const d = dir === "right" ? 1 : -1;
+    for (let k = c + d; k >= 0 && k < this.columns.length; k += d) {
+      const len = this.columns[k]!.items.length;
+      if (len) return { c: k, i: Math.min(i, len - 1) };
+    }
+    return null;
+  }
+
+  /** その方向に移ったときの記事（選択は動かさない。ボタンの説明と、押せるかの判断に使う） */
+  peekGrid(path: string, dir: GridDir): ArticleMeta | null {
+    const t = this.gridTarget(path, dir);
+    return t ? (this.columns[t.c]?.items[t.i] ?? null) : null;
+  }
+
+  /** その方向の記事へ選択を移し（後ろの列の表示も合わせる）、その path を返す */
+  stepGrid(path: string, dir: GridDir): string | null {
+    const t = this.gridTarget(path, dir);
+    if (!t) return null;
+    // 描き直しで列が作り直されることがあるので、移る先は先に決めておく
+    const next = this.columns[t.c]?.items[t.i]?.path ?? null;
+    this.sel = t;
+    this.follow();
+    return next;
   }
 
   /** 選択中の記事の、列の中での位置 */

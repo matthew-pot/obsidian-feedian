@@ -1,4 +1,5 @@
 import { Notice, Plugin, TFile, debounce, getLanguage, normalizePath, requestUrl } from "obsidian";
+import { looksGarbled, responseText } from "./charset";
 import bundledCatalog from "../catalog/feeds.json";
 import type { ArticleMeta, FeedianData, FeedianSettings, Rating, Subscription } from "./types";
 import { defaultSettings, FeedianSettingTab } from "./settings";
@@ -19,7 +20,7 @@ import { ReaderView, VIEW_TYPE } from "./view/reader-view";
 import { columnLabel, NOTE_PREFIX } from "./view/columns";
 import { LocaleModal } from "./view/locale-modal";
 import { REGIONAL_FIELDS } from "./catalog/regions";
-import { AddFeedModal, ColumnModal, ConfirmModal, SuggestModal } from "./view/modals";
+import { AddFeedModal, ColumnModal, ConfirmModal, RenameModal, SuggestModal } from "./view/modals";
 import { extractFullText } from "./fulltext";
 import { pageImageCandidates, siteLogos } from "./thumbnail";
 import { feedGuesses, pastedFeedAddress } from "./feeds/paste";
@@ -131,6 +132,20 @@ export default class FeedianPlugin extends Plugin {
     viewCmd("remove-column", t("cmd.removeColumn"), (v) => v.removeSelectedColumn(), (v) => !v.isFeedOnly());
     viewCmd("clear-feed-filter", t("view.feedBarClear"), (v) => v.showFeed(null), (v) => v.isFeedOnly());
     viewCmd("open-column-note", t("cmd.openColumnNote"), (v) => v.openSelectedColumnNote(), (v) => v.hasSelectedColumnNote());
+    // 名前を変える：選択した列と、開いている（なければ選択した）記事のフィード
+    viewCmd("rename-column", t("cmd.renameColumn"), (v) => v.renameSelectedColumn());
+    const articleOf = (v: ReaderView) => (v.articleModal ? this.store.get(v.articleModal.path) : v.selected());
+    const feedOfArticle = (v: ReaderView) => {
+      const a = articleOf(v);
+      return a && this.settings.subscriptions.some((s) => s.id === a.subId) ? a.subId : null;
+    };
+    viewCmd("rename-feed", t("cmd.renameFeed"), (v) => this.promptRenameFeed(feedOfArticle(v) ?? ""), (v) => !!feedOfArticle(v));
+    // 記事を開いているとき：上下左右の記事へ（方向キー・三角のボタンと同じ）
+    const open = (v: ReaderView) => !!v.articleModal;
+    viewCmd("article-below", t("cmd.articleBelow"), (v) => v.articleModal?.goDir("down"), open);
+    viewCmd("article-above", t("cmd.articleAbove"), (v) => v.articleModal?.goDir("up"), open);
+    viewCmd("article-right", t("cmd.articleRight"), (v) => v.articleModal?.goDir("right"), open);
+    viewCmd("article-left", t("cmd.articleLeft"), (v) => v.articleModal?.goDir("left"), open);
     viewCmd("focus-tags", t("cmd.focusTags"), (v) => v.focusTags());
     viewCmd("open-article", t("cmd.openArticle"), (v) => v.openSelected());
     this.addCommand({ id: "toggle-sort-order", name: t("cmd.toggleSort"), callback: () => void this.setSortOrder(this.settings.sortOrder === "personal" ? "time" : "personal") });
@@ -419,7 +434,7 @@ export default class FeedianPlugin extends Plugin {
       try {
         const page = sub.siteUrl || `https://${host}/`;
         const res = await requestUrl({ url: page, throw: false });
-        if (res.status === 200) url = discoverIcons(res.text, page)[0] ?? "";
+        if (res.status === 200) url = discoverIcons(responseText(res), page)[0] ?? "";
       } catch {
         url = "";
       }
@@ -462,6 +477,81 @@ export default class FeedianPlugin extends Plugin {
 
   rerender(): void {
     for (const leaf of this.app.workspace.getLeavesOfType(VIEW_TYPE)) (leaf.view as ReaderView).render();
+  }
+
+  // ---- 名前 ----
+
+  /** 購読フィードの表示名（利用者が付けた名前、なければフィードの題） */
+  feedName(sub: Subscription): string {
+    return sub.name?.trim() || sub.title || sub.url;
+  }
+
+  private subIndex: { subs: Subscription[]; map: Map<string, Subscription> } | null = null;
+  /** 記事のフィードの表示名。購読をやめたフィードの記事は、記事に書いてあるフィードの題 */
+  feedNameOf(a: ArticleMeta): string {
+    const subs = this.settings.subscriptions;
+    if (this.subIndex?.subs !== subs) this.subIndex = { subs, map: new Map(subs.map((s) => [s.id, s])) };
+    const sub = this.subIndex.map.get(a.subId);
+    return sub ? this.feedName(sub) : a.feedTitle;
+  }
+
+  /** 列の表示名（利用者が付けた名前、なければ base） */
+  columnName(key: string, base: string): string {
+    return this.settings.columnNames[key]?.trim() || base;
+  }
+
+  /** 購読フィードの名前を変える。空ならフィードの題に戻す */
+  async renameFeed(id: string, name: string): Promise<void> {
+    const sub = this.settings.subscriptions.find((s) => s.id === id);
+    if (!sub) return;
+    if (name && name !== sub.title) sub.name = name;
+    else delete sub.name;
+    await this.saveAll();
+    this.rerender();
+  }
+
+  /** 列の名前を変える。空ならもとの名前に戻す */
+  async renameColumn(key: string, name: string, base: string): Promise<void> {
+    if (name && name !== base) this.settings.columnNames[key] = name;
+    else delete this.settings.columnNames[key];
+    await this.saveAll();
+    this.rerender();
+  }
+
+  /** 購読フィードの名前を変える画面 */
+  promptRenameFeed(id: string, after?: () => void): void {
+    const sub = this.settings.subscriptions.find((s) => s.id === id);
+    if (!sub) return;
+    const { t } = this.i18n;
+    new RenameModal(this.app, {
+      title: t("rename.feedTitle"),
+      value: this.feedName(sub),
+      original: sub.title || sub.url,
+      hint: t("rename.feedHint", { original: sub.title || sub.url }),
+      save: t("rename.save"),
+      cancel: t("rename.cancel"),
+      onSave: async (name) => {
+        await this.renameFeed(id, name);
+        after?.();
+      },
+    }).open();
+  }
+
+  /** 列の名前を変える画面。base はもとの名前 */
+  promptRenameColumn(key: string, base: string, after?: () => void): void {
+    const { t } = this.i18n;
+    new RenameModal(this.app, {
+      title: t("rename.columnTitle"),
+      value: this.columnName(key, base),
+      original: base,
+      hint: t("rename.columnHint", { original: base }),
+      save: t("rename.save"),
+      cancel: t("rename.cancel"),
+      onSave: async (name) => {
+        await this.renameColumn(key, name, base);
+        after?.();
+      },
+    }).open();
   }
 
   openAddFeed(query = ""): void {
@@ -510,7 +600,7 @@ export default class FeedianPlugin extends Plugin {
           : await gatewayFindSources(query, langs, s.regions, { url: tr.gatewayUrl, key: tr.gatewayKey, model: tr.gatewayModel, webSearch: tr.gatewayWebSearch });
     const get = async (url: string) => {
       const r = await requestUrl({ url, throw: false });
-      return { status: r.status, text: r.status === 200 ? r.text : "" };
+      return { status: r.status, text: r.status === 200 ? responseText(r) : "" };
     };
     // 4つずつ並べて確かめる
     const out: (FoundFeed | null)[] = [];
@@ -582,6 +672,7 @@ export default class FeedianPlugin extends Plugin {
     const s = this.settings;
     s.customColumns = s.customColumns.filter((k) => k !== key);
     s.columnOrder = s.columnOrder.filter((k) => k !== key);
+    delete s.columnNames[key];
     await this.saveAll();
     this.rerender();
   }
@@ -700,7 +791,7 @@ export default class FeedianPlugin extends Plugin {
     if (sub?.lastModified) headers["If-Modified-Since"] = sub.lastModified;
     const res = await requestUrl({ url, headers, throw: false });
     const h = Object.fromEntries(Object.entries(res.headers).map(([k, v]) => [k.toLowerCase(), v]));
-    return { status: res.status, text: res.status === 200 ? res.text : "", etag: h["etag"], lastModified: h["last-modified"] };
+    return { status: res.status, text: res.status === 200 ? responseText(res) : "", etag: h["etag"], lastModified: h["last-modified"] };
   }
 
   /** キーワードのニュースの、言語と市場（検索語の文字と、読む言語・国から） */
@@ -878,7 +969,7 @@ export default class FeedianPlugin extends Plugin {
     for (let n = 2; this.app.vault.getAbstractFileByPath(path); n++) path = normalizePath(`${base} ${n}.${format}`);
     // OPML のフォルダ名は、列の表示名にする（ほかのリーダーで読みやすいように）
     const ui = this.uiContentLang;
-    const label = (k: string) => (CONCEPTS.has(k) ? columnLabel(k, ui, t("columns.video")) : k);
+    const label = (k: string) => this.columnName(k, CONCEPTS.has(k) ? columnLabel(k, ui, t("columns.video")) : k);
     const text = format === "json" ? exportJson(subs, d) : format === "csv" ? exportCsv(subs) : exportOpml(subs, label, d);
     await this.app.vault.create(path, text);
     // OPML には X の購読を入れない
@@ -1191,7 +1282,7 @@ export default class FeedianPlugin extends Plugin {
     try {
       const res = await requestUrl({ url, throw: false });
       const type = res.headers["content-type"] ?? res.headers["Content-Type"] ?? "";
-      return res.status < 400 && (!type || /html/i.test(type)) ? res.text : "";
+      return res.status < 400 && (!type || /html/i.test(type)) ? responseText(res) : "";
     } catch (e) {
       console.warn(`Feedian: thumbnail ${url}`, e);
       return "";
@@ -1409,7 +1500,8 @@ export default class FeedianPlugin extends Plugin {
     try {
       const md = await extractFullText(meta.url);
       const { body } = await this.store.readBody(path);
-      if (md && md.length > body.length * 1.2) {
+      // 文字化けした本文（0.21.0 までは Shift_JIS などのページを UTF-8 として読んでいた）は、長さによらず置き換える
+      if (md && (md.length > body.length * 1.2 || (looksGarbled(body) && !looksGarbled(md)))) {
         await this.store.replaceBody(path, md);
         await this.store.setFields(path, { fulltext: "done" });
         return true;

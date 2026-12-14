@@ -1,10 +1,11 @@
-// 記事のポップアップ：全文をこの中で読む。外側のクリックと Esc・O で閉じる。
+// 記事のポップアップ：全文をこの中で読む。外側のクリックと Esc・O で閉じる。J・K で前後の記事、方向キーと周りの三角のボタンで上下左右の記事へ移る。
 // 右側に、Vault の関連ノート・意外なつながり・似ている記事を、理由つきで出す。
 
 import { looksPartial } from "../fulltext";
+import { looksGarbled } from "../charset";
 import { Component, MarkdownRenderer, Modal, setIcon } from "obsidian";
 import type FeedianPlugin from "../main";
-import type { ReaderView } from "./reader-view";
+import type { GridDir, ReaderView } from "./reader-view";
 import { formatDateTime, timeAgo } from "./time";
 import type { RelatedHit } from "../related/engine";
 import { formatWhy } from "./why";
@@ -18,6 +19,8 @@ export class ArticleModal extends Modal {
   /** 利用者が原文に切り替えたか（見出しも原題にする） */
   private showOriginal = false;
   private renderToken = 0;
+  /** 上下左右の三角のボタン（枠に置き、記事を替えても作り直さない） */
+  private navButtons = new Map<GridDir, HTMLButtonElement>();
 
   constructor(
     private plugin: FeedianPlugin,
@@ -38,12 +41,62 @@ export class ArticleModal extends Modal {
     s.register([], "v", () => (this.plugin.openOriginal(this.plugin.store.get(this.path)), false));
     s.register([], "s", () => (void this.plugin.toggleSaved(this.plugin.store.get(this.path)).then(() => this.renderTop()), false));
     s.register([], "m", () => (void this.plugin.toggleRead(this.plugin.store.get(this.path)), false));
-    const rate = (value: "good" | "bad") => () => (void this.plugin.rate(this.plugin.store.get(this.path), value).then(() => this.renderTop()), false);
+    const rate = (value: "good" | "bad") => () => (this.rateNow(value), false);
     s.register([], "+", rate("good"));
     s.register(["Shift"], "+", rate("good"));
     s.register([], "=", rate("good"));
     s.register([], "-", rate("bad"));
     s.register([], "t", () => (void this.toggleTranslation(), false));
+    // 方向キー：↑↓は同じ列の前後の記事、←→は隣の列の記事へ。入力欄（訳す先の言語の選択など）では、ふつうの働きのまま
+    const nav = (dir: GridDir) => (evt: KeyboardEvent) => {
+      const el = evt.target as HTMLElement | null;
+      if (el && /^(INPUT|SELECT|TEXTAREA)$/.test(el.tagName)) return true;
+      this.goDir(dir);
+      return false;
+    };
+    s.register([], "ArrowUp", nav("up"));
+    s.register([], "ArrowDown", nav("down"));
+    s.register([], "ArrowLeft", nav("left"));
+    s.register([], "ArrowRight", nav("right"));
+    this.makeNavButtons();
+  }
+
+  /** ポップアップの外側（上下左右の余白）に、移る方向の三角のボタンを置く。中に置くと本文に重なる */
+  private makeNavButtons(): void {
+    for (const dir of ["up", "down", "left", "right"] as const) {
+      const b = this.containerEl.createEl("button", { cls: `feedian-nav feedian-nav-${dir}` });
+      setIcon(b, "triangle");
+      b.addEventListener("click", () => this.goDir(dir));
+      this.navButtons.set(dir, b);
+    }
+  }
+
+  /** ボタンを、移る先があるかと、移る先の記事の題に合わせる */
+  private updateNavButtons(): void {
+    const { t } = this.plugin.i18n;
+    const label: Record<GridDir, string> = { up: t("popup.navUp"), down: t("popup.navDown"), left: t("popup.navLeft"), right: t("popup.navRight") };
+    for (const [dir, b] of this.navButtons) {
+      const next = this.view.peekGrid(this.path, dir);
+      b.disabled = !next;
+      b.toggleClass("is-disabled", !next);
+      b.setAttr("aria-label", next ? `${label[dir]}: ${this.plugin.displayTitle(next)}` : label[dir]);
+    }
+  }
+
+  /** 上下左右の記事に切り替える（方向キーと三角のボタン） */
+  goDir(dir: GridDir): void {
+    const next = this.view.stepGrid(this.path, dir);
+    if (next) void this.show(next);
+  }
+
+  /** 評価する（もう一度押すと外す）。押したボタンは、塗りつぶして少し弾ませる */
+  private justRated: "good" | "bad" | null = null;
+  private rateNow(value: "good" | "bad"): void {
+    void this.plugin.rate(this.plugin.store.get(this.path), value).then(() => {
+      this.justRated = value;
+      this.renderTop();
+      this.justRated = null;
+    });
   }
 
   /** 訳文と原文を切り替える（コマンドからも使う） */
@@ -77,6 +130,7 @@ export class ArticleModal extends Modal {
     const token = ++this.renderToken;
     const meta = this.plugin.store.get(path);
     if (!meta) return;
+    this.updateNavButtons();
     if (!meta.read) void this.plugin.store.setFlag(path, "read", true);
     this.plugin.rank.opening(path, this.view.selectedIndex());
 
@@ -114,8 +168,11 @@ export class ArticleModal extends Modal {
     if (!translate) await this.renderBody(bodyEl, path);
 
     // 要約しかない記事は、先にページから全文を取得する（訳すのは全文）
-    const partial = meta.fulltext === "feed" && !meta.video && looksPartial((await this.plugin.store.readBody(path)).body);
-    if ((meta.fulltext === "page" || partial) && meta.url) {
+    const stored = (await this.plugin.store.readBody(path)).body;
+    const partial = meta.fulltext === "feed" && !meta.video && looksPartial(stored);
+    // 以前の版で文字化けしたまま保存した全文は、取り直す
+    const garbled = !meta.video && looksGarbled(stored);
+    if ((meta.fulltext === "page" || partial || garbled) && meta.url) {
       notice.setText(t("popup.loadingFull"));
       const ok = await this.plugin.loadFullText(path);
       if (token !== this.renderToken) return;
@@ -141,7 +198,7 @@ export class ArticleModal extends Modal {
     const { t } = this.plugin.i18n;
     top.empty();
     const info = top.createDiv("feedian-article-info");
-    info.createSpan({ cls: "feedian-article-feed", text: meta.feedTitle });
+    info.createSpan({ cls: "feedian-article-feed", text: this.plugin.feedNameOf(meta) });
     const { locale, dateStyle } = this.plugin.i18n;
     info.createSpan({ text: timeAgo(meta.published, locale, dateStyle), attr: { title: formatDateTime(meta.published, locale, dateStyle) } });
     // 正確な日時（24 時間制）
@@ -153,6 +210,7 @@ export class ArticleModal extends Modal {
       setIcon(b.createSpan(), icon);
       b.createSpan({ text: label });
       if (active) b.addClass("is-active");
+      b.setAttr("aria-pressed", String(active));
       b.onclick = onClick;
       return b;
     };
@@ -165,8 +223,12 @@ export class ArticleModal extends Modal {
     btn("bookmark", meta.saved ? t("popup.saved") : t("popup.save"), () => void this.plugin.toggleSaved(meta).then(() => this.renderTop()), meta.saved);
     // 評価（自分の並び順にだけ使う）。ラベルは画面を狭くしないよう、アイコンだけにする
     const rateBtn = (value: "good" | "bad") => {
-      const b = btn(value === "good" ? "thumbs-up" : "thumbs-down", t(value === "good" ? "popup.good" : "popup.bad"), () => void this.plugin.rate(this.plugin.store.get(this.path), value).then(() => this.renderTop()), meta.rating === value);
-      b.addClass("feedian-action-icon");
+      const on = meta.rating === value;
+      const b = btn(value === "good" ? "thumbs-up" : "thumbs-down", t(value === "good" ? "popup.good" : "popup.bad"), () => this.rateNow(value), on);
+      b.addClass("feedian-action-icon", `feedian-rate-${value}`);
+      // 押したことが分かるように、説明も「Good にした（もう一度押すと外す）」に替える
+      if (on) b.setAttr("aria-label", t(value === "good" ? "popup.goodOn" : "popup.badOn"));
+      if (on && this.justRated === value) b.addClass("is-just-rated");
     };
     rateBtn("good");
     rateBtn("bad");
@@ -278,7 +340,7 @@ export class ArticleModal extends Modal {
     const row = b.createDiv("feedian-related-title");
     setIcon(row.createSpan(), hit.kind === "article" ? "newspaper" : "file-text");
     row.createSpan({ text: meta ? this.plugin.displayTitle(meta) : file.basename });
-    b.createDiv({ cls: "feedian-related-path", text: meta ? meta.feedTitle : (file.parent?.path ?? "") });
+    b.createDiv({ cls: "feedian-related-path", text: meta ? this.plugin.feedNameOf(meta) : (file.parent?.path ?? "") });
     b.createDiv({ cls: "feedian-related-why", text: formatWhy(hit.why, this.app, this.plugin.i18n, this.plugin.uiContentLang) });
     b.onclick = () => {
       if (hit.kind === "article" && meta) {

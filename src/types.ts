@@ -4,7 +4,10 @@ import type { StoredFeedStat } from "./rank/service";
 export interface Subscription {
   id: string;
   url: string;
+  /** フィード自身の題（購読したときのもの） */
   title: string;
+  /** 利用者が付けた名前（あれば title の代わりに出す。空なら title） */
+  name?: string;
   siteUrl?: string;
   lang?: string;
   kind: "article" | "video";
@@ -45,6 +48,8 @@ export interface FeedianSettings {
   sortOrder: "time" | "personal";
   /** 列の並び順（group の配列） */
   columnOrder: string[];
+  /** 利用者が付けた列の名前（列のキー → 名前） */
+  columnNames: Record<string, string>;
   /** 利用者が足した列（概念の id、"video"、"word:言葉"）。記事は最初に当てはまる列に入る（src/view/columns.ts） */
   customColumns: string[];
   subscriptions: Subscription[];
