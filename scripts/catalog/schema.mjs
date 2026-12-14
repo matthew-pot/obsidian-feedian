@@ -6,7 +6,7 @@ const read = (p) => readFileSync(new URL(`../../${p}`, import.meta.url), "utf8")
 const vocab = read("src/catalog/vocab.ts");
 const regions = read("src/catalog/regions.ts");
 
-export const LANGS = ["en", "ja", "ko", "zh-Hans", "zh-Hant", "es", "pt-BR", "ar", "hi", "id", "fr", "de", "it"];
+export const LANGS = ["en", "ja", "ko", "zh-Hans", "zh-Hant", "es", "pt-BR", "ar", "hi", "id", "fr", "de", "it", "ru", "tr", "fa", "ur", "bn", "vi", "th", "fil", "sw", "mr", "te", "ta"];
 /** 最上位の分野 */
 export const FIELDS = [...vocab.matchAll(/^\s*\{ id: "([a-z-]+)", labels:/gm)].map((m) => m[1]);
 /** 下位の話題 → 上位の id */
@@ -35,7 +35,7 @@ export const MAIN_REGIONS = Object.fromEntries(
 const EXTRA_REGION_LANGS = {
   IE: ["en"], NZ: ["en"], SG: ["en", "zh-Hans"], ZA: ["en"], NG: ["en"], PH: ["en"],
   CL: ["es"], PE: ["es"], QA: ["ar"], JO: ["ar"], CN: ["zh-Hans"], JP: ["ja"], KR: ["ko"], TW: ["zh-Hant"], HK: ["zh-Hant"],
-  LB: ["ar"], SY: ["ar"], IL: ["ar"], SN: ["fr"], CM: ["fr", "en"], BF: ["fr"], ML: ["fr"], BJ: ["fr"],
+  LB: ["ar"], SY: ["ar"], IL: ["ar"], SN: ["fr"], CM: ["fr", "en"], BF: ["fr"], ML: ["fr"], BJ: ["fr"], EE: ["ru"], LV: ["ru"], LT: ["ru"], KE: ["sw", "en"], TZ: ["sw", "en"], PK: ["ur", "en"], BD: ["bn", "en"],
 };
 /** 国 → その国で読まれる言語（MAIN_REGIONS の逆と、上の補い） */
 export function langsOfRegion(region) {

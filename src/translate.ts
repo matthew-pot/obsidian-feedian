@@ -26,7 +26,7 @@ export function translationReady(s: FeedianSettings["translation"]): boolean {
 }
 
 const DEEPL_TARGET: Record<string, string> = { en: "EN-US", "pt-BR": "PT-BR", "zh-Hans": "ZH-HANS", "zh-Hant": "ZH-HANT" };
-const GOOGLE_TARGET: Record<string, string> = { "zh-Hans": "zh-CN", "zh-Hant": "zh-TW", "pt-BR": "pt" };
+const GOOGLE_TARGET: Record<string, string> = { "zh-Hans": "zh-CN", "zh-Hant": "zh-TW", "pt-BR": "pt", fil: "tl" };
 
 /** 同じ言語か（en と en-US、pt と pt-BR などは同じとみなす） */
 export function sameLanguage(a: string, b: string): boolean {

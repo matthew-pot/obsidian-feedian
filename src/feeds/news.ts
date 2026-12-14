@@ -26,7 +26,7 @@ const MARKETS = new Set([
   "ja-JP", "ko-KR", "zh-SG", "zh-TW", "zh-HK",
   "es-ES", "es-MX", "es-US", "es-AR", "es-CL", "pt-BR",
   "fr-FR", "fr-CA", "fr-BE", "fr-CH", "de-DE", "de-AT", "de-CH", "it-IT",
-  "ar-SA", "hi-IN", "id-ID",
+  "ar-SA", "hi-IN", "id-ID", "ru-RU", "tr-TR",
 ]);
 
 /** 言語ごとの、国が合わないときの市場 */
@@ -44,6 +44,8 @@ const DEFAULT_MARKET: Record<string, string> = {
   fr: "fr-FR",
   de: "de-DE",
   it: "it-IT",
+  ru: "ru-RU",
+  tr: "tr-TR",
 };
 
 /** Feedian の言語（en, zh-Hans, pt-BR…）と国コードから、Bing の市場。国が合わなければその言語の代表の市場 */
@@ -60,7 +62,7 @@ export function newsMarket(lang: string, regions: readonly string[]): string {
 }
 
 /** ラテン文字で書く言語 */
-const LATIN_LANGS = new Set(["en", "es", "pt", "fr", "de", "it", "id"]);
+const LATIN_LANGS = new Set(["en", "es", "pt", "fr", "de", "it", "id", "tr", "vi", "fil", "sw"]);
 
 /**
  * 検索語の言語：読む言語のうち、検索語の文字から推定した言語に合うもの。

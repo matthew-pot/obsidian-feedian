@@ -44,6 +44,7 @@ function normalizeLang(l: string | null | undefined): string | undefined {
   const lower = x.toLowerCase();
   if (lower.startsWith("zh")) return /hant|tw|hk|mo/.test(lower) ? "zh-Hant" : "zh-Hans";
   if (lower.startsWith("pt")) return "pt-BR";
+  if (lower.startsWith("tl")) return "fil";
   const base = lower.split(/[-_]/)[0] ?? lower;
   return (CONTENT_LANGS as readonly string[]).includes(base) ? base : undefined;
 }

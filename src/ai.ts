@@ -22,6 +22,18 @@ const LANG_NAME: Record<string, string> = {
   fr: "French",
   de: "German",
   it: "Italian",
+  ru: "Russian",
+  tr: "Turkish",
+  fa: "Persian",
+  ur: "Urdu",
+  bn: "Bengali",
+  vi: "Vietnamese",
+  th: "Thai",
+  fil: "Filipino",
+  sw: "Swahili",
+  mr: "Marathi",
+  te: "Telugu",
+  ta: "Tamil",
 };
 
 /**

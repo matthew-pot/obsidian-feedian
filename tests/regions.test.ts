@@ -83,3 +83,25 @@ describe("priority by order", () => {
     expect(count(inFirst, "IN")).toBeGreaterThanOrEqual(count(inFirst, "US"));
   });
 });
+
+describe("direct matches first", () => {
+  it("puts feeds that carry the chosen topic ahead of feeds reached through a related topic", async () => {
+    const { isUnder } = await import("../src/catalog/catalog");
+    const top = suggestFeeds(real as never, ["politics"], { languages: ["en"], limit: 8, regions: ["US", "IN"] });
+    for (const s of top) expect(s.feed.tags.some((t) => isUnder(t, "politics-society"))).toBe(true);
+  });
+});
+
+describe("languages added in 0.21.0", () => {
+  it("suggests Russian feeds for a Russian tag", () => {
+    const top = suggestFeeds(real as never, ["Политика"], { languages: ["ru"], limit: 5, regions: ["RU"] });
+    expect(top.length).toBeGreaterThan(0);
+    for (const s of top) expect(s.feed.lang).toBe("ru");
+  });
+  it("names the fields in the new languages", async () => {
+    const { conceptLabel } = await import("../src/catalog/vocab");
+    expect(conceptLabel("science", "ru")).toBe("Наука");
+    expect(conceptLabel("sports", "sw")).toBe("Michezo");
+    expect(conceptLabel("politics-society", "tr")).toBe("Siyaset ve toplum");
+  });
+});

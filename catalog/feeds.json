@@ -1,5 +1,5 @@
 {
-  "version": "2026-12-14T20:15:36.355Z",
+  "version": "2026-12-14T20:25:25.472Z",
   "feeds": [
     {
       "id": "3arrafni-com-feed-xml",
@@ -1538,6 +1538,174 @@
       "status": "trial",
       "addedAt": "2026-12-13",
       "lastPublished": "2026-12-13",
+      "failures": 0
+    },
+    {
+      "id": "bbci-co-uk-bengali-rss-xml",
+      "url": "https://feeds.bbci.co.uk/bengali/rss.xml",
+      "title": "বিবিসি বাংলা / BBC Bangla",
+      "siteUrl": "https://www.bbc.com/bengali",
+      "lang": "bn",
+      "region": "",
+      "kind": "article",
+      "nature": "news",
+      "ownership": "public",
+      "tags": [
+        "politics-society",
+        "world-news"
+      ],
+      "fulltext": "page",
+      "status": "trial",
+      "addedAt": "2026-12-14",
+      "lastPublished": "2026-12-14",
+      "failures": 0
+    },
+    {
+      "id": "prothomalo-com-feed",
+      "url": "https://www.prothomalo.com/feed/",
+      "title": "প্রথম আলো / Prothom Alo",
+      "siteUrl": "https://www.prothomalo.com/",
+      "lang": "bn",
+      "region": "BD",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "politics-society"
+      ],
+      "fulltext": "page",
+      "status": "trial",
+      "addedAt": "2026-12-14",
+      "lastPublished": "2026-12-14",
+      "failures": 0
+    },
+    {
+      "id": "rss-dw-com-rdf-rss-ben-all",
+      "url": "https://rss.dw.com/rdf/rss-ben-all",
+      "title": "ডয়চে ভেলে / DW Bangla",
+      "siteUrl": "https://www.dw.com/bn/",
+      "lang": "bn",
+      "region": "",
+      "kind": "article",
+      "nature": "news",
+      "ownership": "public",
+      "tags": [
+        "politics-society",
+        "world-news"
+      ],
+      "fulltext": "page",
+      "status": "trial",
+      "addedAt": "2026-12-14",
+      "lastPublished": "2026-12-13",
+      "failures": 0
+    },
+    {
+      "id": "rumorscanner-com-feed",
+      "url": "https://rumorscanner.com/feed",
+      "title": "রিউমর স্ক্যানার / Rumor Scanner",
+      "siteUrl": "https://rumorscanner.com/",
+      "lang": "bn",
+      "region": "BD",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "politics-society"
+      ],
+      "fulltext": "page",
+      "status": "trial",
+      "addedAt": "2026-12-14",
+      "lastPublished": "2026-12-14",
+      "failures": 0
+    },
+    {
+      "id": "sangbadpratidin-in-feed",
+      "url": "https://www.sangbadpratidin.in/feed/",
+      "title": "সংবাদ প্রতিদিন / Sangbad Pratidin",
+      "siteUrl": "https://www.sangbadpratidin.in/",
+      "lang": "bn",
+      "region": "IN",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "politics-society"
+      ],
+      "fulltext": "page",
+      "status": "trial",
+      "addedAt": "2026-12-14",
+      "lastPublished": "2026-12-14",
+      "failures": 0
+    },
+    {
+      "id": "youtube-com-feeds-videos-xml",
+      "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULFhPD2BQ2dJ-w00klQQkc-Qg",
+      "title": "BBC News বাংলা",
+      "siteUrl": "https://www.youtube.com/@bbcbangla",
+      "lang": "bn",
+      "region": "",
+      "kind": "video",
+      "nature": "news",
+      "ownership": "public",
+      "tags": [
+        "politics-society",
+        "world-news"
+      ],
+      "fulltext": "feed",
+      "status": "trial",
+      "addedAt": "2026-12-14",
+      "lastPublished": "2026-12-14",
+      "failures": 0
+    },
+    {
+      "id": "youtube-com-feeds-videos-xml",
+      "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULFeG7m5-AJ4I0H4EIleIty4Q",
+      "title": "Prothom Alo",
+      "siteUrl": "https://www.youtube.com/@ProthomAlo",
+      "lang": "bn",
+      "region": "BD",
+      "kind": "video",
+      "nature": "media",
+      "tags": [
+        "politics-society"
+      ],
+      "fulltext": "feed",
+      "status": "trial",
+      "addedAt": "2026-12-14",
+      "lastPublished": "2026-12-14",
+      "failures": 0
+    },
+    {
+      "id": "youtube-com-feeds-videos-xml",
+      "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULFN6sm8iHiPd0cnoUardDAnw",
+      "title": "Jamuna TV",
+      "siteUrl": "https://www.youtube.com/@JamunaTVbd",
+      "lang": "bn",
+      "region": "BD",
+      "kind": "video",
+      "nature": "news",
+      "tags": [
+        "politics-society"
+      ],
+      "fulltext": "feed",
+      "status": "trial",
+      "addedAt": "2026-12-14",
+      "lastPublished": "2026-12-14",
+      "failures": 0
+    },
+    {
+      "id": "youtube-com-feeds-videos-xml",
+      "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULFv3rFzn-GHGtqzXiaq3sWNg",
+      "title": "ABP Ananda",
+      "siteUrl": "https://www.youtube.com/@abpanandatv",
+      "lang": "bn",
+      "region": "IN",
+      "kind": "video",
+      "nature": "news",
+      "tags": [
+        "politics-society"
+      ],
+      "fulltext": "feed",
+      "status": "trial",
+      "addedAt": "2026-12-14",
+      "lastPublished": "2026-12-14",
       "failures": 0
     },
     {
@@ -4073,6 +4241,24 @@
       "failures": 0
     },
     {
+      "id": "adrinstitute-org-feed",
+      "url": "https://adrinstitute.org/feed/",
+      "title": "Stratbase ADR Institute",
+      "siteUrl": "https://adrinstitute.org/",
+      "lang": "en",
+      "region": "PH",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "world-news"
+      ],
+      "fulltext": "page",
+      "status": "trial",
+      "addedAt": "2026-12-14",
+      "lastPublished": "2026-12-03",
+      "failures": 0
+    },
+    {
       "id": "aei-org-feed",
       "url": "https://www.aei.org/feed/",
       "title": "American Enterprise Institute",
@@ -5734,6 +5920,25 @@
       "failures": 0
     },
     {
+      "id": "centralbank-go-ke-feed",
+      "url": "https://www.centralbank.go.ke/feed/",
+      "title": "Central Bank of Kenya",
+      "siteUrl": "https://www.centralbank.go.ke/",
+      "lang": "en",
+      "region": "KE",
+      "kind": "article",
+      "nature": "official",
+      "tags": [
+        "finance",
+        "economics"
+      ],
+      "fulltext": "page",
+      "status": "trial",
+      "addedAt": "2026-12-14",
+      "lastPublished": "2026-12-09",
+      "failures": 0
+    },
+    {
       "id": "cepr-org-rss-discussion-paper",
       "url": "https://cepr.org/rss/discussion-paper",
       "title": "CEPR（Discussion Papers）",
@@ -6089,6 +6294,24 @@
       "status": "trial",
       "addedAt": "2026-12-14",
       "lastPublished": "2026-12-09",
+      "failures": 0
+    },
+    {
+      "id": "cpd-org-bd-feed",
+      "url": "https://cpd.org.bd/feed/",
+      "title": "Centre for Policy Dialogue（CPD）",
+      "siteUrl": "https://cpd.org.bd/",
+      "lang": "en",
+      "region": "BD",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "economics"
+      ],
+      "fulltext": "page",
+      "status": "trial",
+      "addedAt": "2026-12-14",
+      "lastPublished": "2026-12-13",
       "failures": 0
     },
     {
@@ -7710,6 +7933,25 @@
       "failures": 0
     },
     {
+      "id": "ibon-org-feed",
+      "url": "https://www.ibon.org/feed/",
+      "title": "IBON Foundation",
+      "siteUrl": "https://www.ibon.org/",
+      "lang": "en",
+      "region": "PH",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "economics",
+        "politics-society"
+      ],
+      "fulltext": "page",
+      "status": "trial",
+      "addedAt": "2026-12-14",
+      "lastPublished": "2026-12-12",
+      "failures": 0
+    },
+    {
       "id": "icij-org-feed",
       "url": "https://www.icij.org/feed/",
       "title": "ICIJ",
@@ -8124,6 +8366,24 @@
       "perDay": 2.1,
       "status": "trial",
       "addedAt": "2026-12-13",
+      "lastPublished": "2026-12-14",
+      "failures": 0
+    },
+    {
+      "id": "issi-org-pk-feed",
+      "url": "https://issi.org.pk/feed/",
+      "title": "ISSI（Institute of Strategic Studies Islamabad）",
+      "siteUrl": "https://issi.org.pk/",
+      "lang": "en",
+      "region": "PK",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "world-news"
+      ],
+      "fulltext": "page",
+      "status": "trial",
+      "addedAt": "2026-12-14",
       "lastPublished": "2026-12-14",
       "failures": 0
     },
@@ -9940,6 +10200,25 @@
       "failures": 0
     },
     {
+      "id": "pakpips-com-feed",
+      "url": "https://www.pakpips.com/feed",
+      "title": "PIPS（Pak Institute for Peace Studies）",
+      "siteUrl": "https://www.pakpips.com/",
+      "lang": "en",
+      "region": "PK",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "politics-society",
+        "world-news"
+      ],
+      "fulltext": "page",
+      "status": "trial",
+      "addedAt": "2026-12-14",
+      "lastPublished": "2026-12-09",
+      "failures": 0
+    },
+    {
       "id": "parentdata-org-feed",
       "url": "https://parentdata.org/feed/",
       "title": "ParentData by Emily Oster",
@@ -9993,6 +10272,24 @@
       "status": "trial",
       "addedAt": "2026-12-14",
       "lastPublished": "2026-12-10",
+      "failures": 0
+    },
+    {
+      "id": "pbs-gov-pk-feed",
+      "url": "https://www.pbs.gov.pk/feed/",
+      "title": "Pakistan Bureau of Statistics",
+      "siteUrl": "https://www.pbs.gov.pk/",
+      "lang": "en",
+      "region": "PK",
+      "kind": "article",
+      "nature": "official",
+      "tags": [
+        "economics"
+      ],
+      "fulltext": "page",
+      "status": "trial",
+      "addedAt": "2026-12-14",
+      "lastPublished": "2026-12-11",
       "failures": 0
     },
     {
@@ -10142,6 +10439,24 @@
       "status": "trial",
       "addedAt": "2026-12-13",
       "lastPublished": null,
+      "failures": 0
+    },
+    {
+      "id": "pide-org-pk-research-feed",
+      "url": "https://pide.org.pk/research/feed/",
+      "title": "PIDE（Pakistan Institute of Development Economics）",
+      "siteUrl": "https://pide.org.pk/",
+      "lang": "en",
+      "region": "PK",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "economics"
+      ],
+      "fulltext": "page",
+      "status": "trial",
+      "addedAt": "2026-12-14",
+      "lastPublished": "2026-12-12",
       "failures": 0
     },
     {
@@ -10595,6 +10910,25 @@
       "status": "trial",
       "addedAt": "2026-12-13",
       "lastPublished": "2026-12-14",
+      "failures": 0
+    },
+    {
+      "id": "re-russia-net-feed-en-xml",
+      "url": "https://re-russia.net/feed-en.xml",
+      "title": "Re: Russia",
+      "siteUrl": "https://re-russia.net/",
+      "lang": "en",
+      "region": "RU",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "politics-society",
+        "world-news"
+      ],
+      "fulltext": "page",
+      "status": "trial",
+      "addedAt": "2026-12-14",
+      "lastPublished": null,
       "failures": 0
     },
     {
@@ -11094,6 +11428,24 @@
       "status": "trial",
       "addedAt": "2026-12-13",
       "lastPublished": "2026-12-13",
+      "failures": 0
+    },
+    {
+      "id": "sanemnet-org-feed",
+      "url": "https://sanemnet.org/feed/",
+      "title": "SANEM",
+      "siteUrl": "https://sanemnet.org/",
+      "lang": "en",
+      "region": "BD",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "economics"
+      ],
+      "fulltext": "page",
+      "status": "trial",
+      "addedAt": "2026-12-14",
+      "lastPublished": "2026-12-14",
       "failures": 0
     },
     {
@@ -20839,6 +21191,285 @@
       "perDay": 9,
       "status": "trial",
       "addedAt": "2026-12-13",
+      "lastPublished": "2026-12-14",
+      "failures": 0
+    },
+    {
+      "id": "bbci-co-uk-persian-rss-xml",
+      "url": "https://feeds.bbci.co.uk/persian/rss.xml",
+      "title": "بی‌بی‌سی فارسی / BBC Persian",
+      "siteUrl": "https://www.bbc.com/persian",
+      "lang": "fa",
+      "region": "IR",
+      "kind": "article",
+      "nature": "news",
+      "ownership": "public",
+      "tags": [
+        "politics-society",
+        "world-news"
+      ],
+      "fulltext": "page",
+      "status": "trial",
+      "addedAt": "2026-12-14",
+      "lastPublished": "2026-12-14",
+      "failures": 0
+    },
+    {
+      "id": "filter-watch-feed",
+      "url": "https://filter.watch/feed/",
+      "title": "Filterwatch / فیلترواچ",
+      "siteUrl": "https://filter.watch/",
+      "lang": "fa",
+      "region": "IR",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "technology",
+        "politics-society"
+      ],
+      "fulltext": "page",
+      "status": "trial",
+      "addedAt": "2026-12-14",
+      "lastPublished": "2026-12-10",
+      "failures": 0
+    },
+    {
+      "id": "independentpersian-com-rss-xml",
+      "url": "https://www.independentpersian.com/rss.xml",
+      "title": "ایندیپندنت فارسی / Independent Persian",
+      "siteUrl": "https://www.independentpersian.com/",
+      "lang": "fa",
+      "region": "IR",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "politics-society",
+        "world-news"
+      ],
+      "fulltext": "page",
+      "status": "trial",
+      "addedAt": "2026-12-14",
+      "lastPublished": "2026-12-14",
+      "failures": 0
+    },
+    {
+      "id": "iranwire-com-fa-feed",
+      "url": "https://iranwire.com/fa/feed/",
+      "title": "ایران‌وایر / IranWire",
+      "siteUrl": "https://iranwire.com/fa/",
+      "lang": "fa",
+      "region": "IR",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "politics-society"
+      ],
+      "fulltext": "page",
+      "status": "trial",
+      "addedAt": "2026-12-14",
+      "lastPublished": "2026-12-14",
+      "failures": 0
+    },
+    {
+      "id": "radiofarda-com-api",
+      "url": "https://www.radiofarda.com/api/",
+      "title": "رادیو فردا / Radio Farda",
+      "siteUrl": "https://www.radiofarda.com/",
+      "lang": "fa",
+      "region": "IR",
+      "kind": "article",
+      "nature": "news",
+      "ownership": "public",
+      "tags": [
+        "politics-society"
+      ],
+      "fulltext": "page",
+      "status": "trial",
+      "addedAt": "2026-12-14",
+      "lastPublished": "2026-12-14",
+      "failures": 0
+    },
+    {
+      "id": "rss-dw-com-rdf-rss-per-all",
+      "url": "https://rss.dw.com/rdf/rss-per-all",
+      "title": "دویچه وله فارسی / DW Persian",
+      "siteUrl": "https://www.dw.com/fa-ir/",
+      "lang": "fa",
+      "region": "IR",
+      "kind": "article",
+      "nature": "news",
+      "ownership": "public",
+      "tags": [
+        "politics-society",
+        "world-news"
+      ],
+      "fulltext": "page",
+      "status": "trial",
+      "addedAt": "2026-12-14",
+      "lastPublished": "2026-12-14",
+      "failures": 0
+    },
+    {
+      "id": "youtube-com-feeds-videos-xml",
+      "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULF8fNUW0nHyGxjLetxvJxn9g",
+      "title": "DW Persian",
+      "siteUrl": "https://www.youtube.com/@dwpersian",
+      "lang": "fa",
+      "region": "IR",
+      "kind": "video",
+      "nature": "news",
+      "ownership": "public",
+      "tags": [
+        "politics-society"
+      ],
+      "fulltext": "feed",
+      "status": "trial",
+      "addedAt": "2026-12-14",
+      "lastPublished": "2026-12-14",
+      "failures": 0
+    },
+    {
+      "id": "youtube-com-feeds-videos-xml",
+      "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULFqYCssczpdf9f9oNJPQKiIQ",
+      "title": "Radio Farda",
+      "siteUrl": "https://www.youtube.com/@RadioFarda",
+      "lang": "fa",
+      "region": "IR",
+      "kind": "video",
+      "nature": "news",
+      "ownership": "public",
+      "tags": [
+        "politics-society"
+      ],
+      "fulltext": "feed",
+      "status": "trial",
+      "addedAt": "2026-12-14",
+      "lastPublished": "2026-12-14",
+      "failures": 0
+    },
+    {
+      "id": "youtube-com-feeds-videos-xml",
+      "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULFJtaYVnChZR9w8XQ-MYSE9w",
+      "title": "IranWire",
+      "siteUrl": "https://www.youtube.com/@IranWire",
+      "lang": "fa",
+      "region": "IR",
+      "kind": "video",
+      "nature": "media",
+      "tags": [
+        "politics-society"
+      ],
+      "fulltext": "feed",
+      "status": "trial",
+      "addedAt": "2026-12-14",
+      "lastPublished": "2026-12-14",
+      "failures": 0
+    },
+    {
+      "id": "youtube-com-feeds-videos-xml",
+      "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULFsdjHrNucJtGX-xIQ7YI6tA",
+      "title": "Factnameh",
+      "siteUrl": "https://www.youtube.com/@Factnameh",
+      "lang": "fa",
+      "region": "IR",
+      "kind": "video",
+      "nature": "media",
+      "tags": [
+        "politics-society"
+      ],
+      "fulltext": "feed",
+      "status": "trial",
+      "addedAt": "2026-12-14",
+      "lastPublished": "2026-12-11",
+      "failures": 0
+    },
+    {
+      "id": "bandera-inquirer-net-feed",
+      "url": "https://bandera.inquirer.net/feed",
+      "title": "Bandera（Inquirer）",
+      "siteUrl": "https://bandera.inquirer.net/",
+      "lang": "fil",
+      "region": "PH",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "politics-society"
+      ],
+      "fulltext": "page",
+      "status": "trial",
+      "addedAt": "2026-12-14",
+      "lastPublished": "2026-12-15",
+      "failures": 0
+    },
+    {
+      "id": "pcij-org-feed",
+      "url": "https://pcij.org/feed/",
+      "title": "PCIJ",
+      "siteUrl": "https://pcij.org/",
+      "lang": "fil",
+      "region": "PH",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "politics-society"
+      ],
+      "fulltext": "page",
+      "status": "trial",
+      "addedAt": "2026-12-14",
+      "lastPublished": "2026-12-06",
+      "failures": 0
+    },
+    {
+      "id": "youtube-com-feeds-videos-xml",
+      "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULFE2606prvXQc_noEqKxVJXA",
+      "title": "ABS-CBN News",
+      "siteUrl": "https://www.youtube.com/@ABSCBNNews",
+      "lang": "fil",
+      "region": "PH",
+      "kind": "video",
+      "nature": "news",
+      "tags": [
+        "politics-society"
+      ],
+      "fulltext": "feed",
+      "status": "trial",
+      "addedAt": "2026-12-14",
+      "lastPublished": "2026-12-14",
+      "failures": 0
+    },
+    {
+      "id": "youtube-com-feeds-videos-xml",
+      "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULFqYw-CTd1dU2yGI71sEyqNw",
+      "title": "GMA Integrated News",
+      "siteUrl": "https://www.youtube.com/@gmanews",
+      "lang": "fil",
+      "region": "PH",
+      "kind": "video",
+      "nature": "news",
+      "tags": [
+        "politics-society"
+      ],
+      "fulltext": "feed",
+      "status": "trial",
+      "addedAt": "2026-12-14",
+      "lastPublished": "2026-12-14",
+      "failures": 0
+    },
+    {
+      "id": "youtube-com-feeds-videos-xml",
+      "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULFdnZdQxYXnbN4uWJg96oGxw",
+      "title": "Rappler",
+      "siteUrl": "https://www.youtube.com/@rappler",
+      "lang": "fil",
+      "region": "PH",
+      "kind": "video",
+      "nature": "media",
+      "tags": [
+        "politics-society"
+      ],
+      "fulltext": "feed",
+      "status": "trial",
+      "addedAt": "2026-12-14",
       "lastPublished": "2026-12-14",
       "failures": 0
     },
@@ -31618,6 +32249,26 @@
       "failures": 0
     },
     {
+      "id": "bbci-co-uk-marathi-rss-xml",
+      "url": "https://feeds.bbci.co.uk/marathi/rss.xml",
+      "title": "बीबीसी मराठी / BBC Marathi",
+      "siteUrl": "https://www.bbc.com/marathi",
+      "lang": "mr",
+      "region": "",
+      "kind": "article",
+      "nature": "news",
+      "ownership": "public",
+      "tags": [
+        "politics-society",
+        "world-news"
+      ],
+      "fulltext": "page",
+      "status": "trial",
+      "addedAt": "2026-12-14",
+      "lastPublished": "2026-12-14",
+      "failures": 0
+    },
+    {
       "id": "agencia-fiocruz-br-rss-xml",
       "url": "https://agencia.fiocruz.br/rss.xml",
       "title": "Agência Fiocruz de Notícias - Saúde e ciência para todos",
@@ -33673,6 +34324,2195 @@
       "status": "trial",
       "addedAt": "2026-12-13",
       "lastPublished": "2026-12-09",
+      "failures": 0
+    },
+    {
+      "id": "agents-media-feed",
+      "url": "https://www.agents.media/feed/",
+      "title": "Агентство / Agentstvo",
+      "siteUrl": "https://www.agents.media/",
+      "lang": "ru",
+      "region": "RU",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "politics-society"
+      ],
+      "fulltext": "page",
+      "status": "trial",
+      "addedAt": "2026-12-14",
+      "lastPublished": "2026-12-14",
+      "failures": 0
+    },
+    {
+      "id": "bbci-co-uk-russian-rss-xml",
+      "url": "https://feeds.bbci.co.uk/russian/rss.xml",
+      "title": "Би-би-си / BBC Russian",
+      "siteUrl": "https://www.bbc.com/russian",
+      "lang": "ru",
+      "region": "",
+      "kind": "article",
+      "nature": "news",
+      "ownership": "public",
+      "tags": [
+        "politics-society",
+        "world-news"
+      ],
+      "fulltext": "page",
+      "status": "trial",
+      "addedAt": "2026-12-14",
+      "lastPublished": "2026-12-14",
+      "failures": 0
+    },
+    {
+      "id": "cbr-ru-rss-eventrss",
+      "url": "https://www.cbr.ru/rss/eventrss",
+      "title": "Банк России / Bank of Russia",
+      "siteUrl": "https://www.cbr.ru/",
+      "lang": "ru",
+      "region": "RU",
+      "kind": "article",
+      "nature": "official",
+      "tags": [
+        "finance",
+        "economics"
+      ],
+      "fulltext": "page",
+      "status": "trial",
+      "addedAt": "2026-12-14",
+      "lastPublished": "2026-12-10",
+      "failures": 0
+    },
+    {
+      "id": "elementy-ru-rss-news",
+      "url": "https://elementy.ru/rss/news",
+      "title": "Элементы / Elementy.ru",
+      "siteUrl": "https://elementy.ru/",
+      "lang": "ru",
+      "region": "",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "science"
+      ],
+      "fulltext": "page",
+      "status": "trial",
+      "addedAt": "2026-12-14",
+      "lastPublished": "2026-12-14",
+      "failures": 0
+    },
+    {
+      "id": "holod-media-feed",
+      "url": "https://holod.media/feed/",
+      "title": "Холод / Holod",
+      "siteUrl": "https://holod.media/",
+      "lang": "ru",
+      "region": "RU",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "politics-society",
+        "culture-humanities"
+      ],
+      "fulltext": "page",
+      "status": "trial",
+      "addedAt": "2026-12-14",
+      "lastPublished": "2026-12-12",
+      "failures": 0
+    },
+    {
+      "id": "istories-media-rss-all-xml",
+      "url": "https://istories.media/rss/all.xml",
+      "title": "Важные истории / iStories",
+      "siteUrl": "https://istories.media/",
+      "lang": "ru",
+      "region": "RU",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "politics-society"
+      ],
+      "fulltext": "page",
+      "status": "trial",
+      "addedAt": "2026-12-14",
+      "lastPublished": "2026-12-14",
+      "failures": 0
+    },
+    {
+      "id": "kommersant-ru-rss-news-xml",
+      "url": "https://www.kommersant.ru/RSS/news.xml",
+      "title": "Коммерсантъ / Kommersant",
+      "siteUrl": "https://www.kommersant.ru/",
+      "lang": "ru",
+      "region": "RU",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "business",
+        "economics"
+      ],
+      "fulltext": "page",
+      "status": "trial",
+      "addedAt": "2026-12-14",
+      "lastPublished": "2026-12-14",
+      "failures": 0
+    },
+    {
+      "id": "kremlin-ru-events-all-feed",
+      "url": "http://kremlin.ru/events/all/feed",
+      "title": "Президент России / Kremlin",
+      "siteUrl": "http://kremlin.ru/",
+      "lang": "ru",
+      "region": "RU",
+      "kind": "article",
+      "nature": "official",
+      "tags": [
+        "domestic-politics"
+      ],
+      "fulltext": "page",
+      "status": "trial",
+      "addedAt": "2026-12-14",
+      "lastPublished": "2026-12-14",
+      "failures": 0
+    },
+    {
+      "id": "kz-kursiv-media-feed",
+      "url": "https://kz.kursiv.media/feed/",
+      "title": "Kursiv",
+      "siteUrl": "https://kz.kursiv.media/",
+      "lang": "ru",
+      "region": "KZ",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "business",
+        "economics"
+      ],
+      "fulltext": "page",
+      "status": "trial",
+      "addedAt": "2026-12-14",
+      "lastPublished": "2026-12-14",
+      "failures": 0
+    },
+    {
+      "id": "levada-ru-feed",
+      "url": "https://www.levada.ru/feed/",
+      "title": "Левада-Центр / Levada Center",
+      "siteUrl": "https://www.levada.ru/",
+      "lang": "ru",
+      "region": "RU",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "politics-society"
+      ],
+      "fulltext": "page",
+      "status": "trial",
+      "addedAt": "2026-12-14",
+      "lastPublished": "2026-12-10",
+      "failures": 0
+    },
+    {
+      "id": "lrt-lt",
+      "url": "https://www.lrt.lt/?rss&lang=ru",
+      "title": "LRT（рус）",
+      "siteUrl": "https://www.lrt.lt/ru",
+      "lang": "ru",
+      "region": "LT",
+      "kind": "article",
+      "nature": "news",
+      "ownership": "public",
+      "tags": [
+        "politics-society"
+      ],
+      "fulltext": "page",
+      "status": "trial",
+      "addedAt": "2026-12-14",
+      "lastPublished": "2026-12-14",
+      "failures": 0
+    },
+    {
+      "id": "meduza-io-rss-all",
+      "url": "https://meduza.io/rss/all",
+      "title": "Медуза / Meduza",
+      "siteUrl": "https://meduza.io/",
+      "lang": "ru",
+      "region": "RU",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "politics-society",
+        "world-news"
+      ],
+      "fulltext": "page",
+      "status": "trial",
+      "addedAt": "2026-12-14",
+      "lastPublished": "2026-12-14",
+      "failures": 0
+    },
+    {
+      "id": "novayagazeta-eu-feed-rss",
+      "url": "https://novayagazeta.eu/feed/rss",
+      "title": "Новая газета Европа / Novaya Gazeta Europe",
+      "siteUrl": "https://novayagazeta.eu/",
+      "lang": "ru",
+      "region": "RU",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "politics-society"
+      ],
+      "fulltext": "page",
+      "status": "trial",
+      "addedAt": "2026-12-14",
+      "lastPublished": "2026-12-14",
+      "failures": 0
+    },
+    {
+      "id": "nplus1-ru-rss",
+      "url": "https://nplus1.ru/rss",
+      "title": "N + 1",
+      "siteUrl": "https://nplus1.ru/",
+      "lang": "ru",
+      "region": "",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "science"
+      ],
+      "fulltext": "page",
+      "status": "trial",
+      "addedAt": "2026-12-14",
+      "lastPublished": "2026-12-14",
+      "failures": 0
+    },
+    {
+      "id": "ovd-info-rss-xml",
+      "url": "https://ovd.info/rss.xml",
+      "title": "ОВД-Инфо / OVD-Info",
+      "siteUrl": "https://ovd.info/",
+      "lang": "ru",
+      "region": "RU",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "politics-society",
+        "law"
+      ],
+      "fulltext": "page",
+      "status": "trial",
+      "addedAt": "2026-12-14",
+      "lastPublished": "2026-12-14",
+      "failures": 0
+    },
+    {
+      "id": "proekt-media-feed",
+      "url": "https://www.proekt.media/feed/",
+      "title": "Проект / Proekt",
+      "siteUrl": "https://www.proekt.media/",
+      "lang": "ru",
+      "region": "RU",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "politics-society"
+      ],
+      "fulltext": "page",
+      "status": "trial",
+      "addedAt": "2026-12-14",
+      "lastPublished": "2026-11-23",
+      "failures": 0
+    },
+    {
+      "id": "rebaltica-lv-feed",
+      "url": "https://rebaltica.lv/feed/",
+      "title": "Re:Baltica",
+      "siteUrl": "https://rebaltica.lv/",
+      "lang": "ru",
+      "region": "LV",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "politics-society"
+      ],
+      "fulltext": "page",
+      "status": "trial",
+      "addedAt": "2026-12-14",
+      "lastPublished": "2026-12-14",
+      "failures": 0
+    },
+    {
+      "id": "rss-dw-com-rdf-rss-ru-all",
+      "url": "https://rss.dw.com/rdf/rss-ru-all",
+      "title": "DW на русском",
+      "siteUrl": "https://www.dw.com/ru/",
+      "lang": "ru",
+      "region": "",
+      "kind": "article",
+      "nature": "news",
+      "ownership": "public",
+      "tags": [
+        "politics-society",
+        "world-news"
+      ],
+      "fulltext": "page",
+      "status": "trial",
+      "addedAt": "2026-12-14",
+      "lastPublished": "2026-12-14",
+      "failures": 0
+    },
+    {
+      "id": "rssexport-rbc-ru-rbcnews-news-30-full-rss",
+      "url": "https://rssexport.rbc.ru/rbcnews/news/30/full.rss",
+      "title": "РБК / RBC",
+      "siteUrl": "https://www.rbc.ru/",
+      "lang": "ru",
+      "region": "RU",
+      "kind": "article",
+      "nature": "news",
+      "tags": [
+        "business",
+        "economics"
+      ],
+      "fulltext": "page",
+      "status": "trial",
+      "addedAt": "2026-12-14",
+      "lastPublished": "2026-12-14",
+      "failures": 0
+    },
+    {
+      "id": "rus-azattyq-org-api",
+      "url": "https://rus.azattyq.org/api/",
+      "title": "Азаттык / Azattyq（рус）",
+      "siteUrl": "https://rus.azattyq.org/",
+      "lang": "ru",
+      "region": "KZ",
+      "kind": "article",
+      "nature": "news",
+      "ownership": "public",
+      "tags": [
+        "politics-society"
+      ],
+      "fulltext": "page",
+      "status": "trial",
+      "addedAt": "2026-12-14",
+      "lastPublished": "2026-12-14",
+      "failures": 0
+    },
+    {
+      "id": "rus-err-ee-rss",
+      "url": "https://rus.err.ee/rss",
+      "title": "ERR Новости",
+      "siteUrl": "https://rus.err.ee/",
+      "lang": "ru",
+      "region": "EE",
+      "kind": "article",
+      "nature": "news",
+      "ownership": "public",
+      "tags": [
+        "politics-society"
+      ],
+      "fulltext": "page",
+      "status": "trial",
+      "addedAt": "2026-12-14",
+      "lastPublished": "2026-12-14",
+      "failures": 0
+    },
+    {
+      "id": "rus-lsm-lv-rss",
+      "url": "https://rus.lsm.lv/rss/",
+      "title": "LSM.lv（рус）",
+      "siteUrl": "https://rus.lsm.lv/",
+      "lang": "ru",
+      "region": "LV",
+      "kind": "article",
+      "nature": "news",
+      "ownership": "public",
+      "tags": [
+        "politics-society"
+      ],
+      "fulltext": "page",
+      "status": "trial",
+      "addedAt": "2026-12-14",
+      "lastPublished": "2026-12-14",
+      "failures": 0
+    },
+    {
+      "id": "rus-postimees-ee-rss",
+      "url": "https://rus.postimees.ee/rss",
+      "title": "Postimees на русском",
+      "siteUrl": "https://rus.postimees.ee/",
+      "lang": "ru",
+      "region": "EE",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "politics-society"
+      ],
+      "fulltext": "page",
+      "status": "trial",
+      "addedAt": "2026-12-14",
+      "lastPublished": "2026-12-14",
+      "failures": 0
+    },
+    {
+      "id": "svoboda-org-api",
+      "url": "https://www.svoboda.org/api/",
+      "title": "Радио Свобода / Radio Svoboda",
+      "siteUrl": "https://www.svoboda.org/",
+      "lang": "ru",
+      "region": "RU",
+      "kind": "article",
+      "nature": "news",
+      "ownership": "public",
+      "tags": [
+        "politics-society"
+      ],
+      "fulltext": "page",
+      "status": "trial",
+      "addedAt": "2026-12-14",
+      "lastPublished": "2026-12-14",
+      "failures": 0
+    },
+    {
+      "id": "tengrinews-kz-news-rss",
+      "url": "https://tengrinews.kz/news.rss",
+      "title": "Tengrinews",
+      "siteUrl": "https://tengrinews.kz/",
+      "lang": "ru",
+      "region": "KZ",
+      "kind": "article",
+      "nature": "news",
+      "tags": [
+        "politics-society"
+      ],
+      "fulltext": "page",
+      "status": "trial",
+      "addedAt": "2026-12-14",
+      "lastPublished": "2026-12-14",
+      "failures": 0
+    },
+    {
+      "id": "thebell-io-feed",
+      "url": "https://thebell.io/feed",
+      "title": "The Bell",
+      "siteUrl": "https://thebell.io/",
+      "lang": "ru",
+      "region": "RU",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "business",
+        "economics"
+      ],
+      "fulltext": "page",
+      "status": "trial",
+      "addedAt": "2026-12-14",
+      "lastPublished": "2026-12-14",
+      "failures": 0
+    },
+    {
+      "id": "theins-ru-feed",
+      "url": "https://theins.ru/feed",
+      "title": "The Insider",
+      "siteUrl": "https://theins.ru/",
+      "lang": "ru",
+      "region": "RU",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "politics-society",
+        "world-news"
+      ],
+      "fulltext": "page",
+      "status": "trial",
+      "addedAt": "2026-12-14",
+      "lastPublished": "2026-12-14",
+      "failures": 0
+    },
+    {
+      "id": "tvrain-tv-export-rss-all-xml",
+      "url": "https://tvrain.tv/export/rss/all.xml",
+      "title": "Дождь / TV Rain",
+      "siteUrl": "https://tvrain.tv/",
+      "lang": "ru",
+      "region": "RU",
+      "kind": "article",
+      "nature": "news",
+      "tags": [
+        "politics-society"
+      ],
+      "fulltext": "page",
+      "status": "trial",
+      "addedAt": "2026-12-14",
+      "lastPublished": "2026-12-14",
+      "failures": 0
+    },
+    {
+      "id": "verstka-media-feed",
+      "url": "https://verstka.media/feed",
+      "title": "Вёрстка / Verstka",
+      "siteUrl": "https://verstka.media/",
+      "lang": "ru",
+      "region": "RU",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "politics-society"
+      ],
+      "fulltext": "page",
+      "status": "trial",
+      "addedAt": "2026-12-14",
+      "lastPublished": "2026-12-14",
+      "failures": 0
+    },
+    {
+      "id": "vlast-kz-feed",
+      "url": "https://vlast.kz/feed/",
+      "title": "Власть / Vlast.kz",
+      "siteUrl": "https://vlast.kz/",
+      "lang": "ru",
+      "region": "KZ",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "politics-society"
+      ],
+      "fulltext": "page",
+      "status": "trial",
+      "addedAt": "2026-12-14",
+      "lastPublished": "2026-12-14",
+      "failures": 0
+    },
+    {
+      "id": "youtube-com-feeds-videos-xml",
+      "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULFdubelOloxR3wzwJG9x8YqQ",
+      "title": "Дождь",
+      "siteUrl": "https://www.youtube.com/@tvrain",
+      "lang": "ru",
+      "region": "RU",
+      "kind": "video",
+      "nature": "news",
+      "tags": [
+        "politics-society"
+      ],
+      "fulltext": "feed",
+      "status": "trial",
+      "addedAt": "2026-12-14",
+      "lastPublished": "2026-12-14",
+      "failures": 0
+    },
+    {
+      "id": "youtube-com-feeds-videos-xml",
+      "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULFMCgOm8GZkHp8zJ6l7_hIuA",
+      "title": "вДудь",
+      "siteUrl": "https://www.youtube.com/@vdud",
+      "lang": "ru",
+      "region": "RU",
+      "kind": "video",
+      "nature": "personal",
+      "tags": [
+        "politics-society",
+        "culture-humanities"
+      ],
+      "fulltext": "feed",
+      "status": "trial",
+      "addedAt": "2026-12-14",
+      "lastPublished": "2026-12-09",
+      "failures": 0
+    },
+    {
+      "id": "youtube-com-feeds-videos-xml",
+      "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULFXoAjrdHFa2hEL3Ug8REC1w",
+      "title": "DW на русском",
+      "siteUrl": "https://www.youtube.com/@dwrussian",
+      "lang": "ru",
+      "region": "",
+      "kind": "video",
+      "nature": "news",
+      "ownership": "public",
+      "tags": [
+        "politics-society",
+        "world-news"
+      ],
+      "fulltext": "feed",
+      "status": "trial",
+      "addedAt": "2026-12-14",
+      "lastPublished": "2026-12-14",
+      "failures": 0
+    },
+    {
+      "id": "youtube-com-feeds-videos-xml",
+      "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULF8zQiuT0m1TELequJ5sp5zw",
+      "title": "BBC News - Русская служба",
+      "siteUrl": "https://www.youtube.com/@BBCNewsRussian",
+      "lang": "ru",
+      "region": "",
+      "kind": "video",
+      "nature": "news",
+      "ownership": "public",
+      "tags": [
+        "politics-society",
+        "world-news"
+      ],
+      "fulltext": "feed",
+      "status": "trial",
+      "addedAt": "2026-12-14",
+      "lastPublished": "2026-12-14",
+      "failures": 0
+    },
+    {
+      "id": "youtube-com-feeds-videos-xml",
+      "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULFZvFwA9WEsYgFEXbmlGQohA",
+      "title": "Важные истории / iStories",
+      "siteUrl": "https://www.youtube.com/@istories_media",
+      "lang": "ru",
+      "region": "RU",
+      "kind": "video",
+      "nature": "media",
+      "tags": [
+        "politics-society"
+      ],
+      "fulltext": "feed",
+      "status": "trial",
+      "addedAt": "2026-12-14",
+      "lastPublished": "2026-12-10",
+      "failures": 0
+    },
+    {
+      "id": "youtube-com-feeds-videos-xml",
+      "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULFO1lJlI3gjuOMrKppvPlDww",
+      "title": "Новая газета Европа",
+      "siteUrl": "https://www.youtube.com/@novayagazeta_eu",
+      "lang": "ru",
+      "region": "RU",
+      "kind": "video",
+      "nature": "media",
+      "tags": [
+        "politics-society"
+      ],
+      "fulltext": "feed",
+      "status": "trial",
+      "addedAt": "2026-12-14",
+      "lastPublished": "2026-12-14",
+      "failures": 0
+    },
+    {
+      "id": "youtube-com-feeds-videos-xml",
+      "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULF5yuKBFjaEgLarSi2auKgag",
+      "title": "Азаттык Азия",
+      "siteUrl": "https://www.youtube.com/@azattyqasia",
+      "lang": "ru",
+      "region": "KZ",
+      "kind": "video",
+      "nature": "news",
+      "ownership": "public",
+      "tags": [
+        "politics-society"
+      ],
+      "fulltext": "feed",
+      "status": "trial",
+      "addedAt": "2026-12-14",
+      "lastPublished": "2026-12-14",
+      "failures": 0
+    },
+    {
+      "id": "youtube-com-feeds-videos-xml",
+      "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULFClEu-p53YtbzQ5FURmTp4w",
+      "title": "FactCheck KZ",
+      "siteUrl": "https://www.youtube.com/@factcheckkz",
+      "lang": "ru",
+      "region": "KZ",
+      "kind": "video",
+      "nature": "media",
+      "tags": [
+        "politics-society"
+      ],
+      "fulltext": "feed",
+      "status": "trial",
+      "addedAt": "2026-12-14",
+      "lastPublished": "2026-11-20",
+      "failures": 0
+    },
+    {
+      "id": "zona-media-rss",
+      "url": "https://zona.media/rss",
+      "title": "Медиазона / Mediazona",
+      "siteUrl": "https://zona.media/",
+      "lang": "ru",
+      "region": "RU",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "politics-society",
+        "law"
+      ],
+      "fulltext": "page",
+      "status": "trial",
+      "addedAt": "2026-12-14",
+      "lastPublished": "2026-12-14",
+      "failures": 0
+    },
+    {
+      "id": "bbci-co-uk-swahili-rss-xml",
+      "url": "https://feeds.bbci.co.uk/swahili/rss.xml",
+      "title": "BBC News Swahili",
+      "siteUrl": "https://www.bbc.com/swahili",
+      "lang": "sw",
+      "region": "",
+      "kind": "article",
+      "nature": "news",
+      "ownership": "public",
+      "tags": [
+        "politics-society",
+        "world-news"
+      ],
+      "fulltext": "page",
+      "status": "trial",
+      "addedAt": "2026-12-14",
+      "lastPublished": "2026-12-14",
+      "failures": 0
+    },
+    {
+      "id": "issamichuzi-blogspot-com-feeds-posts-default",
+      "url": "https://issamichuzi.blogspot.com/feeds/posts/default",
+      "title": "Issa Michuzi Blog",
+      "siteUrl": "https://issamichuzi.blogspot.com/",
+      "lang": "sw",
+      "region": "TZ",
+      "kind": "article",
+      "nature": "personal",
+      "tags": [
+        "politics-society",
+        "local"
+      ],
+      "fulltext": "page",
+      "status": "trial",
+      "addedAt": "2026-12-14",
+      "lastPublished": "2026-12-14",
+      "failures": 0
+    },
+    {
+      "id": "news-un-org-feed-subscribe-sw-news-all-rss-xml",
+      "url": "https://news.un.org/feed/subscribe/sw/news/all/rss.xml",
+      "title": "Habari za UN",
+      "siteUrl": "https://news.un.org/sw/",
+      "lang": "sw",
+      "region": "",
+      "kind": "article",
+      "nature": "official",
+      "tags": [
+        "world-news"
+      ],
+      "fulltext": "page",
+      "status": "trial",
+      "addedAt": "2026-12-14",
+      "lastPublished": "2026-12-14",
+      "failures": 0
+    },
+    {
+      "id": "rfi-fr-sw-rss",
+      "url": "https://www.rfi.fr/sw/rss",
+      "title": "RFI Kiswahili",
+      "siteUrl": "https://www.rfi.fr/sw/",
+      "lang": "sw",
+      "region": "",
+      "kind": "article",
+      "nature": "news",
+      "ownership": "public",
+      "tags": [
+        "politics-society",
+        "world-news"
+      ],
+      "fulltext": "page",
+      "status": "trial",
+      "addedAt": "2026-12-14",
+      "lastPublished": "2026-12-14",
+      "failures": 0
+    },
+    {
+      "id": "taifaleo-nation-co-ke-feed",
+      "url": "https://taifaleo.nation.co.ke/feed/",
+      "title": "Taifa Leo（Nation Media）",
+      "siteUrl": "https://taifaleo.nation.co.ke/",
+      "lang": "sw",
+      "region": "KE",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "politics-society"
+      ],
+      "fulltext": "page",
+      "status": "trial",
+      "addedAt": "2026-12-14",
+      "lastPublished": "2026-12-14",
+      "failures": 0
+    },
+    {
+      "id": "youtube-com-feeds-videos-xml",
+      "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULFoerKKIKIMlDYaVFSTlsWGw",
+      "title": "BBC News Swahili",
+      "siteUrl": "https://www.youtube.com/@BBCNewsSwahili",
+      "lang": "sw",
+      "region": "",
+      "kind": "video",
+      "nature": "news",
+      "ownership": "public",
+      "tags": [
+        "politics-society",
+        "world-news"
+      ],
+      "fulltext": "feed",
+      "status": "trial",
+      "addedAt": "2026-12-14",
+      "lastPublished": "2026-12-14",
+      "failures": 0
+    },
+    {
+      "id": "youtube-com-feeds-videos-xml",
+      "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULFXeAcVaSVNHA5ujOMBHuxGw",
+      "title": "Mwananchi Digital",
+      "siteUrl": "https://www.youtube.com/@MwananchiDigital",
+      "lang": "sw",
+      "region": "TZ",
+      "kind": "video",
+      "nature": "media",
+      "tags": [
+        "politics-society"
+      ],
+      "fulltext": "feed",
+      "status": "trial",
+      "addedAt": "2026-12-14",
+      "lastPublished": "2026-12-14",
+      "failures": 0
+    },
+    {
+      "id": "youtube-com-feeds-videos-xml",
+      "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULFlLuu9p9zMmE4TDg8s2E2cQ",
+      "title": "Citizen TV Kenya",
+      "siteUrl": "https://www.youtube.com/@citizentvkenya",
+      "lang": "sw",
+      "region": "KE",
+      "kind": "video",
+      "nature": "news",
+      "tags": [
+        "politics-society"
+      ],
+      "fulltext": "feed",
+      "status": "trial",
+      "addedAt": "2026-12-14",
+      "lastPublished": "2026-11-17",
+      "failures": 0
+    },
+    {
+      "id": "youtube-com-feeds-videos-xml",
+      "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULFNEsl3pLJyAo1W05YJCyekQ",
+      "title": "UN News Kiswahili",
+      "siteUrl": "https://www.youtube.com/@UNNewsKiswahili",
+      "lang": "sw",
+      "region": "",
+      "kind": "video",
+      "nature": "official",
+      "tags": [
+        "world-news"
+      ],
+      "fulltext": "feed",
+      "status": "trial",
+      "addedAt": "2026-12-14",
+      "lastPublished": "2026-12-11",
+      "failures": 0
+    },
+    {
+      "id": "bbci-co-uk-tamil-rss-xml",
+      "url": "https://feeds.bbci.co.uk/tamil/rss.xml",
+      "title": "பிபிசி தமிழ் / BBC Tamil",
+      "siteUrl": "https://www.bbc.com/tamil",
+      "lang": "ta",
+      "region": "",
+      "kind": "article",
+      "nature": "news",
+      "ownership": "public",
+      "tags": [
+        "politics-society",
+        "world-news"
+      ],
+      "fulltext": "page",
+      "status": "trial",
+      "addedAt": "2026-12-14",
+      "lastPublished": "2026-12-14",
+      "failures": 0
+    },
+    {
+      "id": "dinamani-com-stories-rss",
+      "url": "https://www.dinamani.com/stories.rss",
+      "title": "தினமணி / Dinamani",
+      "siteUrl": "https://www.dinamani.com/",
+      "lang": "ta",
+      "region": "IN",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "politics-society"
+      ],
+      "fulltext": "page",
+      "status": "trial",
+      "addedAt": "2026-12-14",
+      "lastPublished": "2026-12-15",
+      "failures": 0
+    },
+    {
+      "id": "hindutamil-in-stories-rss",
+      "url": "https://www.hindutamil.in/stories.rss",
+      "title": "இந்து தமிழ் திசை / Hindu Tamil Thisai",
+      "siteUrl": "https://www.hindutamil.in/",
+      "lang": "ta",
+      "region": "IN",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "politics-society"
+      ],
+      "fulltext": "page",
+      "status": "trial",
+      "addedAt": "2026-12-14",
+      "lastPublished": "2026-12-14",
+      "failures": 0
+    },
+    {
+      "id": "bbci-co-uk-telugu-rss-xml",
+      "url": "https://feeds.bbci.co.uk/telugu/rss.xml",
+      "title": "బీబీసీ తెలుగు / BBC Telugu",
+      "siteUrl": "https://www.bbc.com/telugu",
+      "lang": "te",
+      "region": "",
+      "kind": "article",
+      "nature": "news",
+      "ownership": "public",
+      "tags": [
+        "politics-society",
+        "world-news"
+      ],
+      "fulltext": "page",
+      "status": "trial",
+      "addedAt": "2026-12-14",
+      "lastPublished": "2026-12-14",
+      "failures": 0
+    },
+    {
+      "id": "bbci-co-uk-thai-rss-xml",
+      "url": "https://feeds.bbci.co.uk/thai/rss.xml",
+      "title": "BBC News ไทย",
+      "siteUrl": "https://www.bbc.com/thai",
+      "lang": "th",
+      "region": "",
+      "kind": "article",
+      "nature": "news",
+      "ownership": "public",
+      "tags": [
+        "politics-society",
+        "world-news"
+      ],
+      "fulltext": "page",
+      "status": "trial",
+      "addedAt": "2026-12-14",
+      "lastPublished": "2026-12-14",
+      "failures": 0
+    },
+    {
+      "id": "blognone-com-atom-xml",
+      "url": "https://www.blognone.com/atom.xml",
+      "title": "Blognone",
+      "siteUrl": "https://www.blognone.com/",
+      "lang": "th",
+      "region": "TH",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "technology"
+      ],
+      "fulltext": "page",
+      "status": "trial",
+      "addedAt": "2026-12-14",
+      "lastPublished": "2026-12-14",
+      "failures": 0
+    },
+    {
+      "id": "matichon-co-th-feed",
+      "url": "https://www.matichon.co.th/feed",
+      "title": "มติชน / Matichon",
+      "siteUrl": "https://www.matichon.co.th/",
+      "lang": "th",
+      "region": "TH",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "politics-society"
+      ],
+      "fulltext": "page",
+      "status": "trial",
+      "addedAt": "2026-12-14",
+      "lastPublished": "2026-12-14",
+      "failures": 0
+    },
+    {
+      "id": "prachachat-net-feed",
+      "url": "https://www.prachachat.net/feed",
+      "title": "ประชาชาติธุรกิจ / Prachachat",
+      "siteUrl": "https://www.prachachat.net/",
+      "lang": "th",
+      "region": "TH",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "business",
+        "economics"
+      ],
+      "fulltext": "page",
+      "status": "trial",
+      "addedAt": "2026-12-14",
+      "lastPublished": "2026-12-14",
+      "failures": 0
+    },
+    {
+      "id": "prachatai-com-rss-xml",
+      "url": "https://prachatai.com/rss.xml",
+      "title": "ประชาไท / Prachatai",
+      "siteUrl": "https://prachatai.com/",
+      "lang": "th",
+      "region": "TH",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "politics-society"
+      ],
+      "fulltext": "page",
+      "status": "trial",
+      "addedAt": "2026-12-14",
+      "lastPublished": "2026-12-13",
+      "failures": 0
+    },
+    {
+      "id": "tdri-or-th-feed",
+      "url": "https://tdri.or.th/feed/",
+      "title": "TDRI",
+      "siteUrl": "https://tdri.or.th/",
+      "lang": "th",
+      "region": "TH",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "economics"
+      ],
+      "fulltext": "page",
+      "status": "trial",
+      "addedAt": "2026-12-14",
+      "lastPublished": "2026-12-14",
+      "failures": 0
+    },
+    {
+      "id": "thaipublica-org-feed",
+      "url": "https://thaipublica.org/feed/",
+      "title": "ไทยพับลิก้า / Thai Publica",
+      "siteUrl": "https://thaipublica.org/",
+      "lang": "th",
+      "region": "TH",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "politics-society",
+        "economics"
+      ],
+      "fulltext": "page",
+      "status": "trial",
+      "addedAt": "2026-12-14",
+      "lastPublished": "2026-12-14",
+      "failures": 0
+    },
+    {
+      "id": "thairath-co-th-rss-news",
+      "url": "https://www.thairath.co.th/rss/news",
+      "title": "ไทยรัฐ / Thairath",
+      "siteUrl": "https://www.thairath.co.th/",
+      "lang": "th",
+      "region": "TH",
+      "kind": "article",
+      "nature": "news",
+      "tags": [
+        "politics-society"
+      ],
+      "fulltext": "page",
+      "status": "trial",
+      "addedAt": "2026-12-14",
+      "lastPublished": "2026-12-15",
+      "failures": 0
+    },
+    {
+      "id": "the101-world-feed",
+      "url": "https://www.the101.world/feed/",
+      "title": "The101.world",
+      "siteUrl": "https://www.the101.world/",
+      "lang": "th",
+      "region": "TH",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "politics-society",
+        "culture-humanities"
+      ],
+      "fulltext": "page",
+      "status": "trial",
+      "addedAt": "2026-12-14",
+      "lastPublished": "2026-12-14",
+      "failures": 0
+    },
+    {
+      "id": "themomentum-co-feed",
+      "url": "https://themomentum.co/feed/",
+      "title": "The Momentum",
+      "siteUrl": "https://themomentum.co/",
+      "lang": "th",
+      "region": "TH",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "politics-society",
+        "culture-humanities"
+      ],
+      "fulltext": "page",
+      "status": "trial",
+      "addedAt": "2026-12-14",
+      "lastPublished": "2026-12-14",
+      "failures": 0
+    },
+    {
+      "id": "thestandard-co-feed",
+      "url": "https://thestandard.co/feed/",
+      "title": "THE STANDARD",
+      "siteUrl": "https://thestandard.co/",
+      "lang": "th",
+      "region": "TH",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "politics-society"
+      ],
+      "fulltext": "page",
+      "status": "trial",
+      "addedAt": "2026-12-14",
+      "lastPublished": "2026-12-14",
+      "failures": 0
+    },
+    {
+      "id": "youtube-com-feeds-videos-xml",
+      "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULF5TOFhyb_LxL2VG_Zenhpzw",
+      "title": "Thai PBS",
+      "siteUrl": "https://www.youtube.com/@ThaiPBS",
+      "lang": "th",
+      "region": "TH",
+      "kind": "video",
+      "nature": "news",
+      "ownership": "public",
+      "tags": [
+        "politics-society"
+      ],
+      "fulltext": "feed",
+      "status": "trial",
+      "addedAt": "2026-12-14",
+      "lastPublished": "2026-12-14",
+      "failures": 0
+    },
+    {
+      "id": "youtube-com-feeds-videos-xml",
+      "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULFuO3Kt58tnucNMQVDaKDjWw",
+      "title": "BBC News ไทย",
+      "siteUrl": "https://www.youtube.com/@BBCThai",
+      "lang": "th",
+      "region": "",
+      "kind": "video",
+      "nature": "news",
+      "ownership": "public",
+      "tags": [
+        "politics-society",
+        "world-news"
+      ],
+      "fulltext": "feed",
+      "status": "trial",
+      "addedAt": "2026-12-14",
+      "lastPublished": "2026-12-14",
+      "failures": 0
+    },
+    {
+      "id": "youtube-com-feeds-videos-xml",
+      "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULFCKjgCudsO_Q52HJrmeb1wQ",
+      "title": "Prachatai",
+      "siteUrl": "https://www.youtube.com/@prachatai",
+      "lang": "th",
+      "region": "TH",
+      "kind": "video",
+      "nature": "media",
+      "tags": [
+        "politics-society"
+      ],
+      "fulltext": "feed",
+      "status": "trial",
+      "addedAt": "2026-12-14",
+      "lastPublished": "2026-12-14",
+      "failures": 0
+    },
+    {
+      "id": "bbci-co-uk-turkce-rss-xml",
+      "url": "https://feeds.bbci.co.uk/turkce/rss.xml",
+      "title": "BBC News Türkçe",
+      "siteUrl": "https://www.bbc.com/turkce",
+      "lang": "tr",
+      "region": "",
+      "kind": "article",
+      "nature": "news",
+      "ownership": "public",
+      "tags": [
+        "politics-society",
+        "world-news"
+      ],
+      "fulltext": "page",
+      "status": "trial",
+      "addedAt": "2026-12-14",
+      "lastPublished": "2026-12-14",
+      "failures": 0
+    },
+    {
+      "id": "betam-bahcesehir-edu-tr-feed",
+      "url": "https://betam.bahcesehir.edu.tr/feed/",
+      "title": "Betam（Bahçeşehir Üniversitesi）",
+      "siteUrl": "https://betam.bahcesehir.edu.tr/",
+      "lang": "tr",
+      "region": "TR",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "economics"
+      ],
+      "fulltext": "page",
+      "status": "trial",
+      "addedAt": "2026-12-14",
+      "lastPublished": "2026-12-10",
+      "failures": 0
+    },
+    {
+      "id": "bianet-org-biamag-rss",
+      "url": "https://bianet.org/biamag.rss",
+      "title": "Bianet",
+      "siteUrl": "https://bianet.org/",
+      "lang": "tr",
+      "region": "TR",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "politics-society"
+      ],
+      "fulltext": "page",
+      "status": "trial",
+      "addedAt": "2026-12-14",
+      "lastPublished": "2026-12-12",
+      "failures": 0
+    },
+    {
+      "id": "bloomberght-com-rss",
+      "url": "https://www.bloomberght.com/rss",
+      "title": "Bloomberg HT",
+      "siteUrl": "https://www.bloomberght.com/",
+      "lang": "tr",
+      "region": "TR",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "finance",
+        "business"
+      ],
+      "fulltext": "page",
+      "status": "trial",
+      "addedAt": "2026-12-14",
+      "lastPublished": "2026-12-14",
+      "failures": 0
+    },
+    {
+      "id": "cumhuriyet-com-tr-rss-son-dakika-xml",
+      "url": "https://www.cumhuriyet.com.tr/rss/son_dakika.xml",
+      "title": "Cumhuriyet",
+      "siteUrl": "https://www.cumhuriyet.com.tr/",
+      "lang": "tr",
+      "region": "TR",
+      "kind": "article",
+      "nature": "news",
+      "tags": [
+        "politics-society"
+      ],
+      "fulltext": "page",
+      "status": "trial",
+      "addedAt": "2026-12-14",
+      "lastPublished": "2026-12-14",
+      "failures": 0
+    },
+    {
+      "id": "diken-com-tr-feed",
+      "url": "https://www.diken.com.tr/feed/",
+      "title": "Diken",
+      "siteUrl": "https://www.diken.com.tr/",
+      "lang": "tr",
+      "region": "TR",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "politics-society"
+      ],
+      "fulltext": "page",
+      "status": "trial",
+      "addedAt": "2026-12-14",
+      "lastPublished": "2026-12-14",
+      "failures": 0
+    },
+    {
+      "id": "dunya-com-rss",
+      "url": "https://www.dunya.com/rss",
+      "title": "Dünya",
+      "siteUrl": "https://www.dunya.com/",
+      "lang": "tr",
+      "region": "TR",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "business",
+        "economics"
+      ],
+      "fulltext": "page",
+      "status": "trial",
+      "addedAt": "2026-12-14",
+      "lastPublished": "2026-12-14",
+      "failures": 0
+    },
+    {
+      "id": "ekonomim-com-rss",
+      "url": "https://www.ekonomim.com/rss",
+      "title": "Ekonomim",
+      "siteUrl": "https://www.ekonomim.com/",
+      "lang": "tr",
+      "region": "TR",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "business",
+        "economics",
+        "finance"
+      ],
+      "fulltext": "page",
+      "status": "trial",
+      "addedAt": "2026-12-14",
+      "lastPublished": "2026-12-14",
+      "failures": 0
+    },
+    {
+      "id": "evrimagaci-org-rss-xml",
+      "url": "https://evrimagaci.org/rss.xml",
+      "title": "Evrim Ağacı",
+      "siteUrl": "https://evrimagaci.org/",
+      "lang": "tr",
+      "region": "",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "science",
+        "biology"
+      ],
+      "fulltext": "page",
+      "status": "trial",
+      "addedAt": "2026-12-14",
+      "lastPublished": "2026-12-14",
+      "failures": 0
+    },
+    {
+      "id": "kisadalga-net-rss",
+      "url": "https://kisadalga.net/rss",
+      "title": "Kısa Dalga",
+      "siteUrl": "https://kisadalga.net/",
+      "lang": "tr",
+      "region": "TR",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "politics-society"
+      ],
+      "fulltext": "page",
+      "status": "trial",
+      "addedAt": "2026-12-14",
+      "lastPublished": "2026-12-14",
+      "failures": 0
+    },
+    {
+      "id": "mahfiegilmez-com-feeds-posts-default",
+      "url": "https://www.mahfiegilmez.com/feeds/posts/default",
+      "title": "Mahfi Eğilmez（Kendime Yazılar）",
+      "siteUrl": "https://www.mahfiegilmez.com/",
+      "lang": "tr",
+      "region": "TR",
+      "kind": "article",
+      "nature": "personal",
+      "tags": [
+        "economics",
+        "finance"
+      ],
+      "fulltext": "page",
+      "status": "trial",
+      "addedAt": "2026-12-14",
+      "lastPublished": "2026-12-13",
+      "failures": 0
+    },
+    {
+      "id": "medyascope-tv-feed",
+      "url": "https://medyascope.tv/feed/",
+      "title": "Medyascope",
+      "siteUrl": "https://medyascope.tv/",
+      "lang": "tr",
+      "region": "TR",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "politics-society"
+      ],
+      "fulltext": "page",
+      "status": "trial",
+      "addedAt": "2026-12-14",
+      "lastPublished": "2026-12-14",
+      "failures": 0
+    },
+    {
+      "id": "mfa-gov-tr-tr-rss-mfa",
+      "url": "https://www.mfa.gov.tr/tr.rss.mfa?3fc6582e-a37b-40d1-847a-6914dc12fb60",
+      "title": "Dışişleri Bakanlığı（Güncel Bakanlık Açıklamaları）",
+      "siteUrl": "https://www.mfa.gov.tr/",
+      "lang": "tr",
+      "region": "TR",
+      "kind": "article",
+      "nature": "official",
+      "tags": [
+        "world-news"
+      ],
+      "fulltext": "page",
+      "status": "trial",
+      "addedAt": "2026-12-14",
+      "lastPublished": "2026-12-13",
+      "failures": 0
+    },
+    {
+      "id": "rss-dw-com-rdf-rss-tur-all",
+      "url": "https://rss.dw.com/rdf/rss-tur-all",
+      "title": "DW Türkçe",
+      "siteUrl": "https://www.dw.com/tr/",
+      "lang": "tr",
+      "region": "",
+      "kind": "article",
+      "nature": "news",
+      "ownership": "public",
+      "tags": [
+        "politics-society",
+        "world-news"
+      ],
+      "fulltext": "page",
+      "status": "trial",
+      "addedAt": "2026-12-14",
+      "lastPublished": "2026-12-14",
+      "failures": 0
+    },
+    {
+      "id": "serbestiyet-com-feed",
+      "url": "https://serbestiyet.com/feed/",
+      "title": "Serbestiyet",
+      "siteUrl": "https://serbestiyet.com/",
+      "lang": "tr",
+      "region": "TR",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "politics-society"
+      ],
+      "fulltext": "page",
+      "status": "trial",
+      "addedAt": "2026-12-14",
+      "lastPublished": "2026-12-14",
+      "failures": 0
+    },
+    {
+      "id": "shiftdelete-net-feed",
+      "url": "https://shiftdelete.net/feed",
+      "title": "ShiftDelete.Net",
+      "siteUrl": "https://shiftdelete.net/",
+      "lang": "tr",
+      "region": "TR",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "technology",
+        "gadgets"
+      ],
+      "fulltext": "page",
+      "status": "trial",
+      "addedAt": "2026-12-14",
+      "lastPublished": "2026-12-14",
+      "failures": 0
+    },
+    {
+      "id": "tcmb-gov-tr-wps-wcm-connect-tr-tcmb-tr-bottom-menu-diger-rss",
+      "url": "https://www.tcmb.gov.tr/wps/wcm/connect/TR/TCMB+TR/Bottom+Menu/Diger/RSS/Basin+Duyurulari",
+      "title": "TCMB（Basın Duyuruları）",
+      "siteUrl": "https://www.tcmb.gov.tr/",
+      "lang": "tr",
+      "region": "TR",
+      "kind": "article",
+      "nature": "official",
+      "tags": [
+        "finance",
+        "economics"
+      ],
+      "fulltext": "page",
+      "status": "trial",
+      "addedAt": "2026-12-14",
+      "lastPublished": null,
+      "failures": 0
+    },
+    {
+      "id": "teyit-org-feed",
+      "url": "https://teyit.org/feed",
+      "title": "Teyit",
+      "siteUrl": "https://teyit.org/",
+      "lang": "tr",
+      "region": "TR",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "politics-society"
+      ],
+      "fulltext": "page",
+      "status": "trial",
+      "addedAt": "2026-12-14",
+      "lastPublished": "2026-12-14",
+      "failures": 0
+    },
+    {
+      "id": "webrazzi-com-feed",
+      "url": "https://webrazzi.com/feed/",
+      "title": "Webrazzi",
+      "siteUrl": "https://webrazzi.com/",
+      "lang": "tr",
+      "region": "TR",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "startups",
+        "technology"
+      ],
+      "fulltext": "page",
+      "status": "trial",
+      "addedAt": "2026-12-14",
+      "lastPublished": "2026-12-14",
+      "failures": 0
+    },
+    {
+      "id": "youtube-com-feeds-videos-xml",
+      "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULFeMQiXmFNTtN3OHlNJxnnUw",
+      "title": "BBC News Türkçe",
+      "siteUrl": "https://www.youtube.com/@bbcnewsturkce",
+      "lang": "tr",
+      "region": "",
+      "kind": "video",
+      "nature": "news",
+      "ownership": "public",
+      "tags": [
+        "politics-society",
+        "world-news"
+      ],
+      "fulltext": "feed",
+      "status": "trial",
+      "addedAt": "2026-12-14",
+      "lastPublished": "2026-12-14",
+      "failures": 0
+    },
+    {
+      "id": "youtube-com-feeds-videos-xml",
+      "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULFpi_jv70749NkAmkdugyiPQ",
+      "title": "DW Türkçe",
+      "siteUrl": "https://www.youtube.com/@dwturkce",
+      "lang": "tr",
+      "region": "",
+      "kind": "video",
+      "nature": "news",
+      "ownership": "public",
+      "tags": [
+        "politics-society",
+        "world-news"
+      ],
+      "fulltext": "feed",
+      "status": "trial",
+      "addedAt": "2026-12-14",
+      "lastPublished": "2026-12-14",
+      "failures": 0
+    },
+    {
+      "id": "youtube-com-feeds-videos-xml",
+      "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULFv6jcPwFujuTIwFQ11jt1Yw",
+      "title": "Barış Özcan",
+      "siteUrl": "https://www.youtube.com/@barisozcan",
+      "lang": "tr",
+      "region": "",
+      "kind": "video",
+      "nature": "personal",
+      "tags": [
+        "technology",
+        "culture-humanities"
+      ],
+      "fulltext": "feed",
+      "status": "trial",
+      "addedAt": "2026-12-14",
+      "lastPublished": "2026-12-12",
+      "failures": 0
+    },
+    {
+      "id": "youtube-com-feeds-videos-xml",
+      "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULFatnasFAiXUvWwH8NlSdd3A",
+      "title": "Evrim Ağacı",
+      "siteUrl": "https://www.youtube.com/@EvrimAgaci",
+      "lang": "tr",
+      "region": "",
+      "kind": "video",
+      "nature": "media",
+      "tags": [
+        "science",
+        "biology"
+      ],
+      "fulltext": "feed",
+      "status": "trial",
+      "addedAt": "2026-12-14",
+      "lastPublished": "2026-12-13",
+      "failures": 0
+    },
+    {
+      "id": "youtube-com-feeds-videos-xml",
+      "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULFqg4rctN5qRg5H-74d1RkfA",
+      "title": "Teyit",
+      "siteUrl": "https://www.youtube.com/@teyitorg",
+      "lang": "tr",
+      "region": "TR",
+      "kind": "video",
+      "nature": "media",
+      "tags": [
+        "politics-society"
+      ],
+      "fulltext": "feed",
+      "status": "trial",
+      "addedAt": "2026-12-14",
+      "lastPublished": "2026-12-14",
+      "failures": 0
+    },
+    {
+      "id": "bbci-co-uk-urdu-rss-xml",
+      "url": "https://feeds.bbci.co.uk/urdu/rss.xml",
+      "title": "بی بی سی اردو / BBC Urdu",
+      "siteUrl": "https://www.bbc.com/urdu",
+      "lang": "ur",
+      "region": "",
+      "kind": "article",
+      "nature": "news",
+      "ownership": "public",
+      "tags": [
+        "politics-society",
+        "world-news"
+      ],
+      "fulltext": "page",
+      "status": "trial",
+      "addedAt": "2026-12-14",
+      "lastPublished": "2026-12-14",
+      "failures": 0
+    },
+    {
+      "id": "express-pk-feed",
+      "url": "https://www.express.pk/feed/",
+      "title": "ایکسپریس / Express News",
+      "siteUrl": "https://www.express.pk/",
+      "lang": "ur",
+      "region": "PK",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "politics-society"
+      ],
+      "fulltext": "page",
+      "status": "trial",
+      "addedAt": "2026-12-14",
+      "lastPublished": "2026-12-14",
+      "failures": 0
+    },
+    {
+      "id": "independenturdu-com-rss-xml",
+      "url": "https://www.independenturdu.com/rss.xml",
+      "title": "انڈپینڈنٹ اردو / Independent Urdu",
+      "siteUrl": "https://www.independenturdu.com/",
+      "lang": "ur",
+      "region": "PK",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "politics-society"
+      ],
+      "fulltext": "page",
+      "status": "trial",
+      "addedAt": "2026-12-14",
+      "lastPublished": "2026-12-14",
+      "failures": 0
+    },
+    {
+      "id": "jang-com-pk-rss-1-1",
+      "url": "https://jang.com.pk/rss/1/1",
+      "title": "جنگ / Daily Jang",
+      "siteUrl": "https://jang.com.pk/",
+      "lang": "ur",
+      "region": "PK",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "politics-society"
+      ],
+      "fulltext": "page",
+      "status": "trial",
+      "addedAt": "2026-12-14",
+      "lastPublished": "2026-12-14",
+      "failures": 0
+    },
+    {
+      "id": "mukaalma-com-feed",
+      "url": "https://www.mukaalma.com/feed/",
+      "title": "مکالمہ / Mukaalma",
+      "siteUrl": "https://www.mukaalma.com/",
+      "lang": "ur",
+      "region": "PK",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "politics-society",
+        "culture-humanities"
+      ],
+      "fulltext": "page",
+      "status": "trial",
+      "addedAt": "2026-12-14",
+      "lastPublished": "2026-12-14",
+      "failures": 0
+    },
+    {
+      "id": "qaumiawaz-com-feed",
+      "url": "https://www.qaumiawaz.com/feed",
+      "title": "قومی آواز / Qaumi Awaz",
+      "siteUrl": "https://www.qaumiawaz.com/",
+      "lang": "ur",
+      "region": "IN",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "politics-society"
+      ],
+      "fulltext": "page",
+      "status": "trial",
+      "addedAt": "2026-12-14",
+      "lastPublished": "2026-12-14",
+      "failures": 0
+    },
+    {
+      "id": "rss-dw-com-rdf-rss-urd-all",
+      "url": "https://rss.dw.com/rdf/rss-urd-all",
+      "title": "ڈی ڈبلیو اردو / DW Urdu",
+      "siteUrl": "https://www.dw.com/ur/",
+      "lang": "ur",
+      "region": "",
+      "kind": "article",
+      "nature": "news",
+      "ownership": "public",
+      "tags": [
+        "politics-society",
+        "world-news"
+      ],
+      "fulltext": "page",
+      "status": "trial",
+      "addedAt": "2026-12-14",
+      "lastPublished": "2026-12-14",
+      "failures": 0
+    },
+    {
+      "id": "sochfactcheck-com-feed",
+      "url": "https://www.sochfactcheck.com/feed/",
+      "title": "Soch Fact Check",
+      "siteUrl": "https://www.sochfactcheck.com/",
+      "lang": "ur",
+      "region": "PK",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "politics-society"
+      ],
+      "fulltext": "page",
+      "status": "trial",
+      "addedAt": "2026-12-14",
+      "lastPublished": "2026-12-13",
+      "failures": 0
+    },
+    {
+      "id": "tajziat-com-feed",
+      "url": "https://tajziat.com/feed/",
+      "title": "تجزیات / Tajziat",
+      "siteUrl": "https://tajziat.com/",
+      "lang": "ur",
+      "region": "PK",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "politics-society",
+        "world-news"
+      ],
+      "fulltext": "page",
+      "status": "trial",
+      "addedAt": "2026-12-14",
+      "lastPublished": "2026-12-13",
+      "failures": 0
+    },
+    {
+      "id": "urdu-siasat-com-feed",
+      "url": "https://urdu.siasat.com/feed/",
+      "title": "روزنامہ سیاست / Siasat Urdu",
+      "siteUrl": "https://urdu.siasat.com/",
+      "lang": "ur",
+      "region": "IN",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "politics-society"
+      ],
+      "fulltext": "page",
+      "status": "trial",
+      "addedAt": "2026-12-14",
+      "lastPublished": "2026-12-14",
+      "failures": 0
+    },
+    {
+      "id": "wenews-pk-feed",
+      "url": "https://wenews.pk/feed/",
+      "title": "وی نیوز / WE News",
+      "siteUrl": "https://wenews.pk/",
+      "lang": "ur",
+      "region": "PK",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "politics-society"
+      ],
+      "fulltext": "page",
+      "status": "trial",
+      "addedAt": "2026-12-14",
+      "lastPublished": "2026-12-14",
+      "failures": 0
+    },
+    {
+      "id": "youtube-com-feeds-videos-xml",
+      "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULFvm8V4Dwtz0fbPGbpk7RYAg",
+      "title": "BBC News Urdu",
+      "siteUrl": "https://www.youtube.com/@BBCUrdu",
+      "lang": "ur",
+      "region": "",
+      "kind": "video",
+      "nature": "news",
+      "ownership": "public",
+      "tags": [
+        "politics-society",
+        "world-news"
+      ],
+      "fulltext": "feed",
+      "status": "trial",
+      "addedAt": "2026-12-14",
+      "lastPublished": "2026-12-14",
+      "failures": 0
+    },
+    {
+      "id": "youtube-com-feeds-videos-xml",
+      "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULFV1K26GOlQOB_3sRS8vDzhw",
+      "title": "DW Urdu",
+      "siteUrl": "https://www.youtube.com/@dwurdu",
+      "lang": "ur",
+      "region": "",
+      "kind": "video",
+      "nature": "news",
+      "ownership": "public",
+      "tags": [
+        "politics-society",
+        "world-news"
+      ],
+      "fulltext": "feed",
+      "status": "trial",
+      "addedAt": "2026-12-14",
+      "lastPublished": "2026-12-14",
+      "failures": 0
+    },
+    {
+      "id": "youtube-com-feeds-videos-xml",
+      "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULF_vt34wimdCzdkrzVejwX9g",
+      "title": "Geo News",
+      "siteUrl": "https://www.youtube.com/@geonews",
+      "lang": "ur",
+      "region": "PK",
+      "kind": "video",
+      "nature": "news",
+      "tags": [
+        "politics-society"
+      ],
+      "fulltext": "feed",
+      "status": "trial",
+      "addedAt": "2026-12-14",
+      "lastPublished": "2026-12-14",
+      "failures": 0
+    },
+    {
+      "id": "youtube-com-feeds-videos-xml",
+      "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULFaxR-D8FjZ-2otbU0_Y2grg",
+      "title": "Dawn News",
+      "siteUrl": "https://www.youtube.com/@DawnNewsPakistan",
+      "lang": "ur",
+      "region": "PK",
+      "kind": "video",
+      "nature": "news",
+      "tags": [
+        "politics-society"
+      ],
+      "fulltext": "feed",
+      "status": "trial",
+      "addedAt": "2026-12-14",
+      "lastPublished": "2026-12-14",
+      "failures": 0
+    },
+    {
+      "id": "youtube-com-feeds-videos-xml",
+      "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULFnTKp4l8hwN0t0y4KWLI17A",
+      "title": "قومی آواز / Qaumi Awaz",
+      "siteUrl": "https://www.youtube.com/@QaumiAwaz",
+      "lang": "ur",
+      "region": "IN",
+      "kind": "video",
+      "nature": "media",
+      "tags": [
+        "politics-society"
+      ],
+      "fulltext": "feed",
+      "status": "trial",
+      "addedAt": "2026-12-14",
+      "lastPublished": "2026-12-14",
+      "failures": 0
+    },
+    {
+      "id": "baochinhphu-vn-home-rss",
+      "url": "https://baochinhphu.vn/home.rss",
+      "title": "Báo Điện tử Chính phủ",
+      "siteUrl": "https://baochinhphu.vn/",
+      "lang": "vi",
+      "region": "VN",
+      "kind": "article",
+      "nature": "official",
+      "tags": [
+        "domestic-politics"
+      ],
+      "fulltext": "page",
+      "status": "trial",
+      "addedAt": "2026-12-14",
+      "lastPublished": null,
+      "failures": 0
+    },
+    {
+      "id": "bbci-co-uk-vietnamese-rss-xml",
+      "url": "https://feeds.bbci.co.uk/vietnamese/rss.xml",
+      "title": "BBC News Tiếng Việt",
+      "siteUrl": "https://www.bbc.com/vietnamese",
+      "lang": "vi",
+      "region": "",
+      "kind": "article",
+      "nature": "news",
+      "ownership": "public",
+      "tags": [
+        "politics-society",
+        "world-news"
+      ],
+      "fulltext": "page",
+      "status": "trial",
+      "addedAt": "2026-12-14",
+      "lastPublished": "2026-12-14",
+      "failures": 0
+    },
+    {
+      "id": "genk-vn-rss-home-rss",
+      "url": "https://genk.vn/rss/home.rss",
+      "title": "GenK",
+      "siteUrl": "https://genk.vn/",
+      "lang": "vi",
+      "region": "VN",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "technology"
+      ],
+      "fulltext": "page",
+      "status": "trial",
+      "addedAt": "2026-12-14",
+      "lastPublished": "2026-12-15",
+      "failures": 0
+    },
+    {
+      "id": "luatkhoa-com-feed",
+      "url": "https://www.luatkhoa.com/feed/",
+      "title": "Luật Khoa tạp chí",
+      "siteUrl": "https://www.luatkhoa.com/",
+      "lang": "vi",
+      "region": "VN",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "law",
+        "politics-society"
+      ],
+      "fulltext": "page",
+      "status": "trial",
+      "addedAt": "2026-12-14",
+      "lastPublished": "2026-12-14",
+      "failures": 0
+    },
+    {
+      "id": "nguoi-viet-com-feed",
+      "url": "https://www.nguoi-viet.com/feed/",
+      "title": "Người Việt",
+      "siteUrl": "https://www.nguoi-viet.com/",
+      "lang": "vi",
+      "region": "US",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "politics-society"
+      ],
+      "fulltext": "page",
+      "status": "trial",
+      "addedAt": "2026-12-14",
+      "lastPublished": "2026-12-14",
+      "failures": 0
+    },
+    {
+      "id": "nso-gov-vn-feed",
+      "url": "https://www.nso.gov.vn/feed/",
+      "title": "Cục Thống kê / NSO",
+      "siteUrl": "https://www.nso.gov.vn/",
+      "lang": "vi",
+      "region": "VN",
+      "kind": "article",
+      "nature": "official",
+      "tags": [
+        "economics"
+      ],
+      "fulltext": "page",
+      "status": "trial",
+      "addedAt": "2026-12-14",
+      "lastPublished": "2026-12-10",
+      "failures": 0
+    },
+    {
+      "id": "rfa-org-vietnamese-rss",
+      "url": "https://www.rfa.org/vietnamese/RSS",
+      "title": "RFA Tiếng Việt",
+      "siteUrl": "https://www.rfa.org/vietnamese/",
+      "lang": "vi",
+      "region": "VN",
+      "kind": "article",
+      "nature": "news",
+      "ownership": "public",
+      "tags": [
+        "politics-society"
+      ],
+      "fulltext": "page",
+      "status": "trial",
+      "addedAt": "2026-12-14",
+      "lastPublished": "2026-12-14",
+      "failures": 0
+    },
+    {
+      "id": "rfi-fr-vi-rss",
+      "url": "https://www.rfi.fr/vi/rss",
+      "title": "RFI Tiếng Việt",
+      "siteUrl": "https://www.rfi.fr/vi/",
+      "lang": "vi",
+      "region": "",
+      "kind": "article",
+      "nature": "news",
+      "ownership": "public",
+      "tags": [
+        "politics-society",
+        "world-news"
+      ],
+      "fulltext": "page",
+      "status": "trial",
+      "addedAt": "2026-12-14",
+      "lastPublished": "2026-12-14",
+      "failures": 0
+    },
+    {
+      "id": "thoibao-de-feed",
+      "url": "https://thoibao.de/feed/",
+      "title": "Thời Báo（Đức）",
+      "siteUrl": "https://thoibao.de/",
+      "lang": "vi",
+      "region": "DE",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "politics-society"
+      ],
+      "fulltext": "page",
+      "status": "trial",
+      "addedAt": "2026-12-14",
+      "lastPublished": "2026-12-14",
+      "failures": 0
+    },
+    {
+      "id": "tinhte-vn-rss",
+      "url": "https://tinhte.vn/rss",
+      "title": "Tinh tế",
+      "siteUrl": "https://tinhte.vn/",
+      "lang": "vi",
+      "region": "VN",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "technology",
+        "gadgets"
+      ],
+      "fulltext": "page",
+      "status": "trial",
+      "addedAt": "2026-12-14",
+      "lastPublished": "2026-12-14",
+      "failures": 0
+    },
+    {
+      "id": "youtube-com-feeds-videos-xml",
+      "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULFpoNfKwZbecrcFpzm0ET4uw",
+      "title": "BBC News Tiếng Việt",
+      "siteUrl": "https://www.youtube.com/@BBCTiengViet",
+      "lang": "vi",
+      "region": "",
+      "kind": "video",
+      "nature": "news",
+      "ownership": "public",
+      "tags": [
+        "politics-society",
+        "world-news"
+      ],
+      "fulltext": "feed",
+      "status": "trial",
+      "addedAt": "2026-12-14",
+      "lastPublished": "2026-12-14",
       "failures": 0
     },
     {

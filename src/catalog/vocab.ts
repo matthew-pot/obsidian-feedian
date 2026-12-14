@@ -1,10 +1,14 @@
 // タグの統制語彙（SKOS の考え方：代表の表記 prefLabel・別の表記 altLabel・上位 broader・関連 related）。
-// 最上位は18分野で、13言語の表記を持つ。下位の話題は当面、英語と日本語の表記と別名だけを持ち、
+// 最上位は18分野で、25言語の表記を持つ（0.21.0 で足した12言語は MORE_FIELD_LABELS）。下位の話題は当面、英語と日本語の表記と別名だけを持ち、
 // 他の言語では英語の表記を使う。
 
 import { SUB_LABELS } from "./sub-labels";
 
-export const CONTENT_LANGS = ["en", "ja", "ko", "zh-Hans", "zh-Hant", "es", "pt-BR", "ar", "hi", "id", "fr", "de", "it"] as const;
+export const CONTENT_LANGS = [
+  "en", "ja", "ko", "zh-Hans", "zh-Hant", "es", "pt-BR", "ar", "hi", "id", "fr", "de", "it",
+  // 0.21.0 で追加：表示（UI）は英語のまま。カタログ・分野の名前・翻訳先・言語の判定で使う
+  "ru", "tr", "fa", "ur", "bn", "vi", "th", "fil", "sw", "mr", "te", "ta",
+] as const;
 export type ContentLang = (typeof CONTENT_LANGS)[number];
 
 export interface Concept {
@@ -36,7 +40,7 @@ type L13 = [string, string, string, string, string, string, string, string, stri
 // 順序: en ja ko zh-Hans zh-Hant es pt-BR ar hi id fr de it
 function l13(v: L13): Concept["labels"] {
   const out: Partial<Record<ContentLang, string>> = {};
-  CONTENT_LANGS.forEach((lang, i) => (out[lang] = v[i]));
+  CONTENT_LANGS.slice(0, 13).forEach((lang, i) => (out[lang] = v[i]));
   return out as Concept["labels"];
 }
 
@@ -60,6 +64,30 @@ const FIELDS: Concept[] = [
   { id: "education", labels: l13(["Education & learning", "教育・学習", "교육·학습", "教育与学习", "教育與學習", "Educación y aprendizaje", "Educação e aprendizagem", "التعليم والتعلم", "शिक्षा और अधिगम", "Pendidikan & belajar", "Éducation et apprentissage", "Bildung & Lernen", "Istruzione e apprendimento"]), alt: ["教育", "学習", "勉強", "education", "learning"] },
   { id: "hobbies-making", labels: l13(["Hobbies & making", "趣味・ものづくり", "취미·만들기", "爱好与创作", "嗜好與創作", "Aficiones y creación", "Hobbies e criação", "الهوايات والصناعة اليدوية", "शौक और निर्माण", "Hobi & kerajinan", "Loisirs et création", "Hobbys & Selbermachen", "Hobby e fai da te"]), alt: ["趣味", "ものづくり", "hobby", "DIY", "maker"] },
 ];
+
+// 0.21.0 で足した12言語の分野の名前。順序: ru tr fa ur bn vi th fil sw mr te ta
+const MORE_LANGS = ["ru", "tr", "fa", "ur", "bn", "vi", "th", "fil", "sw", "mr", "te", "ta"] as const;
+const MORE_FIELD_LABELS: Record<string, string[]> = {
+  technology: ["Технологии", "Teknoloji", "فناوری", "ٹیکنالوجی", "প্রযুক্তি", "Công nghệ", "เทคโนโลยี", "Teknolohiya", "Teknolojia", "तंत्रज्ञान", "సాంకేతికత", "தொழில்நுட்பம்"],
+  "software-dev": ["Разработка ПО", "Yazılım geliştirme", "توسعه نرم‌افزار", "سافٹ ویئر ڈیولپمنٹ", "সফটওয়্যার ডেভেলপমেন্ট", "Phát triển phần mềm", "การพัฒนาซอฟต์แวร์", "Pagbuo ng software", "Uundaji wa programu", "सॉफ्टवेअर विकास", "సాఫ్ట్‌వేర్ అభివృద్ధి", "மென்பொருள் உருவாக்கம்"],
+  "ai-data": ["ИИ и данные", "Yapay zekâ ve veri", "هوش مصنوعی و داده", "مصنوعی ذہانت اور ڈیٹا", "এআই ও ডেটা", "AI và dữ liệu", "AI และข้อมูล", "AI at datos", "AI na data", "एआय आणि डेटा", "ఏఐ మరియు డేటా", "செயற்கை நுண்ணறிவு & தரவு"],
+  science: ["Наука", "Bilim", "علم", "سائنس", "বিজ্ঞান", "Khoa học", "วิทยาศาสตร์", "Agham", "Sayansi", "विज्ञान", "విజ్ఞానం", "அறிவியல்"],
+  health: ["Здоровье и медицина", "Sağlık ve tıp", "سلامت و پزشکی", "صحت اور طب", "স্বাস্থ্য ও চিকিৎসা", "Sức khỏe và y tế", "สุขภาพและการแพทย์", "Kalusugan at medisina", "Afya na tiba", "आरोग्य आणि वैद्यक", "ఆరోగ్యం మరియు వైద్యం", "உடல்நலம் & மருத்துவம்"],
+  environment: ["Экология и энергетика", "Çevre ve enerji", "محیط زیست و انرژی", "ماحولیات اور توانائی", "পরিবেশ ও জ্বালানি", "Môi trường và năng lượng", "สิ่งแวดล้อมและพลังงาน", "Kapaligiran at enerhiya", "Mazingira na nishati", "पर्यावरण आणि ऊर्जा", "పర్యావరణం మరియు శక్తి", "சுற்றுச்சூழல் & ஆற்றல்"],
+  business: ["Бизнес и экономика", "İş dünyası ve ekonomi", "کسب‌وکار و اقتصاد", "کاروبار اور معیشت", "ব্যবসা ও অর্থনীতি", "Kinh doanh và kinh tế", "ธุรกิจและเศรษฐกิจ", "Negosyo at ekonomiya", "Biashara na uchumi", "व्यवसाय आणि अर्थव्यवस्था", "వ్యాపారం మరియు ఆర్థిక వ్యవస్థ", "வணிகம் & பொருளாதாரம்"],
+  finance: ["Финансы и инвестиции", "Finans ve yatırım", "مالی و سرمایه‌گذاری", "مالیات اور سرمایہ کاری", "অর্থ ও বিনিয়োগ", "Tài chính và đầu tư", "การเงินและการลงทุน", "Pananalapi at pamumuhunan", "Fedha na uwekezaji", "वित्त आणि गुंतवणूक", "ఆర్థికం మరియు పెట్టుబడి", "நிதி & முதலீடு"],
+  "politics-society": ["Политика и общество", "Siyaset ve toplum", "سیاست و جامعه", "سیاست اور معاشرہ", "রাজনীতি ও সমাজ", "Chính trị và xã hội", "การเมืองและสังคม", "Pulitika at lipunan", "Siasa na jamii", "राजकारण आणि समाज", "రాజకీయాలు మరియు సమాజం", "அரசியல் & சமூகம்"],
+  "culture-humanities": ["Культура и гуманитарные науки", "Kültür ve beşeri bilimler", "فرهنگ و علوم انسانی", "ثقافت اور انسانیات", "সংস্কৃতি ও মানবিক বিদ্যা", "Văn hóa và nhân văn", "วัฒนธรรมและมนุษยศาสตร์", "Kultura at humanidades", "Utamaduni na taaluma za binadamu", "संस्कृती आणि मानव्यविद्या", "సంస్కృతి మరియు మానవీయ శాస్త్రాలు", "பண்பாடு & மானுடவியல்"],
+  "design-art": ["Дизайн и искусство", "Tasarım ve sanat", "طراحی و هنر", "ڈیزائن اور فن", "ডিজাইন ও শিল্প", "Thiết kế và nghệ thuật", "การออกแบบและศิลปะ", "Disenyo at sining", "Ubunifu na sanaa", "डिझाइन आणि कला", "డిజైన్ మరియు కళ", "வடிவமைப்பு & கலை"],
+  entertainment: ["Развлечения", "Eğlence", "سرگرمی", "تفریح", "বিনোদন", "Giải trí", "บันเทิง", "Libangan", "Burudani", "मनोरंजन", "వినోదం", "பொழுதுபோக்கு"],
+  games: ["Игры", "Oyunlar", "بازی‌ها", "گیمز", "গেমস", "Trò chơi", "เกม", "Mga laro", "Michezo ya video", "गेम्स", "గేమ్స్", "கேம்கள்"],
+  sports: ["Спорт", "Spor", "ورزش", "کھیل", "খেলাধুলা", "Thể thao", "กีฬา", "Palakasan", "Michezo", "खेळ", "క్రీడలు", "விளையாட்டு"],
+  lifestyle: ["Образ жизни", "Yaşam tarzı", "سبک زندگی", "طرز زندگی", "জীবনধারা", "Phong cách sống", "ไลฟ์สไตล์", "Pamumuhay", "Mtindo wa maisha", "जीवनशैली", "జీవనశైలి", "வாழ்க்கை முறை"],
+  "travel-regional": ["Путешествия и места", "Seyahat ve yerler", "سفر و مکان‌ها", "سفر اور مقامات", "ভ্রমণ ও স্থান", "Du lịch và địa phương", "ท่องเที่ยวและท้องถิ่น", "Paglalakbay at mga lugar", "Safari na maeneo", "प्रवास आणि ठिकाणे", "ప్రయాణం మరియు ప్రదేశాలు", "பயணம் & இடங்கள்"],
+  education: ["Образование и обучение", "Eğitim ve öğrenme", "آموزش و یادگیری", "تعلیم اور سیکھنا", "শিক্ষা ও শেখা", "Giáo dục và học tập", "การศึกษาและการเรียนรู้", "Edukasyon at pag-aaral", "Elimu na kujifunza", "शिक्षण आणि अध्ययन", "విద్య మరియు అభ్యాసం", "கல்வி & கற்றல்"],
+  "hobbies-making": ["Хобби и творчество", "Hobiler ve üretim", "سرگرمی‌ها و ساختن", "مشاغل اور تخلیق", "শখ ও সৃজন", "Sở thích và tự làm", "งานอดิเรกและงานประดิษฐ์", "Mga hilig at paggawa", "Mambo ya kupenda na ufundi", "छंद आणि निर्मिती", "అభిరుచులు మరియు తయారీ", "பொழுதுபோக்குகள் & உருவாக்கம்"],
+};
+for (const f of FIELDS) MORE_LANGS.forEach((lang, i) => (f.labels[lang] = MORE_FIELD_LABELS[f.id]?.[i] ?? f.labels.en));
 
 type Sub = [id: string, broader: string, en: string, ja: string, alt?: string[], related?: string[]];
 const SUBS: Sub[] = [

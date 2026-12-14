@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.21.0 — 2026-12-15
+
+- **Twelve more languages to read in:** Russian, Turkish, Persian, Urdu, Bengali, Vietnamese, Thai, Filipino, Swahili, Marathi, Telugu and Tamil. Each can be chosen as a reading language and as a translation target, the catalog's fields have names in each, and Feedian recognizes articles written in them (so it knows when to translate). The catalog gains 152 feeds in these languages, from the same hand-checked list as 0.20.0: independent and exile media, public broadcasters, fact-checkers, think tanks and official sources. The interface itself stays in its 13 languages.
+- **Thirteen more countries and regions to choose from:** Russia, Kazakhstan, Estonia, Latvia, Lithuania, Türkiye, Iran, Pakistan, Bangladesh, Vietnam, Thailand, Kenya and Tanzania.
+- **Feed suggestions put feeds on your chosen topic first.** A feed reached only through a related topic could come before feeds on the topic itself, for example a neuroscience podcast at the top of suggestions for "politics", once the catalog had many politics feeds. Feeds that carry the topic you chose (or one under it) now come first.
+
 ## 0.20.0 — 2026-12-15
 
 - **358 more feeds in the catalog** (1,544 → 1,902), taken from a hand-checked list of major sources by language and country: newspapers and broadcasters, YouTube channels, independent blogs and specialist media, think tanks and research institutes, and government bodies, central banks and statistics offices, in all 13 languages. The list also had feeds in languages Feedian does not cover yet (Russian, Turkish, Persian, Urdu, Bengali, Vietnamese, Thai, Tagalog, Swahili and others); those were left out. Feeds that refuse automated requests, or that post less than once a month, were left out too.

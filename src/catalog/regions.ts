@@ -5,7 +5,7 @@
 
 import { PRIORITY_BETA, rankWeight } from "./priority";
 
-/** 選べる国・地域（ISO 3166-1 の国コード）。13言語の主な読者の国 */
+/** 選べる国・地域（ISO 3166-1 の国コード）。カタログの25言語の主な読者の国 */
 export const REGIONS = [
   "US", "GB", "IN", "CA", "AU", "IE", "NZ", "SG", "ZA", "NG", "PH",
   "JP", "KR", "CN", "TW", "HK",
@@ -13,6 +13,7 @@ export const REGIONS = [
   "FR", "BE", "CH", "DE", "AT", "IT",
   "SA", "EG", "AE", "MA", "QA", "JO", "LB", "SY", "IL", "ID",
   "SN", "CM", "BF", "ML", "BJ",
+  "RU", "KZ", "EE", "LV", "LT", "TR", "IR", "PK", "BD", "VN", "TH", "KE", "TZ",
 ];
 
 /** 言語ごとの主な国（言語と国・地域の画面で、すぐ足せる候補として出す） */
@@ -30,6 +31,18 @@ export const MAIN_REGIONS: Record<string, string[]> = {
   fr: ["FR", "CA", "BE", "CH"],
   de: ["DE", "AT", "CH"],
   it: ["IT", "CH"],
+  ru: ["RU", "KZ"],
+  tr: ["TR"],
+  fa: ["IR"],
+  ur: ["PK", "IN"],
+  bn: ["BD", "IN"],
+  vi: ["VN"],
+  th: ["TH"],
+  fil: ["PH"],
+  sw: ["KE", "TZ"],
+  mr: ["IN"],
+  te: ["IN"],
+  ta: ["IN"],
 };
 
 /** 国によって関心が大きく違う分野 */
@@ -107,4 +120,7 @@ const TZ_REGION: Record<string, string> = {
   "Asia/Riyadh": "SA", "Africa/Cairo": "EG", "Asia/Dubai": "AE", "Africa/Casablanca": "MA", "Asia/Qatar": "QA", "Asia/Amman": "JO",
   "Asia/Beirut": "LB", "Asia/Damascus": "SY", "Asia/Jerusalem": "IL",
   "Africa/Dakar": "SN", "Africa/Douala": "CM", "Africa/Ouagadougou": "BF", "Africa/Bamako": "ML", "Africa/Porto-Novo": "BJ",
+  "Europe/Moscow": "RU", "Asia/Yekaterinburg": "RU", "Asia/Novosibirsk": "RU", "Asia/Vladivostok": "RU", "Asia/Almaty": "KZ",
+  "Europe/Tallinn": "EE", "Europe/Riga": "LV", "Europe/Vilnius": "LT", "Europe/Istanbul": "TR", "Asia/Tehran": "IR", "Asia/Karachi": "PK",
+  "Asia/Dhaka": "BD", "Asia/Ho_Chi_Minh": "VN", "Asia/Saigon": "VN", "Asia/Bangkok": "TH", "Africa/Nairobi": "KE", "Africa/Dar_es_Salaam": "TZ",
 };

@@ -19431,5 +19431,1629 @@
     "tags": [
       "economics"
     ]
+  },
+  {
+    "url": "https://feeds.bbci.co.uk/urdu/rss.xml",
+    "lang": "ur",
+    "region": "",
+    "kind": "article",
+    "nature": "news",
+    "ownership": "public",
+    "tags": [
+      "politics-society",
+      "world-news"
+    ]
+  },
+  {
+    "url": "https://rss.dw.com/rdf/rss-urd-all",
+    "lang": "ur",
+    "region": "",
+    "kind": "article",
+    "nature": "news",
+    "ownership": "public",
+    "tags": [
+      "politics-society",
+      "world-news"
+    ]
+  },
+  {
+    "url": "https://www.express.pk/feed/",
+    "lang": "ur",
+    "region": "PK",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "politics-society"
+    ]
+  },
+  {
+    "url": "https://jang.com.pk/rss/1/1",
+    "lang": "ur",
+    "region": "PK",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "politics-society"
+    ]
+  },
+  {
+    "url": "https://www.independenturdu.com/rss.xml",
+    "lang": "ur",
+    "region": "PK",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "politics-society"
+    ]
+  },
+  {
+    "url": "https://www.sochfactcheck.com/feed/",
+    "lang": "ur",
+    "region": "PK",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "politics-society"
+    ]
+  },
+  {
+    "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULFvm8V4Dwtz0fbPGbpk7RYAg",
+    "lang": "ur",
+    "region": "",
+    "kind": "video",
+    "nature": "news",
+    "ownership": "public",
+    "tags": [
+      "politics-society",
+      "world-news"
+    ]
+  },
+  {
+    "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULFV1K26GOlQOB_3sRS8vDzhw",
+    "lang": "ur",
+    "region": "",
+    "kind": "video",
+    "nature": "news",
+    "ownership": "public",
+    "tags": [
+      "politics-society",
+      "world-news"
+    ]
+  },
+  {
+    "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULF_vt34wimdCzdkrzVejwX9g",
+    "lang": "ur",
+    "region": "PK",
+    "kind": "video",
+    "nature": "news",
+    "tags": [
+      "politics-society"
+    ]
+  },
+  {
+    "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULFaxR-D8FjZ-2otbU0_Y2grg",
+    "lang": "ur",
+    "region": "PK",
+    "kind": "video",
+    "nature": "news",
+    "tags": [
+      "politics-society"
+    ]
+  },
+  {
+    "url": "https://www.mukaalma.com/feed/",
+    "lang": "ur",
+    "region": "PK",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "politics-society",
+      "culture-humanities"
+    ]
+  },
+  {
+    "url": "https://wenews.pk/feed/",
+    "lang": "ur",
+    "region": "PK",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "politics-society"
+    ]
+  },
+  {
+    "url": "https://tajziat.com/feed/",
+    "lang": "ur",
+    "region": "PK",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "politics-society",
+      "world-news"
+    ]
+  },
+  {
+    "url": "https://pide.org.pk/research/feed/",
+    "lang": "en",
+    "region": "PK",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "economics"
+    ]
+  },
+  {
+    "url": "https://issi.org.pk/feed/",
+    "lang": "en",
+    "region": "PK",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "world-news"
+    ]
+  },
+  {
+    "url": "https://www.pakpips.com/feed",
+    "lang": "en",
+    "region": "PK",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "politics-society",
+      "world-news"
+    ]
+  },
+  {
+    "url": "https://www.pbs.gov.pk/feed/",
+    "lang": "en",
+    "region": "PK",
+    "kind": "article",
+    "nature": "official",
+    "tags": [
+      "economics"
+    ]
+  },
+  {
+    "url": "https://urdu.siasat.com/feed/",
+    "lang": "ur",
+    "region": "IN",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "politics-society"
+    ]
+  },
+  {
+    "url": "https://www.qaumiawaz.com/feed",
+    "lang": "ur",
+    "region": "IN",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "politics-society"
+    ]
+  },
+  {
+    "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULFnTKp4l8hwN0t0y4KWLI17A",
+    "lang": "ur",
+    "region": "IN",
+    "kind": "video",
+    "nature": "media",
+    "tags": [
+      "politics-society"
+    ]
+  },
+  {
+    "url": "https://feeds.bbci.co.uk/persian/rss.xml",
+    "lang": "fa",
+    "region": "IR",
+    "kind": "article",
+    "nature": "news",
+    "ownership": "public",
+    "tags": [
+      "politics-society",
+      "world-news"
+    ]
+  },
+  {
+    "url": "https://rss.dw.com/rdf/rss-per-all",
+    "lang": "fa",
+    "region": "IR",
+    "kind": "article",
+    "nature": "news",
+    "ownership": "public",
+    "tags": [
+      "politics-society",
+      "world-news"
+    ]
+  },
+  {
+    "url": "https://www.radiofarda.com/api/",
+    "lang": "fa",
+    "region": "IR",
+    "kind": "article",
+    "nature": "news",
+    "ownership": "public",
+    "tags": [
+      "politics-society"
+    ]
+  },
+  {
+    "url": "https://iranwire.com/fa/feed/",
+    "lang": "fa",
+    "region": "IR",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "politics-society"
+    ]
+  },
+  {
+    "url": "https://www.independentpersian.com/rss.xml",
+    "lang": "fa",
+    "region": "IR",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "politics-society",
+      "world-news"
+    ]
+  },
+  {
+    "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULF8fNUW0nHyGxjLetxvJxn9g",
+    "lang": "fa",
+    "region": "IR",
+    "kind": "video",
+    "nature": "news",
+    "ownership": "public",
+    "tags": [
+      "politics-society"
+    ]
+  },
+  {
+    "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULFqYCssczpdf9f9oNJPQKiIQ",
+    "lang": "fa",
+    "region": "IR",
+    "kind": "video",
+    "nature": "news",
+    "ownership": "public",
+    "tags": [
+      "politics-society"
+    ]
+  },
+  {
+    "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULFJtaYVnChZR9w8XQ-MYSE9w",
+    "lang": "fa",
+    "region": "IR",
+    "kind": "video",
+    "nature": "media",
+    "tags": [
+      "politics-society"
+    ]
+  },
+  {
+    "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULFsdjHrNucJtGX-xIQ7YI6tA",
+    "lang": "fa",
+    "region": "IR",
+    "kind": "video",
+    "nature": "media",
+    "tags": [
+      "politics-society"
+    ]
+  },
+  {
+    "url": "https://filter.watch/feed/",
+    "lang": "fa",
+    "region": "IR",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "technology",
+      "politics-society"
+    ]
+  },
+  {
+    "url": "https://feeds.bbci.co.uk/swahili/rss.xml",
+    "lang": "sw",
+    "region": "",
+    "kind": "article",
+    "nature": "news",
+    "ownership": "public",
+    "tags": [
+      "politics-society",
+      "world-news"
+    ]
+  },
+  {
+    "url": "https://www.rfi.fr/sw/rss",
+    "lang": "sw",
+    "region": "",
+    "kind": "article",
+    "nature": "news",
+    "ownership": "public",
+    "tags": [
+      "politics-society",
+      "world-news"
+    ]
+  },
+  {
+    "url": "https://news.un.org/feed/subscribe/sw/news/all/rss.xml",
+    "lang": "sw",
+    "region": "",
+    "kind": "article",
+    "nature": "official",
+    "tags": [
+      "world-news"
+    ]
+  },
+  {
+    "url": "https://taifaleo.nation.co.ke/feed/",
+    "lang": "sw",
+    "region": "KE",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "politics-society"
+    ]
+  },
+  {
+    "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULFoerKKIKIMlDYaVFSTlsWGw",
+    "lang": "sw",
+    "region": "",
+    "kind": "video",
+    "nature": "news",
+    "ownership": "public",
+    "tags": [
+      "politics-society",
+      "world-news"
+    ]
+  },
+  {
+    "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULFXeAcVaSVNHA5ujOMBHuxGw",
+    "lang": "sw",
+    "region": "TZ",
+    "kind": "video",
+    "nature": "media",
+    "tags": [
+      "politics-society"
+    ]
+  },
+  {
+    "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULFlLuu9p9zMmE4TDg8s2E2cQ",
+    "lang": "sw",
+    "region": "KE",
+    "kind": "video",
+    "nature": "news",
+    "tags": [
+      "politics-society"
+    ]
+  },
+  {
+    "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULFNEsl3pLJyAo1W05YJCyekQ",
+    "lang": "sw",
+    "region": "",
+    "kind": "video",
+    "nature": "official",
+    "tags": [
+      "world-news"
+    ]
+  },
+  {
+    "url": "https://issamichuzi.blogspot.com/feeds/posts/default",
+    "lang": "sw",
+    "region": "TZ",
+    "kind": "article",
+    "nature": "personal",
+    "tags": [
+      "politics-society",
+      "local"
+    ]
+  },
+  {
+    "url": "https://www.centralbank.go.ke/feed/",
+    "lang": "en",
+    "region": "KE",
+    "kind": "article",
+    "nature": "official",
+    "tags": [
+      "finance",
+      "economics"
+    ]
+  },
+  {
+    "url": "https://meduza.io/rss/all",
+    "lang": "ru",
+    "region": "RU",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "politics-society",
+      "world-news"
+    ]
+  },
+  {
+    "url": "https://novayagazeta.eu/feed/rss",
+    "lang": "ru",
+    "region": "RU",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "politics-society"
+    ]
+  },
+  {
+    "url": "https://tvrain.tv/export/rss/all.xml",
+    "lang": "ru",
+    "region": "RU",
+    "kind": "article",
+    "nature": "news",
+    "tags": [
+      "politics-society"
+    ]
+  },
+  {
+    "url": "https://theins.ru/feed",
+    "lang": "ru",
+    "region": "RU",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "politics-society",
+      "world-news"
+    ]
+  },
+  {
+    "url": "https://zona.media/rss",
+    "lang": "ru",
+    "region": "RU",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "politics-society",
+      "law"
+    ]
+  },
+  {
+    "url": "https://istories.media/rss/all.xml",
+    "lang": "ru",
+    "region": "RU",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "politics-society"
+    ]
+  },
+  {
+    "url": "https://feeds.bbci.co.uk/russian/rss.xml",
+    "lang": "ru",
+    "region": "",
+    "kind": "article",
+    "nature": "news",
+    "ownership": "public",
+    "tags": [
+      "politics-society",
+      "world-news"
+    ]
+  },
+  {
+    "url": "https://rss.dw.com/rdf/rss-ru-all",
+    "lang": "ru",
+    "region": "",
+    "kind": "article",
+    "nature": "news",
+    "ownership": "public",
+    "tags": [
+      "politics-society",
+      "world-news"
+    ]
+  },
+  {
+    "url": "https://www.svoboda.org/api/",
+    "lang": "ru",
+    "region": "RU",
+    "kind": "article",
+    "nature": "news",
+    "ownership": "public",
+    "tags": [
+      "politics-society"
+    ]
+  },
+  {
+    "url": "https://www.kommersant.ru/RSS/news.xml",
+    "lang": "ru",
+    "region": "RU",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "business",
+      "economics"
+    ]
+  },
+  {
+    "url": "https://rssexport.rbc.ru/rbcnews/news/30/full.rss",
+    "lang": "ru",
+    "region": "RU",
+    "kind": "article",
+    "nature": "news",
+    "tags": [
+      "business",
+      "economics"
+    ]
+  },
+  {
+    "url": "https://thebell.io/feed",
+    "lang": "ru",
+    "region": "RU",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "business",
+      "economics"
+    ]
+  },
+  {
+    "url": "https://nplus1.ru/rss",
+    "lang": "ru",
+    "region": "",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "science"
+    ]
+  },
+  {
+    "url": "https://elementy.ru/rss/news",
+    "lang": "ru",
+    "region": "",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "science"
+    ]
+  },
+  {
+    "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULFdubelOloxR3wzwJG9x8YqQ",
+    "lang": "ru",
+    "region": "RU",
+    "kind": "video",
+    "nature": "news",
+    "tags": [
+      "politics-society"
+    ]
+  },
+  {
+    "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULFMCgOm8GZkHp8zJ6l7_hIuA",
+    "lang": "ru",
+    "region": "RU",
+    "kind": "video",
+    "nature": "personal",
+    "tags": [
+      "politics-society",
+      "culture-humanities"
+    ]
+  },
+  {
+    "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULFXoAjrdHFa2hEL3Ug8REC1w",
+    "lang": "ru",
+    "region": "",
+    "kind": "video",
+    "nature": "news",
+    "ownership": "public",
+    "tags": [
+      "politics-society",
+      "world-news"
+    ]
+  },
+  {
+    "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULF8zQiuT0m1TELequJ5sp5zw",
+    "lang": "ru",
+    "region": "",
+    "kind": "video",
+    "nature": "news",
+    "ownership": "public",
+    "tags": [
+      "politics-society",
+      "world-news"
+    ]
+  },
+  {
+    "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULFZvFwA9WEsYgFEXbmlGQohA",
+    "lang": "ru",
+    "region": "RU",
+    "kind": "video",
+    "nature": "media",
+    "tags": [
+      "politics-society"
+    ]
+  },
+  {
+    "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULFO1lJlI3gjuOMrKppvPlDww",
+    "lang": "ru",
+    "region": "RU",
+    "kind": "video",
+    "nature": "media",
+    "tags": [
+      "politics-society"
+    ]
+  },
+  {
+    "url": "https://re-russia.net/feed-en.xml",
+    "lang": "en",
+    "region": "RU",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "politics-society",
+      "world-news"
+    ]
+  },
+  {
+    "url": "https://www.agents.media/feed/",
+    "lang": "ru",
+    "region": "RU",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "politics-society"
+    ]
+  },
+  {
+    "url": "https://verstka.media/feed",
+    "lang": "ru",
+    "region": "RU",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "politics-society"
+    ]
+  },
+  {
+    "url": "https://holod.media/feed/",
+    "lang": "ru",
+    "region": "RU",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "politics-society",
+      "culture-humanities"
+    ]
+  },
+  {
+    "url": "https://www.proekt.media/feed/",
+    "lang": "ru",
+    "region": "RU",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "politics-society"
+    ]
+  },
+  {
+    "url": "https://ovd.info/rss.xml",
+    "lang": "ru",
+    "region": "RU",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "politics-society",
+      "law"
+    ]
+  },
+  {
+    "url": "https://www.levada.ru/feed/",
+    "lang": "ru",
+    "region": "RU",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "politics-society"
+    ]
+  },
+  {
+    "url": "https://www.cbr.ru/rss/eventrss",
+    "lang": "ru",
+    "region": "RU",
+    "kind": "article",
+    "nature": "official",
+    "tags": [
+      "finance",
+      "economics"
+    ]
+  },
+  {
+    "url": "http://kremlin.ru/events/all/feed",
+    "lang": "ru",
+    "region": "RU",
+    "kind": "article",
+    "nature": "official",
+    "tags": [
+      "domestic-politics"
+    ]
+  },
+  {
+    "url": "https://vlast.kz/feed/",
+    "lang": "ru",
+    "region": "KZ",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "politics-society"
+    ]
+  },
+  {
+    "url": "https://kz.kursiv.media/feed/",
+    "lang": "ru",
+    "region": "KZ",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "business",
+      "economics"
+    ]
+  },
+  {
+    "url": "https://tengrinews.kz/news.rss",
+    "lang": "ru",
+    "region": "KZ",
+    "kind": "article",
+    "nature": "news",
+    "tags": [
+      "politics-society"
+    ]
+  },
+  {
+    "url": "https://rus.azattyq.org/api/",
+    "lang": "ru",
+    "region": "KZ",
+    "kind": "article",
+    "nature": "news",
+    "ownership": "public",
+    "tags": [
+      "politics-society"
+    ]
+  },
+  {
+    "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULF5yuKBFjaEgLarSi2auKgag",
+    "lang": "ru",
+    "region": "KZ",
+    "kind": "video",
+    "nature": "news",
+    "ownership": "public",
+    "tags": [
+      "politics-society"
+    ]
+  },
+  {
+    "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULFClEu-p53YtbzQ5FURmTp4w",
+    "lang": "ru",
+    "region": "KZ",
+    "kind": "video",
+    "nature": "media",
+    "tags": [
+      "politics-society"
+    ]
+  },
+  {
+    "url": "https://rus.err.ee/rss",
+    "lang": "ru",
+    "region": "EE",
+    "kind": "article",
+    "nature": "news",
+    "ownership": "public",
+    "tags": [
+      "politics-society"
+    ]
+  },
+  {
+    "url": "https://rus.lsm.lv/rss/",
+    "lang": "ru",
+    "region": "LV",
+    "kind": "article",
+    "nature": "news",
+    "ownership": "public",
+    "tags": [
+      "politics-society"
+    ]
+  },
+  {
+    "url": "https://www.lrt.lt/?rss&lang=ru",
+    "lang": "ru",
+    "region": "LT",
+    "kind": "article",
+    "nature": "news",
+    "ownership": "public",
+    "tags": [
+      "politics-society"
+    ]
+  },
+  {
+    "url": "https://rus.postimees.ee/rss",
+    "lang": "ru",
+    "region": "EE",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "politics-society"
+    ]
+  },
+  {
+    "url": "https://rebaltica.lv/feed/",
+    "lang": "ru",
+    "region": "LV",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "politics-society"
+    ]
+  },
+  {
+    "url": "https://feeds.bbci.co.uk/turkce/rss.xml",
+    "lang": "tr",
+    "region": "",
+    "kind": "article",
+    "nature": "news",
+    "ownership": "public",
+    "tags": [
+      "politics-society",
+      "world-news"
+    ]
+  },
+  {
+    "url": "https://rss.dw.com/rdf/rss-tur-all",
+    "lang": "tr",
+    "region": "",
+    "kind": "article",
+    "nature": "news",
+    "ownership": "public",
+    "tags": [
+      "politics-society",
+      "world-news"
+    ]
+  },
+  {
+    "url": "https://medyascope.tv/feed/",
+    "lang": "tr",
+    "region": "TR",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "politics-society"
+    ]
+  },
+  {
+    "url": "https://bianet.org/biamag.rss",
+    "lang": "tr",
+    "region": "TR",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "politics-society"
+    ]
+  },
+  {
+    "url": "https://www.diken.com.tr/feed/",
+    "lang": "tr",
+    "region": "TR",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "politics-society"
+    ]
+  },
+  {
+    "url": "https://www.cumhuriyet.com.tr/rss/son_dakika.xml",
+    "lang": "tr",
+    "region": "TR",
+    "kind": "article",
+    "nature": "news",
+    "tags": [
+      "politics-society"
+    ]
+  },
+  {
+    "url": "https://www.dunya.com/rss",
+    "lang": "tr",
+    "region": "TR",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "business",
+      "economics"
+    ]
+  },
+  {
+    "url": "https://www.ekonomim.com/rss",
+    "lang": "tr",
+    "region": "TR",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "business",
+      "economics",
+      "finance"
+    ]
+  },
+  {
+    "url": "https://www.bloomberght.com/rss",
+    "lang": "tr",
+    "region": "TR",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "finance",
+      "business"
+    ]
+  },
+  {
+    "url": "https://teyit.org/feed",
+    "lang": "tr",
+    "region": "TR",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "politics-society"
+    ]
+  },
+  {
+    "url": "https://kisadalga.net/rss",
+    "lang": "tr",
+    "region": "TR",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "politics-society"
+    ]
+  },
+  {
+    "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULFeMQiXmFNTtN3OHlNJxnnUw",
+    "lang": "tr",
+    "region": "",
+    "kind": "video",
+    "nature": "news",
+    "ownership": "public",
+    "tags": [
+      "politics-society",
+      "world-news"
+    ]
+  },
+  {
+    "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULFpi_jv70749NkAmkdugyiPQ",
+    "lang": "tr",
+    "region": "",
+    "kind": "video",
+    "nature": "news",
+    "ownership": "public",
+    "tags": [
+      "politics-society",
+      "world-news"
+    ]
+  },
+  {
+    "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULFv6jcPwFujuTIwFQ11jt1Yw",
+    "lang": "tr",
+    "region": "",
+    "kind": "video",
+    "nature": "personal",
+    "tags": [
+      "technology",
+      "culture-humanities"
+    ]
+  },
+  {
+    "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULFatnasFAiXUvWwH8NlSdd3A",
+    "lang": "tr",
+    "region": "",
+    "kind": "video",
+    "nature": "media",
+    "tags": [
+      "science",
+      "biology"
+    ]
+  },
+  {
+    "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULFqg4rctN5qRg5H-74d1RkfA",
+    "lang": "tr",
+    "region": "TR",
+    "kind": "video",
+    "nature": "media",
+    "tags": [
+      "politics-society"
+    ]
+  },
+  {
+    "url": "https://evrimagaci.org/rss.xml",
+    "lang": "tr",
+    "region": "",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "science",
+      "biology"
+    ]
+  },
+  {
+    "url": "https://webrazzi.com/feed/",
+    "lang": "tr",
+    "region": "TR",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "startups",
+      "technology"
+    ]
+  },
+  {
+    "url": "https://shiftdelete.net/feed",
+    "lang": "tr",
+    "region": "TR",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "technology",
+      "gadgets"
+    ]
+  },
+  {
+    "url": "https://www.mahfiegilmez.com/feeds/posts/default",
+    "lang": "tr",
+    "region": "TR",
+    "kind": "article",
+    "nature": "personal",
+    "tags": [
+      "economics",
+      "finance"
+    ]
+  },
+  {
+    "url": "https://serbestiyet.com/feed/",
+    "lang": "tr",
+    "region": "TR",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "politics-society"
+    ]
+  },
+  {
+    "url": "https://betam.bahcesehir.edu.tr/feed/",
+    "lang": "tr",
+    "region": "TR",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "economics"
+    ]
+  },
+  {
+    "url": "https://www.mfa.gov.tr/tr.rss.mfa?3fc6582e-a37b-40d1-847a-6914dc12fb60",
+    "lang": "tr",
+    "region": "TR",
+    "kind": "article",
+    "nature": "official",
+    "tags": [
+      "world-news"
+    ]
+  },
+  {
+    "url": "https://www.tcmb.gov.tr/wps/wcm/connect/TR/TCMB+TR/Bottom+Menu/Diger/RSS/Basin+Duyurulari",
+    "lang": "tr",
+    "region": "TR",
+    "kind": "article",
+    "nature": "official",
+    "tags": [
+      "finance",
+      "economics"
+    ]
+  },
+  {
+    "url": "https://feeds.bbci.co.uk/vietnamese/rss.xml",
+    "lang": "vi",
+    "region": "",
+    "kind": "article",
+    "nature": "news",
+    "ownership": "public",
+    "tags": [
+      "politics-society",
+      "world-news"
+    ]
+  },
+  {
+    "url": "https://www.rfi.fr/vi/rss",
+    "lang": "vi",
+    "region": "",
+    "kind": "article",
+    "nature": "news",
+    "ownership": "public",
+    "tags": [
+      "politics-society",
+      "world-news"
+    ]
+  },
+  {
+    "url": "https://www.rfa.org/vietnamese/RSS",
+    "lang": "vi",
+    "region": "VN",
+    "kind": "article",
+    "nature": "news",
+    "ownership": "public",
+    "tags": [
+      "politics-society"
+    ]
+  },
+  {
+    "url": "https://www.luatkhoa.com/feed/",
+    "lang": "vi",
+    "region": "VN",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "law",
+      "politics-society"
+    ]
+  },
+  {
+    "url": "https://www.nguoi-viet.com/feed/",
+    "lang": "vi",
+    "region": "US",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "politics-society"
+    ]
+  },
+  {
+    "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULFpoNfKwZbecrcFpzm0ET4uw",
+    "lang": "vi",
+    "region": "",
+    "kind": "video",
+    "nature": "news",
+    "ownership": "public",
+    "tags": [
+      "politics-society",
+      "world-news"
+    ]
+  },
+  {
+    "url": "https://tinhte.vn/rss",
+    "lang": "vi",
+    "region": "VN",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "technology",
+      "gadgets"
+    ]
+  },
+  {
+    "url": "https://genk.vn/rss/home.rss",
+    "lang": "vi",
+    "region": "VN",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "technology"
+    ]
+  },
+  {
+    "url": "https://thoibao.de/feed/",
+    "lang": "vi",
+    "region": "DE",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "politics-society"
+    ]
+  },
+  {
+    "url": "https://www.nso.gov.vn/feed/",
+    "lang": "vi",
+    "region": "VN",
+    "kind": "article",
+    "nature": "official",
+    "tags": [
+      "economics"
+    ]
+  },
+  {
+    "url": "https://baochinhphu.vn/home.rss",
+    "lang": "vi",
+    "region": "VN",
+    "kind": "article",
+    "nature": "official",
+    "tags": [
+      "domestic-politics"
+    ]
+  },
+  {
+    "url": "https://prachatai.com/rss.xml",
+    "lang": "th",
+    "region": "TH",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "politics-society"
+    ]
+  },
+  {
+    "url": "https://thestandard.co/feed/",
+    "lang": "th",
+    "region": "TH",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "politics-society"
+    ]
+  },
+  {
+    "url": "https://www.matichon.co.th/feed",
+    "lang": "th",
+    "region": "TH",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "politics-society"
+    ]
+  },
+  {
+    "url": "https://www.thairath.co.th/rss/news",
+    "lang": "th",
+    "region": "TH",
+    "kind": "article",
+    "nature": "news",
+    "tags": [
+      "politics-society"
+    ]
+  },
+  {
+    "url": "https://feeds.bbci.co.uk/thai/rss.xml",
+    "lang": "th",
+    "region": "",
+    "kind": "article",
+    "nature": "news",
+    "ownership": "public",
+    "tags": [
+      "politics-society",
+      "world-news"
+    ]
+  },
+  {
+    "url": "https://www.prachachat.net/feed",
+    "lang": "th",
+    "region": "TH",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "business",
+      "economics"
+    ]
+  },
+  {
+    "url": "https://thaipublica.org/feed/",
+    "lang": "th",
+    "region": "TH",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "politics-society",
+      "economics"
+    ]
+  },
+  {
+    "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULF5TOFhyb_LxL2VG_Zenhpzw",
+    "lang": "th",
+    "region": "TH",
+    "kind": "video",
+    "nature": "news",
+    "ownership": "public",
+    "tags": [
+      "politics-society"
+    ]
+  },
+  {
+    "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULFuO3Kt58tnucNMQVDaKDjWw",
+    "lang": "th",
+    "region": "",
+    "kind": "video",
+    "nature": "news",
+    "ownership": "public",
+    "tags": [
+      "politics-society",
+      "world-news"
+    ]
+  },
+  {
+    "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULFCKjgCudsO_Q52HJrmeb1wQ",
+    "lang": "th",
+    "region": "TH",
+    "kind": "video",
+    "nature": "media",
+    "tags": [
+      "politics-society"
+    ]
+  },
+  {
+    "url": "https://www.the101.world/feed/",
+    "lang": "th",
+    "region": "TH",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "politics-society",
+      "culture-humanities"
+    ]
+  },
+  {
+    "url": "https://themomentum.co/feed/",
+    "lang": "th",
+    "region": "TH",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "politics-society",
+      "culture-humanities"
+    ]
+  },
+  {
+    "url": "https://www.blognone.com/atom.xml",
+    "lang": "th",
+    "region": "TH",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "technology"
+    ]
+  },
+  {
+    "url": "https://tdri.or.th/feed/",
+    "lang": "th",
+    "region": "TH",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "economics"
+    ]
+  },
+  {
+    "url": "https://www.prothomalo.com/feed/",
+    "lang": "bn",
+    "region": "BD",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "politics-society"
+    ]
+  },
+  {
+    "url": "https://feeds.bbci.co.uk/bengali/rss.xml",
+    "lang": "bn",
+    "region": "",
+    "kind": "article",
+    "nature": "news",
+    "ownership": "public",
+    "tags": [
+      "politics-society",
+      "world-news"
+    ]
+  },
+  {
+    "url": "https://rss.dw.com/rdf/rss-ben-all",
+    "lang": "bn",
+    "region": "",
+    "kind": "article",
+    "nature": "news",
+    "ownership": "public",
+    "tags": [
+      "politics-society",
+      "world-news"
+    ]
+  },
+  {
+    "url": "https://rumorscanner.com/feed",
+    "lang": "bn",
+    "region": "BD",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "politics-society"
+    ]
+  },
+  {
+    "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULFhPD2BQ2dJ-w00klQQkc-Qg",
+    "lang": "bn",
+    "region": "",
+    "kind": "video",
+    "nature": "news",
+    "ownership": "public",
+    "tags": [
+      "politics-society",
+      "world-news"
+    ]
+  },
+  {
+    "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULFeG7m5-AJ4I0H4EIleIty4Q",
+    "lang": "bn",
+    "region": "BD",
+    "kind": "video",
+    "nature": "media",
+    "tags": [
+      "politics-society"
+    ]
+  },
+  {
+    "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULFN6sm8iHiPd0cnoUardDAnw",
+    "lang": "bn",
+    "region": "BD",
+    "kind": "video",
+    "nature": "news",
+    "tags": [
+      "politics-society"
+    ]
+  },
+  {
+    "url": "https://cpd.org.bd/feed/",
+    "lang": "en",
+    "region": "BD",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "economics"
+    ]
+  },
+  {
+    "url": "https://sanemnet.org/feed/",
+    "lang": "en",
+    "region": "BD",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "economics"
+    ]
+  },
+  {
+    "url": "https://www.sangbadpratidin.in/feed/",
+    "lang": "bn",
+    "region": "IN",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "politics-society"
+    ]
+  },
+  {
+    "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULFv3rFzn-GHGtqzXiaq3sWNg",
+    "lang": "bn",
+    "region": "IN",
+    "kind": "video",
+    "nature": "news",
+    "tags": [
+      "politics-society"
+    ]
+  },
+  {
+    "url": "https://bandera.inquirer.net/feed",
+    "lang": "fil",
+    "region": "PH",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "politics-society"
+    ]
+  },
+  {
+    "url": "https://pcij.org/feed/",
+    "lang": "fil",
+    "region": "PH",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "politics-society"
+    ]
+  },
+  {
+    "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULFE2606prvXQc_noEqKxVJXA",
+    "lang": "fil",
+    "region": "PH",
+    "kind": "video",
+    "nature": "news",
+    "tags": [
+      "politics-society"
+    ]
+  },
+  {
+    "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULFqYw-CTd1dU2yGI71sEyqNw",
+    "lang": "fil",
+    "region": "PH",
+    "kind": "video",
+    "nature": "news",
+    "tags": [
+      "politics-society"
+    ]
+  },
+  {
+    "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULFdnZdQxYXnbN4uWJg96oGxw",
+    "lang": "fil",
+    "region": "PH",
+    "kind": "video",
+    "nature": "media",
+    "tags": [
+      "politics-society"
+    ]
+  },
+  {
+    "url": "https://adrinstitute.org/feed/",
+    "lang": "en",
+    "region": "PH",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "world-news"
+    ]
+  },
+  {
+    "url": "https://www.ibon.org/feed/",
+    "lang": "en",
+    "region": "PH",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "economics",
+      "politics-society"
+    ]
+  },
+  {
+    "url": "https://feeds.bbci.co.uk/marathi/rss.xml",
+    "lang": "mr",
+    "region": "",
+    "kind": "article",
+    "nature": "news",
+    "ownership": "public",
+    "tags": [
+      "politics-society",
+      "world-news"
+    ]
+  },
+  {
+    "url": "https://feeds.bbci.co.uk/telugu/rss.xml",
+    "lang": "te",
+    "region": "",
+    "kind": "article",
+    "nature": "news",
+    "ownership": "public",
+    "tags": [
+      "politics-society",
+      "world-news"
+    ]
+  },
+  {
+    "url": "https://feeds.bbci.co.uk/tamil/rss.xml",
+    "lang": "ta",
+    "region": "",
+    "kind": "article",
+    "nature": "news",
+    "ownership": "public",
+    "tags": [
+      "politics-society",
+      "world-news"
+    ]
+  },
+  {
+    "url": "https://www.hindutamil.in/stories.rss",
+    "lang": "ta",
+    "region": "IN",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "politics-society"
+    ]
+  },
+  {
+    "url": "https://www.dinamani.com/stories.rss",
+    "lang": "ta",
+    "region": "IN",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "politics-society"
+    ]
   }
 ]

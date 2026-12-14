@@ -1,8 +1,11 @@
-// 文章の言語を推定する（13言語）。翻訳が要るかどうかの判断に使う。
+// 文章の言語を推定する（25言語）。翻訳が要るかどうかの判断に使う。
 // フィードが名乗る言語は当てにならない（未記入・誤記・多言語のフィード）ので、記事の文字から判断する。
 //  1. 文字の種類：かな → ja、ハングル → ko、アラビア文字 → ar、デーヴァナーガリー → hi、
 //     漢字だけ → 簡体字と繁体字に特有の字の数で zh-Hans / zh-Hant。
-//  2. ラテン文字：言語ごとのよく使う機能語（冠詞・前置詞など）の出現数で en/es/pt-BR/fr/de/it/id。
+//     キリル文字 → ru、タイ文字 → th、ベンガル文字 → bn、タミル文字 → ta、テルグ文字 → te。
+//     アラビア文字は、ウルドゥー語だけの字（ٹ ڈ ڑ ں ے）があれば ur、ペルシア語の字（پ چ ژ گ ی ک）が多ければ fa、ほかは ar。
+//     デーヴァナーガリーは、マラーティー語に多い語（आहे・आणि…）がヒンディー語の語（है・और…）より多ければ mr、ほかは hi。
+//  2. ラテン文字：言語ごとのよく使う機能語（冠詞・前置詞など）の出現数で en/es/pt-BR/fr/de/it/id/tr/vi/fil/sw。
 // 判断できないときは "" を返す（呼ぶ側はフィードの言語を使う）。
 
 const STOP: Record<string, string[]> = {
@@ -13,6 +16,10 @@ const STOP: Record<string, string[]> = {
   de: ["der", "die", "das", "und", "ist", "nicht", "ein", "eine", "zu", "den", "mit", "von", "sich", "auf", "für", "auch", "dem", "es"],
   it: ["il", "la", "di", "che", "e", "un", "una", "per", "non", "del", "della", "con", "sono", "le", "gli", "è", "nel", "anche"],
   id: ["yang", "dan", "di", "ini", "itu", "dengan", "untuk", "dari", "dalam", "tidak", "akan", "pada", "ada", "juga", "ke", "oleh", "bisa", "atau"],
+  tr: ["ve", "bir", "bu", "için", "ile", "olarak", "çok", "daha", "gibi", "olan", "ama", "kadar", "sonra", "değil", "ancak", "şu", "ise", "değil"],
+  vi: ["và", "của", "là", "có", "không", "được", "các", "những", "cho", "người", "này", "với", "một", "trong", "đã", "để", "khi", "về"],
+  fil: ["ang", "ng", "mga", "sa", "ay", "at", "hindi", "ito", "si", "kay", "siya", "nang", "rin", "din", "lamang", "kanyang", "naman", "pero"],
+  sw: ["na", "ya", "wa", "kwa", "ni", "za", "katika", "kuwa", "hiyo", "cha", "huo", "pia", "lakini", "hii", "baada", "kama", "zaidi", "wakati"],
 };
 const STOP_SETS = Object.entries(STOP).map(([lang, words]) => [lang, new Set(words)] as const);
 
@@ -31,14 +38,31 @@ export function detectLanguage(raw: string): string {
   const han = count(text, /[一-鿿]/g);
   const arabic = count(text, /[؀-ۿ]/g);
   const deva = count(text, /[ऀ-ॿ]/g);
-  const latin = count(text, /[A-Za-zÀ-ÿ]/g);
-  const total = kana + hangul + han + arabic + deva + latin;
+  const cyrillic = count(text, /[Ѐ-ӿ]/g);
+  const thai = count(text, /[฀-๿]/g);
+  const bengali = count(text, /[ঀ-৿]/g);
+  const tamil = count(text, /[஀-௿]/g);
+  const telugu = count(text, /[ఀ-౿]/g);
+  const latin = count(text, /[A-Za-zÀ-ɏḀ-ỿ]/g);
+  const total = kana + hangul + han + arabic + deva + cyrillic + thai + bengali + tamil + telugu + latin;
   if (total < 8) return "";
 
   if (kana >= 3 && kana + han > total * 0.2) return "ja";
   if (hangul > total * 0.2) return "ko";
-  if (arabic > total * 0.3) return "ar";
-  if (deva > total * 0.3) return "hi";
+  if (arabic > total * 0.3) {
+    if (count(text, /[ٹڈڑںے]/g) >= 2) return "ur";
+    return count(text, /[پچژگیک]/g) > arabic * 0.04 ? "fa" : "ar";
+  }
+  if (deva > total * 0.3) {
+    const marathi = count(text, /(^|\s)(आहे|आणि|आहेत|होते|त्या|मध्ये|नाही|केले)(?=\s|$|[,.।])/g);
+    const hindi = count(text, /(^|\s)(है|और|हैं|था|में|नहीं|किया|के)(?=\s|$|[,.।])/g);
+    return marathi > hindi ? "mr" : "hi";
+  }
+  if (cyrillic > total * 0.3) return "ru";
+  if (thai > total * 0.3) return "th";
+  if (bengali > total * 0.3) return "bn";
+  if (tamil > total * 0.3) return "ta";
+  if (telugu > total * 0.3) return "te";
   if (han > total * 0.3) {
     let s = 0;
     let t = 0;
@@ -50,7 +74,7 @@ export function detectLanguage(raw: string): string {
   }
   if (latin < total * 0.5) return "";
 
-  const words = text.toLowerCase().match(/[a-zà-ÿ]+/g) ?? [];
+  const words = text.toLowerCase().match(/[a-zà-ɏḁ-ỿ]+/g) ?? [];
   if (words.length < 4) return "";
   let best = "";
   let bestScore = 0;

@@ -22,3 +22,23 @@ describe("language detection", () => {
     expect(detectLanguage("Apple iPhone Pro Max")).toBe("");
   });
 });
+
+describe("languages added in 0.21.0", () => {
+  const cases: [string, string][] = [
+    ["ru", "Президент заявил, что правительство примет новые меры для поддержки экономики в следующем году."],
+    ["tr", "Merkez Bankası bu yıl faiz oranlarını değiştirmedi ve enflasyon için daha çok önlem alacağını açıkladı."],
+    ["vi", "Chính phủ đã công bố kế hoạch mới cho người dân và các doanh nghiệp trong năm tới để phát triển kinh tế."],
+    ["fil", "Ayon sa ulat, hindi pa rin naibabalik ang kuryente sa mga bayan na tinamaan ng bagyo at naghihintay ang mga residente."],
+    ["sw", "Serikali ya Kenya imesema kwamba itaongeza bajeti ya elimu katika mwaka ujao wa fedha kwa ajili ya shule za msingi."],
+    ["th", "รัฐบาลประกาศมาตรการใหม่เพื่อช่วยเหลือประชาชนที่ได้รับผลกระทบจากน้ำท่วมในภาคเหนือ"],
+    ["bn", "সরকার আগামী বছরের বাজেটে শিক্ষা খাতে বরাদ্দ বাড়ানোর ঘোষণা দিয়েছে বলে জানা গেছে।"],
+    ["ta", "தமிழ்நாடு அரசு புதிய கல்வித் திட்டத்தை இன்று அறிவித்தது என்று செய்திகள் தெரிவிக்கின்றன."],
+    ["te", "రాష్ట్ర ప్రభుత్వం కొత్త విద్యా విధానాన్ని ఈరోజు ప్రకటించింది అని వార్తలు చెబుతున్నాయి."],
+    ["fa", "دولت ایران اعلام کرد که برنامه‌های جدیدی برای کاهش تورم و کمک به کشاورزان در نظر گرفته است."],
+    ["ur", "حکومت پاکستان نے اعلان کیا ہے کہ اگلے سال تعلیم کے بجٹ میں اضافہ کیا جائے گا اور نئے اسکول بنائے جائیں گے۔"],
+    ["ar", "أعلنت الحكومة أنها ستتخذ إجراءات جديدة لدعم الاقتصاد في العام المقبل وتحسين الخدمات العامة."],
+    ["mr", "राज्य सरकारने नवीन शैक्षणिक धोरण जाहीर केले आहे आणि त्या मध्ये अनेक बदल आहेत."],
+    ["hi", "सरकार ने कहा है कि अगले साल शिक्षा के बजट में बढ़ोतरी की जाएगी और नए स्कूल खोले जाएंगे।"],
+  ];
+  for (const [lang, text] of cases) it(lang, () => expect(detectLanguage(text)).toBe(lang));
+});

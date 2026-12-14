@@ -148,6 +148,9 @@ export interface SuggestOptions {
   regions?: readonly string[];
 }
 
+/** 選んだ話題を直接持たず、関連の話題を経て届いたフィードの点の割合 */
+const INDIRECT = 0.5;
+
 export function suggestFeeds(catalog: Catalog, tags: string[], opts: SuggestOptions): Suggestion[] {
   const langs = rankedLanguages(opts.languages, opts.languageLead);
   const langSet = new Set(langs.map((l) => l.lang));
@@ -184,6 +187,11 @@ export function suggestFeeds(catalog: Catalog, tags: string[], opts: SuggestOpti
   }
 
   const byId = new Map(usable.map((f) => [`f:${f.id}`, f]));
+  // 選んだ話題（かその下位の話題）を直接持つフィードを、関連の話題を経て届いただけのフィードより先にする。
+  // グラフを歩くだけでは、フィードの少ない話題（神経科学など）の1件に点が集まり、
+  // フィードの多い話題（政治など）の1件あたりの点は薄まるので、「政治」を選んだ人に神経科学のフィードが先に出ることがある
+  const chosen = tags.map((t) => resolveTag(t)).filter((c): c is string => !!c);
+  const direct = (f: CatalogFeed) => chosen.length === 0 || f.tags.some((t) => chosen.some((c) => isUnder(t, c)));
   const regionalFeeds = new Set<CatalogFeed>();
   const ranked: Suggestion[] = [];
   for (const [node, s] of total) {
@@ -196,7 +204,7 @@ export function suggestFeeds(catalog: Catalog, tags: string[], opts: SuggestOpti
     const tag = via.get(node)!.tag;
     const c = resolveTag(tag);
     const concept = c && feed.tags.includes(c) ? c : (feed.tags.find((t) => c && isUnder(t, c)) ?? feed.tags[0] ?? "");
-    ranked.push({ feed, score: s * trial * place, viaTag: tag, concept });
+    ranked.push({ feed, score: s * trial * place * (direct(feed) ? 1 : INDIRECT), viaTag: tag, concept });
   }
   ranked.sort((a, b) => b.score - a.score);
   if (ranked.length === 0) return [];

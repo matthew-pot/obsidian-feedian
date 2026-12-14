@@ -22,6 +22,18 @@ export const LANG_NAMES: Record<string, string> = {
   fr: "Français",
   de: "Deutsch",
   it: "Italiano",
+  ru: "Русский",
+  tr: "Türkçe",
+  fa: "فارسی",
+  ur: "اردو",
+  bn: "বাংলা",
+  vi: "Tiếng Việt",
+  th: "ไทย",
+  fil: "Filipino",
+  sw: "Kiswahili",
+  mr: "मराठी",
+  te: "తెలుగు",
+  ta: "தமிழ்",
 };
 
 export function defaultSettings(contentLang: string): FeedianSettings {
