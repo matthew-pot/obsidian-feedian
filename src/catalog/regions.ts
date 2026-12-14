@@ -11,7 +11,8 @@ export const REGIONS = [
   "JP", "KR", "CN", "TW", "HK",
   "ES", "MX", "AR", "CO", "CL", "PE", "BR", "PT",
   "FR", "BE", "CH", "DE", "AT", "IT",
-  "SA", "EG", "AE", "MA", "QA", "JO", "ID",
+  "SA", "EG", "AE", "MA", "QA", "JO", "LB", "SY", "IL", "ID",
+  "SN", "CM", "BF", "ML", "BJ",
 ];
 
 /** 言語ごとの主な国（言語と国・地域の画面で、すぐ足せる候補として出す） */
@@ -104,4 +105,6 @@ const TZ_REGION: Record<string, string> = {
   "Europe/Berlin": "DE", "Europe/Vienna": "AT", "Europe/Rome": "IT",
   "Asia/Shanghai": "CN", "Asia/Taipei": "TW", "Asia/Hong_Kong": "HK",
   "Asia/Riyadh": "SA", "Africa/Cairo": "EG", "Asia/Dubai": "AE", "Africa/Casablanca": "MA", "Asia/Qatar": "QA", "Asia/Amman": "JO",
+  "Asia/Beirut": "LB", "Asia/Damascus": "SY", "Asia/Jerusalem": "IL",
+  "Africa/Dakar": "SN", "Africa/Douala": "CM", "Africa/Ouagadougou": "BF", "Africa/Bamako": "ML", "Africa/Porto-Novo": "BJ",
 };

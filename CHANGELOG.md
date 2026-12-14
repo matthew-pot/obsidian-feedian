@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.20.0 — 2026-12-15
+
+- **358 more feeds in the catalog** (1,544 → 1,902), taken from a hand-checked list of major sources by language and country: newspapers and broadcasters, YouTube channels, independent blogs and specialist media, think tanks and research institutes, and government bodies, central banks and statistics offices, in all 13 languages. The list also had feeds in languages Feedian does not cover yet (Russian, Turkish, Persian, Urdu, Bengali, Vietnamese, Thai, Tagalog, Swahili and others); those were left out. Feeds that refuse automated requests, or that post less than once a month, were left out too.
+- **Eight more countries and regions to choose from:** Lebanon, Syria, Israel, Senegal, Cameroon, Burkina Faso, Mali and Benin, so local news from the Levant and French-speaking West Africa reaches the people who follow those places.
+
 ## 0.19.0 — 2026-12-14
 
 - **Paste a link to subscribe.** Paste a web address into the reader (⌘/Ctrl+V) and Feedian subscribes at once: a feed, a site, or just one of the site's articles. When the page names no feed, Feedian looks at the site's top page and the usual feed addresses (/feed, /rss.xml, /atom.xml…). Pasting an address into the search (+) subscribes without pressing Enter, pasting into the tag field subscribes instead of adding a tag, and the new command **Subscribe to the address on the clipboard** can have a hotkey. Pasting a feed you already follow says so.

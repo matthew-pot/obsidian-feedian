@@ -15704,5 +15704,3732 @@
     "tags": [
       "politics-society"
     ]
+  },
+  {
+    "url": "https://rss.nytimes.com/services/xml/rss/nyt/Politics.xml",
+    "lang": "en",
+    "region": "US",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "domestic-politics"
+    ]
+  },
+  {
+    "url": "https://feeds.content.dowjones.io/public/rss/RSSMarketsMain",
+    "lang": "en",
+    "region": "US",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "finance",
+      "investing"
+    ]
+  },
+  {
+    "url": "https://www.defensenews.com/arc/outboundfeeds/rss/?outputType=xml",
+    "lang": "en",
+    "region": "US",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "world-news"
+    ]
+  },
+  {
+    "url": "https://politifact.com/feed/",
+    "lang": "en",
+    "region": "US",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "politics-society"
+    ]
+  },
+  {
+    "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULFr5jq6MC_VCe1c5ciIZtk_w",
+    "lang": "en",
+    "region": "",
+    "kind": "video",
+    "nature": "media",
+    "tags": [
+      "world-news"
+    ]
+  },
+  {
+    "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULFi7jxgIOxcRaF4Q54U7lF3g",
+    "lang": "en",
+    "region": "US",
+    "kind": "video",
+    "nature": "media",
+    "tags": [
+      "politics-society",
+      "economics"
+    ]
+  },
+  {
+    "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULFtCL58_DaVdVRmev3yHK7pg",
+    "lang": "en",
+    "region": "US",
+    "kind": "video",
+    "nature": "media",
+    "tags": [
+      "politics-society"
+    ]
+  },
+  {
+    "url": "https://www.lawfaremedia.org/feeds/articles",
+    "lang": "en",
+    "region": "US",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "law",
+      "world-news"
+    ]
+  },
+  {
+    "url": "https://calculatedrisk.substack.com/feed",
+    "lang": "en",
+    "region": "US",
+    "kind": "article",
+    "nature": "personal",
+    "tags": [
+      "economics"
+    ]
+  },
+  {
+    "url": "https://www.brookings.edu/feed/?post_type=article",
+    "lang": "en",
+    "region": "US",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "politics-society",
+      "economics"
+    ]
+  },
+  {
+    "url": "https://www.rand.org/news/press.xml",
+    "lang": "en",
+    "region": "US",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "world-news",
+      "politics-society"
+    ]
+  },
+  {
+    "url": "https://www.piie.com/rss/update.xml",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "economics"
+    ]
+  },
+  {
+    "url": "https://www.pewresearch.org/feed/",
+    "lang": "en",
+    "region": "US",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "politics-society"
+    ]
+  },
+  {
+    "url": "https://www.aei.org/feed/",
+    "lang": "en",
+    "region": "US",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "economics",
+      "politics-society"
+    ]
+  },
+  {
+    "url": "https://cset.georgetown.edu/feed/",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "ai-data",
+      "world-news"
+    ]
+  },
+  {
+    "url": "https://www.atlanticcouncil.org/feed/",
+    "lang": "en",
+    "region": "US",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "world-news"
+    ]
+  },
+  {
+    "url": "https://www.cato.org/rss/recent-opeds",
+    "lang": "en",
+    "region": "US",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "economics",
+      "politics-society"
+    ]
+  },
+  {
+    "url": "https://www.hoover.org/rss.xml",
+    "lang": "en",
+    "region": "US",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "politics-society",
+      "world-news"
+    ]
+  },
+  {
+    "url": "https://www.census.gov/economic-indicators/indicator.xml",
+    "lang": "en",
+    "region": "US",
+    "kind": "article",
+    "nature": "official",
+    "tags": [
+      "economics"
+    ]
+  },
+  {
+    "url": "https://www.state.gov/rss-feed/press-releases/feed/",
+    "lang": "en",
+    "region": "US",
+    "kind": "article",
+    "nature": "official",
+    "tags": [
+      "world-news"
+    ]
+  },
+  {
+    "url": "https://www.whitehouse.gov/news/feed/",
+    "lang": "en",
+    "region": "US",
+    "kind": "article",
+    "nature": "official",
+    "tags": [
+      "domestic-politics"
+    ]
+  },
+  {
+    "url": "https://www.sec.gov/news/pressreleases.rss",
+    "lang": "en",
+    "region": "US",
+    "kind": "article",
+    "nature": "official",
+    "tags": [
+      "finance"
+    ]
+  },
+  {
+    "url": "https://www.nist.gov/news-events/news/rss.xml",
+    "lang": "en",
+    "region": "US",
+    "kind": "article",
+    "nature": "official",
+    "tags": [
+      "science",
+      "technology"
+    ]
+  },
+  {
+    "url": "https://www.defense.gov/DesktopModules/ArticleCS/RSS.ashx?ContentType=1&Site=945&max=10",
+    "lang": "en",
+    "region": "US",
+    "kind": "article",
+    "nature": "official",
+    "tags": [
+      "world-news"
+    ]
+  },
+  {
+    "url": "https://www.cbo.gov/publications/all/rss.xml",
+    "lang": "en",
+    "region": "US",
+    "kind": "article",
+    "nature": "official",
+    "tags": [
+      "economics",
+      "domestic-politics"
+    ]
+  },
+  {
+    "url": "https://feeds.bbci.co.uk/news/rss.xml",
+    "lang": "en",
+    "region": "GB",
+    "kind": "article",
+    "nature": "news",
+    "ownership": "public",
+    "tags": [
+      "politics-society"
+    ]
+  },
+  {
+    "url": "https://feeds.bbci.co.uk/news/science_and_environment/rss.xml",
+    "lang": "en",
+    "region": "GB",
+    "kind": "article",
+    "nature": "news",
+    "ownership": "public",
+    "tags": [
+      "science",
+      "environment"
+    ]
+  },
+  {
+    "url": "https://www.economist.com/finance-and-economics/rss.xml",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "economics",
+      "finance"
+    ]
+  },
+  {
+    "url": "https://feeds.skynews.com/feeds/rss/home.xml",
+    "lang": "en",
+    "region": "GB",
+    "kind": "article",
+    "nature": "news",
+    "tags": [
+      "politics-society"
+    ]
+  },
+  {
+    "url": "https://fullfact.org/feed/",
+    "lang": "en",
+    "region": "GB",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "politics-society"
+    ]
+  },
+  {
+    "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULFoUxsWakJucWg46KW5RsvPw",
+    "lang": "en",
+    "region": "",
+    "kind": "video",
+    "nature": "media",
+    "tags": [
+      "business",
+      "finance"
+    ]
+  },
+  {
+    "url": "https://www.bellingcat.com/feed/",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "world-news"
+    ]
+  },
+  {
+    "url": "https://ukandeu.ac.uk/feed/",
+    "lang": "en",
+    "region": "GB",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "domestic-politics",
+      "world-news"
+    ]
+  },
+  {
+    "url": "https://backofmind.substack.com/feed",
+    "lang": "en",
+    "region": "GB",
+    "kind": "article",
+    "nature": "personal",
+    "tags": [
+      "economics",
+      "finance"
+    ]
+  },
+  {
+    "url": "https://www.chathamhouse.org/path/83/feed.xml",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "world-news"
+    ]
+  },
+  {
+    "url": "https://www.resolutionfoundation.org/feed/",
+    "lang": "en",
+    "region": "GB",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "economics",
+      "politics-society"
+    ]
+  },
+  {
+    "url": "https://www.instituteforgovernment.org.uk/rss.xml",
+    "lang": "en",
+    "region": "GB",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "domestic-politics"
+    ]
+  },
+  {
+    "url": "https://www.niesr.ac.uk/feed",
+    "lang": "en",
+    "region": "GB",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "economics"
+    ]
+  },
+  {
+    "url": "https://www.cer.eu/rss.xml",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "world-news"
+    ]
+  },
+  {
+    "url": "https://www.bennettinstitute.cam.ac.uk/feed/",
+    "lang": "en",
+    "region": "GB",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "politics-society",
+      "economics"
+    ]
+  },
+  {
+    "url": "https://www.gov.uk/government/organisations/hm-treasury.atom",
+    "lang": "en",
+    "region": "GB",
+    "kind": "article",
+    "nature": "official",
+    "tags": [
+      "economics",
+      "finance"
+    ]
+  },
+  {
+    "url": "https://www.gov.uk/government/organisations/foreign-commonwealth-development-office.atom",
+    "lang": "en",
+    "region": "GB",
+    "kind": "article",
+    "nature": "official",
+    "tags": [
+      "world-news"
+    ]
+  },
+  {
+    "url": "https://www.gov.uk/government/organisations/department-for-science-innovation-and-technology.atom",
+    "lang": "en",
+    "region": "GB",
+    "kind": "article",
+    "nature": "official",
+    "tags": [
+      "science",
+      "technology"
+    ]
+  },
+  {
+    "url": "https://www.gov.uk/government/organisations/ministry-of-defence.atom",
+    "lang": "en",
+    "region": "GB",
+    "kind": "article",
+    "nature": "official",
+    "tags": [
+      "world-news"
+    ]
+  },
+  {
+    "url": "https://www.cbc.ca/webfeed/rss/rss-politics",
+    "lang": "en",
+    "region": "CA",
+    "kind": "article",
+    "nature": "news",
+    "ownership": "public",
+    "tags": [
+      "domestic-politics"
+    ]
+  },
+  {
+    "url": "https://www.cbc.ca/webfeed/rss/rss-technology",
+    "lang": "en",
+    "region": "CA",
+    "kind": "article",
+    "nature": "news",
+    "ownership": "public",
+    "tags": [
+      "technology",
+      "science"
+    ]
+  },
+  {
+    "url": "https://www.theglobeandmail.com/arc/outboundfeeds/rss/category/business/",
+    "lang": "en",
+    "region": "CA",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "business"
+    ]
+  },
+  {
+    "url": "https://www.theglobeandmail.com/arc/outboundfeeds/rss/category/politics/",
+    "lang": "en",
+    "region": "CA",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "domestic-politics"
+    ]
+  },
+  {
+    "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULFKjU3KzdbJE1EFcHVqXC3_g",
+    "lang": "en",
+    "region": "CA",
+    "kind": "video",
+    "nature": "news",
+    "ownership": "public",
+    "tags": [
+      "politics-society"
+    ]
+  },
+  {
+    "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULFsZYUb8C_19bWOCKF9jRwSg",
+    "lang": "en",
+    "region": "CA",
+    "kind": "video",
+    "nature": "media",
+    "tags": [
+      "politics-society"
+    ]
+  },
+  {
+    "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULFpHvNclapYpq8b0ZnGRoMeg",
+    "lang": "en",
+    "region": "",
+    "kind": "video",
+    "nature": "official",
+    "tags": [
+      "physics"
+    ]
+  },
+  {
+    "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULFY4EvEbIox0M4JuEsu5OKnQ",
+    "lang": "en",
+    "region": "CA",
+    "kind": "video",
+    "nature": "official",
+    "tags": [
+      "finance",
+      "economics"
+    ]
+  },
+  {
+    "url": "https://www.michaelgeist.ca/feed/",
+    "lang": "en",
+    "region": "CA",
+    "kind": "article",
+    "nature": "personal",
+    "tags": [
+      "law",
+      "technology"
+    ]
+  },
+  {
+    "url": "https://policyoptions.irpp.org/feed/",
+    "lang": "en",
+    "region": "CA",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "politics-society"
+    ]
+  },
+  {
+    "url": "https://thehub.ca/feed/",
+    "lang": "en",
+    "region": "CA",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "politics-society"
+    ]
+  },
+  {
+    "url": "https://cdhowe.org/feed/",
+    "lang": "en",
+    "region": "CA",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "economics"
+    ]
+  },
+  {
+    "url": "https://macdonaldlaurier.ca/feed/",
+    "lang": "en",
+    "region": "CA",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "politics-society",
+      "world-news"
+    ]
+  },
+  {
+    "url": "https://www.fraserinstitute.org/rss.xml",
+    "lang": "en",
+    "region": "CA",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "economics",
+      "politics-society"
+    ]
+  },
+  {
+    "url": "https://www150.statcan.gc.ca/n1/rss/dai-quo/0-eng.atom",
+    "lang": "en",
+    "region": "CA",
+    "kind": "article",
+    "nature": "official",
+    "tags": [
+      "economics"
+    ]
+  },
+  {
+    "url": "https://api.io.canada.ca/io-server/gc/news/en/v2?dept=departmentfinance&sort=publishedDate&orderBy=desc&pick=50&format=atom&atomtitle=Canada.ca",
+    "lang": "en",
+    "region": "CA",
+    "kind": "article",
+    "nature": "official",
+    "tags": [
+      "economics"
+    ]
+  },
+  {
+    "url": "https://api.io.canada.ca/io-server/gc/news/en/v2?dept=departmentofforeignaffairstradeanddevelopment&sort=publishedDate&orderBy=desc&pick=50&format=atom&atomtitle=Canada.ca",
+    "lang": "en",
+    "region": "CA",
+    "kind": "article",
+    "nature": "official",
+    "tags": [
+      "world-news"
+    ]
+  },
+  {
+    "url": "https://www.pbo-dpb.ca/en/feed.xml",
+    "lang": "en",
+    "region": "CA",
+    "kind": "article",
+    "nature": "official",
+    "tags": [
+      "economics"
+    ]
+  },
+  {
+    "url": "https://www.sbs.com.au/news/topic/latest/feed",
+    "lang": "en",
+    "region": "AU",
+    "kind": "article",
+    "nature": "news",
+    "ownership": "public",
+    "tags": [
+      "politics-society"
+    ]
+  },
+  {
+    "url": "https://www.smh.com.au/rss/business.xml",
+    "lang": "en",
+    "region": "AU",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "business"
+    ]
+  },
+  {
+    "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULFuuTCooIMbBFHNbPcSS70uw",
+    "lang": "en",
+    "region": "AU",
+    "kind": "video",
+    "nature": "news",
+    "ownership": "public",
+    "tags": [
+      "politics-society"
+    ]
+  },
+  {
+    "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULFRgFUxxVSDOrPFfWqs6yUiw",
+    "lang": "en",
+    "region": "AU",
+    "kind": "video",
+    "nature": "media",
+    "tags": [
+      "world-news"
+    ]
+  },
+  {
+    "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULFak3NZxjNnWip327vYL8RLA",
+    "lang": "en",
+    "region": "AU",
+    "kind": "video",
+    "nature": "official",
+    "tags": [
+      "science"
+    ]
+  },
+  {
+    "url": "https://www.aspistrategist.org.au/feed/",
+    "lang": "en",
+    "region": "AU",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "world-news"
+    ]
+  },
+  {
+    "url": "https://www.lowyinstitute.org/the-interpreter/rss.xml",
+    "lang": "en",
+    "region": "AU",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "world-news"
+    ]
+  },
+  {
+    "url": "https://grattan.edu.au/feed/",
+    "lang": "en",
+    "region": "AU",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "politics-society",
+      "economics"
+    ]
+  },
+  {
+    "url": "https://cpd.org.au/feed/",
+    "lang": "en",
+    "region": "AU",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "politics-society"
+    ]
+  },
+  {
+    "url": "https://perthusasia.edu.au/feed/",
+    "lang": "en",
+    "region": "AU",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "world-news"
+    ]
+  },
+  {
+    "url": "https://www.apra.gov.au/rss.xml",
+    "lang": "en",
+    "region": "AU",
+    "kind": "article",
+    "nature": "official",
+    "tags": [
+      "finance"
+    ]
+  },
+  {
+    "url": "https://www.pm.gov.au/rss.xml",
+    "lang": "en",
+    "region": "AU",
+    "kind": "article",
+    "nature": "official",
+    "tags": [
+      "domestic-politics"
+    ]
+  },
+  {
+    "url": "https://www.thehindu.com/business/Economy/feeder/default.rss",
+    "lang": "en",
+    "region": "IN",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "economics"
+    ]
+  },
+  {
+    "url": "https://indianexpress.com/feed/",
+    "lang": "en",
+    "region": "IN",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "politics-society"
+    ]
+  },
+  {
+    "url": "https://www.livemint.com/rss/economy",
+    "lang": "en",
+    "region": "IN",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "economics"
+    ]
+  },
+  {
+    "url": "https://www.business-standard.com/rss/economy-102.rss",
+    "lang": "en",
+    "region": "IN",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "economics"
+    ]
+  },
+  {
+    "url": "https://theprint.in/category/india/feed/",
+    "lang": "en",
+    "region": "IN",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "domestic-politics"
+    ]
+  },
+  {
+    "url": "https://www.altnews.in/feed/",
+    "lang": "en",
+    "region": "IN",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "politics-society"
+    ]
+  },
+  {
+    "url": "https://www.boomlive.in/google_feeds.xml",
+    "lang": "en",
+    "region": "IN",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "politics-society"
+    ]
+  },
+  {
+    "url": "https://www.downtoearth.org.in/feed",
+    "lang": "en",
+    "region": "IN",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "environment"
+    ]
+  },
+  {
+    "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULF3njZ48-FDxLleBYaP0SZIg",
+    "lang": "en",
+    "region": "IN",
+    "kind": "video",
+    "nature": "media",
+    "tags": [
+      "politics-society"
+    ]
+  },
+  {
+    "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULFJEDFSxHHOW1PpBccdSxOTA",
+    "lang": "en",
+    "region": "IN",
+    "kind": "video",
+    "nature": "media",
+    "tags": [
+      "politics-society"
+    ]
+  },
+  {
+    "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULFuyRsHZILrU7ZDIAbGASHdA",
+    "lang": "en",
+    "region": "IN",
+    "kind": "video",
+    "nature": "media",
+    "tags": [
+      "politics-society"
+    ]
+  },
+  {
+    "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULFw5hEVOTfz_AfzsNFWyNlNg",
+    "lang": "en",
+    "region": "IN",
+    "kind": "video",
+    "nature": "official",
+    "tags": [
+      "space-astronomy"
+    ]
+  },
+  {
+    "url": "https://www.livelaw.in/category/top-stories/google_feeds.xml",
+    "lang": "en",
+    "region": "IN",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "law"
+    ]
+  },
+  {
+    "url": "https://internetfreedom.in/rss",
+    "lang": "en",
+    "region": "IN",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "law",
+      "technology"
+    ]
+  },
+  {
+    "url": "https://www.gatewayhouse.in/feed/",
+    "lang": "en",
+    "region": "IN",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "world-news"
+    ]
+  },
+  {
+    "url": "https://cprindia.org/feed/",
+    "lang": "en",
+    "region": "IN",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "politics-society"
+    ]
+  },
+  {
+    "url": "https://icrier.org/feed/",
+    "lang": "en",
+    "region": "IN",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "economics"
+    ]
+  },
+  {
+    "url": "https://www.sebi.gov.in/sebirss.xml",
+    "lang": "en",
+    "region": "IN",
+    "kind": "article",
+    "nature": "official",
+    "tags": [
+      "finance",
+      "investing"
+    ]
+  },
+  {
+    "url": "https://www.straitstimes.com/news/asia/rss.xml",
+    "lang": "en",
+    "region": "SG",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "world-news"
+    ]
+  },
+  {
+    "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULF_Lnb8ZHqqgLbp-7hltuT9w",
+    "lang": "en",
+    "region": "SG",
+    "kind": "video",
+    "nature": "media",
+    "ownership": "public",
+    "tags": [
+      "politics-society"
+    ]
+  },
+  {
+    "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULF4p_I9eiRewn2KoU-nawrDg",
+    "lang": "en",
+    "region": "SG",
+    "kind": "video",
+    "nature": "media",
+    "tags": [
+      "politics-society"
+    ]
+  },
+  {
+    "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULF8JvbbaLkEvasinD1WDnWfA",
+    "lang": "en",
+    "region": "SG",
+    "kind": "video",
+    "nature": "media",
+    "tags": [
+      "world-news"
+    ]
+  },
+  {
+    "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULFAwZChE_HL5ueY6Zb9VKGpw",
+    "lang": "en",
+    "region": "SG",
+    "kind": "video",
+    "nature": "media",
+    "tags": [
+      "world-news"
+    ]
+  },
+  {
+    "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULF4EZ3SeI-rKff-TCXuFqxCg",
+    "lang": "en",
+    "region": "SG",
+    "kind": "video",
+    "nature": "official",
+    "tags": [
+      "finance",
+      "economics"
+    ]
+  },
+  {
+    "url": "https://fulcrum.sg/feed/",
+    "lang": "en",
+    "region": "SG",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "world-news"
+    ]
+  },
+  {
+    "url": "https://www.techinasia.com/feed",
+    "lang": "en",
+    "region": "SG",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "startups",
+      "technology"
+    ]
+  },
+  {
+    "url": "https://e27.co/feed/",
+    "lang": "en",
+    "region": "SG",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "startups",
+      "technology"
+    ]
+  },
+  {
+    "url": "https://www.academia.sg/feed/",
+    "lang": "en",
+    "region": "SG",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "politics-society",
+      "culture-humanities"
+    ]
+  },
+  {
+    "url": "https://www.siiaonline.org/feed/",
+    "lang": "en",
+    "region": "SG",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "world-news"
+    ]
+  },
+  {
+    "url": "https://www.pmo.gov.sg/newsroom/rss.xml",
+    "lang": "en",
+    "region": "SG",
+    "kind": "article",
+    "nature": "official",
+    "tags": [
+      "domestic-politics"
+    ]
+  },
+  {
+    "url": "https://www.meti.gov.sg/newsroom/rss.xml",
+    "lang": "en",
+    "region": "SG",
+    "kind": "article",
+    "nature": "official",
+    "tags": [
+      "economics",
+      "business"
+    ]
+  },
+  {
+    "url": "https://www.icij.org/feed/",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "politics-society",
+      "world-news"
+    ]
+  },
+  {
+    "url": "https://www.occrp.org/en/feed",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "politics-society",
+      "world-news"
+    ]
+  },
+  {
+    "url": "https://www.thenewhumanitarian.org/rss/all.xml",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "world-news"
+    ]
+  },
+  {
+    "url": "https://restofworld.org/feed/latest",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "technology"
+    ]
+  },
+  {
+    "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULF5O114-PQNYkurlTg6hekZw",
+    "lang": "en",
+    "region": "",
+    "kind": "video",
+    "nature": "official",
+    "tags": [
+      "world-news"
+    ]
+  },
+  {
+    "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULFE9mrcoX-oE-2f1BL-iPPoQ",
+    "lang": "en",
+    "region": "",
+    "kind": "video",
+    "nature": "official",
+    "tags": [
+      "economics",
+      "world-news"
+    ]
+  },
+  {
+    "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULF07-dOwgza1IguKA86jqxNA",
+    "lang": "en",
+    "region": "",
+    "kind": "video",
+    "nature": "official",
+    "tags": [
+      "health"
+    ]
+  },
+  {
+    "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULFrHXK2A9JtiexqwHuWGeSMg",
+    "lang": "en",
+    "region": "",
+    "kind": "video",
+    "nature": "official",
+    "tags": [
+      "physics"
+    ]
+  },
+  {
+    "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULFR-Ja1yBcjkhuQblxnroZJg",
+    "lang": "en",
+    "region": "",
+    "kind": "video",
+    "nature": "official",
+    "tags": [
+      "economics"
+    ]
+  },
+  {
+    "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULFYygxNuTTlq2neh6Fu6rP4Q",
+    "lang": "en",
+    "region": "",
+    "kind": "video",
+    "nature": "media",
+    "tags": [
+      "world-news"
+    ]
+  },
+  {
+    "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULFj015l-Gu66iB80-X_sr9tw",
+    "lang": "en",
+    "region": "",
+    "kind": "video",
+    "nature": "media",
+    "tags": [
+      "world-news"
+    ]
+  },
+  {
+    "url": "https://cepr.org/rss/vox-content",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "economics"
+    ]
+  },
+  {
+    "url": "https://www.project-syndicate.org/rss",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "world-news",
+      "economics"
+    ]
+  },
+  {
+    "url": "https://www.crisisgroup.org/rss",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "world-news"
+    ]
+  },
+  {
+    "url": "https://cepr.org/rss/discussion-paper",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "economics"
+    ]
+  },
+  {
+    "url": "https://press.un.org/en/rss.xml",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "official",
+    "tags": [
+      "world-news"
+    ]
+  },
+  {
+    "url": "https://www.wto.org/library/rss/latest_news_e.xml",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "official",
+    "tags": [
+      "economics",
+      "world-news"
+    ]
+  },
+  {
+    "url": "https://www.iaea.org/feeds/topnews",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "official",
+    "tags": [
+      "world-news",
+      "energy"
+    ]
+  },
+  {
+    "url": "https://www.ftchinese.com/rss/news",
+    "lang": "zh-Hans",
+    "region": "",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "business",
+      "economics"
+    ]
+  },
+  {
+    "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULFilwQlk62k1z7aUEZPOB6yw",
+    "lang": "zh-Hans",
+    "region": "",
+    "kind": "video",
+    "nature": "personal",
+    "tags": [
+      "economics",
+      "finance"
+    ]
+  },
+  {
+    "url": "https://chinadigitaltimes.net/chinese/feed/",
+    "lang": "zh-Hans",
+    "region": "CN",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "politics-society"
+    ]
+  },
+  {
+    "url": "https://www.stats.gov.cn/sj/zxfb/rss.xml",
+    "lang": "zh-Hans",
+    "region": "CN",
+    "kind": "article",
+    "nature": "official",
+    "tags": [
+      "economics"
+    ]
+  },
+  {
+    "url": "https://public.twreporter.org/rss/twreporter-rss.xml",
+    "lang": "zh-Hant",
+    "region": "TW",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "politics-society"
+    ]
+  },
+  {
+    "url": "https://udn.com/rssfeed/news/2/6638?ch=news",
+    "lang": "zh-Hant",
+    "region": "TW",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "politics-society"
+    ]
+  },
+  {
+    "url": "https://money.udn.com/rssfeed/news/1001/5591?ch=money",
+    "lang": "zh-Hant",
+    "region": "TW",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "business",
+      "finance"
+    ]
+  },
+  {
+    "url": "https://tfc-taiwan.org.tw/feed",
+    "lang": "zh-Hant",
+    "region": "TW",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "politics-society"
+    ]
+  },
+  {
+    "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULFbWm0FTcQgRyc--ZsAzGcRA",
+    "lang": "zh-Hant",
+    "region": "TW",
+    "kind": "video",
+    "nature": "media",
+    "tags": [
+      "politics-society"
+    ]
+  },
+  {
+    "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULFiWXd0nmBjlKROwzMyPV-Nw",
+    "lang": "zh-Hant",
+    "region": "TW",
+    "kind": "video",
+    "nature": "personal",
+    "tags": [
+      "politics-society"
+    ]
+  },
+  {
+    "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULFVNbTzo72WMFZUN9_sdBpBA",
+    "lang": "zh-Hant",
+    "region": "TW",
+    "kind": "video",
+    "nature": "news",
+    "ownership": "public",
+    "tags": [
+      "politics-society"
+    ]
+  },
+  {
+    "url": "https://whogovernstw.org/feed/",
+    "lang": "zh-Hant",
+    "region": "TW",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "domestic-politics"
+    ]
+  },
+  {
+    "url": "https://feeds.feedburner.com/TheNewsLens",
+    "lang": "zh-Hant",
+    "region": "TW",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "politics-society"
+    ]
+  },
+  {
+    "url": "https://www.mygopen.com/feeds/posts/default",
+    "lang": "zh-Hant",
+    "region": "TW",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "politics-society"
+    ]
+  },
+  {
+    "url": "https://www.cier.edu.tw/feed/",
+    "lang": "zh-Hant",
+    "region": "TW",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "economics"
+    ]
+  },
+  {
+    "url": "https://www.ey.gov.tw/RSS_Content.aspx?ModuleType=3",
+    "lang": "zh-Hant",
+    "region": "TW",
+    "kind": "article",
+    "nature": "official",
+    "tags": [
+      "domestic-politics"
+    ]
+  },
+  {
+    "url": "https://www.cbc.gov.tw/tw/rss-302-1.xml",
+    "lang": "zh-Hant",
+    "region": "TW",
+    "kind": "article",
+    "nature": "official",
+    "tags": [
+      "finance",
+      "economics"
+    ]
+  },
+  {
+    "url": "https://www.stat.gov.tw/OpenDataForm.aspx?s=284D8E258E07B321&isRssFeed=1",
+    "lang": "zh-Hant",
+    "region": "TW",
+    "kind": "article",
+    "nature": "official",
+    "tags": [
+      "economics"
+    ]
+  },
+  {
+    "url": "https://www.nstc.gov.tw/nstc/rss/newsdata",
+    "lang": "zh-Hant",
+    "region": "TW",
+    "kind": "article",
+    "nature": "official",
+    "tags": [
+      "science",
+      "technology"
+    ]
+  },
+  {
+    "url": "https://rthk.hk/rthk/news/rss/c_expressnews_cfinance.xml",
+    "lang": "zh-Hant",
+    "region": "HK",
+    "kind": "article",
+    "nature": "news",
+    "ownership": "state",
+    "tags": [
+      "business",
+      "finance"
+    ]
+  },
+  {
+    "url": "https://thewitnesshk.com/feed/",
+    "lang": "zh-Hant",
+    "region": "HK",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "law",
+      "politics-society"
+    ]
+  },
+  {
+    "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULFYRpTuLTvC7S6zfATKNfDXw",
+    "lang": "zh-Hant",
+    "region": "HK",
+    "kind": "video",
+    "nature": "media",
+    "tags": [
+      "law",
+      "politics-society"
+    ]
+  },
+  {
+    "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULFdRnXk2yE-4olVkgz0tECvw",
+    "lang": "zh-Hant",
+    "region": "HK",
+    "kind": "video",
+    "nature": "official",
+    "tags": [
+      "science",
+      "technology"
+    ]
+  },
+  {
+    "url": "https://www.news.gov.hk/tc/common/html/topstories.rss.xml",
+    "lang": "zh-Hant",
+    "region": "HK",
+    "kind": "article",
+    "nature": "official",
+    "tags": [
+      "domestic-politics"
+    ]
+  },
+  {
+    "url": "https://www.info.gov.hk/gia/rss/general_zh.xml",
+    "lang": "zh-Hant",
+    "region": "HK",
+    "kind": "article",
+    "nature": "official",
+    "tags": [
+      "domestic-politics"
+    ]
+  },
+  {
+    "url": "https://www.hkma.gov.hk/chi/other-information/rss/rss_press-release.xml",
+    "lang": "zh-Hant",
+    "region": "HK",
+    "kind": "article",
+    "nature": "official",
+    "tags": [
+      "finance"
+    ]
+  },
+  {
+    "url": "https://www.altnews.in/hindi/feed/",
+    "lang": "hi",
+    "region": "IN",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "politics-society"
+    ]
+  },
+  {
+    "url": "https://www.vishvasnews.com/feed/",
+    "lang": "hi",
+    "region": "IN",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "politics-society"
+    ]
+  },
+  {
+    "url": "https://hindi.boomlive.in/google_feeds.xml",
+    "lang": "hi",
+    "region": "IN",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "politics-society"
+    ]
+  },
+  {
+    "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULFc7pPNFBvIhI4iV7m8plJuA",
+    "lang": "hi",
+    "region": "",
+    "kind": "video",
+    "nature": "news",
+    "ownership": "public",
+    "tags": [
+      "politics-society"
+    ]
+  },
+  {
+    "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULFustbySVJGb659WDpdkeATg",
+    "lang": "hi",
+    "region": "IN",
+    "kind": "video",
+    "nature": "media",
+    "tags": [
+      "politics-society"
+    ]
+  },
+  {
+    "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULF0yXUUIaPVAqZLgRjvtMftw",
+    "lang": "hi",
+    "region": "IN",
+    "kind": "video",
+    "nature": "personal",
+    "tags": [
+      "politics-society"
+    ]
+  },
+  {
+    "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULFKwucPzHZ7zCUIf7If-Wo1g",
+    "lang": "hi",
+    "region": "IN",
+    "kind": "video",
+    "nature": "news",
+    "ownership": "public",
+    "tags": [
+      "politics-society"
+    ]
+  },
+  {
+    "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULFrC8mOqJQpoB7NuIMKIS6rQ",
+    "lang": "hi",
+    "region": "IN",
+    "kind": "video",
+    "nature": "media",
+    "tags": [
+      "schools",
+      "politics-society"
+    ]
+  },
+  {
+    "url": "https://thewirehindi.com/feed/",
+    "lang": "hi",
+    "region": "IN",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "politics-society"
+    ]
+  },
+  {
+    "url": "https://hindi.newslaundry.com/feed",
+    "lang": "hi",
+    "region": "IN",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "politics-society"
+    ]
+  },
+  {
+    "url": "https://www.gaonconnection.com/feed",
+    "lang": "hi",
+    "region": "IN",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "politics-society",
+      "local"
+    ]
+  },
+  {
+    "url": "https://vigyanvishwa.in/feed/",
+    "lang": "hi",
+    "region": "",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "science"
+    ]
+  },
+  {
+    "url": "https://hindi.gizbot.com/rss/gizbot-hindi-fb.xml",
+    "lang": "hi",
+    "region": "",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "gadgets",
+      "technology"
+    ]
+  },
+  {
+    "url": "https://pib.gov.in/RssMain.aspx?ModId=6&Lang=2&Regid=3",
+    "lang": "hi",
+    "region": "IN",
+    "kind": "article",
+    "nature": "official",
+    "tags": [
+      "domestic-politics"
+    ]
+  },
+  {
+    "url": "https://e00-elmundo.uecdn.es/elmundo/rss/portada.xml",
+    "lang": "es",
+    "region": "ES",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "politics-society"
+    ]
+  },
+  {
+    "url": "https://maldita.es/feed/",
+    "lang": "es",
+    "region": "ES",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "politics-society"
+    ]
+  },
+  {
+    "url": "https://civio.es/feed/",
+    "lang": "es",
+    "region": "ES",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "politics-society"
+    ]
+  },
+  {
+    "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULF9Lt75VQd3cq98dNW7la0Pw",
+    "lang": "es",
+    "region": "ES",
+    "kind": "video",
+    "nature": "media",
+    "tags": [
+      "world-news"
+    ]
+  },
+  {
+    "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULF2sbPyIvF9U7Rk-6b_MggGw",
+    "lang": "es",
+    "region": "ES",
+    "kind": "video",
+    "nature": "media",
+    "tags": [
+      "politics-society"
+    ]
+  },
+  {
+    "url": "https://agendapublica.es/rss/",
+    "lang": "es",
+    "region": "ES",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "politics-society"
+    ]
+  },
+  {
+    "url": "https://elordenmundial.com/feed/",
+    "lang": "es",
+    "region": "",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "world-news"
+    ]
+  },
+  {
+    "url": "https://www.microsiervos.com/index.xml",
+    "lang": "es",
+    "region": "",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "technology",
+      "science"
+    ]
+  },
+  {
+    "url": "https://www.realinstitutoelcano.org/feed/",
+    "lang": "es",
+    "region": "ES",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "world-news"
+    ]
+  },
+  {
+    "url": "https://fedea.net/feed/",
+    "lang": "es",
+    "region": "ES",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "economics"
+    ]
+  },
+  {
+    "url": "https://www.lamoncloa.gob.es/Paginas/rss.aspx?tipo=1",
+    "lang": "es",
+    "region": "ES",
+    "kind": "article",
+    "nature": "official",
+    "tags": [
+      "domestic-politics"
+    ]
+  },
+  {
+    "url": "https://www.airef.es/es/feed/",
+    "lang": "es",
+    "region": "ES",
+    "kind": "article",
+    "nature": "official",
+    "tags": [
+      "economics"
+    ]
+  },
+  {
+    "url": "https://www.bde.es/wbe/es/inicio/rss/rss-noticias/",
+    "lang": "es",
+    "region": "ES",
+    "kind": "article",
+    "nature": "official",
+    "tags": [
+      "finance",
+      "economics"
+    ]
+  },
+  {
+    "url": "https://www.ine.es/dyngs/Prensa/es/rssNovedades.xml",
+    "lang": "es",
+    "region": "ES",
+    "kind": "article",
+    "nature": "official",
+    "tags": [
+      "economics"
+    ]
+  },
+  {
+    "url": "https://www.eluniversal.com.mx/arc/outboundfeeds/rss/?outputType=xml",
+    "lang": "es",
+    "region": "MX",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "politics-society"
+    ]
+  },
+  {
+    "url": "https://contralacorrupcion.mx/feed/",
+    "lang": "es",
+    "region": "MX",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "politics-society",
+      "law"
+    ]
+  },
+  {
+    "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULFafNntv_qTQB26AvbEQNHPw",
+    "lang": "es",
+    "region": "MX",
+    "kind": "video",
+    "nature": "media",
+    "tags": [
+      "politics-society"
+    ]
+  },
+  {
+    "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULF2SEk1w7DgoHs_G3w1biz-w",
+    "lang": "es",
+    "region": "MX",
+    "kind": "video",
+    "nature": "media",
+    "tags": [
+      "politics-society"
+    ]
+  },
+  {
+    "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULFI68d5w0hi0Cano-gI_vfFA",
+    "lang": "es",
+    "region": "MX",
+    "kind": "video",
+    "nature": "official",
+    "tags": [
+      "finance",
+      "economics"
+    ]
+  },
+  {
+    "url": "https://www.nexos.com.mx/?feed=rss2",
+    "lang": "es",
+    "region": "MX",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "politics-society",
+      "culture-humanities"
+    ]
+  },
+  {
+    "url": "https://www.xataka.com.mx/feedburner.xml",
+    "lang": "es",
+    "region": "MX",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "technology",
+      "gadgets"
+    ]
+  },
+  {
+    "url": "https://piedepagina.mx/feed/",
+    "lang": "es",
+    "region": "MX",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "politics-society"
+    ]
+  },
+  {
+    "url": "https://imco.org.mx/feed/",
+    "lang": "es",
+    "region": "MX",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "economics"
+    ]
+  },
+  {
+    "url": "https://www.mexicoevalua.org/feed/",
+    "lang": "es",
+    "region": "MX",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "politics-society",
+      "law"
+    ]
+  },
+  {
+    "url": "https://mexicocomovamos.mx/feed/",
+    "lang": "es",
+    "region": "MX",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "economics"
+    ]
+  },
+  {
+    "url": "https://ceey.org.mx/feed/",
+    "lang": "es",
+    "region": "MX",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "economics",
+      "politics-society"
+    ]
+  },
+  {
+    "url": "https://fundar.org.mx/feed/",
+    "lang": "es",
+    "region": "MX",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "politics-society"
+    ]
+  },
+  {
+    "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULFba3hpU7EFBSk817y9qZkiA",
+    "lang": "es",
+    "region": "AR",
+    "kind": "video",
+    "nature": "media",
+    "tags": [
+      "politics-society"
+    ]
+  },
+  {
+    "url": "https://www.clarin.com/rss/lo-ultimo/",
+    "lang": "es",
+    "region": "AR",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "politics-society"
+    ]
+  },
+  {
+    "url": "https://www.ambito.com/rss/pages/home.xml",
+    "lang": "es",
+    "region": "AR",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "business",
+      "finance"
+    ]
+  },
+  {
+    "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULFyxig93YR3E9UiGO8BZhugg",
+    "lang": "es",
+    "region": "AR",
+    "kind": "video",
+    "nature": "media",
+    "tags": [
+      "politics-society"
+    ]
+  },
+  {
+    "url": "https://www.eldiarioar.com/rss/",
+    "lang": "es",
+    "region": "AR",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "politics-society"
+    ]
+  },
+  {
+    "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULFNIgVU978IgCkql1E2qWuNg",
+    "lang": "es",
+    "region": "AR",
+    "kind": "video",
+    "nature": "official",
+    "tags": [
+      "science"
+    ]
+  },
+  {
+    "url": "https://www.revistaanfibia.com/feed/",
+    "lang": "es",
+    "region": "AR",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "politics-society",
+      "culture-humanities"
+    ]
+  },
+  {
+    "url": "https://www.cenital.com/feed/",
+    "lang": "es",
+    "region": "AR",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "politics-society",
+      "economics"
+    ]
+  },
+  {
+    "url": "https://www.cippec.org/feed/",
+    "lang": "es",
+    "region": "AR",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "politics-society"
+    ]
+  },
+  {
+    "url": "https://www.argentina.gob.ar/rss.xml",
+    "lang": "es",
+    "region": "AR",
+    "kind": "article",
+    "nature": "official",
+    "tags": [
+      "domestic-politics"
+    ]
+  },
+  {
+    "url": "https://www.semana.com/arc/outboundfeeds/rss/?outputType=xml",
+    "lang": "es",
+    "region": "CO",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "politics-society"
+    ]
+  },
+  {
+    "url": "https://www.portafolio.co/rss/economia.xml",
+    "lang": "es",
+    "region": "CO",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "economics",
+      "business"
+    ]
+  },
+  {
+    "url": "https://cambiocolombia.com/feeds/articulos/",
+    "lang": "es",
+    "region": "CO",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "politics-society"
+    ]
+  },
+  {
+    "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULFFYdMS-M4mRdbxPuErz1CVw",
+    "lang": "es",
+    "region": "CO",
+    "kind": "video",
+    "nature": "media",
+    "tags": [
+      "politics-society"
+    ]
+  },
+  {
+    "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULF2Xq2PK-got3Rtz9ZJ32hLQ",
+    "lang": "es",
+    "region": "CO",
+    "kind": "video",
+    "nature": "news",
+    "tags": [
+      "politics-society"
+    ]
+  },
+  {
+    "url": "https://cuestionpublica.com/feed/",
+    "lang": "es",
+    "region": "CO",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "politics-society"
+    ]
+  },
+  {
+    "url": "https://www.enter.co/feed/",
+    "lang": "es",
+    "region": "CO",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "technology",
+      "gadgets"
+    ]
+  },
+  {
+    "url": "https://www.dejusticia.org/feed/",
+    "lang": "es",
+    "region": "CO",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "politics-society",
+      "law"
+    ]
+  },
+  {
+    "url": "https://www.fastcheck.cl/feed/",
+    "lang": "es",
+    "region": "CL",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "politics-society"
+    ]
+  },
+  {
+    "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULFpOAcjJNAp0Y0fhznRrXIJQ",
+    "lang": "es",
+    "region": "CL",
+    "kind": "video",
+    "nature": "media",
+    "tags": [
+      "politics-society"
+    ]
+  },
+  {
+    "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULFBLXfkzobiUiiYZav6EO_pg",
+    "lang": "es",
+    "region": "CL",
+    "kind": "video",
+    "nature": "official",
+    "tags": [
+      "finance",
+      "economics"
+    ]
+  },
+  {
+    "url": "https://www.ex-ante.cl/feed/",
+    "lang": "es",
+    "region": "CL",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "politics-society"
+    ]
+  },
+  {
+    "url": "https://interferencia.cl/rss.xml",
+    "lang": "es",
+    "region": "CL",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "politics-society"
+    ]
+  },
+  {
+    "url": "https://www.fayerwayer.com/arc/outboundfeeds/rss/?outputType=xml",
+    "lang": "es",
+    "region": "",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "technology",
+      "gadgets"
+    ]
+  },
+  {
+    "url": "https://espaciopublico.cl/feed/",
+    "lang": "es",
+    "region": "CL",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "politics-society"
+    ]
+  },
+  {
+    "url": "https://lyd.org/feed/",
+    "lang": "es",
+    "region": "CL",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "economics",
+      "politics-society"
+    ]
+  },
+  {
+    "url": "https://valor.globo.com/rss/valor",
+    "lang": "pt-BR",
+    "region": "BR",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "business",
+      "economics"
+    ]
+  },
+  {
+    "url": "https://www.estadao.com.br/arc/outboundfeeds/feeds/rss/sections/politica/?body=%7B%22layout%22:%22google-news%22%7D",
+    "lang": "pt-BR",
+    "region": "BR",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "domestic-politics"
+    ]
+  },
+  {
+    "url": "https://piaui.folha.uol.com.br/feed/",
+    "lang": "pt-BR",
+    "region": "BR",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "politics-society",
+      "culture-humanities"
+    ]
+  },
+  {
+    "url": "https://www.aosfatos.org/noticias/feed/",
+    "lang": "pt-BR",
+    "region": "BR",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "politics-society"
+    ]
+  },
+  {
+    "url": "https://lupa.uol.com.br/feed",
+    "lang": "pt-BR",
+    "region": "BR",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "politics-society"
+    ]
+  },
+  {
+    "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULFp6RRaz93Pt2xYZoEye_rLA",
+    "lang": "pt-BR",
+    "region": "BR",
+    "kind": "video",
+    "nature": "news",
+    "tags": [
+      "politics-society"
+    ]
+  },
+  {
+    "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULFSTlOTcyUmzvhQi6F8lFi5w",
+    "lang": "pt-BR",
+    "region": "",
+    "kind": "video",
+    "nature": "personal",
+    "tags": [
+      "science",
+      "biology"
+    ]
+  },
+  {
+    "url": "https://www.jota.info/feed",
+    "lang": "pt-BR",
+    "region": "BR",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "law",
+      "politics-society"
+    ]
+  },
+  {
+    "url": "https://igarape.org.br/feed/",
+    "lang": "pt-BR",
+    "region": "BR",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "politics-society",
+      "world-news"
+    ]
+  },
+  {
+    "url": "https://www.bcb.gov.br/api/feed/sitebcb/sitefeeds/noticias",
+    "lang": "pt-BR",
+    "region": "BR",
+    "kind": "article",
+    "nature": "official",
+    "tags": [
+      "finance",
+      "economics"
+    ]
+  },
+  {
+    "url": "https://www12.senado.leg.br/noticias/RSS",
+    "lang": "pt-BR",
+    "region": "BR",
+    "kind": "article",
+    "nature": "official",
+    "tags": [
+      "domestic-politics"
+    ]
+  },
+  {
+    "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULFbq602VAyUp_clDNe73Dr_w",
+    "lang": "pt-BR",
+    "region": "PT",
+    "kind": "video",
+    "nature": "official",
+    "tags": [
+      "finance",
+      "economics"
+    ]
+  },
+  {
+    "url": "https://shifter.pt/feed/",
+    "lang": "pt-BR",
+    "region": "PT",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "culture-humanities",
+      "technology"
+    ]
+  },
+  {
+    "url": "https://pplware.sapo.pt/feed/",
+    "lang": "pt-BR",
+    "region": "PT",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "technology",
+      "gadgets"
+    ]
+  },
+  {
+    "url": "https://amensagem.pt/feed/",
+    "lang": "pt-BR",
+    "region": "PT",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "local",
+      "politics-society"
+    ]
+  },
+  {
+    "url": "https://www.ipp-jcs.org/feed/",
+    "lang": "pt-BR",
+    "region": "PT",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "politics-society",
+      "economics"
+    ]
+  },
+  {
+    "url": "https://arij.net/feed/",
+    "lang": "ar",
+    "region": "",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "politics-society"
+    ]
+  },
+  {
+    "url": "https://misbar.com/rss",
+    "lang": "ar",
+    "region": "",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "politics-society"
+    ]
+  },
+  {
+    "url": "https://fatabyyano.net/feed/",
+    "lang": "ar",
+    "region": "",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "politics-society"
+    ]
+  },
+  {
+    "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULF3DzYF1Y0c-6cTD0ZpexjKw",
+    "lang": "ar",
+    "region": "",
+    "kind": "video",
+    "nature": "media",
+    "tags": [
+      "politics-society"
+    ]
+  },
+  {
+    "url": "https://daraj.media/feed/",
+    "lang": "ar",
+    "region": "",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "politics-society"
+    ]
+  },
+  {
+    "url": "https://www.arabbarometer.org/feed/",
+    "lang": "ar",
+    "region": "",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "politics-society"
+    ]
+  },
+  {
+    "url": "https://www.madamasr.com/ar/feed/",
+    "lang": "ar",
+    "region": "EG",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "politics-society"
+    ]
+  },
+  {
+    "url": "https://www.almasryalyoum.com/rss/rssfeeds",
+    "lang": "ar",
+    "region": "EG",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "politics-society"
+    ]
+  },
+  {
+    "url": "https://enterpriseam.com/egypt-ar/feed/",
+    "lang": "ar",
+    "region": "EG",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "business",
+      "economics"
+    ]
+  },
+  {
+    "url": "https://eipr.org/rss.xml",
+    "lang": "ar",
+    "region": "EG",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "politics-society",
+      "law"
+    ]
+  },
+  {
+    "url": "https://qna.org.qa/ar-QA/Pages/RSS-Feeds/Qatar",
+    "lang": "ar",
+    "region": "QA",
+    "kind": "article",
+    "nature": "news",
+    "ownership": "state",
+    "tags": [
+      "domestic-politics"
+    ]
+  },
+  {
+    "url": "https://qna.org.qa/ar-QA/Pages/RSS-Feeds/Economy-Local",
+    "lang": "ar",
+    "region": "QA",
+    "kind": "article",
+    "nature": "news",
+    "ownership": "state",
+    "tags": [
+      "economics",
+      "business"
+    ]
+  },
+  {
+    "url": "https://www.almodon.com/rss",
+    "lang": "ar",
+    "region": "LB",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "politics-society"
+    ]
+  },
+  {
+    "url": "https://www.arab48.com/rss",
+    "lang": "ar",
+    "region": "IL",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "politics-society"
+    ]
+  },
+  {
+    "url": "https://syriadirect.org/ar/feed/",
+    "lang": "ar",
+    "region": "SY",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "politics-society"
+    ]
+  },
+  {
+    "url": "https://www.ammonnews.net/rss.php?type=news&id=3",
+    "lang": "ar",
+    "region": "JO",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "economics",
+      "business"
+    ]
+  },
+  {
+    "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULFPCp8lyWOteM4DkJtHrZh2w",
+    "lang": "ar",
+    "region": "",
+    "kind": "video",
+    "nature": "media",
+    "tags": [
+      "politics-society",
+      "culture-humanities"
+    ]
+  },
+  {
+    "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULFNNjm8FprfhvcOoLpBj69tw",
+    "lang": "ar",
+    "region": "",
+    "kind": "video",
+    "nature": "media",
+    "tags": [
+      "politics-society"
+    ]
+  },
+  {
+    "url": "https://www.francetvinfo.fr/titres.rss",
+    "lang": "fr",
+    "region": "FR",
+    "kind": "article",
+    "nature": "news",
+    "ownership": "public",
+    "tags": [
+      "politics-society"
+    ]
+  },
+  {
+    "url": "https://www.liberation.fr/arc/outboundfeeds/rss-all/?outputType=xml",
+    "lang": "fr",
+    "region": "FR",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "politics-society"
+    ]
+  },
+  {
+    "url": "https://www.lemonde.fr/les-decodeurs/rss_full.xml",
+    "lang": "fr",
+    "region": "FR",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "politics-society"
+    ]
+  },
+  {
+    "url": "https://www.sciencesetavenir.fr/rss.xml",
+    "lang": "fr",
+    "region": "",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "science"
+    ]
+  },
+  {
+    "url": "https://disclose.ngo/feed/",
+    "lang": "fr",
+    "region": "FR",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "politics-society"
+    ]
+  },
+  {
+    "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULFiL5cr7kZyfhQmfspVPCdOQ",
+    "lang": "fr",
+    "region": "FR",
+    "kind": "video",
+    "nature": "official",
+    "tags": [
+      "finance",
+      "economics"
+    ]
+  },
+  {
+    "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULFHGMBrXUzClgjEzBMei-Jdw",
+    "lang": "fr",
+    "region": "",
+    "kind": "video",
+    "nature": "media",
+    "ownership": "public",
+    "tags": [
+      "world-news",
+      "history"
+    ]
+  },
+  {
+    "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULFckz6n8QccTd6K_xdwKqa0A",
+    "lang": "fr",
+    "region": "",
+    "kind": "video",
+    "nature": "news",
+    "tags": [
+      "world-news"
+    ]
+  },
+  {
+    "url": "https://legrandcontinent.eu/fr/feed/",
+    "lang": "fr",
+    "region": "",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "world-news"
+    ]
+  },
+  {
+    "url": "https://www.lessurligneurs.eu/feed/",
+    "lang": "fr",
+    "region": "FR",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "law",
+      "politics-society"
+    ]
+  },
+  {
+    "url": "https://theconversation.com/fr/articles.atom",
+    "lang": "fr",
+    "region": "FR",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "science",
+      "culture-humanities"
+    ]
+  },
+  {
+    "url": "https://www.lemonde.fr/blog/piketty/feed/",
+    "lang": "fr",
+    "region": "FR",
+    "kind": "article",
+    "nature": "personal",
+    "tags": [
+      "economics"
+    ]
+  },
+  {
+    "url": "https://www.iris-france.org/feed/",
+    "lang": "fr",
+    "region": "FR",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "world-news"
+    ]
+  },
+  {
+    "url": "https://tnova.fr/feed/",
+    "lang": "fr",
+    "region": "FR",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "politics-society"
+    ]
+  },
+  {
+    "url": "https://www.ccomptes.fr/fr/rss/general",
+    "lang": "fr",
+    "region": "FR",
+    "kind": "article",
+    "nature": "official",
+    "tags": [
+      "economics",
+      "domestic-politics"
+    ]
+  },
+  {
+    "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULFlxaaAzHu1B5EoTtBYea7ig",
+    "lang": "fr",
+    "region": "CA",
+    "kind": "video",
+    "nature": "news",
+    "ownership": "public",
+    "tags": [
+      "politics-society"
+    ]
+  },
+  {
+    "url": "https://lactualite.com/feed/",
+    "lang": "fr",
+    "region": "CA",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "politics-society"
+    ]
+  },
+  {
+    "url": "https://pivot.quebec/feed/",
+    "lang": "fr",
+    "region": "CA",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "politics-society"
+    ]
+  },
+  {
+    "url": "https://www.quebecscience.qc.ca/feed/",
+    "lang": "fr",
+    "region": "CA",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "science"
+    ]
+  },
+  {
+    "url": "https://www.sciencepresse.qc.ca/rss.xml",
+    "lang": "fr",
+    "region": "CA",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "science"
+    ]
+  },
+  {
+    "url": "https://iris-recherche.qc.ca/feed/",
+    "lang": "fr",
+    "region": "CA",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "economics",
+      "politics-society"
+    ]
+  },
+  {
+    "url": "https://www.quebec.ca/fil-de-presse.rss",
+    "lang": "fr",
+    "region": "CA",
+    "kind": "article",
+    "nature": "official",
+    "tags": [
+      "domestic-politics"
+    ]
+  },
+  {
+    "url": "https://www.lalibre.be/arc/outboundfeeds/rss/?outputType=xml",
+    "lang": "fr",
+    "region": "BE",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "politics-society"
+    ]
+  },
+  {
+    "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULFNG9VVd57cl3Rcq8cSgpZlQ",
+    "lang": "fr",
+    "region": "BE",
+    "kind": "video",
+    "nature": "news",
+    "ownership": "public",
+    "tags": [
+      "politics-society"
+    ]
+  },
+  {
+    "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULF4f0qvPJLqGTuLyy2iHOd-g",
+    "lang": "fr",
+    "region": "BE",
+    "kind": "video",
+    "nature": "news",
+    "ownership": "public",
+    "tags": [
+      "politics-society"
+    ]
+  },
+  {
+    "url": "https://medor.coop/rss.xml",
+    "lang": "fr",
+    "region": "BE",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "politics-society"
+    ]
+  },
+  {
+    "url": "https://www.alterechos.be/feed/",
+    "lang": "fr",
+    "region": "BE",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "politics-society"
+    ]
+  },
+  {
+    "url": "https://grip.org/feed/",
+    "lang": "fr",
+    "region": "BE",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "world-news"
+    ]
+  },
+  {
+    "url": "https://www.nbb.be/fr/news_rss.xml",
+    "lang": "fr",
+    "region": "BE",
+    "kind": "article",
+    "nature": "official",
+    "tags": [
+      "finance",
+      "economics"
+    ]
+  },
+  {
+    "url": "https://www.nbb.be/fr/publication_rss.xml",
+    "lang": "fr",
+    "region": "BE",
+    "kind": "article",
+    "nature": "official",
+    "tags": [
+      "economics",
+      "finance"
+    ]
+  },
+  {
+    "url": "https://www.letemps.ch/articles.rss",
+    "lang": "fr",
+    "region": "CH",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "politics-society"
+    ]
+  },
+  {
+    "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULFlTOqr6qe-BmwwXDrcmuEhg",
+    "lang": "fr",
+    "region": "CH",
+    "kind": "video",
+    "nature": "news",
+    "ownership": "public",
+    "tags": [
+      "politics-society"
+    ]
+  },
+  {
+    "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULFlMJeVIVyGp-3_kWtspkS0Q",
+    "lang": "fr",
+    "region": "CH",
+    "kind": "video",
+    "nature": "official",
+    "tags": [
+      "science",
+      "technology"
+    ]
+  },
+  {
+    "url": "https://www.heidi.news/articles.rss",
+    "lang": "fr",
+    "region": "CH",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "science",
+      "health"
+    ]
+  },
+  {
+    "url": "https://www.avenir-suisse.ch/fr/feed/",
+    "lang": "fr",
+    "region": "CH",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "economics",
+      "politics-society"
+    ]
+  },
+  {
+    "url": "https://www.newsd.admin.ch/newsd/feeds/rss?lang=fr&org-nr=1&topic=&keyword=&offer-nr=&catalogueElement=&kind=M,R&start_date=&end_date=&end_index=50",
+    "lang": "fr",
+    "region": "CH",
+    "kind": "article",
+    "nature": "official",
+    "tags": [
+      "domestic-politics"
+    ]
+  },
+  {
+    "url": "https://www.snb.ch/public/fr/rss/news",
+    "lang": "fr",
+    "region": "CH",
+    "kind": "article",
+    "nature": "official",
+    "tags": [
+      "finance",
+      "economics"
+    ]
+  },
+  {
+    "url": "https://www.newsd.admin.ch/newsd/feeds/rss?lang=fr&org-nr=317&topic=&keyword=&offer-nr=&catalogueElement=&kind=M,R&start_date=&end_date=&end_index=50",
+    "lang": "fr",
+    "region": "CH",
+    "kind": "article",
+    "nature": "official",
+    "tags": [
+      "economics"
+    ]
+  },
+  {
+    "url": "https://www.lemonde.fr/afrique/rss_full.xml",
+    "lang": "fr",
+    "region": "",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "world-news"
+    ]
+  },
+  {
+    "url": "https://lequotidien.sn/feed/",
+    "lang": "fr",
+    "region": "SN",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "politics-society"
+    ]
+  },
+  {
+    "url": "https://lefaso.net/spip.php?page=backend",
+    "lang": "fr",
+    "region": "BF",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "politics-society"
+    ]
+  },
+  {
+    "url": "https://www.journalducameroun.com/feed/",
+    "lang": "fr",
+    "region": "CM",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "politics-society"
+    ]
+  },
+  {
+    "url": "https://www.studiotamani.org/feed/",
+    "lang": "fr",
+    "region": "ML",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "politics-society"
+    ]
+  },
+  {
+    "url": "https://lanouvelletribune.info/feed/",
+    "lang": "fr",
+    "region": "BJ",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "politics-society"
+    ]
+  },
+  {
+    "url": "https://www.agenceecofin.com/component/obrss/agence-ecofin-full",
+    "lang": "fr",
+    "region": "",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "business",
+      "economics"
+    ]
+  },
+  {
+    "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULFm4fSpMpPIZ9z6KHoezLUAg",
+    "lang": "fr",
+    "region": "",
+    "kind": "video",
+    "nature": "news",
+    "ownership": "public",
+    "tags": [
+      "world-news"
+    ]
+  },
+  {
+    "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULFHuTuRSoBk7gVqHN3yWLoOA",
+    "lang": "fr",
+    "region": "",
+    "kind": "video",
+    "nature": "official",
+    "tags": [
+      "finance",
+      "economics"
+    ]
+  },
+  {
+    "url": "https://www.ouestaf.com/feed/",
+    "lang": "fr",
+    "region": "",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "world-news"
+    ]
+  },
+  {
+    "url": "https://www.wathi.org/feed/",
+    "lang": "fr",
+    "region": "",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "world-news"
+    ]
+  },
+  {
+    "url": "https://www.handelsblatt.com/contentexport/feed/top-themen",
+    "lang": "de",
+    "region": "DE",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "business",
+      "economics"
+    ]
+  },
+  {
+    "url": "https://correctiv.org/feed/",
+    "lang": "de",
+    "region": "DE",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "politics-society"
+    ]
+  },
+  {
+    "url": "https://taz.de/!p4608;rss/",
+    "lang": "de",
+    "region": "DE",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "politics-society"
+    ]
+  },
+  {
+    "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULFkCab7liRnZSZsN8YqzhuuA",
+    "lang": "de",
+    "region": "DE",
+    "kind": "video",
+    "nature": "news",
+    "ownership": "public",
+    "tags": [
+      "politics-society"
+    ]
+  },
+  {
+    "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULF5E9-r42JlymhLPnDv2wHuA",
+    "lang": "de",
+    "region": "DE",
+    "kind": "video",
+    "nature": "media",
+    "ownership": "public",
+    "tags": [
+      "science",
+      "physics"
+    ]
+  },
+  {
+    "url": "https://uebermedien.de/feed/",
+    "lang": "de",
+    "region": "DE",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "politics-society",
+      "tv"
+    ]
+  },
+  {
+    "url": "https://makronom.de/feed",
+    "lang": "de",
+    "region": "DE",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "economics"
+    ]
+  },
+  {
+    "url": "https://augengeradeaus.net/feed/",
+    "lang": "de",
+    "region": "DE",
+    "kind": "article",
+    "nature": "personal",
+    "tags": [
+      "world-news"
+    ]
+  },
+  {
+    "url": "https://bildblog.de/feed/",
+    "lang": "de",
+    "region": "DE",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "politics-society"
+    ]
+  },
+  {
+    "url": "https://www.lto.de/rss/nachrichten-rss/feed.xml",
+    "lang": "de",
+    "region": "DE",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "law"
+    ]
+  },
+  {
+    "url": "https://www.swp-berlin.org/rss.xml",
+    "lang": "de",
+    "region": "DE",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "world-news"
+    ]
+  },
+  {
+    "url": "https://merics.org/de/rss",
+    "lang": "de",
+    "region": "",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "world-news"
+    ]
+  },
+  {
+    "url": "https://www.bundesbank.de/service/rss/de/633286/feed.rss",
+    "lang": "de",
+    "region": "DE",
+    "kind": "article",
+    "nature": "official",
+    "tags": [
+      "finance",
+      "economics"
+    ]
+  },
+  {
+    "url": "https://www.bundesregierung.de/service/rss/breg-de/1151244/feed.xml",
+    "lang": "de",
+    "region": "DE",
+    "kind": "article",
+    "nature": "official",
+    "tags": [
+      "domestic-politics"
+    ]
+  },
+  {
+    "url": "https://www.bundestag.de/static/appdata/includes/rss/hib.rss",
+    "lang": "de",
+    "region": "DE",
+    "kind": "article",
+    "nature": "official",
+    "tags": [
+      "domestic-politics"
+    ]
+  },
+  {
+    "url": "https://www.profil.at/xml/rss",
+    "lang": "de",
+    "region": "AT",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "politics-society"
+    ]
+  },
+  {
+    "url": "https://www.mimikama.org/feed/",
+    "lang": "de",
+    "region": "AT",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "politics-society"
+    ]
+  },
+  {
+    "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULF6xM7GvKd85duq5fw8qKBOQ",
+    "lang": "de",
+    "region": "AT",
+    "kind": "video",
+    "nature": "news",
+    "ownership": "public",
+    "tags": [
+      "politics-society"
+    ]
+  },
+  {
+    "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULFgau4awdKG2ni2Ib4jvUqFA",
+    "lang": "de",
+    "region": "AT",
+    "kind": "video",
+    "nature": "media",
+    "tags": [
+      "politics-society"
+    ]
+  },
+  {
+    "url": "https://www.agenda-austria.at/feed/",
+    "lang": "de",
+    "region": "AT",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "economics"
+    ]
+  },
+  {
+    "url": "https://www.momentum-institut.at/feed",
+    "lang": "de",
+    "region": "AT",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "economics",
+      "politics-society"
+    ]
+  },
+  {
+    "url": "https://www.republik.ch/feed.xml",
+    "lang": "de",
+    "region": "CH",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "politics-society"
+    ]
+  },
+  {
+    "url": "https://www.woz.ch/t/startseite/feed",
+    "lang": "de",
+    "region": "CH",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "politics-society"
+    ]
+  },
+  {
+    "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULFqdXpIZSamBceDmH8uOoTHA",
+    "lang": "de",
+    "region": "CH",
+    "kind": "video",
+    "nature": "news",
+    "ownership": "public",
+    "tags": [
+      "politics-society"
+    ]
+  },
+  {
+    "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULFRNo2gqj3GiHlmT_OnqkouA",
+    "lang": "de",
+    "region": "CH",
+    "kind": "video",
+    "nature": "official",
+    "tags": [
+      "science",
+      "technology"
+    ]
+  },
+  {
+    "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULFtOcwg62Sj8vQeVxDB1XeWw",
+    "lang": "de",
+    "region": "CH",
+    "kind": "video",
+    "nature": "media",
+    "tags": [
+      "politics-society",
+      "world-news"
+    ]
+  },
+  {
+    "url": "https://www.avenir-suisse.ch/feed/",
+    "lang": "de",
+    "region": "CH",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "economics",
+      "politics-society"
+    ]
+  },
+  {
+    "url": "https://www.newsd.admin.ch/newsd/feeds/rss?lang=de&org-nr=1&topic=&keyword=&offer-nr=&catalogueElement=&kind=M,R&start_date=&end_date=&end_index=50",
+    "lang": "de",
+    "region": "CH",
+    "kind": "article",
+    "nature": "official",
+    "tags": [
+      "domestic-politics"
+    ]
+  },
+  {
+    "url": "https://www.newsd.admin.ch/newsd/feeds/rss?lang=de&org-nr=317&topic=&keyword=&offer-nr=&catalogueElement=&kind=M,R&start_date=&end_date=&end_index=50",
+    "lang": "de",
+    "region": "CH",
+    "kind": "article",
+    "nature": "official",
+    "tags": [
+      "economics"
+    ]
+  },
+  {
+    "url": "https://feeds.bbci.co.uk/japanese/rss.xml",
+    "lang": "ja",
+    "region": "",
+    "kind": "article",
+    "nature": "news",
+    "ownership": "public",
+    "tags": [
+      "politics-society",
+      "world-news"
+    ]
+  },
+  {
+    "url": "https://www.factcheckcenter.jp/feed/",
+    "lang": "ja",
+    "region": "JP",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "politics-society"
+    ]
+  },
+  {
+    "url": "https://xtech.nikkei.com/rss/index.rdf",
+    "lang": "ja",
+    "region": "JP",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "technology"
+    ]
+  },
+  {
+    "url": "https://rss.itmedia.co.jp/rss/2.0/news_bursts.xml",
+    "lang": "ja",
+    "region": "JP",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "technology"
+    ]
+  },
+  {
+    "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULFCcey5CP5GDZeom987gqTdg",
+    "lang": "ja",
+    "region": "",
+    "kind": "video",
+    "nature": "news",
+    "ownership": "public",
+    "tags": [
+      "world-news"
+    ]
+  },
+  {
+    "url": "https://www.businessinsider.jp/feed/index.xml",
+    "lang": "ja",
+    "region": "JP",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "business",
+      "technology"
+    ]
+  },
+  {
+    "url": "https://www.nippon.com/ja/feed/",
+    "lang": "ja",
+    "region": "JP",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "politics-society",
+      "culture-humanities"
+    ]
+  },
+  {
+    "url": "https://gihyo.jp/feed/rss2",
+    "lang": "ja",
+    "region": "",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "software-dev"
+    ]
+  },
+  {
+    "url": "https://www.rieti.go.jp/jp/rss/index.rdf",
+    "lang": "ja",
+    "region": "JP",
+    "kind": "article",
+    "nature": "official",
+    "tags": [
+      "economics"
+    ]
+  },
+  {
+    "url": "https://www.nli-research.co.jp/rss/",
+    "lang": "ja",
+    "region": "JP",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "economics",
+      "finance"
+    ]
+  },
+  {
+    "url": "https://www.ide.go.jp/rss/japanese_download.xml",
+    "lang": "ja",
+    "region": "JP",
+    "kind": "article",
+    "nature": "official",
+    "tags": [
+      "economics",
+      "world-news"
+    ]
+  },
+  {
+    "url": "https://www.mof.go.jp/news.rss",
+    "lang": "ja",
+    "region": "JP",
+    "kind": "article",
+    "nature": "official",
+    "tags": [
+      "finance",
+      "economics"
+    ]
+  },
+  {
+    "url": "https://www.cao.go.jp/rss/news.rdf",
+    "lang": "ja",
+    "region": "JP",
+    "kind": "article",
+    "nature": "official",
+    "tags": [
+      "economics",
+      "domestic-politics"
+    ]
+  },
+  {
+    "url": "https://www.digital.go.jp/rss/news.xml",
+    "lang": "ja",
+    "region": "JP",
+    "kind": "article",
+    "nature": "official",
+    "tags": [
+      "technology",
+      "domestic-politics"
+    ]
+  },
+  {
+    "url": "https://www.fsa.go.jp/fsaNewsListAll_rss2.xml",
+    "lang": "ja",
+    "region": "JP",
+    "kind": "article",
+    "nature": "official",
+    "tags": [
+      "finance"
+    ]
+  },
+  {
+    "url": "https://www.stat.go.jp/whatsnew/news.rdf",
+    "lang": "ja",
+    "region": "JP",
+    "kind": "article",
+    "nature": "official",
+    "tags": [
+      "economics"
+    ]
+  },
+  {
+    "url": "https://news.sbs.co.kr/news/SectionRssFeed.do?sectionId=01&plink=RSSREADER",
+    "lang": "ko",
+    "region": "KR",
+    "kind": "article",
+    "nature": "news",
+    "tags": [
+      "politics-society"
+    ]
+  },
+  {
+    "url": "https://www.khan.co.kr/rss/rssdata/total_news.xml",
+    "lang": "ko",
+    "region": "KR",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "politics-society"
+    ]
+  },
+  {
+    "url": "https://rss.donga.com/total.xml",
+    "lang": "ko",
+    "region": "KR",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "politics-society"
+    ]
+  },
+  {
+    "url": "https://www.mk.co.kr/rss/30000001/",
+    "lang": "ko",
+    "region": "KR",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "business",
+      "economics"
+    ]
+  },
+  {
+    "url": "https://feeds.feedburner.com/zdkorea",
+    "lang": "ko",
+    "region": "KR",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "technology"
+    ]
+  },
+  {
+    "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULFIDOGTbwTBHZ5YoR9Xjcp-w",
+    "lang": "ko",
+    "region": "",
+    "kind": "video",
+    "nature": "news",
+    "ownership": "public",
+    "tags": [
+      "politics-society",
+      "world-news"
+    ]
+  },
+  {
+    "url": "https://slownews.kr/feed",
+    "lang": "ko",
+    "region": "KR",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "politics-society"
+    ]
+  },
+  {
+    "url": "https://www.mediatoday.co.kr/rss/allArticle.xml",
+    "lang": "ko",
+    "region": "KR",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "politics-society",
+      "tv"
+    ]
+  },
+  {
+    "url": "https://www.bok.or.kr/portal/bbs/B0000502/news.rss?menuNo=201263",
+    "lang": "ko",
+    "region": "KR",
+    "kind": "article",
+    "nature": "official",
+    "tags": [
+      "finance",
+      "economics"
+    ]
+  },
+  {
+    "url": "https://www.mods.go.kr/board.es?mid=a10301010000&bid=a103010100&act=rss",
+    "lang": "ko",
+    "region": "KR",
+    "kind": "article",
+    "nature": "official",
+    "tags": [
+      "economics"
+    ]
+  },
+  {
+    "url": "https://projectmultatuli.org/feed/",
+    "lang": "id",
+    "region": "ID",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "politics-society"
+    ]
+  },
+  {
+    "url": "https://turnbackhoax.id/feed/",
+    "lang": "id",
+    "region": "ID",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "politics-society"
+    ]
+  },
+  {
+    "url": "https://theconversation.com/id/articles.atom",
+    "lang": "id",
+    "region": "ID",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "science",
+      "culture-humanities"
+    ]
+  },
+  {
+    "url": "https://www.cips-indonesia.org/blog-feed.xml",
+    "lang": "id",
+    "region": "ID",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "economics"
+    ]
   }
 ]
