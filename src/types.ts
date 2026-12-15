@@ -47,6 +47,8 @@ export interface FeedianSettings {
   cardStyle: "large" | "compact";
   /** フィードに画像の無い記事は、記事のページの代表の画像（og:image など）をサムネイルにする */
   pageThumbnails: boolean;
+  /** 元の記事を開く先。auto：Obsidian の設定に従う、internal：Web ビューア、external：既定のブラウザ（src/browser.ts） */
+  openOriginalIn: "auto" | "internal" | "external";
   /** タグの欄の下に、購読中のフィードをジャンルのフォルダごとに並べる（ブックマークバーのように） */
   showFeedBar: boolean;
   /** 列の中の並べ方。time：届いた順（新しい順）、personal：関心に合う順 */
@@ -94,6 +96,8 @@ export interface FeedianSettings {
     autoTitles: boolean;
     /** 記事を開いたとき、他の言語なら本文を自動で翻訳する */
     autoFullText: boolean;
+    /** Feedian から Web ビューアで開いた元の記事を、他の言語なら自動で翻訳する（src/web/translator.ts） */
+    autoOriginal: boolean;
     /** Claude Code の場所（空なら、よくある場所から探す） */
     claudePath: string;
     /** Claude Code で使うモデル（haiku・sonnet・opus。空なら Claude Code の既定） */
@@ -145,6 +149,8 @@ export interface FeedianData {
   favicons?: Record<string, string>;
   /** 評価（Good・Bad）の説明の通知を出したか（最初の1回だけ出す） */
   ratingHintShown?: boolean;
+  /** 元の記事の自動翻訳を、最初の1回の確認で許した（以後は確認しない） */
+  webTranslateOk?: boolean;
 }
 
 /** 利用者の評価 */

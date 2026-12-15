@@ -1,6 +1,8 @@
-import { Notice, Plugin, TFile, debounce, getLanguage, normalizePath, requestUrl } from "obsidian";
+import { ItemView, Notice, Platform, Plugin, TFile, debounce, getLanguage, normalizePath, requestUrl } from "obsidian";
 import { looksGarbled, responseText } from "./charset";
 import { finalUrl } from "./redirect";
+import { openUrl, webViewerName, webViewerOn } from "./browser";
+import { WEB_VIEW, WebTranslator } from "./web/translator";
 import bundledCatalog from "../catalog/feeds.json";
 import type { ArticleMeta, FeedianData, FeedianSettings, Rating, Subscription } from "./types";
 import { defaultSettings, FeedianSettingTab } from "./settings";
@@ -39,7 +41,7 @@ import { ReaderView, VIEW_TYPE } from "./view/reader-view";
 import { columnLabel, NOTE_PREFIX } from "./view/columns";
 import { LocaleModal } from "./view/locale-modal";
 import { REGIONAL_FIELDS } from "./catalog/regions";
-import { AddFeedModal, ColumnModal, ConfirmModal, RenameModal, SuggestModal } from "./view/modals";
+import { AddFeedModal, ColumnModal, ConfirmModal, RenameModal, SuggestModal, WebTranslateModal } from "./view/modals";
 import { extractFullText } from "./fulltext";
 import { pageImageCandidates, siteLogos } from "./thumbnail";
 import { feedGuesses, pastedFeedAddress } from "./feeds/paste";
@@ -78,6 +80,7 @@ export default class FeedianPlugin extends Plugin {
   uiContentLang = "en";
   store!: ArticleStore;
   related!: RelatedService;
+  web!: WebTranslator;
   rank!: RankService;
   private refreshing = false;
   private lastCatalogCheck = 0;
@@ -103,6 +106,8 @@ export default class FeedianPlugin extends Plugin {
     this.store = new ArticleStore(this.app, () => this.settings.folder);
     this.related = new RelatedService(this.app, (p) => this.store.inFolder(p));
     this.rank = new RankService(this);
+    this.web = new WebTranslator(this);
+    this.web.start();
 
     this.registerView(VIEW_TYPE, (leaf) => new ReaderView(leaf, this));
     this.addRibbonIcon("rss", "Feedian", () => void this.activateView());
@@ -113,6 +118,16 @@ export default class FeedianPlugin extends Plugin {
     this.addCommand({ id: "subscribe-clipboard-url", name: t("cmd.pasteUrl"), callback: () => void this.subscribeClipboard() });
     this.addCommand({ id: "choose-locale", name: t("cmd.locale"), callback: () => this.openLocale() });
     this.addCommand({ id: "open-settings", name: t("cmd.settings"), callback: () => this.openSettings() });
+    this.addCommand({
+      id: "translate-web-page",
+      name: t("cmd.translateWeb"),
+      checkCallback: (checking) => {
+        const view = this.app.workspace.getActiveViewOfType(ItemView);
+        if (!Platform.isDesktopApp || view?.getViewType() !== WEB_VIEW) return false;
+        if (!checking) void this.web.toggle(view);
+        return true;
+      },
+    });
     this.addCommand({ id: "suggest-feeds", name: t("cmd.suggest"), callback: () => this.openSuggestions() });
     this.addCommand({ id: "add-column", name: t("view.addColumn"), callback: () => this.openColumns() });
     this.addCommand({
@@ -268,6 +283,8 @@ export default class FeedianPlugin extends Plugin {
     // 前の既定のままの人を、今の既定に移す（それぞれ一度だけ）
     const version = raw.settings ? (raw.settingsVersion ?? 0) : SETTINGS_VERSION;
     const tr = this.settings.translation;
+    // 本文の自動翻訳をオフにしている人には、あとから足した元の記事の自動翻訳もオフで始める
+    if (raw.settings?.translation && raw.settings.translation.autoOriginal === undefined && version >= 1) tr.autoOriginal = tr.autoFullText;
     if (version < 1) {
       // 0.2 まで：翻訳なし・全文の自動翻訳はオフ
       if (tr.provider === "none") tr.provider = defaults.translation.provider;
@@ -775,10 +792,43 @@ export default class FeedianPlugin extends Plugin {
     return m ? this.store.get(m.path) : v.selected();
   }
 
+  /** 元の記事を、設定で選んだ先（Web ビューアか既定のブラウザ）で開く */
   openOriginal(a: ArticleMeta | undefined): void {
     if (!a?.url) return;
     this.rank.log(a.path, "original");
-    window.open(a.url);
+    const want = this.settings.openOriginalIn;
+    if (want !== "external" && webViewerOn(this.app)) this.web.expect(a.url);
+    const opened = openUrl(this.app, a.url, want, (leaf) => this.web.opened(leaf));
+    if (opened === "internal") {
+      // 新しいタブが記事のポップアップに隠れないように閉じる
+      for (const leaf of this.app.workspace.getLeavesOfType(VIEW_TYPE)) if (leaf.view instanceof ReaderView) leaf.view.articleModal?.close();
+    } else if (want === "internal") new Notice(this.i18n.t("notice.viewerOff", { plugin: webViewerName(this.app) }), 8000);
+  }
+
+  private webConsent: Promise<boolean> | null = null;
+
+  /**
+   * 元の記事を自動で訳してよいか。最初の1回だけ確認し、答えを覚える（「自動では訳さない」なら設定もオフにする）。
+   * 答えずに閉じたときは、今回は訳さず、次に開いたときにもう一度確認する
+   */
+  confirmWebTranslate(): Promise<boolean> {
+    if (this.data.webTranslateOk) return Promise.resolve(true);
+    const { t } = this.i18n;
+    return (this.webConsent ??= new Promise<boolean>((resolve) => {
+      new WebTranslateModal(this.app, {
+        title: t("web.askTitle"),
+        body: t("web.askBody", { setting: t("settings.autoOriginal") }),
+        yes: t("web.askYes"),
+        no: t("web.askNo"),
+        onAnswer: (answer) => {
+          this.webConsent = null;
+          if (answer === true) this.data.webTranslateOk = true;
+          if (answer === false) this.settings.translation.autoOriginal = false;
+          if (answer !== null) void this.saveAll();
+          resolve(answer === true);
+        },
+      }).open();
+    }));
   }
 
   async toggleSaved(a: ArticleMeta | undefined): Promise<void> {

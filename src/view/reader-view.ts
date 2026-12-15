@@ -14,6 +14,7 @@ import { ArticleModal } from "./article-modal";
 import { columnLabel, makeColumnMatcher, makeNoteMatcher, NOTE_PREFIX, scoreNoteMatches, TAG_PREFIX, type NoteMatch } from "./columns";
 import type { NoteSpec } from "../related/service";
 import { moveItem } from "./ranked-list";
+import { runBusy } from "./busy";
 
 export const VIEW_TYPE = "feedian-reader";
 const COL_MIN = 240;
@@ -603,8 +604,7 @@ export class ReaderView extends ItemView {
           const news = empty.createEl("button", { cls: "feedian-column-find", text: t("news.columnButton", { topic }) });
           if (hidden) news.tabIndex = -1;
           news.addEventListener("click", () => {
-            news.setAttr("disabled", "true");
-            void this.plugin.subscribeNews(topic, topField(concept)).finally(() => news.removeAttribute("disabled"));
+            void runBusy(news, t("search.adding"), () => this.plugin.subscribeNews(topic, topField(concept)));
           });
         }
       }

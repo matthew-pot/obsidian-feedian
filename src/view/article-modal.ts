@@ -159,6 +159,10 @@ export class ArticleModal extends Modal {
     const src = footer.createEl("a", { text: `${t("popup.original")} ↗`, href: meta.url });
     src.setAttr("target", "_blank");
     src.setAttr("rel", "noopener");
+    src.addEventListener("click", (e) => {
+      e.preventDefault();
+      this.plugin.openOriginal(this.plugin.store.get(path));
+    });
     scroller.focus({ preventScroll: true });
     void this.renderRelated(aside, path, token);
 

@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.24.0 — 2026-12-16
+
+- **Translate original articles in Web viewer.** An original article you open from Feedian in Obsidian's core plugin Web viewer is translated in place when it is in another language, with the translation service and language you chose for Feedian; layout, pictures and links stay. Feedian translates what is near the visible part first and goes on as you scroll. Feedian asks once, before the first automatic translation, and says where to turn it off; it does not ask again. It starts turned off if you had turned off automatic full-text translation; change it with Settings → **Translate original articles automatically**.
+  - Every Web viewer tab gets a translate button: press it to translate any page, press again to see the original. The command **Translate page in Web viewer or show original** does the same. Pages you did not open from Feedian are never translated on their own.
+  - Text in input fields, code and navigation is neither translated nor sent. Desktop only.
+- **Choose the browser for original articles.** Settings → **Open originals in** has three choices: follow Obsidian's setting (the default, as before), the internal browser (a new tab of Obsidian's core plugin Web viewer; the article popup closes so the page is visible), or the external browser (your system's default, whatever Web viewer is set to). It applies to the button and link in the popup, <kbd>V</kbd> and the **View original** command. If Web viewer is off, the external browser is used and a notice says so.
+- **No more "prohibited" cursor while a feed is being added.** The Subscribe button used to be disabled while Feedian looked for updates, which turned the pointer into a no-entry sign even though the site was then added. It now reads "Adding" with a progress pointer. Subscribing to news and searching the web behave the same way, and pressing again while it works does nothing.
+
 ## 0.23.0 — 2026-12-16
 
 - **Follow sites that have no feed.** When the address you add or paste has no RSS or Atom feed, Feedian no longer gives up. It looks in this order:

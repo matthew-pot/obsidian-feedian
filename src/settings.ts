@@ -1,4 +1,5 @@
 import { compareCommands } from "./command-order";
+import { webViewerName, webViewerOn, type OpenIn } from "./browser";
 import { App, PluginSettingTab, Setting, debounce, requireApiVersion, type SettingDefinitionItem } from "obsidian";
 import type FeedianPlugin from "./main";
 import type { FeedianSettings } from "./types";
@@ -44,6 +45,7 @@ export function defaultSettings(contentLang: string): FeedianSettings {
     visibleColumns: 5,
     cardStyle: "large",
     pageThumbnails: true,
+    openOriginalIn: "auto",
     showFeedBar: true,
     sortOrder: "personal",
     columnOrder: [],
@@ -67,6 +69,7 @@ export function defaultSettings(contentLang: string): FeedianSettings {
       target: "",
       autoTitles: true,
       autoFullText: true,
+      autoOriginal: true,
       claudePath: "",
       claudeModel: "haiku",
       claudeEffort: "low",
@@ -340,6 +343,26 @@ export class FeedianSettingTab extends PluginSettingTab {
               s.cardStyle = v === "compact" ? "compact" : "large";
               save();
               this.plugin.rerender();
+            }),
+        ),
+    });
+
+    reading.rows.push({
+      name: t("settings.openOriginal"),
+      desc:
+        t("settings.openOriginalDesc", { plugin: webViewerName(this.app) }) +
+        (s.openOriginalIn === "internal" && !webViewerOn(this.app) ? " " + t("notice.viewerOff", { plugin: webViewerName(this.app) }) : ""),
+      build: (st) =>
+        st.addDropdown((d) =>
+          d
+            .addOption("auto", t("settings.openAuto"))
+            .addOption("internal", t("settings.openInternal"))
+            .addOption("external", t("settings.openExternal"))
+            .setValue(s.openOriginalIn)
+            .onChange((v) => {
+              s.openOriginalIn = v as OpenIn;
+              save();
+              this.redraw();
             }),
         ),
     });
@@ -687,6 +710,11 @@ export class FeedianSettingTab extends PluginSettingTab {
           name: t("settings.autoFullText"),
           desc: t("settings.autoFullTextDesc"),
           build: (st) => st.addToggle((tg) => tg.setValue(s.translation.autoFullText).onChange((v) => ((s.translation.autoFullText = v), save()))),
+        },
+        {
+          name: t("settings.autoOriginal"),
+          desc: t("settings.autoOriginalDesc", { plugin: webViewerName(this.app) }),
+          build: (st) => st.addToggle((tg) => tg.setValue(s.translation.autoOriginal).onChange((v) => ((s.translation.autoOriginal = v), save()))),
         },
       ],
     };

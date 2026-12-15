@@ -7,6 +7,7 @@ import type { FoundFeed } from "../feeds/discover";
 import { conceptLabel, CONCEPTS, VOCAB, normalizeTerm, topField } from "../catalog/vocab";
 import { columnKeyFor, columnLabel, NOTE_PREFIX, noteName, TAG_PREFIX, VIDEO_COLUMN, WORD_PREFIX } from "./columns";
 import { regionName } from "../catalog/regions";
+import { runBusy } from "./busy";
 
 /**
  * フィードを追加する画面。検索欄に話題・サイト名・アドレスを入れると、カタログから候補を出し、その場で購読できる。
@@ -105,8 +106,7 @@ export class AddFeedModal extends Modal {
       info.createDiv({ cls: "feedian-search-meta", text: this.plugin.xReady() ? t("search.xDesc") : t("search.xNoKeys") });
       const btn = row.createEl("button", { cls: "mod-cta feedian-search-btn", text: t("search.subscribe") });
       const act = () => {
-        btn.setAttr("disabled", "true");
-        void this.plugin.addX(xs, "").then((ok) => (ok ? this.close() : btn.removeAttribute("disabled")));
+        void runBusy(btn, t("search.adding"), () => this.plugin.addX(xs, "").then((ok) => ok && this.close()));
       };
       btn.addEventListener("click", (e) => {
         e.stopPropagation();
@@ -123,8 +123,7 @@ export class AddFeedModal extends Modal {
       info.createDiv({ cls: "feedian-search-meta", text: url });
       const btn = row.createEl("button", { cls: "mod-cta feedian-search-btn", text: t("search.subscribe") });
       const act = () => {
-        btn.setAttr("disabled", "true");
-        void this.plugin.addFeed(url, "").then((ok) => (ok ? this.close() : btn.removeAttribute("disabled")));
+        void runBusy(btn, t("search.adding"), () => this.plugin.addFeed(url, "").then((ok) => ok && this.close()));
       };
       btn.addEventListener("click", (e) => {
         e.stopPropagation();
@@ -162,8 +161,7 @@ export class AddFeedModal extends Modal {
     info.createDiv({ cls: "feedian-search-meta", text: t("news.rowMeta", { market: where }) });
     const btn = row.createEl("button", { cls: "feedian-search-btn", text: t("search.subscribe") });
     const act = () => {
-      btn.setAttr("disabled", "true");
-      void this.plugin.subscribeNews(q).then((ok) => (ok ? this.close() : btn.removeAttribute("disabled")));
+      void runBusy(btn, t("search.adding"), () => this.plugin.subscribeNews(q).then((ok) => ok && this.close()));
     };
     btn.addEventListener("click", (e) => {
       e.stopPropagation();
@@ -192,7 +190,7 @@ export class AddFeedModal extends Modal {
     if (w.state === "busy") {
       meta.setText(t("search.webSearching"));
       btn.setText(t("search.webButton"));
-      btn.setAttr("disabled", "true");
+      btn.setAttr("aria-busy", "true");
     } else {
       meta.setText(
         w.state === "done"
@@ -254,12 +252,8 @@ export class AddFeedModal extends Modal {
     };
     paint();
     const act = () => {
-      const done = this.plugin.isSubscribed(feed.url) ? this.plugin.unsubscribeUrl(feed.url).then(() => true) : this.plugin.subscribeFound(feed, query);
-      btn.setAttr("disabled", "true");
-      void done.finally(() => {
-        btn.removeAttribute("disabled");
-        paint();
-      });
+      const on = this.plugin.isSubscribed(feed.url);
+      void runBusy(btn, on ? "" : t("search.adding"), () => (on ? this.plugin.unsubscribeUrl(feed.url) : this.plugin.subscribeFound(feed, query))).finally(paint);
     };
     btn.addEventListener("click", (e) => {
       e.stopPropagation();
@@ -592,6 +586,35 @@ export class ConfirmModal extends Modal {
 
   onClose(): void {
     this.contentEl.empty();
+  }
+}
+
+/** 元の記事を初めて自動で訳す前の確認。true：訳す、false：自動では訳さない、null：答えずに閉じた */
+export class WebTranslateModal extends Modal {
+  private answer: boolean | null = null;
+
+  constructor(
+    app: App,
+    private opts: { title: string; body: string; yes: string; no: string; onAnswer: (answer: boolean | null) => void },
+  ) {
+    super(app);
+  }
+
+  onOpen(): void {
+    this.setTitle(this.opts.title);
+    this.contentEl.createEl("p", { text: this.opts.body });
+    const reply = (v: boolean) => () => {
+      this.answer = v;
+      this.close();
+    };
+    new Setting(this.contentEl)
+      .addButton((b) => b.setButtonText(this.opts.no).onClick(reply(false)))
+      .addButton((b) => b.setButtonText(this.opts.yes).setCta().onClick(reply(true)));
+  }
+
+  onClose(): void {
+    this.contentEl.empty();
+    this.opts.onAnswer(this.answer);
   }
 }
 

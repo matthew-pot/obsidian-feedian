@@ -1,0 +1,280 @@
+// Web ビューア（コアプラグイン）で開いたページを、Feedian の翻訳の設定で訳す。デスクトップ版だけ。
+//
+// - Feedian から開いた元の記事は、他の言語なら自動で訳す（設定でオフにできる）。ほかのページは、ボタンを押したときだけ訳す。
+// - いま見えている所の近くだけを訳し、スクロールに合わせて続きを訳す（長いページでも待たせず、費用を抑える）。
+// - Web ビューアは公開された API ではないので、形が変わっていたら何もしない。
+
+import { ItemView, Notice, Platform, setIcon, type WorkspaceLeaf } from "obsidian";
+import type FeedianPlugin from "../main";
+import { detectLanguage } from "../langdetect";
+import { isGoogleNewsLink } from "../feeds/site";
+import { autoTranslationReady, sameLanguage, translateTexts, translationReady } from "../translate";
+import { translateAligned } from "./align";
+import { applyPage, collectPage, pageCall, restorePage, type PageItem } from "./page";
+
+export const WEB_VIEW = "webviewer";
+
+interface WebviewEl extends HTMLElement {
+  executeJavaScript: (code: string) => Promise<unknown>;
+  getURL?: () => string;
+}
+type WebView = ItemView & { webview?: WebviewEl; url?: string };
+
+interface Tab {
+  button: HTMLElement;
+  webview: WebviewEl | null;
+  /** 訳しているか（訳文を見せているか） */
+  on: boolean;
+  /** 読み込めたら自動で訳す（Feedian から開いた元の記事） */
+  auto: boolean;
+  /** 訳し始めるたびに変わる番号。古い処理を止めるのに使う */
+  run: number;
+  /** 原文に戻したときの訳文（もう一度押すと、訳し直さずに出す） */
+  kept: PageItem[];
+  page: string;
+}
+
+/** 自動で訳すのは、これより長いページだけ（読み込み中や確認の画面を訳さない） */
+const MIN_AUTO_CHARS = 300;
+const BATCH_CHARS = 3000;
+const BATCH_ITEMS = 40;
+const CACHE_LIMIT = 4000;
+
+const wait = (ms: number) => new Promise<void>((r) => window.setTimeout(r, ms));
+const stripHash = (u: string) => u.replace(/#.*$/, "");
+
+/** 訳す文章を、いちどに頼む量に分ける */
+export function batches(items: PageItem[]): PageItem[][] {
+  const out: PageItem[][] = [];
+  let size = 0;
+  for (const it of items) {
+    const last = out[out.length - 1];
+    if (!last || last.length >= BATCH_ITEMS || size + it.text.length > BATCH_CHARS) {
+      out.push([it]);
+      size = it.text.length;
+    } else {
+      last.push(it);
+      size += it.text.length;
+    }
+  }
+  return out;
+}
+
+export class WebTranslator {
+  private tabs = new Map<WebView, Tab>();
+  /** Obsidian に任せて開いた元の記事（どのタブに出るかは、出てから分かる） */
+  private expected: { url: string; until: number } | null = null;
+  /** この起動のあいだの訳文（同じページを開き直したときに使う） */
+  private cache = new Map<string, string>();
+
+  constructor(private plugin: FeedianPlugin) {}
+
+  start(): void {
+    if (!Platform.isDesktopApp) return;
+    const { workspace } = this.plugin.app;
+    const scan = () => this.scan();
+    this.plugin.registerEvent(workspace.on("layout-change", scan));
+    this.plugin.registerEvent(workspace.on("active-leaf-change", scan));
+    workspace.onLayoutReady(scan);
+    this.plugin.register(() => this.stop());
+  }
+
+  private stop(): void {
+    for (const [view, tab] of this.tabs) {
+      tab.run++;
+      if (tab.on) void this.call(view, restorePage).catch(() => undefined);
+      tab.button.remove();
+    }
+    this.tabs.clear();
+  }
+
+  /** これから開く元の記事を、自動で訳す対象にする */
+  expect(url: string): void {
+    if (!this.plugin.settings.translation.autoOriginal) return;
+    this.expected = { url, until: Date.now() + 15_000 };
+  }
+
+  /** 元の記事を開いたタブ */
+  opened(leaf: WorkspaceLeaf): void {
+    this.scan();
+    const view = leaf.view as WebView;
+    const tab = this.tabs.get(view);
+    if (!tab || !this.plugin.settings.translation.autoOriginal) return;
+    this.expected = null;
+    tab.auto = true;
+    void this.tryAuto(view, tab);
+  }
+
+  /** 開いている Web ビューアにボタンを付け、読み込みを見守る */
+  private scan(): void {
+    const leaves = this.plugin.app.workspace.getLeavesOfType(WEB_VIEW);
+    const open = new Set(leaves.map((l) => l.view as WebView));
+    for (const [view, tab] of this.tabs)
+      if (!open.has(view)) {
+        tab.run++;
+        this.tabs.delete(view);
+      }
+    for (const view of open) {
+      let tab = this.tabs.get(view);
+      if (!tab) {
+        // タブが裏にあるあいだは、まだ中身が無いことがある
+        if (!(view instanceof ItemView)) continue;
+        const button = view.addAction("languages", this.plugin.i18n.t("web.translate"), () => void this.toggle(view));
+        button.addClass("feedian-web-translate");
+        tab = { button, webview: null, on: false, auto: false, run: 0, kept: [], page: "" };
+        this.tabs.set(view, tab);
+      }
+      const t = tab;
+      const wv = view.webview;
+      if (wv && wv !== t.webview && typeof wv.executeJavaScript === "function") {
+        t.webview = wv;
+        wv.addEventListener("did-navigate", () => this.reset(view, t));
+        wv.addEventListener("did-navigate-in-page", () => {
+          if (stripHash(this.url(view)) !== t.page) this.reset(view, t);
+        });
+        for (const ev of ["dom-ready", "did-finish-load", "did-stop-loading"]) wv.addEventListener(ev, () => void this.tryAuto(view, t));
+      }
+      const ex = this.expected;
+      if (ex && Date.now() > ex.until) this.expected = null;
+      else if (ex && this.url(view) === ex.url) {
+        this.expected = null;
+        t.auto = true;
+        void this.tryAuto(view, t);
+      }
+    }
+  }
+
+  private url(view: WebView): string {
+    try {
+      return view.webview?.getURL?.() || view.url || "";
+    } catch {
+      // 読み込む前は getURL が使えない
+      return view.url ?? "";
+    }
+  }
+
+  /** 別のページに移った */
+  private reset(view: WebView, tab: Tab): void {
+    tab.run++;
+    tab.on = false;
+    tab.kept = [];
+    tab.page = stripHash(this.url(view));
+    this.paint(tab, false);
+  }
+
+  private paint(tab: Tab, busy: boolean): void {
+    const { t } = this.plugin.i18n;
+    tab.button.toggleClass("is-active", tab.on);
+    tab.button.setAttr("aria-pressed", String(tab.on));
+    tab.button.setAttr("aria-busy", String(busy));
+    tab.button.setAttr("aria-label", tab.on ? t(busy ? "web.translating" : "web.original") : t("web.translate"));
+    setIcon(tab.button, busy ? "loader" : "languages");
+  }
+
+  private async call<T>(view: WebView, fn: (...a: never[]) => T, ...args: unknown[]): Promise<T | null> {
+    const raw = await view.webview?.executeJavaScript(pageCall(fn, ...args));
+    return typeof raw === "string" ? (JSON.parse(raw) as T | null) : null;
+  }
+
+  /** まだ訳していない近くの文章（ページから来る値なので、形を確かめる） */
+  private async collect(view: WebView): Promise<PageItem[]> {
+    const list: unknown = await this.call(view, collectPage);
+    if (!Array.isArray(list)) return [];
+    return (list as unknown[]).filter((x): x is PageItem => {
+      const it = x as Partial<PageItem> | null;
+      return typeof it?.id === "number" && typeof it.text === "string";
+    });
+  }
+
+  private async tryAuto(view: WebView, tab: Tab): Promise<void> {
+    if (!tab.auto || tab.on) return;
+    const tr = this.plugin.settings.translation;
+    if (!tr.autoOriginal || !autoTranslationReady(tr)) return;
+    const run = tab.run;
+    try {
+      // Google ニュースの転送の画面は訳さず、転送先を待つ
+      if (isGoogleNewsLink(this.url(view))) return;
+      const text = await view.webview?.executeJavaScript(`document.body ? document.body.innerText.slice(0, 6000) : ""`);
+      if (typeof text !== "string" || text.length < MIN_AUTO_CHARS || run !== tab.run || !tab.auto || tab.on) return;
+      tab.auto = false;
+      const lang = detectLanguage(text);
+      if (!lang || sameLanguage(lang, this.plugin.translateTarget())) return;
+      // 初めてのときだけ確認する。確認しているあいだに、別のページに移ったり、ボタンで訳し始めたりしていたら何もしない
+      if ((await this.plugin.confirmWebTranslate()) && run === tab.run && !tab.on) await this.show(view, tab);
+    } catch {
+      // まだ読み込めていない。次の読み込みの合図で試す
+    }
+  }
+
+  /** 訳す・原文に戻す（ボタンとコマンド） */
+  async toggle(view: ItemView): Promise<void> {
+    this.scan();
+    const tab = this.tabs.get(view);
+    if (!tab) return;
+    tab.auto = false;
+    if (tab.on) {
+      tab.run++;
+      tab.on = false;
+      this.paint(tab, false);
+      tab.kept = (await this.call(view, restorePage).catch(() => null)) ?? [];
+      return;
+    }
+    if (!translationReady(this.plugin.settings.translation)) {
+      new Notice(this.plugin.i18n.t("notice.translateNoKey"));
+      return;
+    }
+    await this.show(view, tab);
+  }
+
+  private async show(view: WebView, tab: Tab): Promise<void> {
+    const run = ++tab.run;
+    const live = () => tab.on && tab.run === run && this.tabs.get(view) === tab;
+    tab.on = true;
+    tab.page = stripHash(this.url(view));
+    this.paint(tab, true);
+    const target = this.plugin.translateTarget();
+    const tr = this.plugin.settings.translation;
+    const byModel = tr.provider !== "deepl" && tr.provider !== "google";
+    try {
+      if (tab.kept.length) await this.call(view, applyPage, tab.kept);
+      tab.kept = [];
+      while (live()) {
+        // 見えていないタブは、見えるまで待つ
+        const items = view.containerEl.isShown() ? await this.collect(view) : [];
+        if (!live()) break;
+        if (!items.length) {
+          this.paint(tab, false);
+          await wait(1500);
+          continue;
+        }
+        this.paint(tab, true);
+        const key = (s: string) => `${target}\n${s}`;
+        const known = items.flatMap((i) => {
+          const hit = this.cache.get(key(i.text));
+          return hit === undefined ? [] : [{ id: i.id, text: hit }];
+        });
+        if (known.length) await this.call(view, applyPage, known);
+        const queue = batches(items.filter((i) => !this.cache.has(key(i.text))));
+        await Promise.all(
+          Array.from({ length: 3 }, async () => {
+            for (let b = queue.shift(); b && live(); b = queue.shift()) {
+              const out = await translateAligned(b.map((i) => i.text), (x) => translateTexts(x, target, tr, true), byModel);
+              const done = b.map((i, k) => ({ id: i.id, text: out[k]?.trim() || i.text }));
+              b.forEach((i, k) => this.cache.set(key(i.text), done[k]?.text ?? i.text));
+              if (live()) await this.call(view, applyPage, done);
+            }
+          }),
+        );
+        while (this.cache.size > CACHE_LIMIT) this.cache.delete(this.cache.keys().next().value ?? "");
+      }
+    } catch (e) {
+      if (!live()) return;
+      // 訳せた分も原文に戻し、ボタンをもう一度押せば続きから訳せるようにする
+      tab.run++;
+      tab.on = false;
+      this.paint(tab, false);
+      tab.kept = (await this.call(view, restorePage).catch(() => null)) ?? [];
+      new Notice(this.plugin.i18n.t("notice.translateFailed", { error: e instanceof Error ? e.message : String(e) }));
+    }
+  }
+}

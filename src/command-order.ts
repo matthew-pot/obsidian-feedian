@@ -15,6 +15,7 @@ export const COMMAND_ORDER = [
   "read-article",
   "translate-article",
   "view-original",
+  "translate-web-page",
   "close-article",
   // 選択を動かす
   "select-next-article",
