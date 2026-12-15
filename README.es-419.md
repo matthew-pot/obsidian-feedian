@@ -2,7 +2,7 @@
 
 <p align="center">Un lector de fuentes para Obsidian que muestra los artículos como tarjetas, los guarda como notas y los conecta con lo que ya sabes.</p>
 
-<p align="center"><a href="README.md">English</a> · <a href="README.ja.md">日本語</a> · <a href="README.zh-CN.md">简体中文</a> · <a href="README.ko.md">한국어</a> · Español (Latinoamérica) · <a href="README.pt-BR.md">Português (Brasil)</a></p>
+<p align="center"><a href="README.md">English</a> · <a href="README.ja.md">日本語</a> · <a href="README.zh-CN.md">简体中文</a> · <a href="README.zh-TW.md">繁體中文</a> · <a href="README.ko.md">한국어</a> · Español (Latinoamérica) · <a href="README.pt-BR.md">Português (Brasil)</a> · <a href="README.de.md">Deutsch</a> · <a href="README.fr.md">Français</a></p>
 
 <p align="center"><img src="assets/feedian-demo.gif" alt="Feedian: pasa el cursor sobre una tarjeta para ver el resumen y haz clic para leer el texto completo con notas relacionadas de tu bóveda" width="960"></p>
 
@@ -22,7 +22,7 @@
 - **Exportar e importar suscripciones.** Guarda tus suscripciones como JSON, CSV u OPML y añade suscripciones desde un archivo así, para llevarlas a otra bóveda o moverlas entre Feedian y otros lectores de fuentes (Feedly, Inoreader, NetNewsWire y la mayoría leen y escriben OPML).
 - **En tu idioma.** La interfaz está disponible en 13 idiomas: inglés, japonés, coreano, chino (simplificado y tradicional), español, portugués, árabe, hindi, indonesio, francés, alemán e italiano. Las fechas siguen la configuración de idioma y la hora siempre se muestra en formato de 24 horas.
 - **Traducción.** El idioma de cada artículo se detecta a partir de su texto. Los artículos en otros idiomas se muestran en tu idioma: los títulos y resúmenes se traducen en cuanto llegan, y el texto completo al abrir el artículo (<kbd>T</kbd> muestra el original). Por defecto se traducen al idioma de Obsidian; puedes cambiarlo desde el menú de idioma de la ventana emergente. Usa DeepL o Google Cloud Translation con tu propia clave de API, Claude Code o Codex en tu computadora, o cualquier modelo de IA a través de una puerta de enlace de API compatible con OpenAI.
-- **Artículos originales traducidos en la propia página.** Configura **Navegador para los originales** como **Navegador interno** y los originales se abren en Web viewer, el complemento principal de Obsidian (actívalo en Configuración → Complementos principales). Los que están en otro idioma se traducen automáticamente en la misma página, conservando el diseño, las imágenes y los enlaces, y la traducción sigue a medida que te desplazas. Feedian pregunta solo una vez, antes de la primera traducción; desactívalo cuando quieras con **Traducir automáticamente los artículos originales**. Un botón en la pestaña alterna entre la traducción y el original, y traduce cualquier otra página al pulsarlo. Solo en escritorio.
+- **Artículos originales traducidos en la propia página.** Configura **Navegador para los originales** como **Navegador interno** y los originales se abren en el Visor web, el complemento principal de Obsidian (actívalo en Configuración → Complementos principales). Los que están en otro idioma se traducen automáticamente en la misma página, conservando el diseño, las imágenes y los enlaces, y la traducción sigue a medida que te desplazas. Feedian pregunta solo una vez, antes de la primera traducción; desactívalo cuando quieras con **Traducir automáticamente los artículos originales**. Un botón en la pestaña alterna entre la traducción y el original, y traduce cualquier otra página al pulsarlo. Solo en escritorio.
 
 ## Instalación
 
@@ -83,7 +83,7 @@ El catálogo (`catalog/feeds.json`) reúne fuentes que se comprobó que funciona
 
 - Feedian descarga las fuentes y las páginas de los artículos directamente desde tu dispositivo.
 - Una vez al día, Feedian descarga el catálogo de fuentes más reciente desde este repositorio en GitHub. La solicitud no envía nada. Desactívalo en los ajustes para usar solo el catálogo incluido en el plugin.
-- El texto de los artículos sale de tu dispositivo solo hacia el servicio de traducción que elijas. Eso incluye el texto de las páginas que se traducen en Web viewer, pero no lo que haya en los campos de entrada.
+- El texto de los artículos sale de tu dispositivo solo hacia el servicio de traducción que elijas. Eso incluye el texto de las páginas que se traducen en el Visor web, pero no lo que haya en los campos de entrada.
 - Si te suscribes a un sitio que rechaza el acceso automático, Feedian envía la dirección del sitio a Google Noticias y Bing Noticias para buscar sus artículos nuevos, y a Google para obtener su ícono.
 - Lo que Feedian aprende sobre tus intereses se guarda en los datos del complemento, en tu dispositivo.
 

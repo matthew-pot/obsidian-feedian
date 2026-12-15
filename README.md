@@ -2,7 +2,7 @@
 
 <p align="center">A feed reader for Obsidian that reads articles as cards, keeps them as notes, and connects them to what you already know.</p>
 
-<p align="center">English · <a href="README.ja.md">日本語</a> · <a href="README.zh-CN.md">简体中文</a> · <a href="README.ko.md">한국어</a> · <a href="README.es-419.md">Español (Latinoamérica)</a> · <a href="README.pt-BR.md">Português (Brasil)</a></p>
+<p align="center">English · <a href="README.ja.md">日本語</a> · <a href="README.zh-CN.md">简体中文</a> · <a href="README.zh-TW.md">繁體中文</a> · <a href="README.ko.md">한국어</a> · <a href="README.es-419.md">Español (Latinoamérica)</a> · <a href="README.pt-BR.md">Português (Brasil)</a> · <a href="README.de.md">Deutsch</a> · <a href="README.fr.md">Français</a></p>
 
 <p align="center"><img src="assets/feedian-demo.gif" alt="Feedian: hover over a card to see its summary, click to read the full text with related notes from your vault" width="960"></p>
 

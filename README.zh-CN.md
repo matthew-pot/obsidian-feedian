@@ -2,7 +2,7 @@
 
 <p align="center">一款 Obsidian 订阅源阅读器：以卡片形式浏览文章，把文章保存为笔记，并与你已有的知识联系起来。</p>
 
-<p align="center"><a href="README.md">English</a> · <a href="README.ja.md">日本語</a> · 简体中文 · <a href="README.ko.md">한국어</a> · <a href="README.es-419.md">Español (Latinoamérica)</a> · <a href="README.pt-BR.md">Português (Brasil)</a></p>
+<p align="center"><a href="README.md">English</a> · <a href="README.ja.md">日本語</a> · 简体中文 · <a href="README.zh-TW.md">繁體中文</a> · <a href="README.ko.md">한국어</a> · <a href="README.es-419.md">Español (Latinoamérica)</a> · <a href="README.pt-BR.md">Português (Brasil)</a> · <a href="README.de.md">Deutsch</a> · <a href="README.fr.md">Français</a></p>
 
 <p align="center"><img src="assets/feedian-demo.gif" alt="Feedian：将鼠标悬停在卡片上查看摘要，点击即可阅读全文并查看仓库中的相关笔记" width="960"></p>
 
@@ -22,7 +22,7 @@
 - **导出和导入订阅。** 将订阅导出为 JSON、CSV 或 OPML，也可以从这些文件添加订阅，方便在仓库之间或与其他 RSS 阅读器（Feedly、Inoreader、NetNewsWire 等大多数阅读器都能读写 OPML）之间迁移订阅。
 - **使用你的语言。** 界面支持 13 种语言：英语、日语、韩语、中文（简体和繁体）、西班牙语、葡萄牙语、阿拉伯语、印地语、印度尼西亚语、法语、德语和意大利语。日期格式跟随你的语言设置，时间始终采用 24 小时制。
 - **翻译。** 每篇文章的语言根据正文自动识别。其他语言的文章会以译文显示：标题和摘要在文章到达时翻译，全文在打开文章时翻译（按 <kbd>T</kbd> 查看原文），默认译成 Obsidian 的界面语言；也可以在弹出窗口的语言菜单中更改。可以使用 DeepL 或 Google Cloud Translation（需要你自己的 API 密钥），或者使用你电脑上的 Claude Code 或 Codex，或通过 OpenAI 兼容的 API 网关使用任意 AI 模型。
-- **原文文章也能在页面内翻译。** 把设置中的 **打开原文的浏览器** 设为 **内部浏览器**，原文就会在 Obsidian 的核心插件 Web viewer 中打开（请在设置 → 核心插件中开启）。其他语言的文章会直接在页面内自动翻译，保留版式、图片和链接，并随着滚动继续翻译。仅在第一次翻译前确认一次，之后可随时用设置中的 **自动翻译原文文章** 关闭。标签页上的按钮可在译文和原文之间切换，按下它也能翻译其他页面。仅限桌面版。
+- **原文文章也能在页面内翻译。** 把设置中的 **打开原文的浏览器** 设为 **内部浏览器**，原文就会在 Obsidian 的核心插件 “网页浏览器”（Web viewer） 中打开（请在设置 → 核心插件中开启）。其他语言的文章会直接在页面内自动翻译，保留版式、图片和链接，并随着滚动继续翻译。仅在第一次翻译前确认一次，之后可随时用设置中的 **自动翻译原文文章** 关闭。标签页上的按钮可在译文和原文之间切换，按下它也能翻译其他页面。仅限桌面版。
 
 ## 安装
 
@@ -83,7 +83,7 @@ npm run build
 
 - Feedian 直接从你的设备获取订阅源和文章页面。
 - Feedian 每天从 GitHub 上的本仓库下载一次最新的订阅源目录，请求时不会发送任何内容。可在设置中关闭，只使用插件自带的目录。
-- 文章文本只会发送给你选择的翻译服务。在 Web viewer 中翻译的页面文字也是如此，输入框中的内容不会发送。
+- 文章文本只会发送给你选择的翻译服务。在 “网页浏览器”（Web viewer） 中翻译的页面文字也是如此，输入框中的内容不会发送。
 - 订阅拒绝自动访问的网站时，Feedian 会把该网站的地址发送给 Google 新闻和 Bing 新闻以搜索新文章，并发送给 Google 以获取图标。
 - Feedian 了解到的你的兴趣信息保存在你设备上的插件数据中。
 

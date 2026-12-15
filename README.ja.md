@@ -2,7 +2,7 @@
 
 <p align="center">記事をカードで読み、ノートとして残し、すでに知っていることとつなげる、Obsidian のフィードリーダー。</p>
 
-<p align="center"><a href="README.md">English</a> · 日本語 · <a href="README.zh-CN.md">简体中文</a> · <a href="README.ko.md">한국어</a> · <a href="README.es-419.md">Español (Latinoamérica)</a> · <a href="README.pt-BR.md">Português (Brasil)</a></p>
+<p align="center"><a href="README.md">English</a> · 日本語 · <a href="README.zh-CN.md">简体中文</a> · <a href="README.zh-TW.md">繁體中文</a> · <a href="README.ko.md">한국어</a> · <a href="README.es-419.md">Español (Latinoamérica)</a> · <a href="README.pt-BR.md">Português (Brasil)</a> · <a href="README.de.md">Deutsch</a> · <a href="README.fr.md">Français</a></p>
 
 <p align="center"><img src="assets/feedian-demo.gif" alt="Feedian：カードにマウスを重ねると概要が出て、クリックすると全文と Vault の関連ノートが開く" width="960"></p>
 
