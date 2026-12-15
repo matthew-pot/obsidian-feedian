@@ -382,7 +382,7 @@ const messages: Partial<Record<MessageKey, string>> = {
   "web.askBody": "Feedian peut traduire les articles originaux dans d’autres langues à leur ouverture. Le texte de la page est envoyé au service de traduction choisi dans les paramètres. La question n’est posée que cette fois. Vous pouvez désactiver cette traduction à tout moment dans les paramètres de Feedian, avec « {setting} ».",
   "web.askYes": "Traduire automatiquement",
   "web.askNo": "Ne pas traduire automatiquement",
-  "cmd.translateWeb": "Traduire la page du visualiseur web ou afficher l’original",
+  "cmd.translateWeb": "Traduire la page de l’Afficheur web ou afficher l’original",
   "settings.autoOriginal": "Traduire automatiquement les articles originaux",
   "settings.autoOriginalDesc": "Les articles originaux ouverts depuis Feedian dans le module principal « {plugin} » sont traduits s’ils sont dans une autre langue. Le texte proche de ce que vous voyez est envoyé au service de traduction choisi ci-dessus, puis la suite au fil du défilement. Les autres pages ne sont traduites que lorsque vous appuyez sur le bouton de traduction de leur onglet.",
   "settings.target": "Traduire en",

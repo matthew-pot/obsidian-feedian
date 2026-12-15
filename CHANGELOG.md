@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.24.1 — 2026-12-16
+
+- **German: one form of address.** Three recently added texts (the notice for sites without a feed, the first question about translating originals, and the description of that setting) used the formal "Sie"; they now say "du" like the rest of the interface.
+- **French and Simplified Chinese: Obsidian's own name for Web viewer.** The command **Translate page in Web viewer or show original** now uses the name Obsidian shows in those languages.
+
 ## 0.24.0 — 2026-12-16
 
 - **Translate original articles in Web viewer.** An original article you open from Feedian in Obsidian's core plugin Web viewer is translated in place when it is in another language, with the translation service and language you chose for Feedian; layout, pictures and links stay. Feedian translates what is near the visible part first and goes on as you scroll. Feedian asks once, before the first automatic translation, and says where to turn it off; it does not ask again. It starts turned off if you had turned off automatic full-text translation; change it with Settings → **Translate original articles automatically**.

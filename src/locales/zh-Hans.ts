@@ -381,7 +381,7 @@ const messages: Partial<Record<MessageKey, string>> = {
   "web.askBody": "从 Feedian 打开的其他语言的原文文章将自动翻译。页面文字会发送到设置中选择的翻译服务。仅确认这一次。之后可随时在 Feedian 设置的“{setting}”中关闭。",
   "web.askYes": "自动翻译",
   "web.askNo": "不自动翻译",
-  "cmd.translateWeb": "翻译网页查看器中的页面或显示原文",
+  "cmd.translateWeb": "翻译“网页浏览器”中的页面或显示原文",
   "settings.autoOriginal": "自动翻译原文文章",
   "settings.autoOriginalDesc": "从 Feedian 用核心插件“{plugin}”打开的原文文章若为其他语言，会自动翻译。可见区域附近的文字会发送到上面选择的翻译服务，并随滚动继续翻译。其他页面只在按下标签页中的翻译按钮时翻译。",
   "settings.target": "目标语言",
