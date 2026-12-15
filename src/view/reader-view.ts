@@ -1,4 +1,4 @@
-// リーダーの画面：分野ごとの列にカードを並べる。原則5列で、6列以上はスライダーで見る。
+// リーダーの画面：分野ごとの列にカードを並べる。画面の幅に入るだけ並べ、残りはスライダーで見る。
 // キー操作（Feedly・Inoreader と同じ）：O/Enter 開く、V 元記事、J/K 次・前、N/P 選択の上下、
 // S 保存、M 既読、T 翻訳、[ ] と Shift+←/→ でスライド、矢印で移動、Home/End。
 // 列の見出しの拡大ボタンで、その分野だけを画面いっぱいのグリッドで表示する（Esc か縮小ボタンで戻る）。
@@ -6,27 +6,27 @@
 import { LANG_NAMES } from "../settings";
 import { regionName } from "../catalog/regions";
 import { formatDateTime, timeAgo } from "./time";
-import { ItemView, WorkspaceLeaf, setIcon, debounce } from "obsidian";
+import { ItemView, Menu, Notice, Platform, WorkspaceLeaf, setIcon, debounce } from "obsidian";
 import type FeedianPlugin from "../main";
 import type { ArticleMeta, Subscription } from "../types";
-import { conceptLabel, CONCEPTS, VOCAB, TERM_INDEX, normalizeTerm, topField, type ContentLang } from "../catalog/vocab";
+import { conceptLabel, VOCAB, TERM_INDEX, normalizeTerm, topField, type ContentLang } from "../catalog/vocab";
 import { ArticleModal } from "./article-modal";
-import { columnLabel, makeColumnMatcher, makeNoteMatcher, NOTE_PREFIX, scoreNoteMatches, TAG_PREFIX, type NoteMatch } from "./columns";
+import { canHoldFeeds, columnLabel, columnsOf, groupLabel, makeColumnMatcher, makeNoteMatcher, NOTE_PREFIX, scoreNoteMatches, TAG_PREFIX, type NoteMatch } from "./columns";
 import type { NoteSpec } from "../related/service";
 import { moveItem } from "./ranked-list";
 import { runBusy } from "./busy";
-import { clampOffset, offsetToShow } from "./window";
+import { clampOffset, columnsFor, offsetToShow } from "./window";
 
 export const VIEW_TYPE = "feedian-reader";
-const COL_MIN = 240;
-const GAP = 12;
 const PER_COLUMN = 80;
 /** フィードのバーの「»」のドロップダウンの key */
 const MORE_KEY = "\u0000more";
 /** フィードのバーのドロップダウンの1行（"sep" は区切り線） */
-type PopRow = { icon: (box: HTMLElement) => void; text: string; count?: number; checked?: boolean; pick: () => void } | "sep";
+type PopRow = { icon: (box: HTMLElement) => void; text: string; count?: number; checked?: boolean; pick: () => void; /** 右クリックのメニュー */ menu?: (e: MouseEvent) => void; /** フィードの項目なら、その購読と、開いているフォルダ（ドラッグで移せる） */ feed?: { sub: Subscription; folder: string } } | "sep";
 /** フィードだけを見る列の key の頭 */
 const FEED_KEY = "feed:";
+/** ドラッグで運ぶフィードの印。独自の型なので、ノートなど Feedian の外に落としても何も起きない */
+const FEED_MIME = "application/x-feedian-feed";
 
 export interface Column {
   key: string;
@@ -69,6 +69,10 @@ export class ReaderView extends ItemView {
   private columns: Column[] = [];
   /** ドラッグ中の列の鍵 */
   private dragKey: string | null = null;
+  /** フィードのバーのメニューからドラッグしているフィード（購読の id）と、つかんだ列、すでに入っている列 */
+  private dragFeed: { id: string; from: string; has: string[] } | null = null;
+  /** コピーしたフィード（購読の id）。フォルダの右クリックで貼り付ける */
+  private copied: string | null = null;
   private modal: ArticleModal | null = null;
   /** 関心のタグの欄で入力中の文字（確定前に描き直しても消さない） */
   private tagDraft: string | null = null;
@@ -177,10 +181,18 @@ export class ReaderView extends ItemView {
       if (!sub) continue;
       const src = sources.get(a.subId);
       total++;
-      const g = (src && custom.length ? match(a, src) : null) ?? sub?.group ?? "";
+      // 利用者が移したフィードの記事は、話題の列に取らせず、移した先の列に入れる
+      const g = (src && custom.length && sub.movedFrom === undefined ? match(a, src) : null) ?? sub.group ?? "";
       const arr = groups.get(g) ?? [];
       arr.push(a);
       groups.set(g, arr);
+      // 利用者がほかの列にも入れたフィードは、その列にも出す
+      for (const k of sub.also ?? []) {
+        if (k === g) continue;
+        const more = groups.get(k);
+        if (more) more.push(a);
+        else groups.set(k, [a]);
+      }
       if (src)
         for (const r of noteRules) {
           const m = r.test?.(a, src);
@@ -192,7 +204,7 @@ export class ReaderView extends ItemView {
     // 広い話題で当たった記事ほど点を低くする（情報量）
     for (const r of noteRules) scoreNoteMatches(r.hits, total);
     // 購読中で記事がまだない列も出す
-    for (const s of settings.subscriptions) if (!groups.has(s.group)) groups.set(s.group, []);
+    for (const s of settings.subscriptions) for (const k of columnsOf(s)) if (!groups.has(k)) groups.set(k, []);
     const order = settings.columnOrder;
     const keys = [...groups.keys()].sort((a, b) => {
       const ia = order.indexOf(a);
@@ -217,7 +229,7 @@ export class ReaderView extends ItemView {
     return keys.map((k) => {
       const rule = noteRules.find((r) => r.k === k);
       const items = groups.get(k)!;
-      const base = !k ? t("view.otherGroup") : custom.includes(k) || CONCEPTS.has(k) ? columnLabel(k, ui, t("columns.video")) : k;
+      const base = k && custom.includes(k) ? columnLabel(k, ui, t("columns.video")) : groupLabel(k, ui, { other: t("view.otherGroup"), video: t("columns.video") });
       return {
         key: k,
         label: this.plugin.columnName(k, base),
@@ -235,6 +247,7 @@ export class ReaderView extends ItemView {
     head.setAttr("title", this.plugin.i18n.t("view.dragColumn"));
     head.addEventListener("dragstart", (e) => {
       this.dragKey = key;
+      this.dragFeed = null;
       e.dataTransfer?.setData("text/plain", key);
       if (e.dataTransfer) e.dataTransfer.effectAllowed = "move";
       sec.addClass("is-dragging");
@@ -296,9 +309,13 @@ export class ReaderView extends ItemView {
     if (!this.modal) this.contentEl.querySelectorAll(".feedian-column-list").forEach((l) => l.scrollTo({ top: 0 }));
   }
 
+  /** 幅に並べられる列の数。スマートフォンでは「最低限表示する列の数」を使わない（同期した設定で、読めないほど細くなるため） */
+  private slots(): number {
+    return columnsFor(this.width, Platform.isPhone ? 0 : this.plugin.settings.minColumns);
+  }
+
   private visible(): number {
-    const fit = Math.max(1, Math.floor((this.width + GAP) / (COL_MIN + GAP)));
-    return Math.max(1, Math.min(this.plugin.settings.visibleColumns, fit, this.columns.length || 1));
+    return Math.min(this.slots(), this.columns.length || 1);
   }
 
   private maxOff(): number {
@@ -411,6 +428,7 @@ export class ReaderView extends ItemView {
         const tab = map.createEl("button", { cls: "feedian-slider-seg", text: col.label, attr: { role: "tab", "aria-selected": String(c === ex) } });
         if (c === ex) tab.addClass("is-visible", "is-active");
         tab.addEventListener("click", () => this.expand(col.key));
+        this.acceptFeed(tab, col.key, col.label);
       });
     }
     // スライダー：全列の地図と、見えている範囲の窓
@@ -431,6 +449,7 @@ export class ReaderView extends ItemView {
       this.columns.forEach((col, c) => {
         const seg = map.createDiv({ cls: "feedian-slider-seg", text: col.label, attr: { "data-col": String(c) } });
         if (c >= this.off && c < this.off + v) seg.addClass("is-visible");
+        this.acceptFeed(seg, col.key, col.label);
       });
       const win = bar.createDiv("feedian-slider-window");
       win.setCssProps({ "--feedian-win-left": `${(this.off / this.columns.length) * 100}%`, "--feedian-win-width": `${(v / this.columns.length) * 100}%` });
@@ -445,8 +464,8 @@ export class ReaderView extends ItemView {
       const exCol = this.columns[ex];
       if (exCol) this.renderColumn(exCol, ex, v);
     } else {
-      // 列が表示できる数より少なければ、右端に「列を追加」の空き枠を置く（既定の5列のうち、1列を自分で足せるように）
-      const slots = Math.max(1, Math.min(this.plugin.settings.visibleColumns, Math.floor((this.width + GAP) / (COL_MIN + GAP))));
+      // 列が表示できる数より少なければ、右端に「列を追加」の空き枠を置く（自分で列を足せることが分かるように）
+      const slots = this.slots();
       const spare = this.columns.length > 0 && this.columns.length < slots;
       this.trackEl.setCssProps({ "--feedian-visible": String(spare ? this.columns.length + 1 : v), "--feedian-offset": String(this.off) });
       this.columns.forEach((col, c) => this.renderColumn(col, c, v));
@@ -533,8 +552,10 @@ export class ReaderView extends ItemView {
     const hidden = !isEx && (c < this.off || c >= this.off + v);
     const sec = this.trackEl.createEl("section", { cls: "feedian-column" + (isEx ? " is-expanded" : "") });
     if (hidden) sec.setAttr("aria-hidden", "true");
+    if (!col.feed) this.acceptFeed(sec, col.key, col.label);
     const h = sec.createDiv("feedian-column-head");
-    const title = h.createSpan({ cls: "feedian-column-title", text: col.label });
+    // 細い列では見出しを省略するので、名前の全体を説明にも出す
+    const title = h.createSpan({ cls: "feedian-column-title", text: col.label, attr: { title: col.label } });
     if ((col.note || col.tag) && col.spec?.senses.length) {
       const items = col.spec.senses.map((s) => `#${s.tag} → ${conceptLabel(s.concept, this.plugin.uiContentLang)}`).join(t("why.sep"));
       title.setAttr("title", t(col.tag ? "columns.tagTip" : col.spec.linked ? "columns.noteTipLinked" : "columns.noteTip", { items }));
@@ -928,7 +949,9 @@ export class ReaderView extends ItemView {
     const unread = new Map<string, number>();
     for (const a of this.plugin.store.all()) if (!a.read) unread.set(a.subId, (unread.get(a.subId) ?? 0) + 1);
     const folders = new Map<string, typeof s.subscriptions>();
-    for (const sub of s.subscriptions) folders.set(sub.group, [...(folders.get(sub.group) ?? []), sub]);
+    for (const sub of s.subscriptions) for (const k of columnsOf(sub)) folders.set(k, [...(folders.get(k) ?? []), sub]);
+    // 足した列は、フィードが無くてもフォルダを出す（フィードを移したり貼り付けたりできるように）
+    for (const k of s.customColumns) if (canHoldFeeds(k) && !folders.has(k)) folders.set(k, []);
     // 列と同じ順に並べる（フィードだけを見ているときは、ふだんの列の順）
     const colOrder = this.feedOnly ? this.normalOrder : this.columns.map((c) => c.key);
     if (!this.feedOnly) this.normalOrder = colOrder;
@@ -940,10 +963,14 @@ export class ReaderView extends ItemView {
       if (!b) return -1;
       return (folders.get(b)?.length ?? 0) - (folders.get(a)?.length ?? 0) || a.localeCompare(b);
     });
-    const label = (k: string) => this.plugin.columnName(k, !k ? t("view.otherGroup") : CONCEPTS.has(k) ? columnLabel(k, ui, t("columns.video")) : k);
+    const label = (k: string) => this.plugin.columnName(k, groupLabel(k, ui, { other: t("view.otherGroup"), video: t("columns.video") }));
     const current = this.feedOnly ? s.subscriptions.find((x) => x.id === this.feedOnly) : undefined;
 
     const bar = root.createDiv({ cls: "feedian-feedbar", attr: { role: "toolbar", "aria-label": t("view.feedBar") } });
+    // フォルダの無いところを右クリックしても、列を足せる
+    bar.addEventListener("contextmenu", (e) => {
+      if (e.target === bar) this.folderMenu(e, null, "");
+    });
     const openFolder = (k: string, at: HTMLElement) => {
       const name = (sub: Subscription) => this.plugin.feedName(sub);
       const subs = [...(folders.get(k) ?? [])].sort((a, b) => name(a).localeCompare(name(b)));
@@ -953,20 +980,25 @@ export class ReaderView extends ItemView {
         count: unread.get(sub.id) ?? 0,
         checked: sub.id === this.feedOnly,
         pick: () => this.showFeed(sub.id),
+        feed: { sub, folder: k },
+        menu: (e) => this.feedMenu(e, sub, k, label(k)),
       }));
       // そのジャンルの列があれば、列ごと広げて見ることもできる
       if (!this.feedOnly && this.columns.some((c) => c.key === k)) {
-        rows.push("sep", { icon: (box) => setIcon(box, "maximize-2"), text: t("view.feedBarOpenColumn"), pick: () => this.expand(k) });
+        if (rows.length) rows.push("sep");
+        rows.push({ icon: (box) => setIcon(box, "maximize-2"), text: t("view.feedBarOpenColumn"), pick: () => this.expand(k) });
       }
       this.openPop(k, at, rows);
     };
     const buttons = keys.map((k) => {
       const btn = bar.createEl("button", { cls: "feedian-feedbar-folder", attr: { title: label(k), "aria-haspopup": "menu" } });
-      if (current && current.group === k) btn.addClass("is-active");
-      setIcon(btn.createSpan({ cls: "feedian-feedbar-icon" }), current && current.group === k ? "folder-open" : "folder");
+      if (current && columnsOf(current).includes(k)) btn.addClass("is-active");
+      setIcon(btn.createSpan({ cls: "feedian-feedbar-icon" }), current && columnsOf(current).includes(k) ? "folder-open" : "folder");
       btn.createSpan({ cls: "feedian-feedbar-label", text: label(k) });
       // 開いているフォルダをもう一度押すと閉じる。開いたまま隣のフォルダに動くと、そちらに切り替わる（ブラウザのブックマークバーと同じ）
       btn.addEventListener("click", () => (this.pop?.key === k ? this.closePop() : openFolder(k, btn)));
+      this.acceptFeed(btn, k, label(k));
+      btn.addEventListener("contextmenu", (e) => this.folderMenu(e, k, label(k)));
       btn.addEventListener("mouseenter", () => {
         if (this.pop && this.pop.key !== k && this.pop.key !== MORE_KEY) openFolder(k, btn);
       });
@@ -989,7 +1021,7 @@ export class ReaderView extends ItemView {
           : this.openPop(
               MORE_KEY,
               more,
-              hidden.map(({ k }) => ({ icon: (box) => setIcon(box, "folder"), text: label(k), pick: () => openFolder(k, more) })),
+              hidden.map(({ k }) => ({ icon: (box) => setIcon(box, "folder"), text: label(k), pick: () => openFolder(k, more), menu: (e) => this.folderMenu(e, k, label(k)) })),
             );
     });
   }
@@ -1017,6 +1049,9 @@ export class ReaderView extends ItemView {
       }
       const item = el.createEl("button", { cls: "feedian-feedbar-pop-item", attr: { role: "menuitem", title: row.text } });
       if (row.checked) item.addClass("is-checked");
+      if (row.feed) this.dragFrom(item, row.feed.sub, row.feed.folder, el);
+      const menu = row.menu;
+      if (menu) item.addEventListener("contextmenu", menu);
       row.icon(item.createSpan({ cls: "feedian-feedbar-pop-icon" }));
       item.createSpan({ cls: "feedian-feedbar-pop-text", text: row.text });
       if (row.count) item.createSpan({ cls: "feedian-feedbar-pop-count", text: String(row.count) });
@@ -1052,7 +1087,10 @@ export class ReaderView extends ItemView {
       e.preventDefault();
       e.stopPropagation();
     };
-    const onLeave = () => this.closePop();
+    // ドラッグ中に閉じると、つかんでいる項目が消えてドラッグの終わりを受け取れない
+    const onLeave = () => {
+      if (!this.dragFeed) this.closePop();
+    };
     doc.addEventListener("mousedown", onDown, true);
     el.addEventListener("keydown", onKey);
     win.addEventListener("resize", onLeave);
@@ -1068,6 +1106,164 @@ export class ReaderView extends ItemView {
       },
     };
     items[0]?.focus({ preventScroll: true });
+  }
+
+  /** 右クリックのメニュー（フィード）：コピー・貼り付け・名前の変更・この列から外す・購読の解除 */
+  private feedMenu(e: MouseEvent, sub: Subscription, folder: string, label: string): void {
+    const { t } = this.plugin.i18n;
+    e.preventDefault();
+    const name = this.plugin.feedName(sub);
+    const menu = new Menu();
+    menu.addItem((i) =>
+      i
+        .setTitle(t("menu.copyFeed"))
+        .setIcon("copy")
+        .onClick(() => {
+          this.copied = sub.id;
+          this.closePop();
+          new Notice(t("notice.feedCopied", { feed: name }));
+        }),
+    );
+    this.addPaste(menu, folder, label);
+    menu.addItem((i) =>
+      i
+        .setTitle(t("rename.feedTitle"))
+        .setIcon("pencil")
+        .onClick(() => {
+          this.closePop();
+          this.plugin.promptRenameFeed(sub.id);
+        }),
+    );
+    menu.addSeparator();
+    // 複数の列にあるフィードは、この列から外すだけ（購読は続く）と、購読の解除（すべての列から消える）を、別の項目にする
+    const several = columnsOf(sub).length > 1;
+    if (several) {
+      menu.addItem((i) =>
+        i
+          .setTitle(t("menu.removeHere", { column: label }))
+          .setIcon("folder-minus")
+          .onClick(() => {
+            this.closePop();
+            void this.plugin.takeFeedOut(sub.id, folder).then(() => new Notice(t("notice.feedTakenOut", { feed: name, column: label })));
+          }),
+      );
+      menu.addSeparator();
+    }
+    menu.addItem((i) =>
+      i
+        .setTitle(several ? t("menu.unsubscribeAll") : t("settings.unsubscribe"))
+        .setIcon("trash")
+        .setWarning(true)
+        .onClick(() => {
+          this.closePop();
+          void this.plugin.unsubscribe(sub.id).then(() => new Notice(t("notice.feedRemoved", { feed: name })));
+        }),
+    );
+    menu.showAtMouseEvent(e);
+  }
+
+  /** 右クリックのメニュー（フォルダ＝列）：貼り付け・列の追加・名前の変更・削除。key が null ならバーの空いたところ */
+  private folderMenu(e: MouseEvent, key: string | null, label: string): void {
+    const { t } = this.plugin.i18n;
+    e.preventDefault();
+    const menu = new Menu();
+    if (key !== null) this.addPaste(menu, key, label);
+    menu.addItem((i) =>
+      i
+        .setTitle(t("view.addColumn"))
+        .setIcon("columns-3")
+        .onClick(() => {
+          this.closePop();
+          this.plugin.openColumns();
+        }),
+    );
+    if (key !== null) {
+      const base = groupLabel(key, this.plugin.uiContentLang, { other: t("view.otherGroup"), video: t("columns.video") });
+      menu.addItem((i) =>
+        i
+          .setTitle(t("rename.columnTitle"))
+          .setIcon("pencil")
+          .onClick(() => {
+            this.closePop();
+            this.plugin.promptRenameColumn(key, base);
+          }),
+      );
+      menu.addSeparator();
+      menu.addItem((i) =>
+        i
+          .setTitle(t("view.removeColumn"))
+          .setIcon("trash")
+          .setWarning(true)
+          .onClick(() => {
+            this.closePop();
+            this.removeColumnOf({ key, label, custom: this.plugin.settings.customColumns.includes(key) });
+          }),
+      );
+    }
+    menu.showAtMouseEvent(e);
+  }
+
+  /** コピーしたフィードがあれば「貼り付け」を足す。すでにその列にあれば押せない */
+  private addPaste(menu: Menu, key: string, label: string): void {
+    const sub = this.plugin.settings.subscriptions.find((s) => s.id === this.copied);
+    if (!sub) return;
+    menu.addItem((i) =>
+      i
+        .setTitle(this.plugin.i18n.t("menu.pasteFeed", { feed: this.plugin.feedName(sub) }))
+        .setIcon("clipboard-paste")
+        .setDisabled(columnsOf(sub).includes(key))
+        .onClick(() => {
+          this.closePop();
+          void this.plugin.copyFeed(sub.id, key, label);
+        }),
+    );
+  }
+
+  /** メニューのフィードの項目を、ドラッグで別の列へ移せるようにする */
+  private dragFrom(item: HTMLElement, sub: Subscription, folder: string, pop: HTMLElement): void {
+    const { t } = this.plugin.i18n;
+    item.setAttr("title", `${this.plugin.feedName(sub)}\n${t("view.feedBarTip")}`);
+    item.draggable = true;
+    item.addEventListener("dragstart", (e) => {
+      if (!e.dataTransfer) return;
+      this.dragKey = null;
+      this.dragFeed = { id: sub.id, from: folder, has: columnsOf(sub) };
+      e.dataTransfer.setData(FEED_MIME, sub.id);
+      e.dataTransfer.effectAllowed = "move";
+      // メニューの下に隠れている列にも離せるよう、ドラッグのあいだはメニューを見えなくする（始まる前に隠すと、ドラッグが取り消される）
+      item.win.setTimeout(() => {
+        if (this.dragFeed) pop.addClass("is-dragging");
+      }, 0);
+    });
+    item.addEventListener("dragend", () => {
+      this.dragFeed = null;
+      this.closePop();
+    });
+  }
+
+  /** メニューからドラッグしてきたフィードを、この場所（フォルダ・列・列のバーの名前）で離すと、列 key へ移す */
+  private acceptFeed(el: HTMLElement, key: string, label: string): void {
+    if (!canHoldFeeds(key)) return;
+    const fits = (e: DragEvent) => !!this.dragFeed && !this.dragFeed.has.includes(key) && !!e.dataTransfer?.types.includes(FEED_MIME);
+    el.addEventListener("dragover", (e) => {
+      if (!fits(e)) return;
+      e.preventDefault();
+      if (e.dataTransfer) e.dataTransfer.dropEffect = "move";
+      el.addClass("is-feed-drop");
+    });
+    el.addEventListener("dragleave", (e) => {
+      if (!el.contains(e.relatedTarget as Node | null)) el.removeClass("is-feed-drop");
+    });
+    el.addEventListener("drop", (e) => {
+      const feed = this.dragFeed;
+      if (!feed || !fits(e)) return;
+      e.preventDefault();
+      e.stopPropagation();
+      this.dragFeed = null;
+      el.removeClass("is-feed-drop");
+      this.closePop();
+      void this.plugin.moveFeed(feed.id, feed.from, key, label);
+    });
   }
 
   /** フィードのファビコン。サイトの /favicon.ico、無ければページの <link rel="icon">、それも無ければ頭文字。見つけた先は覚えておく */
@@ -1105,7 +1301,7 @@ export class ReaderView extends ItemView {
     if (col) this.renameColumnOf(col);
   }
 
-  private removeColumnOf(col: Column): void {
+  private removeColumnOf(col: Pick<Column, "key" | "label" | "custom">): void {
     const done = () => {
       if (this.expanded === col.key) this.collapse();
     };

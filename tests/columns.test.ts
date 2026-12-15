@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { columnKeyFor, columnLabel, makeColumnMatcher, makeNoteMatcher, scoreNoteMatches, VIDEO_COLUMN, type NoteMatch } from "../src/view/columns";
+import { canHoldFeeds, columnKeyFor, columnLabel, columnsOf, copyFeedTo, groupLabel, makeColumnMatcher, makeNoteMatcher, moveFeedTo, removeFeedFrom, returnFeedsFrom, scoreNoteMatches, VIDEO_COLUMN, type NoteMatch } from "../src/view/columns";
 import type { ArticleMeta } from "../src/types";
 
 const art = (title: string, summary = ""): ArticleMeta =>
@@ -66,5 +66,69 @@ describe("two-kanji words", () => {
     const src = { tags: [], kind: "article" as const };
     expect(match({ ...art("Hiring"), titleTr: "新製品を特集中です" }, src)).toBe(null);
     expect(match(art("集中力を高める方法"), src)).toBe("productivity");
+  });
+});
+
+describe("placing feeds in columns", () => {
+  const sub = (group: string, also?: string[]): { group: string; movedFrom?: string; also?: string[] } => ({ group, ...(also ? { also } : {}) });
+
+  it("remembers the first column, even after several moves", () => {
+    const s = sub("society");
+    expect(moveFeedTo(s, "society", "law")).toBe(true);
+    expect(moveFeedTo(s, "law", "word:Example")).toBe(true);
+    expect(s).toEqual({ group: "word:Example", movedFrom: "society" });
+    const none = sub("");
+    moveFeedTo(none, "", "science");
+    expect(none).toEqual({ group: "science", movedFrom: "" });
+  });
+
+  it("does nothing for a column it is already in, or for note and tag columns", () => {
+    const s = sub("science", ["law"]);
+    for (const key of ["science", "law", "note:Example.md", "tag:example"]) {
+      expect(moveFeedTo(s, "science", key)).toBe(false);
+      expect(copyFeedTo(s, key)).toBe(false);
+    }
+    expect(s).toEqual(sub("science", ["law"]));
+    expect(canHoldFeeds("")).toBe(true);
+  });
+
+  it("copies a feed to more columns, and moves a copy without touching the original", () => {
+    const s = sub("science");
+    expect(copyFeedTo(s, "law")).toBe(true);
+    expect(columnsOf(s)).toEqual(["science", "law"]);
+    expect(moveFeedTo(s, "law", "society")).toBe(true);
+    expect(s).toEqual(sub("science", ["society"]));
+  });
+
+  it("takes a feed out of one column, but never out of its last", () => {
+    const s = sub("science", ["law", "society"]);
+    expect(removeFeedFrom(s, "law")).toBe(true);
+    expect(s).toEqual(sub("science", ["society"]));
+    expect(removeFeedFrom(s, "science")).toBe(true);
+    expect(s).toEqual({ group: "society", movedFrom: "science" });
+    expect(removeFeedFrom(s, "society")).toBe(false);
+  });
+
+  it("returns moved feeds and drops copies when their column is removed, and leaves the others", () => {
+    const moved = sub("society");
+    moveFeedTo(moved, "society", "law");
+    const own = sub("law");
+    const copy = sub("science", ["law"]);
+    const both = sub("society", ["science"]);
+    moveFeedTo(both, "society", "law");
+    copyFeedTo(both, "society");
+    returnFeedsFrom([moved, own, copy, both], "law");
+    expect(moved).toEqual(sub("society"));
+    expect(own).toEqual(sub("law"));
+    expect(copy).toEqual(sub("science"));
+    expect(both).toEqual(sub("society", ["science"]));
+  });
+
+  it("names the folder of every kind of column", () => {
+    const text = { other: "Other", video: "Videos" };
+    expect(groupLabel("", "en", text)).toBe("Other");
+    expect(groupLabel(VIDEO_COLUMN, "en", text)).toBe("Videos");
+    expect(groupLabel("word:Example", "en", text)).toBe("Example");
+    expect(groupLabel("My folder", "en", text)).toBe("My folder");
   });
 });

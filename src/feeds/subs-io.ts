@@ -23,8 +23,15 @@ export interface ImportedSub {
   kind: "article" | "video";
   group: string;
   fulltext?: "feed" | "page" | "none";
+  /** ほかにも入れる列（同じフィードが、複数の列やフォルダに書いてあったとき） */
+  also?: string[];
   /** フィードの無いサイトの、更新の見つけ方 */
   watch?: "sitemap" | "page" | "news";
+}
+
+/** 複数の列に入っているフィードは、列ごとに1件ずつ書く（OPML でフォルダごとに同じフィードを書くのと同じ形。読み込むと一つにまとまる） */
+function perColumn(subs: Subscription[]): Subscription[] {
+  return subs.flatMap((s) => [s, ...(s.also ?? []).filter((g) => g !== s.group).map((group) => ({ ...s, group }))]);
 }
 
 function row(s: Subscription): Record<(typeof FIELDS)[number], string> {
@@ -42,7 +49,7 @@ function row(s: Subscription): Record<(typeof FIELDS)[number], string> {
 }
 
 export function exportJson(subs: Subscription[], now = new Date()): string {
-  const subscriptions = subs.map((s) => {
+  const subscriptions = perColumn(subs).map((s) => {
     const r = row(s);
     // 空の項目は書かない
     return Object.fromEntries(Object.entries(r).filter(([, v]) => v !== ""));
@@ -58,7 +65,7 @@ function csvCell(v: string): string {
 
 /** CSV（RFC 4180、改行は CRLF）。Excel で文字化けしないよう、先頭に BOM を付ける */
 export function exportCsv(subs: Subscription[]): string {
-  const lines = [FIELDS.join(","), ...subs.map((s) => FIELDS.map((f) => csvCell(row(s)[f])).join(","))];
+  const lines = [FIELDS.join(","), ...perColumn(subs).map((s) => FIELDS.map((f) => csvCell(row(s)[f])).join(","))];
   return "\uFEFF" + lines.join("\r\n") + "\r\n";
 }
 
@@ -188,7 +195,7 @@ function xmlAttr(v: string): string {
  */
 export function exportOpml(subs: Subscription[], label: (group: string) => string, now = new Date()): string {
   // サイトマップとページを見る購読は、フィードではないので OPML に入れない（Google ニュースの RSS はほかのリーダーでも読める）
-  const feeds = subs.filter((s) => /^https?:\/\//i.test(s.url) && (!s.watch || s.watch === "news"));
+  const feeds = perColumn(subs).filter((s) => /^https?:\/\//i.test(s.url) && (!s.watch || s.watch === "news"));
   const groups = new Map<string, Subscription[]>();
   for (const s of feeds) groups.set(s.group ?? "", [...(groups.get(s.group ?? "") ?? []), s]);
   const outline = (s: Subscription, indent: string) => {
@@ -299,10 +306,16 @@ export function parseImport(text: string): ImportedSub[] {
     list = fromCsv(t);
     native = t.split(/\r?\n/, 1)[0]?.trim() === FIELDS.join(",");
   }
-  const seen = new Set<string>();
-  return list
-    .filter((s) => !seen.has(s.url) && !!seen.add(s.url))
-    .map((s) => (native ? s : { ...s, group: groupFor(s.group) }));
+  const byUrl = new Map<string, ImportedSub>();
+  for (const it of list) {
+    const group = native ? it.group : groupFor(it.group);
+    const first = byUrl.get(it.url);
+    if (!first) byUrl.set(it.url, { ...it, group });
+    // 同じフィードが別の列にもあれば、その列にも入れる（分からないフォルダは足さない）
+    else if (group && !first.group) first.group = group;
+    else if (group && group !== first.group && !first.also?.includes(group)) first.also = [...(first.also ?? []), group];
+  }
+  return [...byUrl.values()];
 }
 
 /**

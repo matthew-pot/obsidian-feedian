@@ -4,7 +4,7 @@
 // 記事は、足した列のうち最初に当てはまるものに入る（同じ記事を二つの列に出さない）。当てはまらなければ、もとの分野の列に入る。
 // ただしノートの列は分類ではなく見方なので、この振り分けとは別に、当てはまる記事をすべて入れる（ジャンルの列にも残る）。
 
-import type { ArticleMeta } from "../types";
+import type { ArticleMeta, Subscription } from "../types";
 import { CONCEPTS, TERM_INDEX, normalizeTerm, conceptLabel } from "../catalog/vocab";
 import { isUnder } from "../catalog/catalog";
 
@@ -33,6 +33,72 @@ export function columnLabel(key: string, lang: string, videoLabel: string): stri
   if (key.startsWith(NOTE_PREFIX)) return noteName(key.slice(NOTE_PREFIX.length));
   if (key.startsWith(TAG_PREFIX)) return key.slice(TAG_PREFIX.length);
   return conceptLabel(key, lang);
+}
+
+/** フィードが属する列（フォルダ）の見出し。分からない鍵は、利用者が付けた名前としてそのまま出す */
+export function groupLabel(key: string, lang: string, text: { other: string; video: string }): string {
+  if (!key) return text.other;
+  return key === VIDEO_COLUMN || key.startsWith(WORD_PREFIX) || CONCEPTS.has(key) ? columnLabel(key, lang, text.video) : key;
+}
+
+/** フィードを移せる列か。ノートの列・タグの列は記事の見方なので、フィードは属さない */
+export function canHoldFeeds(key: string): boolean {
+  return !key.startsWith(NOTE_PREFIX) && !key.startsWith(TAG_PREFIX);
+}
+
+type Placed = Pick<Subscription, "group" | "movedFrom" | "also">;
+
+/** フィードが入っている列（もとの列が先頭） */
+export function columnsOf(sub: Placed): string[] {
+  return [sub.group, ...(sub.also ?? []).filter((k) => k !== sub.group)];
+}
+
+function setAlso(sub: Placed, keys: string[]): void {
+  const also = [...new Set(keys)].filter((k) => k !== sub.group);
+  if (also.length) sub.also = also;
+  else delete sub.also;
+}
+
+/** フィードを列 from から列 key へ移す。すでに入っている列や、フィードが属せない列なら何もせず false */
+export function moveFeedTo(sub: Placed, from: string, key: string): boolean {
+  const now = columnsOf(sub);
+  if (!now.includes(from) || now.includes(key) || !canHoldFeeds(key)) return false;
+  if (from === sub.group) {
+    sub.movedFrom ??= sub.group;
+    sub.group = key;
+  } else setAlso(sub, (sub.also ?? []).map((k) => (k === from ? key : k)));
+  return true;
+}
+
+/** フィードを列 key にも入れる（もとの列にも残る） */
+export function copyFeedTo(sub: Placed, key: string): boolean {
+  if (columnsOf(sub).includes(key) || !canHoldFeeds(key)) return false;
+  setAlso(sub, [...(sub.also ?? []), key]);
+  return true;
+}
+
+/** フィードを列 key からだけ外す。ほかの列に入っていなければ何もせず false（購読の解除は別の操作） */
+export function removeFeedFrom(sub: Placed, key: string): boolean {
+  const rest = columnsOf(sub).filter((k) => k !== key);
+  if (!rest.length || !columnsOf(sub).includes(key)) return false;
+  if (key === sub.group) {
+    // 残った列は利用者が選んだものなので、話題の列に記事を取らせない
+    sub.movedFrom ??= sub.group;
+    sub.group = rest.shift() ?? "";
+  }
+  setAlso(sub, rest);
+  return true;
+}
+
+/** 足した列 key を外すとき、利用者がそこへ移したフィードを元の列に戻し、貼り付けた分を除く */
+export function returnFeedsFrom(subs: Placed[], key: string): void {
+  for (const s of subs) {
+    if (s.group === key && s.movedFrom !== undefined) {
+      s.group = s.movedFrom;
+      delete s.movedFrom;
+    }
+    if (s.also) setAlso(s, s.also.filter((k) => k !== key));
+  }
 }
 
 const escape = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");

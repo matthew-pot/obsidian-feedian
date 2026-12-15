@@ -13,6 +13,13 @@ export interface Subscription {
   kind: "article" | "video";
   /** 列（分野の概念 id、または利用者が付けた名前）。空なら「その他」 */
   group: string;
+  /**
+   * 利用者がこのフィードを別の列へ移したとき、その前の列（移していなければ無い）。
+   * あれば、記事を話題の列に振り分けず、必ず group の列に入れる。移した先の列を外したら、ここへ戻す
+   */
+  movedFrom?: string;
+  /** group のほかに、このフィードを入れている列（利用者がコピーして貼り付けたもの）。購読と記事は一つのまま、両方の列に出す */
+  also?: string[];
   /** フィードに全文があるか（カタログの値。手動のものは自動判定） */
   fulltext?: "feed" | "page" | "none";
   /** カタログから自動で登録したときの、もとのタグ */
@@ -42,13 +49,16 @@ export interface FeedianSettings {
   /** 記事のノートの上限。超えると古いものから削除（保存したものと、他のノートからリンクされたものは残す） */
   maxArticles: number;
   refreshMinutes: number;
-  visibleColumns: number;
+  /** 最低限表示する列の数。画面が狭くても、列を細くしてこの数は並べる。0 なら自動（画面の幅に入るだけ） */
+  minColumns: number;
   /** カードの見た目。large：サムネイルが大きいカード、compact：小さなサムネイルとタイトルだけの細長いカード */
   cardStyle: "large" | "compact";
   /** フィードに画像の無い記事は、記事のページの代表の画像（og:image など）をサムネイルにする */
   pageThumbnails: boolean;
   /** 元の記事を開く先。auto：Obsidian の設定に従う、internal：Web ビューア、external：既定のブラウザ（src/browser.ts） */
   openOriginalIn: "auto" | "internal" | "external";
+  /** openOriginalIn にかかわらず、外部ブラウザで開くサイト（Web ビューアでは認証を通らないサイト。src/web/blocked.ts） */
+  externalSites: string[];
   /** タグの欄の下に、購読中のフィードをジャンルのフォルダごとに並べる（ブックマークバーのように） */
   showFeedBar: boolean;
   /** 列の中の並べ方。time：届いた順（新しい順）、personal：関心に合う順 */

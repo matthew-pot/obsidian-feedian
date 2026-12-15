@@ -1,3 +1,4 @@
+import { parseSites } from "./web/blocked";
 import { compareCommands } from "./command-order";
 import { webViewerName, webViewerOn, type OpenIn } from "./browser";
 import { App, PluginSettingTab, Setting, debounce, requireApiVersion, type SettingDefinitionItem } from "obsidian";
@@ -42,10 +43,11 @@ export function defaultSettings(contentLang: string): FeedianSettings {
     folder: "Feedian",
     maxArticles: 2000,
     refreshMinutes: 60,
-    visibleColumns: 5,
+    minColumns: 0,
     cardStyle: "large",
     pageThumbnails: true,
     openOriginalIn: "auto",
+    externalSites: [],
     showFeedBar: true,
     sortOrder: "personal",
     columnOrder: [],
@@ -316,16 +318,19 @@ export class FeedianSettingTab extends PluginSettingTab {
           name: t("settings.columns"),
           desc: t("settings.columnsDesc"),
           build: (st) =>
-            st.addSlider((sl) =>
-              sl
-                .setLimits(1, 8, 1)
-                .setValue(s.visibleColumns)
+            st.addText((tx) => {
+              tx.inputEl.type = "number";
+              tx.inputEl.min = "1";
+              tx.setPlaceholder(t("settings.columnsAuto"))
+                .setValue(s.minColumns ? String(s.minColumns) : "")
                 .onChange((v) => {
-                  s.visibleColumns = v;
+                  // 空欄なら自動
+                  const n = Math.floor(Number(v));
+                  s.minColumns = n >= 1 ? n : 0;
                   save();
                   this.plugin.rerender();
-                }),
-            ),
+                });
+            }),
         },
       ],
     };
@@ -365,6 +370,21 @@ export class FeedianSettingTab extends PluginSettingTab {
               this.redraw();
             }),
         ),
+    });
+
+    reading.rows.push({
+      name: t("settings.externalSites"),
+      desc: t("settings.externalSitesDesc", { plugin: webViewerName(this.app) }),
+      build: (st) =>
+        st.addTextArea((ta) => {
+          ta.inputEl.rows = 3;
+          ta.setPlaceholder("example.org")
+            .setValue(s.externalSites.join("\n"))
+            .onChange((v) => {
+              s.externalSites = parseSites(v);
+              save();
+            });
+        }),
     });
 
     reading.rows.push({

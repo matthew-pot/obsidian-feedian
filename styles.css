@@ -135,6 +135,7 @@
 .feedian-column {
   flex: 0 0 calc((100% - var(--feedian-gap) * (var(--feedian-visible) - 1)) / var(--feedian-visible));
   min-width: 0;
+  container: feedian-column / inline-size;
   display: flex;
   flex-direction: column;
   background: var(--background-secondary);
@@ -1404,6 +1405,19 @@
   font-size: var(--font-ui-smaller);
   font-variant-numeric: tabular-nums;
 }
+/* フィードをドラッグしているあいだは、下の列に離せるようにメニューを隠す */
+.feedian-feedbar-pop.is-dragging {
+  opacity: 0;
+  pointer-events: none;
+}
+/* ドラッグしているフィードを、ここで離すと移せる */
+.feedian-feedbar button.feedian-feedbar-folder.is-feed-drop,
+.feedian-slider .feedian-slider-seg.is-feed-drop,
+.feedian-column.is-feed-drop {
+  outline: 2px dashed var(--interactive-accent);
+  outline-offset: -2px;
+  background: hsla(var(--interactive-accent-hsl), 0.15);
+}
 .feedian-feedbar-pop-sep {
   height: 1px;
   margin: 4px 6px;
@@ -1483,4 +1497,58 @@
 .feedian-settings-text .setting-item-name {
   color: var(--text-accent);
   font-weight: var(--font-semibold);
+}
+
+/* 細い列（「最低限表示する列の数」で、幅に入るより多く並べたとき）：見出しは1行にしてボタンを下の段に、細長いカードは画像の下に題を置く */
+@container feedian-column (max-width: 215px) {
+  .feedian-column-head {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 2px;
+    padding: 8px 8px 4px;
+  }
+  .feedian-column-head .feedian-column-title {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .feedian-column-tools {
+    flex-wrap: wrap;
+    gap: 0;
+  }
+  .feedian-column-tools .clickable-icon {
+    padding: 2px;
+  }
+  .feedian-column-count {
+    min-width: 0;
+    padding: 0 4px;
+  }
+  .feedian-column-list {
+    padding: 4px 6px 10px;
+  }
+  .feedian-card-meta {
+    flex-wrap: wrap;
+    row-gap: 0;
+  }
+  .feedian-card-meta span:first-child {
+    flex: 1 0 100%;
+    max-width: 100%;
+  }
+  /* フィードの名前を1行に置くので、後ろの「·」は要らない */
+  .feedian-card-meta span:nth-child(2) {
+    display: none;
+  }
+  .feedian-compact .feedian-card {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 4px;
+  }
+  .feedian-compact .feedian-thumb {
+    width: 100%;
+  }
+}
+
+/* お知らせの中のボタン */
+.feedian-notice-btn {
+  margin-top: 8px;
 }

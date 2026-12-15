@@ -24,6 +24,13 @@ describe("OPML export and import", () => {
     expect(doc.getElementsByTagName("parsererror").length).toBe(0);
   });
 
+  it("writes a feed in several columns to each folder, and reads it back as one", () => {
+    const two: Subscription[] = [{ id: "b1", url: "https://example.org/feed", title: "Example", kind: "article", group: "science", also: ["law"] }];
+    const opml = exportOpml(two, label);
+    expect(opml.match(/xmlUrl=/g)).toHaveLength(2);
+    expect(parseImport(opml)).toEqual([{ url: "https://example.org/feed", title: "Example", kind: "article", group: "science", also: ["law"] }]);
+  });
+
   it("round-trips Feedian's own OPML, keeping columns, kind and full-text setting", () => {
     expect(parseImport(exportOpml(subs, label))).toEqual([
       { url: "https://example.com/feed.xml?a=1&b=2", title: 'Tom & Jerry <"news">', siteUrl: "https://example.com/", lang: "en", kind: "article", group: "science", fulltext: "page" },

@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.26.0 — 2026-12-16
+
+- **Move a feed to another column by dragging it.** Open a folder in the feed bar and drag a feed onto another folder, onto a column, or onto a column's name in the bar of all the columns (hidden columns too). The place that will take it gets a dashed frame. All of the feed's articles then go to that column, even when a topic column you added would have collected them. If you later remove an added column, the feeds you moved there return to the column they came from. Note and tag columns only show articles from other columns, so feeds cannot be moved there.
+- **Right-click a feed in a folder of the feed bar** to copy it, rename it or unsubscribe.
+  - **One feed in several columns.** Choose **Copy feed**, then right-click another folder and paste. It stays one subscription: it is fetched once, and read, saved and rated states are the same in every column. When a feed is in several columns, its menu has two separate actions: **Remove from “(column)” (stay subscribed)** and **Unsubscribe (remove from all columns)**. Exports keep all of its columns: JSON and CSV have one entry per column, and OPML lists the feed in each folder.
+- **Right-click a folder in the feed bar** to add a column, rename the column or remove it. Right-click the empty part of the bar to add a column.
+- Columns you added now have a folder in the feed bar even before they hold a feed, so you can move or paste feeds into them.
+- **As many columns as fit.** The number of visible columns now follows the width of the reader, and the maximum of 8 is gone. Settings → **Minimum number of columns** replaces **Visible columns**: enter a number to always show at least that many, however small the window (the columns get narrower), or leave it empty for automatic. Phones always use automatic. The old setting was a maximum, so its value is not carried over.
+- **Sites that never get past their security check in Web viewer.** The “are you human” check of some sites never finishes in Obsidian's Web viewer, although they open in an ordinary browser. Feedian now notices when an original article is stuck like this and offers to open it in the external browser. That site then always opens there, while other sites keep using Web viewer. The list is in Settings → **Sites to open in the external browser**, where you can add or remove sites.
+- Removing a column no longer unsubscribes from feeds that are also in another column.
+
 ## 0.25.0 — 2026-12-16
 
 - **Reach the hidden columns with the arrow keys alone.** When there are more columns than fit, pressing ↑ at the top of a column now moves to the bar that shows all the columns. There, ←→ shift the visible columns, Home/End go to either end, and ↓ returns to the articles. While you are on the bar, its frame is thicker and has arrows at both ends.

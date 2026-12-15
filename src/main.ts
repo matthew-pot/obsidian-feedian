@@ -1,3 +1,4 @@
+import { isExternalSite } from "./web/blocked";
 import { ItemView, Notice, Platform, Plugin, TFile, debounce, getLanguage, normalizePath, requestUrl } from "obsidian";
 import { looksGarbled, responseText } from "./charset";
 import { finalUrl } from "./redirect";
@@ -12,7 +13,7 @@ import { parseXSource, xReady, xSourceUrl, isXUrl, fetchXPosts, xMe, xUserByName
 import { parseFeed, discoverFeeds, discoverIcons, youtubeFeedUrl, youtubeNoShorts, htmlToText, type ParsedFeed, type ParsedItem } from "./feeds/parse";
 import { clampLead, leadFromWeights } from "./catalog/priority";
 import { languageOrder, resolveTag, tagQuotas, searchCatalog, suggestFeeds, type Catalog, type CatalogFeed, type SearchHit, type Suggestion } from "./catalog/catalog";
-import { topField, CONTENT_LANGS, CONCEPTS, normalizeTerm } from "./catalog/vocab";
+import { topField, CONTENT_LANGS, normalizeTerm } from "./catalog/vocab";
 import { claudeFindSources, codexFindSources, gatewayFindSources, aiAvailable, findClaude, findCodex, gatewayReady, LOCAL_MIN_CHARS_PER_SEC, markLocalSlow, onLocalSlow } from "./ai";
 import { resolveSource, type FoundFeed } from "./feeds/discover";
 import { newsFeedUrl, newsLanguage, newsMarket } from "./feeds/news";
@@ -38,7 +39,7 @@ import { exportCsv, exportJson, exportOpml, parseImport } from "./feeds/subs-io"
 import { RelatedService } from "./related/service";
 import { RankService } from "./rank/service";
 import { ReaderView, VIEW_TYPE } from "./view/reader-view";
-import { columnLabel, NOTE_PREFIX } from "./view/columns";
+import { columnsOf, copyFeedTo, groupLabel, moveFeedTo, NOTE_PREFIX, removeFeedFrom, returnFeedsFrom } from "./view/columns";
 import { LocaleModal } from "./view/locale-modal";
 import { REGIONAL_FIELDS } from "./catalog/regions";
 import { AddFeedModal, ColumnModal, ConfirmModal, RenameModal, SuggestModal, WebTranslateModal } from "./view/modals";
@@ -294,6 +295,8 @@ export default class FeedianPlugin extends Plugin {
     if (version < 2 && tr.claudeEffort === "medium") tr.claudeEffort = "low";
     // 0.5 まで：カタログの自動更新は既定でオフだった（それでは月ごとの見直しが届かない）
     if (version < 3) this.settings.catalogAutoUpdate = true;
+    // 0.25 まであった「表示する列の数」（上限）は、今は使わない
+    delete (this.settings as { visibleColumns?: number }).visibleColumns;
     // 0.9 まで：言語は比重（スライダー）で持っていた。今は並べた順が優先順位なので、比重の大きい順に並べた言語の一覧にする
     // 比重から、いちばん近い配分（スライダーの値）も見積もって引き継ぐ（60 と 40 なら 60:40）
     const rawLangs: unknown = raw.settings?.languages;
@@ -690,29 +693,62 @@ export default class FeedianPlugin extends Plugin {
    * カタログのフィードは「要らない」と記録するので、関心のタグから自動で購読し直すことはない。
    */
   confirmRemoveFeedColumn(key: string, label: string, onDone: () => void): void {
-    const subs = this.settings.subscriptions.filter((s) => s.group === key);
+    // ほかの列にも入っているフィードは、この列から外すだけで、購読は続ける
+    const here = this.settings.subscriptions.filter((s) => columnsOf(s).includes(key));
+    const subs = here.filter((s) => columnsOf(s).length === 1);
+    const remove = async () => {
+      const urls = new Set(subs.map((s) => s.url));
+      const s = this.settings;
+      s.subscriptions = s.subscriptions.filter((x) => !urls.has(x.url));
+      for (const x of here) if (!urls.has(x.url)) removeFeedFrom(x, key);
+      const catalogUrls = new Set(this.catalog().feeds.map((f) => f.url));
+      for (const u of urls) if (catalogUrls.has(u) && !s.dismissedFeeds.includes(u)) s.dismissedFeeds.push(u);
+      s.columnOrder = s.columnOrder.filter((k) => k !== key);
+      onDone();
+      await this.saveAll();
+      this.rerender();
+    };
+    // 購読をやめるフィードが無ければ、失うものは無いので確かめない
+    if (!subs.length) return void remove();
     new ConfirmModal(this.app, {
       title: this.i18n.t("columns.removeTitle", { name: label }),
       body: this.i18n.t("columns.removeDesc", { count: subs.length }),
       confirm: this.i18n.t("columns.removeConfirm"),
       cancel: this.i18n.t("locale.cancel"),
-      onConfirm: async () => {
-        const urls = new Set(subs.map((s) => s.url));
-        const s = this.settings;
-        s.subscriptions = s.subscriptions.filter((x) => !urls.has(x.url));
-        const catalogUrls = new Set(this.catalog().feeds.map((f) => f.url));
-        for (const u of urls) if (catalogUrls.has(u) && !s.dismissedFeeds.includes(u)) s.dismissedFeeds.push(u);
-        s.columnOrder = s.columnOrder.filter((k) => k !== key);
-        onDone();
-        await this.saveAll();
-        this.rerender();
-      },
+      onConfirm: remove,
     }).open();
+  }
+
+  /** フィードを列 from から別の列へ移す。label は移す先の列の表示名 */
+  async moveFeed(id: string, from: string, key: string, label: string): Promise<void> {
+    const sub = this.settings.subscriptions.find((s) => s.id === id);
+    if (!sub || !moveFeedTo(sub, from, key)) return;
+    await this.saveAll();
+    this.rerender();
+    new Notice(this.i18n.t("notice.feedMoved", { feed: this.feedName(sub), column: label }));
+  }
+
+  /** フィードを別の列にも入れる（購読は一つのまま） */
+  async copyFeed(id: string, key: string, label: string): Promise<void> {
+    const sub = this.settings.subscriptions.find((s) => s.id === id);
+    if (!sub || !copyFeedTo(sub, key)) return;
+    await this.saveAll();
+    this.rerender();
+    new Notice(this.i18n.t("notice.feedPasted", { feed: this.feedName(sub), column: label }));
+  }
+
+  /** 複数の列に入っているフィードを、一つの列からだけ外す */
+  async takeFeedOut(id: string, key: string): Promise<void> {
+    const sub = this.settings.subscriptions.find((s) => s.id === id);
+    if (!sub || !removeFeedFrom(sub, key)) return;
+    await this.saveAll();
+    this.rerender();
   }
 
   async removeColumn(key: string): Promise<void> {
     const s = this.settings;
     s.customColumns = s.customColumns.filter((k) => k !== key);
+    returnFeedsFrom(s.subscriptions, key);
     s.columnOrder = s.columnOrder.filter((k) => k !== key);
     delete s.columnNames[key];
     await this.saveAll();
@@ -796,13 +832,31 @@ export default class FeedianPlugin extends Plugin {
   openOriginal(a: ArticleMeta | undefined): void {
     if (!a?.url) return;
     this.rank.log(a.path, "original");
-    const want = this.settings.openOriginalIn;
+    const want = isExternalSite(a.url, this.settings.externalSites) ? "external" : this.settings.openOriginalIn;
     if (want !== "external" && webViewerOn(this.app)) this.web.expect(a.url);
     const opened = openUrl(this.app, a.url, want, (leaf) => this.web.opened(leaf));
     if (opened === "internal") {
       // 新しいタブが記事のポップアップに隠れないように閉じる
       for (const leaf of this.app.workspace.getLeavesOfType(VIEW_TYPE)) if (leaf.view instanceof ReaderView) leaf.view.articleModal?.close();
     } else if (want === "internal") new Notice(this.i18n.t("notice.viewerOff", { plugin: webViewerName(this.app) }), 8000);
+  }
+
+  /** Web ビューアでは認証を通らないサイトを、外部ブラウザで開くよう勧める。押したら、そのサイトは次からも外部ブラウザで開く */
+  offerExternal(url: string, sites: string[], done: () => void): Notice {
+    const { t } = this.i18n;
+    const notice = new Notice(
+      createFragment((f) => {
+        f.createDiv({ text: t("web.blocked", { site: sites.join(", "), plugin: webViewerName(this.app) }) });
+        f.createEl("button", { cls: "mod-cta feedian-notice-btn", text: t("web.blockedOpen") }).addEventListener("click", () => {
+          this.settings.externalSites = [...new Set([...this.settings.externalSites, ...sites])];
+          void this.saveAll();
+          openUrl(this.app, url, "external");
+          done();
+        });
+      }),
+      0,
+    );
+    return notice;
   }
 
   private webConsent: Promise<boolean> | null = null;
@@ -1232,7 +1286,7 @@ export default class FeedianPlugin extends Plugin {
     for (let n = 2; this.app.vault.getAbstractFileByPath(path); n++) path = normalizePath(`${base} ${n}.${format}`);
     // OPML のフォルダ名は、列の表示名にする（ほかのリーダーで読みやすいように）
     const ui = this.uiContentLang;
-    const label = (k: string) => this.columnName(k, CONCEPTS.has(k) ? columnLabel(k, ui, t("columns.video")) : k);
+    const label = (k: string) => this.columnName(k, groupLabel(k, ui, { other: "", video: t("columns.video") }));
     const text = format === "json" ? exportJson(subs, d) : format === "csv" ? exportCsv(subs) : exportOpml(subs, label, d);
     await this.app.vault.create(path, text);
     // OPML には X の購読を入れない
@@ -1267,6 +1321,7 @@ export default class FeedianPlugin extends Plugin {
         group: it.group || topField(this.catalogTagsByUrl().get(it.url)?.[0] ?? ""),
         ...(it.fulltext ? { fulltext: it.fulltext } : {}),
         ...(it.watch ? { watch: it.watch } : {}),
+        ...(it.also ? { also: it.also } : {}),
       };
       this.settings.subscriptions.push(sub);
       this.settings.dismissedFeeds = this.settings.dismissedFeeds.filter((u) => u !== it.url);

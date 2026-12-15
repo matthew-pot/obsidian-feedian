@@ -30,6 +30,13 @@ describe("subscriptions export and import", () => {
     expect(back[0]).toMatchObject({ url: "https://example.com/feed.xml", lang: "en", group: "science", fulltext: "page" });
   });
 
+  it("keeps a feed that is in several columns as one subscription", () => {
+    const two: Subscription[] = [{ id: "b1", url: "https://example.org/feed", title: "Example", kind: "article", group: "science", also: ["law", "word:Example"] }];
+    for (const text of [exportJson(two), exportCsv(two)]) {
+      expect(parseImport(text)).toEqual([{ url: "https://example.org/feed", title: "Example", kind: "article", group: "science", also: ["law", "word:Example"] }]);
+    }
+  });
+
   it("parses CSV cells with line breaks inside quotes", () => {
     expect(parseCsv('a,"b\nc",d\r\ne,f,g\n')).toEqual([
       ["a", "b\nc", "d"],

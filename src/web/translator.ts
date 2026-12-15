@@ -10,6 +10,7 @@ import { detectLanguage } from "../langdetect";
 import { isGoogleNewsLink } from "../feeds/site";
 import { autoTranslationReady, sameLanguage, translateTexts, translationReady } from "../translate";
 import { translateAligned } from "./align";
+import { BLOCKED_AFTER, BLOCKED_AFTER_MS, CHALLENGE_PROBE, mayBeChallenge, siteOf } from "./blocked";
 import { applyPage, collectPage, pageCall, restorePage, type PageItem } from "./page";
 
 export const WEB_VIEW = "webviewer";
@@ -32,6 +33,11 @@ interface Tab {
   /** 原文に戻したときの訳文（もう一度押すと、訳し直さずに出す） */
   kept: PageItem[];
   page: string;
+  /** Feedian から開いた元の記事の URL。記事が表示されたら空にする */
+  article: string;
+  /** 認証の画面が続いた回数と、それを知らせたお知らせ */
+  refused: number;
+  notice: Notice | null;
 }
 
 /** 自動で訳すのは、これより長いページだけ（読み込み中や確認の画面を訳さない） */
@@ -84,13 +90,13 @@ export class WebTranslator {
       tab.run++;
       if (tab.on) void this.call(view, restorePage).catch(() => undefined);
       tab.button.remove();
+      tab.notice?.hide();
     }
     this.tabs.clear();
   }
 
-  /** これから開く元の記事を、自動で訳す対象にする */
+  /** これから開く元の記事を見守る（自動で訳す・認証の画面の繰り返しに気づく） */
   expect(url: string): void {
-    if (!this.plugin.settings.translation.autoOriginal) return;
     this.expected = { url, until: Date.now() + 15_000 };
   }
 
@@ -99,10 +105,45 @@ export class WebTranslator {
     this.scan();
     const view = leaf.view as WebView;
     const tab = this.tabs.get(view);
-    if (!tab || !this.plugin.settings.translation.autoOriginal) return;
+    if (!tab) return;
+    const url = this.expected?.url ?? this.url(view);
     this.expected = null;
-    tab.auto = true;
+    this.follow(view, tab, url);
+  }
+
+  private follow(view: WebView, tab: Tab, url: string): void {
+    tab.article = url;
+    tab.refused = 0;
+    tab.auto = this.plugin.settings.translation.autoOriginal;
     void this.tryAuto(view, tab);
+  }
+
+  /** 認証の画面が繰り返されていないか見る（Feedian から開いた元の記事だけ。記事が表示されたら見るのをやめる） */
+  private async watch(view: WebView, tab: Tab, status: number | undefined): Promise<void> {
+    const url = this.url(view);
+    if (!tab.article || !/^https?:/i.test(url) || isGoogleNewsLink(url)) return;
+    if (!mayBeChallenge(status)) {
+      tab.article = "";
+      tab.notice?.hide();
+      tab.notice = null;
+      return;
+    }
+    const article = tab.article;
+    // 画面の中身ができるのを少し待つ
+    await wait(800);
+    const stuck = async () =>
+      (await view.webview?.executeJavaScript(CHALLENGE_PROBE).catch(() => false)) === true && tab.article === article && this.tabs.get(view) === tab;
+    if (!(await stuck())) return;
+    if (++tab.refused < BLOCKED_AFTER) {
+      // 読み直されずに、認証の画面のまま止まることもある
+      await wait(BLOCKED_AFTER_MS);
+      if (!(await stuck())) return;
+    }
+    if (tab.notice) return;
+    // Google ニュースの転送で来たときは、記事の URL ではなく、着いた先を開く
+    const target = isGoogleNewsLink(article) ? url : article;
+    const sites = [...new Set([siteOf(target), siteOf(url)])].filter(Boolean);
+    tab.notice = this.plugin.offerExternal(target, sites, () => view.leaf.detach());
   }
 
   /** 開いている Web ビューアにボタンを付け、読み込みを見守る */
@@ -112,6 +153,7 @@ export class WebTranslator {
     for (const [view, tab] of this.tabs)
       if (!open.has(view)) {
         tab.run++;
+        tab.notice?.hide();
         this.tabs.delete(view);
       }
     for (const view of open) {
@@ -121,14 +163,17 @@ export class WebTranslator {
         if (!(view instanceof ItemView)) continue;
         const button = view.addAction("languages", this.plugin.i18n.t("web.translate"), () => void this.toggle(view));
         button.addClass("feedian-web-translate");
-        tab = { button, webview: null, on: false, auto: false, run: 0, kept: [], page: "" };
+        tab = { button, webview: null, on: false, auto: false, run: 0, kept: [], page: "", article: "", refused: 0, notice: null };
         this.tabs.set(view, tab);
       }
       const t = tab;
       const wv = view.webview;
       if (wv && wv !== t.webview && typeof wv.executeJavaScript === "function") {
         t.webview = wv;
-        wv.addEventListener("did-navigate", () => this.reset(view, t));
+        wv.addEventListener("did-navigate", (e) => {
+          this.reset(view, t);
+          void this.watch(view, t, (e as Event & { httpResponseCode?: number }).httpResponseCode);
+        });
         wv.addEventListener("did-navigate-in-page", () => {
           if (stripHash(this.url(view)) !== t.page) this.reset(view, t);
         });
@@ -138,8 +183,7 @@ export class WebTranslator {
       if (ex && Date.now() > ex.until) this.expected = null;
       else if (ex && this.url(view) === ex.url) {
         this.expected = null;
-        t.auto = true;
-        void this.tryAuto(view, t);
+        this.follow(view, t, ex.url);
       }
     }
   }
