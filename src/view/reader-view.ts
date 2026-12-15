@@ -3,7 +3,7 @@
 // S 保存、M 既読、T 翻訳、[ ] と Shift+←/→ でスライド、矢印で移動、Home/End。
 // 列の見出しの拡大ボタンで、その分野だけを画面いっぱいのグリッドで表示する（Esc か縮小ボタンで戻る）。
 
-import { LANG_NAMES } from "../settings";
+import { LANG_NAMES } from "../languages";
 import { regionName } from "../catalog/regions";
 import { formatDateTime, timeAgo } from "./time";
 import { ItemView, Menu, Notice, Platform, WorkspaceLeaf, setIcon, debounce } from "obsidian";

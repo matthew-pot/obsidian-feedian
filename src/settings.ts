@@ -5,38 +5,12 @@ import { App, PluginSettingTab, Setting, debounce, requireApiVersion, type Setti
 import type FeedianPlugin from "./main";
 import type { FeedianSettings } from "./types";
 import { CONTENT_LANGS } from "./catalog/vocab";
+import { LANG_NAMES } from "./languages";
+import { addTargetOptions } from "./view/target-options";
 import { aiAvailable, detectLocalServers, findClaude, findCodex, LOCAL_MIN_CHARS_PER_SEC, markLocalSlow, type LocalServer } from "./ai";
 import { localTooSlow } from "./translate";
 import { REGIONS, guessRegions, regionName } from "./catalog/regions";
 import { LANGUAGE_LEAD } from "./catalog/priority";
-
-export const LANG_NAMES: Record<string, string> = {
-  en: "English",
-  ja: "日本語",
-  ko: "한국어",
-  "zh-Hans": "简体中文",
-  "zh-Hant": "繁體中文",
-  es: "Español",
-  "pt-BR": "Português (Brasil)",
-  ar: "العربية",
-  hi: "हिन्दी",
-  id: "Bahasa Indonesia",
-  fr: "Français",
-  de: "Deutsch",
-  it: "Italiano",
-  ru: "Русский",
-  tr: "Türkçe",
-  fa: "فارسی",
-  ur: "اردو",
-  bn: "বাংলা",
-  vi: "Tiếng Việt",
-  th: "ไทย",
-  fil: "Filipino",
-  sw: "Kiswahili",
-  mr: "मराठी",
-  te: "తెలుగు",
-  ta: "தமிழ்",
-};
 
 export function defaultSettings(contentLang: string): FeedianSettings {
   return {
@@ -705,8 +679,8 @@ export class FeedianSettingTab extends PluginSettingTab {
           desc: t("settings.targetDesc"),
           build: (st) =>
             st.addDropdown((d) => {
-              d.addOption("", t("settings.targetAuto", { lang: LANG_NAMES[this.plugin.uiContentLang] ?? this.plugin.uiContentLang }));
-              for (const l of CONTENT_LANGS) d.addOption(l, LANG_NAMES[l] ?? l);
+              d.addOption("", t("settings.targetAuto", { lang: LANG_NAMES[this.plugin.uiTarget()] ?? this.plugin.uiTarget() }));
+              addTargetOptions(d.selectEl, this.plugin);
               d.setValue(s.translation.target).onChange((v) => {
                 s.translation.target = v;
                 save();

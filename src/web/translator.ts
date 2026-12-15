@@ -8,7 +8,8 @@ import { ItemView, Notice, Platform, setIcon, type WorkspaceLeaf } from "obsidia
 import type FeedianPlugin from "../main";
 import { detectLanguage } from "../langdetect";
 import { isGoogleNewsLink } from "../feeds/site";
-import { autoTranslationReady, sameLanguage, translateTexts, translationReady } from "../translate";
+import { sameLanguage } from "../languages";
+import { autoTranslationReady, translateTexts } from "../translate";
 import { translateAligned } from "./align";
 import { BLOCKED_AFTER, BLOCKED_AFTER_MS, CHALLENGE_PROBE, mayBeChallenge, siteOf } from "./blocked";
 import { applyPage, collectPage, pageCall, restorePage, type PageItem } from "./page";
@@ -263,8 +264,9 @@ export class WebTranslator {
       tab.kept = (await this.call(view, restorePage).catch(() => null)) ?? [];
       return;
     }
-    if (!translationReady(this.plugin.settings.translation)) {
-      new Notice(this.plugin.i18n.t("notice.translateNoKey"));
+    const problem = this.plugin.translateProblem();
+    if (problem) {
+      new Notice(problem);
       return;
     }
     await this.show(view, tab);

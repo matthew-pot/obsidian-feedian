@@ -11,7 +11,7 @@ import type FeedianPlugin from "../main";
 import { rankedLanguages } from "../catalog/catalog";
 import { LANGUAGE_LEAD } from "../catalog/priority";
 import { CONTENT_LANGS } from "../catalog/vocab";
-import { LANG_NAMES } from "../settings";
+import { LANG_NAMES } from "../languages";
 import {
   MAIN_REGIONS,
   REGIONS,

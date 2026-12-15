@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.27.0 — 2026-12-16
+
+- **Translate into more than 120 languages, up from 25.** The **Translate into** list now has nearly every written language with about 5 million speakers or more, such as Ukrainian, Polish, Dutch, Punjabi, Burmese, Amharic, Hausa and Zulu. Each language is shown by its name in your language and in its own. The languages you read come first.
+- Regional variants to translate into: **English** and **English (GB)**, Spanish for Latin America and for Spain, Portuguese for Brazil and for Portugal, and German with or without Swiss spelling. By default Feedian follows Obsidian's language, now including English (GB), European Portuguese and the other languages in the list; for Spanish and German, your device's region decides. Google Cloud Translation has one English and one Spanish, so English (GB) is not offered with it and both kinds of Spanish come out the same.
+- Languages that DeepL or Google Cloud Translation can't translate into are greyed out while that service is selected. The AI services can be asked for any of them, but quality varies for languages with little text online.
+- Better language detection: articles in Ukrainian, Polish, Dutch, Swedish, Greek, Hebrew and many others are now recognised, so they are no longer taken for another language or left untranslated.
+- Fixed: translating into Filipino with DeepL did not work.
+
 ## 0.26.3 — 2026-12-16
 
 - **Arrows at the left and right edges of the reader.** When there are hidden columns on a side, a faint arrow appears in the margin beside the columns, clear of the article cards. Click or tap it to move by one column; it stays in place, so you can press it repeatedly. It becomes clear when you point at it.

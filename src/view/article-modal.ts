@@ -9,8 +9,7 @@ import type { GridDir, ReaderView } from "./reader-view";
 import { formatDateTime, timeAgo } from "./time";
 import type { RelatedHit } from "../related/engine";
 import { formatWhy } from "./why";
-import { CONTENT_LANGS } from "../catalog/vocab";
-import { LANG_NAMES } from "../settings";
+import { addTargetOptions } from "./target-options";
 
 export class ArticleModal extends Modal {
   onClosed: (() => void) | null = null;
@@ -221,7 +220,7 @@ export class ArticleModal extends Modal {
     btn("languages", this.showTranslation ? t("popup.showOriginal") : t("popup.translate"), () => void this.toggleTranslation());
     // 訳す先の言語（ここで変えると設定も変わる。初期値は Obsidian の表示言語）
     const sel = actions.createEl("select", { cls: "dropdown feedian-target", attr: { "aria-label": t("popup.translateTo") } });
-    for (const l of CONTENT_LANGS) sel.createEl("option", { value: l, text: `→ ${LANG_NAMES[l] ?? l}` });
+    addTargetOptions(sel, this.plugin, "→ ");
     sel.value = this.plugin.translateTarget();
     sel.onchange = () => void this.changeTarget(sel.value);
     btn("bookmark", meta.saved ? t("popup.saved") : t("popup.save"), () => void this.plugin.toggleSaved(meta).then(() => this.renderTop()), meta.saved);

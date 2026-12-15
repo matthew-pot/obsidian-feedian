@@ -13,7 +13,7 @@ import { parseXSource, xReady, xSourceUrl, isXUrl, fetchXPosts, xMe, xUserByName
 import { parseFeed, discoverFeeds, discoverIcons, youtubeFeedUrl, youtubeNoShorts, htmlToText, type ParsedFeed, type ParsedItem } from "./feeds/parse";
 import { clampLead, leadFromWeights } from "./catalog/priority";
 import { languageOrder, resolveTag, tagQuotas, searchCatalog, suggestFeeds, type Catalog, type CatalogFeed, type SearchHit, type Suggestion } from "./catalog/catalog";
-import { topField, CONTENT_LANGS, normalizeTerm } from "./catalog/vocab";
+import { topField, normalizeTerm } from "./catalog/vocab";
 import { claudeFindSources, codexFindSources, gatewayFindSources, aiAvailable, findClaude, findCodex, gatewayReady, LOCAL_MIN_CHARS_PER_SEC, markLocalSlow, onLocalSlow } from "./ai";
 import { resolveSource, type FoundFeed } from "./feeds/discover";
 import { newsFeedUrl, newsLanguage, newsMarket } from "./feeds/news";
@@ -46,8 +46,9 @@ import { AddFeedModal, ColumnModal, ConfirmModal, RenameModal, SuggestModal, Web
 import { extractFullText } from "./fulltext";
 import { pageImageCandidates, siteLogos } from "./thumbnail";
 import { feedGuesses, pastedFeedAddress } from "./feeds/paste";
-import { autoTranslationReady, sameLanguage, translateMarkdown, translateTexts, translationReady } from "./translate";
+import { autoTranslationReady, serviceName, translateMarkdown, translateTexts, translationReady } from "./translate";
 import { detectLanguage } from "./langdetect";
+import { LANG_NAMES, normalizeLang, pickLang, sameLanguage, sameTarget, spanishFor, supportsTarget, targetForUi } from "./languages";
 
 /** 設定の移行の番号（loadAll を参照） */
 const SETTINGS_VERSION = 4;
@@ -59,19 +60,6 @@ const SEEN_LIMIT = 30000;
 
 function newId(): string {
   return Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
-}
-
-/** フィードが示す言語を、カタログの言語コードに合わせる */
-function normalizeLang(l: string | null | undefined): string | undefined {
-  if (!l) return undefined;
-  const x = l.trim();
-  if (!x) return undefined;
-  const lower = x.toLowerCase();
-  if (lower.startsWith("zh")) return /hant|tw|hk|mo/.test(lower) ? "zh-Hant" : "zh-Hans";
-  if (lower.startsWith("pt")) return "pt-BR";
-  if (lower.startsWith("tl")) return "fil";
-  const base = lower.split(/[-_]/)[0] ?? lower;
-  return (CONTENT_LANGS as readonly string[]).includes(base) ? base : undefined;
 }
 
 export default class FeedianPlugin extends Plugin {
@@ -308,6 +296,8 @@ export default class FeedianPlugin extends Plugin {
     this.settings.languages = languageOrder(this.settings.languages);
     if (!this.settings.languages.length) this.settings.languages = defaults.languages;
     // 行動の記録など、設定以外の項目もそのまま引き継ぐ
+    // スペイン語を地域で分ける前に選んでいた設定
+    if (this.settings.translation.target === "es") this.settings.translation.target = spanishFor(navigator.language);
     this.data = { ...raw, settings: this.settings, seen: raw.seen ?? {}, settingsVersion: SETTINGS_VERSION };
   }
 
@@ -1711,12 +1701,27 @@ export default class FeedianPlugin extends Plugin {
 
   /** 訳す先の言語：設定で選んだ言語、選んでいなければ Obsidian の表示言語 */
   translateTarget(): string {
-    return this.settings.translation.target || this.uiContentLang;
+    return this.settings.translation.target || this.uiTarget();
+  }
+
+  /** 訳す先を選んでいないときの言語：Obsidian の表示言語（一覧に無いか、翻訳サービスが対応していなければ、画面の文言の言語） */
+  uiTarget(): string {
+    const lang = targetForUi(getLanguage(), navigator.language);
+    return lang && supportsTarget(this.settings.translation.provider, lang) ? lang : targetForUi(this.uiContentLang, navigator.language);
+  }
+
+  /** 翻訳を始められない理由（始められるなら ""）：サービスを選んでいない、または訳す先の言語に対応していない */
+  translateProblem(): string {
+    const tr = this.settings.translation;
+    if (!translationReady(tr)) return this.i18n.t("notice.translateNoKey");
+    const target = this.translateTarget();
+    if (supportsTarget(tr.provider, target)) return "";
+    return this.i18n.t("notice.targetUnsupported", { service: serviceName(tr.provider), lang: LANG_NAMES[target] ?? target });
   }
 
   /** 訳す先の言語を変える（"" で Obsidian の表示言語に戻す） */
   async setTranslateTarget(lang: string): Promise<void> {
-    this.settings.translation.target = lang === this.uiContentLang ? "" : lang;
+    this.settings.translation.target = lang === this.uiTarget() ? "" : lang;
     await this.saveAll();
     this.rerender();
     void this.translatePending();
@@ -1762,12 +1767,12 @@ export default class FeedianPlugin extends Plugin {
 
   /** 記事の言語：本文から推定し、わからなければフィードの言語 */
   articleLang(meta: ArticleMeta, body = ""): string {
-    return detectLanguage(`${meta.title}\n${meta.summary}\n${body.slice(0, 2000)}`) || meta.lang;
+    return pickLang(detectLanguage(`${meta.title}\n${meta.summary}\n${body.slice(0, 2000)}`), meta.lang);
   }
 
   /** 保存してある訳文が、今の訳す先の言語のものか（言語を記録していない古い訳文は、そのまま使う） */
   translationCurrent(meta: ArticleMeta): boolean {
-    return !meta.trLang || sameLanguage(meta.trLang, this.translateTarget());
+    return !meta.trLang || sameTarget(meta.trLang, this.translateTarget());
   }
 
   /** カードやポップアップに出すタイトル（訳す先の言語の訳があればそれ） */
@@ -1796,7 +1801,7 @@ export default class FeedianPlugin extends Plugin {
     // 記事ごとに言語を推定し（フィードの言語は当てにしない）、他の言語の記事はタイトルと要約を自動で訳す
     const tr = this.settings.translation;
     const target = this.translateTarget();
-    const langs = items.map((it) => detectLanguage(`${it.title}\n${it.summary}`) || sub.lang || "");
+    const langs = items.map((it) => pickLang(detectLanguage(`${it.title}\n${it.summary}`), sub.lang));
     const need = items.map((_, i) => !!langs[i] && !sameLanguage(langs[i] ?? "", target));
     const translated = new Map<number, [string, string]>();
     if (tr.autoTitles && autoTranslationReady(tr) && need.some(Boolean)) {
@@ -1860,8 +1865,9 @@ export default class FeedianPlugin extends Plugin {
     const { body, translation } = await this.store.readBody(path);
     const before = this.store.get(path);
     if (translation && before && this.translationCurrent(before)) return true;
-    if (!translationReady(tr)) {
-      new Notice(t("notice.translateNoKey"));
+    const problem = this.translateProblem();
+    if (problem) {
+      new Notice(problem);
       return false;
     }
     try {
