@@ -83,18 +83,39 @@
   pointer-events: none;
   transition: left 0.2s ease;
 }
-.feedian-slider-input {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  margin: 0;
-  opacity: 0;
+.feedian-slider.is-window {
   cursor: pointer;
+  touch-action: none;
+  user-select: none;
 }
-.feedian-slider-input:focus-visible + .feedian-slider-window,
-.feedian-slider:focus-within .feedian-slider-window {
+.feedian-slider.is-window .feedian-slider-seg:hover {
+  color: var(--text-normal);
+  background: var(--background-modifier-hover);
+}
+.feedian-slider.is-window:focus {
+  outline: none;
+}
+/* キーボードで選んでいるとき：枠を太くし、左右に動かせることを矢印でも示す（色だけに頼らない） */
+.feedian-slider.is-window:focus .feedian-slider-window {
+  border-width: 3px;
   box-shadow: 0 0 0 2px var(--background-modifier-border-focus);
+}
+.feedian-slider.is-window:focus .feedian-slider-window::before,
+.feedian-slider.is-window:focus .feedian-slider-window::after {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--text-accent);
+  font-weight: 700;
+  line-height: 1;
+}
+.feedian-slider.is-window:focus .feedian-slider-window::before {
+  content: "◀";
+  left: 4px;
+}
+.feedian-slider.is-window:focus .feedian-slider-window::after {
+  content: "▶";
+  right: 4px;
 }
 
 /* 列 */

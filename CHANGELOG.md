@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.25.0 — 2026-12-16
+
+- **Reach the hidden columns with the arrow keys alone.** When there are more columns than fit, pressing ↑ at the top of a column now moves to the bar that shows all the columns. There, ←→ shift the visible columns, Home/End go to either end, and ↓ returns to the articles. While you are on the bar, its frame is thicker and has arrows at both ends.
+- **Click a hidden column to show it.** Clicking a column's name in that bar now shifts the view left or right just enough to show that column, and selects it. Before, the click was read as a position along the whole bar, so the view did not always move to the column you clicked. Dragging the bar now moves smoothly past one column.
+
 ## 0.24.1 — 2026-12-16
 
 - **German: one form of address.** Three recently added texts (the notice for sites without a feed, the first question about translating originals, and the description of that setting) used the formal "Sie"; they now say "du" like the rest of the interface.

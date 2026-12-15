@@ -15,6 +15,7 @@ import { columnLabel, makeColumnMatcher, makeNoteMatcher, NOTE_PREFIX, scoreNote
 import type { NoteSpec } from "../related/service";
 import { moveItem } from "./ranked-list";
 import { runBusy } from "./busy";
+import { clampOffset, offsetToShow } from "./window";
 
 export const VIEW_TYPE = "feedian-reader";
 const COL_MIN = 240;
@@ -330,6 +331,7 @@ export class ReaderView extends ItemView {
 
     const root = this.contentEl;
     const hadFocus = root.contains(activeDocument.activeElement);
+    const onSlider = this.isOnSlider();
     // 入力中に描き直しても、タグの欄のフォーカスとカーソルを保つ
     const typing = activeDocument.activeElement?.hasClass("feedian-tags-input") ? (activeDocument.activeElement as HTMLInputElement) : null;
     const caret = typing ? [typing.selectionStart, typing.selectionEnd] : null;
@@ -413,25 +415,26 @@ export class ReaderView extends ItemView {
     }
     // スライダー：全列の地図と、見えている範囲の窓
     else if (this.columns.length > v) {
-      const bar = root.createDiv("feedian-slider");
+      const bar = root.createDiv({
+        cls: "feedian-slider is-window",
+        attr: {
+          role: "slider",
+          tabindex: "0",
+          "aria-label": t("view.sliderLabel"),
+          "aria-valuemin": "1",
+          "aria-valuemax": String(this.maxOff() + 1),
+          "aria-valuenow": String(this.off + 1),
+          "aria-valuetext": t("view.range", { from: this.off + 1, to: this.off + v, total: this.columns.length }),
+        },
+      });
       const map = bar.createDiv("feedian-slider-map");
       this.columns.forEach((col, c) => {
-        const seg = map.createDiv({ cls: "feedian-slider-seg", text: col.label });
+        const seg = map.createDiv({ cls: "feedian-slider-seg", text: col.label, attr: { "data-col": String(c) } });
         if (c >= this.off && c < this.off + v) seg.addClass("is-visible");
       });
       const win = bar.createDiv("feedian-slider-window");
       win.setCssProps({ "--feedian-win-left": `${(this.off / this.columns.length) * 100}%`, "--feedian-win-width": `${(v / this.columns.length) * 100}%` });
-      const input = bar.createEl("input", {
-        cls: "feedian-slider-input",
-        attr: { type: "range", min: "0", max: String(this.maxOff()), step: "1", value: String(this.off), "aria-label": t("view.sliderLabel") },
-      });
-      input.addEventListener("input", () => {
-        this.off = Number(input.value);
-        if (this.sel.c < this.off || this.sel.c >= this.off + v) this.sel = { c: this.off, i: 0 };
-        this.clampSel();
-        this.render();
-        this.contentEl.querySelector<HTMLInputElement>(".feedian-slider-input")?.focus();
-      });
+      bar.addEventListener("pointerdown", (e) => this.onSliderDown(e, bar));
     }
 
     this.bodyEl = root.createDiv("feedian-columns-viewport");
@@ -479,6 +482,8 @@ export class ReaderView extends ItemView {
     if (typing) {
       tagInput.focus();
       tagInput.setSelectionRange(caret?.[0] ?? null, caret?.[1] ?? null);
+      this.focusSelected(false);
+    } else if (onSlider && this.focusSlider()) {
       this.focusSelected(false);
     } else if (hadFocus || !this.modal) this.focusSelected(hadFocus);
     this.watchSeen();
@@ -1114,6 +1119,8 @@ export class ReaderView extends ItemView {
 
   /** 選択を上下に動かす（拡大表示ではグリッドの1行ぶん） */
   moveRow(d: 1 | -1): void {
+    // 列の一番上からさらに上へ：列のスライダーに移る（スライダーがあるのは、隠れた列があるときだけ）
+    if (d < 0 && this.sel.i === 0 && this.focusSlider()) return;
     this.sel.i += d * (this.expanded !== null ? this.gridColumns() : 1);
     this.clampSel();
     this.focusSelected();
@@ -1200,7 +1207,7 @@ export class ReaderView extends ItemView {
     if (this.expanded === null) return;
     this.expanded = null;
     const v = this.visible();
-    if (this.sel.c < this.off || this.sel.c >= this.off + v) this.off = Math.min(this.maxOff(), Math.max(0, this.sel.c - Math.floor(v / 2)));
+    if (this.sel.c < this.off || this.sel.c >= this.off + v) this.off = clampOffset(this.sel.c - Math.floor(v / 2), v, this.columns.length);
     this.render();
     this.focusSelected();
   }
@@ -1227,12 +1234,86 @@ export class ReaderView extends ItemView {
       } else this.focusSelected();
       return;
     }
-    const v = this.visible();
     const before = this.off;
-    if (this.sel.c < this.off) this.off = this.sel.c;
-    if (this.sel.c >= this.off + v) this.off = this.sel.c - v + 1;
+    this.off = offsetToShow(this.sel.c, this.off, this.visible(), this.columns.length);
     if (this.off !== before) this.render();
     else this.focusSelected();
+  }
+
+  // ---- 列のスライダー ----
+
+  private sliderEl(): HTMLElement | null {
+    return this.contentEl.querySelector<HTMLElement>(".feedian-slider.is-window");
+  }
+
+  private isOnSlider(): boolean {
+    const el = this.sliderEl();
+    return !!el && el === activeDocument.activeElement;
+  }
+
+  /** スライダーに移る。隠れた列が無くてスライダーが出ていなければ false */
+  private focusSlider(): boolean {
+    const el = this.sliderEl();
+    if (!el) return false;
+    this.hideTip();
+    el.focus({ preventScroll: true });
+    return true;
+  }
+
+  /** 押した列を選ぶ。隠れている列なら、見えるところまで表示をずらす */
+  private showColumn(c: number): void {
+    if (!this.columns[c]) return;
+    if (this.sel.c !== c) this.sel = { c, i: 0 };
+    this.follow();
+    this.focusSelected();
+  }
+
+  /** スライダーを押した：そのまま離せば押した列へ、横に引けば引いた分だけ表示をずらす */
+  private onSliderDown(e: PointerEvent, bar: HTMLElement): void {
+    if (e.button !== 0) return;
+    const seg = (e.target as HTMLElement | null)?.closest<HTMLElement>(".feedian-slider-seg");
+    const x = e.clientX;
+    const from = this.off;
+    const width = bar.clientWidth / this.columns.length;
+    let dragged = false;
+    e.preventDefault();
+    bar.focus({ preventScroll: true });
+    // ずらすたびにスライダーは描き直されるので、続きは文書で受け取る
+    const doc = bar.ownerDocument;
+    const move = (ev: PointerEvent) => {
+      if (ev.pointerId !== e.pointerId) return;
+      const d = Math.round((ev.clientX - x) / width);
+      if (d) dragged = true;
+      if (dragged) this.slide(from + d - this.off);
+    };
+    const stop = () => {
+      doc.removeEventListener("pointermove", move);
+      doc.removeEventListener("pointerup", up);
+      doc.removeEventListener("pointercancel", cancel);
+    };
+    const up = (ev: PointerEvent) => {
+      if (ev.pointerId !== e.pointerId) return;
+      stop();
+      if (!dragged && seg) this.showColumn(Number(seg.dataset.col));
+    };
+    const cancel = (ev: PointerEvent) => {
+      if (ev.pointerId === e.pointerId) stop();
+    };
+    doc.addEventListener("pointermove", move);
+    doc.addEventListener("pointerup", up);
+    doc.addEventListener("pointercancel", cancel);
+  }
+
+  /** スライダーにいるときのキー：←→ で表示をずらし、↓ で記事に戻る。記事への操作（保存など）は受け付けない */
+  private onSliderKey(key: string): boolean {
+    if (key === "ArrowLeft" || key === "[") this.slide(-1);
+    else if (key === "ArrowRight" || key === "]") this.slide(1);
+    else if (key === "Home") this.slide(-this.columns.length);
+    else if (key === "End") this.slide(this.columns.length);
+    else if (key === "ArrowDown" || key === "n" || key === "Enter" || key === "Escape") this.focusSelected();
+    else if (key === "/") this.focusTags();
+    else return key === "ArrowUp" || key === "p";
+    return true;
   }
 
   /** 列を1つ横にずらす（拡大表示中は隣の分野を拡大する） */
@@ -1245,7 +1326,9 @@ export class ReaderView extends ItemView {
       return;
     }
     const v = this.visible();
-    this.off = Math.min(this.maxOff(), Math.max(0, this.off + d));
+    const before = this.off;
+    this.off = clampOffset(this.off + d, v, this.columns.length);
+    if (this.off === before) return;
     if (this.sel.c < this.off) this.sel = { c: this.off, i: 0 };
     if (this.sel.c >= this.off + v) this.sel = { c: this.off + v - 1, i: 0 };
     this.clampSel();
@@ -1355,7 +1438,8 @@ export class ReaderView extends ItemView {
     if (e.metaKey || e.ctrlKey || e.altKey) return;
     const key = e.key;
     let handled = true;
-    if (key === "Escape" && this.expanded !== null) this.collapse();
+    if (this.isOnSlider()) handled = this.onSliderKey(key);
+    else if (key === "Escape" && this.expanded !== null) this.collapse();
     else if (key === "[" || (e.shiftKey && key === "ArrowLeft")) this.slide(-1);
     else if (key === "]" || (e.shiftKey && key === "ArrowRight")) this.slide(1);
     else if (key === "ArrowDown" || key === "n") this.moveRow(1);
