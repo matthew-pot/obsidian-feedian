@@ -716,7 +716,7 @@ export class FeedianSettingTab extends PluginSettingTab {
         .map((sub) => ({
           name: this.plugin.feedName(sub),
           // 名前を変えたフィードは、もとの題も出す
-          desc: `${sub.name?.trim() && sub.title ? sub.title + " · " : ""}${sub.lang ? sub.lang.toUpperCase() + " · " : ""}${sub.url}${sub.lastError ? " — " + sub.lastError : ""}`,
+          desc: `${sub.name?.trim() && sub.title ? sub.title + " · " : ""}${sub.watch ? t(sub.watch === "sitemap" ? "settings.watchSitemap" : sub.watch === "page" ? "settings.watchPage" : "settings.watchNews") + " · " : ""}${sub.lang ? sub.lang.toUpperCase() + " · " : ""}${sub.watch && sub.siteUrl ? sub.siteUrl : sub.url}${sub.lastError ? " — " + sub.lastError : ""}`,
           build: (st: Setting) =>
             st
               .addExtraButton((b) =>

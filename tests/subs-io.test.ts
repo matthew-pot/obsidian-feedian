@@ -21,7 +21,7 @@ describe("subscriptions export and import", () => {
 
   it("round-trips through CSV with quotes, commas and a BOM, and guards against formulas", () => {
     const csv = exportCsv(subs);
-    expect(csv.startsWith("﻿url,title,site_url,lang,kind,group,fulltext\r\n")).toBe(true);
+    expect(csv.startsWith("﻿url,title,site_url,lang,kind,group,fulltext,watch\r\n")).toBe(true);
     expect(csv).toContain('"Example, ""quoted"" news"');
     // 表計算ソフトで数式にならないよう ' を付け、読み込むときに外す
     expect(csv).toContain("'=Video channel");

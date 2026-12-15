@@ -12,7 +12,7 @@ export const EXPORT_FORMAT = "feedian-subscriptions";
 const EXPORT_VERSION = 1;
 
 /** 書き出す項目（CSV の見出しの順） */
-const FIELDS = ["url", "title", "site_url", "lang", "kind", "group", "fulltext"] as const;
+const FIELDS = ["url", "title", "site_url", "lang", "kind", "group", "fulltext", "watch"] as const;
 
 /** 読み込んだ購読（id や取得の状態は、追加するときに付ける） */
 export interface ImportedSub {
@@ -23,6 +23,8 @@ export interface ImportedSub {
   kind: "article" | "video";
   group: string;
   fulltext?: "feed" | "page" | "none";
+  /** フィードの無いサイトの、更新の見つけ方 */
+  watch?: "sitemap" | "page" | "news";
 }
 
 function row(s: Subscription): Record<(typeof FIELDS)[number], string> {
@@ -35,6 +37,7 @@ function row(s: Subscription): Record<(typeof FIELDS)[number], string> {
     kind: s.kind,
     group: s.group ?? "",
     fulltext: s.fulltext ?? "",
+    watch: s.watch ?? "",
   };
 }
 
@@ -105,6 +108,7 @@ function toSub(get: (keys: string[]) => string): ImportedSub | null {
   if (!/^https?:\/\/\S+$/i.test(url) && !X_URL.test(url)) return null;
   const kind = get(["kind", "type"]);
   const fulltext = get(["fulltext"]);
+  const watch = get(["watch"]);
   const siteUrl = get(["site_url", "siteurl", "htmlurl", "site", "website"]);
   const lang = get(["lang", "language"]);
   return {
@@ -115,6 +119,7 @@ function toSub(get: (keys: string[]) => string): ImportedSub | null {
     kind: kind === "video" || /youtube\.com\/feeds\//i.test(url) ? "video" : "article",
     group: get(["group", "category", "folder"]),
     ...(fulltext === "feed" || fulltext === "page" || fulltext === "none" ? { fulltext } : {}),
+    ...(watch === "sitemap" || watch === "page" || watch === "news" ? { watch } : {}),
   };
 }
 
@@ -182,7 +187,8 @@ function xmlAttr(v: string): string {
  * X の購読（x: で始まる）は、ほかのリーダーでは読めないので書き出さない
  */
 export function exportOpml(subs: Subscription[], label: (group: string) => string, now = new Date()): string {
-  const feeds = subs.filter((s) => /^https?:\/\//i.test(s.url));
+  // サイトマップとページを見る購読は、フィードではないので OPML に入れない（Google ニュースの RSS はほかのリーダーでも読める）
+  const feeds = subs.filter((s) => /^https?:\/\//i.test(s.url) && (!s.watch || s.watch === "news"));
   const groups = new Map<string, Subscription[]>();
   for (const s of feeds) groups.set(s.group ?? "", [...(groups.get(s.group ?? "") ?? []), s]);
   const outline = (s: Subscription, indent: string) => {
@@ -197,6 +203,7 @@ export function exportOpml(subs: Subscription[], label: (group: string) => strin
       `feedian:kind="${xmlAttr(r.kind)}"`,
       `feedian:group="${xmlAttr(r.group)}"`,
       ...(r.fulltext ? [`feedian:fulltext="${xmlAttr(r.fulltext)}"`] : []),
+      ...(r.watch ? [`feedian:watch="${xmlAttr(r.watch)}"`] : []),
     ];
     return `${indent}<outline ${attrs.join(" ")}/>`;
   };
@@ -249,6 +256,7 @@ function fromOpml(text: string): ImportedSub[] {
       lang: el.getAttribute("language") ?? "",
       kind: el.getAttributeNS(OPML_NS, "kind") ?? "",
       fulltext: el.getAttributeNS(OPML_NS, "fulltext") ?? "",
+      watch: el.getAttributeNS(OPML_NS, "watch") ?? "",
       group: "",
     };
     const sub = toSub((keys) => {

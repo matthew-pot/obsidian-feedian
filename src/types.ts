@@ -23,6 +23,11 @@ export interface Subscription {
   lastError?: string;
   /** X：前回取り込んだいちばん新しい投稿の id（次はそれより新しいものだけを取る） */
   sinceId?: string;
+  /**
+   * フィードの無いサイト：更新の見つけ方。sitemap：サイトマップ（url はサイトマップ）、page：ページの記事のリンク（url はそのページ）、
+   * news：Google ニュースと Bing ニュースの site: 検索（url は Google ニュースの RSS）。無ければふつうのフィード
+   */
+  watch?: "sitemap" | "page" | "news";
 }
 
 /** claude：利用者の端末の Claude Code（デスクトップ版だけ） */

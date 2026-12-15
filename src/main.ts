@@ -1,18 +1,37 @@
 import { Notice, Plugin, TFile, debounce, getLanguage, normalizePath, requestUrl } from "obsidian";
 import { looksGarbled, responseText } from "./charset";
+import { finalUrl } from "./redirect";
 import bundledCatalog from "../catalog/feeds.json";
 import type { ArticleMeta, FeedianData, FeedianSettings, Rating, Subscription } from "./types";
 import { defaultSettings, FeedianSettingTab } from "./settings";
 import { I18n, contentLangFor } from "./i18n";
 import { ArticleStore } from "./store";
 import { parseXSource, xReady, xSourceUrl, isXUrl, fetchXPosts, xMe, xUserByName, xListName, compareIds, type XSource, type XFetcher } from "./feeds/x";
-import { parseFeed, discoverFeeds, discoverIcons, youtubeFeedUrl, youtubeNoShorts, htmlToText, type ParsedFeed } from "./feeds/parse";
+import { parseFeed, discoverFeeds, discoverIcons, youtubeFeedUrl, youtubeNoShorts, htmlToText, type ParsedFeed, type ParsedItem } from "./feeds/parse";
 import { clampLead, leadFromWeights } from "./catalog/priority";
 import { languageOrder, resolveTag, tagQuotas, searchCatalog, suggestFeeds, type Catalog, type CatalogFeed, type SearchHit, type Suggestion } from "./catalog/catalog";
 import { topField, CONTENT_LANGS, CONCEPTS, normalizeTerm } from "./catalog/vocab";
 import { claudeFindSources, codexFindSources, gatewayFindSources, aiAvailable, findClaude, findCodex, gatewayReady, LOCAL_MIN_CHARS_PER_SEC, markLocalSlow, onLocalSlow } from "./ai";
 import { resolveSource, type FoundFeed } from "./feeds/discover";
 import { newsFeedUrl, newsLanguage, newsMarket } from "./feeds/news";
+import {
+  articleLikeUrl,
+  articleLinks,
+  googleNewsMarket,
+  googleNewsSiteUrl,
+  googleSourceName,
+  isGoogleNewsLink,
+  mergeNews,
+  normTitle,
+  pageItem,
+  pageMeta,
+  parseSitemap,
+  pickChildSitemaps,
+  sitemapCandidates,
+  titleFromUrl,
+  type SitemapEntry,
+  type WatchMode,
+} from "./feeds/site";
 import { exportCsv, exportJson, exportOpml, parseImport } from "./feeds/subs-io";
 import { RelatedService } from "./related/service";
 import { RankService } from "./rank/service";
@@ -31,6 +50,8 @@ import { detectLanguage } from "./langdetect";
 const SETTINGS_VERSION = 4;
 const CATALOG_URL = "https://raw.githubusercontent.com/matthew-pot/obsidian-feedian/main/catalog/feeds.json";
 const FIRST_FETCH_LIMIT = 20;
+/** サイトが自動の読み込みを断ったことを示す応答（回避はしない） */
+const BLOCKED_STATUS = new Set([401, 403, 406, 429, 451, 503]);
 const SEEN_LIMIT = 30000;
 
 function newId(): string {
@@ -424,7 +445,10 @@ export default class FeedianPlugin extends Plugin {
   private saveFavicons = debounce(() => void this.saveAll(), 2000, true);
   private faviconLookups = new Map<string, Promise<string>>();
 
-  /** /favicon.ico が無いサイト：トップページの <link rel="icon"> から探す（外のサービスは使わない） */
+  /**
+   * /favicon.ico が無いサイト：トップページの <link rel="icon"> から探す（外のサービスは使わない。
+   * ただし、ニュースの検索で購読しているサイトは、もう Google に問い合わせているので、読めなければ Google のファビコンを使う）
+   */
   findFavicon(sub: Subscription): Promise<string> {
     const host = this.siteHost(sub);
     const running = this.faviconLookups.get(host);
@@ -438,6 +462,7 @@ export default class FeedianPlugin extends Plugin {
       } catch {
         url = "";
       }
+      if (!url && sub.watch === "news") url = `https://www.google.com/s2/favicons?domain=${encodeURIComponent(host)}&sz=128`;
       this.rememberFavicon(host, url);
       return url;
     })();
@@ -826,6 +851,8 @@ export default class FeedianPlugin extends Plugin {
         url = `https://www.youtube.com/feeds/videos.xml?channel_id=UC${uploads[1]}`;
         res = await this.fetchText(url);
       }
+      // サイトが自動の読み込みを断ったとき：ニュースの検索で、そのサイトの新しい記事を購読する
+      if (res.status >= 400 && url === input && BLOCKED_STATUS.has(res.status)) return this.addSite(url, group, true);
       if (res.status >= 400) throw new Error(`HTTP ${res.status}`);
       let parsed: ParsedFeed | null = null;
       try {
@@ -834,10 +861,8 @@ export default class FeedianPlugin extends Plugin {
         // ページが示すフィード。無ければ（記事のページなど）、サイトのトップページとよくある場所を探す
         const found = discoverFeeds(res.text, url);
         if (!found.length) found.push(...(await this.guessFeeds(url)));
-        if (!found.length) {
-          new Notice(t("notice.noFeedFound"));
-          return false;
-        }
+        // フィードの無いサイト：サイトマップ・ページのリンク・ニュースの検索で、更新を記事として購読する
+        if (!found.length) return this.addSite(url, group, false);
         url = found[0] ?? url;
         res = await this.fetchText(url);
         parsed = parseFeed(res.text, url);
@@ -882,6 +907,194 @@ export default class FeedianPlugin extends Plugin {
       new Notice(t("notice.feedFailed", { error: e instanceof Error ? e.message : String(e) }));
       return false;
     }
+  }
+
+  /**
+   * フィードの無いサイトの更新を購読する。順に：サイトマップ → ページの記事のリンク → ニュースの検索（Google と Bing の site: 検索）。
+   * blocked：サイトが自動の読み込みを断った（ニュースの検索だけを試す。断られたページを読みに行かない）
+   */
+  private async addSite(pageUrl: string, group: string, blocked: boolean): Promise<boolean> {
+    const { t } = this.i18n;
+    let origin = "";
+    let host = "";
+    // 別の名前のドメインから転送されるサイトは、本来のドメインで探す（ニュースの検索は本来のドメインでしか見つからない）
+    pageUrl = await finalUrl(pageUrl);
+    try {
+      const u = new URL(pageUrl);
+      origin = u.origin;
+      host = u.hostname.replace(/^www\./, "");
+    } catch {
+      new Notice(t("notice.noFeedFound"));
+      return false;
+    }
+    let found: { url: string; watch: WatchMode; title: string } | null = null;
+    if (!blocked) {
+      const home = await this.fetchText(origin + "/").catch(() => null);
+      if (home && BLOCKED_STATUS.has(home.status)) blocked = true;
+      const homeHtml = home?.status === 200 ? home.text : "";
+      const name = homeHtml ? pageMeta(homeHtml, origin + "/").siteName || (/<title[^>]*>([^<]*)/i.exec(homeHtml)?.[1] ?? "").trim() : "";
+      if (!blocked) {
+        const sitemap = await this.findSitemap(origin);
+        if (sitemap) found = { url: sitemap, watch: "sitemap", title: name };
+      }
+      // サイトマップが無ければ：貼ったページ（無ければトップページ）に並ぶ記事のリンク。3件のうち2件以上が記事のページなら使う
+      for (const page of blocked || found ? [] : [...new Set([pageUrl, origin + "/"])]) {
+        const html = page === origin + "/" ? homeHtml : await this.fetchPage(page);
+        const links = html ? articleLinks(html, page) : [];
+        if (links.length < 3) continue;
+        const checks = await Promise.all(links.slice(0, 3).map(async (l) => pageMeta(await this.fetchPage(l), l).isArticle));
+        if (checks.filter(Boolean).length >= 2) {
+          found = { url: page, watch: "page", title: name };
+          break;
+        }
+      }
+    }
+    if (!found) {
+      // 読む言語の市場で順に探し、記事がいちばん多く見つかったものにする（英語のサイトは英語の市場でないと出ないことがある）
+      let best = { url: "", n: 0, source: "" };
+      for (const lang of [...new Set([...this.settings.languages, "en"])].slice(0, 4)) {
+        const url = googleNewsSiteUrl(host, newsMarket(lang, this.settings.regions));
+        if (url === best.url) continue;
+        const res = await this.fetchText(url).catch(() => null);
+        if (!res || res.status !== 200) continue;
+        try {
+          const n = parseFeed(res.text, url).items.length;
+          if (n > best.n) best = { url, n, source: googleSourceName(res.text) };
+        } catch {
+          // 次の市場を試す
+        }
+        if (best.n >= 50) break;
+      }
+      if (best.n) found = { url: best.url, watch: "news", title: best.source };
+    }
+    if (!found) {
+      new Notice(t("notice.noFeedFound"));
+      return false;
+    }
+    if (this.subscribedUrls().has(found.url)) {
+      new Notice(t("notice.alreadySubscribed", { title: found.title || host }));
+      return true;
+    }
+    const sub: Subscription = {
+      id: newId(),
+      url: found.url,
+      title: found.title || host,
+      siteUrl: origin,
+      kind: "article",
+      group,
+      // 自動の読み込みを断るサイトは、全文も読めない
+      fulltext: blocked ? "none" : "page",
+      watch: found.watch,
+    };
+    let parsed: ParsedFeed;
+    try {
+      parsed = await this.fetchWatched(sub);
+    } catch (e) {
+      new Notice(t("notice.feedFailed", { error: e instanceof Error ? e.message : String(e) }));
+      return false;
+    }
+    this.settings.subscriptions.push(sub);
+    this.settings.dismissedFeeds = this.settings.dismissedFeeds.filter((u) => u !== sub.url);
+    await this.saveAll();
+    const how = found.watch === "sitemap" ? "notice.siteViaSitemap" : found.watch === "page" ? "notice.siteViaPage" : "notice.siteViaNews";
+    new Notice(t(how, { site: sub.title }), 10000);
+    await this.ingest(sub, parsed);
+    await this.saveAll();
+    this.rerender();
+    return true;
+  }
+
+  /** サイトマップを探す：日付の付いた記事のページが3件以上あり、いちばん新しいものが90日以内のもの。無ければ "" */
+  private async findSitemap(origin: string): Promise<string> {
+    const host = new URL(origin).hostname;
+    const robots = await this.fetchText(origin + "/robots.txt").catch(() => null);
+    for (const url of sitemapCandidates(origin, robots?.status === 200 ? robots.text : "").slice(0, 6)) {
+      const entries = await this.readSitemap(url).catch(() => [] as SitemapEntry[]);
+      const dates = entries.filter((e) => e.date && articleLikeUrl(e.loc, host)).map((e) => Date.parse(e.date ?? ""));
+      const newest = Math.max(...dates.filter((d) => !Number.isNaN(d)));
+      if (dates.length >= 3 && Date.now() - newest < 90 * 86400000) return url;
+    }
+    return "";
+  }
+
+  /** サイトマップのページの一覧（索引なら、新しい記事がありそうな子のサイトマップを3つまで読む） */
+  private async readSitemap(url: string, depth = 0): Promise<SitemapEntry[]> {
+    const res = await this.fetchText(url);
+    if (res.status !== 200) return [];
+    const sm = parseSitemap(res.text);
+    if (!sm) return [];
+    if (sm.sitemaps.length && depth === 0) {
+      const lists = await Promise.all(pickChildSitemaps(sm.sitemaps).map((u) => this.readSitemap(u, 1).catch(() => [] as SitemapEntry[])));
+      return lists.flat();
+    }
+    return sm.urls;
+  }
+
+  /** フィードの無いサイトの、新しい記事（記事のページは、まだ取り込んでいないものだけを読みに行く） */
+  private async fetchWatched(sub: Subscription): Promise<ParsedFeed> {
+    const host = this.siteHost(sub).replace(/^www\./, "");
+    const seen = (guid: string) => !!this.data.seen[`${sub.id}|${guid}`];
+    const markSeen = (guid: string) => (this.data.seen[`${sub.id}|${guid}`] = Date.now());
+    const feed = (items: ParsedItem[]): ParsedFeed => ({ title: sub.title, siteUrl: sub.siteUrl ?? null, language: null, items });
+    if (sub.watch === "news") {
+      const res = await this.fetchText(sub.url);
+      if (res.status >= 400) throw new Error(`HTTP ${res.status}`);
+      const google = parseFeed(res.text, sub.url);
+      const [lang = "en", country = "US"] = googleNewsMarket(sub.url).split("-");
+      const bingUrl = newsFeedUrl(`site:${host}`, newsMarket(lang, [country]));
+      const bingRes = await this.fetchText(bingUrl).catch(() => null);
+      let bing: ParsedFeed | null = null;
+      try {
+        bing = bingRes?.status === 200 ? parseFeed(bingRes.text, bingUrl) : null;
+      } catch {
+        bing = null;
+      }
+      // 同じ記事が、前に Google か Bing の片方からだけ届いていることがある（識別子が違う）：題で見分ける
+      const key = (s: string) => normTitle(s).slice(0, 40);
+      const have = new Set(this.store.all().filter((a) => a.subId === sub.id).map((a) => key(a.title)));
+      const items = mergeNews(google, googleSourceName(res.text) || sub.title, bing, host).filter((it) => {
+        if (seen(it.guid) || !have.has(key(it.title))) return true;
+        markSeen(it.guid);
+        return false;
+      });
+      return feed(items);
+    }
+    const first = !Object.keys(this.data.seen).some((k) => k.startsWith(sub.id + "|"));
+    let candidates: { url: string; date: string | null; title: string | null }[];
+    if (sub.watch === "sitemap") {
+      const iso = (d: string | null) => (d && !Number.isNaN(Date.parse(d)) ? new Date(Date.parse(d)).toISOString() : null);
+      candidates = (await this.readSitemap(sub.url))
+        .filter((e) => articleLikeUrl(e.loc, host))
+        .map((e) => ({ url: e.loc, date: iso(e.date), title: e.title }))
+        .sort((a, b) => (b.date ?? "").localeCompare(a.date ?? ""));
+      if (!candidates.length) throw new Error("No pages in the sitemap");
+    } else {
+      const res = await this.fetchText(sub.url);
+      if (res.status >= 400) throw new Error(`HTTP ${res.status}`);
+      candidates = articleLinks(res.text, sub.url).map((url) => ({ url, date: null, title: null }));
+    }
+    const fresh = candidates.filter((c) => !seen(c.url));
+    const take = fresh.slice(0, first ? FIRST_FETCH_LIMIT : 15);
+    // はじめての取得：読まなかった古いページも「見た」ことにする（次から新しいものだけを読む）
+    if (first) for (const c of fresh.slice(take.length)) markSeen(c.url);
+    const items: ParsedItem[] = [];
+    const queue = [...take];
+    await Promise.all(
+      Array.from({ length: 3 }, async () => {
+        for (let c = queue.shift(); c; c = queue.shift()) {
+          const html = await this.fetchPage(c.url);
+          const m = html ? pageMeta(html, c.url) : null;
+          // ページのリンクは記事でないこともあるので、記事のページだけを取り込む
+          if (sub.watch === "page" && (!m || !m.isArticle || !m.title)) {
+            markSeen(c.url);
+            continue;
+          }
+          const title = m?.title || c.title || titleFromUrl(c.url);
+          items.push(pageItem(c.url, { title, description: m?.description ?? "", image: m?.image ?? null, published: m?.published ?? c.date }));
+        }
+      }),
+    );
+    return feed(items);
   }
 
   /** ページにフィードへのリンクが無いとき：サイトのトップページが示すフィード、無ければよくある場所でフィードとして読めるもの */
@@ -973,7 +1186,7 @@ export default class FeedianPlugin extends Plugin {
     const text = format === "json" ? exportJson(subs, d) : format === "csv" ? exportCsv(subs) : exportOpml(subs, label, d);
     await this.app.vault.create(path, text);
     // OPML には X の購読を入れない
-    const count = format === "opml" ? subs.filter((x) => !isXUrl(x.url)).length : subs.length;
+    const count = format === "opml" ? subs.filter((x) => !isXUrl(x.url) && (!x.watch || x.watch === "news")).length : subs.length;
     new Notice(t("io.exported", { count, path }), 6000);
     return path;
   }
@@ -1003,6 +1216,7 @@ export default class FeedianPlugin extends Plugin {
         // 列が分からなければ、カタログにあるフィードはその分野の列にする
         group: it.group || topField(this.catalogTagsByUrl().get(it.url)?.[0] ?? ""),
         ...(it.fulltext ? { fulltext: it.fulltext } : {}),
+        ...(it.watch ? { watch: it.watch } : {}),
       };
       this.settings.subscriptions.push(sub);
       this.settings.dismissedFeeds = this.settings.dismissedFeeds.filter((u) => u !== it.url);
@@ -1221,6 +1435,13 @@ export default class FeedianPlugin extends Plugin {
                 sub.lastError = undefined;
                 continue;
               }
+              if (sub.watch) {
+                const parsed = await this.fetchWatched(sub);
+                sub.lastFetched = Date.now();
+                total += await this.ingest(sub, parsed);
+                sub.lastError = undefined;
+                continue;
+              }
               const res = await this.fetchText(sub.url, sub);
               sub.lastFetched = Date.now();
               if (res.status === 304) continue;
@@ -1296,17 +1517,20 @@ export default class FeedianPlugin extends Plugin {
 
   /** サイトのロゴ：ページが示すロゴ・アイコン、フィードのファビコン、/favicon.ico の順に、表示できる最初のもの */
   private async siteLogo(a: ArticleMeta, html: string, bad: Set<string>): Promise<string> {
+    const sub = this.settings.subscriptions.find((x) => x.id === a.subId);
+    // Google ニュースを経由するリンクの記事は、購読したサイトのロゴにする
+    const base = isGoogleNewsLink(a.url) && sub?.siteUrl ? sub.siteUrl : a.url;
     let host = "";
     try {
-      host = new URL(a.url).hostname;
+      host = new URL(base).hostname;
     } catch {
       return "";
     }
     const cached = this.logoCache.get(host);
     if (cached !== undefined && !bad.has(cached)) return cached;
-    const candidates = siteLogos(html, a.url);
-    const sub = this.settings.subscriptions.find((x) => x.id === a.subId);
-    const favicon = sub ? this.knownFavicon(this.siteHost(sub)) : undefined;
+    const candidates = siteLogos(html, base);
+    let favicon = sub ? this.knownFavicon(this.siteHost(sub)) : undefined;
+    if (favicon === undefined && sub?.watch) favicon = await this.findFavicon(sub);
     if (favicon && !candidates.includes(favicon)) candidates.push(favicon);
     let logo = "";
     for (const u of candidates.filter((u) => !bad.has(u)).slice(0, 6)) {
@@ -1326,7 +1550,8 @@ export default class FeedianPlugin extends Plugin {
   private async resolveThumbnail(a: ArticleMeta, failed = ""): Promise<void> {
     this.thumbTried.add(a.path);
     const bad = new Set(failed ? [failed] : []);
-    const html = await this.fetchPage(a.url);
+    // Google ニュースを経由するリンクは、ページとしては読めない（転送の画面）
+    const html = isGoogleNewsLink(a.url) ? "" : await this.fetchPage(a.url);
     // ロゴが表示できなかったときは、写真はもう探してある
     if (a.thumbPage !== "logo") {
       for (const u of pageImageCandidates(html, a.url).filter((u) => !bad.has(u)).slice(0, 6)) {

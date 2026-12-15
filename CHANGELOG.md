@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.23.0 — 2026-12-16
+
+- **Follow sites that have no feed.** When the address you add or paste has no RSS or Atom feed, Feedian no longer gives up. It looks in this order:
+  - **Sitemap:** new pages listed with dates in the site's sitemap (it checks robots.txt and the usual places) become articles, with each page's own title, description and picture.
+  - **Page watch:** new article links that appear on the page (or the site's home page) become articles; links that turn out not to be articles are skipped.
+  - **News search:** for sites that refuse automated access, Feedian follows their new articles through a Google News search for the site, the most complete list, and adds the summary, the original link and the picture from a Bing News search when it has the same article. Feedian never works around a site's refusal. Summaries come only with some articles, the full text can't be shown (open the original to read), and the site's logo is used as the picture.
+
+  Addresses that only forward to the site (another domain name) are followed to the real one. Settings → Subscriptions shows how each of these is followed. Subscriptions found by news search export to OPML as their Google News feed; sitemap and page subscriptions stay in Feedian's JSON and CSV exports only.
+
 ## 0.22.0 — 2026-12-15
 
 - **Rename columns and feeds.** Click the pencil in a column's heading (it shows when you point at the heading) or double-click the heading to give the column your own name; the feed bar's folders follow. Feeds can be renamed from the pencil beside each feed in Settings → Subscriptions, or from the heading while viewing a single feed. The new name shows on cards, in the article view and in exports; leave the name empty to go back to the original. Both also have commands (**Rename selected column**, **Rename the feed of the article**).
