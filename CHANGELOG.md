@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.26.1 — 2026-12-16
+
+- **Phones and narrow panes: the header no longer overlaps.** When the buttons, the languages and regions, and the tag box do not fit in one row, they now take two rows. While you type tags, the box stays within the screen.
+- **Phones: articles are readable again.** The article popup was wider than the screen, so most of the text and buttons were cut off. It now fits the screen, the buttons wrap, and the related notes and articles follow below the article. The triangle buttons for moving between articles are in a row below the popup instead of on top of the text.
+- **Phones:** the keyboard hints at the bottom are hidden, and you can scroll the last card clear of Obsidian's bottom bar.
+
 ## 0.26.0 — 2026-12-16
 
 - **Move a feed to another column by dragging it.** Open a folder in the feed bar and drag a feed onto another folder, onto a column, or onto a column's name in the bar of all the columns (hidden columns too). The place that will take it gets a dashed frame. All of the feed's articles then go to that column, even when a topic column you added would have collected them. If you later remove an added column, the feeds you moved there return to the column they came from. Note and tag columns only show articles from other columns, so feeds cannot be moved there.

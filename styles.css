@@ -604,16 +604,90 @@
   unicode-bidi: plaintext;
 }
 
+/* 狭い画面：記事・関連の順に縦に並べ、ボタンは折り返す。三角のボタンは文章に重ならないよう、ポップアップの下に並べる */
 @media (max-width: 760px) {
+  .modal-container .modal.feedian-modal {
+    position: fixed;
+    inset: calc(var(--safe-area-inset-top, 0px) + 8px) 8px calc(var(--safe-area-inset-bottom, 0px) + 48px);
+    width: auto;
+    height: auto;
+    min-height: 0;
+    max-height: none;
+    margin: 0;
+  }
+  .modal-container .modal.feedian-modal .modal-content {
+    margin: 0;
+    padding: 0;
+  }
+  .modal-container .modal.feedian-modal .modal-header,
+  .modal-container .modal.feedian-modal .modal-header-button {
+    display: none;
+  }
+  .feedian-article-actions .feedian-close {
+    margin-inline-start: auto;
+  }
   .feedian-article-layout {
-    grid-template-columns: 1fr;
-    grid-template-rows: 1fr auto;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: minmax(0, 1fr) auto;
   }
   .feedian-article-aside {
     border-left: none;
     border-top: 1px solid var(--background-modifier-border);
-    max-height: 40%;
+    max-height: 30vh;
   }
+  .feedian-article-top,
+  .feedian-article-actions {
+    flex-wrap: wrap;
+  }
+  .feedian-article-info {
+    flex: 1 1 100%;
+  }
+  .feedian-article-actions {
+    flex: 1 1 100%;
+  }
+  .feedian-nav {
+    top: auto;
+    right: auto;
+    bottom: calc(var(--safe-area-inset-bottom, 0px) + 8px);
+  }
+  /* 後ろのバーが透けて混ざらないよう、押せないボタンは三角だけを薄くする */
+  .feedian-nav.is-disabled {
+    opacity: 1;
+  }
+  .feedian-nav.is-disabled svg {
+    opacity: 0.3;
+  }
+  .feedian-nav-left {
+    left: calc(50% - 88px);
+  }
+  .feedian-nav-up {
+    left: calc(50% - 40px);
+  }
+  .feedian-nav-down {
+    left: calc(50% + 8px);
+  }
+  .feedian-nav-right {
+    left: calc(50% + 56px);
+  }
+}
+/* スマートフォン：上のボタンを残して、記事と関連をひと続きに送る */
+.is-phone .feedian-article-layout {
+  display: block;
+  overflow-y: auto;
+}
+.is-phone .feedian-article-main {
+  display: block;
+}
+.is-phone .feedian-article-top {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  background: var(--background-primary);
+}
+.is-phone .feedian-article-scroll,
+.is-phone .feedian-article-aside {
+  overflow: visible;
+  max-height: none;
 }
 
 /* 閉じるボタンは上部のバーに置いているので、Obsidian 標準のものは出さない */
@@ -1551,4 +1625,68 @@
 /* お知らせの中のボタン */
 .feedian-notice-btn {
   margin-top: 8px;
+}
+
+/* 1段に収まらないヘッダー：上の段に並べ方とボタン、下の段に言語・国とタグの欄。「Feedian」の名前はタブにもあるので省く */
+.feedian-head.is-narrow {
+  position: relative;
+  flex-wrap: wrap;
+  gap: 4px 8px;
+}
+.feedian-head.is-narrow::after {
+  content: "";
+  order: 2;
+  flex: 0 0 100%;
+}
+.feedian-head.is-narrow .feedian-head-left {
+  display: contents;
+}
+.feedian-head.is-narrow .feedian-brand,
+.feedian-head.is-narrow .feedian-status {
+  display: none;
+}
+.feedian-head.is-narrow .feedian-head-left > .feedian-sort {
+  flex: 1 1 0;
+  min-width: 0;
+  max-width: max-content;
+  justify-content: flex-start;
+  overflow: hidden;
+}
+.feedian-head.is-narrow .feedian-head-right {
+  order: 1;
+  margin-inline-start: auto;
+  flex-shrink: 0;
+  gap: 6px;
+}
+.feedian-head.is-narrow .feedian-head-left > .feedian-locale {
+  order: 3;
+  flex: 2 1 0;
+  max-width: none;
+  justify-content: flex-start;
+}
+.feedian-head.is-narrow .feedian-tags {
+  order: 4;
+  flex: 3 1 0;
+  min-width: 0;
+  max-width: none;
+  margin-inline-start: 0;
+}
+/* 入力中は、ヘッダーの幅いっぱいに広げる（画面の外にはみ出さないように） */
+.feedian-head.is-narrow .feedian-tags:focus-within {
+  position: static;
+}
+.feedian-head.is-narrow .feedian-tags:focus-within .feedian-tags-box {
+  inset: auto 0;
+  width: auto;
+}
+
+/* スマートフォン：キー操作の案内は出さず、一覧の終わりを Obsidian の下のバーより上まで送れるようにする */
+.is-phone .feedian-hints {
+  display: none;
+}
+.is-phone .feedian-column-list {
+  padding-bottom: calc(12px + var(--view-bottom-spacing, 0px));
+}
+.is-phone .workspace-leaf-content[data-type="feedian-reader"] .view-content.feedian-root {
+  padding-bottom: 0;
 }

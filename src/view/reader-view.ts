@@ -409,6 +409,8 @@ export class ReaderView extends ItemView {
     const gear = right.createEl("button", { cls: "clickable-icon", attr: { "aria-label": t("view.settings") } });
     setIcon(gear, "settings");
     gear.onclick = () => this.plugin.openSettings();
+    // 1段に収まらなければ2段に分ける（言語や文字の大きさで長さが変わるので、幅の数字ではなく、はみ出したかで決める）
+    head.toggleClass("is-narrow", left.scrollWidth > left.clientWidth + 1);
     if (this.plugin.settings.showFeedBar && this.plugin.settings.subscriptions.length) this.renderFeedBar(root);
 
     if (this.columns.length === 0) {
