@@ -455,6 +455,18 @@ export class ReaderView extends ItemView {
       });
       const win = bar.createDiv("feedian-slider-window");
       win.setCssProps({ "--feedian-win-left": `${(this.off / this.columns.length) * 100}%`, "--feedian-win-width": `${(v / this.columns.length) * 100}%` });
+      // 窓の両端の矢印：押すと1列ずらす。その先に列が無い側には出さない。窓が細ければ、名前を隠さないよう外側に置く
+      win.toggleClass("is-tight", (this.width * v) / this.columns.length < 110);
+      const arrow = (d: 1 | -1) => {
+        const el = win.createSpan({
+          cls: `feedian-slider-arrow ${d < 0 ? "is-prev" : "is-next"}`,
+          attr: { "aria-label": t(d < 0 ? "cmd.slidePrev" : "cmd.slideNext") },
+        });
+        setIcon(el, d < 0 ? "chevron-left" : "chevron-right");
+        el.addEventListener("click", () => this.slide(d));
+      };
+      if (this.off > 0) arrow(-1);
+      if (this.off < this.maxOff()) arrow(1);
       bar.addEventListener("pointerdown", (e) => this.onSliderDown(e, bar));
     }
 
@@ -1469,7 +1481,9 @@ export class ReaderView extends ItemView {
   /** スライダーを押した：そのまま離せば押した列へ、横に引けば引いた分だけ表示をずらす */
   private onSliderDown(e: PointerEvent, bar: HTMLElement): void {
     if (e.button !== 0) return;
-    const seg = (e.target as HTMLElement | null)?.closest<HTMLElement>(".feedian-slider-seg");
+    const target = e.target as HTMLElement | null;
+    if (target?.closest(".feedian-slider-arrow")) return;
+    const seg = target?.closest<HTMLElement>(".feedian-slider-seg");
     const x = e.clientX;
     const from = this.off;
     const width = bar.clientWidth / this.columns.length;

@@ -95,27 +95,43 @@
 .feedian-slider.is-window:focus {
   outline: none;
 }
-/* キーボードで選んでいるとき：枠を太くし、左右に動かせることを矢印でも示す（色だけに頼らない） */
+/* キーボードで選んでいるとき：枠を太くする（色だけに頼らない） */
 .feedian-slider.is-window:focus .feedian-slider-window {
   border-width: 3px;
   box-shadow: 0 0 0 2px var(--background-modifier-border-focus);
 }
-.feedian-slider.is-window:focus .feedian-slider-window::before,
-.feedian-slider.is-window:focus .feedian-slider-window::after {
+/* 窓の両端の矢印：押すと表示する列を1つずらす */
+.feedian-slider-arrow {
+  --icon-size: 16px;
+  --icon-stroke: 2.5px;
   position: absolute;
-  top: 50%;
-  transform: translateY(-50%);
+  top: 0;
+  bottom: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
   color: var(--text-accent);
-  font-weight: 700;
-  line-height: 1;
+  cursor: pointer;
+  pointer-events: auto;
 }
-.feedian-slider.is-window:focus .feedian-slider-window::before {
-  content: "◀";
-  left: 4px;
+.feedian-slider-arrow:hover {
+  background: hsla(var(--interactive-accent-hsl), 0.25);
 }
-.feedian-slider.is-window:focus .feedian-slider-window::after {
-  content: "▶";
-  right: 4px;
+.feedian-slider-arrow.is-prev {
+  left: 0;
+}
+.feedian-slider-arrow.is-next {
+  right: 0;
+}
+.is-tight > .feedian-slider-arrow {
+  background: var(--background-secondary);
+}
+.is-tight > .feedian-slider-arrow.is-prev {
+  left: -24px;
+}
+.is-tight > .feedian-slider-arrow.is-next {
+  right: -24px;
 }
 
 /* 列 */

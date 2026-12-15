@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.26.2 — 2026-12-16
+
+- **Click the arrows to move the visible columns.** The frame in the bar of all the columns now always has an arrow at each end that has more columns beyond it. Click or tap an arrow to move by one column. Before, the arrows appeared only while the bar was selected, and could not be clicked.
+
 ## 0.26.1 — 2026-12-16
 
 - **Phones and narrow panes: the header no longer overlaps.** When the buttons, the languages and regions, and the tag box do not fit in one row, they now take two rows. While you type tags, the box stays within the screen.
