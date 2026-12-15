@@ -11,6 +11,8 @@ const messages: Partial<Record<MessageKey, string>> = {
   "view.range": "Kolom {from}–{to} dari {total}",
   "view.otherGroup": "Lainnya",
   "view.sliderLabel": "Kolom yang terlihat",
+  "view.nextColumn": "Ke kolom berikutnya",
+  "view.prevColumn": "Ke kolom sebelumnya",
   "view.sortPersonal": "Untuk Anda",
   "view.sortTime": "Terbaru dulu",
   "view.toSortPersonal": "Urutkan menurut minat Anda",

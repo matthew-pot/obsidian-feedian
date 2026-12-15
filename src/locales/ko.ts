@@ -11,6 +11,8 @@ const messages: Partial<Record<MessageKey, string>> = {
   "view.range": "열 {from}–{to} / {total}",
   "view.otherGroup": "기타",
   "view.sliderLabel": "표시할 열",
+  "view.nextColumn": "다음 열로 이동",
+  "view.prevColumn": "이전 열로 이동",
   "view.sortPersonal": "추천순",
   "view.sortTime": "최신순",
   "view.toSortPersonal": "관심사에 맞는 순으로 정렬",

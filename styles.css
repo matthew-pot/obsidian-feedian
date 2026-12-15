@@ -2,7 +2,9 @@
 
 /* Obsidian の .view-content の余白より強い指定にする */
 .workspace-leaf-content[data-type="feedian-reader"] .view-content.feedian-root {
-  padding: 12px 14px 8px;
+  /* 左右の余白に、列を動かす矢印（.feedian-side-arrow）を置く */
+  --feedian-gutter: 28px;
+  padding: 12px var(--feedian-gutter) 8px;
 }
 
 .feedian-root {
@@ -135,10 +137,19 @@
 }
 
 /* 列 */
+.feedian-stage {
+  flex: 1 1 auto;
+  position: relative;
+  display: flex;
+  min-height: 0;
+}
 .feedian-columns-viewport {
   flex: 1 1 auto;
+  min-width: 0;
   min-height: 0;
   overflow: hidden;
+  /* hidden だと、隠れた列の記事を選んだときに、この枠ごと横に送られてずれる */
+  overflow: clip;
 }
 .feedian-track {
   --feedian-gap: 12px;
@@ -1590,7 +1601,7 @@
 }
 
 /* 細い列（「最低限表示する列の数」で、幅に入るより多く並べたとき）：見出しは1行にしてボタンを下の段に、細長いカードは画像の下に題を置く */
-@container feedian-column (max-width: 215px) {
+@container feedian-column (max-width: 208px) {
   .feedian-column-head {
     flex-direction: column;
     align-items: stretch;
@@ -1704,5 +1715,57 @@
   padding-bottom: calc(12px + var(--view-bottom-spacing, 0px));
 }
 .is-phone .workspace-leaf-content[data-type="feedian-reader"] .view-content.feedian-root {
+  --feedian-gutter: 20px;
+  padding-inline: var(--feedian-gutter);
   padding-bottom: 0;
+}
+
+/* 列の左右の余白の矢印：記事のカードにもスクロールバーにも重ねない。ふだんは薄く、乗せたときにはっきり出す */
+button.feedian-side-arrow {
+  --icon-size: 20px;
+  --icon-stroke: 2.5px;
+  position: absolute;
+  /* 押せる範囲は、余白の全部と、列の内側のカードの手前まで（--reach）。矢印の絵は余白の中央に置く */
+  --reach: 8px;
+  top: calc(50% - 80px);
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: calc(var(--feedian-gutter) + var(--reach));
+  height: 160px;
+  padding: 0;
+  border: none;
+  border-radius: var(--radius-s);
+  background: transparent;
+  color: var(--text-normal);
+  box-shadow: none;
+  opacity: 0.4;
+  cursor: pointer;
+  transition: opacity 0.15s ease;
+}
+button.feedian-side-arrow:active {
+  background: var(--background-modifier-hover);
+  opacity: 1;
+}
+/* タッチの画面では、押したあとも hover が残るので、マウスのときだけ */
+@media (hover: hover) {
+  button.feedian-side-arrow:hover {
+    background: var(--background-modifier-hover);
+    opacity: 1;
+  }
+}
+button.feedian-side-arrow.is-prev {
+  left: calc(-1 * var(--feedian-gutter));
+  padding-right: var(--reach);
+}
+/* 右は、列のスクロールバーを掴めるように控えめに */
+button.feedian-side-arrow.is-next {
+  --reach: 2px;
+  right: calc(-1 * var(--feedian-gutter));
+  padding-left: var(--reach);
+}
+/* スマートフォンのスクロールバーは掴むものではないので、右も同じだけ張り出す */
+.is-phone button.feedian-side-arrow.is-next {
+  --reach: 8px;
 }

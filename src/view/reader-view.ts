@@ -460,7 +460,7 @@ export class ReaderView extends ItemView {
       const arrow = (d: 1 | -1) => {
         const el = win.createSpan({
           cls: `feedian-slider-arrow ${d < 0 ? "is-prev" : "is-next"}`,
-          attr: { "aria-label": t(d < 0 ? "cmd.slidePrev" : "cmd.slideNext") },
+          attr: { "aria-label": t(d < 0 ? "view.prevColumn" : "view.nextColumn") },
         });
         setIcon(el, d < 0 ? "chevron-left" : "chevron-right");
         el.addEventListener("click", () => this.slide(d));
@@ -470,7 +470,8 @@ export class ReaderView extends ItemView {
       bar.addEventListener("pointerdown", (e) => this.onSliderDown(e, bar));
     }
 
-    this.bodyEl = root.createDiv("feedian-columns-viewport");
+    const stage = root.createDiv("feedian-stage");
+    this.bodyEl = stage.createDiv("feedian-columns-viewport");
     this.trackEl = this.bodyEl.createDiv("feedian-track");
     if (ex >= 0) {
       this.trackEl.addClass("is-expanded");
@@ -490,6 +491,18 @@ export class ReaderView extends ItemView {
         add.createSpan({ text: t("view.addColumn") });
         add.addEventListener("click", () => this.plugin.openColumns());
       }
+      // 画面の左右の余白の矢印（カードには重ねない）：その先に隠れた列がある側にだけ出す。位置が変わらないので、続けて押せる
+      const side = (d: 1 | -1) => {
+        const b = stage.createEl("button", {
+          cls: `feedian-side-arrow ${d < 0 ? "is-prev" : "is-next"}`,
+          attr: { "aria-label": t(d < 0 ? "view.prevColumn" : "view.nextColumn") },
+        });
+        b.tabIndex = -1;
+        setIcon(b, d < 0 ? "chevron-left" : "chevron-right");
+        b.addEventListener("click", () => this.slide(d));
+      };
+      if (this.off > 0) side(-1);
+      if (this.off < this.maxOff()) side(1);
     }
 
     const foot = root.createDiv("feedian-hints");

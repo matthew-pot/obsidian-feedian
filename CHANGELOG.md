@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.26.3 — 2026-12-16
+
+- **Arrows at the left and right edges of the reader.** When there are hidden columns on a side, a faint arrow appears in the margin beside the columns, clear of the article cards. Click or tap it to move by one column; it stays in place, so you can press it repeatedly. It becomes clear when you point at it.
+- Fixed: the columns could end up shifted sideways when the selected article was in a hidden column.
+
 ## 0.26.2 — 2026-12-16
 
 - **Click the arrows to move the visible columns.** The frame in the bar of all the columns now always has an arrow at each end that has more columns beyond it. Click or tap an arrow to move by one column. Before, the arrows appeared only while the bar was selected, and could not be clicked.

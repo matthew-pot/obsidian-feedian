@@ -11,6 +11,8 @@ const messages: Partial<Record<MessageKey, string>> = {
   "view.range": "कॉलम {from}–{to} / {total}",
   "view.otherGroup": "अन्य",
   "view.sliderLabel": "दिखने वाले कॉलम",
+  "view.nextColumn": "अगले कॉलम पर जाएँ",
+  "view.prevColumn": "पिछले कॉलम पर जाएँ",
   "view.sortPersonal": "आपके लिए",
   "view.sortTime": "नवीनतम पहले",
   "view.toSortPersonal": "आपकी रुचियों के अनुसार क्रमबद्ध करें",

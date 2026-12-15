@@ -11,6 +11,8 @@ const messages: Partial<Record<MessageKey, string>> = {
   "view.range": "第 {from}–{to} 栏，共 {total} 栏",
   "view.otherGroup": "其他",
   "view.sliderLabel": "显示的栏",
+  "view.nextColumn": "转到下一栏",
+  "view.prevColumn": "转到上一栏",
   "view.sortPersonal": "为你推荐",
   "view.sortTime": "最新优先",
   "view.toSortPersonal": "按兴趣排序",

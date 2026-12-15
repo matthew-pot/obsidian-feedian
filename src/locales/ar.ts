@@ -11,6 +11,8 @@ const messages: Partial<Record<MessageKey, string>> = {
   "view.range": "الأعمدة {from}–{to} من {total}",
   "view.otherGroup": "أخرى",
   "view.sliderLabel": "الأعمدة المعروضة",
+  "view.nextColumn": "الانتقال إلى العمود التالي",
+  "view.prevColumn": "الانتقال إلى العمود السابق",
   "view.sortPersonal": "مقترح لك",
   "view.sortTime": "الأحدث أولًا",
   "view.toSortPersonal": "الترتيب حسب اهتماماتك",
