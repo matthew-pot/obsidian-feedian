@@ -19,7 +19,12 @@ const NAMES: Record<string, string[]> = {
   ar: ["البلوشية", "السرائيكية", "الكشميرية", "السانتالية", "السيتشيون يي", "المادريز", "المينانجكاباو", "البالينية", "الهيليجينون", "التوك بيسين", "البدجنية النيجيرية", "الفولانية", "الدايلا", "الموسي", "التمازيغية المغربية القياسية", "اللبا-لؤلؤ", "الرندي", "الكيكيو", "اللو", "البيمبا", "الأمبندو", "الكيمبندو", "الكريو"],
 };
 
+// 一部の表示言語にだけ名前が無いもの
+const MORE: Record<string, Record<string, string>> = {
+  id: { "az-Arab": "Azerbaijani (Arab)", "pa-Arab": "Punjabi (Arab)" },
+};
+
 /** 表示言語 ui での lang の名前（表に無ければ undefined） */
 export function extraName(lang: string, ui: string): string | undefined {
-  return NAMES[ui]?.[CODES.indexOf(lang)];
+  return NAMES[ui]?.[CODES.indexOf(lang)] ?? MORE[ui]?.[lang];
 }

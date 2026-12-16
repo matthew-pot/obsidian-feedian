@@ -9,7 +9,7 @@ import { LANG_NAMES } from "./languages";
 import { addTargetOptions } from "./view/target-options";
 import { aiAvailable, detectLocalServers, findClaude, findCodex, LOCAL_MIN_CHARS_PER_SEC, markLocalSlow, type LocalServer } from "./ai";
 import { localTooSlow } from "./translate";
-import { REGIONS, guessRegions, regionName } from "./catalog/regions";
+import { REGIONS, guessRegions, regionName, regionOptions } from "./catalog/regions";
 import { LANGUAGE_LEAD } from "./catalog/priority";
 
 export function defaultSettings(contentLang: string): FeedianSettings {
@@ -862,8 +862,4 @@ function rankButtons(st: Setting, t: FeedianPlugin["i18n"]["t"], list: string[],
 function sameServer(a: string, b: string): boolean {
   const norm = (u: string) => u.trim().replace(/\/+$/, "").replace("//127.0.0.1", "//localhost").toLowerCase();
   return norm(a) === norm(b);
-}
-
-function regionOptions(uiLang: string): { code: string; name: string }[] {
-  return REGIONS.map((code) => ({ code, name: regionName(code, uiLang) })).sort((a, b) => a.name.localeCompare(b.name, uiLang));
 }

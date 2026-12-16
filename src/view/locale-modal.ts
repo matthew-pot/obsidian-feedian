@@ -14,9 +14,9 @@ import { CONTENT_LANGS } from "../catalog/vocab";
 import { LANG_NAMES } from "../languages";
 import {
   MAIN_REGIONS,
-  REGIONS,
   guessRegions,
   regionName,
+  regionOptions,
 } from "../catalog/regions";
 
 export class LocaleModal extends Modal {
@@ -151,9 +151,7 @@ export class LocaleModal extends Modal {
     }
     new Setting(el).addDropdown((d) => {
       d.addOption("", t("locale.addRegion"));
-      const options = REGIONS.filter((r) => !this.regions.includes(r))
-        .map((code) => ({ code, name: regionName(code, ui) }))
-        .sort((a, b) => a.name.localeCompare(b.name, ui));
+      const options = regionOptions(ui).filter((o) => !this.regions.includes(o.code));
       for (const o of options) d.addOption(o.code, o.name);
       d.setValue("").onChange((v) => {
         if (!v) return;

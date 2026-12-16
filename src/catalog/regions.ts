@@ -3,6 +3,7 @@
 // 利用者は自分の国や関心のある国・地域を（複数）選び、カタログの各フィードには主な読者の国（region）を付ける。
 // 国際的に読まれる媒体（テクノロジー・科学など）は region を空にする。
 
+import { sortName } from "../sort-name";
 import { PRIORITY_BETA, rankWeight } from "./priority";
 
 /** 選べる国・地域（ISO 3166-1 の国コード）。カタログの25言語の主な読者の国 */
@@ -79,6 +80,14 @@ export function regionName(code: string, uiLang: string): string {
   } catch {
     return code;
   }
+}
+
+/** 国・地域の選択肢（表示の言語での名前の順） */
+export function regionOptions(uiLang: string): { code: string; name: string }[] {
+  const collator = new Intl.Collator(uiLang);
+  return REGIONS.map((code) => ({ code, name: regionName(code, uiLang) })).sort((a, b) =>
+    collator.compare(sortName(a.name, uiLang), sortName(b.name, uiLang)),
+  );
 }
 
 /**

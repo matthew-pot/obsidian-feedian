@@ -3,6 +3,8 @@ import { CONTENT_LANGS } from "../src/catalog/vocab";
 import { extraName } from "../src/language-names";
 import { detectLanguage } from "../src/langdetect";
 import { LANG_NAMES, TARGET_LANGS, normalizeLang, pickLang, sameLanguage, sameTarget, supportsTarget, targetChoices, targetForUi, targetLabel } from "../src/languages";
+import { regionOptions } from "../src/catalog/regions";
+import { sortName } from "../src/sort-name";
 import { autoTranslationReady, swissSpelling } from "../src/translate";
 
 describe("languages to translate into", () => {
@@ -22,9 +24,10 @@ describe("languages to translate into", () => {
   it("has names that Obsidian's own data lacks", () => {
     for (const ui of CONTENT_LANGS.slice(0, 13)) expect(extraName("kmb", ui)).toBeTruthy();
     expect(extraName("uk", "en")).toBeUndefined();
+    expect(targetLabel("pa-Arab", "id")).toBe("Punjabi (Arab) · پنجابی");
   });
   it("gives every option a different label", () => {
-    for (const ui of ["en", "ja", "de", "ar"]) expect(new Set(TARGET_LANGS.map((l) => targetLabel(l, ui))).size).toBe(TARGET_LANGS.length);
+    for (const ui of ["en", "ja", "de", "ar", "id"]) expect(new Set(TARGET_LANGS.map((l) => targetLabel(l, ui))).size).toBe(TARGET_LANGS.length);
   });
   it("puts the languages you read first and sets aside what the service can't do", () => {
     const ai = targetChoices("claude", ["ja", "es"], "ja");
@@ -36,6 +39,36 @@ describe("languages to translate into", () => {
     expect(deepl.ready.length + deepl.unsupported.length).toBe(TARGET_LANGS.length);
     expect(supportsTarget("google", "km")).toBe(true);
     expect(supportsTarget("google", "en-GB")).toBe(false);
+  });
+  it("sorts Japanese names by reading, with kanji among the kana", () => {
+    const list = targetChoices("claude", [], "ja").ready;
+    const between = (before: string, lang: string, after: string) => {
+      expect(list.indexOf(before)).toBeLessThan(list.indexOf(lang));
+      expect(list.indexOf(lang)).toBeLessThan(list.indexOf(after));
+    };
+    between("ur", "en", "ee"); // ウルドゥー・英語・エウェ
+    between("ca", "ko", "lg"); // カタロニア・韓国・ガンダ
+    between("lg", "yue", "kn"); // ガンダ・広東・カンナダ
+    between("cs", "ckb", "zh-Hans"); // チェコ・中央クルド・中国
+    between("zh-Hant", "ts", "tn"); // 中国・ツォンガ・ツワナ
+    between("pcm", "st", "ja"); // ナイジェリア・南部ソト・日本
+    // 読みの無い漢字の名前が増えたら気づけるように
+    for (const l of list) expect(sortName(targetLabel(l, "ja").split(" · ")[0] ?? "", "ja")).toMatch(/^[ァ-ヶ]/);
+  });
+  it("sorts Japanese country names by reading too", () => {
+    const codes = regionOptions("ja").map((r) => r.code);
+    const at = (c: string) => codes.indexOf(c);
+    expect(at("CM")).toBeLessThan(at("KR")); // カメルーン・韓国・ケニア
+    expect(at("KR")).toBeLessThan(at("KE"));
+    expect(at("TH")).toBeLessThan(at("TW")); // タイ・台湾・タンザニア
+    expect(at("TW")).toBeLessThan(at("TZ"));
+    expect(at("PT")).toBeLessThan(at("HK")); // ポルトガル・香港・マリ
+    expect(at("HK")).toBeLessThan(at("ML"));
+    for (const r of regionOptions("ja")) expect(sortName(r.name, "ja")).toMatch(/^[ァ-ヶ]/);
+  });
+  it("ignores the article when sorting Arabic names", () => {
+    const list = targetChoices("claude", [], "ar").ready;
+    expect(list.indexOf("qu")).toBeLessThan(list.indexOf("lo"));
   });
   it("does not translate automatically into a language the service lacks", () => {
     const tr = { provider: "deepl", apiKey: "k" } as Parameters<typeof autoTranslationReady>[0];

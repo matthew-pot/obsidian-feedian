@@ -7,6 +7,7 @@
 //
 // 4 つ目は、その言語に訳せる翻訳 API：d = DeepL、g = Google（2026-12 に各社の一覧で確認）。AI にはどれも頼める。
 
+import { sortName } from "./sort-name";
 import { extraName } from "./language-names";
 import type { FeedianSettings } from "./types";
 
@@ -228,7 +229,8 @@ function uiName(lang: string, ui: string): string {
 export function targetChoices(provider: Provider, reading: readonly string[], ui: string): { ready: string[]; unsupported: string[] } {
   const first = reading.flatMap((l) => VARIANTS[l] ?? [l]).filter((l) => TARGET_LANGS.includes(l));
   const collator = new Intl.Collator(ui);
-  const rest = TARGET_LANGS.filter((l) => !first.includes(l)).sort((a, b) => collator.compare(uiName(a, ui), uiName(b, ui)));
+  const key = new Map(TARGET_LANGS.map((l) => [l, sortName(uiName(l, ui), ui)]));
+  const rest = TARGET_LANGS.filter((l) => !first.includes(l)).sort((a, b) => collator.compare(key.get(a)!, key.get(b)!));
   const all = [...first, ...rest];
   return { ready: all.filter((l) => supportsTarget(provider, l)), unsupported: all.filter((l) => !supportsTarget(provider, l)) };
 }

@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.27.1 — 2026-12-16
+
+- The **Translate into** list in Japanese is now in あいうえお order throughout: names written in kanji, such as 韓国語 and 中国語, are placed by their reading instead of all coming last. The lists of countries and regions are sorted the same way.
+- In Arabic, these lists no longer count the article "ال" when sorting. In the Indonesian language list, two languages that had an English or a repeated name now have their own.
+
 ## 0.27.0 — 2026-12-16
 
 - **Translate into more than 120 languages, up from 25.** The **Translate into** list now has nearly every written language with about 5 million speakers or more, such as Ukrainian, Polish, Dutch, Punjabi, Burmese, Amharic, Hausa and Zulu. Each language is shown by its name in your language and in its own. The languages you read come first.
