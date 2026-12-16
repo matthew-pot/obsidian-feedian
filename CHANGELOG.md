@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.28.1 — 2026-12-16
+
+- **A topic now brings several sites.** When you type a topic that is not in the catalog (psychology, security, robotics) and press Enter, Feedian subscribes to up to three sites the AI found, in one column, instead of one. Sites in the language you typed come first, then other languages, then videos. If fewer than three have a feed, it adds the updates of sites without one. Without an AI, it subscribes to Bing News results, as before.
+- Faster and steadier: all the sites found are checked at once, and one slow site no longer holds up the rest.
+
 ## 0.28.0 — 2026-12-16
 
 - **Subscribe just by typing what you want.** When the catalog has nothing for the words you type in **Add a feed**, press Enter and Feedian finds the site and subscribes to it, with no further choices:

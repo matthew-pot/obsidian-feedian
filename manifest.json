@@ -1,7 +1,7 @@
 {
   "id": "feedian",
   "name": "Feedian",
-  "version": "0.28.0",
+  "version": "0.28.1",
   "minAppVersion": "1.8.7",
   "description": "Read RSS and YouTube feeds in five columns of cards, save every article as a note, and see related notes from your vault. Also supports the X API.",
   "author": "Matthew",

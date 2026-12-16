@@ -191,22 +191,31 @@ export class AddFeedModal extends Modal {
     const meta = info.createDiv({ cls: "feedian-search-meta", attr: { "aria-live": "polite" } });
     const stageText = (s: FindStage | null) =>
       s?.step === "ai" ? t("search.autoAi", { engine }) : s?.step === "check" ? (s.site ? t("search.autoCheck", { site: s.site }) : t("search.autoCheckMany")) : t("search.autoNews");
-    if (result?.sub) {
+    if (result?.added.length) {
       // 終わったあとの Enter は、画面を閉じる
-      title.setText(result.news ? t("search.autoDoneNews", { query: q }) : t(result.existing ? "search.autoAlready" : "search.autoDone", { title: result.sub.name || result.sub.title }));
+      const [first] = result.added;
+      const name = first ? first.sub.name || first.sub.title : "";
+      title.setText(
+        result.news
+          ? t("search.autoDoneNews", { query: q })
+          : result.added.length > 1
+            ? t("search.autoDoneMany", { query: q, count: result.added.length })
+            : t(result.existing ? "search.autoAlready" : "search.autoDone", { title: name }),
+      );
       meta.setText(result.error ? t("search.webFailed", { error: result.error }) : t("search.autoClose"));
       this.addRow(row, () => this.close());
-      const { sub, site } = result;
-      const found: FoundFeed = {
-        url: sub.url,
-        title: sub.name || sub.title,
-        siteUrl: sub.siteUrl ?? "",
-        language: sub.lang ?? "",
-        kind: sub.kind === "video" ? "video" : "article",
-        perDay: 0,
-        why: sub.watch ? t(sub.watch === "sitemap" ? "settings.watchSitemap" : sub.watch === "page" ? "settings.watchPage" : "settings.watchNews") : "",
-      };
-      this.renderFound(found, q, () => (result.news ? this.plugin.subscribeNews(q) : this.plugin.addFeed(site, sub.group)));
+      for (const { sub, site } of result.added) {
+        const found: FoundFeed = {
+          url: sub.url,
+          title: sub.name || sub.title,
+          siteUrl: sub.siteUrl ?? "",
+          language: sub.lang ?? "",
+          kind: sub.kind === "video" ? "video" : "article",
+          perDay: 0,
+          why: sub.watch ? t(sub.watch === "sitemap" ? "settings.watchSitemap" : sub.watch === "page" ? "settings.watchPage" : "settings.watchNews") : "",
+        };
+        this.renderFound(found, q, () => (result.news ? this.plugin.subscribeNews(q) : this.plugin.addFeed(site, sub.group)));
+      }
     } else {
       title.setText(t("search.auto", { query: q }));
       const busy = !!state && !result;
@@ -226,11 +235,11 @@ export class AddFeedModal extends Modal {
         };
         void this.plugin
           .findAndSubscribe(q, (stage) => show({ stage, result: null }))
-          .catch((e: unknown): FindResult => ({ sub: null, site: "", news: false, existing: false, unreachable: false, others: [], error: e instanceof Error ? e.message : String(e) }))
+          .catch((e: unknown): FindResult => ({ added: [], news: false, existing: false, unreachable: false, others: [], error: e instanceof Error ? e.message : String(e) }))
           .then((r) => {
             show({ stage: null, result: r });
             // 途中で画面を閉じたときは、見つからなかったことをここで知らせる（購読できたときは addFeed が知らせる）
-            if (!r.sub && !this.listEl.isConnected) new Notice(`${t("search.auto", { query: q })}: ${t("search.autoNone")}`);
+            if (!r.added.length && !this.listEl.isConnected) new Notice(`${t("search.auto", { query: q })}: ${t("search.autoNone")}`);
           });
       };
       btn.addEventListener("click", (e) => {

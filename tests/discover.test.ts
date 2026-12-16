@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 import { describe, it, expect } from "vitest";
-import { resolveSource } from "../src/feeds/discover";
+import { rankFound, resolveSource, type FoundFeed } from "../src/feeds/discover";
 
 const iso = (daysAgo: number) => new Date(Date.now() - daysAgo * 86400000).toUTCString();
 const rss = (title: string, ages: number[]) =>
@@ -39,5 +39,14 @@ describe("resolveSource", () => {
     expect(f?.url).toBe(uploads);
     expect(f?.kind).toBe("video");
     expect(f?.title).toBe("NASA");
+  });
+});
+
+describe("rankFound", () => {
+  it("puts articles in the query's language first and videos last, keeping the order otherwise", () => {
+    const f = (url: string, language: string, kind: FoundFeed["kind"] = "article"): FoundFeed => ({ url, title: url, siteUrl: "", language, kind, perDay: 1, why: "" });
+    const list = [f("video-ja", "ja", "video"), f("en-1", "en-US"), f("unknown", ""), f("ja-1", "ja"), f("ja-2", "ja")];
+    expect(rankFound(list, (l) => l.startsWith("ja")).map((x) => x.url)).toEqual(["ja-1", "ja-2", "en-1", "unknown", "video-ja"]);
+    expect(list[0]?.url).toBe("video-ja");
   });
 });

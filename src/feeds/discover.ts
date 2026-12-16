@@ -111,3 +111,9 @@ export async function resolveSource(src: WebSource, fetcher: Fetcher): Promise<F
   }
   return null;
 }
+
+/** 話題で探したフィードを、購読する順に：検索語の言語の記事 → ほかの言語の記事 → 動画。同じなら AI が挙げた順 */
+export function rankFound(found: readonly FoundFeed[], sameLang: (language: string) => boolean): FoundFeed[] {
+  const rank = (f: FoundFeed) => (f.kind === "video" ? 2 : 0) + (f.language && sameLang(f.language) ? 0 : 1);
+  return [...found].sort((a, b) => rank(a) - rank(b));
+}
