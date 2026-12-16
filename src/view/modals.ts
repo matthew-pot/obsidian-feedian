@@ -1,7 +1,8 @@
 import { pastedFeedAddress } from "../feeds/paste";
 import { parseXSource } from "../feeds/x";
-import { App, Modal, Setting, debounce } from "obsidian";
+import { App, Modal, Notice, Setting, debounce } from "obsidian";
 import type FeedianPlugin from "../main";
+import type { FindResult, FindStage } from "../main";
 import type { CatalogFeed, Suggestion } from "../catalog/catalog";
 import type { FoundFeed } from "../feeds/discover";
 import { conceptLabel, CONCEPTS, VOCAB, normalizeTerm, topField } from "../catalog/vocab";
@@ -11,7 +12,7 @@ import { runBusy } from "./busy";
 
 /**
  * フィードを追加する画面。検索欄に話題・サイト名・アドレスを入れると、カタログから候補を出し、その場で購読できる。
- * 何も入れていないときは関心のタグに合うおすすめを出す。カタログにないサイトは、アドレスを貼れば今までどおり追加できる。
+ * 何も入れていないときは関心のタグに合うおすすめを出す。カタログに合うものが無ければ、Enter で合うサイトを探して購読する。
  */
 export class AddFeedModal extends Modal {
   private query = "";
@@ -132,17 +133,22 @@ export class AddFeedModal extends Modal {
       this.addRow(row, act);
     }
     const hits = q ? this.plugin.searchCatalog(q) : this.plugin.suggestForSearch();
+    // 話題の一部だけが合う候補しか無いときも、カタログに無いとみなす
+    const missing = !!q && !url && !xs && !hits.some((h) => !h.loose);
     if (!q) this.headEl.setText(hits.length ? t("search.suggested") : t("search.empty"));
-    else if (hits.length) this.headEl.setText(t("search.count", { count: hits.length }));
-    else this.headEl.setText(url ? "" : t("search.none", { query: q }));
+    else if (hits.length && !missing) this.headEl.setText(t("search.count", { count: hits.length }));
+    // 探し始めたあとは、下の行が状態を伝える（「Enter で探す」の案内を残さない）
+    else this.headEl.setText(url || this.autos.has(q) ? "" : t("search.none", { query: q }));
     // ウェブで探す（Claude）。カタログの候補より上に置くが、Enter で勝手に動かないよう、選択はカタログの候補に置く
     const webStart = this.rows.length;
-    if (q && !url && !xs && this.plugin.canSearchWeb()) this.renderWeb(q);
+    if (missing) this.renderAuto(q);
+    else if (q && !url && !xs && this.plugin.canSearchWeb()) this.renderWeb(q);
     // キーワードのニュース（Bing ニュースの検索結果）を購読する
     if (q && !url && !xs) this.renderNews(q);
+    if (missing && hits.length) this.listEl.createDiv({ cls: "feedian-search-sub", text: t("search.near") });
     const firstHit = this.rows.length;
-    for (const h of hits) this.renderHit(h.feed, h.concept);
-    this.select(hits.length ? firstHit : webStart);
+    for (const h of missing ? hits.slice(0, 5) : hits) this.renderHit(h.feed, h.concept);
+    this.select(hits.length && !missing ? firstHit : webStart);
   }
 
   /** キーワードのニュースを購読する行 */
@@ -168,6 +174,75 @@ export class AddFeedModal extends Modal {
       act();
     });
     this.addRow(row, act);
+  }
+
+  /** 検索語ごとの、探して購読する流れの状態 */
+  private autos = new Map<string, { stage: FindStage | null; result: FindResult | null }>();
+
+  /** カタログに無いとき：合うサイトを探して、そのまま購読する行 */
+  private renderAuto(q: string): void {
+    const { t } = this.plugin.i18n;
+    const engine = this.plugin.searchEngineName();
+    const state = this.autos.get(q);
+    const result = state?.result ?? null;
+    const row = this.listEl.createDiv({ cls: "feedian-search-row feedian-search-auto", attr: { role: "option" } });
+    const info = row.createDiv("feedian-search-info");
+    const title = info.createDiv({ cls: "feedian-search-title" });
+    const meta = info.createDiv({ cls: "feedian-search-meta", attr: { "aria-live": "polite" } });
+    const stageText = (s: FindStage | null) =>
+      s?.step === "ai" ? t("search.autoAi", { engine }) : s?.step === "check" ? (s.site ? t("search.autoCheck", { site: s.site }) : t("search.autoCheckMany")) : t("search.autoNews");
+    if (result?.sub) {
+      // 終わったあとの Enter は、画面を閉じる
+      title.setText(result.news ? t("search.autoDoneNews", { query: q }) : t(result.existing ? "search.autoAlready" : "search.autoDone", { title: result.sub.name || result.sub.title }));
+      meta.setText(result.error ? t("search.webFailed", { error: result.error }) : t("search.autoClose"));
+      this.addRow(row, () => this.close());
+      const { sub, site } = result;
+      const found: FoundFeed = {
+        url: sub.url,
+        title: sub.name || sub.title,
+        siteUrl: sub.siteUrl ?? "",
+        language: sub.lang ?? "",
+        kind: sub.kind === "video" ? "video" : "article",
+        perDay: 0,
+        why: sub.watch ? t(sub.watch === "sitemap" ? "settings.watchSitemap" : sub.watch === "page" ? "settings.watchPage" : "settings.watchNews") : "",
+      };
+      this.renderFound(found, q, () => (result.news ? this.plugin.subscribeNews(q) : this.plugin.addFeed(site, sub.group)));
+    } else {
+      title.setText(t("search.auto", { query: q }));
+      const busy = !!state && !result;
+      const none = result ? [t("search.autoNone"), result.unreachable ? t("search.autoUnreachable") : "", result.error ? t("search.webFailed", { error: result.error }) : ""].filter(Boolean).join(" ") : "";
+      meta.setText(busy ? stageText(state.stage) : none || (engine ? t("search.autoDesc", { engine }) : t("search.autoDescNoAi")));
+      const btn = row.createEl("button", { cls: "feedian-search-btn", text: result ? t("search.webAgain") : t("search.autoButton") });
+      btn.toggleClass("mod-cta", !result);
+      if (busy) btn.setAttr("aria-busy", "true");
+      const act = () => {
+        const now = this.autos.get(q);
+        if (now && !now.result) return;
+        this.autos.set(q, { stage: null, result: null });
+        this.renderList();
+        const show = (next: { stage: FindStage | null; result: FindResult | null }) => {
+          this.autos.set(q, next);
+          if (this.query === q && this.listEl.isConnected) this.renderList();
+        };
+        void this.plugin
+          .findAndSubscribe(q, (stage) => show({ stage, result: null }))
+          .catch((e: unknown): FindResult => ({ sub: null, site: "", news: false, existing: false, unreachable: false, others: [], error: e instanceof Error ? e.message : String(e) }))
+          .then((r) => {
+            show({ stage: null, result: r });
+            // 途中で画面を閉じたときは、見つからなかったことをここで知らせる（購読できたときは addFeed が知らせる）
+            if (!r.sub && !this.listEl.isConnected) new Notice(`${t("search.auto", { query: q })}: ${t("search.autoNone")}`);
+          });
+      };
+      btn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        act();
+      });
+      this.addRow(row, act);
+    }
+    if (result?.others.length) {
+      this.listEl.createDiv({ cls: "feedian-search-sub", text: t("search.autoOthers") });
+      for (const f of result.others) this.renderFound(f, q);
+    }
   }
 
   /** ウェブ検索の状態（問い合わせが変わったら最初から） */
@@ -230,7 +305,7 @@ export class AddFeedModal extends Modal {
   }
 
   /** ウェブで見つけて確かめたフィード */
-  private renderFound(feed: FoundFeed, query: string): void {
+  private renderFound(feed: FoundFeed, query: string, subscribe = () => this.plugin.subscribeFound(feed, query)): void {
     const { t } = this.plugin.i18n;
     const row = this.listEl.createDiv({ cls: "feedian-search-row is-sub", attr: { role: "option" } });
     const info = row.createDiv("feedian-search-info");
@@ -253,7 +328,7 @@ export class AddFeedModal extends Modal {
     paint();
     const act = () => {
       const on = this.plugin.isSubscribed(feed.url);
-      void runBusy(btn, on ? "" : t("search.adding"), () => (on ? this.plugin.unsubscribeUrl(feed.url) : this.plugin.subscribeFound(feed, query))).finally(paint);
+      void runBusy(btn, on ? "" : t("search.adding"), () => (on ? this.plugin.unsubscribeUrl(feed.url) : subscribe())).finally(paint);
     };
     btn.addEventListener("click", (e) => {
       e.stopPropagation();

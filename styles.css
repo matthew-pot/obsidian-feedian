@@ -1256,6 +1256,17 @@
   color: var(--text-muted);
   font-size: var(--font-ui-smaller);
 }
+/* 探して購読する行：何をするか、どこに検索語を送るかを省略せずに見せる */
+.feedian-search-auto .feedian-search-title,
+.feedian-search-auto .feedian-search-meta {
+  overflow: visible;
+  white-space: normal;
+}
+.feedian-search-sub {
+  margin: 8px 10px 2px;
+  color: var(--text-muted);
+  font-size: var(--font-ui-smaller);
+}
 .feedian-search-row.is-subscribed .feedian-search-title {
   color: var(--text-muted);
 }

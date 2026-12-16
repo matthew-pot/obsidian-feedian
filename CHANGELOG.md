@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.28.0 — 2026-12-16
+
+- **Subscribe just by typing what you want.** When the catalog has nothing for the words you type in **Add a feed**, press Enter and Feedian finds the site and subscribes to it, with no further choices:
+  - A site's name (even an abbreviation) is recognised from the publishers in a Google News search, in a second or two. Anything else goes to the AI chosen for web search, which looks for the best site; Feedian checks the feeds itself.
+  - If the site has no feed, Feedian follows its updates (sitemap, page or news search), as it does for an address you paste. If no site fits, it subscribes to news on your words.
+  - The result appears in the same window, where you can undo it or subscribe to the other sites found.
+
+  Without an AI, names still work; topics become news subscriptions. Google's and Bing's web search pages refuse automated access, so Feedian does not use them.
+- Feedian no longer waits forever for a server that can't be reached (Google or YouTube from mainland China, for example). It gives up after a while, moves on to the next way of finding the site, and says so when Google News could not be reached.
+- The catalog search no longer counts feeds that share only part of a word or topic as matches. They are listed below as similar feeds.
+
 ## 0.27.1 — 2026-12-16
 
 - The **Translate into** list in Japanese is now in あいうえお order throughout: names written in kanji, such as 韓国語 and 中国語, are placed by their reading instead of all coming last. The lists of countries and regions are sorted the same way.

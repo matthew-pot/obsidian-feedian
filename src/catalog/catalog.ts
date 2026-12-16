@@ -300,6 +300,8 @@ export interface SearchHit {
   score: number;
   /** 合った話題（話題で見つかったとき） */
   concept: string;
+  /** 名前は合わず、話題も語の一部が合うだけ（「study of war」の war など）。探しているものとは違うことが多い */
+  loose?: boolean;
 }
 
 export interface SearchOptions {
@@ -339,6 +341,11 @@ export function searchCatalog(catalog: Catalog, query: string, opts: SearchOptio
   // 名前がそのまま合う話題があれば、一部だけ合う話題（machine learning の learning など）は外す
   const best = Math.max(0, ...conceptScore.values());
   for (const [id, s] of conceptScore) if (s < best * 0.75) conceptScore.delete(id);
+  const looseTopic = best < 0.8;
+  // ラテン文字の語は、語の頭から合うときだけ「名前が合う」とみなす（ISW が「this week」や「Kiswahili」に合うのは偶然）
+  const raw = query.normalize("NFKC").toLowerCase().trim();
+  const latin = /^[\p{Script=Latin}\p{N}\p{P}\p{Zs}]+$/u.test(raw);
+  const wordStart = new RegExp(`(^|[^\\p{L}\\p{N}])${raw.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}`, "u");
   const weights = new Map(rankedLanguages(opts.languages, opts.languageLead).map((l) => [l.lang, l.weight]));
   const hits: SearchHit[] = [];
   for (const feed of catalog.feeds) {
@@ -350,6 +357,7 @@ export function searchCatalog(catalog: Catalog, query: string, opts: SearchOptio
     else if (title.startsWith(q)) text = 1;
     else if (title.includes(q)) text = 0.85;
     else if (q.length >= 3 && normalizeTerm(host).includes(q)) text = 0.8;
+    const named = !latin || title.startsWith(q) || normalizeTerm(host).startsWith(q) || wordStart.test(feed.title.normalize("NFKC").toLowerCase());
     // 話題：フィードの話題か、その上位の話題が合えば（上位なら少し下げる）
     let topic = 0;
     let concept = "";
@@ -370,7 +378,7 @@ export function searchCatalog(catalog: Catalog, query: string, opts: SearchOptio
     const regional = feed.tags.some((t) => REGIONAL_FIELDS.has(topField(t)));
     const place = Math.min(1.3, Math.max(0.5, regionFactor(feed.region, opts.regions ?? [], regional)));
     const trial = feed.status === "trial" ? 0.9 : 1;
-    hits.push({ feed, score: match * lang * place * trial, concept: concept || feed.tags[0] || "" });
+    hits.push({ feed, score: match * lang * place * trial, concept: concept || feed.tags[0] || "", loose: looseTopic && !(text && named) });
   }
   return hits.sort((a, b) => b.score - a.score || a.feed.title.localeCompare(b.feed.title)).slice(0, opts.limit ?? 40);
 }

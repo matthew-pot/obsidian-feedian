@@ -14,9 +14,10 @@ import { parseFeed, discoverFeeds, discoverIcons, youtubeFeedUrl, youtubeNoShort
 import { clampLead, leadFromWeights } from "./catalog/priority";
 import { languageOrder, resolveTag, tagQuotas, searchCatalog, suggestFeeds, type Catalog, type CatalogFeed, type SearchHit, type Suggestion } from "./catalog/catalog";
 import { topField, normalizeTerm } from "./catalog/vocab";
-import { claudeFindSources, codexFindSources, gatewayFindSources, aiAvailable, findClaude, findCodex, gatewayReady, LOCAL_MIN_CHARS_PER_SEC, markLocalSlow, onLocalSlow } from "./ai";
+import { type WebSource, claudeFindSources, codexFindSources, gatewayFindSources, aiAvailable, findClaude, findCodex, gatewayReady, LOCAL_MIN_CHARS_PER_SEC, markLocalSlow, onLocalSlow } from "./ai";
 import { resolveSource, type FoundFeed } from "./feeds/discover";
 import { newsFeedUrl, newsLanguage, newsMarket } from "./feeds/news";
+import { googleNewsSearchUrl, newsSources, siteNamedBy, type NewsSource } from "./feeds/find-site";
 import {
   articleLikeUrl,
   articleLinks,
@@ -54,6 +55,53 @@ import { LANG_NAMES, normalizeLang, pickLang, sameLanguage, sameTarget, spanishF
 const SETTINGS_VERSION = 4;
 const CATALOG_URL = "https://raw.githubusercontent.com/matthew-pot/obsidian-feedian/main/catalog/feeds.json";
 const FIRST_FETCH_LIMIT = 20;
+/** quiet：うまくいかなくても知らせない（次の候補を試すとき）。onAdded：購読した（または購読済みの）フィード */
+interface AddOptions {
+  quiet?: boolean;
+  onAdded?: (sub: Subscription) => void;
+}
+
+/** 検索語だけで購読するときの、いまの段階（check の site が空なら、複数の候補を確かめている） */
+export type FindStage = { step: "news" | "ai" } | { step: "check"; site: string };
+
+export interface FindResult {
+  sub: Subscription | null;
+  /** 購読に使ったアドレス */
+  site: string;
+  /** 合うサイトが無く、検索語のニュースを購読した */
+  news: boolean;
+  /** 前から購読していた */
+  existing: boolean;
+  /** Google ニュースにつながらなかった */
+  unreachable: boolean;
+  /** ほかに見つかったフィード */
+  others: FoundFeed[];
+  error: string;
+}
+
+/**
+ * 応答を待つ時間の上限。requestUrl には時間制限が無いので、つながらない相手
+ * （中国本土からの Google や YouTube など）を待ち続けて止まらないようにする
+ */
+const FETCH_TIMEOUT = 30_000;
+/** 検索の途中で確かめる相手には、短くする（ほかの手がかりに早く移る） */
+const LOOKUP_TIMEOUT = 8_000;
+
+function withTimeout<T>(work: Promise<T>, ms: number): Promise<T> {
+  return new Promise((resolve, reject) => {
+    const timer = window.setTimeout(() => reject(new Error("Timeout")), ms);
+    work.then(resolve, reject).finally(() => window.clearTimeout(timer));
+  });
+}
+
+function hostLabel(url: string): string {
+  try {
+    return new URL(url).hostname.replace(/^www\./, "");
+  } catch {
+    return url;
+  }
+}
+
 /** サイトが自動の読み込みを断ったことを示す応答（回避はしない） */
 const BLOCKED_STATUS = new Set([401, 403, 406, 429, 451, 503]);
 const SEEN_LIMIT = 30000;
@@ -622,19 +670,27 @@ export default class FeedianPlugin extends Plugin {
    * Feedian が実際に取得して、フィードがあり、更新が続き、件数が多すぎないものだけを返す
    */
   async searchWeb(query: string): Promise<FoundFeed[]> {
+    return this.checkSources(await this.askSources(query));
+  }
+
+  /** AI にウェブで情報源を探させる（フィードはまだ確かめていない） */
+  private async askSources(query: string): Promise<WebSource[]> {
     const s = this.settings;
     const tr = s.translation;
     const langs = s.languages;
     const engine = this.searchEngine();
     if (!engine) throw new Error("no AI");
-    const sources =
-      engine === "claude"
-        ? await claudeFindSources(query, langs, s.regions, { path: tr.claudePath, model: tr.claudeModel })
-        : engine === "codex"
-          ? await codexFindSources(query, langs, s.regions, { path: tr.codexPath, model: tr.codexModel })
-          : await gatewayFindSources(query, langs, s.regions, { url: tr.gatewayUrl, key: tr.gatewayKey, model: tr.gatewayModel, webSearch: tr.gatewayWebSearch });
+    return engine === "claude"
+      ? claudeFindSources(query, langs, s.regions, { path: tr.claudePath, model: tr.claudeModel })
+      : engine === "codex"
+        ? codexFindSources(query, langs, s.regions, { path: tr.codexPath, model: tr.codexModel })
+        : gatewayFindSources(query, langs, s.regions, { url: tr.gatewayUrl, key: tr.gatewayKey, model: tr.gatewayModel, webSearch: tr.gatewayWebSearch });
+  }
+
+  /** 情報源を実際に取得して、使えるフィードがあるものだけを、挙げられた順に返す */
+  private async checkSources(sources: WebSource[]): Promise<FoundFeed[]> {
     const get = async (url: string) => {
-      const r = await requestUrl({ url, throw: false });
+      const r = await withTimeout(requestUrl({ url, throw: false }), LOOKUP_TIMEOUT * 2);
       return { status: r.status, text: r.status === 200 ? responseText(r) : "" };
     };
     // 4つずつ並べて確かめる
@@ -646,10 +702,96 @@ export default class FeedianPlugin extends Plugin {
     return out.filter((f): f is FoundFeed => !!f && !seen.has(f.url) && !!seen.add(f.url));
   }
 
+  /** 検索語がサイトの名前なら、そのサイト（Google ニュースの配信元から）。found は、ニュースの記事が一つでもあったか。reached は、Google につながったか */
+  private async siteByName(query: string): Promise<{ site: NewsSource | null; found: boolean; reached: boolean }> {
+    const langs = [this.newsTarget(query).lang, ...this.settings.languages].slice(0, 4);
+    const urls = [...new Set(langs.map((l) => googleNewsSearchUrl(query, newsMarket(l, this.settings.regions))))].slice(0, 3);
+    let found = false;
+    for (const url of urls) {
+      const res = await this.fetchText(url, undefined, LOOKUP_TIMEOUT).catch(() => null);
+      // つながらなければ、ほかの市場も同じ。すぐに次の手段に移る
+      if (!res) return { site: null, found, reached: false };
+      const sources = res.status === 200 ? newsSources(res.text) : [];
+      if (sources.length) found = true;
+      const site = siteNamedBy(query, sources);
+      if (site) return { site, found, reached: true };
+    }
+    return { site: null, found, reached: true };
+  }
+
+  /**
+   * 検索語だけで、合うサイトを選んで購読する（カタログに無いとき）。順に：
+   * 1. 検索語がサイトの名前なら、そのサイト（Google ニュースの配信元で分かる）
+   * 2. AI のウェブ検索：名指しされたサイト、なければフィードを確かめられた最初のもの、それも無ければ更新を追えるサイト
+   * 3. 検索語のニュース
+   * Google と Bing のウェブ検索は、自動の読み込みを断っているので使わない。
+   * サイトにフィードが無ければ、addFeed がサイトマップ・ページ・ニュースの検索で更新を追う
+   */
+  async findAndSubscribe(query: string, stage: (s: FindStage) => void): Promise<FindResult> {
+    const result: FindResult = { sub: null, site: "", news: false, existing: false, unreachable: false, others: [], error: "" };
+    const before = new Set(this.settings.subscriptions.map((s) => s.id));
+    const added = (sub: Subscription) => {
+      result.sub = sub;
+      result.existing = before.has(sub.id);
+    };
+    const add = async (site: string, group: string): Promise<boolean> => {
+      stage({ step: "check", site: hostLabel(site) });
+      const ok = await this.addFeed(site, group, undefined, { quiet: true, onAdded: added });
+      if (ok) result.site = site;
+      return ok;
+    };
+    stage({ step: "news" });
+    const { site, found, reached } = await this.siteByName(query);
+    result.unreachable = !reached;
+    if (site && (await add(site.url, ""))) return result;
+    if (this.canSearchWeb()) {
+      stage({ step: "ai" });
+      try {
+        const sources = await this.askSources(query);
+        const address = (s: WebSource) => (s.youtube ? (s.youtube.startsWith("@") ? `https://www.youtube.com/${s.youtube}` : s.youtube) : s.site || s.feed);
+        const named = sources.find((s) => s.named);
+        if (named && (await add(address(named), ""))) return result;
+        stage({ step: "check", site: "" });
+        result.others = await this.checkSources(sources.filter((s) => s !== named));
+        // 名指しされたサイトを購読できなかったときは、代わりに別のサイトを購読しない（候補として出すだけ）
+        if (!named) {
+          const group = this.groupForQuery(query);
+          for (const f of [...result.others]) {
+            // 話題で探したときは、もう購読しているものを飛ばして、新しいものを足す
+            if (this.isSubscribed(f.url) || !(await add(f.url, group))) continue;
+            result.others = result.others.filter((o) => o !== f);
+            return result;
+          }
+          for (const s of sources.slice(0, 3)) if (await add(address(s), group)) return result;
+        }
+      } catch (e) {
+        result.error = e instanceof Error ? e.message : String(e);
+      }
+    }
+    // Google につながらないときは、Bing ニュースに記事があるかを直接確かめる
+    if (found || (!reached && (await this.hasNews(query)))) result.news = await this.subscribeNews(query, undefined, { quiet: true, onAdded: added });
+    return result;
+  }
+
+  /** 検索語のニュースが Bing ニュースにあるか（つながらない・結果が無いときは false） */
+  private async hasNews(query: string): Promise<boolean> {
+    const url = newsFeedUrl(query, this.newsTarget(query).market);
+    try {
+      return parseFeed((await this.fetchText(url, undefined, LOOKUP_TIMEOUT)).text, url).items.length > 0;
+    } catch {
+      return false;
+    }
+  }
+
+  /** 検索語で見つけたものを入れる列：語彙にあればその分野、なければ検索語 */
+  private groupForQuery(query: string): string {
+    const concept = resolveTag(query);
+    return concept ? topField(concept) : query.trim().slice(0, 40);
+  }
+
   /** ウェブで見つけたフィードを購読する。列は問い合わせの話題（語彙にあればその分野、なければ問い合わせの言葉） */
   async subscribeFound(feed: FoundFeed, query: string): Promise<boolean> {
-    const concept = resolveTag(query);
-    const group = concept ? topField(concept) : query.trim().slice(0, 40);
+    const group = this.groupForQuery(query);
     this.settings.dismissedFeeds = this.settings.dismissedFeeds.filter((u) => u !== feed.url);
     return this.addFeed(feed.url, group);
   }
@@ -904,11 +1046,11 @@ export default class FeedianPlugin extends Plugin {
 
   // ---- 購読 ----
 
-  private async fetchText(url: string, sub?: Subscription): Promise<{ status: number; text: string; etag?: string; lastModified?: string }> {
+  private async fetchText(url: string, sub?: Subscription, timeout = FETCH_TIMEOUT): Promise<{ status: number; text: string; etag?: string; lastModified?: string }> {
     const headers: Record<string, string> = {};
     if (sub?.etag) headers["If-None-Match"] = sub.etag;
     if (sub?.lastModified) headers["If-Modified-Since"] = sub.lastModified;
-    const res = await requestUrl({ url, headers, throw: false });
+    const res = await withTimeout(requestUrl({ url, headers, throw: false }), timeout);
     const h = Object.fromEntries(Object.entries(res.headers).map(([k, v]) => [k.toLowerCase(), v]));
     return { status: res.status, text: res.status === 200 ? responseText(res) : "", etag: h["etag"], lastModified: h["last-modified"] };
   }
@@ -923,17 +1065,19 @@ export default class FeedianPlugin extends Plugin {
    * キーワードのニュースを購読する（Bing ニュースの検索結果の RSS）。
    * 列は group（なければ、検索語が語彙にあればその分野、なければ検索語）
    */
-  async subscribeNews(query: string, group?: string): Promise<boolean> {
+  async subscribeNews(query: string, group?: string, opts: AddOptions = {}): Promise<boolean> {
     const q = query.trim();
     if (!q) return false;
     const { market } = this.newsTarget(q);
-    const concept = resolveTag(q);
-    const g = group ?? (concept ? topField(concept) : q.slice(0, 40));
-    return this.addFeed(newsFeedUrl(q, market), g, this.i18n.t("news.feedTitle", { query: q }));
+    return this.addFeed(newsFeedUrl(q, market), group ?? this.groupForQuery(q), this.i18n.t("news.feedTitle", { query: q }), opts);
   }
 
-  async addFeed(input: string, group: string, title?: string): Promise<boolean> {
+  async addFeed(input: string, group: string, title?: string, opts: AddOptions = {}): Promise<boolean> {
     const { t } = this.i18n;
+    const fail = (text: string) => {
+      if (!opts.quiet) new Notice(text);
+      return false;
+    };
     const xs = parseXSource(input);
     if (xs) return this.addX(xs, group);
     let url = youtubeFeedUrl(input) ?? input;
@@ -946,7 +1090,7 @@ export default class FeedianPlugin extends Plugin {
         res = await this.fetchText(url);
       }
       // サイトが自動の読み込みを断ったとき：ニュースの検索で、そのサイトの新しい記事を購読する
-      if (res.status >= 400 && url === input && BLOCKED_STATUS.has(res.status)) return this.addSite(url, group, true);
+      if (res.status >= 400 && url === input && BLOCKED_STATUS.has(res.status)) return this.addSite(url, group, true, opts);
       if (res.status >= 400) throw new Error(`HTTP ${res.status}`);
       let parsed: ParsedFeed | null = null;
       try {
@@ -956,7 +1100,7 @@ export default class FeedianPlugin extends Plugin {
         const found = discoverFeeds(res.text, url);
         if (!found.length) found.push(...(await this.guessFeeds(url)));
         // フィードの無いサイト：サイトマップ・ページのリンク・ニュースの検索で、更新を記事として購読する
-        if (!found.length) return this.addSite(url, group, false);
+        if (!found.length) return this.addSite(url, group, false, opts);
         url = found[0] ?? url;
         res = await this.fetchText(url);
         parsed = parseFeed(res.text, url);
@@ -975,6 +1119,7 @@ export default class FeedianPlugin extends Plugin {
         }
       }
       if (this.subscribedUrls().has(url)) {
+        this.reportExisting(url, opts);
         new Notice(t("notice.alreadySubscribed", { title: parsed.title || new URL(url).hostname }));
         return true;
       }
@@ -996,10 +1141,10 @@ export default class FeedianPlugin extends Plugin {
       await this.ingest(sub, parsed);
       await this.saveAll();
       this.rerender();
+      opts.onAdded?.(sub);
       return true;
     } catch (e) {
-      new Notice(t("notice.feedFailed", { error: e instanceof Error ? e.message : String(e) }));
-      return false;
+      return fail(t("notice.feedFailed", { error: e instanceof Error ? e.message : String(e) }));
     }
   }
 
@@ -1007,8 +1152,12 @@ export default class FeedianPlugin extends Plugin {
    * フィードの無いサイトの更新を購読する。順に：サイトマップ → ページの記事のリンク → ニュースの検索（Google と Bing の site: 検索）。
    * blocked：サイトが自動の読み込みを断った（ニュースの検索だけを試す。断られたページを読みに行かない）
    */
-  private async addSite(pageUrl: string, group: string, blocked: boolean): Promise<boolean> {
+  private async addSite(pageUrl: string, group: string, blocked: boolean, opts: AddOptions = {}): Promise<boolean> {
     const { t } = this.i18n;
+    const fail = (text: string) => {
+      if (!opts.quiet) new Notice(text);
+      return false;
+    };
     let origin = "";
     let host = "";
     // 別の名前のドメインから転送されるサイトは、本来のドメインで探す（ニュースの検索は本来のドメインでしか見つからない）
@@ -1018,8 +1167,7 @@ export default class FeedianPlugin extends Plugin {
       origin = u.origin;
       host = u.hostname.replace(/^www\./, "");
     } catch {
-      new Notice(t("notice.noFeedFound"));
-      return false;
+      return fail(t("notice.noFeedFound"));
     }
     let found: { url: string; watch: WatchMode; title: string } | null = null;
     if (!blocked) {
@@ -1049,8 +1197,9 @@ export default class FeedianPlugin extends Plugin {
       for (const lang of [...new Set([...this.settings.languages, "en"])].slice(0, 4)) {
         const url = googleNewsSiteUrl(host, newsMarket(lang, this.settings.regions));
         if (url === best.url) continue;
-        const res = await this.fetchText(url).catch(() => null);
-        if (!res || res.status !== 200) continue;
+        const res = await this.fetchText(url, undefined, LOOKUP_TIMEOUT * 2).catch(() => null);
+        if (!res) break; // Google につながらない
+        if (res.status !== 200) continue;
         try {
           const n = parseFeed(res.text, url).items.length;
           if (n > best.n) best = { url, n, source: googleSourceName(res.text) };
@@ -1062,10 +1211,10 @@ export default class FeedianPlugin extends Plugin {
       if (best.n) found = { url: best.url, watch: "news", title: best.source };
     }
     if (!found) {
-      new Notice(t("notice.noFeedFound"));
-      return false;
+      return fail(t("notice.noFeedFound"));
     }
     if (this.subscribedUrls().has(found.url)) {
+      this.reportExisting(found.url, opts);
       new Notice(t("notice.alreadySubscribed", { title: found.title || host }));
       return true;
     }
@@ -1084,8 +1233,7 @@ export default class FeedianPlugin extends Plugin {
     try {
       parsed = await this.fetchWatched(sub);
     } catch (e) {
-      new Notice(t("notice.feedFailed", { error: e instanceof Error ? e.message : String(e) }));
-      return false;
+      return fail(t("notice.feedFailed", { error: e instanceof Error ? e.message : String(e) }));
     }
     this.settings.subscriptions.push(sub);
     this.settings.dismissedFeeds = this.settings.dismissedFeeds.filter((u) => u !== sub.url);
@@ -1095,7 +1243,13 @@ export default class FeedianPlugin extends Plugin {
     await this.ingest(sub, parsed);
     await this.saveAll();
     this.rerender();
+    opts.onAdded?.(sub);
     return true;
+  }
+
+  private reportExisting(url: string, opts: AddOptions): void {
+    const sub = this.settings.subscriptions.find((s) => s.url === url);
+    if (sub) opts.onAdded?.(sub);
   }
 
   /** サイトマップを探す：日付の付いた記事のページが3件以上あり、いちばん新しいものが90日以内のもの。無ければ "" */
