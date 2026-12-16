@@ -49,6 +49,7 @@ import { pageImageCandidates, siteLogos } from "./thumbnail";
 import { feedGuesses, pastedFeedAddress } from "./feeds/paste";
 import { autoTranslationReady, serviceName, translateMarkdown, translateTexts, translationReady } from "./translate";
 import { detectLanguage } from "./langdetect";
+import { folderFilter, syncIgnore } from "./ignore";
 import { LANG_NAMES, normalizeLang, pickLang, sameLanguage, sameTarget, spanishFor, supportsTarget, targetForUi } from "./languages";
 
 /** 設定の移行の番号（loadAll を参照） */
@@ -303,6 +304,8 @@ export default class FeedianPlugin extends Plugin {
     );
 
     this.app.workspace.onLayoutReady(() => {
+      // 設定だけが別の端末から同期されてきたときにも、除外をそろえる
+      if (this.settings.hideFromSearch) this.syncIgnore(true);
       this.store.rebuild();
       this.scheduleRank();
       window.setTimeout(() => void this.startup(), 3000);
@@ -559,6 +562,20 @@ export default class FeedianPlugin extends Plugin {
     this.rerender();
     if (order === "personal") void this.rank.recompute();
   }
+
+  /** 記事のフォルダを、Obsidian の「除外するファイル」に入れる・外す（設定に合わせる） */
+  syncIgnore(quiet = false): void {
+    const s = this.settings;
+    const before = s.ignoreAdded;
+    const res = syncIgnore(this.app, s.ignoreAdded, s.hideFromSearch ? folderFilter(s.folder) : null);
+    if (quiet && res.added === before) return;
+    if (!res.ok && !quiet) new Notice(this.i18n.t("notice.hideSearchFailed"), 6000);
+    s.ignoreAdded = res.added;
+    void this.saveAll();
+  }
+
+  /** 記事のフォルダの名前を入力しているあいだは待ち、打ち終えてから付け替える */
+  syncIgnoreLater = debounce(() => this.syncIgnore(), 1000, true);
 
   /** 見せる記事の種類（区別しない・テキスト・動画）を変える */
   async setMediaFilter(filter: FeedianSettings["mediaFilter"]): Promise<void> {

@@ -15,6 +15,8 @@ import { LANGUAGE_LEAD } from "./catalog/priority";
 export function defaultSettings(contentLang: string): FeedianSettings {
   return {
     folder: "Feedian",
+    hideFromSearch: false,
+    ignoreAdded: null,
     maxArticles: 2000,
     refreshMinutes: 60,
     minColumns: 0,
@@ -285,7 +287,26 @@ export class FeedianSettingTab extends PluginSettingTab {
         {
           name: t("settings.folder"),
           desc: t("settings.folderDesc"),
-          build: (st) => st.addText((tx) => tx.setValue(s.folder).onChange((v) => ((s.folder = v.trim() || "Feedian"), save()))),
+          build: (st) =>
+            st.addText((tx) =>
+              tx.setValue(s.folder).onChange((v) => {
+                s.folder = v.trim() || "Feedian";
+                save();
+                // 除外しているなら、除外するフォルダも付け替える（入力し終えてから）
+                if (s.hideFromSearch) this.plugin.syncIgnoreLater();
+              }),
+            ),
+        },
+        {
+          name: t("settings.hideSearch"),
+          desc: t("settings.hideSearchDesc"),
+          build: (st) =>
+            st.addToggle((tg) =>
+              tg.setValue(s.hideFromSearch).onChange((v) => {
+                s.hideFromSearch = v;
+                this.plugin.syncIgnore();
+              }),
+            ),
         },
         { name: t("settings.max"), desc: t("settings.maxDesc"), cls: EMPHASIS.text, build: num(() => s.maxArticles, (n) => (s.maxArticles = n), 50) },
         { name: t("settings.refresh"), build: num(() => s.refreshMinutes, (n) => (s.refreshMinutes = n), 5) },

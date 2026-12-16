@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.30.0 — 2026-12-16
+
+- **Keep articles out of search.** A new setting, **Hide articles from search**, adds the article folder to Obsidian's Excluded files, so the many article notes stay out of search, the quick switcher, the graph and link suggestions. Saved articles are hidden too; the file explorer still lists them, and Feedian works as before. Turning it off removes only what Feedian added.
+
 ## 0.29.1 — 2026-12-16
 
 - The first choice of the text/video switch is now called **All** instead of Normal, in every language.

@@ -46,6 +46,10 @@ export type SearchEngine = "auto" | "claude" | "codex" | "gateway";
 
 export interface FeedianSettings {
   folder: string;
+  /** 記事のフォルダを Obsidian の「除外するファイル」に入れて、検索などに出さない（src/ignore.ts） */
+  hideFromSearch: boolean;
+  /** Feedian が「除外するファイル」に足したもの（外すときに、利用者が入れたものを消さないため） */
+  ignoreAdded: string | null;
   /** 記事のノートの上限。超えると古いものから削除（保存したものと、他のノートからリンクされたものは残す） */
   maxArticles: number;
   refreshMinutes: number;
