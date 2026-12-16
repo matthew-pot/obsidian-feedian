@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.29.1 — 2026-12-16
+
+- The first choice of the text/video switch is now called **All** instead of Normal, in every language.
+- In **Notes in your vault**, the titles of related notes now take up to two lines instead of being cut off after one. Point at a title to see all of it.
+
 ## 0.29.0 — 2026-12-16
 
 - **Show text or videos on their own.** A new switch at the right end of the feed bar shows **Normal** (everything, as before), **Text** (no video feeds) or **Videos** (only YouTube and other video feeds). Columns with nothing to show are hidden while you look at one kind. The command "Switch what to show: normal, text only, videos only" cycles through the three.

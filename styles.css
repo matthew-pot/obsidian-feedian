@@ -578,15 +578,27 @@
 }
 .feedian-related-title {
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   gap: 6px;
   font-weight: 600;
+  line-height: 1.4;
   overflow: hidden;
 }
+/* アイコンは1行目の高さに揃える */
+.feedian-related-title span:first-child {
+  display: inline-flex;
+  flex-shrink: 0;
+  height: 1.4em;
+  align-items: center;
+}
+/* タイトルは2行まで見せ、それより長ければ2行目の終わりを「…」で切る（何のノートか分かるように） */
 .feedian-related-title span:last-child {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
   overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  overflow-wrap: anywhere;
 }
 .feedian-related-title svg {
   width: 14px;

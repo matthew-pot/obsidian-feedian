@@ -1260,7 +1260,7 @@ export class ReaderView extends ItemView {
     );
   }
 
-  /** 見せる記事の種類の切り替え（通常表示・テキスト・動画）。選んでいるものは、色に加えて背景・枠・太字で示す */
+  /** 見せる記事の種類の切り替え（すべて・テキスト・動画）。選んでいるものは、色に加えて背景・枠・太字で示す */
   private renderMediaSwitch(parent: HTMLElement): HTMLElement {
     const { t } = this.plugin.i18n;
     const now = this.plugin.settings.mediaFilter;

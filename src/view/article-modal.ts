@@ -342,7 +342,9 @@ export class ArticleModal extends Modal {
     const b = parent.createEl("button", { cls: "feedian-related" + (bridge ? " is-bridge" : "") });
     const row = b.createDiv("feedian-related-title");
     setIcon(row.createSpan(), hit.kind === "article" ? "newspaper" : "file-text");
-    row.createSpan({ text: meta ? this.plugin.displayTitle(meta) : file.basename });
+    const title = meta ? this.plugin.displayTitle(meta) : file.basename;
+    // 2行に収まらないときのために、全文は指したときに出す
+    row.createSpan({ text: title, attr: { title } });
     b.createDiv({ cls: "feedian-related-path", text: meta ? this.plugin.feedNameOf(meta) : (file.parent?.path ?? "") });
     b.createDiv({ cls: "feedian-related-why", text: formatWhy(hit.why, this.app, this.plugin.i18n, this.plugin.uiContentLang) });
     b.onclick = () => {
