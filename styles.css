@@ -94,6 +94,40 @@
   color: var(--text-normal);
   background: var(--background-modifier-hover);
 }
+/* スライダーで列を並べ替えているとき：持ち上げた列は薄く、離す先は太い線で示す */
+.feedian-slider.is-reordering {
+  cursor: grabbing;
+}
+.feedian-slider-seg.is-lifted {
+  opacity: 0.35;
+}
+.feedian-slider-seg.is-drop-before {
+  box-shadow: inset 3px 0 0 var(--interactive-accent);
+}
+.feedian-slider-seg.is-drop-after {
+  box-shadow: inset -3px 0 0 var(--interactive-accent);
+}
+/* ポインタについて動く、持ち上げた列の名前 */
+.feedian-slider-ghost {
+  position: fixed;
+  left: var(--feedian-ghost-x);
+  top: var(--feedian-ghost-y);
+  transform: translate(-50%, -50%);
+  z-index: var(--layer-dragged-item);
+  max-width: 14em;
+  padding: 4px 10px;
+  font-size: var(--font-ui-smaller);
+  font-weight: var(--font-semibold);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: var(--text-normal);
+  background: var(--background-primary);
+  border: 2px solid var(--interactive-accent);
+  border-radius: var(--radius-s);
+  box-shadow: var(--shadow-s);
+  pointer-events: none;
+}
 .feedian-slider.is-window:focus {
   outline: none;
 }

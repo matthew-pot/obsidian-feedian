@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.31.0 — 2026-12-17
+
+- **Reorder columns from the column bar.** Pull a column name up or down out of the bar above the columns, move it sideways and let go: the column moves before or after the name you drop it on. Dragging sideways still scrolls the columns, and Esc cancels a move.
+
 ## 0.30.0 — 2026-12-16
 
 - **Keep articles out of search.** A new setting, **Hide articles from search**, adds the article folder to Obsidian's Excluded files, so the many article notes stay out of search, the quick switcher, the graph and link suggestions. Saved articles are hidden too; the file explorer still lists them, and Feedian works as before. Turning it off removes only what Feedian added.

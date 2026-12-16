@@ -450,6 +450,7 @@ export class ReaderView extends ItemView {
           role: "slider",
           tabindex: "0",
           "aria-label": t("view.sliderLabel"),
+          title: t("view.sliderTip"),
           "aria-valuemin": "1",
           "aria-valuemax": String(this.maxOff() + 1),
           "aria-valuenow": String(this.off + 1),
@@ -1569,23 +1570,73 @@ export class ReaderView extends ItemView {
     this.focusSelected();
   }
 
-  /** スライダーを押した：そのまま離せば押した列へ、横に引けば引いた分だけ表示をずらす */
+  /** スライダーを押した：そのまま離せば押した列へ、横に引けば引いた分だけ表示をずらす。
+   *  列の名前を上か下に引き出すと並べ替えになり、横に動かして離したところ（列の名前の前か後ろ）へ移す */
   private onSliderDown(e: PointerEvent, bar: HTMLElement): void {
     if (e.button !== 0) return;
     const target = e.target as HTMLElement | null;
     if (target?.closest(".feedian-slider-arrow")) return;
     const seg = target?.closest<HTMLElement>(".feedian-slider-seg");
     const x = e.clientX;
+    const y = e.clientY;
     const from = this.off;
     const width = bar.clientWidth / this.columns.length;
     let dragged = false;
+    // 並べ替え中：持ち上げた列と、ポインタについて動く名前
+    let lift: { key: string; ghost: HTMLElement; drop: { key: string; after: boolean } | null } | null = null;
     e.preventDefault();
     bar.focus({ preventScroll: true });
     // ずらすたびにスライダーは描き直されるので、続きは文書で受け取る
     const doc = bar.ownerDocument;
+    const segs = () => Array.from(this.sliderEl()?.querySelectorAll<HTMLElement>(".feedian-slider-seg") ?? []);
+    const clearMarks = () => segs().forEach((el) => el.removeClasses(["is-drop-before", "is-drop-after"]));
+    const startLift = (ev: PointerEvent) => {
+      const c = Number(seg?.dataset.col);
+      const col = this.columns[c];
+      if (!seg || !col) return;
+      const ghost = doc.body.createDiv({ cls: "feedian-slider-ghost", text: col.label });
+      lift = { key: col.key, ghost, drop: null };
+      seg.addClass("is-lifted");
+      bar.addClass("is-reordering");
+      moveLift(ev);
+    };
+    const moveLift = (ev: PointerEvent) => {
+      if (!lift) return;
+      lift.ghost.setCssProps({ "--feedian-ghost-x": `${ev.clientX}px`, "--feedian-ghost-y": `${ev.clientY}px` });
+      // 上下の位置は問わず、横の位置で離す先を決める（バーから外れても並べ替えられるように）
+      const over = segs().find((el) => {
+        const r = el.getBoundingClientRect();
+        return ev.clientX >= r.left && ev.clientX < r.right;
+      });
+      clearMarks();
+      const key = over ? this.columns[Number(over.dataset.col)]?.key : undefined;
+      if (!over || key === undefined || key === lift.key) {
+        lift.drop = null;
+        return;
+      }
+      const r = over.getBoundingClientRect();
+      const after = ev.clientX >= r.left + r.width / 2;
+      over.addClass(after ? "is-drop-after" : "is-drop-before");
+      lift.drop = { key, after };
+    };
+    const endLift = (apply: boolean) => {
+      if (!lift) return;
+      const { key, ghost, drop } = lift;
+      lift = null;
+      ghost.remove();
+      clearMarks();
+      segs().forEach((el) => el.removeClass("is-lifted"));
+      this.sliderEl()?.removeClass("is-reordering");
+      if (apply && drop) void this.plugin.setColumnOrder(placeColumn(this.allKeys, key, drop.key, drop.after));
+    };
     const move = (ev: PointerEvent) => {
       if (ev.pointerId !== e.pointerId) return;
-      const d = Math.round((ev.clientX - x) / width);
+      if (lift) return moveLift(ev);
+      const dx = ev.clientX - x;
+      const dy = ev.clientY - y;
+      // 横にずらし始める前に、縦に引いたら並べ替え
+      if (!dragged && seg && Math.abs(dy) >= 8 && Math.abs(dy) > Math.abs(dx)) return startLift(ev);
+      const d = Math.round(dx / width);
       if (d) dragged = true;
       if (dragged) this.slide(from + d - this.off);
     };
@@ -1593,15 +1644,28 @@ export class ReaderView extends ItemView {
       doc.removeEventListener("pointermove", move);
       doc.removeEventListener("pointerup", up);
       doc.removeEventListener("pointercancel", cancel);
+      doc.removeEventListener("keydown", esc, true);
+    };
+    // 並べ替えの途中で Esc を押すと、やめる
+    const esc = (ev: KeyboardEvent) => {
+      if (ev.key !== "Escape" || !lift) return;
+      ev.preventDefault();
+      ev.stopPropagation();
+      stop();
+      endLift(false);
     };
     const up = (ev: PointerEvent) => {
       if (ev.pointerId !== e.pointerId) return;
       stop();
+      if (lift) return endLift(true);
       if (!dragged && seg) this.showColumn(Number(seg.dataset.col));
     };
     const cancel = (ev: PointerEvent) => {
-      if (ev.pointerId === e.pointerId) stop();
+      if (ev.pointerId !== e.pointerId) return;
+      stop();
+      endLift(false);
     };
+    doc.addEventListener("keydown", esc, true);
     doc.addEventListener("pointermove", move);
     doc.addEventListener("pointerup", up);
     doc.addEventListener("pointercancel", cancel);

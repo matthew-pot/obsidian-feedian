@@ -11,6 +11,7 @@ const messages: Partial<Record<MessageKey, string>> = {
   "view.range": "열 {from}–{to} / {total}",
   "view.otherGroup": "기타",
   "view.sliderLabel": "표시할 열",
+  "view.sliderTip": "옆으로 끌면 표시할 열이 바뀝니다. 열 이름을 위나 아래로 끌어내면 그 열을 옮길 수 있습니다.",
   "view.nextColumn": "다음 열로 이동",
   "view.prevColumn": "이전 열로 이동",
   "view.sortPersonal": "추천순",

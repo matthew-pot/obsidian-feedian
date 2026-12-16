@@ -11,6 +11,7 @@ const messages: Partial<Record<MessageKey, string>> = {
   "view.range": "Colunas {from}–{to} de {total}",
   "view.otherGroup": "Outros",
   "view.sliderLabel": "Colunas visíveis",
+  "view.sliderTip": "Arraste para os lados para rolar as colunas. Puxe o nome de uma coluna para cima ou para baixo para movê-la.",
   "view.nextColumn": "Ir para a próxima coluna",
   "view.prevColumn": "Ir para a coluna anterior",
   "view.sortPersonal": "Para você",

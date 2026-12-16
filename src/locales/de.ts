@@ -11,6 +11,7 @@ const messages: Partial<Record<MessageKey, string>> = {
   "view.range": "Spalten {from}–{to} von {total}",
   "view.otherGroup": "Sonstiges",
   "view.sliderLabel": "Sichtbare Spalten",
+  "view.sliderTip": "Seitwärts ziehen, um die Spalten zu verschieben. Einen Spaltennamen nach oben oder unten ziehen, um die Spalte umzusortieren.",
   "view.nextColumn": "Zur nächsten Spalte",
   "view.prevColumn": "Zur vorherigen Spalte",
   "view.sortPersonal": "Für dich",
