@@ -39,6 +39,8 @@ export const COMMAND_ORDER = [
   "toggle-sort-order",
   "toggle-card-style",
   "cycle-media-filter",
+  "toggle-stream",
+  "toggle-stream-scope",
   // 列の構成
   "add-column",
   "add-note-column",

@@ -1887,3 +1887,152 @@ button.feedian-side-arrow.is-next {
 .feedian-media.is-after-more {
   margin-inline-start: 4px;
 }
+
+/* 1列モード：記事を1列に並べて全文で読む。描き直しても残す部分なので、順番（order）で下に置く */
+.feedian-stream {
+  /* 記事の位置（offsetTop）を、この中のスクロールの位置で測れるように */
+  position: relative;
+  order: 10;
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  outline: none;
+}
+.feedian-hints.is-stream {
+  order: 11;
+}
+.feedian-stream-inner {
+  max-width: 46rem;
+  margin: 0 auto;
+  padding: 0 12px;
+}
+.feedian-stream-item {
+  padding: 4px 0 8px 14px;
+  border-inline-start: 3px solid transparent;
+}
+/* 読んでいる記事：左の線で示す */
+.feedian-stream-item.is-current {
+  border-inline-start-color: var(--background-modifier-border-focus);
+}
+.feedian-stream-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 4px 8px;
+  margin-bottom: 6px;
+}
+.feedian-stream-actions {
+  display: flex;
+  gap: 2px;
+}
+/* 押してあるボタン：色に加えて枠でも示す */
+.feedian-stream-actions .feedian-stream-action.is-active {
+  color: var(--interactive-accent);
+  background: var(--background-modifier-hover);
+  box-shadow: inset 0 0 0 1px var(--interactive-accent);
+}
+.feedian-stream-title {
+  margin: 8px 0 10px;
+}
+/* 記事の切れ目（AutoPagerize のページの区切りのように） */
+.feedian-stream-sep {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 28px 0 14px;
+  color: var(--text-faint);
+  font-size: var(--font-ui-smaller);
+}
+.feedian-stream-sep::before,
+.feedian-stream-sep::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--background-modifier-border);
+}
+.feedian-stream-end {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding: 32px 0 56px;
+  color: var(--text-muted);
+}
+.feedian-stream-more {
+  height: 1px;
+}
+/* 1列モードの上の段：「全フィード」「列ごと」と、列のタブ */
+.feedian-stream-bar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  flex-shrink: 0;
+}
+.feedian-media.feedian-stream-scope {
+  margin-inline-start: 0;
+}
+.feedian-stream-tabs {
+  display: flex;
+  gap: 4px;
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.feedian-stream-tabs button.feedian-stream-tab {
+  flex-shrink: 0;
+  height: auto;
+  padding: 2px 10px;
+  border-radius: 999px;
+  font-size: var(--font-ui-smaller);
+  color: var(--text-muted);
+  background: var(--background-secondary);
+  box-shadow: none;
+}
+.feedian-stream-tabs button.feedian-stream-tab.is-active {
+  color: var(--text-normal);
+  font-weight: var(--font-semibold);
+  background: var(--background-primary);
+  box-shadow: 0 0 0 1px var(--interactive-accent);
+}
+.feedian-stream-tabs button.feedian-stream-tab.is-feed-drop {
+  outline: 2px dashed var(--interactive-accent);
+}
+/* 見出しの切り替えボタン：1列モードのときは押してある */
+.feedian-head button.feedian-stream-toggle.is-active {
+  color: var(--interactive-accent);
+  box-shadow: inset 0 0 0 1px var(--interactive-accent);
+}
+/* 1列モードの本文は、長い URL も折り返し、表やコードはその中で横に送る（画面ごと横にずれないように） */
+.feedian-stream {
+  overflow-x: hidden;
+}
+.feedian-stream .feedian-article-body {
+  max-width: none;
+  overflow-wrap: anywhere;
+}
+.feedian-stream .feedian-article-body pre,
+.feedian-stream .feedian-article-body table {
+  display: block;
+  max-width: 100%;
+  overflow-x: auto;
+}
+/* 狭いときは、選んでいないほうを文字なしのアイコンだけにする（名前は読み上げで分かる） */
+@container (max-width: 760px) {
+  .feedian-stream-scope .feedian-media-btn:not(.is-active) .feedian-stream-scope-text {
+    display: none;
+  }
+  .feedian-stream-item {
+    padding-inline-start: 10px;
+  }
+  .feedian-stream-inner {
+    padding: 0 4px;
+  }
+}
+/* 上の「狭いとき」の決まりを、1列モードの段と記事の流れの幅で判断する */
+.feedian-stream,
+.feedian-stream-bar {
+  container-type: inline-size;
+}

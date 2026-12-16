@@ -27,6 +27,8 @@ export function defaultSettings(contentLang: string): FeedianSettings {
     showFeedBar: true,
     sortOrder: "personal",
     mediaFilter: "all",
+    readingMode: "columns",
+    streamScope: "all",
     columnOrder: [],
     columnNames: {},
     customColumns: [],

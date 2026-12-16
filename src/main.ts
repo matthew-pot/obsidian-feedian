@@ -231,6 +231,8 @@ export default class FeedianPlugin extends Plugin {
     viewCmd("focus-tags", t("cmd.focusTags"), (v) => v.focusTags());
     viewCmd("open-article", t("cmd.openArticle"), (v) => v.openSelected());
     this.addCommand({ id: "toggle-sort-order", name: t("cmd.toggleSort"), callback: () => void this.setSortOrder(this.settings.sortOrder === "personal" ? "time" : "personal") });
+    this.addCommand({ id: "toggle-stream", name: t("cmd.toggleStream"), callback: () => void this.setReadingMode(this.settings.readingMode === "stream" ? "columns" : "stream") });
+    this.addCommand({ id: "toggle-stream-scope", name: t("cmd.toggleStreamScope"), callback: () => void this.setStreamScope(this.settings.streamScope === "all" ? "column" : "all") });
     this.addCommand({ id: "cycle-media-filter", name: t("cmd.cycleMedia"), callback: () => void this.setMediaFilter(nextMedia(this.settings.mediaFilter)) });
     this.addCommand({ id: "toggle-card-style", name: t("cmd.toggleCardStyle"), callback: () => void this.toggleCardStyle() });
     viewCmd("close-article", t("cmd.closeArticle"), (v) => v.articleModal?.close());
@@ -576,6 +578,20 @@ export default class FeedianPlugin extends Plugin {
 
   /** 記事のフォルダの名前を入力しているあいだは待ち、打ち終えてから付け替える */
   syncIgnoreLater = debounce(() => this.syncIgnore(), 1000, true);
+
+  /** 列に並べるか、1列に全文を並べるか */
+  async setReadingMode(mode: FeedianSettings["readingMode"]): Promise<void> {
+    this.settings.readingMode = mode;
+    await this.saveAll();
+    this.rerender();
+  }
+
+  /** 1列モードで、すべての列を混ぜるか、列ごとに読むか */
+  async setStreamScope(scope: FeedianSettings["streamScope"]): Promise<void> {
+    this.settings.streamScope = scope;
+    await this.saveAll();
+    this.rerender();
+  }
 
   /** 見せる記事の種類（区別しない・テキスト・動画）を変える */
   async setMediaFilter(filter: FeedianSettings["mediaFilter"]): Promise<void> {

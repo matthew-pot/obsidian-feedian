@@ -65,6 +65,10 @@ export interface FeedianSettings {
   externalSites: string[];
   /** タグの欄の下に、購読中のフィードをジャンルのフォルダごとに並べる（ブックマークバーのように） */
   showFeedBar: boolean;
+  /** 読み方。columns：列に並べる、stream：1列に全文を並べて続けて読む（src/view/stream.ts） */
+  readingMode: "columns" | "stream";
+  /** 1列モードで並べる記事。all：すべての列を混ぜる、column：列ごと */
+  streamScope: "all" | "column";
   /** 見せる記事の種類。all：区別しない、text：動画以外、video：動画（YouTube など）だけ */
   mediaFilter: "all" | "text" | "video";
   /** 列の中の並べ方。time：届いた順（新しい順）、personal：関心に合う順 */

@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.32.0 — 2026-12-17
+
+- **Read in one column, without stopping.** A new button at the top (or the command "Switch between columns and one-column reading") shows the full text of the articles in one column, one after another, like Reddit. More articles load as you near the end, so you read on from article to article without a break, like the AutoPagerize extension. ↑/↓ jump to the previous or next article; the article at the top of the view is the one you are reading, so it is marked read and the keys for saving, rating, translating and the original page act on it. Articles in other languages are translated when you reach them. A switch shown only in this mode chooses **All feeds** (all columns mixed, in the order you chose) or **By column**, where tabs and ←/→ change the column.
+- **Left and right in an open article start at the top of the next column.** With an article open, ← and → (and the side arrows) now show the first article of the neighbouring column instead of the one at the same height. Going back to a column you left returns to the article you were reading there, until you close the article.
+
 ## 0.31.0 — 2026-12-17
 
 - **Reorder columns from the column bar.** Pull a column name up or down out of the bar above the columns, move it sideways and let go: the column moves before or after the name you drop it on. Dragging sideways still scrolls the columns, and Esc cancels a move.
