@@ -1321,6 +1321,15 @@
 .feedian-column.is-dragging {
   opacity: 0.5;
 }
+.feedian-feedbar button.feedian-feedbar-folder.is-dragging {
+  opacity: 0.5;
+}
+.feedian-feedbar button.feedian-feedbar-folder.is-drop-before {
+  box-shadow: inset 3px 0 0 var(--interactive-accent);
+}
+.feedian-feedbar button.feedian-feedbar-folder.is-drop-after {
+  box-shadow: inset -3px 0 0 var(--interactive-accent);
+}
 .feedian-column.is-drop-before {
   box-shadow: inset 3px 0 0 var(--interactive-accent);
 }
@@ -1779,4 +1788,56 @@ button.feedian-side-arrow.is-next {
 /* スマートフォンのスクロールバーは掴むものではないので、右も同じだけ張り出す */
 .is-phone button.feedian-side-arrow.is-next {
   --reach: 8px;
+}
+
+/* 見せる記事の種類（通常表示・テキスト・動画）。選んでいるものは背景・枠・太字でも示す（色だけに頼らない） */
+.feedian-media {
+  display: inline-flex;
+  flex-shrink: 0;
+  margin-inline-start: auto;
+  padding: 2px;
+  gap: 2px;
+  border-radius: 999px;
+  background: var(--background-secondary);
+}
+.feedian-media button.feedian-media-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  height: auto;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: var(--font-ui-smaller);
+  color: var(--text-muted);
+  background: transparent;
+  box-shadow: none;
+}
+.feedian-media button.feedian-media-btn:hover {
+  color: var(--text-normal);
+}
+.feedian-media button.feedian-media-btn.is-active {
+  color: var(--text-normal);
+  font-weight: var(--font-semibold);
+  background: var(--background-primary);
+  box-shadow: 0 0 0 1px var(--interactive-accent);
+}
+.feedian-media-icon {
+  display: inline-flex;
+}
+/* 選んでいないものはアイコンだけ（ヘッダーを1段に収める。名前は指したときの説明と読み上げで分かる） */
+.feedian-media-btn:not(.is-active) .feedian-media-text {
+  display: none;
+}
+.feedian-media-icon svg {
+  width: 13px;
+  height: 13px;
+}
+/* 狭いときは文字を隠してアイコンだけにする（名前は読み上げと、指したときの説明で分かる） */
+@container (max-width: 760px) {
+  .feedian-media-text {
+    display: none;
+  }
+}
+.feedian-media.is-after-more {
+  margin-inline-start: 4px;
 }

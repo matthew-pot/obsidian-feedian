@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { clampOffset, columnsFor, offsetToShow } from "../src/view/window";
+import { clampOffset, columnsFor, offsetToShow, placeColumn } from "../src/view/window";
 
 describe("the range of visible columns", () => {
   it("shifts right just enough to show a hidden column", () => {
@@ -31,5 +31,15 @@ describe("the number of columns", () => {
   it("shows at least the number the user set, however narrow", () => {
     expect([100, 744, 1248].map((w) => columnsFor(w, 6))).toEqual([6, 6, 6]);
     expect(columnsFor(2004, 6)).toBe(8);
+  });
+});
+
+describe("placeColumn", () => {
+  it("moves a column before or after another, keeping hidden ones in place", () => {
+    const order = ["a", "b", "c", "d"];
+    expect(placeColumn(order, "d", "b", false)).toEqual(["a", "d", "b", "c"]);
+    expect(placeColumn(order, "a", "c", true)).toEqual(["b", "c", "a", "d"]);
+    expect(placeColumn(order, "x", "a", false)).toEqual(["x", "a", "b", "c", "d"]);
+    expect(order).toEqual(["a", "b", "c", "d"]);
   });
 });

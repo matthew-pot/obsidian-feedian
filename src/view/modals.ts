@@ -318,7 +318,7 @@ export class AddFeedModal extends Modal {
     const { t } = this.plugin.i18n;
     const row = this.listEl.createDiv({ cls: "feedian-search-row is-sub", attr: { role: "option" } });
     const info = row.createDiv("feedian-search-info");
-    info.createDiv({ cls: "feedian-search-title", text: feed.title });
+    info.createDiv({ cls: "feedian-search-title", text: (feed.kind === "video" ? "▶️ " : "") + feed.title });
     let host = "";
     try {
       host = new URL(feed.siteUrl || feed.url).hostname.replace(/^www\./, "");
@@ -351,7 +351,7 @@ export class AddFeedModal extends Modal {
     const ui = this.plugin.uiContentLang;
     const row = this.listEl.createDiv({ cls: "feedian-search-row", attr: { role: "option" } });
     const info = row.createDiv("feedian-search-info");
-    info.createDiv({ cls: "feedian-search-title", text: feed.title });
+    info.createDiv({ cls: "feedian-search-title", text: (feed.kind === "video" ? "▶️ " : "") + feed.title });
     const meta = info.createDiv("feedian-search-meta");
     const host = (() => {
       try {

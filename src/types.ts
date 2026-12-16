@@ -61,6 +61,8 @@ export interface FeedianSettings {
   externalSites: string[];
   /** タグの欄の下に、購読中のフィードをジャンルのフォルダごとに並べる（ブックマークバーのように） */
   showFeedBar: boolean;
+  /** 見せる記事の種類。all：区別しない、text：動画以外、video：動画（YouTube など）だけ */
+  mediaFilter: "all" | "text" | "video";
   /** 列の中の並べ方。time：届いた順（新しい順）、personal：関心に合う順 */
   sortOrder: "time" | "personal";
   /** 列の並び順（group の配列） */

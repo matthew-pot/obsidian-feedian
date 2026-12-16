@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.29.0 — 2026-12-16
+
+- **Show text or videos on their own.** A new switch at the right end of the feed bar shows **Normal** (everything, as before), **Text** (no video feeds) or **Videos** (only YouTube and other video feeds). Columns with nothing to show are hidden while you look at one kind. The command "Switch what to show: normal, text only, videos only" cycles through the three.
+- **Video feeds are marked ▶️ in Add a feed**, in the catalog results and among the sites found.
+- **Drag folders in the feed bar to move columns.** Drop a folder before or after another folder, or onto a column; you can also drop a column heading on a folder.
+
 ## 0.28.1 — 2026-12-16
 
 - **A topic now brings several sites.** When you type a topic that is not in the catalog (psychology, security, robotics) and press Enter, Feedian subscribes to up to three sites the AI found, in one column, instead of one. Sites in the language you typed come first, then other languages, then videos. If fewer than three have a feed, it adds the updates of sites without one. Without an AI, it subscribes to Bing News results, as before.

@@ -15,7 +15,7 @@ import { canHoldFeeds, columnLabel, columnsOf, groupLabel, makeColumnMatcher, ma
 import type { NoteSpec } from "../related/service";
 import { moveItem } from "./ranked-list";
 import { runBusy } from "./busy";
-import { clampOffset, columnsFor, offsetToShow } from "./window";
+import { clampOffset, columnsFor, offsetToShow, placeColumn } from "./window";
 
 export const VIEW_TYPE = "feedian-reader";
 const PER_COLUMN = 80;
@@ -63,6 +63,8 @@ export class ReaderView extends ItemView {
   private feedOnly: string | null = null;
   /** ふだんの列の順（フィードのバーのフォルダを同じ順に並べる） */
   private normalOrder: string[] = [];
+  /** 種類で隠した列も含めた、ふだんの列の順（並べ替えで隠れた列の位置を崩さないため） */
+  private allKeys: string[] = [];
   /** 開いているフィードのバーのドロップダウン */
   private pop: { key: string; el: HTMLElement; anchor: HTMLElement; off: () => void } | null = null;
   private width = 0;
@@ -175,10 +177,13 @@ export class ReaderView extends ItemView {
     const groups = new Map<string, ArticleMeta[]>();
     // 足した列は、記事がなくても出す（何が入るかを見せる）
     for (const k of custom) groups.set(k, []);
+    const media = settings.mediaFilter;
     for (const a of this.plugin.store.all()) {
       const sub = subs.get(a.subId);
       // 購読をやめたフィードの記事は出さない（保存した記事は保管庫に残っている）。「その他」の列が残らないように
       if (!sub) continue;
+      // テキストだけ・動画だけを見せるとき（フィードの種類で分ける）
+      if (media !== "all" && (sub.kind === "video") !== (media === "video")) continue;
       const src = sources.get(a.subId);
       total++;
       // 利用者が移したフィードの記事は、話題の列に取らせず、移した先の列に入れる
@@ -225,8 +230,11 @@ export class ReaderView extends ItemView {
         this.render();
       });
     }
+    this.allKeys = keys;
     const ui = this.plugin.uiContentLang;
-    return keys.map((k) => {
+    // 種類で絞っているときは、記事の無い列を隠す
+    const shown = media === "all" ? keys : keys.filter((k) => groups.get(k)!.length);
+    return shown.map((k) => {
       const rule = noteRules.find((r) => r.k === k);
       const items = groups.get(k)!;
       const base = k && custom.includes(k) ? columnLabel(k, ui, t("columns.video")) : groupLabel(k, ui, { other: t("view.otherGroup"), video: t("columns.video") });
@@ -276,11 +284,8 @@ export class ReaderView extends ItemView {
       const from = this.dragKey;
       if (from === null || from === key) return;
       e.preventDefault();
-      const keys = this.columns.map((c) => c.key).filter((k) => k !== from);
-      const at = keys.indexOf(key) + (side(e) === "after" ? 1 : 0);
-      keys.splice(at, 0, from);
       this.dragKey = null;
-      void this.plugin.setColumnOrder(keys);
+      void this.plugin.setColumnOrder(placeColumn(this.allKeys, from, key, side(e) === "after"));
     });
   }
 
@@ -389,6 +394,9 @@ export class ReaderView extends ItemView {
     if (ex < 0 && this.columns.length > v) {
       right.createSpan({ cls: "feedian-status", text: t("view.range", { from: this.off + 1, to: this.off + v, total: this.columns.length }) });
     }
+    // ふだんはフィードのバーの右端に置く。バーを出さないときだけ、ここに置く
+    const withBar = this.plugin.settings.showFeedBar && this.plugin.settings.subscriptions.length > 0;
+    if (!withBar) this.renderMediaSwitch(right);
     const style = right.createEl("button", {
       cls: "clickable-icon",
       attr: { "aria-label": compact ? t("view.cardLarge") : t("view.cardCompact") },
@@ -414,7 +422,8 @@ export class ReaderView extends ItemView {
     if (this.plugin.settings.showFeedBar && this.plugin.settings.subscriptions.length) this.renderFeedBar(root);
 
     if (this.columns.length === 0) {
-      root.createDiv({ cls: "feedian-empty", text: t("view.empty") });
+      const media = this.plugin.settings.mediaFilter;
+      root.createDiv({ cls: "feedian-empty", text: media !== "all" && this.plugin.settings.subscriptions.length ? t(media === "video" ? "view.mediaNoVideo" : "view.mediaNoText") : t("view.empty") });
       if (typing) {
         tagInput.focus();
         tagInput.setSelectionRange(caret?.[0] ?? null, caret?.[1] ?? null);
@@ -980,7 +989,7 @@ export class ReaderView extends ItemView {
     // 足した列は、フィードが無くてもフォルダを出す（フィードを移したり貼り付けたりできるように）
     for (const k of s.customColumns) if (canHoldFeeds(k) && !folders.has(k)) folders.set(k, []);
     // 列と同じ順に並べる（フィードだけを見ているときは、ふだんの列の順）
-    const colOrder = this.feedOnly ? this.normalOrder : this.columns.map((c) => c.key);
+    const colOrder = this.feedOnly ? this.normalOrder : this.allKeys;
     if (!this.feedOnly) this.normalOrder = colOrder;
     const keys = [...folders.keys()].sort((a, b) => {
       const ia = colOrder.indexOf(a);
@@ -1025,6 +1034,7 @@ export class ReaderView extends ItemView {
       // 開いているフォルダをもう一度押すと閉じる。開いたまま隣のフォルダに動くと、そちらに切り替わる（ブラウザのブックマークバーと同じ）
       btn.addEventListener("click", () => (this.pop?.key === k ? this.closePop() : openFolder(k, btn)));
       this.acceptFeed(btn, k, label(k));
+      this.dragFolder(btn, k, label(k));
       btn.addEventListener("contextmenu", (e) => this.folderMenu(e, k, label(k)));
       btn.addEventListener("mouseenter", () => {
         if (this.pop && this.pop.key !== k && this.pop.key !== MORE_KEY) openFolder(k, btn);
@@ -1035,13 +1045,17 @@ export class ReaderView extends ItemView {
     const more = bar.createEl("button", { cls: "feedian-feedbar-more clickable-icon", attr: { "aria-label": t("view.feedBarMore"), "aria-haspopup": "menu" } });
     setIcon(more, "chevrons-right");
     more.hide();
+    const media = this.renderMediaSwitch(bar);
     window.requestAnimationFrame(() => {
       if (!bar.isConnected) return;
-      const limit = bar.getBoundingClientRect().right;
+      // 切り替えの分を右端に空けておく（フォルダが多いと、切り替えはバーの外に押し出されている）
+      const limit = bar.getBoundingClientRect().right - media.getBoundingClientRect().width - 8;
       const hidden = buttons.filter(({ btn }) => btn.getBoundingClientRect().right > limit - 32);
       if (!hidden.length) return;
       hidden.forEach(({ btn }) => btn.hide());
       more.show();
+      // 「»」を右に寄せたので、切り替えはそのすぐ右に置く
+      media.addClass("is-after-more");
       more.onclick = () =>
         this.pop?.key === MORE_KEY
           ? this.closePop()
@@ -1244,6 +1258,70 @@ export class ReaderView extends ItemView {
           void this.plugin.copyFeed(sub.id, key, label);
         }),
     );
+  }
+
+  /** 見せる記事の種類の切り替え（通常表示・テキスト・動画）。選んでいるものは、色に加えて背景・枠・太字で示す */
+  private renderMediaSwitch(parent: HTMLElement): HTMLElement {
+    const { t } = this.plugin.i18n;
+    const now = this.plugin.settings.mediaFilter;
+    const group = parent.createDiv({ cls: "feedian-media", attr: { role: "group", "aria-label": t("view.media") } });
+    const items: { v: typeof now; icon: string; text: string; tip: string }[] = [
+      { v: "all", icon: "layout-dashboard", text: t("view.mediaAll"), tip: t("view.mediaAllTip") },
+      { v: "text", icon: "file-text", text: t("view.mediaText"), tip: t("view.mediaTextTip") },
+      { v: "video", icon: "play", text: t("view.mediaVideo"), tip: t("view.mediaVideoTip") },
+    ];
+    for (const it of items) {
+      const on = it.v === now;
+      const b = group.createEl("button", { cls: "feedian-media-btn" + (on ? " is-active" : ""), attr: { "aria-pressed": String(on), "aria-label": `${it.text}: ${it.tip}` } });
+      setIcon(b.createSpan({ cls: "feedian-media-icon" }), it.icon);
+      b.createSpan({ cls: "feedian-media-text", text: it.text });
+      b.onclick = () => {
+        if (!on) void this.plugin.setMediaFilter(it.v);
+      };
+    }
+    return group;
+  }
+
+  /** フィードのバーのフォルダをドラッグして、列を並べ替える（列の見出しとも行き来できる） */
+  private dragFolder(btn: HTMLElement, key: string, label: string): void {
+    const { t } = this.plugin.i18n;
+    btn.setAttr("title", `${label}\n${t("view.dragFolder")}`);
+    btn.draggable = true;
+    btn.addEventListener("dragstart", (e) => {
+      this.closePop();
+      this.dragKey = key;
+      this.dragFeed = null;
+      e.dataTransfer?.setData("text/plain", key);
+      if (e.dataTransfer) e.dataTransfer.effectAllowed = "move";
+      btn.addClass("is-dragging");
+    });
+    btn.addEventListener("dragend", () => {
+      this.dragKey = null;
+      btn.removeClass("is-dragging");
+      this.contentEl.querySelectorAll(".is-drop-before, .is-drop-after").forEach((el) => el.removeClasses(["is-drop-before", "is-drop-after"]));
+    });
+    const after = (e: DragEvent) => {
+      const r = btn.getBoundingClientRect();
+      return e.clientX >= r.left + r.width / 2;
+    };
+    btn.addEventListener("dragover", (e) => {
+      if (this.dragKey === null || this.dragKey === key) return;
+      e.preventDefault();
+      if (e.dataTransfer) e.dataTransfer.dropEffect = "move";
+      btn.toggleClass("is-drop-before", !after(e));
+      btn.toggleClass("is-drop-after", after(e));
+    });
+    btn.addEventListener("dragleave", (e) => {
+      if (!btn.contains(e.relatedTarget as Node | null)) btn.removeClasses(["is-drop-before", "is-drop-after"]);
+    });
+    btn.addEventListener("drop", (e) => {
+      const from = this.dragKey;
+      if (from === null || from === key) return;
+      e.preventDefault();
+      e.stopPropagation();
+      this.dragKey = null;
+      void this.plugin.setColumnOrder(placeColumn(this.allKeys.length ? this.allKeys : this.normalOrder, from, key, after(e)));
+    });
   }
 
   /** メニューのフィードの項目を、ドラッグで別の列へ移せるようにする */

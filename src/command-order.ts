@@ -38,6 +38,7 @@ export const COMMAND_ORDER = [
   "select-last-article",
   "toggle-sort-order",
   "toggle-card-style",
+  "cycle-media-filter",
   // 列の構成
   "add-column",
   "add-note-column",

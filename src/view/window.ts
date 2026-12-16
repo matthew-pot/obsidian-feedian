@@ -20,3 +20,12 @@ const GAP = 12;
 export function columnsFor(width: number, least = 0): number {
   return Math.max(1, least, Math.floor((width + GAP) / (COL_MIN + GAP)));
 }
+
+/** 列 from を、列 target の前（after なら後ろ）に動かした、新しい列の順。order に無い列は最後に足してから動かす */
+export function placeColumn(order: readonly string[], from: string, target: string, after: boolean): string[] {
+  const keys = [...order];
+  for (const k of [from, target]) if (!keys.includes(k)) keys.push(k);
+  keys.splice(keys.indexOf(from), 1);
+  keys.splice(keys.indexOf(target) + (after ? 1 : 0), 0, from);
+  return keys;
+}

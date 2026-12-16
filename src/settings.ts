@@ -24,6 +24,7 @@ export function defaultSettings(contentLang: string): FeedianSettings {
     externalSites: [],
     showFeedBar: true,
     sortOrder: "personal",
+    mediaFilter: "all",
     columnOrder: [],
     columnNames: {},
     customColumns: [],

@@ -90,6 +90,11 @@ const SOURCE_TIMEOUT = 15_000;
 /** 話題で探したときに、一度に購読するサイトの数 */
 const TOPIC_SITES = 3;
 
+const MEDIA_ORDER: FeedianSettings["mediaFilter"][] = ["all", "text", "video"];
+function nextMedia(m: FeedianSettings["mediaFilter"]): FeedianSettings["mediaFilter"] {
+  return MEDIA_ORDER[(MEDIA_ORDER.indexOf(m) + 1) % MEDIA_ORDER.length] ?? "all";
+}
+
 function withTimeout<T>(work: Promise<T>, ms: number): Promise<T> {
   return new Promise((resolve, reject) => {
     const timer = window.setTimeout(() => reject(new Error("Timeout")), ms);
@@ -225,6 +230,7 @@ export default class FeedianPlugin extends Plugin {
     viewCmd("focus-tags", t("cmd.focusTags"), (v) => v.focusTags());
     viewCmd("open-article", t("cmd.openArticle"), (v) => v.openSelected());
     this.addCommand({ id: "toggle-sort-order", name: t("cmd.toggleSort"), callback: () => void this.setSortOrder(this.settings.sortOrder === "personal" ? "time" : "personal") });
+    this.addCommand({ id: "cycle-media-filter", name: t("cmd.cycleMedia"), callback: () => void this.setMediaFilter(nextMedia(this.settings.mediaFilter)) });
     this.addCommand({ id: "toggle-card-style", name: t("cmd.toggleCardStyle"), callback: () => void this.toggleCardStyle() });
     viewCmd("close-article", t("cmd.closeArticle"), (v) => v.articleModal?.close());
     viewCmd("view-original", t("cmd.viewOriginal"), (v) => this.openOriginal(this.currentArticle(v)));
@@ -552,6 +558,13 @@ export default class FeedianPlugin extends Plugin {
     await this.saveAll();
     this.rerender();
     if (order === "personal") void this.rank.recompute();
+  }
+
+  /** 見せる記事の種類（区別しない・テキスト・動画）を変える */
+  async setMediaFilter(filter: FeedianSettings["mediaFilter"]): Promise<void> {
+    this.settings.mediaFilter = filter;
+    await this.saveAll();
+    this.rerender();
   }
 
   /** 大きいカードと細長いカードを切り替える */
