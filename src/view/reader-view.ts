@@ -459,9 +459,9 @@ export class ReaderView extends ItemView {
         keys.forEach((k) => h.createEl("kbd", { text: k }));
         h.createSpan({ text: label });
       };
-      hint(["↑", "↓"], t("stream.hint.move"));
+      hint(["↑", "↓"], t("stream.hint.scroll"));
+      hint(["J", "K"], t("stream.hint.move"));
       if (this.plugin.settings.streamScope === "column" && this.columns.length > 1) hint(["←", "→"], t("stream.hint.column"));
-      hint(["Space"], t("stream.hint.scroll"));
       hint(["O"], t("stream.hint.popup"));
       hint(["V"], t("view.hint.original"));
       hint(["S"], t("view.hint.save"));
@@ -471,7 +471,8 @@ export class ReaderView extends ItemView {
       if (typing) {
         tagInput.focus();
         tagInput.setSelectionRange(caret?.[0] ?? null, caret?.[1] ?? null);
-      } else if ((hadFocus || !this.modal) && !keep) this.stream?.focus();
+        // 押したボタン（「列ごと」など）が描き直しで消えても、キーが届くように1列の部分に戻す
+      } else if (hadFocus || (!keep && !this.modal)) this.stream?.focus();
       return;
     }
 
@@ -1370,9 +1371,18 @@ export class ReaderView extends ItemView {
     }
     const key = [scope, scope === "column" ? col.key : "", s.mediaFilter, s.sortOrder, this.feedOnly ?? ""].join("|");
     // 並べる記事がまだ無かった（ノートの列の読み込み中など）なら、届いたところで作り直す
+    const arrows = (st: ArticleStream) => {
+      const c = this.columns.findIndex((x) => x.key === col.key);
+      const near = (d: 1 | -1) => {
+        const n = this.columns[c + d];
+        return scope === "column" && n ? { label: `${t(d < 0 ? "view.prevColumn" : "view.nextColumn")}: ${n.label}`, go: () => this.streamColumn(n.key) } : null;
+      };
+      st.setArrows(near(-1), near(1));
+    };
     if (keep && keep.key === key && (keep.size > 0 || !list.length)) {
       this.stream = keep;
       keep.refreshActions();
+      arrows(keep);
       return;
     }
     keep?.destroy();
@@ -1385,6 +1395,7 @@ export class ReaderView extends ItemView {
     });
     root.appendChild(this.stream.el);
     this.stream.attach();
+    arrows(this.stream);
   }
 
   /** 1列モードの「列ごと」で、読む列を変える */
@@ -1960,12 +1971,13 @@ export class ReaderView extends ItemView {
 
   // ---- キー操作 ----
 
-  /** 1列モードのキー：↑↓ で前後の記事の頭へ、列ごとなら ←→ で列を変える。ほかのキー（保存など）は、読んでいる記事に効く */
+  /** 1列モードのキー：J/K（N/P）で前後の記事の頭へ、列ごとなら ←→ で列を変える。ほかのキー（保存など）は、読んでいる記事に効く。
+   *  ↑↓ は受け取らず、ふつうのスクロールにする（onKey が素通しする） */
   private onStreamKey(key: string): boolean {
     const st = this.stream;
     if (!st) return false;
-    if (key === "ArrowDown" || key === "n" || key === "j") st.step(1);
-    else if (key === "ArrowUp" || key === "p" || key === "k") st.step(-1);
+    if (key === "n" || key === "j") st.step(1);
+    else if (key === "p" || key === "k") st.step(-1);
     else if (key === "Home" || key === "End") st.edge(key === "End");
     else if (key === "ArrowLeft" || key === "ArrowRight") this.streamSideways(key === "ArrowRight" ? 1 : -1);
     else if (key === "t" || key === "T") st.translateCurrent();
@@ -1987,6 +1999,8 @@ export class ReaderView extends ItemView {
     const key = e.key;
     let handled = true;
     if (this.isOnSlider()) handled = this.onSliderKey(key);
+    // 1列モードの ↑↓ は、ブラウザのふつうのスクロールに任せる
+    else if (this.stream && this.isStream() && (key === "ArrowUp" || key === "ArrowDown")) return;
     else if (this.stream && this.isStream() && this.onStreamKey(key)) handled = true;
     else if (key === "Escape" && this.expanded !== null) this.collapse();
     else if (key === "[" || (e.shiftKey && key === "ArrowLeft")) this.slide(-1);

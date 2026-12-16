@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.32.1 — 2026-12-17
+
+- In one-column reading, ↑/↓ now scroll the page as usual; J/K (or N/P) jump to the next or previous article.
+- **By column** now has arrows in the side margins to move to the neighbouring column, as in the column view.
+- Fixed: after choosing **By column**, the arrow keys did nothing until you clicked the articles.
+
 ## 0.32.0 — 2026-12-17
 
 - **Read in one column, without stopping.** A new button at the top (or the command "Switch between columns and one-column reading") shows the full text of the articles in one column, one after another, like Reddit. More articles load as you near the end, so you read on from article to article without a break, like the AutoPagerize extension. ↑/↓ jump to the previous or next article; the article at the top of the view is the one you are reading, so it is marked read and the keys for saving, rating, translating and the original page act on it. Articles in other languages are translated when you reach them. A switch shown only in this mode chooses **All feeds** (all columns mixed, in the order you chose) or **By column**, where tabs and ←/→ change the column.

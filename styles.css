@@ -1889,13 +1889,21 @@ button.feedian-side-arrow.is-next {
 }
 
 /* 1列モード：記事を1列に並べて全文で読む。描き直しても残す部分なので、順番（order）で下に置く */
+/* 外枠はスクロールしない（左右の余白に三角のボタンを置く）。中の .feedian-stream-scroll がスクロールする */
 .feedian-stream {
-  /* 記事の位置（offsetTop）を、この中のスクロールの位置で測れるように */
   position: relative;
   order: 10;
+  display: flex;
   flex: 1 1 auto;
   min-height: 0;
+}
+.feedian-stream-scroll {
+  /* 記事の位置（offsetTop）を、この中のスクロールの位置で測れるように */
+  position: relative;
+  flex: 1 1 auto;
+  min-width: 0;
   overflow-y: auto;
+  overflow-x: hidden;
   outline: none;
 }
 .feedian-hints.is-stream {
@@ -2006,9 +2014,6 @@ button.feedian-side-arrow.is-next {
   box-shadow: inset 0 0 0 1px var(--interactive-accent);
 }
 /* 1列モードの本文は、長い URL も折り返し、表やコードはその中で横に送る（画面ごと横にずれないように） */
-.feedian-stream {
-  overflow-x: hidden;
-}
 .feedian-stream .feedian-article-body {
   max-width: none;
   overflow-wrap: anywhere;
@@ -2032,7 +2037,7 @@ button.feedian-side-arrow.is-next {
   }
 }
 /* 上の「狭いとき」の決まりを、1列モードの段と記事の流れの幅で判断する */
-.feedian-stream,
+.feedian-stream-scroll,
 .feedian-stream-bar {
   container-type: inline-size;
 }

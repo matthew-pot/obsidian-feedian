@@ -1,5 +1,5 @@
 // 1列モード：記事を1列に並べて全文で読む（Reddit のように）。下に近づくと次の記事を足していくので、
-// 記事から記事へ途切れずに読み進められる（AutoPagerize のように）。↑↓ で前後の記事の頭へ移る。
+// 記事から記事へ途切れずに読み進められる（AutoPagerize のように）。↑↓ はスクロール、J/K で前後の記事の頭へ移る。
 // 読んでいる記事（画面の上のほうにある記事）を「開いた」として、既読と閲覧時間を記録する。
 import { Component, MarkdownRenderer, setIcon } from "obsidian";
 import type FeedianPlugin from "../main";
@@ -31,7 +31,10 @@ export interface StreamOptions {
 }
 
 export class ArticleStream {
+  /** 外枠（スクロールしない。左右の三角のボタンを置く） */
   readonly el: HTMLElement;
+  /** 記事が並び、スクロールする部分 */
+  private scroller: HTMLElement;
   private inner: HTMLElement;
   private sentinel: HTMLElement;
   private items: Item[] = [];
@@ -49,12 +52,13 @@ export class ArticleStream {
     private list: ArticleMeta[],
     private opts: StreamOptions,
   ) {
-    this.el = createDiv({ cls: "feedian-stream", attr: { tabindex: "0" } });
-    this.inner = this.el.createDiv("feedian-stream-inner");
-    this.sentinel = this.el.createDiv("feedian-stream-more");
+    this.el = createDiv({ cls: "feedian-stream" });
+    this.scroller = this.el.createDiv({ cls: "feedian-stream-scroll", attr: { tabindex: "0" } });
+    this.inner = this.scroller.createDiv("feedian-stream-inner");
+    this.sentinel = this.scroller.createDiv("feedian-stream-more");
     this.component.load();
-    this.el.addEventListener("scroll", () => {
-      this.scrollTop = this.el.scrollTop;
+    this.scroller.addEventListener("scroll", () => {
+      this.scrollTop = this.scroller.scrollTop;
       if (this.frame) return;
       this.frame = this.el.win.requestAnimationFrame(() => {
         this.frame = 0;
@@ -68,11 +72,25 @@ export class ArticleStream {
     if (!this.observer) {
       const win = this.el.win;
       const IO = (win as Window & { IntersectionObserver?: typeof IntersectionObserver }).IntersectionObserver ?? IntersectionObserver;
-      this.observer = new IO((entries) => entries.some((e) => e.isIntersecting) && this.more(), { root: this.el, rootMargin: "0px 0px 1600px 0px" });
+      this.observer = new IO((entries) => entries.some((e) => e.isIntersecting) && this.more(), { root: this.scroller, rootMargin: "0px 0px 1600px 0px" });
       this.observer.observe(this.sentinel);
     }
     if (!this.shown) this.more();
-    this.el.scrollTop = this.scrollTop;
+    this.scroller.scrollTop = this.scrollTop;
+  }
+
+  /** 左右の余白の三角のボタン（列ごとに読むとき、隣の列へ移る）。無い側は null */
+  setArrows(prev: { label: string; go: () => void } | null, next: { label: string; go: () => void } | null): void {
+    this.el.querySelectorAll(":scope > .feedian-side-arrow").forEach((b) => b.remove());
+    const side = (spec: { label: string; go: () => void } | null, d: 1 | -1) => {
+      if (!spec) return;
+      const b = this.el.createEl("button", { cls: `feedian-side-arrow ${d < 0 ? "is-prev" : "is-next"}`, attr: { "aria-label": spec.label } });
+      b.tabIndex = -1;
+      setIcon(b, d < 0 ? "chevron-left" : "chevron-right");
+      b.addEventListener("click", spec.go);
+    };
+    side(prev, -1);
+    side(next, 1);
   }
 
   destroy(): void {
@@ -96,24 +114,29 @@ export class ArticleStream {
   }
 
   focus(): void {
-    this.el.focus({ preventScroll: true });
+    this.scroller.focus({ preventScroll: true });
+  }
+
+  /** キーを受け取れる状態か（1列の部分にフォーカスがある） */
+  hasFocus(): boolean {
+    return this.el.contains(this.el.doc.activeElement);
   }
 
   /** 次・前の記事の頭へ移る。前へ戻るとき、読んでいる記事の途中にいれば、まずその記事の頭へ */
   step(d: 1 | -1): void {
     let to = Math.max(this.current, 0) + d;
     const cur = this.items[this.current];
-    if (d < 0 && cur && this.offsetOf(cur.el) < this.el.scrollTop - 8) to = this.current;
+    if (d < 0 && cur && this.offsetOf(cur.el) < this.scroller.scrollTop - 8) to = this.current;
     if (to >= this.items.length && this.shown < this.list.length) this.more();
     const item = this.items[to];
     if (!item) return;
-    this.el.scrollTo({ top: this.offsetOf(item.el), behavior: "smooth" });
+    this.scroller.scrollTo({ top: this.offsetOf(item.el), behavior: "smooth" });
   }
 
   /** 最初・最後（いま並べてある中で）の記事へ */
   edge(last: boolean): void {
     const item = last ? this.items[this.items.length - 1] : this.items[0];
-    if (item) this.el.scrollTo({ top: this.offsetOf(item.el), behavior: "smooth" });
+    if (item) this.scroller.scrollTo({ top: this.offsetOf(item.el), behavior: "smooth" });
   }
 
   /** 評価・保存などが変わったかもしれないので、ボタンを描き直す */
@@ -256,14 +279,15 @@ export class ArticleStream {
   /** 画面の上のほうに頭がある記事を、読んでいる記事にする（既読にし、閲覧時間を測り始める） */
   private track(): void {
     if (!this.items.length) return;
-    const line = this.el.scrollTop + READ_LINE;
+    const line = this.scroller.scrollTop + READ_LINE;
     let k = 0;
     for (let i = 0; i < this.items.length; i++) {
       if (this.items[i]!.el.offsetTop <= line) k = i;
       else break;
     }
     // いちばん下まで送ったら、最後の記事
-    if (this.el.scrollTop + this.el.clientHeight >= this.el.scrollHeight - 4 && this.shown >= this.list.length) k = this.items.length - 1;
+    const sc = this.scroller;
+    if (sc.scrollTop + sc.clientHeight >= sc.scrollHeight - 4 && this.shown >= this.list.length) k = this.items.length - 1;
     if (k === this.current) return;
     this.items[this.current]?.el.removeClass("is-current");
     this.current = k;
