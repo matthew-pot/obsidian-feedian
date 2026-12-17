@@ -1,5 +1,17 @@
 # Changelog
 
+## 0.33.0 — 2026-12-17
+
+- **Feedly's keyboard shortcuts.** The reader now answers to the keys listed in Feedly's help, in addition to the ones it already had:
+  - **⌘K / Ctrl+K** opens Go To: type the name of a column or feed and jump to it (saved articles are there too).
+  - **G then T** goes back to the start (all columns, first column), **G then A** shows all articles in one column, **G then L** shows saved articles (Feedly's Read Later), **G then O** opens Subscriptions in the settings, **G then P** opens the settings.
+  - **Shift+J / Shift+K** go to the next or previous column; when you are looking at a single feed, to the next or previous feed.
+  - **Shift+A** marks every article in the selected column (or in one-column reading, every article in the list) as read. **X** marks the article as read and hides it; in an open article it then shows the next one. Both show a notice with **Undo**.
+  - **?** shows every key, grouped as in Feedly's help.
+  - Keys work the same with Caps Lock on.
+- Each new action is also a command, so you can give it a hotkey of your own.
+- Not added: G then I (Feedly's Index), Ask AI (/ still goes to your interest tags), pinning the sidebar ([ and ] still move the columns), and saving to Feedly boards, Buffer or Evernote. T still translates.
+
 ## 0.32.3 — 2026-12-17
 
 - Fixed: Obsidian could warn about a duplicate `overflow` style in the plugin's stylesheet. The column view looks and works as before.

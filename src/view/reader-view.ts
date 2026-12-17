@@ -1,6 +1,7 @@
 // リーダーの画面：分野ごとの列にカードを並べる。画面の幅に入るだけ並べ、残りはスライダーで見る。
-// キー操作（Feedly・Inoreader と同じ）：O/Enter 開く、V 元記事、J/K 次・前、N/P 選択の上下、
-// S 保存、M 既読、T 翻訳、[ ] と Shift+←/→ でスライド、矢印で移動、Home/End。
+// キー操作（Feedly と同じ。一覧は shortcuts.ts、? で画面に出す）：O/Enter 開く、V 元記事、J/K 次・前、N/P 選択の上下、
+// S 保存、M 既読、X 既読にして隠す、Shift+A 全部既読、Shift+J/K 次・前の列（フィード）、G に続けて移動、Ctrl/Cmd+K 移動先を選ぶ、
+// T 翻訳、[ ] と Shift+←/→ でスライド、矢印で移動、Home/End。
 // 列の見出しの拡大ボタンで、その分野だけを画面いっぱいのグリッドで表示する（Esc か縮小ボタンで戻る）。
 
 import { LANG_NAMES } from "../languages";
@@ -11,6 +12,7 @@ import type FeedianPlugin from "../main";
 import type { ArticleMeta, Subscription } from "../types";
 import { conceptLabel, VOCAB, TERM_INDEX, normalizeTerm, topField, type ContentLang } from "../catalog/vocab";
 import { ArticleModal } from "./article-modal";
+import { GoToModal, ShortcutsModal, type GoToItem } from "./shortcuts";
 import { canHoldFeeds, columnLabel, columnsOf, groupLabel, makeColumnMatcher, makeNoteMatcher, NOTE_PREFIX, scoreNoteMatches, TAG_PREFIX, type NoteMatch } from "./columns";
 import type { NoteSpec } from "../related/service";
 import { moveItem } from "./ranked-list";
@@ -26,6 +28,10 @@ const MORE_KEY = "\u0000more";
 type PopRow = { icon: (box: HTMLElement) => void; text: string; count?: number; checked?: boolean; pick: () => void; /** 右クリックのメニュー */ menu?: (e: MouseEvent) => void; /** フィードの項目なら、その購読と、開いているフォルダ（ドラッグで移せる） */ feed?: { sub: Subscription; folder: string } } | "sep";
 /** フィードだけを見る列の key の頭 */
 const FEED_KEY = "feed:";
+/** 保存した記事だけを見るときの feedOnly（購読の id と重ならない） */
+const SAVED_VIEW = "\u0000saved";
+/** G を押してから次のキーを待つ時間（ミリ秒） */
+const G_WAIT = 1500;
 /** ドラッグで運ぶフィードの印。独自の型なので、ノートなど Feedian の外に落としても何も起きない */
 const FEED_MIME = "application/x-feedian-feed";
 
@@ -100,6 +106,8 @@ export class ReaderView extends ItemView {
   private stream: ArticleStream | null = null;
   /** 1列モードの「列ごと」で読んでいる列 */
   private streamCol: string | null = null;
+  /** G を押した時刻（G に続くキーで移動する。0 は待っていない） */
+  private gAt = 0;
 
   constructor(
     leaf: WorkspaceLeaf,
@@ -154,6 +162,15 @@ export class ReaderView extends ItemView {
     const { t } = this.plugin.i18n;
     const settings = this.plugin.settings;
     const subs = new Map(settings.subscriptions.map((s) => [s.id, s]));
+    // 隠した記事（X）は、どの列にも出さない
+    const articles = this.plugin.store.all().filter((a) => !a.hidden);
+    // 保存した記事だけを見る（Feedly の「あとで読む」。購読をやめたフィードの記事も）
+    if (this.feedOnly === SAVED_VIEW) {
+      const key = FEED_KEY + SAVED_VIEW;
+      this.expanded = key;
+      const label = t("view.savedArticles");
+      return [{ key, label, base: label, custom: false, feed: true, items: this.sortItems(articles.filter((a) => a.saved)) }];
+    }
     // フィードのバーで選んだフィードだけを見る
     const only = this.feedOnly ? subs.get(this.feedOnly) : undefined;
     if (this.feedOnly && !only) this.feedOnly = null;
@@ -161,7 +178,7 @@ export class ReaderView extends ItemView {
       const key = FEED_KEY + only.id;
       this.expanded = key;
       const name = this.plugin.feedName(only);
-      return [{ key, label: name, base: only.title || name, custom: false, feed: true, items: this.sortItems(this.plugin.store.all().filter((a) => a.subId === only.id)) }];
+      return [{ key, label: name, base: only.title || name, custom: false, feed: true, items: this.sortItems(articles.filter((a) => a.subId === only.id)) }];
     }
     if (this.expanded?.startsWith(FEED_KEY)) this.expanded = null;
     const custom = settings.customColumns;
@@ -184,7 +201,7 @@ export class ReaderView extends ItemView {
     // 足した列は、記事がなくても出す（何が入るかを見せる）
     for (const k of custom) groups.set(k, []);
     const media = settings.mediaFilter;
-    for (const a of this.plugin.store.all()) {
+    for (const a of articles) {
       const sub = subs.get(a.subId);
       // 購読をやめたフィードの記事は出さない（保存した記事は保管庫に残っている）。「その他」の列が残らないように
       if (!sub) continue;
@@ -1551,6 +1568,7 @@ export class ReaderView extends ItemView {
   /** 列を消す（フィードの列は確かめてから）。拡大していたら元に戻す */
   /** 列の名前を変える画面を開く（フィードだけを見ているときは、そのフィードの名前） */
   private renameColumnOf(col: Column): void {
+    if (this.feedOnly === SAVED_VIEW) return;
     if (col.feed && this.feedOnly) this.plugin.promptRenameFeed(this.feedOnly);
     else this.plugin.promptRenameColumn(col.key, col.base);
   }
@@ -1958,6 +1976,138 @@ export class ReaderView extends ItemView {
     return this.modal;
   }
 
+  // ---- 移動（Feedly の G に続くキー・Ctrl/Cmd+K・Shift+J/K） ----
+
+  /** 最初の画面へ（Feedly の Today に当たる）：絞り込みと拡大を解き、最初の列の先頭を選ぶ */
+  goHome(): void {
+    this.feedOnly = null;
+    this.expanded = null;
+    this.sel = { c: 0, i: 0 };
+    this.off = 0;
+    this.streamCol = null;
+    this.render();
+    if (this.stream && this.isStream()) this.stream.focus();
+    else this.focusSelected();
+  }
+
+  /** すべての記事を1列で（Feedly の All） */
+  goAll(): void {
+    this.feedOnly = null;
+    this.expanded = null;
+    const s = this.plugin.settings;
+    if (s.readingMode === "stream" && s.streamScope === "all") return this.render();
+    // 2つの設定を変えるので、描き直しは最後の1回にまとめる
+    s.readingMode = "stream";
+    s.streamScope = "all";
+    void this.plugin.saveAll().then(() => this.plugin.rerender());
+  }
+
+  /** 保存した記事だけを見る（Feedly の Read Later） */
+  showSaved(): void {
+    this.showFeed(SAVED_VIEW);
+  }
+
+  /** 保存した記事だけを見ているか */
+  isSavedView(): boolean {
+    return this.feedOnly === SAVED_VIEW;
+  }
+
+  /** 移動先を名前で選ぶ（Feedly の Go To） */
+  openGoTo(): void {
+    const { t } = this.plugin.i18n;
+    const items: GoToItem[] = [{ kind: "saved", label: t("view.savedArticles"), go: () => this.showSaved() }];
+    // 列（フィードだけを見ているときは、ふだんの列）
+    const cols = this.feedOnly ? this.normalOrder : this.columns.map((c) => c.key);
+    const ui = this.plugin.uiContentLang;
+    for (const key of cols) {
+      const col = this.columns.find((c) => c.key === key);
+      const label = col?.label ?? this.plugin.columnName(key, groupLabel(key, ui, { other: t("view.otherGroup"), video: t("columns.video") }));
+      items.push({ kind: "column", label, go: () => this.goColumnKey(key) });
+    }
+    for (const sub of this.plugin.settings.subscriptions) items.push({ kind: "feed", label: this.plugin.feedName(sub), go: () => this.showFeed(sub.id) });
+    new GoToModal(this.app, this.plugin.i18n, items).open();
+  }
+
+  /** その列へ移る（1列モードの「列ごと」ならその列を読む。「全フィード」なら、列の表示に戻さず先頭の記事を選ぶだけ） */
+  private goColumnKey(key: string): void {
+    if (this.feedOnly) {
+      this.feedOnly = null;
+      this.expanded = null;
+      this.columns = this.buildColumns();
+    }
+    const c = this.columns.findIndex((col) => col.key === key);
+    if (c < 0) return this.render();
+    if (this.isStream()) {
+      if (this.plugin.settings.streamScope === "column") return this.streamColumn(key);
+      this.sel = { c, i: 0 };
+      return this.render();
+    }
+    if (this.expanded !== null) return this.expand(key);
+    this.sel = { c, i: 0 };
+    this.off = offsetToShow(c, this.off, this.visible(), this.columns.length);
+    this.render();
+    this.focusSelected();
+  }
+
+  /**
+   * 次・前の列へ（Feedly の Shift+J/K「次・前のフィードかフォルダ」）。
+   * フィードだけを見ているときは、フィードのバーの並び（列の順、その中は名前順）で次・前のフィードへ
+   */
+  goColumn(d: 1 | -1): void {
+    if (this.feedOnly === SAVED_VIEW) return;
+    if (this.feedOnly) {
+      const order = this.feedOrder();
+      const k = order.findIndex((sub) => sub.id === this.feedOnly);
+      const next = order[k + d];
+      if (next) this.showFeed(next.id);
+      return;
+    }
+    if (this.isStream()) return this.streamSideways(d);
+    const next = this.columns[this.sel.c + d];
+    if (next) this.goColumnKey(next.key);
+  }
+
+  /** フィードのバーと同じ並びの購読（列の順、同じ列の中は名前順。2つの列にあるフィードは最初の列で） */
+  private feedOrder(): Subscription[] {
+    const subs = this.plugin.settings.subscriptions;
+    const name = (sub: Subscription) => this.plugin.feedName(sub);
+    const rank = (sub: Subscription) => {
+      const ks = columnsOf(sub).map((k) => this.normalOrder.indexOf(k)).filter((i) => i >= 0);
+      return ks.length ? Math.min(...ks) : 999;
+    };
+    return [...subs].sort((a, b) => rank(a) - rank(b) || name(a).localeCompare(name(b)));
+  }
+
+  /** いま並んでいる記事（1列モードなら流れている記事、列の表示なら選んだ列）をすべて既読にする（Feedly の Shift+A） */
+  markAllRead(): void {
+    const list = this.stream && this.isStream() ? this.stream.articles() : (this.columns[this.sel.c]?.items ?? []);
+    void this.plugin.markAllRead(list);
+  }
+
+  /** 選んだ（読んでいる）記事を既読にして隠す（Feedly の X）。1列モードでは次の記事へ進む */
+  hideSelected(): void {
+    const a = this.selected();
+    if (!a) return;
+    if (this.stream && this.isStream()) this.stream.step(1);
+    void this.plugin.hideArticle(a);
+  }
+
+  /** キーの一覧を出す（Feedly の ?） */
+  showShortcuts(): void {
+    new ShortcutsModal(this.plugin).open();
+  }
+
+  /** G に続くキー。移動したら true */
+  private onGoKey(key: string): boolean {
+    if (key === "t") this.goHome();
+    else if (key === "a") this.goAll();
+    else if (key === "l") this.showSaved();
+    else if (key === "o") this.plugin.openSubscriptionSettings();
+    else if (key === "p") this.plugin.openSettings();
+    else return false;
+    return true;
+  }
+
   // ---- 貼り付け ----
 
   /** URL を貼ったら購読する（タグの欄に貼ったときも、アドレスならタグではなく購読にする。ほかの入力欄はそのまま） */
@@ -1981,7 +2131,7 @@ export class ReaderView extends ItemView {
     else if (key === "p" || key === "k") st.step(-1);
     else if (key === "Home" || key === "End") st.edge(key === "End");
     else if (key === "ArrowLeft" || key === "ArrowRight") this.streamSideways(key === "ArrowRight" ? 1 : -1);
-    else if (key === "t" || key === "T") st.translateCurrent();
+    else if (key === "t") st.translateCurrent();
     else return false;
     return true;
   }
@@ -1996,31 +2146,51 @@ export class ReaderView extends ItemView {
   private onKey(e: KeyboardEvent): void {
     const target = e.target as HTMLElement | null;
     if (target && (target.tagName === "INPUT" || target.tagName === "TEXTAREA" || target.isContentEditable)) return;
+    // Ctrl/Cmd+K：移動先を選ぶ（Feedly の Go To）
+    if ((e.metaKey || e.ctrlKey) && !e.altKey && !e.shiftKey && e.key.toLowerCase() === "k") {
+      e.preventDefault();
+      e.stopPropagation();
+      this.openGoTo();
+      return;
+    }
     if (e.metaKey || e.ctrlKey || e.altKey) return;
     const key = e.key;
+    // 文字のキーは小文字にそろえる（Caps Lock が入っていても同じに働く）。Shift との組み合わせは shift で見分ける
+    const k = key.length === 1 ? key.toLowerCase() : key;
+    const shift = e.shiftKey && key.length === 1 && key.toLowerCase() !== key.toUpperCase();
     let handled = true;
-    if (this.isOnSlider()) handled = this.onSliderKey(key);
+    // G のあとのキー（G T・G A など）
+    const g = this.gAt && Date.now() - this.gAt < G_WAIT;
+    this.gAt = 0;
+    if (g && !shift && this.onGoKey(k)) handled = true;
+    else if (k === "g" && !shift) this.gAt = Date.now();
+    else if (key === "?") this.showShortcuts();
+    else if (shift && k === "j") this.goColumn(1);
+    else if (shift && k === "k") this.goColumn(-1);
+    else if (shift && k === "a") this.markAllRead();
+    else if (this.isOnSlider()) handled = this.onSliderKey(key);
     // 1列モードの ↑↓ は、ブラウザのふつうのスクロールに任せる
     else if (this.stream && this.isStream() && (key === "ArrowUp" || key === "ArrowDown")) return;
-    else if (this.stream && this.isStream() && this.onStreamKey(key)) handled = true;
+    else if (this.stream && this.isStream() && this.onStreamKey(k)) handled = true;
     else if (key === "Escape" && this.expanded !== null) this.collapse();
     else if (key === "[" || (e.shiftKey && key === "ArrowLeft")) this.slide(-1);
     else if (key === "]" || (e.shiftKey && key === "ArrowRight")) this.slide(1);
-    else if (key === "ArrowDown" || key === "n") this.moveRow(1);
-    else if (key === "ArrowUp" || key === "p") this.moveRow(-1);
+    else if (key === "ArrowDown" || k === "n") this.moveRow(1);
+    else if (key === "ArrowUp" || k === "p") this.moveRow(-1);
     else if (key === "ArrowRight") this.moveSideways(1);
     else if (key === "ArrowLeft") this.moveSideways(-1);
     else if (key === "Home") this.moveToEdge(false);
     else if (key === "End") this.moveToEdge(true);
-    else if (key === "Enter" || key === "o" || key === "O") this.openSelected();
-    else if (key === "j" || key === "k") this.openStep(key === "j" ? 1 : -1);
-    else if (key === "v" || key === "V") this.plugin.openOriginal(this.selected());
-    else if (key === "s" || key === "S") void this.plugin.toggleSaved(this.selected());
-    else if (key === "m" || key === "M") void this.plugin.toggleRead(this.selected());
+    else if (key === "Enter" || k === "o") this.openSelected();
+    else if (k === "j" || k === "k") this.openStep(k === "j" ? 1 : -1);
+    else if (k === "v") this.plugin.openOriginal(this.selected());
+    else if (k === "s") void this.plugin.toggleSaved(this.selected());
+    else if (k === "m") void this.plugin.toggleRead(this.selected());
+    else if (k === "x") this.hideSelected();
     else if (key === "+" || key === "=") void this.plugin.rate(this.selected(), "good");
     else if (key === "-") void this.plugin.rate(this.selected(), "bad");
-    else if (key === "r") void this.plugin.refreshAll(true);
-    else if (key === "t" || key === "T") this.openSelected(true);
+    else if (k === "r") void this.plugin.refreshAll(true);
+    else if (k === "t") this.openSelected(true);
     else if (key === "/") this.focusTags();
     else handled = false;
     if (handled) {

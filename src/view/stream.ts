@@ -105,6 +105,11 @@ export class ArticleStream {
     this.el.remove();
   }
 
+  /** 並べる記事（まだ画面に出していない分も） */
+  articles(): ArticleMeta[] {
+    return this.list;
+  }
+
   /** 並べる記事の数 */
   get size(): number {
     return this.list.length;

@@ -6,6 +6,9 @@ import { App, TFile, normalizePath, stringifyYaml, htmlToMarkdown, getFrontMatte
 import type { ArticleMeta, Rating, Subscription } from "./types";
 import type { ParsedItem } from "./feeds/parse";
 
+/** 記事の印（ノートのプロパティ） */
+export type Flag = "read" | "saved" | "hidden";
+
 export const TR_START = "%% feedian:translation %%";
 export const TR_END = "%% feedian:translation-end %%";
 
@@ -101,6 +104,7 @@ export class ArticleStore extends Events {
       trLang: str(fm.tr_lang),
       read: fm.read === true,
       saved: fm.saved === true,
+      ...(fm.hidden === true ? { hidden: true } : {}),
       ...(fm.rating === "good" || fm.rating === "bad" ? { rating: fm.rating as Rating } : {}),
       fulltext: str(fm.fulltext),
       video: str(fm.video),
@@ -146,17 +150,32 @@ export class ArticleStore extends Events {
     return this.app.vault.create(path, content);
   }
 
-  async setFlag(path: string, key: "read" | "saved", value: boolean): Promise<void> {
+  async setFlag(path: string, key: Flag, value: boolean): Promise<void> {
+    if (await this.writeFlag(path, key, value)) this.trigger("changed");
+  }
+
+  /** いくつもの記事に同じ印を付ける（全部を既読にする・隠すなど）。描き直しは最後に1回 */
+  async setFlags(paths: string[], key: Flag, value: boolean): Promise<void> {
+    let any = false;
+    for (const path of paths) if (await this.writeFlag(path, key, value)) any = true;
+    if (any) this.trigger("changed");
+  }
+
+  /** 印をノートのプロパティに書く。hidden は外すときプロパティごと消す（ふだんの記事には書かない） */
+  private async writeFlag(path: string, key: Flag, value: boolean): Promise<boolean> {
     const f = this.app.vault.getFileByPath(path);
-    if (!f) return;
+    if (!f) return false;
     await this.app.fileManager.processFrontMatter(f, (fm: Record<string, unknown>) => {
-      fm[key] = value;
+      if (key === "hidden" && !value) delete fm[key];
+      else fm[key] = value;
     });
     const m = this.index.get(path);
-    if (m) {
-      m[key] = value;
-      this.trigger("changed");
-    }
+    if (!m) return false;
+    if (key === "hidden") {
+      if (value) m.hidden = true;
+      else delete m.hidden;
+    } else m[key] = value;
+    return true;
   }
 
   /** 評価を書く（プロパティ rating）。undefined なら消す */

@@ -195,6 +195,8 @@ export interface ArticleMeta {
   trLang: string;
   read: boolean;
   saved: boolean;
+  /** 利用者が隠した記事（X。既読にして列から外す）。プロパティ hidden: true */
+  hidden?: boolean;
   /** 利用者の評価（Good・Bad）。付けていなければ undefined。外には出さず、並び順だけに使う */
   rating?: Rating;
   fulltext: string;

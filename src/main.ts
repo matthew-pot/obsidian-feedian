@@ -230,6 +230,17 @@ export default class FeedianPlugin extends Plugin {
     viewCmd("article-left", t("cmd.articleLeft"), (v) => v.articleModal?.goDir("left"), open);
     viewCmd("focus-tags", t("cmd.focusTags"), (v) => v.focusTags());
     viewCmd("open-article", t("cmd.openArticle"), (v) => v.openSelected());
+    // Feedly と同じ移動（G に続くキー・Ctrl/Cmd+K・Shift+J/K）と、まとめて既読・隠す・キーの一覧
+    viewCmd("go-to", t("cmd.goTo"), (v) => v.openGoTo());
+    viewCmd("go-home", t("cmd.goHome"), (v) => v.goHome());
+    viewCmd("go-all", t("cmd.goAll"), (v) => v.goAll());
+    viewCmd("go-saved", t("cmd.goSaved"), (v) => v.showSaved());
+    this.addCommand({ id: "go-subscriptions", name: t("cmd.goFeeds"), callback: () => this.openSubscriptionSettings() });
+    viewCmd("next-column", t("cmd.nextColumn"), (v) => v.goColumn(1));
+    viewCmd("previous-column", t("cmd.prevColumn"), (v) => v.goColumn(-1));
+    viewCmd("mark-all-read", t("cmd.markAllRead"), (v) => v.markAllRead());
+    viewCmd("hide-article", t("cmd.hide"), (v) => (v.articleModal ? v.articleModal.hideNow() : v.hideSelected()));
+    viewCmd("show-shortcuts", t("cmd.shortcuts"), (v) => v.showShortcuts());
     this.addCommand({ id: "toggle-sort-order", name: t("cmd.toggleSort"), callback: () => void this.setSortOrder(this.settings.sortOrder === "personal" ? "time" : "personal") });
     this.addCommand({ id: "toggle-stream", name: t("cmd.toggleStream"), callback: () => void this.setReadingMode(this.settings.readingMode === "stream" ? "columns" : "stream") });
     this.addCommand({ id: "toggle-stream-scope", name: t("cmd.toggleStreamScope"), callback: () => void this.setStreamScope(this.settings.streamScope === "all" ? "column" : "all") });
@@ -1098,6 +1109,45 @@ export default class FeedianPlugin extends Plugin {
     new Notice(this.i18n.t(a.read ? "notice.readOn" : "notice.readOff"), 1500);
   }
 
+  /** 並んでいる記事をすべて既読にする（Feedly の Shift+A）。間違えて押しても戻せるよう、知らせに「元に戻す」を付ける */
+  async markAllRead(list: ArticleMeta[]): Promise<void> {
+    const { t } = this.i18n;
+    const paths = [...new Set(list.filter((a) => !a.read).map((a) => a.path))];
+    if (!paths.length) {
+      new Notice(t("notice.noneUnread"), 2000);
+      return;
+    }
+    await this.store.setFlags(paths, "read", true);
+    this.undoNotice(t("notice.allRead", { count: String(paths.length) }), () => this.store.setFlags(paths, "read", false));
+  }
+
+  /** 記事を既読にして、列から外す（Feedly の X）。元に戻せる */
+  async hideArticle(a: ArticleMeta | undefined): Promise<void> {
+    if (!a) return;
+    const wasRead = a.read;
+    if (!wasRead) await this.store.setFlag(a.path, "read", true);
+    await this.store.setFlag(a.path, "hidden", true);
+    this.undoNotice(this.i18n.t("notice.hidden"), async () => {
+      await this.store.setFlag(a.path, "hidden", false);
+      if (!wasRead) await this.store.setFlag(a.path, "read", false);
+    });
+  }
+
+  /** 「元に戻す」ボタンの付いた知らせ（押すまで数秒残す） */
+  private undoNotice(text: string, undo: () => Promise<void>): void {
+    let btn!: HTMLButtonElement;
+    const frag = createFragment((f) => {
+      f.createSpan({ text });
+      btn = f.createEl("button", { cls: "feedian-undo", text: this.i18n.t("notice.undo") });
+    });
+    const notice = new Notice(frag, 8000);
+    btn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      notice.hide();
+      void undo();
+    });
+  }
+
   // ---- 購読 ----
 
   private async fetchText(url: string, sub?: Subscription, timeout = FETCH_TIMEOUT): Promise<{ status: number; text: string; etag?: string; lastModified?: string }> {
@@ -1650,6 +1700,18 @@ export default class FeedianPlugin extends Plugin {
     if (!setting) return;
     setting.open();
     setting.openTabById(this.manifest.id);
+  }
+
+  /** 設定の「購読」の欄を開く（Feedly の G O「フィードの整理」） */
+  openSubscriptionSettings(): void {
+    this.openSettings();
+    const heading = this.i18n.t("settings.subscriptions");
+    // 設定の画面は開いたあとで描かれるので、次の描画を待って見出しを探す
+    window.setTimeout(() => {
+      const names = activeDocument.querySelectorAll<HTMLElement>(".modal.mod-settings .setting-item-heading .setting-item-name, .modal.mod-settings .setting-group-heading, .modal.mod-settings .setting-item-heading");
+      const el = [...names].find((n) => n.textContent?.trim() === heading);
+      el?.scrollIntoView({ block: "start" });
+    }, 100);
   }
 
   /** コマンドのいまのホットキー（無ければ ""）。id は "feedian:" を除いたもの */

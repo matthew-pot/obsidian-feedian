@@ -1,4 +1,4 @@
-// 記事のポップアップ：全文をこの中で読む。外側のクリックと Esc・O で閉じる。J・K で前後の記事、方向キーと周りの三角のボタンで上下左右の記事へ移る。
+// 記事のポップアップ：全文をこの中で読む。外側のクリックと Esc・O で閉じる。J・K で前後の記事、X で隠して次へ、方向キーと周りの三角のボタンで上下左右の記事へ移る。
 // 右側に、Vault の関連ノート・意外なつながり・似ている記事を、理由つきで出す。
 
 import { looksPartial } from "../fulltext";
@@ -46,6 +46,10 @@ export class ArticleModal extends Modal {
     s.register([], "=", rate("good"));
     s.register([], "-", rate("bad"));
     s.register([], "t", () => (void this.toggleTranslation(), false));
+    // X：既読にして隠し、次の記事へ（次が無ければ閉じる）。? はキーの一覧
+    s.register([], "x", () => (this.hideNow(), false));
+    s.register([], "?", () => (this.view.showShortcuts(), false));
+    s.register(["Shift"], "?", () => (this.view.showShortcuts(), false));
     // 方向キー：↑↓は同じ列の前後の記事、←→は隣の列の記事へ。入力欄（訳す先の言語の選択など）では、ふつうの働きのまま
     const nav = (dir: GridDir) => (evt: KeyboardEvent) => {
       const el = evt.target as HTMLElement | null;
@@ -99,6 +103,16 @@ export class ArticleModal extends Modal {
   }
 
   /** 訳文と原文を切り替える（コマンドからも使う） */
+  /** 開いている記事を既読にして隠し（Feedly の X）、次の記事を開く。次が無ければ閉じる */
+  hideNow(): void {
+    const a = this.plugin.store.get(this.path);
+    if (!a) return;
+    const next = this.view.step(this.path, 1);
+    if (next) void this.show(next);
+    else this.close();
+    void this.plugin.hideArticle(a);
+  }
+
   toggleTranslationNow(): void {
     void this.toggleTranslation();
   }
