@@ -7,6 +7,7 @@ import type { ArticleMeta } from "../types";
 import { looksPartial } from "../fulltext";
 import { looksGarbled } from "../charset";
 import { formatDateTime, timeAgo } from "./time";
+import { mergeStream } from "./stream-list";
 
 /** 一度に足す記事の数 */
 const BATCH = 4;
@@ -21,6 +22,8 @@ interface Item {
   translated: boolean;
   /** 自動で訳そうとしたか（原文に戻したあと、また勝手に訳さないため） */
   autoTried: boolean;
+  /** この記事の前の切れ目の「何件目か」（最初の記事には無い） */
+  sep?: HTMLElement;
 }
 
 export interface StreamOptions {
@@ -107,6 +110,24 @@ export class ArticleStream {
     return this.list.length;
   }
 
+  /**
+   * 並べる記事が変わったとき（更新で新しい記事が届いた、など）。読んでいる位置が動かないよう、
+   * もう並べた記事はそのまま残し、まだ並べていない分だけを新しい一覧にする（新しい記事は後ろに続く）
+   */
+  update(list: ArticleMeta[]): void {
+    const next = mergeStream(this.list, this.shown, list);
+    if (!next) return;
+    this.list = next;
+    const { t } = this.plugin.i18n;
+    this.items.forEach((item, n) => item.sep?.setText(t("stream.position", { n: n + 1, total: this.list.length })));
+    const end = this.inner.querySelector(":scope > .feedian-stream-end");
+    end?.remove();
+    // 終わりまで並べてあったなら、届いた記事をすぐ足す（終わりの印の近くにいても続けて読める）
+    if (this.shown < this.list.length) {
+      if (end) this.more();
+    } else this.renderEnd();
+  }
+
   /** 読んでいる記事 */
   currentArticle(): ArticleMeta | undefined {
     const item = this.items[this.current];
@@ -175,13 +196,14 @@ export class ArticleStream {
   private add(meta: ArticleMeta): void {
     const { t } = this.plugin.i18n;
     const n = this.items.length;
+    let sepText: HTMLElement | undefined;
     // 記事の切れ目：AutoPagerize のページの区切りのように、何件目かとフィードの名前を出す
     if (n > 0) {
       const sep = this.inner.createDiv("feedian-stream-sep");
-      sep.createSpan({ text: t("stream.position", { n: n + 1, total: this.list.length }) });
+      sepText = sep.createSpan({ text: t("stream.position", { n: n + 1, total: this.list.length }) });
     }
     const el = this.inner.createEl("article", { cls: "feedian-stream-item" });
-    const item: Item = { meta, el, expected: 60, translated: false, autoTried: false };
+    const item: Item = { meta, el, expected: 60, translated: false, autoTried: false, sep: sepText };
     this.items.push(item);
 
     const head = el.createDiv("feedian-stream-head");

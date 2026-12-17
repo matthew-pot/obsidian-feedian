@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.32.2 — 2026-12-17
+
+- Fixed: in one-column reading, articles that arrived while it was open were not added, and the count ("Article 2 of 6") stayed out of date until you switched modes. New articles now follow the ones already shown, so the place you are reading does not move.
+- Fixed: in one-column reading, pressing Good, Bad or Save could look unchanged with themes whose accent colour is close to the icon colour. The icon is now filled in, as on the cards and in the popup, with a tinted background and an outline.
+- A pressed Good or Bad button now just says "Rated Good" or "Rated Bad" when you point at it.
+
 ## 0.32.1 — 2026-12-17
 
 - In one-column reading, ↑/↓ now scroll the page as usual; J/K (or N/P) jump to the next or previous article.

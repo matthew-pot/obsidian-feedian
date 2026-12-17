@@ -1934,11 +1934,17 @@ button.feedian-side-arrow.is-next {
   display: flex;
   gap: 2px;
 }
-/* 押してあるボタン：色に加えて枠でも示す */
+/* 押してあるボタン：色に加えて背景と枠でも示す。強調色がアイコンの色に近いテーマもあるので、色だけに頼らない */
 .feedian-stream-actions .feedian-stream-action.is-active {
   color: var(--interactive-accent);
-  background: var(--background-modifier-hover);
+  background-color: color-mix(in srgb, var(--interactive-accent) 16%, transparent);
   box-shadow: inset 0 0 0 1px var(--interactive-accent);
+}
+/* 評価（Good・Bad）と保存は、カードやポップアップと同じく、アイコンを塗りつぶす */
+.feedian-stream-actions .feedian-stream-action.is-active svg.lucide-thumbs-up,
+.feedian-stream-actions .feedian-stream-action.is-active svg.lucide-thumbs-down,
+.feedian-stream-actions .feedian-stream-action.is-active svg.lucide-bookmark {
+  fill: currentColor;
 }
 .feedian-stream-title {
   margin: 8px 0 10px;

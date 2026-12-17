@@ -1381,6 +1381,7 @@ export class ReaderView extends ItemView {
     };
     if (keep && keep.key === key && (keep.size > 0 || !list.length)) {
       this.stream = keep;
+      keep.update(list);
       keep.refreshActions();
       arrows(keep);
       return;
