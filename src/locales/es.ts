@@ -29,6 +29,7 @@ const messages: Partial<Record<MessageKey, string>> = {
   "view.streamOff": "Volver a las columnas",
   "cmd.toggleStream": "Cambiar entre columnas y lectura en una columna",
   "cmd.toggleStreamScope": "Lectura en una columna: cambiar entre todas las fuentes y una columna a la vez",
+  "cmd.toggleCardScope": "Cambiar la vista de tarjetas entre todas las fuentes y por columna",
   "stream.scope": "Artículos para leer",
   "stream.all": "Todas las fuentes",
   "stream.byColumn": "Por columna",

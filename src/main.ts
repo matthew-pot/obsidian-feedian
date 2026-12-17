@@ -243,6 +243,7 @@ export default class FeedianPlugin extends Plugin {
     viewCmd("show-shortcuts", t("cmd.shortcuts"), (v) => v.showShortcuts());
     this.addCommand({ id: "toggle-sort-order", name: t("cmd.toggleSort"), callback: () => void this.setSortOrder(this.settings.sortOrder === "personal" ? "time" : "personal") });
     this.addCommand({ id: "toggle-stream", name: t("cmd.toggleStream"), callback: () => void this.setReadingMode(this.settings.readingMode === "stream" ? "columns" : "stream") });
+    this.addCommand({ id: "toggle-card-scope", name: t("cmd.toggleCardScope"), callback: () => void this.setCardScope(this.settings.cardScope === "all" ? "column" : "all") });
     this.addCommand({ id: "toggle-stream-scope", name: t("cmd.toggleStreamScope"), callback: () => void this.setStreamScope(this.settings.streamScope === "all" ? "column" : "all") });
     this.addCommand({ id: "cycle-media-filter", name: t("cmd.cycleMedia"), callback: () => void this.setMediaFilter(nextMedia(this.settings.mediaFilter)) });
     this.addCommand({ id: "toggle-card-style", name: t("cmd.toggleCardStyle"), callback: () => void this.toggleCardStyle() });
@@ -598,6 +599,13 @@ export default class FeedianPlugin extends Plugin {
   }
 
   /** 1列モードで、すべての列を混ぜるか、列ごとに読むか */
+  /** カードの表示で、全フィードを1つの格子にするか、列ごとに並べるか */
+  async setCardScope(scope: FeedianSettings["cardScope"]): Promise<void> {
+    this.settings.cardScope = scope;
+    await this.saveAll();
+    this.rerender();
+  }
+
   async setStreamScope(scope: FeedianSettings["streamScope"]): Promise<void> {
     this.settings.streamScope = scope;
     await this.saveAll();

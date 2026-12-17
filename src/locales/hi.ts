@@ -29,6 +29,7 @@ const messages: Partial<Record<MessageKey, string>> = {
   "view.streamOff": "कॉलम पर लौटें",
   "cmd.toggleStream": "कॉलम और एक कॉलम में पढ़ने के बीच बदलें",
   "cmd.toggleStreamScope": "एक कॉलम में पढ़ना: सभी फ़ीड और एक-एक कॉलम के बीच बदलें",
+  "cmd.toggleCardScope": "कार्ड दृश्य को सभी फ़ीड और कॉलम के अनुसार के बीच बदलें",
   "stream.scope": "पढ़ने के लेख",
   "stream.all": "सभी फ़ीड",
   "stream.byColumn": "कॉलम के अनुसार",

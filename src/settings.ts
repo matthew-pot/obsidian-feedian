@@ -29,6 +29,7 @@ export function defaultSettings(contentLang: string): FeedianSettings {
     mediaFilter: "all",
     readingMode: "columns",
     streamScope: "all",
+    cardScope: "column",
     columnOrder: [],
     columnNames: {},
     customColumns: [],

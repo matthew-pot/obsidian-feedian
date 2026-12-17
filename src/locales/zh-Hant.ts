@@ -29,6 +29,7 @@ const messages: Partial<Record<MessageKey, string>> = {
   "view.streamOff": "返回多欄顯示",
   "cmd.toggleStream": "在多欄顯示和單欄閱讀之間切換",
   "cmd.toggleStreamScope": "單欄閱讀：在全部訂閱來源和按欄之間切換",
+  "cmd.toggleCardScope": "在卡片檢視中切換全部訂閱來源和按欄",
   "stream.scope": "要讀的文章",
   "stream.all": "全部訂閱來源",
   "stream.byColumn": "按欄",

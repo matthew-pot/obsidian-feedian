@@ -52,6 +52,7 @@ export const COMMAND_ORDER = [
   "cycle-media-filter",
   "toggle-stream",
   "toggle-stream-scope",
+  "toggle-card-scope",
   // 列の構成
   "add-column",
   "add-note-column",

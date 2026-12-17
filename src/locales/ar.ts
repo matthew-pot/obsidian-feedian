@@ -29,6 +29,7 @@ const messages: Partial<Record<MessageKey, string>> = {
   "view.streamOff": "العودة إلى الأعمدة",
   "cmd.toggleStream": "التبديل بين الأعمدة والقراءة في عمود واحد",
   "cmd.toggleStreamScope": "القراءة في عمود واحد: التبديل بين كل الخلاصات وعمود واحد في كل مرة",
+  "cmd.toggleCardScope": "تبديل عرض البطاقات بين كل الخلاصات وحسب العمود",
   "stream.scope": "المقالات للقراءة",
   "stream.all": "كل الخلاصات",
   "stream.byColumn": "حسب العمود",

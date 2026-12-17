@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.34.0 — 2026-12-17
+
+- **All feeds in one card grid.** The card view now has the same **All feeds** / **By column** switch as one-column reading, above the cards. **All feeds** mixes the articles of every feed (up to 300, in the order you chose) into a grid of cards that fills the width, like an expanded column; **By column** is the usual view and stays the default. The command "Switch the card view between all feeds and by column" does the same. Going to a column (⌘K / Ctrl+K) from the grid switches back to By column.
+
 ## 0.33.0 — 2026-12-17
 
 - **Feedly's keyboard shortcuts.** The reader now answers to the keys listed in Feedly's help, in addition to the ones it already had:

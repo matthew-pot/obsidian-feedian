@@ -30,6 +30,10 @@ type PopRow = { icon: (box: HTMLElement) => void; text: string; count?: number; 
 const FEED_KEY = "feed:";
 /** 保存した記事だけを見るときの feedOnly（購読の id と重ならない） */
 const SAVED_VIEW = "\u0000saved";
+/** カードの表示の「全フィード」で、全記事を並べる1つの格子の key */
+const ALL_KEY = "\u0000all";
+/** 「全フィード」の格子に並べる記事の数 */
+const ALL_LIMIT = 300;
 /** G を押してから次のキーを待つ時間（ミリ秒） */
 const G_WAIT = 1500;
 /** ドラッグで運ぶフィードの印。独自の型なので、ノートなど Feedian の外に落としても何も起きない */
@@ -45,6 +49,8 @@ export interface Column {
   custom?: boolean;
   /** フィードのバーで選んだ一つのフィードの列か */
   feed?: boolean;
+  /** カードの表示の「全フィード」：全フィードの記事を混ぜた格子か */
+  all?: boolean;
   /** ノートの列：起点のノートのパス */
   note?: string;
   /** タグの列：タグ名（# なし） */
@@ -106,6 +112,8 @@ export class ReaderView extends ItemView {
   private stream: ArticleStream | null = null;
   /** 1列モードの「列ごと」で読んでいる列 */
   private streamCol: string | null = null;
+  /** 分野ごとの列の数（「全フィード」の格子にしていても、ふだんの列の数を見出しに出す） */
+  private columnCount = 0;
   /** G を押した時刻（G に続くキーで移動する。0 は待っていない） */
   private gAt = 0;
 
@@ -257,6 +265,22 @@ export class ReaderView extends ItemView {
     const ui = this.plugin.uiContentLang;
     // 種類で絞っているときは、記事の無い列を隠す
     const shown = media === "all" ? keys : keys.filter((k) => groups.get(k)!.length);
+    this.columnCount = shown.length;
+    // カードの表示の「全フィード」：分野で分けず、全記事を1つの格子に（2つの列にある記事は1つだけ）
+    if (this.cardAll()) {
+      this.expanded = ALL_KEY;
+      const seen = new Set<string>();
+      const mixed: ArticleMeta[] = [];
+      for (const k of shown)
+        for (const a of groups.get(k)!)
+          if (!seen.has(a.path)) {
+            seen.add(a.path);
+            mixed.push(a);
+          }
+      const label = t("stream.all");
+      return [{ key: ALL_KEY, label, base: label, all: true, items: this.sortItems(mixed).slice(0, ALL_LIMIT) }];
+    }
+    if (this.expanded === ALL_KEY) this.expanded = null;
     return shown.map((k) => {
       const rule = noteRules.find((r) => r.k === k);
       const items = groups.get(k)!;
@@ -396,7 +420,7 @@ export class ReaderView extends ItemView {
     const left = head.createDiv("feedian-head-left");
     left.createSpan({ cls: "feedian-brand", text: "Feedian" });
     const unread = this.plugin.store.all().filter((a) => !a.read).length;
-    left.createSpan({ cls: "feedian-status", text: t("view.status", { columns: this.columns.length, unread }) });
+    left.createSpan({ cls: "feedian-status", text: t("view.status", { columns: this.cardAll() ? this.columnCount : this.columns.length, unread }) });
     const personal = this.plugin.settings.sortOrder === "personal";
     const sortBtn = left.createEl("button", {
       cls: "feedian-sort",
@@ -542,6 +566,11 @@ export class ReaderView extends ItemView {
       bar.addEventListener("pointerdown", (e) => this.onSliderDown(e, bar));
     }
 
+    // 「全フィード」と「列ごと」の切り替え（1列モードと同じ形。フィードだけ・保存した記事だけを見ているときは出さない）
+    if (!this.feedOnly) {
+      const bar = root.createDiv("feedian-stream-bar feedian-card-bar");
+      this.renderScope(bar, this.plugin.settings.cardScope, (v) => void this.plugin.setCardScope(v));
+    }
     const stage = root.createDiv("feedian-stage");
     this.bodyEl = stage.createDiv("feedian-columns-viewport");
     this.trackEl = this.bodyEl.createDiv("feedian-track");
@@ -590,7 +619,9 @@ export class ReaderView extends ItemView {
     hint(["M"], t("view.hint.read"));
     hint(["+", "−"], t("view.hint.rate"));
     hint(["T"], t("view.hint.translate"));
-    if (ex >= 0) {
+    if (this.expanded === ALL_KEY) {
+      // 「全フィード」の格子には縮める先が無い
+    } else if (ex >= 0) {
       if (this.columns.length > 1) hint(["[", "]"], t("view.hint.switchGenre"));
       hint(["Esc"], t("view.hint.collapse"));
     } else if (this.columns.length > v) hint(["[", "]"], t("view.hint.slide"));
@@ -651,7 +682,7 @@ export class ReaderView extends ItemView {
     const hidden = !isEx && (c < this.off || c >= this.off + v);
     const sec = this.trackEl.createEl("section", { cls: "feedian-column" + (isEx ? " is-expanded" : "") });
     if (hidden) sec.setAttr("aria-hidden", "true");
-    if (!col.feed) this.acceptFeed(sec, col.key, col.label);
+    if (!col.feed && !col.all) this.acceptFeed(sec, col.key, col.label);
     const h = sec.createDiv("feedian-column-head");
     // 細い列では見出しを省略するので、名前の全体を説明にも出す
     const title = h.createSpan({ cls: "feedian-column-title", text: col.label, attr: { title: col.label } });
@@ -679,6 +710,8 @@ export class ReaderView extends ItemView {
     setIcon(rename, "pencil");
     rename.addEventListener("click", () => this.renameColumnOf(col));
     title.addEventListener("dblclick", () => this.renameColumnOf(col));
+    // 「全フィード」の格子：名前を変える・縮める・消す・動かすは無い（「列ごと」に戻すのは上の切り替えで）
+    if (col.all) rename.remove();
     const zoom = tools.createEl("button", {
       cls: "clickable-icon feedian-column-zoom",
       attr: { "aria-label": isEx ? t("view.collapse") : t("view.expand") },
@@ -686,6 +719,7 @@ export class ReaderView extends ItemView {
     if (hidden) zoom.tabIndex = -1;
     setIcon(zoom, isEx ? "minimize-2" : "maximize-2");
     zoom.addEventListener("click", () => (isEx ? this.collapse() : this.expand(col.key)));
+    if (col.all) zoom.remove();
     if (col.feed) {
       // フィードだけを見ているとき：縮める・消すの代わりに、絞り込みを解く
       zoom.remove();
@@ -693,11 +727,11 @@ export class ReaderView extends ItemView {
       setIcon(back, "x");
       back.addEventListener("click", () => this.showFeed(null));
     }
-    const remove = col.feed ? null : tools.createEl("button", { cls: "clickable-icon feedian-column-remove", attr: { "aria-label": t("view.removeColumn") } });
+    const remove = col.feed || col.all ? null : tools.createEl("button", { cls: "clickable-icon feedian-column-remove", attr: { "aria-label": t("view.removeColumn") } });
     if (remove && hidden) remove.tabIndex = -1;
     if (remove) setIcon(remove, "x");
     remove?.addEventListener("click", () => this.removeColumnOf(col));
-    if (!col.feed) this.makeDraggable(sec, h, col.key);
+    if (!col.feed && !col.all) this.makeDraggable(sec, h, col.key);
     const list = sec.createDiv("feedian-column-list");
     list.addEventListener("scroll", () => this.hideTip(), { passive: true });
     if (!col.items.length) {
@@ -1346,19 +1380,7 @@ export class ReaderView extends ItemView {
     const bar = root.createDiv("feedian-stream-bar");
     // このモードのときだけ出す切り替え。選んでいるものは背景・枠・太字でも示す（色だけに頼らない）
     if (!this.feedOnly) {
-      const group = bar.createDiv({ cls: "feedian-media feedian-stream-scope", attr: { role: "group", "aria-label": t("stream.scope") } });
-      for (const it of [
-        { v: "all" as const, icon: "layers", text: t("stream.all") },
-        { v: "column" as const, icon: "columns-3", text: t("stream.byColumn") },
-      ]) {
-        const on = it.v === scope;
-        const b = group.createEl("button", { cls: "feedian-media-btn" + (on ? " is-active" : ""), attr: { "aria-pressed": String(on), "aria-label": it.text } });
-        setIcon(b.createSpan({ cls: "feedian-media-icon" }), it.icon);
-        b.createSpan({ cls: "feedian-stream-scope-text", text: it.text });
-        b.onclick = () => {
-          if (!on) void this.plugin.setStreamScope(it.v);
-        };
-      }
+      this.renderScope(bar, scope, (v) => void this.plugin.setStreamScope(v));
     }
     const col = this.columns.find((c) => c.key === this.streamCol) ?? this.columns[this.sel.c] ?? this.columns[0]!;
     this.streamCol = col.key;
@@ -1414,6 +1436,29 @@ export class ReaderView extends ItemView {
     root.appendChild(this.stream.el);
     this.stream.attach();
     arrows(this.stream);
+  }
+
+  /** 「全フィード」と「列ごと」の切り替え（1列モードとカードの表示で共通）。選んでいるものは背景・枠・太字でも示す（色だけに頼らない） */
+  private renderScope(bar: HTMLElement, scope: "all" | "column", pick: (v: "all" | "column") => void): void {
+    const { t } = this.plugin.i18n;
+    const group = bar.createDiv({ cls: "feedian-media feedian-stream-scope", attr: { role: "group", "aria-label": t("stream.scope") } });
+    for (const it of [
+      { v: "all" as const, icon: "layers", text: t("stream.all") },
+      { v: "column" as const, icon: "columns-3", text: t("stream.byColumn") },
+    ]) {
+      const on = it.v === scope;
+      const b = group.createEl("button", { cls: "feedian-media-btn" + (on ? " is-active" : ""), attr: { "aria-pressed": String(on), "aria-label": it.text } });
+      setIcon(b.createSpan({ cls: "feedian-media-icon" }), it.icon);
+      b.createSpan({ cls: "feedian-stream-scope-text", text: it.text });
+      b.onclick = () => {
+        if (!on) pick(it.v);
+      };
+    }
+  }
+
+  /** カードの表示で、全フィードの記事を1つの格子にしているか */
+  private cardAll(): boolean {
+    return !this.feedOnly && !this.isStream() && this.plugin.settings.cardScope === "all";
   }
 
   /** 1列モードの「列ごと」で、読む列を変える */
@@ -1568,6 +1613,7 @@ export class ReaderView extends ItemView {
   /** 列を消す（フィードの列は確かめてから）。拡大していたら元に戻す */
   /** 列の名前を変える画面を開く（フィードだけを見ているときは、そのフィードの名前） */
   private renameColumnOf(col: Column): void {
+    if (col.all) return;
     if (this.feedOnly === SAVED_VIEW) return;
     if (col.feed && this.feedOnly) this.plugin.promptRenameFeed(this.feedOnly);
     else this.plugin.promptRenameColumn(col.key, col.base);
@@ -1633,7 +1679,7 @@ export class ReaderView extends ItemView {
   toggleExpand(): void {
     if (this.expanded !== null) return this.collapse();
     const col = this.columns[this.sel.c];
-    if (col && !col.feed) this.expand(col.key);
+    if (col && !col.feed && !col.all) this.expand(col.key);
   }
 
   /** タグの欄に移る */
@@ -1644,7 +1690,7 @@ export class ReaderView extends ItemView {
   /** 選択した列を消す。フィードだけを見ているときは、絞り込みを解く */
   removeSelectedColumn(): void {
     const col = this.columns[this.sel.c];
-    if (!col) return;
+    if (!col || col.all) return;
     if (col.feed) this.showFeed(null);
     else this.removeColumnOf(col);
   }
@@ -1678,7 +1724,7 @@ export class ReaderView extends ItemView {
   /** 通常の列表示に戻す。拡大していた列が見える位置にずらす */
   collapse(): void {
     if (this.feedOnly) return this.showFeed(null);
-    if (this.expanded === null) return;
+    if (this.expanded === null || this.expanded === ALL_KEY) return;
     this.expanded = null;
     const v = this.visible();
     if (this.sel.c < this.off || this.sel.c >= this.off + v) this.off = clampOffset(this.sel.c - Math.floor(v / 2), v, this.columns.length);
@@ -2017,7 +2063,7 @@ export class ReaderView extends ItemView {
     const { t } = this.plugin.i18n;
     const items: GoToItem[] = [{ kind: "saved", label: t("view.savedArticles"), go: () => this.showSaved() }];
     // 列（フィードだけを見ているときは、ふだんの列）
-    const cols = this.feedOnly ? this.normalOrder : this.columns.map((c) => c.key);
+    const cols = this.feedOnly || this.cardAll() ? this.allKeys : this.columns.map((c) => c.key);
     const ui = this.plugin.uiContentLang;
     for (const key of cols) {
       const col = this.columns.find((c) => c.key === key);
@@ -2030,6 +2076,13 @@ export class ReaderView extends ItemView {
 
   /** その列へ移る（1列モードの「列ごと」ならその列を読む。「全フィード」なら、列の表示に戻さず先頭の記事を選ぶだけ） */
   private goColumnKey(key: string): void {
+    // 「全フィード」の格子からは、「列ごと」に切り替えてその列へ
+    if (this.cardAll()) {
+      this.plugin.settings.cardScope = "column";
+      void this.plugin.saveAll();
+      this.expanded = null;
+      this.columns = this.buildColumns();
+    }
     if (this.feedOnly) {
       this.feedOnly = null;
       this.expanded = null;
@@ -2063,6 +2116,7 @@ export class ReaderView extends ItemView {
       return;
     }
     if (this.isStream()) return this.streamSideways(d);
+    if (this.cardAll()) return;
     const next = this.columns[this.sel.c + d];
     if (next) this.goColumnKey(next.key);
   }

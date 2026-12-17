@@ -29,6 +29,7 @@ const messages: Partial<Record<MessageKey, string>> = {
   "view.streamOff": "열 보기로 돌아가기",
   "cmd.toggleStream": "열 보기와 한 열 보기 전환",
   "cmd.toggleStreamScope": "한 열 보기에서 모든 피드와 열별 보기 전환",
+  "cmd.toggleCardScope": "카드 보기를 모든 피드와 열별로 전환",
   "stream.scope": "읽을 글",
   "stream.all": "모든 피드",
   "stream.byColumn": "열별",

@@ -29,6 +29,7 @@ const messages: Partial<Record<MessageKey, string>> = {
   "view.streamOff": "Kembali ke kolom",
   "cmd.toggleStream": "Beralih antara kolom dan membaca dalam satu kolom",
   "cmd.toggleStreamScope": "Membaca dalam satu kolom: beralih antara semua feed dan per kolom",
+  "cmd.toggleCardScope": "Alihkan tampilan kartu antara semua feed dan per kolom",
   "stream.scope": "Artikel untuk dibaca",
   "stream.all": "Semua feed",
   "stream.byColumn": "Per kolom",

@@ -69,6 +69,8 @@ export interface FeedianSettings {
   readingMode: "columns" | "stream";
   /** 1列モードで並べる記事。all：すべての列を混ぜる、column：列ごと */
   streamScope: "all" | "column";
+  /** カードの表示で並べる記事。column：分野ごとの列、all：全フィードの記事を混ぜて、画面いっぱいの格子に */
+  cardScope: "all" | "column";
   /** 見せる記事の種類。all：区別しない、text：動画以外、video：動画（YouTube など）だけ */
   mediaFilter: "all" | "text" | "video";
   /** 列の中の並べ方。time：届いた順（新しい順）、personal：関心に合う順 */

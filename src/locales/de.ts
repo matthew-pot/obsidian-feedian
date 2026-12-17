@@ -29,6 +29,7 @@ const messages: Partial<Record<MessageKey, string>> = {
   "view.streamOff": "Zurück zu den Spalten",
   "cmd.toggleStream": "Zwischen Spalten und Lesen in einer Spalte wechseln",
   "cmd.toggleStreamScope": "Lesen in einer Spalte: zwischen allen Feeds und einzelnen Spalten wechseln",
+  "cmd.toggleCardScope": "Kartenansicht zwischen allen Feeds und nach Spalte umschalten",
   "stream.scope": "Zu lesende Artikel",
   "stream.all": "Alle Feeds",
   "stream.byColumn": "Nach Spalte",

@@ -30,6 +30,7 @@ const messages: Partial<Record<MessageKey, string>> = {
   "view.streamOff": "Revenir aux colonnes",
   "cmd.toggleStream": "Basculer entre les colonnes et la lecture sur une colonne",
   "cmd.toggleStreamScope": "Lecture sur une colonne : basculer entre tous les flux et une colonne à la fois",
+  "cmd.toggleCardScope": "Basculer la vue en cartes entre tous les flux et par colonne",
   "stream.scope": "Articles à lire",
   "stream.all": "Tous les flux",
   "stream.byColumn": "Par colonne",

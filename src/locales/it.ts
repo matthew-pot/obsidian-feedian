@@ -29,6 +29,7 @@ const messages: Partial<Record<MessageKey, string>> = {
   "view.streamOff": "Torna alle colonne",
   "cmd.toggleStream": "Passa tra colonne e lettura in una colonna",
   "cmd.toggleStreamScope": "Lettura in una colonna: passa tra tutti i feed e una colonna alla volta",
+  "cmd.toggleCardScope": "Alterna la vista a schede tra tutti i feed e per colonna",
   "stream.scope": "Articoli da leggere",
   "stream.all": "Tutti i feed",
   "stream.byColumn": "Per colonna",
