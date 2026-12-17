@@ -10,6 +10,7 @@ import { formatDateTime, timeAgo } from "./time";
 import type { RelatedHit } from "../related/engine";
 import { formatWhy } from "./why";
 import { addTargetOptions } from "./target-options";
+import { AskPanel } from "./ask-panel";
 
 export class ArticleModal extends Modal {
   onClosed: (() => void) | null = null;
@@ -20,6 +21,10 @@ export class ArticleModal extends Modal {
   private renderToken = 0;
   /** 上下左右の三角のボタン（枠に置き、記事を替えても作り直さない） */
   private navButtons = new Map<GridDir, HTMLButtonElement>();
+  /** 右側の「AI に聞く」の欄（記事を替えても作り直さず、やりとりだけ替える） */
+  private ask: AskPanel;
+  /** 開いたら「AI に聞く」の欄に移る（/ キーで開いたとき） */
+  askOnOpen = false;
 
   constructor(
     private plugin: FeedianPlugin,
@@ -36,7 +41,13 @@ export class ArticleModal extends Modal {
     };
     // 先に登録したものから調べられるので、リーダー全体の移動（⌘K・G に続くキー・Shift+J/K・Shift+A）を最初に置く。
     // 当たらなければ undefined を返し、下の記事のキー（O・T など）へ回す
-    s.register(null, null, (evt) => (this.view.popupKey(evt, () => this.close()) ? false : undefined));
+    // 質問欄などに文字を打っているあいだは、1文字のキー（O で閉じる、J/K など）を記事の操作にしない。Esc と、修飾キーつきのホットキーはそのまま
+    s.register(null, null, (evt) => {
+      const el = evt.target as HTMLElement | null;
+      const typing = !!el && (/^(INPUT|TEXTAREA|SELECT)$/.test(el.tagName) || el.isContentEditable);
+      if (typing) return evt.key === "Escape" || evt.metaKey || evt.ctrlKey || evt.altKey ? undefined : true;
+      return this.view.popupKey(evt, () => this.close()) ? false : undefined;
+    });
     s.register([], "o", close);
     s.register([], "j", () => (this.go(1), false));
     s.register([], "k", () => (this.go(-1), false));
@@ -53,6 +64,8 @@ export class ArticleModal extends Modal {
     s.register([], "x", () => (this.hideNow(), false));
     s.register([], "?", () => (this.view.showShortcuts(), false));
     s.register(["Shift"], "?", () => (this.view.showShortcuts(), false));
+    // /：この記事について AI に聞く
+    s.register([], "/", () => (this.ask.focus(), false));
     // 方向キー：↑↓は同じ列の前後の記事、←→は隣の列の記事へ。入力欄（訳す先の言語の選択など）では、ふつうの働きのまま
     const nav = (dir: GridDir) => (evt: KeyboardEvent) => {
       const el = evt.target as HTMLElement | null;
@@ -65,6 +78,12 @@ export class ArticleModal extends Modal {
     s.register([], "ArrowLeft", nav("left"));
     s.register([], "ArrowRight", nav("right"));
     this.makeNavButtons();
+    this.ask = new AskPanel(plugin, this.component);
+  }
+
+  /** 「AI に聞く」の欄に移る（/ キーとコマンド） */
+  focusAsk(): void {
+    this.ask.focus();
   }
 
   /** ポップアップの外側（上下左右の余白）に、移る方向の三角のボタンを置く。中に置くと本文に重なる */
@@ -158,6 +177,14 @@ export class ArticleModal extends Modal {
     const scroller = main.createDiv("feedian-article-scroll");
     scroller.setAttr("tabindex", "0");
     const aside = layout.createDiv("feedian-article-aside");
+    aside.appendChild(this.ask.el);
+    this.ask.setArticle(path);
+    if (this.askOnOpen) {
+      this.askOnOpen = false;
+      // 開いた直後は Obsidian がポップアップ自体にフォーカスを移すので、描き終えてから欄に移る
+      this.containerEl.win.setTimeout(() => this.ask.focus(), 50);
+    }
+    const related = aside.createDiv("feedian-related-list");
     this.renderTop();
 
     // サイトのロゴは記事の画像ではないので、大きくは出さない
@@ -179,8 +206,8 @@ export class ArticleModal extends Modal {
       e.preventDefault();
       this.plugin.openOriginal(this.plugin.store.get(path));
     });
-    scroller.focus({ preventScroll: true });
-    void this.renderRelated(aside, path, token);
+    if (!aside.contains(activeDocument.activeElement)) scroller.focus({ preventScroll: true });
+    void this.renderRelated(related, path, token);
 
     // 他の言語の記事は、本文を訳文に置き換えて見せる。訳しているあいだ原文は出さない
     const translate = this.translateOnOpen || this.plugin.shouldAutoTranslate(path);

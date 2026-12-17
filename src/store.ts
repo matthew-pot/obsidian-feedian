@@ -4,6 +4,7 @@
 import { looksPartial } from "./fulltext";
 import { App, TFile, normalizePath, stringifyYaml, htmlToMarkdown, getFrontMatterInfo, Events } from "obsidian";
 import type { ArticleMeta, Rating, Subscription } from "./types";
+import { addAskEntry, splitAskSection } from "./ask";
 import type { ParsedItem } from "./feeds/parse";
 
 /** 記事の印（ノートのプロパティ） */
@@ -206,7 +207,8 @@ export class ArticleStore extends Events {
   async readBody(path: string): Promise<{ body: string; translation: string | null }> {
     const f = this.app.vault.getFileByPath(path);
     if (!f) return { body: "", translation: null };
-    const text = await this.app.vault.cachedRead(f);
+    // 「AI に聞いたこと」の欄は本文でも訳文でもない
+    const text = splitAskSection(await this.app.vault.cachedRead(f)).rest;
     const info = getFrontMatterInfo(text);
     const rest = text.slice(info.contentStart);
     const s = rest.indexOf(TR_START);
@@ -222,21 +224,33 @@ export class ArticleStore extends Events {
   async replaceBody(path: string, body: string): Promise<void> {
     const f = this.app.vault.getFileByPath(path);
     if (!f) return;
-    await this.app.vault.process(f, (text) => {
+    await this.app.vault.process(f, (whole) => {
+      // 「AI に聞いたこと」の欄は残す
+      const { rest: text, section } = splitAskSection(whole);
       const info = getFrontMatterInfo(text);
       const head = text.slice(0, info.contentStart);
-      return `${head}\n${body.trim()}\n`;
+      return `${head}\n${body.trim()}\n${section ? `\n${section}\n` : ""}`;
     });
   }
 
   async writeTranslation(path: string, translation: string): Promise<void> {
     const f = this.app.vault.getFileByPath(path);
     if (!f) return;
-    await this.app.vault.process(f, (text) => {
+    await this.app.vault.process(f, (whole) => {
+      // 「AI に聞いたこと」の欄は残し、訳文のあとに置く
+      const { rest: text, section } = splitAskSection(whole);
       const s = text.indexOf(TR_START);
       const base = s >= 0 ? text.slice(0, s).trimEnd() : text.trimEnd();
-      return `${base}\n\n${TR_START}\n${translation.trim()}\n${TR_END}\n`;
+      return `${base}\n\n${TR_START}\n${translation.trim()}\n${TR_END}\n${section ? `\n${section}\n` : ""}`;
     });
+  }
+
+  /** 「AI に聞いたこと」の欄に1件書き足す（欄が無ければ見出しを付けて作る） */
+  async appendAsk(path: string, entry: string, heading: string): Promise<boolean> {
+    const f = this.app.vault.getFileByPath(path);
+    if (!f) return false;
+    await this.app.vault.process(f, (text) => addAskEntry(text, entry, heading));
+    return true;
   }
 
   /** 上限を超えた分を古い順に削除する。削除した件数を返す。 */

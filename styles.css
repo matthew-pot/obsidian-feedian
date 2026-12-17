@@ -2099,3 +2099,124 @@ button.feedian-side-arrow.is-next {
   color: var(--text-faint);
   font-size: var(--font-ui-smaller);
 }
+
+/* 記事のポップアップの「AI に聞く」の欄（関連ノートの上） */
+.feedian-ask {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--background-modifier-border);
+}
+.feedian-ask-head {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.feedian-article-aside .feedian-ask-head h3 {
+  margin: 0;
+}
+.feedian-ask-icon {
+  display: flex;
+  color: var(--text-accent);
+}
+.feedian-ask-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  align-items: center;
+}
+.feedian-ask-controls select,
+.feedian-ask-controls input {
+  font-size: var(--font-ui-smaller);
+  height: auto;
+  min-width: 0;
+  max-width: 100%;
+}
+.feedian-ask-model {
+  flex: 1 1 90px;
+}
+/* ウェブ検索：押してあるときは色に加えて枠でも示す */
+.feedian-ask-web.is-active {
+  color: var(--interactive-accent);
+  box-shadow: inset 0 0 0 1px var(--interactive-accent);
+}
+.feedian-ask-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.feedian-ask-suggest {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+.feedian-ask-suggest button.feedian-ask-chip {
+  height: auto;
+  padding: 2px 10px;
+  border-radius: 999px;
+  font-size: var(--font-ui-smaller);
+  white-space: normal;
+  text-align: start;
+}
+.feedian-ask-q {
+  align-self: flex-end;
+  max-width: 92%;
+  padding: 4px 10px;
+  border-radius: 10px;
+  background: var(--background-modifier-hover);
+  font-size: var(--font-ui-small);
+  white-space: pre-wrap;
+}
+.feedian-ask-a {
+  font-size: var(--font-ui-small);
+  overflow-wrap: anywhere;
+  user-select: text;
+}
+.feedian-ask-a > :first-child {
+  margin-top: 4px;
+}
+.feedian-ask-wait {
+  color: var(--text-muted);
+  font-size: var(--font-ui-small);
+  font-style: italic;
+}
+.feedian-ask-error {
+  color: var(--text-error);
+  font-size: var(--font-ui-small);
+}
+.feedian-ask-retry {
+  margin-inline-start: 6px;
+}
+.feedian-ask-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  color: var(--text-faint);
+  font-size: var(--font-ui-smaller);
+}
+.feedian-ask-foot button.feedian-ask-save {
+  height: auto;
+  padding: 2px 8px;
+  font-size: var(--font-ui-smaller);
+}
+/* 保存したら、色だけでなく太字と枠でも示す */
+.feedian-ask-foot button.feedian-ask-save.is-done {
+  font-weight: var(--font-semibold);
+  box-shadow: inset 0 0 0 1px var(--interactive-accent);
+}
+.feedian-ask-form {
+  display: flex;
+  gap: 6px;
+  align-items: flex-end;
+}
+.feedian-ask-input {
+  flex: 1 1 auto;
+  min-width: 0;
+  resize: vertical;
+  font-size: var(--font-ui-small);
+}
+.feedian-ask-send.is-running {
+  background: var(--background-modifier-error);
+}

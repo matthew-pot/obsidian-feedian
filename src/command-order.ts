@@ -16,6 +16,7 @@ export const COMMAND_ORDER = [
   "hide-article",
   "mark-all-read",
   "translate-article",
+  "ask-ai",
   "view-original",
   "translate-web-page",
   "close-article",

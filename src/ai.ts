@@ -108,8 +108,10 @@ export function findClaude(custom: string): string | null {
   return candidates.find((p) => n.existsSync(p)) ?? null;
 }
 
-function run(n: NodeLike, cmd: string, args: string[], input: string, cwd?: string): Promise<string> {
+/** signal で止められる（止めたら子プロセスを終わらせる）。timeout は待つ上限（ミリ秒） */
+function run(n: NodeLike, cmd: string, args: string[], input: string, cwd?: string, signal?: AbortSignal, timeout = TIMEOUT_MS): Promise<string> {
   return new Promise((resolve, reject) => {
+    if (signal?.aborted) return reject(new AbortError());
     const sep = n.platform === "win32" ? ";" : ":";
     const extra = n.platform === "win32" ? [] : ["/opt/homebrew/bin", "/usr/local/bin", `${n.homedir()}/.local/bin`];
     const env = { ...n.env, PATH: [n.env.PATH ?? "", ...extra].filter(Boolean).join(sep) };
@@ -119,7 +121,12 @@ function run(n: NodeLike, cmd: string, args: string[], input: string, cwd?: stri
     const timer = window.setTimeout(() => {
       child.kill();
       reject(new Error("Claude Code: timeout"));
-    }, TIMEOUT_MS);
+    }, timeout);
+    signal?.addEventListener("abort", () => {
+      window.clearTimeout(timer);
+      child.kill();
+      reject(new AbortError());
+    });
     child.stdout.on("data", (b) => (out += b.toString()));
     child.stderr.on("data", (b) => (err += b.toString()));
     child.on("error", (e) => {
@@ -135,6 +142,19 @@ function run(n: NodeLike, cmd: string, args: string[], input: string, cwd?: stri
     child.stdin.end();
   });
 }
+
+/** 利用者が止めた（エラーとしては知らせない） */
+export class AbortError extends Error {
+  constructor() {
+    super("aborted");
+  }
+}
+
+/**
+ * 利用者が Claude Code に設定した出力スタイル（説明を足す「Explanatory」など）を、Feedian からの呼び出しでは使わない。
+ * --settings はほかの設定より優先され、書いたキーだけを差し替える（認証などの設定はそのまま）
+ */
+const PLAIN_OUTPUT = ["--settings", JSON.stringify({ outputStyle: "default" })];
 
 function systemPrompt(target: string): string {
   const lang = englishName(target);
@@ -163,7 +183,7 @@ export async function claudeTranslate(texts: string[], target: string, opts: Cla
   if (!n) throw new Error("Claude Code: desktop only");
   const cmd = findClaude(opts.path);
   if (!cmd) throw new Error("Claude Code: not found");
-  const args = ["-p", "--output-format", "text", "--tools", "", "--strict-mcp-config", "--no-session-persistence", "--system-prompt", systemPrompt(target)];
+  const args = ["-p", "--output-format", "text", "--tools", "", "--strict-mcp-config", "--no-session-persistence", ...PLAIN_OUTPUT, "--system-prompt", systemPrompt(target)];
   if (opts.model.trim()) args.push("--model", opts.model.trim());
   if (opts.effort) args.push("--effort", opts.effort);
 
@@ -232,6 +252,7 @@ export async function claudeFindSources(query: string, languages: string[], coun
     "WebSearch",
     "--strict-mcp-config",
     "--no-session-persistence",
+    ...PLAIN_OUTPUT,
     "--system-prompt",
     SEARCH_PROMPT,
   ];
@@ -268,6 +289,8 @@ export function parseSources(reply: string): WebSource[] {
 export interface CodexOptions {
   path: string;
   model: string;
+  /** 思考量（model_reasoning_effort：minimal・low・medium・high・xhigh）。空なら Codex の既定 */
+  effort?: string;
   urgent?: boolean;
 }
 
@@ -285,7 +308,7 @@ export function findCodex(custom: string): string | null {
 }
 
 /** Codex に一度頼み、最後の返答を返す。入力は標準入力で渡す（Codex は <stdin> として受け取る） */
-async function codexAsk(prompt: string, input: string, opts: CodexOptions, search: boolean): Promise<string> {
+async function codexAsk(prompt: string, input: string, opts: CodexOptions, search: boolean, signal?: AbortSignal, timeout?: number): Promise<string> {
   const n = node();
   if (!n) throw new Error("Codex: desktop only");
   const cmd = findCodex(opts.path);
@@ -313,9 +336,10 @@ async function codexAsk(prompt: string, input: string, opts: CodexOptions, searc
     out,
   ];
   if (opts.model.trim()) args.push("-m", opts.model.trim());
+  if (opts.effort) args.push("-c", `model_reasoning_effort="${opts.effort}"`);
   args.push(prompt);
   try {
-    await run(n, cmd, args, input, dir);
+    await run(n, cmd, args, input, dir, signal, timeout);
     return n.readFileSync(out, "utf8");
   } finally {
     n.rmSync(dir, { recursive: true, force: true });
@@ -344,6 +368,8 @@ export interface GatewayOptions {
   model: string;
   /** ウェブ検索を頼む（web_search_options を付ける。対応するゲートウェイとモデルだけ） */
   webSearch?: boolean;
+  /** 思考量（reasoning_effort：low・medium・high）。空なら送らない */
+  effort?: string;
   urgent?: boolean;
 }
 
@@ -361,9 +387,12 @@ async function gatewayAsk(system: string, user: string, opts: GatewayOptions, se
     ],
   };
   if (search) body.web_search_options = {};
+  if (opts.effort) body.reasoning_effort = opts.effort;
   const headers: Record<string, string> = { "Content-Type": "application/json" };
   if (opts.key.trim()) headers.Authorization = `Bearer ${opts.key.trim()}`;
   const res = await requestUrl({ url: `${opts.url.trim().replace(/\/+$/, "")}/chat/completions`, method: "POST", headers, body: JSON.stringify(body), throw: false });
+  // 思考量を受け付けないモデルには、付けずに送り直す
+  if (res.status === 400 && opts.effort) return gatewayAsk(system, user, { ...opts, effort: "" }, search);
   if (res.status !== 200) {
     const msg = (() => {
       try {
@@ -700,4 +729,62 @@ export async function localTranslate(texts: string[], target: string, opts: Loca
     out.push(...(await localTranslateBatch(b, target, opts)));
   }
   return out;
+}
+
+// ---- 記事について AI に聞く（src/ask.ts がプロンプトを作る） ----
+
+export type AskEngineId = "claude" | "codex" | "gateway" | "local";
+
+export interface AskRequest {
+  system: string;
+  input: string;
+  /** ウェブ検索を許す（Claude Code・Codex・ゲートウェイだけ） */
+  webSearch: boolean;
+  signal?: AbortSignal;
+  claude?: ClaudeOptions;
+  codex?: CodexOptions;
+  gateway?: GatewayOptions;
+  local?: LocalOptions;
+}
+
+/** 考える量が多いと時間がかかるので、翻訳より長く待つ */
+const ASK_TIMEOUT_MS = 600_000;
+
+/** 記事について一度聞き、答え（Markdown）を返す。記事の本文は外から来た文章なので、ツールはウェブ検索を許したときだけ、その2つに限る */
+export async function askAI(engine: AskEngineId, req: AskRequest): Promise<string> {
+  if (engine === "claude") {
+    const n = node();
+    if (!n) throw new Error("Claude Code: desktop only");
+    const o = req.claude ?? { path: "", model: "" };
+    const cmd = findClaude(o.path);
+    if (!cmd) throw new Error("Claude Code: not found");
+    const tools = req.webSearch ? "WebSearch,WebFetch" : "";
+    const args = ["-p", "--output-format", "text", "--tools", tools, ...(tools ? ["--allowedTools", tools] : []), "--strict-mcp-config", "--no-session-persistence", ...PLAIN_OUTPUT, "--system-prompt", req.system];
+    if (o.model.trim()) args.push("--model", o.model.trim());
+    if (o.effort) args.push("--effort", o.effort);
+    return (await urgent.run(() => run(n, cmd, args, req.input, undefined, req.signal, ASK_TIMEOUT_MS))).trim();
+  }
+  if (engine === "codex") {
+    const prompt = `${req.system}\n${req.webSearch ? "You may use web search. Do not run commands or read files." : "Do not run commands, read files or use any tool."} The request is in <stdin>.`;
+    return (await urgent.run(() => codexAsk(prompt, req.input, req.codex ?? { path: "", model: "" }, req.webSearch, req.signal, ASK_TIMEOUT_MS))).trim();
+  }
+  // ゲートウェイとローカルは通信を途中で切れないので、止めたら答えを待たずに終える（届いた答えは捨てる）
+  if (engine === "gateway") {
+    if (!req.gateway) throw new Error("Gateway: set the URL and the model");
+    const o = req.gateway;
+    return (await untilAborted(urgent.run(() => gatewayAsk(req.system, req.input, o, req.webSearch)), req.signal)).trim();
+  }
+  if (!req.local) throw new Error("Local AI: set the server and the model");
+  const o = req.local;
+  return (await untilAborted(urgent.run(() => localAsk(req.system, req.input, o, null)), req.signal)).trim();
+}
+
+/** signal で止められたら、job を待たずに AbortError で終える */
+function untilAborted<T>(job: Promise<T>, signal?: AbortSignal): Promise<T> {
+  if (!signal) return job;
+  if (signal.aborted) return Promise.reject(new AbortError());
+  return new Promise<T>((resolve, reject) => {
+    signal.addEventListener("abort", () => reject(new AbortError()));
+    job.then(resolve, reject);
+  });
 }

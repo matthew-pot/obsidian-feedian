@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.35.0 — 2026-12-18
+
+- **Ask AI about an article.** Press **/** (or run "Ask AI about the article") to open the article with a question box beside it, above the related notes, as Feedly's Ask AI does. Ask anything about the article, follow up, or start from one of the suggestions (summary, background, key points). The answer is written in your reading language. **Save to note** appends a question and its answer to the article's note, under its own heading, separate from the article text.
+  - Choose the AI (Claude Code, Codex, an API gateway or a local LLM), the model and the thinking level right in the box, or in the new **Ask AI** section of the settings; both stay in step. Claude Code starts with Opus at medium thinking. Opus answers most carefully but uses more of a Claude subscription's limits; switch to Sonnet or Haiku for quicker answers.
+  - The globe button lets the AI search the web for this article until you close it. It is off by default, and is not offered for a local LLM.
+  - **Stop** cancels a question that takes too long; your question goes back into the box.
+  - Conversations are kept per article until you quit Obsidian.
+- The interest tags box moved from **/** to **#**. The command "Go to interest tags" is unchanged.
+- Feedian's own calls to Claude Code no longer follow an output style you set for Claude Code (such as Explanatory), so translations and answers contain only what was asked for.
+- Fixed: changing a setting could show an error when the reader's tab had not been opened since Obsidian started.
+
 ## 0.34.1 — 2026-12-18
 
 - Fixed: ⌘K / Ctrl+K, the keys after G, Shift+J/K and Shift+A could do nothing. Obsidian handles keys before the reader sees them, so a hotkey such as ⌘K was taken first, and inside an open article only the article's own keys worked. The reader now receives its keys through Obsidian's own mechanism for views, ahead of hotkeys, and these keys also work with an article open (⌘K, G then a key and Shift+J/K close the article first).

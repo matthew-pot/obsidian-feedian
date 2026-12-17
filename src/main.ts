@@ -14,6 +14,9 @@ import { parseFeed, discoverFeeds, discoverIcons, youtubeFeedUrl, youtubeNoShort
 import { clampLead, leadFromWeights } from "./catalog/priority";
 import { languageOrder, resolveTag, tagQuotas, searchCatalog, suggestFeeds, type Catalog, type CatalogFeed, type SearchHit, type Suggestion } from "./catalog/catalog";
 import { topField, normalizeTerm } from "./catalog/vocab";
+import { askAI, localReady, type AskEngineId } from "./ai";
+import { askInput, askNoteEntry, askSystemPrompt, type AskTurn } from "./ask";
+import { formatDateTime } from "./view/time";
 import { type WebSource, claudeFindSources, codexFindSources, gatewayFindSources, aiAvailable, findClaude, findCodex, gatewayReady, LOCAL_MIN_CHARS_PER_SEC, markLocalSlow, onLocalSlow } from "./ai";
 import { rankFound, resolveSource, type FoundFeed } from "./feeds/discover";
 import { newsFeedUrl, newsLanguage, newsMarket } from "./feeds/news";
@@ -258,6 +261,8 @@ export default class FeedianPlugin extends Plugin {
     this.addCommand({ id: "import-subscriptions", name: t("io.cmdImport"), callback: () => this.pickImportFile() });
     viewCmd("rate-bad", t("cmd.bad"), (v) => void this.rate(this.currentArticle(v), "bad"));
     // T と同じ：記事を開いていれば訳文と原文を切り替え、開いていなければ訳して開く
+    // / と同じ：記事を開いていればその記事、開いていなければ選んだ記事を開いて、「AI に聞く」の欄へ
+    viewCmd("ask-ai", t("cmd.ask"), (v) => v.openSelected(false, true));
     viewCmd("translate-article", t("cmd.translate"), (v) => (v.articleModal ? v.articleModal.toggleTranslationNow() : v.openSelected(true)));
 
     // 設定の画面は、コマンドを登録した後に足す（Obsidian 1.13 以降は addSettingTab の時点で行の定義を読み、コマンドの一覧もそこに入る）
@@ -342,7 +347,12 @@ export default class FeedianPlugin extends Plugin {
   async loadAll(): Promise<void> {
     const raw = ((await this.loadData()) ?? {}) as Partial<FeedianData>;
     const defaults = defaultSettings(this.uiContentLang);
-    this.settings = { ...defaults, ...(raw.settings ?? {}), translation: { ...defaults.translation, ...(raw.settings?.translation ?? {}) }, x: { ...defaults.x, ...(raw.settings?.x ?? {}) } };
+    const rawAsk = raw.settings?.ask;
+    this.settings = {
+      ...defaults,
+      ...(raw.settings ?? {}),
+      ask: { ...defaults.ask, ...(rawAsk ?? {}), models: { ...defaults.ask.models, ...(rawAsk?.models ?? {}) }, efforts: { ...defaults.ask.efforts, ...(rawAsk?.efforts ?? {}) } },
+      translation: { ...defaults.translation, ...(raw.settings?.translation ?? {}) }, x: { ...defaults.x, ...(raw.settings?.x ?? {}) } };
     // 前の既定のままの人を、今の既定に移す（それぞれ一度だけ）
     const version = raw.settings ? (raw.settingsVersion ?? 0) : SETTINGS_VERSION;
     const tr = this.settings.translation;
@@ -627,7 +637,8 @@ export default class FeedianPlugin extends Plugin {
   }
 
   rerender(): void {
-    for (const leaf of this.app.workspace.getLeavesOfType(VIEW_TYPE)) (leaf.view as ReaderView).render();
+    // まだ読み込まれていないタブ（Obsidian の遅延読み込み）は、開いたときに描かれるので飛ばす
+    for (const leaf of this.app.workspace.getLeavesOfType(VIEW_TYPE)) if (leaf.view instanceof ReaderView) leaf.view.render();
   }
 
   // ---- 名前 ----
@@ -1139,6 +1150,85 @@ export default class FeedianPlugin extends Plugin {
       await this.store.setFlag(a.path, "hidden", false);
       if (!wasRead) await this.store.setFlag(a.path, "read", false);
     });
+  }
+
+  // ---- 記事について AI に聞く ----
+
+  /** 記事について聞くのに使える AI（この端末で動くもの・設定が済んだもの）。順は auto で選ぶ順 */
+  askEngines(): AskEngineId[] {
+    const tr = this.settings.translation;
+    const list: AskEngineId[] = [];
+    if (aiAvailable() && findClaude(tr.claudePath)) list.push("claude");
+    if (aiAvailable() && findCodex(tr.codexPath)) list.push("codex");
+    if (gatewayReady({ url: tr.gatewayUrl, model: this.askModel("gateway") })) list.push("gateway");
+    if (localReady({ url: tr.localUrl, model: this.askModel("local") })) list.push("local");
+    return list;
+  }
+
+  /** いま使う AI（設定の AI が使えなければ、使えるものの最初）。使えるものが無ければ null */
+  askEngine(): AskEngineId | null {
+    const list = this.askEngines();
+    const want = this.settings.ask.engine;
+    return want !== "auto" && list.includes(want) ? want : (list[0] ?? null);
+  }
+
+  /** その AI のモデル。空ならその AI の既定（ゲートウェイとローカルは翻訳の設定のモデル） */
+  askModel(e: AskEngineId): string {
+    const m = this.settings.ask.models[e]?.trim() ?? "";
+    if (m) return m;
+    if (e === "gateway") return this.settings.translation.gatewayModel.trim();
+    if (e === "local") return this.settings.translation.localModel.trim();
+    return "";
+  }
+
+  /** AI の名前（設定と、ノートに残す「答えた AI」に使う） */
+  askEngineName(e: AskEngineId): string {
+    const { t } = this.i18n;
+    return e === "claude" ? "Claude Code" : e === "codex" ? "Codex" : e === "gateway" ? t("settings.providerGateway") : t("ask.local");
+  }
+
+  /** ポップアップの欄で変えたものも、設定として残す */
+  async setAsk(change: { engine?: AskEngineId; model?: string; effort?: string }): Promise<void> {
+    const a = this.settings.ask;
+    if (change.engine) a.engine = change.engine;
+    const e = change.engine ?? this.askEngine();
+    if (e && change.model !== undefined) a.models[e] = change.model;
+    if (e && change.effort !== undefined) a.efforts[e] = change.effort;
+    await this.saveAll();
+  }
+
+  /**
+   * 記事について一度聞く。history はこの記事についての前のやりとり。答え（Markdown）と、答えた AI の名前（モデルつき）を返す。
+   * 本文は原文（訳文ではない）。要約しかない記事でも、ポップアップが取った全文がノートにあればそれを使う
+   */
+  async askArticle(path: string, history: AskTurn[], question: string, webSearch: boolean, signal?: AbortSignal): Promise<{ answer: string; label: string }> {
+    const engine = this.askEngine();
+    if (!engine) throw new Error(this.i18n.t("ask.noEngine"));
+    const meta = this.store.get(path);
+    if (!meta) throw new Error("Feedian: article not found");
+    const { body } = await this.store.readBody(path);
+    const tr = this.settings.translation;
+    const model = this.askModel(engine);
+    const effort = this.settings.ask.efforts[engine] ?? "";
+    const web = webSearch && engine !== "local";
+    const answer = await askAI(engine, {
+      system: askSystemPrompt(this.translateTarget(), web),
+      input: askInput({ title: meta.title, feed: this.feedNameOf(meta), url: meta.url, published: meta.published, body: body || meta.summary }, history, question),
+      webSearch: web,
+      signal,
+      claude: { path: tr.claudePath, model, effort },
+      codex: { path: tr.codexPath, model, effort },
+      gateway: { url: tr.gatewayUrl, key: tr.gatewayKey, model, effort },
+      local: { url: tr.localUrl, key: tr.localKey, model, urgent: true },
+    });
+    if (!answer) throw new Error(this.i18n.t("ask.empty"));
+    return { answer, label: [this.askEngineName(engine), model].filter(Boolean).join(" · ") };
+  }
+
+  /** 質問と答えを、記事のノートの「AI に聞いたこと」の欄に書き足す */
+  async saveAsk(path: string, turn: AskTurn, label: string): Promise<boolean> {
+    const { locale, dateStyle, t } = this.i18n;
+    return this.store.appendAsk(path, askNoteEntry(turn, label, formatDateTime(Date.now(), locale, dateStyle)), t("ask.noteHeading"));
   }
 
   /** 「元に戻す」ボタンの付いた知らせ（押すまで数秒残す） */

@@ -30,6 +30,8 @@ export function defaultSettings(contentLang: string): FeedianSettings {
     readingMode: "columns",
     streamScope: "all",
     cardScope: "column",
+    // 聞くのは翻訳より考えが要るので、Claude は Opus（利用者の希望）、思考量は中から
+    ask: { engine: "auto", models: { claude: "opus" }, efforts: { claude: "medium", codex: "medium" } },
     columnOrder: [],
     columnNames: {},
     customColumns: [],
@@ -856,7 +858,69 @@ export class FeedianSettingTab extends PluginSettingTab {
       ],
     };
 
-    return [reading, commands, { heading: t("settings.catalog"), rows: catalogRows }, translation, x, ioGroup, subs];
+    // 記事について AI に聞く（/ キー）。ポップアップの欄で選んだものと同じ値
+    const askEngine = this.plugin.askEngine();
+    const askRows: Row[] = [
+      {
+        name: t("ask.engine"),
+        desc: askEngine ? t("ask.engineDesc") : `${t("ask.engineDesc")} ${t("ask.noEngine")}`,
+        build: (st: Setting) =>
+          st.addDropdown((d) =>
+            d
+              .addOption("auto", t("settings.engineAuto"))
+              .then((dd) => {
+                if (aiAvailable()) dd.addOption("claude", "Claude Code").addOption("codex", "Codex");
+                dd.addOption("gateway", t("settings.providerGateway")).addOption("local", t("ask.local"));
+              })
+              .setValue(s.ask.engine)
+              .onChange((v) => {
+                s.ask.engine = v as FeedianSettings["ask"]["engine"];
+                save();
+                this.redraw();
+              }),
+          ),
+      },
+    ];
+    if (askEngine) {
+      const engineName = this.plugin.askEngineName(askEngine);
+      askRows.push({
+        name: `${t("ask.model")} (${engineName})`,
+        desc: t("ask.modelDesc"),
+        build: (st: Setting) =>
+          askEngine === "claude"
+            ? st.addDropdown((d) =>
+                d
+                  .addOption("haiku", "Haiku")
+                  .addOption("sonnet", "Sonnet")
+                  .addOption("opus", "Opus")
+                  .addOption("", t("settings.claudeModelDefault"))
+                  .setValue(s.ask.models.claude ?? "")
+                  .onChange((v) => ((s.ask.models.claude = v), save())),
+              )
+            : st.addText((tx) =>
+                tx
+                  .setPlaceholder(this.plugin.askModel(askEngine) || t("ask.modelDefault"))
+                  .setValue(s.ask.models[askEngine] ?? "")
+                  .onChange((v) => ((s.ask.models[askEngine] = v.trim()), save())),
+              ),
+      });
+      if (askEngine !== "local") {
+        const levels = askEngine === "claude" ? ["low", "medium", "high", "xhigh", "max"] : askEngine === "codex" ? ["low", "medium", "high", "xhigh"] : ["", "low", "medium", "high"];
+        const label: Record<string, string> = { "": t("ask.effortDefault"), low: t("settings.effortLow"), medium: t("settings.effortMedium"), high: t("settings.effortHigh"), xhigh: t("settings.effortXhigh"), max: t("settings.effortMax") };
+        askRows.push({
+          name: `${t("ask.effort")} (${engineName})`,
+          desc: t("ask.effortDesc"),
+          build: (st: Setting) =>
+            st.addDropdown((d) => {
+              for (const v of levels) d.addOption(v, label[v]!);
+              const cur = s.ask.efforts[askEngine] ?? "";
+              d.setValue(levels.includes(cur) ? cur : levels[0]!).onChange((v) => ((s.ask.efforts[askEngine] = v), save()));
+            }),
+        });
+      }
+    }
+    const ask: Group = { heading: t("ask.title"), rows: askRows };
+    return [reading, commands, { heading: t("settings.catalog"), rows: catalogRows }, translation, ask, x, ioGroup, subs];
   }
 }
 

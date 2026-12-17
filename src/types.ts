@@ -43,6 +43,8 @@ export type ClaudeEffort = "low" | "medium" | "high" | "xhigh" | "max";
 export type TranslationProvider = "none" | "deepl" | "google" | "claude" | "codex" | "gateway" | "local";
 /** ウェブでフィードを探すのに使う AI（auto：翻訳に使っている AI、なければ使えるもの） */
 export type SearchEngine = "auto" | "claude" | "codex" | "gateway";
+/** 記事について聞く AI（auto：使えるものを Claude Code・Codex・ゲートウェイ・ローカルの順に選ぶ） */
+export type AskEngine = "auto" | "claude" | "codex" | "gateway" | "local";
 
 export interface FeedianSettings {
   folder: string;
@@ -109,6 +111,14 @@ export interface FeedianSettings {
     maxPosts: number;
     /** 自分のアカウントの id（ホームのタイムラインに要る。一度調べたら覚えておく） */
     meId: string;
+  };
+  /** 記事について AI に聞く（src/ask.ts・src/view/ask-panel.ts）。ポップアップの欄で変えても、ここが変わる */
+  ask: {
+    engine: AskEngine;
+    /** AI ごとのモデル。空ならその AI の既定（ゲートウェイとローカルは、翻訳の設定のモデル） */
+    models: Partial<Record<Exclude<AskEngine, "auto">, string>>;
+    /** AI ごとの思考量。空なら AI の既定（ローカルには無い） */
+    efforts: Partial<Record<Exclude<AskEngine, "auto">, string>>;
   };
   translation: {
     provider: TranslationProvider;

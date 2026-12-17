@@ -1,7 +1,7 @@
 // リーダーの画面：分野ごとの列にカードを並べる。画面の幅に入るだけ並べ、残りはスライダーで見る。
 // キー操作（Feedly と同じ。一覧は shortcuts.ts、? で画面に出す）：O/Enter 開く、V 元記事、J/K 次・前、N/P 選択の上下、
 // S 保存、M 既読、X 既読にして隠す、Shift+A 全部既読、Shift+J/K 次・前の列（フィード）、G に続けて移動、Ctrl/Cmd+K 移動先を選ぶ、
-// T 翻訳、[ ] と Shift+←/→ でスライド、矢印で移動、Home/End。
+// / AI に聞く、# 関心のタグ、T 翻訳、[ ] と Shift+←/→ でスライド、矢印で移動、Home/End。
 // 列の見出しの拡大ボタンで、その分野だけを画面いっぱいのグリッドで表示する（Esc か縮小ボタンで戻る）。
 
 import { LANG_NAMES } from "../languages";
@@ -512,7 +512,8 @@ export class ReaderView extends ItemView {
       hint(["S"], t("view.hint.save"));
       hint(["+", "−"], t("view.hint.rate"));
       hint(["T"], t("view.hint.translate"));
-      hint(["/"], t("view.hint.tags"));
+      hint(["/"], t("view.hint.ask"));
+      hint(["#"], t("view.hint.tags"));
       if (typing) {
         tagInput.focus();
         tagInput.setSelectionRange(caret?.[0] ?? null, caret?.[1] ?? null);
@@ -630,7 +631,8 @@ export class ReaderView extends ItemView {
       hint(["Esc"], t("view.hint.collapse"));
     } else if (this.columns.length > v) hint(["[", "]"], t("view.hint.slide"));
 
-    hint(["/"], t("view.hint.tags"));
+    hint(["/"], t("view.hint.ask"));
+    hint(["#"], t("view.hint.tags"));
 
     if (typing) {
       tagInput.focus();
@@ -1900,7 +1902,8 @@ export class ReaderView extends ItemView {
     else if (key === "Home") this.slide(-this.columns.length);
     else if (key === "End") this.slide(this.columns.length);
     else if (key === "ArrowDown" || key === "n" || key === "Enter" || key === "Escape") this.focusSelected();
-    else if (key === "/") this.focusTags();
+    else if (key === "#") this.focusTags();
+    else if (key === "/") this.openSelected(false, true);
     else return key === "ArrowUp" || key === "p";
     return true;
   }
@@ -1932,12 +1935,15 @@ export class ReaderView extends ItemView {
     return this.columns[this.sel.c]?.items[this.sel.i];
   }
 
-  openSelected(translate = false): void {
+  /** 選んだ記事を開く。ask なら「AI に聞く」の欄に移る（/ キー）。開いていれば、その記事のまま欄に移る */
+  openSelected(translate = false, ask = false): void {
+    if (ask && this.modal) return this.modal.focusAsk();
     const a = this.selected();
     if (!a) return;
     this.hideTip();
     if (this.modal) this.modal.close();
     this.modal = new ArticleModal(this.plugin, this, a.path, translate);
+    this.modal.askOnOpen = ask;
     this.rowMemo.clear();
     this.modal.onClosed = () => {
       this.modal = null;
@@ -2279,7 +2285,8 @@ export class ReaderView extends ItemView {
     else if (key === "-") void this.plugin.rate(this.selected(), "bad");
     else if (k === "r") void this.plugin.refreshAll(true);
     else if (k === "t") this.openSelected(true);
-    else if (key === "/") this.focusTags();
+    else if (key === "/") this.openSelected(false, true);
+    else if (key === "#") this.focusTags();
     else handled = false;
     return handled;
   }
