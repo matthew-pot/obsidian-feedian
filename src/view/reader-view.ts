@@ -7,7 +7,7 @@
 import { LANG_NAMES } from "../languages";
 import { regionName } from "../catalog/regions";
 import { formatDateTime, timeAgo } from "./time";
-import { ItemView, Menu, Notice, Platform, WorkspaceLeaf, setIcon, debounce } from "obsidian";
+import { ItemView, Menu, Notice, Platform, Scope, WorkspaceLeaf, setIcon, debounce } from "obsidian";
 import type FeedianPlugin from "../main";
 import type { ArticleMeta, Subscription } from "../types";
 import { conceptLabel, VOCAB, TERM_INDEX, normalizeTerm, topField, type ContentLang } from "../catalog/vocab";
@@ -137,7 +137,11 @@ export class ReaderView extends ItemView {
   async onOpen(): Promise<void> {
     this.contentEl.addClass("feedian-root");
     this.contentEl.setAttr("tabindex", "0");
-    this.registerDomEvent(this.contentEl, "keydown", (e) => this.onKey(e));
+    // キーは Obsidian の Scope で受ける。Obsidian はキーを window で先に受け取り、ホットキー（⌘K など）に当たると
+    // 画面の要素まで届けないため。この画面が選ばれているあいだ、この Scope がホットキーより先に呼ばれる。
+    // 処理したキーだけ false を返す（Obsidian が preventDefault する）。それ以外は Obsidian のホットキーへ回る
+    this.scope = new Scope(this.app.scope);
+    this.scope.register(null, null, (e) => (this.onKey(e) ? false : undefined));
     this.registerDomEvent(this.contentEl, "paste", (e) => this.onPaste(e));
     this.registerEvent(this.plugin.store.on("changed", this.scheduleRender));
     this.registerEvent(this.plugin.rank.on("ranked", () => this.onRanked()));
@@ -2197,17 +2201,47 @@ export class ReaderView extends ItemView {
     if (next) this.streamColumn(next.key);
   }
 
-  private onKey(e: KeyboardEvent): void {
+  /**
+   * 記事のポップアップの中で押したキーのうち、リーダー全体の移動に当たるもの（⌘K・G に続くキー・Shift+J/K・Shift+A）。
+   * ポップアップの中のキーは、ポップアップの Scope にしか届かないので、そこから呼ぶ。処理したら true。移るときは close でポップアップを閉じる
+   */
+  popupKey(e: KeyboardEvent, close: () => void): boolean {
+    if (e.isComposing) return false;
+    const el = e.target as HTMLElement | null;
+    if (el && /^(INPUT|SELECT|TEXTAREA)$/.test(el.tagName)) return false;
+    if ((e.metaKey || e.ctrlKey) && !e.altKey && !e.shiftKey && e.key.toLowerCase() === "k") {
+      close();
+      this.openGoTo();
+      return true;
+    }
+    if (e.metaKey || e.ctrlKey || e.altKey) return false;
+    const k = e.key.length === 1 ? e.key.toLowerCase() : e.key;
+    const shift = e.shiftKey && e.key.length === 1 && e.key.toLowerCase() !== e.key.toUpperCase();
+    const g = this.gAt && Date.now() - this.gAt < G_WAIT;
+    this.gAt = 0;
+    if (g && !shift && ["t", "a", "l", "o", "p"].includes(k)) {
+      close();
+      this.onGoKey(k);
+    } else if (k === "g" && !shift) this.gAt = Date.now();
+    else if (shift && (k === "j" || k === "k")) {
+      close();
+      this.goColumn(k === "j" ? 1 : -1);
+    } else if (shift && k === "a") this.markAllRead();
+    else return false;
+    return true;
+  }
+
+  /** リーダーのキー。処理したら true */
+  private onKey(e: KeyboardEvent): boolean {
     const target = e.target as HTMLElement | null;
-    if (target && (target.tagName === "INPUT" || target.tagName === "TEXTAREA" || target.isContentEditable)) return;
+    if (e.isComposing) return false;
+    if (target && (target.tagName === "INPUT" || target.tagName === "TEXTAREA" || target.tagName === "SELECT" || target.isContentEditable)) return false;
     // Ctrl/Cmd+K：移動先を選ぶ（Feedly の Go To）
     if ((e.metaKey || e.ctrlKey) && !e.altKey && !e.shiftKey && e.key.toLowerCase() === "k") {
-      e.preventDefault();
-      e.stopPropagation();
       this.openGoTo();
-      return;
+      return true;
     }
-    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    if (e.metaKey || e.ctrlKey || e.altKey) return false;
     const key = e.key;
     // 文字のキーは小文字にそろえる（Caps Lock が入っていても同じに働く）。Shift との組み合わせは shift で見分ける
     const k = key.length === 1 ? key.toLowerCase() : key;
@@ -2224,7 +2258,7 @@ export class ReaderView extends ItemView {
     else if (shift && k === "a") this.markAllRead();
     else if (this.isOnSlider()) handled = this.onSliderKey(key);
     // 1列モードの ↑↓ は、ブラウザのふつうのスクロールに任せる
-    else if (this.stream && this.isStream() && (key === "ArrowUp" || key === "ArrowDown")) return;
+    else if (this.stream && this.isStream() && (key === "ArrowUp" || key === "ArrowDown")) return false;
     else if (this.stream && this.isStream() && this.onStreamKey(k)) handled = true;
     else if (key === "Escape" && this.expanded !== null) this.collapse();
     else if (key === "[" || (e.shiftKey && key === "ArrowLeft")) this.slide(-1);
@@ -2247,9 +2281,6 @@ export class ReaderView extends ItemView {
     else if (k === "t") this.openSelected(true);
     else if (key === "/") this.focusTags();
     else handled = false;
-    if (handled) {
-      e.preventDefault();
-      e.stopPropagation();
-    }
+    return handled;
   }
 }

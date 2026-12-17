@@ -34,6 +34,9 @@ export class ArticleModal extends Modal {
       this.close();
       return false;
     };
+    // 先に登録したものから調べられるので、リーダー全体の移動（⌘K・G に続くキー・Shift+J/K・Shift+A）を最初に置く。
+    // 当たらなければ undefined を返し、下の記事のキー（O・T など）へ回す
+    s.register(null, null, (evt) => (this.view.popupKey(evt, () => this.close()) ? false : undefined));
     s.register([], "o", close);
     s.register([], "j", () => (this.go(1), false));
     s.register([], "k", () => (this.go(-1), false));

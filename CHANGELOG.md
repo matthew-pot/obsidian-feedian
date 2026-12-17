@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.34.1 — 2026-12-18
+
+- Fixed: ⌘K / Ctrl+K, the keys after G, Shift+J/K and Shift+A could do nothing. Obsidian handles keys before the reader sees them, so a hotkey such as ⌘K was taken first, and inside an open article only the article's own keys worked. The reader now receives its keys through Obsidian's own mechanism for views, ahead of hotkeys, and these keys also work with an article open (⌘K, G then a key and Shift+J/K close the article first).
+
 ## 0.34.0 — 2026-12-17
 
 - **All feeds in one card grid.** The card view now has the same **All feeds** / **By column** switch as one-column reading, above the cards. **All feeds** mixes the articles of every feed (up to 300, in the order you chose) into a grid of cards that fills the width, like an expanded column; **By column** is the usual view and stays the default. The command "Switch the card view between all feeds and by column" does the same. Going to a column (⌘K / Ctrl+K) from the grid switches back to By column.
