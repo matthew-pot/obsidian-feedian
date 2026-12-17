@@ -508,5 +508,9 @@ const messages: Partial<Record<MessageKey, string>> = {
   "ask.empty": "AI tidak memberikan jawaban.",
   "cmd.ask": "Tanya AI tentang artikel",
   "view.hint.ask": "Tanya AI",
+  "original.suffix": "asli",
+  "popup.originalNote": "Buat catatan dari halaman asli",
+  "cmd.originalNote": "Buat catatan dari artikel asli",
+  "notice.originalNote": "“{name}” dibuat dengan halaman asli tersemat. Beberapa situs menolak ditampilkan di dalam catatan, jadi tautan ke halaman juga disertakan.",
 };
 export default messages;

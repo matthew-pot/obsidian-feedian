@@ -508,5 +508,9 @@ const messages: Partial<Record<MessageKey, string>> = {
   "ask.empty": "AI가 답을 돌려주지 않았습니다.",
   "cmd.ask": "기사에 대해 AI에게 묻기",
   "view.hint.ask": "AI에게 묻기",
+  "original.suffix": "원문",
+  "popup.originalNote": "원문을 노트로 만들기",
+  "cmd.originalNote": "원문을 노트로 만들기",
+  "notice.originalNote": "“{name}”을(를) 만들었습니다. 원래 페이지를 그대로 넣었습니다. 노트 안에 표시되기를 거부하는 사이트도 있어 페이지 링크도 넣었습니다.",
 };
 export default messages;

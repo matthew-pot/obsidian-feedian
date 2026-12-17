@@ -508,5 +508,9 @@ const messages: Partial<Record<MessageKey, string>> = {
   "ask.empty": "لم يُرجع الذكاء الاصطناعي أي إجابة.",
   "cmd.ask": "اسأل الذكاء الاصطناعي عن المقال",
   "view.hint.ask": "اسأل الذكاء الاصطناعي",
+  "original.suffix": "الأصل",
+  "popup.originalNote": "إنشاء ملاحظة من الصفحة الأصلية",
+  "cmd.originalNote": "إنشاء ملاحظة من المقال الأصلي",
+  "notice.originalNote": "أُنشئت «{name}» وفيها الصفحة الأصلية مضمّنة. بعض المواقع ترفض العرض داخل ملاحظة، لذا أُضيف أيضًا رابط إلى الصفحة.",
 };
 export default messages;

@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.36.0 — 2026-12-18
+
+- **Make a note of the original article.** A new button in the article popup, next to **Read the original** (and the command "Make a note of the original article"), makes a note beside the article's note, named "Title (original)", with the original web page embedded in it as it appears on the site. The note also links to the page and to the article's note, because some sites refuse to be shown inside a note. Pressing the button again opens the note you already made.
+- An article that such a note (or any note of yours in the Feedian folder that is not an article) links to is no longer removed when old articles are cleared out.
+
 ## 0.35.0 — 2026-12-18
 
 - **Ask AI about an article.** Press **/** (or run "Ask AI about the article") to open the article with a question box beside it, above the related notes, as Feedly's Ask AI does. Ask anything about the article, follow up, or start from one of the suggestions (summary, background, key points). The answer is written in your reading language. **Save to note** appends a question and its answer to the article's note, under its own heading, separate from the article text.

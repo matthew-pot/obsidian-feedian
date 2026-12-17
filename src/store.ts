@@ -261,7 +261,8 @@ export class ArticleStore extends Events {
     const linked = new Set<string>();
     const resolved = this.app.metadataCache.resolvedLinks;
     for (const src in resolved) {
-      if (this.inFolder(src)) continue;
+      // 記事どうしのリンクは数えない。Feedian のフォルダの中でも、記事でないノート（「元の記事」のノートなど）からのリンクは数える
+      if (this.inFolder(src) && this.index.has(src)) continue;
       for (const dst in resolved[src]) linked.add(dst);
     }
     let removed = 0;

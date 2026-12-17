@@ -8,7 +8,8 @@ import bundledCatalog from "../catalog/feeds.json";
 import type { ArticleMeta, FeedianData, FeedianSettings, Rating, Subscription } from "./types";
 import { defaultSettings, FeedianSettingTab } from "./settings";
 import { I18n, contentLangFor } from "./i18n";
-import { ArticleStore } from "./store";
+import { ArticleStore, safeName } from "./store";
+import { originalNote } from "./original-note";
 import { parseXSource, xReady, xSourceUrl, isXUrl, fetchXPosts, xMe, xUserByName, xListName, compareIds, type XSource, type XFetcher } from "./feeds/x";
 import { parseFeed, discoverFeeds, discoverIcons, youtubeFeedUrl, youtubeNoShorts, htmlToText, type ParsedFeed, type ParsedItem } from "./feeds/parse";
 import { clampLead, leadFromWeights } from "./catalog/priority";
@@ -252,6 +253,7 @@ export default class FeedianPlugin extends Plugin {
     this.addCommand({ id: "toggle-card-style", name: t("cmd.toggleCardStyle"), callback: () => void this.toggleCardStyle() });
     viewCmd("close-article", t("cmd.closeArticle"), (v) => v.articleModal?.close());
     viewCmd("view-original", t("cmd.viewOriginal"), (v) => this.openOriginal(this.currentArticle(v)));
+    viewCmd("original-note", t("cmd.originalNote"), (v) => void this.makeOriginalNote(this.currentArticle(v)));
     viewCmd("save-article", t("cmd.save"), (v) => void this.toggleSaved(this.currentArticle(v)));
     viewCmd("read-article", t("cmd.read"), (v) => void this.toggleRead(this.currentArticle(v)));
     viewCmd("rate-good", t("cmd.good"), (v) => void this.rate(this.currentArticle(v), "good"));
@@ -1055,6 +1057,27 @@ export default class FeedianPlugin extends Plugin {
       // 新しいタブが記事のポップアップに隠れないように閉じる
       for (const leaf of this.app.workspace.getLeavesOfType(VIEW_TYPE)) if (leaf.view instanceof ReaderView) leaf.view.articleModal?.close();
     } else if (want === "internal") new Notice(this.i18n.t("notice.viewerOff", { plugin: webViewerName(this.app) }), 8000);
+  }
+
+  /**
+   * 元の記事をそのまま埋め込んだノートを、記事のノートの隣に作って開く（「題 (元の記事).md」）。
+   * もう作ってあれば、それを開く。埋め込みを断るサイトもあるので、ノートには元の記事へのリンクも置く
+   */
+  async makeOriginalNote(a: ArticleMeta | undefined): Promise<void> {
+    if (!a?.url || !/^https?:\/\//i.test(a.url)) return;
+    const { t } = this.i18n;
+    const slash = a.path.lastIndexOf("/");
+    const dir = slash < 0 ? "" : a.path.slice(0, slash);
+    const base = a.path.slice(slash + 1).replace(/\.md$/, "");
+    const path = normalizePath(`${dir ? dir + "/" : ""}${base} (${safeName(t("original.suffix"), 40)}).md`);
+    let file = this.app.vault.getFileByPath(path);
+    const made = !file;
+    if (!file) file = await this.app.vault.create(path, originalNote({ url: a.url, title: a.title, path: a.path }, t("popup.original")));
+    this.rank.log(a.path, "original");
+    // 新しいタブが記事のポップアップに隠れないように閉じる
+    for (const leaf of this.app.workspace.getLeavesOfType(VIEW_TYPE)) if (leaf.view instanceof ReaderView) leaf.view.articleModal?.close();
+    await this.app.workspace.getLeaf("tab").openFile(file);
+    if (made) new Notice(t("notice.originalNote", { name: file.basename }));
   }
 
   /** Web ビューアでは認証を通らないサイトを、外部ブラウザで開くよう勧める。押したら、そのサイトは次からも外部ブラウザで開く */

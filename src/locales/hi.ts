@@ -508,5 +508,9 @@ const messages: Partial<Record<MessageKey, string>> = {
   "ask.empty": "AI ने कोई जवाब नहीं दिया।",
   "cmd.ask": "लेख के बारे में AI से पूछें",
   "view.hint.ask": "AI से पूछें",
+  "original.suffix": "मूल",
+  "popup.originalNote": "मूल पेज का नोट बनाएँ",
+  "cmd.originalNote": "मूल लेख का नोट बनाएँ",
+  "notice.originalNote": "“{name}” बनाया गया, जिसमें मूल पेज जुड़ा है। कुछ साइटें नोट के अंदर दिखने से मना करती हैं, इसलिए पेज का लिंक भी दिया गया है।",
 };
 export default messages;

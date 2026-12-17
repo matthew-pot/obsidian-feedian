@@ -508,5 +508,9 @@ const messages: Partial<Record<MessageKey, string>> = {
   "ask.empty": "Die KI hat keine Antwort geliefert.",
   "cmd.ask": "KI zum Artikel fragen",
   "view.hint.ask": "KI fragen",
+  "original.suffix": "Original",
+  "popup.originalNote": "Notiz mit der Originalseite anlegen",
+  "cmd.originalNote": "Notiz mit dem Originalartikel anlegen",
+  "notice.originalNote": "„{name}“ wurde angelegt, mit der eingebetteten Originalseite. Manche Websites lassen sich nicht in einer Notiz anzeigen, daher enthält sie auch einen Link zur Seite.",
 };
 export default messages;

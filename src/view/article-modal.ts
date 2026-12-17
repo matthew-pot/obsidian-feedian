@@ -280,6 +280,8 @@ export class ArticleModal extends Modal {
     rateBtn("good");
     rateBtn("bad");
     btn("external-link", t("popup.original"), () => this.plugin.openOriginal(meta));
+    // 元のページをそのまま埋め込んだノートを、記事のノートの隣に作る
+    btn("file-symlink", t("popup.originalNote"), () => void this.plugin.makeOriginalNote(meta)).addClass("feedian-action-icon");
     const close = actions.createEl("button", { cls: "clickable-icon feedian-close", attr: { "aria-label": t("popup.close") } });
     setIcon(close, "x");
     close.onclick = () => this.close();

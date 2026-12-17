@@ -18,6 +18,7 @@ export const COMMAND_ORDER = [
   "translate-article",
   "ask-ai",
   "view-original",
+  "original-note",
   "translate-web-page",
   "close-article",
   // 移す（Feedly の G に続くキー・Ctrl/Cmd+K・Shift+J/K）

@@ -509,5 +509,9 @@ const messages: Partial<Record<MessageKey, string>> = {
   "ask.empty": "L’IA n’a renvoyé aucune réponse.",
   "cmd.ask": "Demander à l’IA à propos de l’article",
   "view.hint.ask": "Demander à l’IA",
+  "original.suffix": "original",
+  "popup.originalNote": "Créer une note avec la page d’origine",
+  "cmd.originalNote": "Créer une note avec l’article d’origine",
+  "notice.originalNote": "« {name} » a été créée avec la page d’origine intégrée. Certains sites refusent de s’afficher dans une note : elle contient donc aussi un lien vers la page.",
 };
 export default messages;

@@ -508,5 +508,9 @@ const messages: Partial<Record<MessageKey, string>> = {
   "ask.empty": "AI 没有返回回答。",
   "cmd.ask": "就文章问 AI",
   "view.hint.ask": "问 AI",
+  "original.suffix": "原文",
+  "popup.originalNote": "将原文做成笔记",
+  "cmd.originalNote": "将原文做成笔记",
+  "notice.originalNote": "已创建“{name}”，其中嵌入了原网页。有些网站不允许在笔记中显示，所以也放了网页链接。",
 };
 export default messages;
