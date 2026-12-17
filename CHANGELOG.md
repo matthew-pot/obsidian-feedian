@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.32.3 — 2026-12-17
+
+- Fixed: Obsidian could warn about a duplicate `overflow` style in the plugin's stylesheet. The column view looks and works as before.
+
 ## 0.32.2 — 2026-12-17
 
 - Fixed: in one-column reading, articles that arrived while it was open were not added, and the count ("Article 2 of 6") stayed out of date until you switched modes. New articles now follow the ones already shown, so the place you are reading does not move.

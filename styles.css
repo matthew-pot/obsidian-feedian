@@ -181,9 +181,14 @@
   flex: 1 1 auto;
   min-width: 0;
   min-height: 0;
-  overflow: hidden;
   /* hidden だと、隠れた列の記事を選んだときに、この枠ごと横に送られてずれる */
   overflow: clip;
+}
+/* clip を知らない古い環境だけ、hidden にする */
+@supports not (overflow: clip) {
+  .feedian-columns-viewport {
+    overflow: hidden;
+  }
 }
 .feedian-track {
   --feedian-gap: 12px;
