@@ -13,9 +13,9 @@ import { originalNote } from "./original-note";
 import { parseXSource, xReady, xSourceUrl, isXUrl, fetchXPosts, xMe, xUserByName, xListName, compareIds, type XSource, type XFetcher } from "./feeds/x";
 import { parseFeed, discoverFeeds, discoverIcons, youtubeFeedUrl, youtubeNoShorts, htmlToText, type ParsedFeed, type ParsedItem } from "./feeds/parse";
 import { clampLead, leadFromWeights } from "./catalog/priority";
-import { languageOrder, resolveTag, tagQuotas, searchCatalog, suggestFeeds, type Catalog, type CatalogFeed, type SearchHit, type Suggestion } from "./catalog/catalog";
+import { currentCatalog, languageOrder, resolveTag, tagQuotas, searchCatalog, suggestFeeds, type Catalog, type CatalogFeed, type SearchHit, type Suggestion } from "./catalog/catalog";
 import { mainTopic, topField, normalizeTerm } from "./catalog/vocab";
-import { moveNewsFeeds, renameMergedTopics } from "./catalog/migrate";
+import { moveToNewFields, renameMergedTopics } from "./catalog/migrate";
 import { askAI, localReady, type AskEngineId } from "./ai";
 import { askInput, askNoteEntry, askSystemPrompt, type AskTurn } from "./ask";
 import { formatDateTime } from "./view/time";
@@ -58,7 +58,7 @@ import { folderFilter, syncIgnore } from "./ignore";
 import { LANG_NAMES, normalizeLang, pickLang, sameLanguage, sameTarget, spanishFor, supportsTarget, targetForUi } from "./languages";
 
 /** 設定の移行の番号（loadAll を参照） */
-const SETTINGS_VERSION = 5;
+const SETTINGS_VERSION = 6;
 const CATALOG_URL = "https://raw.githubusercontent.com/matthew-pot/obsidian-feedian/main/catalog/feeds.json";
 const FIRST_FETCH_LIMIT = 20;
 /** quiet：うまくいかなくても知らせない（次の候補を試すとき）。onAdded：購読した（または購読済みの）フィード */
@@ -388,7 +388,10 @@ export default class FeedianPlugin extends Plugin {
     this.data = { ...raw, settings: this.settings, seen: raw.seen ?? {}, settingsVersion: SETTINGS_VERSION };
     // 0.36 まで：「ニュース」の分野がなく、「睡眠」「本・読書」は独立した話題だった
     renameMergedTopics(this.settings);
-    if (version < 5) moveNewsFeeds(this.settings, (url) => this.catalogTagsByUrl().get(url));
+    const tagsOf = (url: string) => this.catalogTagsByUrl().get(url);
+    if (version < 5) moveToNewFields(this.settings, tagsOf, { news: ["politics-society", "travel-regional"] });
+    // 0.37 まで：美術は「デザイン・アート」、音楽は「エンタメ」の中にあった
+    if (version < 6) moveToNewFields(this.settings, tagsOf, { "fine-art": ["design-art"], music: ["entertainment"] });
   }
 
   async saveAll(): Promise<void> {
@@ -399,8 +402,8 @@ export default class FeedianPlugin extends Plugin {
   catalog(): Catalog {
     const bundled = bundledCatalog as Catalog;
     const remote = this.data.remoteCatalog as Catalog | undefined;
-    if (remote && Array.isArray(remote.feeds) && remote.version > bundled.version) return remote;
-    return bundled;
+    if (remote && Array.isArray(remote.feeds) && remote.version > bundled.version) return currentCatalog(remote);
+    return currentCatalog(bundled);
   }
 
   /** GitHub のカタログを取りに行く（起動時と、その後は1時間ごと）。新しい版なら、その場で自動購読をやり直す */

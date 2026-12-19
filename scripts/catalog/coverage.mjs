@@ -89,7 +89,7 @@ const QUOTA = [
 ];
 /** 動画と相性のよい分野（P1）と、それ以外で動画も欲しい分野（P2） */
 const VIDEO_P1 = ["science", "education", "culture-humanities", "software-dev", "hobbies-making", "lifestyle", "news", "politics-society"];
-const VIDEO_P2 = ["technology", "ai-data", "games", "health", "design-art", "entertainment", "travel-regional", "sports", "finance"];
+const VIDEO_P2 = ["technology", "ai-data", "games", "health", "fine-art", "design-art", "music", "entertainment", "travel-regional", "sports", "finance"];
 /** 0件なら急いで埋める下位の話題 */
 const SUB_P1 = new Set(["mobile", "programming-languages", "nutrition", "mental-health", "fitness", "law", "cars", "chemistry", "earth-science", "golf", "pets", "outdoors"]);
 const CORE_COUNTRY = ["news", "politics-society", "business", "sports"];

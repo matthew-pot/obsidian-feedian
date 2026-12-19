@@ -1,5 +1,5 @@
 {
-  "version": "2026-12-19T21:48:36.454Z",
+  "version": "2026-12-19T22:15:34.979Z",
   "feeds": [
     {
       "id": "3arrafni-com-feed-xml",
@@ -2808,6 +2808,26 @@
       "failures": 0
     },
     {
+      "id": "nmz-de-rss-xml",
+      "url": "https://www.nmz.de/rss.xml",
+      "title": "nmz - neue musikzeitung - Deutschlands größte Musikfachzeitung",
+      "siteUrl": "https://www.nmz.de/",
+      "lang": "de",
+      "region": "DE",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "music",
+        "classical-music"
+      ],
+      "fulltext": "page",
+      "perDay": 4.2,
+      "status": "trial",
+      "addedAt": "2026-12-19",
+      "lastPublished": "2026-12-19",
+      "failures": 0
+    },
+    {
       "id": "nzz-ch-recent-rss",
       "url": "https://www.nzz.ch/recent.rss",
       "title": "Neueste Artikel - NZZ Nachrichten",
@@ -4578,6 +4598,26 @@
       "failures": 0
     },
     {
+      "id": "americanbluesscene-com-feed",
+      "url": "https://www.americanbluesscene.com/feed/",
+      "title": "American Blues Scene",
+      "siteUrl": "https://www.americanbluesscene.com",
+      "lang": "en",
+      "region": "",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "music",
+        "jazz"
+      ],
+      "fulltext": "feed",
+      "perDay": 0.3,
+      "status": "trial",
+      "addedAt": "2026-12-19",
+      "lastPublished": "2026-12-15",
+      "failures": 0
+    },
+    {
       "id": "androidauthority-com-feed",
       "url": "https://www.androidauthority.com/feed/",
       "title": "Android Authority",
@@ -4822,6 +4862,48 @@
       "status": "trial",
       "addedAt": "2026-12-13",
       "lastPublished": "2026-12-13",
+      "failures": 0
+    },
+    {
+      "id": "artforum-com-feed",
+      "url": "https://www.artforum.com/feed/",
+      "title": "Artforum",
+      "siteUrl": "https://www.artforum.com",
+      "lang": "en",
+      "region": "",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "design-art",
+        "fine-art",
+        "contemporary-art"
+      ],
+      "fulltext": "page",
+      "perDay": 9.3,
+      "status": "trial",
+      "addedAt": "2026-12-19",
+      "lastPublished": "2026-12-18",
+      "failures": 0
+    },
+    {
+      "id": "artistsnetwork-com-feed",
+      "url": "https://www.artistsnetwork.com/feed/",
+      "title": "Artists Network",
+      "siteUrl": "https://www.artistsnetwork.com/",
+      "lang": "en",
+      "region": "",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "design-art",
+        "fine-art",
+        "painting-sculpture"
+      ],
+      "fulltext": "page",
+      "perDay": 0.4,
+      "status": "trial",
+      "addedAt": "2026-12-19",
+      "lastPublished": "2026-12-18",
       "failures": 0
     },
     {
@@ -5447,6 +5529,26 @@
       "failures": 0
     },
     {
+      "id": "billboard-com-c-music-pop-feed",
+      "url": "https://www.billboard.com/c/music/pop/feed/",
+      "title": "Pop",
+      "siteUrl": "https://www.billboard.com",
+      "lang": "en",
+      "region": "",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "music",
+        "pop-music"
+      ],
+      "fulltext": "feed",
+      "perDay": 3.3,
+      "status": "trial",
+      "addedAt": "2026-12-19",
+      "lastPublished": "2026-12-19",
+      "failures": 0
+    },
+    {
       "id": "bis-org-doclist-all-pressrels-rss",
       "url": "https://www.bis.org/doclist/all_pressrels.rss",
       "title": "Media releases",
@@ -5463,6 +5565,26 @@
       "status": "trial",
       "addedAt": "2026-12-13",
       "lastPublished": "2026-12-08",
+      "failures": 0
+    },
+    {
+      "id": "blabbermouth-net-feed",
+      "url": "https://blabbermouth.net/feed",
+      "title": "BLABBERMOUTH.NET RSS Feed",
+      "siteUrl": "https://blabbermouth.net/feed",
+      "lang": "en",
+      "region": "",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "music",
+        "metal-punk"
+      ],
+      "fulltext": "page",
+      "perDay": 21.9,
+      "status": "trial",
+      "addedAt": "2026-12-19",
+      "lastPublished": "2026-12-19",
       "failures": 0
     },
     {
@@ -5620,6 +5742,26 @@
       "failures": 0
     },
     {
+      "id": "bluesrockreview-com-feed",
+      "url": "https://www.bluesrockreview.com/feed",
+      "title": "Blues Rock Review",
+      "siteUrl": "https://bluesrockreview.com/",
+      "lang": "en",
+      "region": "",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "music",
+        "jazz"
+      ],
+      "fulltext": "feed",
+      "perDay": 1.3,
+      "status": "trial",
+      "addedAt": "2026-12-19",
+      "lastPublished": "2026-12-18",
+      "failures": 0
+    },
+    {
       "id": "bmj-com-rss-xml",
       "url": "https://www.bmj.com/rss.xml",
       "title": "The BMJ",
@@ -5695,6 +5837,27 @@
       "failures": 0
     },
     {
+      "id": "booooooom-com-feed",
+      "url": "https://www.booooooom.com/feed/",
+      "title": "BOOOOOOOM! – CREATE * INSPIRE * COMMUNITY * ART * DESIGN * MUSIC * FILM * PHOTO * PROJECTS",
+      "siteUrl": "https://www.booooooom.com",
+      "lang": "en",
+      "region": "",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "design-art",
+        "fine-art",
+        "illustration"
+      ],
+      "fulltext": "page",
+      "perDay": 0.5,
+      "status": "trial",
+      "addedAt": "2026-12-19",
+      "lastPublished": "2026-12-17",
+      "failures": 0
+    },
+    {
       "id": "boxingscene-com-rss",
       "url": "https://www.boxingscene.com/rss",
       "title": "BoxingScene.com - Full Text RSS Feed",
@@ -5730,6 +5893,26 @@
       "status": "trial",
       "addedAt": "2026-12-14",
       "lastPublished": "2026-12-14",
+      "failures": 0
+    },
+    {
+      "id": "brooklynvegan-com-feed",
+      "url": "https://www.brooklynvegan.com/feed/",
+      "title": "BrooklynVegan",
+      "siteUrl": "https://www.brooklynvegan.com",
+      "lang": "en",
+      "region": "",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "music",
+        "indie-alternative"
+      ],
+      "fulltext": "feed",
+      "perDay": 0.1,
+      "status": "trial",
+      "addedAt": "2026-12-19",
+      "lastPublished": "2026-12-15",
       "failures": 0
     },
     {
@@ -6152,6 +6335,26 @@
       "status": "trial",
       "addedAt": "2026-12-14",
       "lastPublished": "2026-12-14",
+      "failures": 0
+    },
+    {
+      "id": "cdm-link-feed",
+      "url": "https://cdm.link/feed/",
+      "title": "CDM Create Digital Music",
+      "siteUrl": "https://cdm.link/",
+      "lang": "en",
+      "region": "",
+      "kind": "article",
+      "nature": "personal",
+      "tags": [
+        "music",
+        "music-production"
+      ],
+      "fulltext": "page",
+      "perDay": 0.7,
+      "status": "trial",
+      "addedAt": "2026-12-19",
+      "lastPublished": "2026-12-18",
       "failures": 0
     },
     {
@@ -6578,6 +6781,27 @@
       "failures": 0
     },
     {
+      "id": "contemporaryartdaily-com-feed",
+      "url": "https://www.contemporaryartdaily.com/feed/",
+      "title": "Contemporary Art Daily",
+      "siteUrl": "https://www.contemporaryartdaily.com",
+      "lang": "en",
+      "region": "",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "design-art",
+        "fine-art",
+        "contemporary-art"
+      ],
+      "fulltext": "page",
+      "perDay": 1.9,
+      "status": "trial",
+      "addedAt": "2026-12-19",
+      "lastPublished": "2026-12-19",
+      "failures": 0
+    },
+    {
       "id": "content-dowjones-io-public-rss-rssmarketsmain",
       "url": "https://feeds.content.dowjones.io/public/rss/RSSMarketsMain",
       "title": "The Wall Street Journal（Markets）",
@@ -6801,6 +7025,27 @@
       "failures": 0
     },
     {
+      "id": "dailyartmagazine-com-feed",
+      "url": "https://www.dailyartmagazine.com/feed/",
+      "title": "DailyArt Magazine",
+      "siteUrl": "https://www.dailyartmagazine.com/",
+      "lang": "en",
+      "region": "",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "design-art",
+        "fine-art",
+        "art-history"
+      ],
+      "fulltext": "page",
+      "perDay": 9,
+      "status": "trial",
+      "addedAt": "2026-12-19",
+      "lastPublished": "2026-12-18",
+      "failures": 0
+    },
+    {
       "id": "dailymaverick-co-za-dmrss",
       "url": "https://www.dailymaverick.co.za/dmrss/",
       "title": "Daily Maverick - Latest News",
@@ -6818,6 +7063,26 @@
       "status": "trial",
       "addedAt": "2026-12-13",
       "lastPublished": "2026-12-14",
+      "failures": 0
+    },
+    {
+      "id": "dancehallmag-com-feed",
+      "url": "https://www.dancehallmag.com/feed",
+      "title": "DancehallMag",
+      "siteUrl": "https://www.dancehallmag.com/",
+      "lang": "en",
+      "region": "",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "music",
+        "world-music"
+      ],
+      "fulltext": "page",
+      "perDay": 19,
+      "status": "trial",
+      "addedAt": "2026-12-19",
+      "lastPublished": "2026-12-19",
       "failures": 0
     },
     {
@@ -7092,6 +7357,26 @@
       "failures": 0
     },
     {
+      "id": "djmag-com-rss-xml",
+      "url": "https://djmag.com/rss.xml",
+      "title": "DJ Mag",
+      "siteUrl": "https://djmag.com/",
+      "lang": "en",
+      "region": "",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "music",
+        "electronic-music"
+      ],
+      "fulltext": "page",
+      "perDay": 10.7,
+      "status": "trial",
+      "addedAt": "2026-12-19",
+      "lastPublished": "2026-12-18",
+      "failures": 0
+    },
+    {
       "id": "docker-com-blog-feed",
       "url": "https://www.docker.com/blog/feed/",
       "title": "Docker",
@@ -7222,6 +7507,27 @@
       "status": "trial",
       "addedAt": "2026-12-13",
       "lastPublished": "2026-12-10",
+      "failures": 0
+    },
+    {
+      "id": "eclecticlight-co-category-painting-feed",
+      "url": "https://eclecticlight.co/category/painting/feed/",
+      "title": "Painting – The Eclectic Light Company",
+      "siteUrl": "https://eclecticlight.co",
+      "lang": "en",
+      "region": "",
+      "kind": "article",
+      "nature": "personal",
+      "tags": [
+        "design-art",
+        "fine-art",
+        "art-history"
+      ],
+      "fulltext": "feed",
+      "perDay": 1,
+      "status": "trial",
+      "addedAt": "2026-12-19",
+      "lastPublished": "2026-12-19",
       "failures": 0
     },
     {
@@ -7744,6 +8050,26 @@
       "status": "trial",
       "addedAt": "2026-12-13",
       "lastPublished": "2026-12-13",
+      "failures": 0
+    },
+    {
+      "id": "filmmusicreporter-com-feed",
+      "url": "https://filmmusicreporter.com/feed/",
+      "title": "Film Music Reporter",
+      "siteUrl": "https://filmmusicreporter.com",
+      "lang": "en",
+      "region": "",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "music",
+        "soundtracks"
+      ],
+      "fulltext": "feed",
+      "perDay": 5.7,
+      "status": "trial",
+      "addedAt": "2026-12-19",
+      "lastPublished": "2026-12-19",
       "failures": 0
     },
     {
@@ -9012,6 +9338,26 @@
       "failures": 0
     },
     {
+      "id": "jazztimes-com-feed",
+      "url": "https://jazztimes.com/feed/",
+      "title": "JazzTimes",
+      "siteUrl": "https://www.jazztimes.com/",
+      "lang": "en",
+      "region": "",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "music",
+        "jazz"
+      ],
+      "fulltext": "page",
+      "perDay": 1,
+      "status": "trial",
+      "addedAt": "2026-12-19",
+      "lastPublished": "2026-12-19",
+      "failures": 0
+    },
+    {
       "id": "jeffgeerling-com-blog-xml",
       "url": "https://www.jeffgeerling.com/blog.xml",
       "title": "Jeff Geerling",
@@ -9200,6 +9546,26 @@
       "status": "trial",
       "addedAt": "2026-12-13",
       "lastPublished": "2026-12-13",
+      "failures": 0
+    },
+    {
+      "id": "klofmag-com-feed",
+      "url": "https://klofmag.com/feed/",
+      "title": "KLOF Magazine",
+      "siteUrl": "https://klofmag.com",
+      "lang": "en",
+      "region": "",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "music",
+        "folk-country"
+      ],
+      "fulltext": "page",
+      "perDay": 1.8,
+      "status": "trial",
+      "addedAt": "2026-12-19",
+      "lastPublished": "2026-12-18",
       "failures": 0
     },
     {
@@ -9442,13 +9808,15 @@
       "kind": "article",
       "nature": "personal",
       "tags": [
+        "design-art",
+        "fine-art",
         "illustration"
       ],
       "fulltext": "page",
       "perDay": 0.2,
       "status": "trial",
       "addedAt": "2026-12-13",
-      "lastPublished": "2026-12-10",
+      "lastPublished": "2026-12-19",
       "failures": 0
     },
     {
@@ -9580,6 +9948,46 @@
       "status": "trial",
       "addedAt": "2026-12-13",
       "lastPublished": "2026-12-13",
+      "failures": 0
+    },
+    {
+      "id": "loudersound-com-feeds-all",
+      "url": "https://www.loudersound.com/feeds/all",
+      "title": "Latest from Louder",
+      "siteUrl": "https://www.loudersound.com/feeds.xml",
+      "lang": "en",
+      "region": "",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "music",
+        "rock"
+      ],
+      "fulltext": "page",
+      "perDay": 12.3,
+      "status": "trial",
+      "addedAt": "2026-12-19",
+      "lastPublished": "2026-12-19",
+      "failures": 0
+    },
+    {
+      "id": "loudwire-com-feed",
+      "url": "https://loudwire.com/feed/",
+      "title": "Loudwire",
+      "siteUrl": "https://loudwire.com",
+      "lang": "en",
+      "region": "",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "music",
+        "metal-punk"
+      ],
+      "fulltext": "page",
+      "perDay": 4.3,
+      "status": "trial",
+      "addedAt": "2026-12-19",
+      "lastPublished": "2026-12-19",
       "failures": 0
     },
     {
@@ -9832,6 +10240,26 @@
       "failures": 0
     },
     {
+      "id": "metalinjection-net-feed",
+      "url": "https://metalinjection.net/feed",
+      "title": "Metal Injection",
+      "siteUrl": "https://metalinjection.net/",
+      "lang": "en",
+      "region": "",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "music",
+        "metal-punk"
+      ],
+      "fulltext": "page",
+      "perDay": 7.9,
+      "status": "trial",
+      "addedAt": "2026-12-19",
+      "lastPublished": "2026-12-19",
+      "failures": 0
+    },
+    {
       "id": "meti-gov-sg-newsroom-rss-xml",
       "url": "https://www.meti.gov.sg/newsroom/rss.xml",
       "title": "Ministry of Energy, Trade and Industry（旧MTI）",
@@ -9928,6 +10356,26 @@
       "failures": 0
     },
     {
+      "id": "mixmag-net-rss-xml",
+      "url": "https://mixmag.net/rss.xml",
+      "title": "Mixmag",
+      "siteUrl": "https://mixmag.net/",
+      "lang": "en",
+      "region": "",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "music",
+        "electronic-music"
+      ],
+      "fulltext": "page",
+      "perDay": 2.7,
+      "status": "trial",
+      "addedAt": "2026-12-19",
+      "lastPublished": "2026-12-18",
+      "failures": 0
+    },
+    {
       "id": "mmafighting-com-rss-index-xml",
       "url": "https://www.mmafighting.com/rss/index.xml",
       "title": "MMA Fighting",
@@ -9944,6 +10392,27 @@
       "status": "trial",
       "addedAt": "2026-12-19",
       "lastPublished": "2026-12-19",
+      "failures": 0
+    },
+    {
+      "id": "momus-ca-feed",
+      "url": "https://momus.ca/feed/",
+      "title": "Momus",
+      "siteUrl": "https://momus.ca",
+      "lang": "en",
+      "region": "",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "design-art",
+        "fine-art",
+        "contemporary-art"
+      ],
+      "fulltext": "feed",
+      "perDay": 0.1,
+      "status": "trial",
+      "addedAt": "2026-12-19",
+      "lastPublished": "2026-12-17",
       "failures": 0
     },
     {
@@ -10041,6 +10510,108 @@
       "status": "trial",
       "addedAt": "2026-12-13",
       "lastPublished": "2026-12-19",
+      "failures": 0
+    },
+    {
+      "id": "moviemusicuk-us-feed",
+      "url": "https://moviemusicuk.us/feed/",
+      "title": "MOVIE MUSIC UK",
+      "siteUrl": "https://moviemusicuk.us",
+      "lang": "en",
+      "region": "",
+      "kind": "article",
+      "nature": "personal",
+      "tags": [
+        "music",
+        "soundtracks"
+      ],
+      "fulltext": "feed",
+      "perDay": 0.8,
+      "status": "trial",
+      "addedAt": "2026-12-19",
+      "lastPublished": "2026-12-17",
+      "failures": 0
+    },
+    {
+      "id": "muddycolors-com-feed",
+      "url": "https://www.muddycolors.com/feed/",
+      "title": "Muddy Colors",
+      "siteUrl": "https://muddycolors.com",
+      "lang": "en",
+      "region": "",
+      "kind": "article",
+      "nature": "personal",
+      "tags": [
+        "design-art",
+        "fine-art",
+        "illustration"
+      ],
+      "fulltext": "feed",
+      "perDay": 0.2,
+      "status": "trial",
+      "addedAt": "2026-12-19",
+      "lastPublished": "2026-12-19",
+      "failures": 0
+    },
+    {
+      "id": "museumnext-com-feed",
+      "url": "https://www.museumnext.com/feed/",
+      "title": "MuseumNext",
+      "siteUrl": "https://www.museumnext.com/",
+      "lang": "en",
+      "region": "",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "design-art",
+        "fine-art",
+        "museums"
+      ],
+      "fulltext": "feed",
+      "perDay": 0.4,
+      "status": "trial",
+      "addedAt": "2026-12-19",
+      "lastPublished": "2026-11-04",
+      "failures": 0
+    },
+    {
+      "id": "musicradar-com-feeds-all",
+      "url": "https://www.musicradar.com/feeds/all",
+      "title": "Latest from MusicRadar",
+      "siteUrl": "https://www.musicradar.com/feeds.xml",
+      "lang": "en",
+      "region": "",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "music",
+        "music-production"
+      ],
+      "fulltext": "page",
+      "perDay": 10.9,
+      "status": "trial",
+      "addedAt": "2026-12-19",
+      "lastPublished": "2026-12-19",
+      "failures": 0
+    },
+    {
+      "id": "musictech-com-feed",
+      "url": "https://musictech.com/feed/",
+      "title": "MusicTech",
+      "siteUrl": "https://musictech.com/",
+      "lang": "en",
+      "region": "",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "music",
+        "music-production"
+      ],
+      "fulltext": "feed",
+      "perDay": 2.3,
+      "status": "trial",
+      "addedAt": "2026-12-19",
+      "lastPublished": "2026-12-18",
       "failures": 0
     },
     {
@@ -10288,6 +10859,26 @@
       "status": "trial",
       "addedAt": "2026-12-13",
       "lastPublished": "2026-12-13",
+      "failures": 0
+    },
+    {
+      "id": "news-artnet-com-feed",
+      "url": "https://news.artnet.com/feed",
+      "title": "Artnet News",
+      "siteUrl": "https://news.artnet.com/",
+      "lang": "en",
+      "region": "",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "design-art",
+        "fine-art"
+      ],
+      "fulltext": "page",
+      "perDay": 6.3,
+      "status": "trial",
+      "addedAt": "2026-12-19",
+      "lastPublished": "2026-12-19",
       "failures": 0
     },
     {
@@ -10557,6 +11148,26 @@
       "status": "trial",
       "addedAt": "2026-12-13",
       "lastPublished": "2026-12-09",
+      "failures": 0
+    },
+    {
+      "id": "nodepression-com-feed",
+      "url": "https://www.nodepression.com/feed/",
+      "title": "No Depression: Roots Music and Culture Journalism",
+      "siteUrl": "https://nodepression.org/",
+      "lang": "en",
+      "region": "",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "music",
+        "folk-country"
+      ],
+      "fulltext": "feed",
+      "perDay": 2,
+      "status": "trial",
+      "addedAt": "2026-12-19",
+      "lastPublished": "2026-12-18",
       "failures": 0
     },
     {
@@ -11628,6 +12239,26 @@
       "failures": 0
     },
     {
+      "id": "ratedrnb-com-feed",
+      "url": "https://ratedrnb.com/feed/",
+      "title": "Rated R&B",
+      "siteUrl": "https://ratedrnb.com/",
+      "lang": "en",
+      "region": "",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "music",
+        "hip-hop-rnb"
+      ],
+      "fulltext": "page",
+      "perDay": 0.6,
+      "status": "trial",
+      "addedAt": "2026-12-19",
+      "lastPublished": "2026-12-19",
+      "failures": 0
+    },
+    {
       "id": "rba-gov-au-rss-rss-cb-media-releases-xml",
       "url": "https://www.rba.gov.au/rss/rss-cb-media-releases.xml",
       "title": "Reserve Bank of Australia | Media Releases",
@@ -11760,6 +12391,26 @@
       "failures": 0
     },
     {
+      "id": "remezcla-com-feed",
+      "url": "https://remezcla.com/feed/",
+      "title": "Remezcla",
+      "siteUrl": "https://remezcla.com/",
+      "lang": "en",
+      "region": "",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "music",
+        "latin-music"
+      ],
+      "fulltext": "page",
+      "perDay": 0.2,
+      "status": "trial",
+      "addedAt": "2026-12-19",
+      "lastPublished": "2026-12-15",
+      "failures": 0
+    },
+    {
       "id": "remodelista-com-feed",
       "url": "https://www.remodelista.com/feed/",
       "title": "Remodelista",
@@ -11870,6 +12521,26 @@
       "status": "trial",
       "addedAt": "2026-12-13",
       "lastPublished": "2026-12-13",
+      "failures": 0
+    },
+    {
+      "id": "rhythmpassport-com-feed",
+      "url": "https://www.rhythmpassport.com/feed/",
+      "title": "Rhythm Passport",
+      "siteUrl": "https://rhythmpassport.com/",
+      "lang": "en",
+      "region": "",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "music",
+        "world-music"
+      ],
+      "fulltext": "feed",
+      "perDay": 1.1,
+      "status": "trial",
+      "addedAt": "2026-12-19",
+      "lastPublished": "2026-12-19",
       "failures": 0
     },
     {
@@ -12007,6 +12678,25 @@
       "status": "trial",
       "addedAt": "2026-12-13",
       "lastPublished": "2026-12-11",
+      "failures": 0
+    },
+    {
+      "id": "rollingstone-com-music-feed",
+      "url": "https://www.rollingstone.com/music/feed/",
+      "title": "Music – Rolling Stone",
+      "siteUrl": "https://www.rollingstone.com",
+      "lang": "en",
+      "region": "",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "music"
+      ],
+      "fulltext": "page",
+      "perDay": 8,
+      "status": "trial",
+      "addedAt": "2026-12-19",
+      "lastPublished": "2026-12-19",
       "failures": 0
     },
     {
@@ -12220,6 +12910,26 @@
       "status": "trial",
       "addedAt": "2026-12-14",
       "lastPublished": "2026-12-14",
+      "failures": 0
+    },
+    {
+      "id": "savingcountrymusic-com-feed",
+      "url": "https://www.savingcountrymusic.com/feed/",
+      "title": "Saving Country Music – Saving Country Music",
+      "siteUrl": "https://savingcountrymusic.com",
+      "lang": "en",
+      "region": "US",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "music",
+        "folk-country"
+      ],
+      "fulltext": "page",
+      "perDay": 1.4,
+      "status": "trial",
+      "addedAt": "2026-12-19",
+      "lastPublished": "2026-12-19",
       "failures": 0
     },
     {
@@ -12530,6 +13240,27 @@
       "failures": 0
     },
     {
+      "id": "sculpturemagazine-art-feed",
+      "url": "https://sculpturemagazine.art/feed/",
+      "title": "Sculpture",
+      "siteUrl": "https://sculpturemagazine.art/",
+      "lang": "en",
+      "region": "",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "design-art",
+        "fine-art",
+        "painting-sculpture"
+      ],
+      "fulltext": "page",
+      "perDay": 0.3,
+      "status": "trial",
+      "addedAt": "2026-12-19",
+      "lastPublished": "2026-12-18",
+      "failures": 0
+    },
+    {
       "id": "sebi-gov-in-sebirss-xml",
       "url": "https://www.sebi.gov.in/sebirss.xml",
       "title": "SEBI",
@@ -12564,6 +13295,46 @@
       "status": "trial",
       "addedAt": "2026-12-14",
       "lastPublished": "2026-12-14",
+      "failures": 0
+    },
+    {
+      "id": "seenandheard-international-com-feed",
+      "url": "https://seenandheard-international.com/feed/",
+      "title": "Seen and Heard International",
+      "siteUrl": "https://seenandheard-international.com",
+      "lang": "en",
+      "region": "",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "music",
+        "classical-music"
+      ],
+      "fulltext": "page",
+      "perDay": 4.7,
+      "status": "trial",
+      "addedAt": "2026-12-19",
+      "lastPublished": "2026-12-18",
+      "failures": 0
+    },
+    {
+      "id": "seoulbeats-com-feed",
+      "url": "https://seoulbeats.com/feed/",
+      "title": "Seoulbeats",
+      "siteUrl": "https://seoulbeats.com",
+      "lang": "en",
+      "region": "",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "music",
+        "k-pop"
+      ],
+      "fulltext": "feed",
+      "perDay": 0.3,
+      "status": "trial",
+      "addedAt": "2026-12-19",
+      "lastPublished": "2026-12-16",
       "failures": 0
     },
     {
@@ -12914,6 +13685,66 @@
       "failures": 0
     },
     {
+      "id": "soompi-com-feed",
+      "url": "https://www.soompi.com/feed",
+      "title": "Soompi",
+      "siteUrl": "https://www.soompi.com/",
+      "lang": "en",
+      "region": "",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "music",
+        "k-pop"
+      ],
+      "fulltext": "page",
+      "perDay": 18.9,
+      "status": "trial",
+      "addedAt": "2026-12-19",
+      "lastPublished": "2026-12-19",
+      "failures": 0
+    },
+    {
+      "id": "soulbounce-com-feed",
+      "url": "https://www.soulbounce.com/feed/",
+      "title": "SoulBounce",
+      "siteUrl": "https://soulbounce.com/",
+      "lang": "en",
+      "region": "",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "music",
+        "hip-hop-rnb"
+      ],
+      "fulltext": "page",
+      "perDay": 0.6,
+      "status": "trial",
+      "addedAt": "2026-12-19",
+      "lastPublished": "2026-12-19",
+      "failures": 0
+    },
+    {
+      "id": "soundsandcolours-com-feed",
+      "url": "https://soundsandcolours.com/feed/",
+      "title": "Sounds and Colours",
+      "siteUrl": "https://soundsandcolours.com",
+      "lang": "en",
+      "region": "",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "music",
+        "latin-music"
+      ],
+      "fulltext": "feed",
+      "perDay": 0.4,
+      "status": "trial",
+      "addedAt": "2026-12-19",
+      "lastPublished": "2026-12-17",
+      "failures": 0
+    },
+    {
       "id": "space-com-feeds-all",
       "url": "https://www.space.com/feeds/all",
       "title": "Latest from Space.com",
@@ -13028,6 +13859,26 @@
       "failures": 0
     },
     {
+      "id": "stereogum-com-feed",
+      "url": "https://www.stereogum.com/feed/",
+      "title": "Stereogum",
+      "siteUrl": "https://stereogum.com/",
+      "lang": "en",
+      "region": "",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "music",
+        "indie-alternative"
+      ],
+      "fulltext": "page",
+      "perDay": 12.2,
+      "status": "trial",
+      "addedAt": "2026-12-19",
+      "lastPublished": "2026-12-19",
+      "failures": 0
+    },
+    {
       "id": "straitstimes-com-news-asia-rss-xml",
       "url": "https://www.straitstimes.com/news/asia/rss.xml",
       "title": "The Straits Times（Asia）",
@@ -13122,6 +13973,26 @@
       "status": "trial",
       "addedAt": "2026-12-19",
       "lastPublished": "2026-12-13",
+      "failures": 0
+    },
+    {
+      "id": "synthtopia-com-feed",
+      "url": "https://www.synthtopia.com/feed/",
+      "title": "Synthtopia",
+      "siteUrl": "https://www.synthtopia.com",
+      "lang": "en",
+      "region": "",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "music",
+        "music-production"
+      ],
+      "fulltext": "page",
+      "perDay": 10.8,
+      "status": "trial",
+      "addedAt": "2026-12-19",
+      "lastPublished": "2026-12-19",
       "failures": 0
     },
     {
@@ -13338,6 +14209,47 @@
       "failures": 0
     },
     {
+      "id": "theaoi-com-feed",
+      "url": "https://theaoi.com/feed/",
+      "title": "The AOI",
+      "siteUrl": "https://theaoi.com",
+      "lang": "en",
+      "region": "",
+      "kind": "article",
+      "nature": "official",
+      "tags": [
+        "design-art",
+        "fine-art",
+        "illustration"
+      ],
+      "fulltext": "feed",
+      "perDay": 0.2,
+      "status": "trial",
+      "addedAt": "2026-12-19",
+      "lastPublished": "2026-12-18",
+      "failures": 0
+    },
+    {
+      "id": "theartnewspaper-com-rss-xml",
+      "url": "https://www.theartnewspaper.com/rss.xml",
+      "title": "The Art Newspaper - International art news and events",
+      "siteUrl": "https://www.theartnewspaper.com",
+      "lang": "en",
+      "region": "",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "design-art",
+        "fine-art"
+      ],
+      "fulltext": "page",
+      "perDay": 5.6,
+      "status": "trial",
+      "addedAt": "2026-12-19",
+      "lastPublished": "2026-12-19",
+      "failures": 0
+    },
+    {
       "id": "theatlantic-com-feed-all",
       "url": "https://www.theatlantic.com/feed/all/",
       "title": "The Atlantic",
@@ -13354,6 +14266,26 @@
       "status": "trial",
       "addedAt": "2026-12-13",
       "lastPublished": "2026-12-13",
+      "failures": 0
+    },
+    {
+      "id": "thebiaslist-com-feed",
+      "url": "https://www.thebiaslist.com/feed/",
+      "title": "The Bias List // K-Pop Reviews & Discussion",
+      "siteUrl": "https://thebiaslist.com",
+      "lang": "en",
+      "region": "",
+      "kind": "article",
+      "nature": "personal",
+      "tags": [
+        "music",
+        "k-pop"
+      ],
+      "fulltext": "feed",
+      "perDay": 3,
+      "status": "trial",
+      "addedAt": "2026-12-19",
+      "lastPublished": "2026-12-19",
       "failures": 0
     },
     {
@@ -14006,6 +14938,26 @@
       "failures": 0
     },
     {
+      "id": "theviolinchannel-com-feed",
+      "url": "https://theviolinchannel.com/feed/",
+      "title": "World's Leading Classical Music Platform",
+      "siteUrl": "https://theviolinchannel.com/",
+      "lang": "en",
+      "region": "",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "music",
+        "classical-music"
+      ],
+      "fulltext": "feed",
+      "perDay": 9.4,
+      "status": "trial",
+      "addedAt": "2026-12-19",
+      "lastPublished": "2026-12-18",
+      "failures": 0
+    },
+    {
       "id": "thisiscolossal-com-feed",
       "url": "https://www.thisiscolossal.com/feed/",
       "title": "Colossal",
@@ -14178,6 +15130,26 @@
       "failures": 0
     },
     {
+      "id": "ultimateclassicrock-com-feed",
+      "url": "https://ultimateclassicrock.com/feed/",
+      "title": "Ultimate Classic Rock",
+      "siteUrl": "https://ultimateclassicrock.com",
+      "lang": "en",
+      "region": "",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "music",
+        "rock"
+      ],
+      "fulltext": "page",
+      "perDay": 4.2,
+      "status": "trial",
+      "addedAt": "2026-12-19",
+      "lastPublished": "2026-12-19",
+      "failures": 0
+    },
+    {
       "id": "undark-org-feed",
       "url": "https://undark.org/feed/",
       "title": "Undark Magazine",
@@ -14290,6 +15262,27 @@
       "status": "trial",
       "addedAt": "2026-12-13",
       "lastPublished": "2026-12-13",
+      "failures": 0
+    },
+    {
+      "id": "vam-ac-uk-blog-feed",
+      "url": "https://www.vam.ac.uk/blog/feed",
+      "title": "V&A Blog",
+      "siteUrl": "https://www.vam.ac.uk/blog",
+      "lang": "en",
+      "region": "",
+      "kind": "article",
+      "nature": "official",
+      "tags": [
+        "design-art",
+        "fine-art",
+        "museums"
+      ],
+      "fulltext": "page",
+      "perDay": 0.5,
+      "status": "trial",
+      "addedAt": "2026-12-19",
+      "lastPublished": "2026-12-17",
       "failures": 0
     },
     {
@@ -14583,6 +15576,26 @@
       "failures": 0
     },
     {
+      "id": "xxlmag-com-feed",
+      "url": "https://www.xxlmag.com/feed/",
+      "title": "Hip-Hop News, Rap Music - XXL",
+      "siteUrl": "https://www.xxlmag.com",
+      "lang": "en",
+      "region": "",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "music",
+        "hip-hop-rnb"
+      ],
+      "fulltext": "page",
+      "perDay": 3.7,
+      "status": "trial",
+      "addedAt": "2026-12-19",
+      "lastPublished": "2026-12-19",
+      "failures": 0
+    },
+    {
       "id": "yaleclimateconnections-org-topic-eye-on-the-storm-feed",
       "url": "https://yaleclimateconnections.org/topic/eye-on-the-storm/feed/",
       "title": "Eye on the Storm Archives » Yale Climate Connections",
@@ -14618,6 +15631,231 @@
       "status": "trial",
       "addedAt": "2026-12-13",
       "lastPublished": "2026-12-14",
+      "failures": 0
+    },
+    {
+      "id": "youtube-com-feeds-videos-xml",
+      "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULFeZLO2VgbZHeDcongKzzfOw",
+      "title": "8-bit Music Theory",
+      "siteUrl": "http://www.youtube.com/feeds/videos.xml?playlist_id=UULFeZLO2VgbZHeDcongKzzfOw",
+      "lang": "en",
+      "region": "",
+      "kind": "video",
+      "nature": "personal",
+      "tags": [
+        "music",
+        "soundtracks"
+      ],
+      "fulltext": "feed",
+      "perDay": 0,
+      "status": "trial",
+      "addedAt": "2026-12-19",
+      "lastPublished": "2026-12-17",
+      "failures": 0
+    },
+    {
+      "id": "youtube-com-feeds-videos-xml",
+      "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULF2Qw1dzXDBAZPwS7zm37g8g",
+      "title": "COLORS",
+      "siteUrl": "http://www.youtube.com/feeds/videos.xml?playlist_id=UULF2Qw1dzXDBAZPwS7zm37g8g",
+      "lang": "en",
+      "region": "",
+      "kind": "video",
+      "nature": "media",
+      "tags": [
+        "music",
+        "hip-hop-rnb"
+      ],
+      "fulltext": "feed",
+      "perDay": 0.5,
+      "status": "trial",
+      "addedAt": "2026-12-13",
+      "lastPublished": "2026-12-17",
+      "failures": 0
+    },
+    {
+      "id": "youtube-com-feeds-videos-xml",
+      "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULFz2iUx-Imr6HgDC3zAFpjOw",
+      "title": "David Bennett",
+      "siteUrl": "http://www.youtube.com/feeds/videos.xml?playlist_id=UULFz2iUx-Imr6HgDC3zAFpjOw",
+      "lang": "en",
+      "region": "",
+      "kind": "video",
+      "nature": "personal",
+      "tags": [
+        "music",
+        "music-production"
+      ],
+      "fulltext": "feed",
+      "perDay": 0.2,
+      "status": "trial",
+      "addedAt": "2026-12-19",
+      "lastPublished": "2026-12-16",
+      "failures": 0
+    },
+    {
+      "id": "youtube-com-feeds-videos-xml",
+      "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULFyFZMEnm1il5Wv3a6tPscbA",
+      "title": "Genius",
+      "siteUrl": "http://www.youtube.com/feeds/videos.xml?playlist_id=UULFyFZMEnm1il5Wv3a6tPscbA",
+      "lang": "en",
+      "region": "",
+      "kind": "video",
+      "nature": "media",
+      "tags": [
+        "music",
+        "hip-hop-rnb"
+      ],
+      "fulltext": "feed",
+      "perDay": 0.5,
+      "status": "trial",
+      "addedAt": "2026-12-13",
+      "lastPublished": "2026-12-18",
+      "failures": 0
+    },
+    {
+      "id": "youtube-com-feeds-videos-xml",
+      "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULFDlz9C2bhSW6dcVn_PO5mYw",
+      "title": "The Met",
+      "siteUrl": "http://www.youtube.com/feeds/videos.xml?playlist_id=UULFDlz9C2bhSW6dcVn_PO5mYw",
+      "lang": "en",
+      "region": "",
+      "kind": "video",
+      "nature": "official",
+      "tags": [
+        "design-art",
+        "fine-art",
+        "museums"
+      ],
+      "fulltext": "feed",
+      "perDay": 0.2,
+      "status": "trial",
+      "addedAt": "2026-12-13",
+      "lastPublished": "2026-12-17",
+      "failures": 0
+    },
+    {
+      "id": "youtube-com-feeds-videos-xml",
+      "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULFePDFpCr78_qmVtpoB1Axaw",
+      "title": "Great Art Explained",
+      "siteUrl": "http://www.youtube.com/feeds/videos.xml?playlist_id=UULFePDFpCr78_qmVtpoB1Axaw",
+      "lang": "en",
+      "region": "",
+      "kind": "video",
+      "nature": "personal",
+      "tags": [
+        "design-art",
+        "fine-art",
+        "art-history"
+      ],
+      "fulltext": "feed",
+      "perDay": 0,
+      "status": "trial",
+      "addedAt": "2026-12-19",
+      "lastPublished": "2026-12-18",
+      "failures": 0
+    },
+    {
+      "id": "youtube-com-feeds-videos-xml",
+      "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULF3I2GFN_F8WudD_2jUZbojA",
+      "title": "KEXP",
+      "siteUrl": "http://www.youtube.com/feeds/videos.xml?playlist_id=UULF3I2GFN_F8WudD_2jUZbojA",
+      "lang": "en",
+      "region": "US",
+      "kind": "video",
+      "nature": "media",
+      "tags": [
+        "music",
+        "indie-alternative"
+      ],
+      "fulltext": "feed",
+      "perDay": 4.4,
+      "status": "trial",
+      "addedAt": "2026-12-13",
+      "lastPublished": "2026-12-18",
+      "failures": 0
+    },
+    {
+      "id": "youtube-com-feeds-videos-xml",
+      "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULFrPOgNsUldOtQsTf9Kjlm_A",
+      "title": "The National Gallery",
+      "siteUrl": "http://www.youtube.com/feeds/videos.xml?playlist_id=UULFrPOgNsUldOtQsTf9Kjlm_A",
+      "lang": "en",
+      "region": "GB",
+      "kind": "video",
+      "nature": "official",
+      "tags": [
+        "design-art",
+        "fine-art",
+        "museums"
+      ],
+      "fulltext": "feed",
+      "perDay": 0.1,
+      "status": "trial",
+      "addedAt": "2026-12-13",
+      "lastPublished": "2026-12-14",
+      "failures": 0
+    },
+    {
+      "id": "youtube-com-feeds-videos-xml",
+      "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULFnkp4xDOwqqJD7sSM3xdUiQ",
+      "title": "Adam Neely",
+      "siteUrl": "http://www.youtube.com/feeds/videos.xml?playlist_id=UULFnkp4xDOwqqJD7sSM3xdUiQ",
+      "lang": "en",
+      "region": "",
+      "kind": "video",
+      "nature": "personal",
+      "tags": [
+        "music",
+        "music-production"
+      ],
+      "fulltext": "feed",
+      "perDay": 0,
+      "status": "trial",
+      "addedAt": "2026-12-13",
+      "lastPublished": "2026-11-02",
+      "failures": 0
+    },
+    {
+      "id": "youtube-com-feeds-videos-xml",
+      "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULF3R-xanNgtoa8b7gpVexVlA",
+      "title": "Smarthistory",
+      "siteUrl": "http://www.youtube.com/feeds/videos.xml?playlist_id=UULF3R-xanNgtoa8b7gpVexVlA",
+      "lang": "en",
+      "region": "",
+      "kind": "video",
+      "nature": "official",
+      "tags": [
+        "design-art",
+        "history",
+        "fine-art",
+        "art-history"
+      ],
+      "fulltext": "feed",
+      "perDay": 0.3,
+      "status": "trial",
+      "addedAt": "2026-12-13",
+      "lastPublished": "2026-12-18",
+      "failures": 0
+    },
+    {
+      "id": "youtube-com-feeds-videos-xml",
+      "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULFJquYOG5EL82sKTfH9aMA9Q",
+      "title": "Rick Beato",
+      "siteUrl": "http://www.youtube.com/feeds/videos.xml?playlist_id=UULFJquYOG5EL82sKTfH9aMA9Q",
+      "lang": "en",
+      "region": "",
+      "kind": "video",
+      "nature": "personal",
+      "tags": [
+        "music",
+        "music-production"
+      ],
+      "fulltext": "feed",
+      "perDay": 0.3,
+      "status": "trial",
+      "addedAt": "2026-12-13",
+      "lastPublished": "2026-12-18",
       "failures": 0
     },
     {
@@ -15676,26 +16914,6 @@
       "status": "trial",
       "addedAt": "2026-12-13",
       "lastPublished": "2026-12-11",
-      "failures": 0
-    },
-    {
-      "id": "youtube-com-feeds-videos-xml",
-      "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULFDlz9C2bhSW6dcVn_PO5mYw",
-      "title": "The Met",
-      "siteUrl": "http://www.youtube.com/feeds/videos.xml?playlist_id=UULFDlz9C2bhSW6dcVn_PO5mYw",
-      "lang": "en",
-      "region": "",
-      "kind": "video",
-      "nature": "official",
-      "tags": [
-        "design-art",
-        "fine-art"
-      ],
-      "fulltext": "feed",
-      "perDay": 0.2,
-      "status": "trial",
-      "addedAt": "2026-12-13",
-      "lastPublished": "2026-12-12",
       "failures": 0
     },
     {
@@ -16835,27 +18053,6 @@
     },
     {
       "id": "youtube-com-feeds-videos-xml",
-      "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULF3R-xanNgtoa8b7gpVexVlA",
-      "title": "Smarthistory",
-      "siteUrl": "http://www.youtube.com/feeds/videos.xml?playlist_id=UULF3R-xanNgtoa8b7gpVexVlA",
-      "lang": "en",
-      "region": "",
-      "kind": "video",
-      "nature": "official",
-      "tags": [
-        "design-art",
-        "history",
-        "fine-art"
-      ],
-      "fulltext": "feed",
-      "perDay": 0.3,
-      "status": "trial",
-      "addedAt": "2026-12-13",
-      "lastPublished": "2026-12-09",
-      "failures": 0
-    },
-    {
-      "id": "youtube-com-feeds-videos-xml",
       "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULFvpQ-l09fCVxJd3urZbxzHg",
       "title": "The British Museum",
       "siteUrl": "http://www.youtube.com/feeds/videos.xml?playlist_id=UULFvpQ-l09fCVxJd3urZbxzHg",
@@ -16871,26 +18068,6 @@
       "status": "trial",
       "addedAt": "2026-12-13",
       "lastPublished": "2026-11-20",
-      "failures": 0
-    },
-    {
-      "id": "youtube-com-feeds-videos-xml",
-      "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULFrPOgNsUldOtQsTf9Kjlm_A",
-      "title": "The National Gallery",
-      "siteUrl": "http://www.youtube.com/feeds/videos.xml?playlist_id=UULFrPOgNsUldOtQsTf9Kjlm_A",
-      "lang": "en",
-      "region": "GB",
-      "kind": "video",
-      "nature": "official",
-      "tags": [
-        "design-art",
-        "fine-art"
-      ],
-      "fulltext": "feed",
-      "perDay": 0.1,
-      "status": "trial",
-      "addedAt": "2026-12-13",
-      "lastPublished": "2026-12-07",
       "failures": 0
     },
     {
@@ -18666,44 +19843,6 @@
     },
     {
       "id": "youtube-com-feeds-videos-xml",
-      "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULFnkp4xDOwqqJD7sSM3xdUiQ",
-      "title": "Adam Neely",
-      "siteUrl": "http://www.youtube.com/feeds/videos.xml?playlist_id=UULFnkp4xDOwqqJD7sSM3xdUiQ",
-      "lang": "en",
-      "region": "",
-      "kind": "video",
-      "nature": "personal",
-      "tags": [
-        "music"
-      ],
-      "fulltext": "feed",
-      "perDay": 0,
-      "status": "trial",
-      "addedAt": "2026-12-13",
-      "lastPublished": "2026-11-02",
-      "failures": 0
-    },
-    {
-      "id": "youtube-com-feeds-videos-xml",
-      "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULF2Qw1dzXDBAZPwS7zm37g8g",
-      "title": "COLORS",
-      "siteUrl": "http://www.youtube.com/feeds/videos.xml?playlist_id=UULF2Qw1dzXDBAZPwS7zm37g8g",
-      "lang": "en",
-      "region": "",
-      "kind": "video",
-      "nature": "media",
-      "tags": [
-        "music"
-      ],
-      "fulltext": "feed",
-      "perDay": 0.6,
-      "status": "trial",
-      "addedAt": "2026-12-13",
-      "lastPublished": "2026-12-11",
-      "failures": 0
-    },
-    {
-      "id": "youtube-com-feeds-videos-xml",
       "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULFCYX4s1DCn51Hpf1peHS30Q",
       "title": "Cinema Therapy",
       "siteUrl": "http://www.youtube.com/feeds/videos.xml?playlist_id=UULFCYX4s1DCn51Hpf1peHS30Q",
@@ -18738,44 +19877,6 @@
       "status": "trial",
       "addedAt": "2026-12-13",
       "lastPublished": "2026-12-13",
-      "failures": 0
-    },
-    {
-      "id": "youtube-com-feeds-videos-xml",
-      "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULFyFZMEnm1il5Wv3a6tPscbA",
-      "title": "Genius",
-      "siteUrl": "http://www.youtube.com/feeds/videos.xml?playlist_id=UULFyFZMEnm1il5Wv3a6tPscbA",
-      "lang": "en",
-      "region": "",
-      "kind": "video",
-      "nature": "media",
-      "tags": [
-        "music"
-      ],
-      "fulltext": "feed",
-      "perDay": 0.5,
-      "status": "trial",
-      "addedAt": "2026-12-13",
-      "lastPublished": "2026-12-11",
-      "failures": 0
-    },
-    {
-      "id": "youtube-com-feeds-videos-xml",
-      "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULF3I2GFN_F8WudD_2jUZbojA",
-      "title": "KEXP",
-      "siteUrl": "http://www.youtube.com/feeds/videos.xml?playlist_id=UULF3I2GFN_F8WudD_2jUZbojA",
-      "lang": "en",
-      "region": "US",
-      "kind": "video",
-      "nature": "media",
-      "tags": [
-        "music"
-      ],
-      "fulltext": "feed",
-      "perDay": 12,
-      "status": "trial",
-      "addedAt": "2026-12-13",
-      "lastPublished": "2026-12-11",
       "failures": 0
     },
     {
@@ -18872,25 +19973,6 @@
       "status": "trial",
       "addedAt": "2026-12-13",
       "lastPublished": "2026-12-03",
-      "failures": 0
-    },
-    {
-      "id": "youtube-com-feeds-videos-xml",
-      "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULFJquYOG5EL82sKTfH9aMA9Q",
-      "title": "Rick Beato",
-      "siteUrl": "http://www.youtube.com/feeds/videos.xml?playlist_id=UULFJquYOG5EL82sKTfH9aMA9Q",
-      "lang": "en",
-      "region": "",
-      "kind": "video",
-      "nature": "personal",
-      "tags": [
-        "music"
-      ],
-      "fulltext": "feed",
-      "perDay": 0.3,
-      "status": "trial",
-      "addedAt": "2026-12-13",
-      "lastPublished": "2026-12-13",
       "failures": 0
     },
     {
@@ -20973,6 +22055,26 @@
       "failures": 0
     },
     {
+      "id": "jenesaispop-com-feed",
+      "url": "https://jenesaispop.com/feed/",
+      "title": "jenesaispop.com",
+      "siteUrl": "https://jenesaispop.com/",
+      "lang": "es",
+      "region": "ES",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "music",
+        "pop-music"
+      ],
+      "fulltext": "feed",
+      "perDay": 7.4,
+      "status": "trial",
+      "addedAt": "2026-12-19",
+      "lastPublished": "2026-12-19",
+      "failures": 0
+    },
+    {
       "id": "jornada-com-mx-rss-edicion-xml",
       "url": "https://www.jornada.com.mx/rss/edicion.xml",
       "title": "La Jornada",
@@ -21601,6 +22703,26 @@
       "status": "trial",
       "addedAt": "2026-12-13",
       "lastPublished": "2026-12-14",
+      "failures": 0
+    },
+    {
+      "id": "scherzo-es-feed",
+      "url": "https://scherzo.es/feed/",
+      "title": "Scherzo",
+      "siteUrl": "https://scherzo.es/",
+      "lang": "es",
+      "region": "ES",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "music",
+        "classical-music"
+      ],
+      "fulltext": "page",
+      "perDay": 7.5,
+      "status": "trial",
+      "addedAt": "2026-12-19",
+      "lastPublished": "2026-12-19",
       "failures": 0
     },
     {
@@ -22947,6 +24069,26 @@
       "status": "trial",
       "addedAt": "2026-12-14",
       "lastPublished": "2026-12-08",
+      "failures": 0
+    },
+    {
+      "id": "beauxarts-com-feed",
+      "url": "https://www.beauxarts.com/feed/",
+      "title": "Beaux Arts | L’art comme vous ne le verrez nulle part ailleurs",
+      "siteUrl": "https://www.beauxarts.com",
+      "lang": "fr",
+      "region": "FR",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "design-art",
+        "fine-art"
+      ],
+      "fulltext": "feed",
+      "perDay": 5,
+      "status": "trial",
+      "addedAt": "2026-12-19",
+      "lastPublished": "2026-12-19",
       "failures": 0
     },
     {
@@ -25008,13 +26150,14 @@
       "kind": "article",
       "nature": "media",
       "tags": [
-        "music"
+        "music",
+        "electronic-music"
       ],
       "fulltext": "page",
-      "perDay": 1.8,
+      "perDay": 1.9,
       "status": "trial",
       "addedAt": "2026-12-13",
-      "lastPublished": "2026-12-10",
+      "lastPublished": "2026-12-18",
       "failures": 0
     },
     {
@@ -29376,13 +30519,14 @@
       "kind": "article",
       "nature": "media",
       "tags": [
-        "music"
+        "music",
+        "indie-alternative"
       ],
       "fulltext": "page",
       "perDay": 0.3,
       "status": "trial",
       "addedAt": "2026-12-13",
-      "lastPublished": "2026-12-11",
+      "lastPublished": "2026-12-18",
       "failures": 0
     },
     {
@@ -29986,6 +31130,67 @@
       "failures": 0
     },
     {
+      "id": "arban-mag-com-feed",
+      "url": "https://www.arban-mag.com/feed",
+      "title": "ARBAN",
+      "siteUrl": "https://www.arban-mag.com/article/114337",
+      "lang": "ja",
+      "region": "JP",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "music",
+        "jazz"
+      ],
+      "fulltext": "feed",
+      "perDay": 0.3,
+      "status": "trial",
+      "addedAt": "2026-12-19",
+      "lastPublished": "2026-12-18",
+      "failures": 0
+    },
+    {
+      "id": "art-it-asia-feed",
+      "url": "https://www.art-it.asia/feed",
+      "title": "ART iT（アートイット）",
+      "siteUrl": "https://www.art-it.asia",
+      "lang": "ja",
+      "region": "JP",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "design-art",
+        "fine-art",
+        "contemporary-art"
+      ],
+      "fulltext": "feed",
+      "perDay": 1,
+      "status": "trial",
+      "addedAt": "2026-12-19",
+      "lastPublished": "2026-12-19",
+      "failures": 0
+    },
+    {
+      "id": "artscape-jp-feed",
+      "url": "https://artscape.jp/feed/",
+      "title": "artscape",
+      "siteUrl": "https://artscape.jp",
+      "lang": "ja",
+      "region": "JP",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "design-art",
+        "fine-art"
+      ],
+      "fulltext": "feed",
+      "perDay": 3,
+      "status": "trial",
+      "addedAt": "2026-12-19",
+      "lastPublished": "2026-12-18",
+      "failures": 0
+    },
+    {
       "id": "as-web-jp-feed",
       "url": "https://www.as-web.jp/feed",
       "title": "autosport web",
@@ -30082,6 +31287,26 @@
       "failures": 0
     },
     {
+      "id": "avyss-magazine-com-feed",
+      "url": "https://avyss-magazine.com/feed/",
+      "title": "AVYSS magazine",
+      "siteUrl": "https://avyss-magazine.com",
+      "lang": "ja",
+      "region": "JP",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "music",
+        "electronic-music"
+      ],
+      "fulltext": "feed",
+      "perDay": 3.1,
+      "status": "trial",
+      "addedAt": "2026-12-19",
+      "lastPublished": "2026-12-19",
+      "failures": 0
+    },
+    {
       "id": "b-hatena-ne-jp-hotentry-it-rss",
       "url": "https://b.hatena.ne.jp/hotentry/it.rss",
       "title": "はてなブックマーク - 人気エントリー - テクノロジー",
@@ -30121,6 +31346,26 @@
       "failures": 0
     },
     {
+      "id": "barks-jp-rss",
+      "url": "https://www.barks.jp/rss",
+      "title": "BARKS",
+      "siteUrl": "https://barks.jp",
+      "lang": "ja",
+      "region": "JP",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "music",
+        "japanese-music"
+      ],
+      "fulltext": "feed",
+      "perDay": 9,
+      "status": "trial",
+      "addedAt": "2026-12-19",
+      "lastPublished": "2026-12-19",
+      "failures": 0
+    },
+    {
       "id": "basketballking-jp-feed",
       "url": "https://basketballking.jp/feed/",
       "title": "バスケットボールキング",
@@ -30137,6 +31382,26 @@
       "status": "trial",
       "addedAt": "2026-12-13",
       "lastPublished": "2026-12-14",
+      "failures": 0
+    },
+    {
+      "id": "bassmagazine-jp-feed",
+      "url": "https://bassmagazine.jp/feed/",
+      "title": "ベース・マガジン",
+      "siteUrl": "https://bassmagazine.jp",
+      "lang": "ja",
+      "region": "JP",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "music",
+        "music-production"
+      ],
+      "fulltext": "page",
+      "perDay": 0.9,
+      "status": "trial",
+      "addedAt": "2026-12-19",
+      "lastPublished": "2026-12-18",
       "failures": 0
     },
     {
@@ -30197,6 +31462,27 @@
       "status": "trial",
       "addedAt": "2026-12-13",
       "lastPublished": "2026-12-07",
+      "failures": 0
+    },
+    {
+      "id": "bluediary2-jugem-jp",
+      "url": "https://bluediary2.jugem.jp/?mode=rss",
+      "title": "青い日記帳",
+      "siteUrl": "https://bluediary2.jugem.jp/",
+      "lang": "ja",
+      "region": "JP",
+      "kind": "article",
+      "nature": "personal",
+      "tags": [
+        "design-art",
+        "fine-art",
+        "museums"
+      ],
+      "fulltext": "feed",
+      "perDay": 1,
+      "status": "trial",
+      "addedAt": "2026-12-19",
+      "lastPublished": "2026-12-19",
       "failures": 0
     },
     {
@@ -30410,6 +31696,26 @@
       "failures": 0
     },
     {
+      "id": "casabrutus-com-feed",
+      "url": "https://casabrutus.com/feed",
+      "title": "カーサ ブルータス Casa BRUTUS",
+      "siteUrl": "https://casabrutus.com",
+      "lang": "ja",
+      "region": "JP",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "design-art",
+        "architecture"
+      ],
+      "fulltext": "feed",
+      "perDay": 3,
+      "status": "trial",
+      "addedAt": "2026-12-19",
+      "lastPublished": "2026-12-19",
+      "failures": 0
+    },
+    {
       "id": "chem-station-com-feed",
       "url": "https://www.chem-station.com/feed",
       "title": "Chem-Station (ケムステ)",
@@ -30507,6 +31813,26 @@
       "failures": 0
     },
     {
+      "id": "danmee-jp-feed",
+      "url": "https://danmee.jp/feed",
+      "title": "DANMEE ダンミ",
+      "siteUrl": "https://danmee.jp/",
+      "lang": "ja",
+      "region": "JP",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "music",
+        "k-pop"
+      ],
+      "fulltext": "feed",
+      "perDay": 3.2,
+      "status": "trial",
+      "addedAt": "2026-12-19",
+      "lastPublished": "2026-12-17",
+      "failures": 0
+    },
+    {
       "id": "dc-watch-impress-co-jp-data-rss-1-0-dcw-feed-rdf",
       "url": "https://dc.watch.impress.co.jp/data/rss/1.0/dcw/feed.rdf",
       "title": "デジカメ Watch",
@@ -30561,6 +31887,66 @@
       "status": "trial",
       "addedAt": "2026-12-14",
       "lastPublished": "2026-12-14",
+      "failures": 0
+    },
+    {
+      "id": "dtmstation-com-feed",
+      "url": "https://www.dtmstation.com/feed",
+      "title": "DTMステーション",
+      "siteUrl": "https://www.dtmstation.com",
+      "lang": "ja",
+      "region": "JP",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "music",
+        "music-production"
+      ],
+      "fulltext": "page",
+      "perDay": 0.6,
+      "status": "trial",
+      "addedAt": "2026-12-19",
+      "lastPublished": "2026-12-19",
+      "failures": 0
+    },
+    {
+      "id": "ebravo-jp-feed",
+      "url": "https://ebravo.jp/feed",
+      "title": "ぶらあぼONLINE | クラシック音楽情報ポータル",
+      "siteUrl": "https://ebravo.jp",
+      "lang": "ja",
+      "region": "JP",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "music",
+        "classical-music"
+      ],
+      "fulltext": "feed",
+      "perDay": 5,
+      "status": "trial",
+      "addedAt": "2026-12-19",
+      "lastPublished": "2026-12-19",
+      "failures": 0
+    },
+    {
+      "id": "edmmaxx-com-feed",
+      "url": "https://edmmaxx.com/feed/",
+      "title": "EDM MAXX – EDM情報マガジン",
+      "siteUrl": "https://edmmaxx.com",
+      "lang": "ja",
+      "region": "JP",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "music",
+        "electronic-music"
+      ],
+      "fulltext": "feed",
+      "perDay": 4.3,
+      "status": "trial",
+      "addedAt": "2026-12-19",
+      "lastPublished": "2026-12-19",
       "failures": 0
     },
     {
@@ -30852,6 +32238,26 @@
       "failures": 0
     },
     {
+      "id": "guitarmagazine-jp-feed",
+      "url": "https://guitarmagazine.jp/feed/",
+      "title": "ギター・マガジンWEB｜Guitar magazine",
+      "siteUrl": "https://guitarmagazine.jp",
+      "lang": "ja",
+      "region": "JP",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "music",
+        "music-production"
+      ],
+      "fulltext": "feed",
+      "perDay": 3.6,
+      "status": "trial",
+      "addedAt": "2026-12-19",
+      "lastPublished": "2026-12-19",
+      "failures": 0
+    },
+    {
       "id": "hapaeikaiwa-com-feed",
       "url": "https://hapaeikaiwa.com/feed/",
       "title": "英語学習サイト：Hapa 英会話",
@@ -30910,6 +32316,47 @@
       "failures": 0
     },
     {
+      "id": "ichi-up-net-feed",
+      "url": "https://ichi-up.net/feed",
+      "title": "いちあっぷ",
+      "siteUrl": "https://ichi-up.net/",
+      "lang": "ja",
+      "region": "JP",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "design-art",
+        "fine-art",
+        "illustration"
+      ],
+      "fulltext": "page",
+      "perDay": 0.1,
+      "status": "trial",
+      "addedAt": "2026-12-19",
+      "lastPublished": "2026-12-01",
+      "failures": 0
+    },
+    {
+      "id": "icon-jp-feed",
+      "url": "https://icon.jp/feed",
+      "title": "ICON",
+      "siteUrl": "https://icon.jp",
+      "lang": "ja",
+      "region": "JP",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "music",
+        "music-production"
+      ],
+      "fulltext": "page",
+      "perDay": 0.5,
+      "status": "trial",
+      "addedAt": "2026-12-19",
+      "lastPublished": "2026-12-19",
+      "failures": 0
+    },
+    {
       "id": "ide-go-jp-rss-japanese-download-xml",
       "url": "https://www.ide.go.jp/rss/japanese_download.xml",
       "title": "アジア経済研究所（IDE-JETRO）新着レポート",
@@ -30945,6 +32392,66 @@
       "status": "trial",
       "addedAt": "2026-12-13",
       "lastPublished": "2026-12-13",
+      "failures": 0
+    },
+    {
+      "id": "illustration-mag-jp-feed",
+      "url": "https://illustration-mag.jp/feed",
+      "title": "illustration-mag",
+      "siteUrl": "https://illustration-mag.jp",
+      "lang": "ja",
+      "region": "JP",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "design-art",
+        "fine-art",
+        "illustration"
+      ],
+      "fulltext": "feed",
+      "status": "trial",
+      "addedAt": "2026-12-19",
+      "lastPublished": "2026-12-17",
+      "failures": 0
+    },
+    {
+      "id": "indiegrab-jp-feed",
+      "url": "https://indiegrab.jp/feed",
+      "title": "indiegrab",
+      "siteUrl": "https://indiegrab.jp/",
+      "lang": "ja",
+      "region": "JP",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "music",
+        "japanese-music"
+      ],
+      "fulltext": "page",
+      "perDay": 6.5,
+      "status": "trial",
+      "addedAt": "2026-12-19",
+      "lastPublished": "2026-12-19",
+      "failures": 0
+    },
+    {
+      "id": "intojapanwaraku-com-feed",
+      "url": "https://intojapanwaraku.com/feed",
+      "title": "和樂web 美の国ニッポンをもっと知る！",
+      "siteUrl": "https://intojapanwaraku.com",
+      "lang": "ja",
+      "region": "JP",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "design-art",
+        "fine-art"
+      ],
+      "fulltext": "feed",
+      "perDay": 2.8,
+      "status": "trial",
+      "addedAt": "2026-12-19",
+      "lastPublished": "2026-12-19",
       "failures": 0
     },
     {
@@ -31002,6 +32509,26 @@
       "status": "trial",
       "addedAt": "2026-12-13",
       "lastPublished": "2026-12-04",
+      "failures": 0
+    },
+    {
+      "id": "jazztokyo-org-feed",
+      "url": "https://jazztokyo.org/feed/",
+      "title": "JazzTokyo",
+      "siteUrl": "https://jazztokyo.org",
+      "lang": "ja",
+      "region": "JP",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "music",
+        "jazz"
+      ],
+      "fulltext": "page",
+      "perDay": 9,
+      "status": "trial",
+      "addedAt": "2026-12-19",
+      "lastPublished": "2026-12-19",
       "failures": 0
     },
     {
@@ -31121,6 +32648,26 @@
       "failures": 0
     },
     {
+      "id": "korepo-com-feed",
+      "url": "https://korepo.com/feed",
+      "title": "K-POP、韓国エンタメニュース、取材レポートならコレポ！",
+      "siteUrl": "https://korepo.com",
+      "lang": "ja",
+      "region": "JP",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "music",
+        "k-pop"
+      ],
+      "fulltext": "feed",
+      "perDay": 9,
+      "status": "trial",
+      "addedAt": "2026-12-19",
+      "lastPublished": "2026-12-19",
+      "failures": 0
+    },
+    {
       "id": "kotobaken-jp-feed",
       "url": "https://kotobaken.jp/feed/",
       "title": "ことば研究館 | 国立国語研究所",
@@ -31195,6 +32742,26 @@
       "status": "trial",
       "addedAt": "2026-12-13",
       "lastPublished": "2026-12-14",
+      "failures": 0
+    },
+    {
+      "id": "lisani-jp-feed",
+      "url": "https://www.lisani.jp/feed/",
+      "title": "リスアニ！ – アニソン・アニメ音楽のポータルサイト",
+      "siteUrl": "https://www.lisani.jp",
+      "lang": "ja",
+      "region": "JP",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "music",
+        "japanese-music"
+      ],
+      "fulltext": "feed",
+      "perDay": 8.6,
+      "status": "trial",
+      "addedAt": "2026-12-19",
+      "lastPublished": "2026-12-19",
       "failures": 0
     },
     {
@@ -31295,6 +32862,26 @@
       "failures": 0
     },
     {
+      "id": "musicman-co-jp-feed",
+      "url": "https://www.musicman.co.jp/feed",
+      "title": "Musicman | 音楽業界総合情報サイト",
+      "siteUrl": "https://www.musicman.co.jp",
+      "lang": "ja",
+      "region": "JP",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "music",
+        "japanese-music"
+      ],
+      "fulltext": "page",
+      "perDay": 9,
+      "status": "trial",
+      "addedAt": "2026-12-19",
+      "lastPublished": "2026-12-18",
+      "failures": 0
+    },
+    {
       "id": "my-golfdigest-jp-feed",
       "url": "https://my-golfdigest.jp/feed/",
       "title": "Myゴルフダイジェスト",
@@ -31331,6 +32918,26 @@
       "status": "trial",
       "addedAt": "2026-12-13",
       "lastPublished": "2026-12-11",
+      "failures": 0
+    },
+    {
+      "id": "natalie-mu-music-feed-news",
+      "url": "https://natalie.mu/music/feed/news",
+      "title": "音楽ナタリー - 最新ニュース",
+      "siteUrl": "https://natalie.mu/music",
+      "lang": "ja",
+      "region": "JP",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "music",
+        "japanese-music"
+      ],
+      "fulltext": "page",
+      "perDay": 29,
+      "status": "trial",
+      "addedAt": "2026-12-19",
+      "lastPublished": "2026-12-19",
       "failures": 0
     },
     {
@@ -31407,6 +33014,26 @@
       "status": "trial",
       "addedAt": "2026-12-14",
       "lastPublished": "2026-12-14",
+      "failures": 0
+    },
+    {
+      "id": "ontomo-mag-com-rss",
+      "url": "https://ontomo-mag.com/rss",
+      "title": "音楽っていいなぁ、を毎日に。｜ Webマガジン「ONTOMO」",
+      "siteUrl": "https://ontomo-mag.com/",
+      "lang": "ja",
+      "region": "JP",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "music",
+        "classical-music"
+      ],
+      "fulltext": "feed",
+      "perDay": 4.1,
+      "status": "trial",
+      "addedAt": "2026-12-19",
+      "lastPublished": "2026-12-19",
       "failures": 0
     },
     {
@@ -31600,6 +33227,26 @@
       "failures": 0
     },
     {
+      "id": "rockinon-com-news-rss",
+      "url": "https://rockinon.com/news.rss",
+      "title": "rockinon.com",
+      "siteUrl": "https://rockinon.com/",
+      "lang": "ja",
+      "region": "JP",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "music",
+        "japanese-music"
+      ],
+      "fulltext": "page",
+      "perDay": 1,
+      "status": "trial",
+      "addedAt": "2026-12-19",
+      "lastPublished": "2026-12-18",
+      "failures": 0
+    },
+    {
       "id": "roomie-jp-feed",
       "url": "https://www.roomie.jp/feed/",
       "title": "ROOMIE（ルーミー）",
@@ -31752,6 +33399,26 @@
       "failures": 0
     },
     {
+      "id": "snrec-jp-feed",
+      "url": "https://www.snrec.jp/feed",
+      "title": "サンレコ 〜音楽制作と音響のすべてを届けるメディア",
+      "siteUrl": "https://www.snrec.jp/",
+      "lang": "ja",
+      "region": "JP",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "music",
+        "music-production"
+      ],
+      "fulltext": "page",
+      "perDay": 3.2,
+      "status": "trial",
+      "addedAt": "2026-12-19",
+      "lastPublished": "2026-12-18",
+      "failures": 0
+    },
+    {
       "id": "sorae-info-feed",
       "url": "https://sorae.info/feed",
       "title": "sorae 宇宙へのポータルサイト",
@@ -31881,6 +33548,25 @@
       "status": "trial",
       "addedAt": "2026-12-19",
       "lastPublished": "2026-12-19",
+      "failures": 0
+    },
+    {
+      "id": "udiscovermusic-jp-feed",
+      "url": "https://www.udiscovermusic.jp/feed",
+      "title": "uDiscoverMusic | 洋楽についての音楽サイト",
+      "siteUrl": "https://www.udiscovermusic.jp/",
+      "lang": "ja",
+      "region": "JP",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "music"
+      ],
+      "fulltext": "feed",
+      "perDay": 2,
+      "status": "trial",
+      "addedAt": "2026-12-19",
+      "lastPublished": "2026-12-18",
       "failures": 0
     },
     {
@@ -33050,6 +34736,26 @@
       "failures": 0
     },
     {
+      "id": "idology-kr-feed",
+      "url": "https://www.idology.kr/feed",
+      "title": "Idology",
+      "siteUrl": "https://idology.kr",
+      "lang": "ko",
+      "region": "KR",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "music",
+        "k-pop"
+      ],
+      "fulltext": "page",
+      "perDay": 0.3,
+      "status": "trial",
+      "addedAt": "2026-12-19",
+      "lastPublished": "2026-12-14",
+      "failures": 0
+    },
+    {
       "id": "ilovepc-co-kr-rss-allarticle-xml",
       "url": "https://www.ilovepc.co.kr/rss/allArticle.xml",
       "title": "디지털포스트(PC사랑 AI 에디션) - 전체기사",
@@ -33740,6 +35446,26 @@
     },
     {
       "id": "youtube-com-feeds-videos-xml",
+      "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULFweOkPb1wVVH0Q0Tlj4a5Pw",
+      "title": "1theK (원더케이)",
+      "siteUrl": "http://www.youtube.com/feeds/videos.xml?playlist_id=UULFweOkPb1wVVH0Q0Tlj4a5Pw",
+      "lang": "ko",
+      "region": "KR",
+      "kind": "video",
+      "nature": "official",
+      "tags": [
+        "music",
+        "k-pop"
+      ],
+      "fulltext": "feed",
+      "perDay": 2.3,
+      "status": "trial",
+      "addedAt": "2026-12-13",
+      "lastPublished": "2026-12-18",
+      "failures": 0
+    },
+    {
+      "id": "youtube-com-feeds-videos-xml",
       "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULFIDOGTbwTBHZ5YoR9Xjcp-w",
       "title": "BBC News 코리아",
       "siteUrl": "https://www.youtube.com/@bbcnewskorean",
@@ -33970,25 +35696,6 @@
       "status": "trial",
       "addedAt": "2026-12-13",
       "lastPublished": "2026-12-10",
-      "failures": 0
-    },
-    {
-      "id": "youtube-com-feeds-videos-xml",
-      "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULFweOkPb1wVVH0Q0Tlj4a5Pw",
-      "title": "1theK (원더케이)",
-      "siteUrl": "http://www.youtube.com/feeds/videos.xml?playlist_id=UULFweOkPb1wVVH0Q0Tlj4a5Pw",
-      "lang": "ko",
-      "region": "KR",
-      "kind": "video",
-      "nature": "official",
-      "tags": [
-        "music"
-      ],
-      "fulltext": "feed",
-      "perDay": 1.6,
-      "status": "trial",
-      "addedAt": "2026-12-13",
-      "lastPublished": "2026-12-13",
       "failures": 0
     },
     {

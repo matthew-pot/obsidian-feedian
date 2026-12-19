@@ -1,5 +1,5 @@
 // タグの統制語彙（SKOS の考え方：代表の表記 prefLabel・別の表記 altLabel・上位 broader・関連 related）。
-// 最上位は19分野で、25言語の表記を持つ（0.21.0 で足した12言語は MORE_FIELD_LABELS）。下位の話題は当面、英語と日本語の表記と別名だけを持ち、
+// 最上位は21分野で、25言語の表記を持つ（0.21.0 で足した12言語は MORE_FIELD_LABELS）。下位の話題は当面、英語と日本語の表記と別名だけを持ち、
 // 他の言語では英語の表記を使う。
 
 import { SUB_LABELS } from "./sub-labels";
@@ -56,7 +56,10 @@ const FIELDS: Concept[] = [
   { id: "finance", labels: l13(["Finance & investing", "金融・投資", "금융·투자", "金融与投资", "金融與投資", "Finanzas e inversión", "Finanças e investimentos", "المال والاستثمار", "वित्त और निवेश", "Keuangan & investasi", "Finance et investissement", "Finanzen & Geldanlage", "Finanza e investimenti"]), alt: ["金融", "投資", "finance", "money", "お金"], related: ["business"] },
   { id: "politics-society", labels: l13(["Politics & society", "政治・社会", "정치·사회", "政治与社会", "政治與社會", "Política y sociedad", "Política e sociedade", "السياسة والمجتمع", "राजनीति और समाज", "Politik & masyarakat", "Politique et société", "Politik & Gesellschaft", "Politica e società"]), alt: ["政治", "社会", "politics", "society"] },
   { id: "culture-humanities", labels: l13(["Culture & humanities", "文化・人文", "문화·인문", "文化与人文", "文化與人文", "Cultura y humanidades", "Cultura e humanidades", "الثقافة والعلوم الإنسانية", "संस्कृति और मानविकी", "Budaya & humaniora", "Culture et sciences humaines", "Kultur & Geisteswissenschaften", "Cultura e scienze umane"]), alt: ["文化", "人文", "culture", "humanities"] },
-  { id: "design-art", labels: l13(["Design & art", "デザイン・アート", "디자인·아트", "设计与艺术", "設計與藝術", "Diseño y arte", "Design e arte", "التصميم والفن", "डिज़ाइन और कला", "Desain & seni", "Design et art", "Design & Kunst", "Design e arte"]), alt: ["デザイン", "アート", "design", "art"] },
+  { id: "fine-art", labels: l13(["Art", "美術", "미술", "美术", "美術", "Arte", "Arte", "الفنون التشكيلية", "कला", "Seni rupa", "Art", "Kunst", "Arte"]), alt: ["アート", "美術・アート", "fine art", "Bellas artes", "Artes plásticas", "الفنون الجميلة", "ललित कला", "Beaux-arts", "Bildende Kunst", "Belle arti"], related: ["design-art", "culture-humanities"] },
+  // id は、美術もここにあった頃のもの（利用者の設定に残っているので変えない）
+  { id: "design-art", labels: l13(["Design & architecture", "デザイン・建築", "디자인·건축", "设计与建筑", "設計與建築", "Diseño y arquitectura", "Design e arquitetura", "التصميم والعمارة", "डिज़ाइन और वास्तुकला", "Desain & arsitektur", "Design et architecture", "Design & Architektur", "Design e architettura"]), alt: ["デザイン", "design", "Design & art", "デザイン・アート"] },
+  { id: "music", labels: l13(["Music", "音楽", "음악", "音乐", "音樂", "Música", "Música", "الموسيقى", "संगीत", "Musik", "Musique", "Musik", "Musica"]), alt: ["ミュージック", "songs", "가요", "الأغاني", "गाने", "म्यूज़िक", "lagu"], related: ["entertainment"] },
   { id: "entertainment", labels: l13(["Entertainment", "エンタメ", "엔터테인먼트", "娱乐", "娛樂", "Entretenimiento", "Entretenimento", "الترفيه", "मनोरंजन", "Hiburan", "Divertissement", "Unterhaltung", "Intrattenimento"]), alt: ["エンターテインメント", "芸能"] },
   { id: "games", labels: l13(["Games", "ゲーム", "게임", "游戏", "遊戲", "Videojuegos", "Games", "الألعاب", "गेम्स", "Gim", "Jeux vidéo", "Spiele", "Videogiochi"]), alt: ["gaming", "game"] },
   { id: "sports", labels: l13(["Sports", "スポーツ", "스포츠", "体育", "體育", "Deportes", "Esportes", "الرياضة", "खेल", "Olahraga", "Sport", "Sport", "Sport"]), alt: ["sport"] },
@@ -81,7 +84,9 @@ const MORE_FIELD_LABELS: Record<string, string[]> = {
   finance: ["Финансы и инвестиции", "Finans ve yatırım", "مالی و سرمایه‌گذاری", "مالیات اور سرمایہ کاری", "অর্থ ও বিনিয়োগ", "Tài chính và đầu tư", "การเงินและการลงทุน", "Pananalapi at pamumuhunan", "Fedha na uwekezaji", "वित्त आणि गुंतवणूक", "ఆర్థికం మరియు పెట్టుబడి", "நிதி & முதலீடு"],
   "politics-society": ["Политика и общество", "Siyaset ve toplum", "سیاست و جامعه", "سیاست اور معاشرہ", "রাজনীতি ও সমাজ", "Chính trị và xã hội", "การเมืองและสังคม", "Pulitika at lipunan", "Siasa na jamii", "राजकारण आणि समाज", "రాజకీయాలు మరియు సమాజం", "அரசியல் & சமூகம்"],
   "culture-humanities": ["Культура и гуманитарные науки", "Kültür ve beşeri bilimler", "فرهنگ و علوم انسانی", "ثقافت اور انسانیات", "সংস্কৃতি ও মানবিক বিদ্যা", "Văn hóa và nhân văn", "วัฒนธรรมและมนุษยศาสตร์", "Kultura at humanidades", "Utamaduni na taaluma za binadamu", "संस्कृती आणि मानव्यविद्या", "సంస్కృతి మరియు మానవీయ శాస్త్రాలు", "பண்பாடு & மானுடவியல்"],
-  "design-art": ["Дизайн и искусство", "Tasarım ve sanat", "طراحی و هنر", "ڈیزائن اور فن", "ডিজাইন ও শিল্প", "Thiết kế và nghệ thuật", "การออกแบบและศิลปะ", "Disenyo at sining", "Ubunifu na sanaa", "डिझाइन आणि कला", "డిజైన్ మరియు కళ", "வடிவமைப்பு & கலை"],
+  "fine-art": ["Искусство", "Sanat", "هنر", "فن", "শিল্পকলা", "Mỹ thuật", "ศิลปะ", "Sining", "Sanaa", "कला", "కళ", "கலை"],
+  "design-art": ["Дизайн и архитектура", "Tasarım ve mimarlık", "طراحی و معماری", "ڈیزائن اور فن تعمیر", "ডিজাইন ও স্থাপত্য", "Thiết kế và kiến trúc", "การออกแบบและสถาปัตยกรรม", "Disenyo at arkitektura", "Ubunifu na usanifu majengo", "डिझाइन आणि वास्तुकला", "డిజైన్ మరియు వాస్తుశిల్పం", "வடிவமைப்பு & கட்டிடக்கலை"],
+  music: ["Музыка", "Müzik", "موسیقی", "موسیقی", "সংগীত", "Âm nhạc", "ดนตรี", "Musika", "Muziki", "संगीत", "సంగీతం", "இசை"],
   entertainment: ["Развлечения", "Eğlence", "سرگرمی", "تفریح", "বিনোদন", "Giải trí", "บันเทิง", "Libangan", "Burudani", "मनोरंजन", "వినోదం", "பொழுதுபோக்கு"],
   games: ["Игры", "Oyunlar", "بازی‌ها", "گیمز", "গেমস", "Trò chơi", "เกม", "Mga laro", "Michezo ya video", "गेम्स", "గేమ్స్", "கேம்கள்"],
   sports: ["Спорт", "Spor", "ورزش", "کھیل", "খেলাধুলা", "Thể thao", "กีฬา", "Palakasan", "Michezo", "खेळ", "క్రీడలు", "விளையாட்டு"],
@@ -144,13 +149,31 @@ const SUBS: Sub[] = [
   ["philosophy", "culture-humanities", "Philosophy", "哲学", ["倫理", "ethics", "思想", "古典"]],
   ["linguistics", "culture-humanities", "Linguistics", "言語学", ["linguistics", "語源", "etymology", "文法", "grammar"], ["language-learning"]],
   ["religion", "culture-humanities", "Religion & spirituality", "宗教・精神文化", ["religion", "spirituality", "宗教", "astrology", "占い"], ["philosophy"]],
-  ["fine-art", "design-art", "Fine art", "美術・アート", ["美術", "現代美術", "contemporary art", "絵画", "painting", "彫刻", "sculpture", "美術館", "art museum", "展覧会"]],
+  ["painting-sculpture", "fine-art", "Painting & sculpture", "絵画・彫刻", ["絵画", "painting", "paintings", "彫刻", "sculpture", "日本画", "油絵", "oil painting"]],
+  ["contemporary-art", "fine-art", "Contemporary art", "現代美術", ["現代アート", "modern art", "コンテンポラリーアート", "インスタレーション"]],
+  ["art-history", "fine-art", "Art history", "美術史", ["印象派", "impressionism", "浮世絵", "ukiyo-e", "ルネサンス"], ["history"]],
+  ["museums", "fine-art", "Museums & exhibitions", "美術館・展覧会", ["美術館", "博物館", "展覧会", "art museum", "museum", "museums", "exhibition", "exhibitions"], ["history"]],
+  ["illustration", "fine-art", "Illustration", "イラスト", ["drawing", "絵"], ["design-art"]],
   ["ui-ux", "design-art", "UI/UX", "UI・UX", ["UX", "UI", "user experience", "ユーザー体験", "インターフェース"], ["web-dev"]],
   ["typography", "design-art", "Typography", "タイポグラフィ", ["フォント", "font", "書体"]],
-  ["illustration", "design-art", "Illustration", "イラスト", ["drawing", "絵"]],
   ["architecture", "design-art", "Architecture", "建築", ["建築デザイン"]],
+  ["pop-music", "music", "Pop music", "ポップ・ミュージック", ["ポップス", "ポップミュージック", "pop", "pop songs", "洋楽"]],
+  ["rock", "music", "Rock music", "ロック", ["rock", "ロックバンド", "ロックフェス", "ロックミュージック", "rock band"]],
+  ["indie-alternative", "music", "Indie & alternative music", "インディー・オルタナティブ", ["indie music", "indie rock", "indie pop", "インディーロック", "インディーポップ", "インディーズ", "alternative rock", "alternative music", "オルタナティブロック", "オルタナ", "シンガーソングライター", "singer-songwriter"], ["rock", "pop-music"]],
+  ["metal-punk", "music", "Metal & punk", "メタル・パンク", ["metal", "メタル", "heavy metal", "ヘヴィメタル", "ヘビーメタル", "punk", "パンク", "punk rock", "パンクロック", "hardcore punk", "ラウドロック"], ["rock"]],
+  ["k-pop", "music", "K-pop", "K-pop", ["Kポップ", "K-popアイドル", "韓国アイドル", "BTS", "BLACKPINK"], ["pop-music"]],
+  // 日本の音楽は、ジャンルを問わずここにまとめる
+  ["japanese-music", "music", "Japanese music", "日本の音楽", ["邦楽", "J-pop", "Jポップ", "J-rock", "邦楽ロック", "日本語ラップ", "ジャパメタ", "ボカロ", "ボーカロイド", "Vocaloid", "シティポップ", "city pop", "ヴィジュアル系", "演歌", "和楽器"]],
+  ["hip-hop-rnb", "music", "Hip-hop & R&B", "HIPHOP/R&B", ["hip hop", "hip-hop", "ヒップホップ", "rap", "ラップ", "rapper", "rappers", "ラッパー", "rap music", "R&B", "RnB", "soul music", "ソウルミュージック", "neo soul", "ネオソウル", "funk", "ファンク"]],
+  ["electronic-music", "music", "Electronic & club music", "電子音楽・クラブ", ["electronic music", "電子音楽", "techno", "テクノ", "house music", "ハウスミュージック", "EDM", "クラブミュージック", "club music", "ambient music"]],
+  ["jazz", "music", "Jazz & blues", "ジャズ・ブルース", ["jazz", "ジャズ", "blues", "ブルース", "blues music"]],
+  ["classical-music", "music", "Classical music", "クラシック", ["クラシック音楽", "オーケストラ", "orchestra", "交響曲", "symphony", "交響楽団", "歌劇", "室内楽", "chamber music"]],
+  ["folk-country", "music", "Folk & country music", "フォーク・カントリー", ["folk music", "country music", "フォークソング", "カントリーミュージック", "bluegrass", "ブルーグラス", "americana music"]],
+  ["latin-music", "music", "Latin music", "ラテン音楽", ["ラテンミュージック", "reggaeton", "レゲトン", "bossa nova", "ボサノヴァ", "ボサノバ"]],
+  ["world-music", "music", "World & traditional music", "ワールドミュージック・民族音楽", ["world music", "ワールドミュージック", "民族音楽", "伝統音楽", "traditional music", "reggae", "レゲエ", "afrobeats", "アフロビーツ"]],
+  ["soundtracks", "music", "Film & game music", "映画・ゲーム音楽", ["soundtrack", "サウンドトラック", "サントラ", "映画音楽", "ゲーム音楽", "film score", "劇伴"], ["film", "video-games"]],
+  ["music-production", "music", "Music production & instruments", "音楽制作・楽器", ["music production", "音楽制作", "DTM", "作曲", "楽器", "synthesizer", "シンセサイザー", "ギター", "guitar", "ピアノ", "piano"]],
   ["film", "entertainment", "Film", "映画", ["movies", "cinema"]],
-  ["music", "entertainment", "Music", "音楽", ["音楽制作"]],
   ["anime-manga", "entertainment", "Anime & manga", "アニメ・漫画", ["アニメ", "マンガ", "漫画", "anime", "manga"]],
   ["tv", "entertainment", "TV & streaming", "テレビ・配信", ["ドラマ", "drama", "streaming", "配信"]],
   ["video-games", "games", "Video games", "ビデオゲーム", ["コンソール", "PC games", "Nintendo", "PlayStation"]],
@@ -222,6 +245,23 @@ export function normalizeTerm(s: string): string {
   return s.normalize("NFKC").toLowerCase().replace(/^#/, "").replace(/[\s_\-・/]+/g, "");
 }
 
+/**
+ * ほかの意味でもよく使う表記（「ブロックチェーン」の「ロック」、「地質の rock」、タイヤの「パンク」、野球の「クラシック」など）。
+ * タグがこの表記そのものなら話題として読むが、記事の見出しや、ほかの言葉の一部からは拾わない
+ */
+export const VAGUE_TERMS: ReadonlySet<string> = new Set([
+  "pop", "rock", "ロック", "metal", "メタル", "punk", "パンク", "rap", "ラップ", "funk", "ファンク", "techno", "テクノ", "blues", "ブルース",
+  "クラシック", "DTM", "art", "アート", "arte", "Kunst", "कला", "Sanat", "Seni", "洋楽", "록", "팝", "힙합", "Pop", "Rock", "Clásica", "Klassik",
+].map(normalizeTerm));
+
+/** 下位の話題だったものを分野に上げたもの。範囲がはっきりしているので、言葉から読み取る */
+const NARROW_FIELDS = new Set(["fine-art", "music"]);
+
+/** 記事の見出しやノートの言葉から読み取ってよい、範囲の狭い話題か。「科学」のような広い分野は、フィードの分類だけで決める */
+export function isNarrow(id: string): boolean {
+  return !!CONCEPTS.get(id)?.broader || NARROW_FIELDS.has(id);
+}
+
 /** なくした話題 → まとめた先の話題。利用者の設定に残っている古い id を読み替える */
 export const MERGED_CONCEPTS: Readonly<Record<string, string>> = { sleep: "mental-health", "books-reading": "literature" };
 
@@ -234,6 +274,14 @@ const LEADING = ["general-news", "defense"];
  */
 export function mainTopic(tags: readonly string[]): string {
   return LEADING.find((t) => tags.includes(t)) ?? tags[0] ?? "";
+}
+
+/**
+ * 0.38 で分野になった話題は、前の版のために、カタログでは前の分野も先に書いてある（["design-art", "fine-art", …]）。
+ * この版では前の分野を外して読む（美術のフィードを、デザインのフィードとして数えたり薦めたりしないように）
+ */
+export function currentTags(tags: string[]): string[] {
+  return tags.includes("fine-art") ? tags.filter((t) => t !== "design-art") : tags;
 }
 
 /** 表記（どの言語の代表・別の表記でも）→ 概念 id */

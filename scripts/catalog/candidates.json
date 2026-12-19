@@ -4335,7 +4335,8 @@
     "kind": "article",
     "nature": "media",
     "tags": [
-      "music"
+      "music",
+      "electronic-music"
     ]
   },
   {
@@ -5143,7 +5144,8 @@
     "kind": "article",
     "nature": "media",
     "tags": [
-      "music"
+      "music",
+      "indie-alternative"
     ]
   },
   {
@@ -6112,7 +6114,8 @@
     "nature": "official",
     "tags": [
       "design-art",
-      "fine-art"
+      "fine-art",
+      "museums"
     ]
   },
   {
@@ -6840,7 +6843,8 @@
     "kind": "video",
     "nature": "official",
     "tags": [
-      "music"
+      "music",
+      "k-pop"
     ]
   },
   {
@@ -9955,6 +9959,8 @@
     "kind": "article",
     "nature": "personal",
     "tags": [
+      "design-art",
+      "fine-art",
       "illustration"
     ]
   },
@@ -12657,7 +12663,8 @@
     "tags": [
       "design-art",
       "history",
-      "fine-art"
+      "fine-art",
+      "art-history"
     ]
   },
   {
@@ -12678,7 +12685,8 @@
     "nature": "official",
     "tags": [
       "design-art",
-      "fine-art"
+      "fine-art",
+      "museums"
     ]
   },
   {
@@ -13722,7 +13730,8 @@
     "kind": "video",
     "nature": "personal",
     "tags": [
-      "music"
+      "music",
+      "music-production"
     ]
   },
   {
@@ -13732,7 +13741,8 @@
     "kind": "video",
     "nature": "media",
     "tags": [
-      "music"
+      "music",
+      "hip-hop-rnb"
     ]
   },
   {
@@ -13762,7 +13772,8 @@
     "kind": "video",
     "nature": "media",
     "tags": [
-      "music"
+      "music",
+      "hip-hop-rnb"
     ]
   },
   {
@@ -13772,7 +13783,8 @@
     "kind": "video",
     "nature": "media",
     "tags": [
-      "music"
+      "music",
+      "indie-alternative"
     ]
   },
   {
@@ -13833,7 +13845,8 @@
     "kind": "video",
     "nature": "personal",
     "tags": [
-      "music"
+      "music",
+      "music-production"
     ]
   },
   {
@@ -22361,6 +22374,945 @@
     "tags": [
       "lifestyle",
       "pets"
+    ]
+  },
+  {
+    "url": "https://www.udiscovermusic.jp/feed",
+    "lang": "ja",
+    "region": "JP",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "music"
+    ]
+  },
+  {
+    "url": "https://www.rollingstone.com/music/feed/",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "music"
+    ]
+  },
+  {
+    "url": "https://www.billboard.com/c/music/pop/feed/",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "music",
+      "pop-music"
+    ]
+  },
+  {
+    "url": "https://jenesaispop.com/feed/",
+    "lang": "es",
+    "region": "ES",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "music",
+      "pop-music"
+    ]
+  },
+  {
+    "url": "https://ultimateclassicrock.com/feed/",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "music",
+      "rock"
+    ]
+  },
+  {
+    "url": "https://www.loudersound.com/feeds/all",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "music",
+      "rock"
+    ]
+  },
+  {
+    "url": "https://www.stereogum.com/feed/",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "music",
+      "indie-alternative"
+    ]
+  },
+  {
+    "url": "https://www.brooklynvegan.com/feed/",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "music",
+      "indie-alternative"
+    ]
+  },
+  {
+    "url": "https://blabbermouth.net/feed",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "music",
+      "metal-punk"
+    ]
+  },
+  {
+    "url": "https://metalinjection.net/feed",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "music",
+      "metal-punk"
+    ]
+  },
+  {
+    "url": "https://loudwire.com/feed/",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "music",
+      "metal-punk"
+    ]
+  },
+  {
+    "url": "https://danmee.jp/feed",
+    "lang": "ja",
+    "region": "JP",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "music",
+      "k-pop"
+    ]
+  },
+  {
+    "url": "https://korepo.com/feed",
+    "lang": "ja",
+    "region": "JP",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "music",
+      "k-pop"
+    ]
+  },
+  {
+    "url": "https://www.soompi.com/feed",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "music",
+      "k-pop"
+    ]
+  },
+  {
+    "url": "https://seoulbeats.com/feed/",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "music",
+      "k-pop"
+    ]
+  },
+  {
+    "url": "https://www.thebiaslist.com/feed/",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "personal",
+    "tags": [
+      "music",
+      "k-pop"
+    ]
+  },
+  {
+    "url": "https://www.idology.kr/feed",
+    "lang": "ko",
+    "region": "KR",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "music",
+      "k-pop"
+    ]
+  },
+  {
+    "url": "https://natalie.mu/music/feed/news",
+    "lang": "ja",
+    "region": "JP",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "music",
+      "japanese-music"
+    ]
+  },
+  {
+    "url": "https://www.barks.jp/rss",
+    "lang": "ja",
+    "region": "JP",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "music",
+      "japanese-music"
+    ]
+  },
+  {
+    "url": "https://www.musicman.co.jp/feed",
+    "lang": "ja",
+    "region": "JP",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "music",
+      "japanese-music"
+    ]
+  },
+  {
+    "url": "https://indiegrab.jp/feed",
+    "lang": "ja",
+    "region": "JP",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "music",
+      "japanese-music"
+    ]
+  },
+  {
+    "url": "https://www.lisani.jp/feed/",
+    "lang": "ja",
+    "region": "JP",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "music",
+      "japanese-music"
+    ]
+  },
+  {
+    "url": "https://rockinon.com/news.rss",
+    "lang": "ja",
+    "region": "JP",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "music",
+      "japanese-music"
+    ]
+  },
+  {
+    "url": "https://www.xxlmag.com/feed/",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "music",
+      "hip-hop-rnb"
+    ]
+  },
+  {
+    "url": "https://www.soulbounce.com/feed/",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "music",
+      "hip-hop-rnb"
+    ]
+  },
+  {
+    "url": "https://ratedrnb.com/feed/",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "music",
+      "hip-hop-rnb"
+    ]
+  },
+  {
+    "url": "https://djmag.com/rss.xml",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "music",
+      "electronic-music"
+    ]
+  },
+  {
+    "url": "https://mixmag.net/rss.xml",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "music",
+      "electronic-music"
+    ]
+  },
+  {
+    "url": "https://avyss-magazine.com/feed/",
+    "lang": "ja",
+    "region": "JP",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "music",
+      "electronic-music"
+    ]
+  },
+  {
+    "url": "https://edmmaxx.com/feed/",
+    "lang": "ja",
+    "region": "JP",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "music",
+      "electronic-music"
+    ]
+  },
+  {
+    "url": "https://jazztimes.com/feed/",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "music",
+      "jazz"
+    ]
+  },
+  {
+    "url": "https://www.bluesrockreview.com/feed",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "music",
+      "jazz"
+    ]
+  },
+  {
+    "url": "https://www.americanbluesscene.com/feed/",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "music",
+      "jazz"
+    ]
+  },
+  {
+    "url": "https://www.arban-mag.com/feed",
+    "lang": "ja",
+    "region": "JP",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "music",
+      "jazz"
+    ]
+  },
+  {
+    "url": "https://jazztokyo.org/feed/",
+    "lang": "ja",
+    "region": "JP",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "music",
+      "jazz"
+    ]
+  },
+  {
+    "url": "https://www.nmz.de/rss.xml",
+    "lang": "de",
+    "region": "DE",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "music",
+      "classical-music"
+    ]
+  },
+  {
+    "url": "https://theviolinchannel.com/feed/",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "music",
+      "classical-music"
+    ]
+  },
+  {
+    "url": "https://seenandheard-international.com/feed/",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "music",
+      "classical-music"
+    ]
+  },
+  {
+    "url": "https://scherzo.es/feed/",
+    "lang": "es",
+    "region": "ES",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "music",
+      "classical-music"
+    ]
+  },
+  {
+    "url": "https://ebravo.jp/feed",
+    "lang": "ja",
+    "region": "JP",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "music",
+      "classical-music"
+    ]
+  },
+  {
+    "url": "https://ontomo-mag.com/rss",
+    "lang": "ja",
+    "region": "JP",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "music",
+      "classical-music"
+    ]
+  },
+  {
+    "url": "https://klofmag.com/feed/",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "music",
+      "folk-country"
+    ]
+  },
+  {
+    "url": "https://www.savingcountrymusic.com/feed/",
+    "lang": "en",
+    "region": "US",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "music",
+      "folk-country"
+    ]
+  },
+  {
+    "url": "https://www.nodepression.com/feed/",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "music",
+      "folk-country"
+    ]
+  },
+  {
+    "url": "https://remezcla.com/feed/",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "music",
+      "latin-music"
+    ]
+  },
+  {
+    "url": "https://soundsandcolours.com/feed/",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "music",
+      "latin-music"
+    ]
+  },
+  {
+    "url": "https://www.rhythmpassport.com/feed/",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "music",
+      "world-music"
+    ]
+  },
+  {
+    "url": "https://www.dancehallmag.com/feed",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "music",
+      "world-music"
+    ]
+  },
+  {
+    "url": "https://filmmusicreporter.com/feed/",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "music",
+      "soundtracks"
+    ]
+  },
+  {
+    "url": "https://moviemusicuk.us/feed/",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "personal",
+    "tags": [
+      "music",
+      "soundtracks"
+    ]
+  },
+  {
+    "url": "https://cdm.link/feed/",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "personal",
+    "tags": [
+      "music",
+      "music-production"
+    ]
+  },
+  {
+    "url": "https://www.musicradar.com/feeds/all",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "music",
+      "music-production"
+    ]
+  },
+  {
+    "url": "https://www.synthtopia.com/feed/",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "music",
+      "music-production"
+    ]
+  },
+  {
+    "url": "https://musictech.com/feed/",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "music",
+      "music-production"
+    ]
+  },
+  {
+    "url": "https://guitarmagazine.jp/feed/",
+    "lang": "ja",
+    "region": "JP",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "music",
+      "music-production"
+    ]
+  },
+  {
+    "url": "https://bassmagazine.jp/feed/",
+    "lang": "ja",
+    "region": "JP",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "music",
+      "music-production"
+    ]
+  },
+  {
+    "url": "https://icon.jp/feed",
+    "lang": "ja",
+    "region": "JP",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "music",
+      "music-production"
+    ]
+  },
+  {
+    "url": "https://www.dtmstation.com/feed",
+    "lang": "ja",
+    "region": "JP",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "music",
+      "music-production"
+    ]
+  },
+  {
+    "url": "https://www.snrec.jp/feed",
+    "lang": "ja",
+    "region": "JP",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "music",
+      "music-production"
+    ]
+  },
+  {
+    "url": "https://www.theartnewspaper.com/rss.xml",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "design-art",
+      "fine-art"
+    ]
+  },
+  {
+    "url": "https://news.artnet.com/feed",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "design-art",
+      "fine-art"
+    ]
+  },
+  {
+    "url": "https://www.beauxarts.com/feed/",
+    "lang": "fr",
+    "region": "FR",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "design-art",
+      "fine-art"
+    ]
+  },
+  {
+    "url": "https://intojapanwaraku.com/feed",
+    "lang": "ja",
+    "region": "JP",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "design-art",
+      "fine-art"
+    ]
+  },
+  {
+    "url": "https://artscape.jp/feed/",
+    "lang": "ja",
+    "region": "JP",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "design-art",
+      "fine-art"
+    ]
+  },
+  {
+    "url": "https://www.artforum.com/feed/",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "design-art",
+      "fine-art",
+      "contemporary-art"
+    ]
+  },
+  {
+    "url": "https://www.contemporaryartdaily.com/feed/",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "design-art",
+      "fine-art",
+      "contemporary-art"
+    ]
+  },
+  {
+    "url": "https://www.art-it.asia/feed",
+    "lang": "ja",
+    "region": "JP",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "design-art",
+      "fine-art",
+      "contemporary-art"
+    ]
+  },
+  {
+    "url": "https://momus.ca/feed/",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "design-art",
+      "fine-art",
+      "contemporary-art"
+    ]
+  },
+  {
+    "url": "https://eclecticlight.co/category/painting/feed/",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "personal",
+    "tags": [
+      "design-art",
+      "fine-art",
+      "art-history"
+    ]
+  },
+  {
+    "url": "https://www.dailyartmagazine.com/feed/",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "design-art",
+      "fine-art",
+      "art-history"
+    ]
+  },
+  {
+    "url": "https://www.vam.ac.uk/blog/feed",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "official",
+    "tags": [
+      "design-art",
+      "fine-art",
+      "museums"
+    ]
+  },
+  {
+    "url": "https://www.museumnext.com/feed/",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "design-art",
+      "fine-art",
+      "museums"
+    ]
+  },
+  {
+    "url": "https://bluediary2.jugem.jp/?mode=rss",
+    "lang": "ja",
+    "region": "JP",
+    "kind": "article",
+    "nature": "personal",
+    "tags": [
+      "design-art",
+      "fine-art",
+      "museums"
+    ]
+  },
+  {
+    "url": "https://www.artistsnetwork.com/feed/",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "design-art",
+      "fine-art",
+      "painting-sculpture"
+    ]
+  },
+  {
+    "url": "https://sculpturemagazine.art/feed/",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "design-art",
+      "fine-art",
+      "painting-sculpture"
+    ]
+  },
+  {
+    "url": "https://www.booooooom.com/feed/",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "design-art",
+      "fine-art",
+      "illustration"
+    ]
+  },
+  {
+    "url": "https://www.muddycolors.com/feed/",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "personal",
+    "tags": [
+      "design-art",
+      "fine-art",
+      "illustration"
+    ]
+  },
+  {
+    "url": "https://theaoi.com/feed/",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "official",
+    "tags": [
+      "design-art",
+      "fine-art",
+      "illustration"
+    ]
+  },
+  {
+    "url": "https://illustration-mag.jp/feed",
+    "lang": "ja",
+    "region": "JP",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "design-art",
+      "fine-art",
+      "illustration"
+    ]
+  },
+  {
+    "url": "https://ichi-up.net/feed",
+    "lang": "ja",
+    "region": "JP",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "design-art",
+      "fine-art",
+      "illustration"
+    ]
+  },
+  {
+    "url": "https://casabrutus.com/feed",
+    "lang": "ja",
+    "region": "JP",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "design-art",
+      "architecture"
+    ]
+  },
+  {
+    "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULFeZLO2VgbZHeDcongKzzfOw",
+    "lang": "en",
+    "region": "",
+    "kind": "video",
+    "nature": "personal",
+    "tags": [
+      "music",
+      "soundtracks"
+    ]
+  },
+  {
+    "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULFz2iUx-Imr6HgDC3zAFpjOw",
+    "lang": "en",
+    "region": "",
+    "kind": "video",
+    "nature": "personal",
+    "tags": [
+      "music",
+      "music-production"
+    ]
+  },
+  {
+    "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULFePDFpCr78_qmVtpoB1Axaw",
+    "lang": "en",
+    "region": "",
+    "kind": "video",
+    "nature": "personal",
+    "tags": [
+      "design-art",
+      "fine-art",
+      "art-history"
     ]
   }
 ]

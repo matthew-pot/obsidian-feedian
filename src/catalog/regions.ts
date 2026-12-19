@@ -47,7 +47,7 @@ export const MAIN_REGIONS: Record<string, string[]> = {
 };
 
 /** 国によって関心が大きく違う分野 */
-export const REGIONAL_FIELDS = new Set(["news", "politics-society", "sports", "business", "finance", "education", "lifestyle", "travel-regional", "entertainment"]);
+export const REGIONAL_FIELDS = new Set(["news", "politics-society", "sports", "business", "finance", "education", "lifestyle", "travel-regional", "entertainment", "music"]);
 
 /** 端末の言語設定とタイムゾーンから、利用者の国を推定する（初期値。わからなければ空） */
 export function guessRegions(locales: readonly string[] = navigatorLocales(), timeZone = currentTimeZone()): string[] {

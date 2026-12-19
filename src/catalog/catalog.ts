@@ -3,7 +3,7 @@
 // 言語ごとの比重に合わせて枠を割り当てる。
 
 import { Graph, personalizedPageRank } from "../graph/graph";
-import { CONCEPTS, TERM_INDEX, VOCAB, mainTopic, normalizeTerm, topField } from "./vocab";
+import { CONCEPTS, TERM_INDEX, VAGUE_TERMS, VOCAB, currentTags, mainTopic, normalizeTerm, topField } from "./vocab";
 import { REGIONAL_FIELDS, regionFactor } from "./regions";
 import { LANGUAGE_LEAD, PRIORITY_BETA, betaFromLead, rankWeight } from "./priority";
 
@@ -33,6 +33,17 @@ export interface CatalogFeed {
 export interface Catalog {
   version: string;
   feeds: CatalogFeed[];
+}
+
+const current = new WeakMap<Catalog, Catalog>();
+/** 配られたカタログを、この版の分野の分け方で読む（同じカタログには同じものを返す） */
+export function currentCatalog(catalog: Catalog): Catalog {
+  let c = current.get(catalog);
+  if (!c) {
+    c = { ...catalog, feeds: catalog.feeds.map((f) => ({ ...f, tags: currentTags(f.tags) })) };
+    current.set(catalog, c);
+  }
+  return c;
 }
 
 export interface LanguageWeight {
@@ -113,7 +124,7 @@ export function resolveTag(tag: string): string | null {
   let best: string | null = null;
   let bestLen = 0;
   for (const [term, id] of TERM_INDEX) {
-    if (term.length < 2) continue;
+    if (term.length < 2 || VAGUE_TERMS.has(term)) continue;
     if ((n.includes(term) && term.length >= 2) || (term.includes(n) && n.length >= 3)) {
       if (term.length > bestLen) {
         best = id;
@@ -334,6 +345,7 @@ export function searchCatalog(catalog: Catalog, query: string, opts: SearchOptio
   const note = (id: string, s: number) => conceptScore.set(id, Math.max(conceptScore.get(id) ?? 0, s));
   for (const [term, id] of TERM_INDEX) {
     if (term === q) note(id, 1);
+    else if (VAGUE_TERMS.has(term)) continue;
     else if (q.length >= 2 && term.startsWith(q)) note(id, 0.8);
     else if (q.length >= 3 && term.includes(q)) note(id, 0.6);
     else if (term.length >= 3 && q.includes(term)) note(id, 0.5);

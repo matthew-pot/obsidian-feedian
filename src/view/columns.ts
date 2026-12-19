@@ -1,11 +1,11 @@
-// 利用者が足す列。分野（19）だけでなく、下位の話題（法律・テニス・語学学習など）や、自由な言葉、動画を列にできる。
+// 利用者が足す列。分野（21）だけでなく、下位の話題（法律・テニス・語学学習など）や、自由な言葉、動画を列にできる。
 // 列の鍵：概念の id（"law"）、"video"、"word:言葉"、または "note:ノートのパス"。
 // ノートの列は、ノートのタグの意味（語彙の概念。言語によらない）に当てはまる記事を集める（related/tag-meaning.ts）。
 // 記事は、足した列のうち最初に当てはまるものに入る（同じ記事を二つの列に出さない）。当てはまらなければ、もとの分野の列に入る。
 // ただしノートの列は分類ではなく見方なので、この振り分けとは別に、当てはまる記事をすべて入れる（ジャンルの列にも残る）。
 
 import type { ArticleMeta, Subscription } from "../types";
-import { CONCEPTS, TERM_INDEX, normalizeTerm, conceptLabel } from "../catalog/vocab";
+import { CONCEPTS, TERM_INDEX, VAGUE_TERMS, isNarrow, normalizeTerm, conceptLabel } from "../catalog/vocab";
 import { isUnder } from "../catalog/catalog";
 
 export const VIDEO_COLUMN = "video";
@@ -125,8 +125,8 @@ function termsRegex(terms: string[]): RegExp | null {
 /** 下位の話題の、どの言語の表記・別名でも見出しに出てくれば当てはまる */
 function conceptRegex(id: string): RegExp | null {
   const c = CONCEPTS.get(id);
-  if (!c?.broader) return null; // 最上位の分野は広すぎるので、フィードの分野だけで決める
-  return termsRegex([...Object.values(c.labels), ...(c.alt ?? [])].filter((x): x is string => !!x));
+  if (!c || !isNarrow(id)) return null; // 最上位の分野は広すぎるので、フィードの分野だけで決める
+  return termsRegex([...Object.values(c.labels), ...(c.alt ?? [])].filter((x): x is string => !!x && !VAGUE_TERMS.has(normalizeTerm(x))));
 }
 
 export interface ColumnSource {

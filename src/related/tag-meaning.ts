@@ -9,7 +9,7 @@
 // 3. 一緒に使われるタグ：偶然の3倍以上一緒に付くタグの、名前から決まる意味を受け継ぐ。
 // 2 と 3 の証拠には、タグが付いたノートのリンク先のノート（本文の概念と、付いているタグ）も、重み 1/2 で加える。
 
-import { CONCEPTS, TERM_INDEX, isSubject, normalizeTerm } from "../catalog/vocab";
+import { TERM_INDEX, isNarrow, isSubject, normalizeTerm } from "../catalog/vocab";
 import { isUnder } from "../catalog/catalog";
 import { AMBIGUOUS } from "./terms";
 
@@ -176,7 +176,7 @@ export function tagMeanings(notes: TagNote[]): Map<string, TagSense[]> {
     // 本文の概念。分野全体（政治・社会など）は、フィードの分野が合うだけで大量の記事に当たるので使わない。
     // 主題でない概念（国際・地域という報道の範囲）も使わない
     for (const [c, count] of conceptW) {
-      if (!CONCEPTS.get(c)?.broader || !isSubject(c)) continue;
+      if (!isNarrow(c) || !isSubject(c)) continue;
       const b = biased(count, conceptN.get(c) ?? 0, conceptDf.get(c) ?? 0);
       if (b) add({ concept: c, weight: b[0], source: "notes", lift: b[1], g2: b[2] });
     }
@@ -184,7 +184,7 @@ export function tagMeanings(notes: TagNote[]): Map<string, TagSense[]> {
     for (const [u, count] of tagW) {
       const b = biased(count, tagN.get(u) ?? 0, tagDf.get(u) ?? 0);
       if (!b) continue;
-      for (const c of named.get(u) ?? []) if (CONCEPTS.get(c)?.broader && isSubject(c)) add({ concept: c, weight: b[0], source: "cotags", lift: b[1], g2: b[2] });
+      for (const c of named.get(u) ?? []) if (isNarrow(c) && isSubject(c)) add({ concept: c, weight: b[0], source: "cotags", lift: b[1], g2: b[2] });
     }
     const list = dropBroader([...senses.values()]).sort((a, b) => b.weight - a.weight).slice(0, MAX_SENSES);
     if (list.length) out.set(k, list);

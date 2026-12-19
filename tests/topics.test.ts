@@ -1,15 +1,17 @@
 import { describe, expect, it } from "vitest";
 import real from "../catalog/feeds.json";
-import { resolveTag, suggestFeeds, type Catalog } from "../src/catalog/catalog";
-import { moveNewsFeeds, renameMergedTopics, type TopicSettings } from "../src/catalog/migrate";
+import { currentCatalog, resolveTag, searchCatalog, suggestFeeds, type Catalog } from "../src/catalog/catalog";
+import { moveToNewFields, renameMergedTopics, type TopicSettings } from "../src/catalog/migrate";
 import { CONCEPTS, CONTENT_LANGS, MERGED_CONCEPTS, VOCAB, mainTopic, topField } from "../src/catalog/vocab";
+import { makeColumnMatcher } from "../src/view/columns";
+import type { ArticleMeta } from "../src/types";
 
 const settings = (over: Partial<TopicSettings> = {}): TopicSettings => ({ subscriptions: [], customColumns: [], columnOrder: [], columnNames: {}, ...over });
 
 describe("fields and topics", () => {
-  it("has 19 fields, news first, each with topics of its own", () => {
+  it("has 21 fields, news first, each with topics of its own", () => {
     const fields = VOCAB.filter((c) => !c.broader);
-    expect(fields).toHaveLength(19);
+    expect(fields).toHaveLength(21);
     expect(fields[0]?.id).toBe("news");
     for (const f of fields) expect(VOCAB.some((c) => c.broader === f.id)).toBe(true);
     expect(new Set(VOCAB.map((c) => c.id)).size).toBe(VOCAB.length);
@@ -26,7 +28,8 @@ describe("fields and topics", () => {
     for (const f of (real as Catalog).feeds) for (const t of f.tags) expect(CONCEPTS.has(t), `${f.url} ${t}`).toBe(true);
   });
   it("lists an older topic first in the catalog, for plugin versions that do not know the new ones", () => {
-    const added = ["news", "general-news", "os-platforms", "chemistry", "earth-science", "public-health", "nature", "defense", "social-issues", "fine-art", "american-football", "golf", "pets", "outdoors", "gardening"];
+    const added = ["news", "general-news", "os-platforms", "chemistry", "earth-science", "public-health", "nature", "defense", "social-issues", "fine-art", "american-football", "golf", "pets", "outdoors", "gardening",
+      "painting-sculpture", "contemporary-art", "art-history", "museums", "pop-music", "rock", "indie-alternative", "metal-punk", "k-pop", "japanese-music", "hip-hop-rnb", "electronic-music", "jazz", "classical-music", "folk-country", "latin-music", "world-music", "soundtracks", "music-production"];
     for (const id of added) expect(CONCEPTS.has(id), id).toBe(true);
     for (const f of (real as Catalog).feeds) expect(added, f.url).not.toContain(f.tags[0]);
   });
@@ -40,6 +43,33 @@ describe("fields and topics", () => {
     expect(topField(mainTopic(["world-news", "defense"]))).toBe("politics-society");
     expect(mainTopic(["science", "health"])).toBe("science");
     expect(mainTopic([])).toBe("");
+  });
+  it("tells the music genres apart", () => {
+    const names: Record<string, string> = { ロック: "rock", rock: "rock", ポップス: "pop-music", "K-POP": "k-pop", "J-POP": "japanese-music", ボカロ: "japanese-music", 日本語ラップ: "japanese-music", "HIPHOP/R&B": "hip-hop-rnb", ヒップホップ: "hip-hop-rnb", "R&B": "hip-hop-rnb", クラシック: "classical-music", 音楽: "music", 美術: "fine-art", アート: "fine-art", デザイン: "design-art" };
+    for (const [name, id] of Object.entries(names)) expect(resolveTag(name), name).toBe(id);
+  });
+  it("does not read a genre into a word that only contains its name", () => {
+    expect(resolveTag("rocket")).not.toBe("rock");
+    expect(resolveTag("スマートロック")).not.toBe("rock");
+    const art = (title: string) => ({ title, titleTr: "", summary: "", summaryTr: "" }) as ArticleMeta;
+    const m = makeColumnMatcher(["rock", "hip-hop-rnb", "metal-punk", "classical-music"]);
+    const src = { tags: ["technology"], kind: "article" as const };
+    for (const t of ["ブロックチェーンの新技術", "Oldest rock found in Canada", "新しいラップトップ", "タイヤのパンクを直す", "野球のクラシックが開幕"]) expect(m(art(t), src), t).toBeNull();
+    expect(m(art("人気ロックバンドが新作"), src)).toBe("rock");
+    expect(m(art("ヒップホップの歴史"), src)).toBe("hip-hop-rnb");
+    const fields = makeColumnMatcher(["music", "fine-art", "science"]);
+    expect(fields(art("音楽フェスが開幕"), src)).toBe("music");
+    expect(fields(art("State of the art chips"), src)).toBeNull();
+    expect(fields(art("科学の未来"), src)).toBeNull();
+    expect(m(art("New album"), { tags: ["music", "rock"], kind: "article" })).toBe("rock");
+  });
+  it("reads art feeds as art, not design, and gives back the same catalog each time", () => {
+    const c = currentCatalog(real as Catalog);
+    expect(currentCatalog(real as Catalog)).toBe(c);
+    const art = c.feeds.filter((f) => f.tags.includes("fine-art"));
+    expect(art.length).toBeGreaterThan(0);
+    for (const f of art) expect(f.tags).not.toContain("design-art");
+    expect(searchCatalog(c, "美術", { languages: ["ja"] }).length).toBeGreaterThan(0);
   });
   it("suggests news for a news tag", () => {
     const top = suggestFeeds(real as Catalog, ["ニュース"], { languages: ["ja"], limit: 4, regions: ["JP"] });
@@ -82,8 +112,21 @@ describe("saved settings from before the news field", () => {
         sub("unknown", "politics-society"),
       ],
     });
-    moveNewsFeeds(s, (url) => tags[url]);
+    moveToNewFields(s, (url) => tags[url], { news: ["politics-society", "travel-regional"] });
     expect(s.subscriptions.map((x) => x.group)).toEqual(["news", "news", "news", ...Array<string>(4).fill("politics-society")]);
     expect(s.columnOrder).toEqual(["science", "news", "politics-society", "sports"]);
+  });
+  it("moves art and music feeds to their own columns", () => {
+    const tags: Record<string, string[]> = { museum: ["fine-art"], fonts: ["design-art"], band: ["music"], movie: ["film"] };
+    const s = settings({
+      columnOrder: ["design-art", "entertainment"],
+      subscriptions: [
+        { url: "museum", group: "design-art" }, { url: "fonts", group: "design-art" }, { url: "band", group: "entertainment" },
+        { url: "movie", group: "entertainment" }, { url: "band", group: "entertainment", movedFrom: "science" },
+      ],
+    });
+    moveToNewFields(s, (url) => tags[url], { "fine-art": ["design-art"], music: ["entertainment"] });
+    expect(s.subscriptions.map((x) => x.group)).toEqual(["fine-art", "design-art", "music", "entertainment", "entertainment"]);
+    expect(s.columnOrder).toEqual(["fine-art", "design-art", "music", "entertainment"]);
   });
 });

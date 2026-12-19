@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.38.0 — 2026-12-20
+
+- **Art and music are now fields of their own.** There are now 21 fields and 106 topics.
+  - Music genres: pop, rock, indie & alternative, metal & punk, K-pop, Japanese music (all genres together), hip-hop & R&B, electronic & club, jazz & blues, classical, folk & country, Latin, world & traditional, film & game music, and music production & instruments.
+  - Art topics: painting & sculpture, contemporary art, art history, museums & exhibitions, and illustration. Design & art is now Design & architecture.
+- Fine art and Music columns you added, their order and the names you gave them carry over. Art and music feeds that were placed automatically in Design & art or Entertainment move to the new columns. Feeds you moved yourself stay where they are.
+- Art and music feeds were added to the catalog.
+
 ## 0.37.0 — 2026-12-20
 
 - **Fields and topics reorganized.** News is a new field, with general, world, and local news. There are now 19 fields and 89 topics. New topics: operating systems & platforms, chemistry, earth science, public health & infectious diseases, nature & biodiversity, security & defense, social issues & human rights, fine art, American football, golf, pets & animals, outdoors & hiking, and gardening.
