@@ -1,5 +1,5 @@
 {
-  "version": "2026-12-14T20:25:25.472Z",
+  "version": "2026-12-19T21:48:36.454Z",
   "feeds": [
     {
       "id": "3arrafni-com-feed-xml",
@@ -30,7 +30,8 @@
       "kind": "article",
       "nature": "media",
       "tags": [
-        "politics-society"
+        "politics-society",
+        "general-news"
       ],
       "fulltext": "feed",
       "perDay": 0.5,
@@ -107,7 +108,8 @@
       "kind": "article",
       "nature": "media",
       "tags": [
-        "politics-society"
+        "politics-society",
+        "general-news"
       ],
       "fulltext": "feed",
       "perDay": 29,
@@ -165,7 +167,8 @@
       "kind": "article",
       "nature": "media",
       "tags": [
-        "politics-society"
+        "politics-society",
+        "general-news"
       ],
       "fulltext": "page",
       "perDay": 24,
@@ -184,7 +187,8 @@
       "kind": "article",
       "nature": "media",
       "tags": [
-        "politics-society"
+        "politics-society",
+        "general-news"
       ],
       "fulltext": "page",
       "status": "trial",
@@ -202,7 +206,8 @@
       "kind": "article",
       "nature": "media",
       "tags": [
-        "politics-society"
+        "politics-society",
+        "general-news"
       ],
       "fulltext": "page",
       "status": "trial",
@@ -239,7 +244,8 @@
       "kind": "article",
       "nature": "media",
       "tags": [
-        "politics-society"
+        "politics-society",
+        "general-news"
       ],
       "fulltext": "page",
       "perDay": 29,
@@ -315,7 +321,8 @@
       "kind": "article",
       "nature": "media",
       "tags": [
-        "politics-society"
+        "politics-society",
+        "general-news"
       ],
       "fulltext": "page",
       "status": "trial",
@@ -504,7 +511,8 @@
       "kind": "article",
       "nature": "media",
       "tags": [
-        "politics-society"
+        "politics-society",
+        "general-news"
       ],
       "fulltext": "page",
       "status": "trial",
@@ -522,7 +530,8 @@
       "kind": "article",
       "nature": "media",
       "tags": [
-        "politics-society"
+        "politics-society",
+        "general-news"
       ],
       "fulltext": "page",
       "perDay": 9,
@@ -542,7 +551,8 @@
       "nature": "media",
       "tags": [
         "politics-society",
-        "law"
+        "law",
+        "social-issues"
       ],
       "fulltext": "page",
       "status": "trial",
@@ -560,7 +570,8 @@
       "kind": "article",
       "nature": "media",
       "tags": [
-        "politics-society"
+        "politics-society",
+        "general-news"
       ],
       "fulltext": "feed",
       "perDay": 18,
@@ -674,7 +685,8 @@
       "kind": "article",
       "nature": "media",
       "tags": [
-        "politics-society"
+        "politics-society",
+        "general-news"
       ],
       "fulltext": "feed",
       "perDay": 11,
@@ -712,7 +724,8 @@
       "kind": "article",
       "nature": "media",
       "tags": [
-        "politics-society"
+        "politics-society",
+        "general-news"
       ],
       "fulltext": "page",
       "status": "trial",
@@ -920,7 +933,8 @@
       "kind": "article",
       "nature": "media",
       "tags": [
-        "politics-society"
+        "politics-society",
+        "general-news"
       ],
       "fulltext": "page",
       "perDay": 1.1,
@@ -1053,7 +1067,8 @@
       "kind": "article",
       "nature": "media",
       "tags": [
-        "politics-society"
+        "politics-society",
+        "general-news"
       ],
       "fulltext": "feed",
       "perDay": 24,
@@ -1112,7 +1127,8 @@
       "kind": "article",
       "nature": "news",
       "tags": [
-        "politics-society"
+        "politics-society",
+        "general-news"
       ],
       "fulltext": "page",
       "perDay": 68,
@@ -1131,7 +1147,8 @@
       "kind": "article",
       "nature": "media",
       "tags": [
-        "politics-society"
+        "politics-society",
+        "general-news"
       ],
       "fulltext": "page",
       "status": "trial",
@@ -1187,7 +1204,8 @@
       "kind": "article",
       "nature": "media",
       "tags": [
-        "politics-society"
+        "politics-society",
+        "general-news"
       ],
       "fulltext": "page",
       "status": "trial",
@@ -1242,7 +1260,8 @@
       "kind": "video",
       "nature": "media",
       "tags": [
-        "politics-society"
+        "politics-society",
+        "general-news"
       ],
       "fulltext": "feed",
       "status": "trial",
@@ -1552,7 +1571,8 @@
       "ownership": "public",
       "tags": [
         "politics-society",
-        "world-news"
+        "world-news",
+        "general-news"
       ],
       "fulltext": "page",
       "status": "trial",
@@ -1570,7 +1590,8 @@
       "kind": "article",
       "nature": "media",
       "tags": [
-        "politics-society"
+        "politics-society",
+        "general-news"
       ],
       "fulltext": "page",
       "status": "trial",
@@ -1590,7 +1611,8 @@
       "ownership": "public",
       "tags": [
         "politics-society",
-        "world-news"
+        "world-news",
+        "general-news"
       ],
       "fulltext": "page",
       "status": "trial",
@@ -1626,7 +1648,8 @@
       "kind": "article",
       "nature": "media",
       "tags": [
-        "politics-society"
+        "politics-society",
+        "general-news"
       ],
       "fulltext": "page",
       "status": "trial",
@@ -1646,7 +1669,8 @@
       "ownership": "public",
       "tags": [
         "politics-society",
-        "world-news"
+        "world-news",
+        "general-news"
       ],
       "fulltext": "feed",
       "status": "trial",
@@ -1664,7 +1688,8 @@
       "kind": "video",
       "nature": "media",
       "tags": [
-        "politics-society"
+        "politics-society",
+        "general-news"
       ],
       "fulltext": "feed",
       "status": "trial",
@@ -1682,7 +1707,8 @@
       "kind": "video",
       "nature": "news",
       "tags": [
-        "politics-society"
+        "politics-society",
+        "general-news"
       ],
       "fulltext": "feed",
       "status": "trial",
@@ -1700,7 +1726,8 @@
       "kind": "video",
       "nature": "news",
       "tags": [
-        "politics-society"
+        "politics-society",
+        "general-news"
       ],
       "fulltext": "feed",
       "status": "trial",
@@ -1774,7 +1801,8 @@
       "kind": "article",
       "nature": "personal",
       "tags": [
-        "world-news"
+        "world-news",
+        "defense"
       ],
       "fulltext": "page",
       "status": "trial",
@@ -2008,6 +2036,25 @@
       "failures": 0
     },
     {
+      "id": "de-motorsport-com-rss-f1-news",
+      "url": "https://de.motorsport.com/rss/f1/news/",
+      "title": "Motorsport.com - Formel 1 - Artikel",
+      "siteUrl": "https://de.motorsport.com/f1/news/?utm_source=RSS&utm_medium=referral&utm_campaign=RSS-F1&utm_term=News&utm_content=de",
+      "lang": "de",
+      "region": "DE",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "motorsport"
+      ],
+      "fulltext": "page",
+      "perDay": 10,
+      "status": "trial",
+      "addedAt": "2026-12-19",
+      "lastPublished": "2026-12-19",
+      "failures": 0
+    },
+    {
       "id": "derstandard-at-rss",
       "url": "https://www.derstandard.at/rss",
       "title": "derStandard.at | Nachrichten, Kommentare & Community",
@@ -2017,7 +2064,8 @@
       "kind": "article",
       "nature": "media",
       "tags": [
-        "politics-society"
+        "politics-society",
+        "general-news"
       ],
       "fulltext": "page",
       "perDay": 0.1,
@@ -2112,7 +2160,8 @@
       "kind": "article",
       "nature": "news",
       "tags": [
-        "politics-society"
+        "politics-society",
+        "general-news"
       ],
       "fulltext": "page",
       "perDay": 19,
@@ -2151,7 +2200,8 @@
       "kind": "article",
       "nature": "media",
       "tags": [
-        "politics-society"
+        "politics-society",
+        "general-news"
       ],
       "fulltext": "page",
       "perDay": 3.9,
@@ -2228,7 +2278,8 @@
       "kind": "article",
       "nature": "media",
       "tags": [
-        "politics-society"
+        "politics-society",
+        "general-news"
       ],
       "fulltext": "page",
       "perDay": 17.9,
@@ -2247,7 +2298,8 @@
       "kind": "article",
       "nature": "media",
       "tags": [
-        "politics-society"
+        "politics-society",
+        "general-news"
       ],
       "fulltext": "page",
       "perDay": 0.2,
@@ -2285,7 +2337,8 @@
       "kind": "article",
       "nature": "media",
       "tags": [
-        "politics-society"
+        "politics-society",
+        "general-news"
       ],
       "fulltext": "page",
       "perDay": 39,
@@ -2304,7 +2357,8 @@
       "kind": "article",
       "nature": "media",
       "tags": [
-        "politics-society"
+        "politics-society",
+        "general-news"
       ],
       "fulltext": "page",
       "perDay": 10.8,
@@ -2533,7 +2587,8 @@
       "kind": "article",
       "nature": "news",
       "tags": [
-        "politics-society"
+        "politics-society",
+        "general-news"
       ],
       "fulltext": "page",
       "perDay": 16.2,
@@ -2607,7 +2662,8 @@
       "kind": "article",
       "nature": "media",
       "tags": [
-        "design-art"
+        "design-art",
+        "fine-art"
       ],
       "fulltext": "page",
       "perDay": 0,
@@ -2645,7 +2701,8 @@
       "kind": "article",
       "nature": "news",
       "tags": [
-        "politics-society"
+        "politics-society",
+        "general-news"
       ],
       "fulltext": "page",
       "perDay": 0.1,
@@ -2740,7 +2797,8 @@
       "kind": "article",
       "nature": "media",
       "tags": [
-        "politics-society"
+        "politics-society",
+        "general-news"
       ],
       "fulltext": "page",
       "perDay": 14,
@@ -2759,7 +2817,8 @@
       "kind": "article",
       "nature": "media",
       "tags": [
-        "politics-society"
+        "politics-society",
+        "general-news"
       ],
       "fulltext": "page",
       "perDay": 15,
@@ -2816,8 +2875,7 @@
       "kind": "article",
       "nature": "aggregator",
       "tags": [
-        "literature",
-        "books-reading"
+        "literature"
       ],
       "fulltext": "page",
       "perDay": 0,
@@ -2874,7 +2932,8 @@
       "kind": "article",
       "nature": "media",
       "tags": [
-        "politics-society"
+        "politics-society",
+        "general-news"
       ],
       "fulltext": "page",
       "status": "trial",
@@ -2949,7 +3008,8 @@
       "kind": "article",
       "nature": "media",
       "tags": [
-        "politics-society"
+        "politics-society",
+        "general-news"
       ],
       "fulltext": "page",
       "status": "trial",
@@ -3007,7 +3067,8 @@
       "nature": "news",
       "ownership": "public",
       "tags": [
-        "politics-society"
+        "politics-society",
+        "general-news"
       ],
       "fulltext": "page",
       "perDay": 24,
@@ -3046,7 +3107,8 @@
       "kind": "article",
       "nature": "media",
       "tags": [
-        "politics-society"
+        "politics-society",
+        "general-news"
       ],
       "fulltext": "page",
       "perDay": 14,
@@ -3141,7 +3203,8 @@
       "kind": "article",
       "nature": "media",
       "tags": [
-        "politics-society"
+        "politics-society",
+        "general-news"
       ],
       "fulltext": "page",
       "perDay": 29,
@@ -3181,7 +3244,8 @@
       "nature": "news",
       "ownership": "public",
       "tags": [
-        "politics-society"
+        "politics-society",
+        "general-news"
       ],
       "fulltext": "page",
       "perDay": 0.1,
@@ -3239,7 +3303,8 @@
       "kind": "article",
       "nature": "media",
       "tags": [
-        "world-news"
+        "world-news",
+        "defense"
       ],
       "fulltext": "page",
       "status": "trial",
@@ -3276,7 +3341,8 @@
       "kind": "article",
       "nature": "media",
       "tags": [
-        "politics-society"
+        "politics-society",
+        "general-news"
       ],
       "fulltext": "page",
       "perDay": 0,
@@ -3316,7 +3382,8 @@
       "nature": "news",
       "ownership": "public",
       "tags": [
-        "politics-society"
+        "politics-society",
+        "general-news"
       ],
       "fulltext": "page",
       "perDay": 22.3,
@@ -3335,7 +3402,8 @@
       "kind": "article",
       "nature": "media",
       "tags": [
-        "politics-society"
+        "politics-society",
+        "general-news"
       ],
       "fulltext": "page",
       "perDay": 2.1,
@@ -3354,7 +3422,8 @@
       "kind": "article",
       "nature": "media",
       "tags": [
-        "politics-society"
+        "politics-society",
+        "general-news"
       ],
       "fulltext": "page",
       "status": "trial",
@@ -3372,7 +3441,8 @@
       "kind": "article",
       "nature": "media",
       "tags": [
-        "politics-society"
+        "politics-society",
+        "general-news"
       ],
       "fulltext": "page",
       "perDay": 35.4,
@@ -3468,7 +3538,8 @@
       "kind": "article",
       "nature": "media",
       "tags": [
-        "politics-society"
+        "politics-society",
+        "general-news"
       ],
       "fulltext": "page",
       "perDay": 0.4,
@@ -3487,7 +3558,8 @@
       "kind": "article",
       "nature": "media",
       "tags": [
-        "politics-society"
+        "politics-society",
+        "general-news"
       ],
       "fulltext": "page",
       "perDay": 29,
@@ -3525,7 +3597,8 @@
       "kind": "article",
       "nature": "media",
       "tags": [
-        "politics-society"
+        "politics-society",
+        "general-news"
       ],
       "fulltext": "page",
       "status": "trial",
@@ -3543,13 +3616,34 @@
       "kind": "article",
       "nature": "news",
       "tags": [
-        "politics-society"
+        "politics-society",
+        "general-news"
       ],
       "fulltext": "page",
       "perDay": 0,
       "status": "trial",
       "addedAt": "2026-12-13",
       "lastPublished": "2026-12-14",
+      "failures": 0
+    },
+    {
+      "id": "youtube-com-feeds-videos-xml",
+      "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULFbxb2fqe9oNgglAoYqsYOtQ",
+      "title": "Easy German",
+      "siteUrl": "http://www.youtube.com/feeds/videos.xml?playlist_id=UULFbxb2fqe9oNgglAoYqsYOtQ",
+      "lang": "de",
+      "region": "DE",
+      "kind": "video",
+      "nature": "personal",
+      "tags": [
+        "learning",
+        "language-learning"
+      ],
+      "fulltext": "feed",
+      "perDay": 0.3,
+      "status": "trial",
+      "addedAt": "2026-12-13",
+      "lastPublished": "2026-12-13",
       "failures": 0
     },
     {
@@ -3563,7 +3657,8 @@
       "nature": "news",
       "ownership": "public",
       "tags": [
-        "politics-society"
+        "politics-society",
+        "general-news"
       ],
       "fulltext": "feed",
       "status": "trial",
@@ -3602,7 +3697,8 @@
       "nature": "news",
       "ownership": "public",
       "tags": [
-        "politics-society"
+        "politics-society",
+        "general-news"
       ],
       "fulltext": "feed",
       "status": "trial",
@@ -3620,7 +3716,8 @@
       "kind": "video",
       "nature": "media",
       "tags": [
-        "politics-society"
+        "politics-society",
+        "general-news"
       ],
       "fulltext": "feed",
       "status": "trial",
@@ -3639,7 +3736,8 @@
       "nature": "news",
       "ownership": "public",
       "tags": [
-        "politics-society"
+        "politics-society",
+        "general-news"
       ],
       "fulltext": "feed",
       "status": "trial",
@@ -3677,7 +3775,8 @@
       "nature": "media",
       "tags": [
         "politics-society",
-        "world-news"
+        "world-news",
+        "general-news"
       ],
       "fulltext": "feed",
       "status": "trial",
@@ -3695,7 +3794,8 @@
       "kind": "video",
       "nature": "news",
       "tags": [
-        "politics-society"
+        "politics-society",
+        "general-news"
       ],
       "fulltext": "feed",
       "perDay": 6.3,
@@ -3733,7 +3833,8 @@
       "kind": "video",
       "nature": "news",
       "tags": [
-        "politics-society"
+        "politics-society",
+        "general-news"
       ],
       "fulltext": "feed",
       "perDay": 8,
@@ -3916,25 +4017,6 @@
     },
     {
       "id": "youtube-com-feeds-videos-xml",
-      "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULFbxb2fqe9oNgglAoYqsYOtQ",
-      "title": "Easy German",
-      "siteUrl": "http://www.youtube.com/feeds/videos.xml?playlist_id=UULFbxb2fqe9oNgglAoYqsYOtQ",
-      "lang": "de",
-      "region": "DE",
-      "kind": "video",
-      "nature": "personal",
-      "tags": [
-        "learning"
-      ],
-      "fulltext": "feed",
-      "perDay": 0.3,
-      "status": "trial",
-      "addedAt": "2026-12-13",
-      "lastPublished": "2026-12-13",
-      "failures": 0
-    },
-    {
-      "id": "youtube-com-feeds-videos-xml",
       "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULFPtUzxTfdaxAmr4ie9bXZVA",
       "title": "Mathe by Daniel Jung",
       "siteUrl": "http://www.youtube.com/feeds/videos.xml?playlist_id=UULFPtUzxTfdaxAmr4ie9bXZVA",
@@ -3962,7 +4044,8 @@
       "kind": "video",
       "nature": "news",
       "tags": [
-        "politics-society"
+        "politics-society",
+        "general-news"
       ],
       "fulltext": "feed",
       "perDay": 6.4,
@@ -4000,7 +4083,8 @@
       "kind": "video",
       "nature": "media",
       "tags": [
-        "politics-society"
+        "politics-society",
+        "general-news"
       ],
       "fulltext": "feed",
       "perDay": 0.6,
@@ -4019,7 +4103,8 @@
       "kind": "video",
       "nature": "news",
       "tags": [
-        "politics-society"
+        "politics-society",
+        "general-news"
       ],
       "fulltext": "feed",
       "perDay": 14,
@@ -4057,7 +4142,8 @@
       "kind": "article",
       "nature": "news",
       "tags": [
-        "politics-society"
+        "politics-society",
+        "general-news"
       ],
       "fulltext": "page",
       "perDay": 0.1,
@@ -4095,7 +4181,8 @@
       "kind": "article",
       "nature": "media",
       "tags": [
-        "mobile"
+        "mobile",
+        "os-platforms"
       ],
       "fulltext": "page",
       "perDay": 11.1,
@@ -4174,7 +4261,8 @@
       "nature": "news",
       "ownership": "public",
       "tags": [
-        "politics-society"
+        "politics-society",
+        "general-news"
       ],
       "fulltext": "page",
       "perDay": 24,
@@ -4256,6 +4344,26 @@
       "status": "trial",
       "addedAt": "2026-12-14",
       "lastPublished": "2026-12-03",
+      "failures": 0
+    },
+    {
+      "id": "adventure-journal-com-feed",
+      "url": "https://www.adventure-journal.com/feed/",
+      "title": "Adventure Journal",
+      "siteUrl": "https://www.adventure-journal.com",
+      "lang": "en",
+      "region": "",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "travel-regional",
+        "outdoors"
+      ],
+      "fulltext": "page",
+      "perDay": 9,
+      "status": "trial",
+      "addedAt": "2026-12-19",
+      "lastPublished": "2026-12-12",
       "failures": 0
     },
     {
@@ -4414,6 +4522,25 @@
       "failures": 0
     },
     {
+      "id": "allthingslinguistic-com-rss",
+      "url": "https://allthingslinguistic.com/rss",
+      "title": "All Things Linguistic",
+      "siteUrl": "https://allthingslinguistic.com/",
+      "lang": "en",
+      "region": "",
+      "kind": "article",
+      "nature": "personal",
+      "tags": [
+        "linguistics"
+      ],
+      "fulltext": "feed",
+      "perDay": 0.3,
+      "status": "trial",
+      "addedAt": "2026-12-19",
+      "lastPublished": "2026-12-17",
+      "failures": 0
+    },
+    {
       "id": "altnews-in-feed",
       "url": "https://www.altnews.in/feed/",
       "title": "Alt News",
@@ -4479,7 +4606,8 @@
       "kind": "article",
       "nature": "media",
       "tags": [
-        "mobile"
+        "mobile",
+        "os-platforms"
       ],
       "fulltext": "page",
       "perDay": 5.8,
@@ -4546,6 +4674,25 @@
       "failures": 0
     },
     {
+      "id": "aperiodical-com-feed",
+      "url": "https://aperiodical.com/feed/",
+      "title": "The Aperiodical",
+      "siteUrl": "https://aperiodical.com",
+      "lang": "en",
+      "region": "",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "mathematics"
+      ],
+      "fulltext": "feed",
+      "perDay": 0.5,
+      "status": "trial",
+      "addedAt": "2026-12-19",
+      "lastPublished": "2026-12-16",
+      "failures": 0
+    },
+    {
       "id": "api-io-canada-ca-io-server-gc-news-en-v2",
       "url": "https://api.io.canada.ca/io-server/gc/news/en/v2?dept=departmentfinance&sort=publishedDate&orderBy=desc&pick=50&format=atom&atomtitle=Canada.ca",
       "title": "Department of Finance Canada",
@@ -4591,7 +4738,8 @@
       "kind": "article",
       "nature": "media",
       "tags": [
-        "mobile"
+        "mobile",
+        "os-platforms"
       ],
       "fulltext": "page",
       "perDay": 0.2,
@@ -4686,7 +4834,8 @@
       "kind": "article",
       "nature": "media",
       "tags": [
-        "design-art"
+        "design-art",
+        "fine-art"
       ],
       "fulltext": "feed",
       "perDay": 9,
@@ -4743,7 +4892,8 @@
       "kind": "article",
       "nature": "media",
       "tags": [
-        "world-news"
+        "world-news",
+        "defense"
       ],
       "fulltext": "page",
       "status": "trial",
@@ -4818,7 +4968,8 @@
       "kind": "article",
       "nature": "official",
       "tags": [
-        "hobbies-making"
+        "hobbies-making",
+        "nature"
       ],
       "fulltext": "page",
       "perDay": 3.3,
@@ -4856,13 +5007,14 @@
       "kind": "article",
       "nature": "media",
       "tags": [
-        "sports"
+        "sports",
+        "motorsport"
       ],
       "fulltext": "page",
-      "perDay": 4.7,
+      "perDay": 3.9,
       "status": "trial",
       "addedAt": "2026-12-13",
-      "lastPublished": "2026-12-13",
+      "lastPublished": "2026-12-19",
       "failures": 0
     },
     {
@@ -4901,6 +5053,45 @@
       "status": "trial",
       "addedAt": "2026-12-14",
       "lastPublished": "2026-12-11",
+      "failures": 0
+    },
+    {
+      "id": "backpacker-com-feed",
+      "url": "https://www.backpacker.com/feed/",
+      "title": "Backpacker",
+      "siteUrl": "https://www.backpacker.com/",
+      "lang": "en",
+      "region": "US",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "travel-regional",
+        "outdoors"
+      ],
+      "fulltext": "feed",
+      "perDay": 2.3,
+      "status": "trial",
+      "addedAt": "2026-12-19",
+      "lastPublished": "2026-12-18",
+      "failures": 0
+    },
+    {
+      "id": "badlefthook-com-rss-index-xml",
+      "url": "https://www.badlefthook.com/rss/index.xml",
+      "title": "Bad Left Hook",
+      "siteUrl": "https://www.badlefthook.com",
+      "lang": "en",
+      "region": "",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "combat-sports"
+      ],
+      "fulltext": "feed",
+      "perDay": 3.2,
+      "status": "trial",
+      "addedAt": "2026-12-19",
+      "lastPublished": "2026-12-19",
       "failures": 0
     },
     {
@@ -5088,7 +5279,8 @@
       "nature": "news",
       "ownership": "public",
       "tags": [
-        "politics-society"
+        "politics-society",
+        "general-news"
       ],
       "fulltext": "page",
       "status": "trial",
@@ -5128,7 +5320,8 @@
       "ownership": "public",
       "tags": [
         "politics-society",
-        "world-news"
+        "world-news",
+        "general-news"
       ],
       "fulltext": "page",
       "perDay": 9.8,
@@ -5155,6 +5348,46 @@
       "status": "trial",
       "addedAt": "2026-12-13",
       "lastPublished": "2026-12-13",
+      "failures": 0
+    },
+    {
+      "id": "bbci-co-uk-sport-rugby-union-rss-xml",
+      "url": "https://feeds.bbci.co.uk/sport/rugby-union/rss.xml",
+      "title": "BBC Sport",
+      "siteUrl": "https://www.bbc.co.uk/sport/rugby-union",
+      "lang": "en",
+      "region": "GB",
+      "kind": "article",
+      "nature": "news",
+      "ownership": "public",
+      "tags": [
+        "rugby"
+      ],
+      "fulltext": "page",
+      "perDay": 0.1,
+      "status": "trial",
+      "addedAt": "2026-12-19",
+      "lastPublished": "2026-12-19",
+      "failures": 0
+    },
+    {
+      "id": "bbci-co-uk-sport-tennis-rss-xml",
+      "url": "https://feeds.bbci.co.uk/sport/tennis/rss.xml",
+      "title": "BBC Sport",
+      "siteUrl": "https://www.bbc.co.uk/sport/tennis",
+      "lang": "en",
+      "region": "GB",
+      "kind": "article",
+      "nature": "news",
+      "ownership": "public",
+      "tags": [
+        "tennis"
+      ],
+      "fulltext": "page",
+      "perDay": 0.3,
+      "status": "trial",
+      "addedAt": "2026-12-19",
+      "lastPublished": "2026-12-16",
       "failures": 0
     },
     {
@@ -5311,6 +5544,25 @@
       "failures": 0
     },
     {
+      "id": "blog-duolingo-com-rss",
+      "url": "https://blog.duolingo.com/rss/",
+      "title": "Duolingo Blog",
+      "siteUrl": "https://blog.duolingo.com/",
+      "lang": "en",
+      "region": "",
+      "kind": "article",
+      "nature": "official",
+      "tags": [
+        "language-learning"
+      ],
+      "fulltext": "feed",
+      "perDay": 0.3,
+      "status": "trial",
+      "addedAt": "2026-12-19",
+      "lastPublished": "2026-12-17",
+      "failures": 0
+    },
+    {
       "id": "blog-jetbrains-com-kotlin-feed",
       "url": "https://blog.jetbrains.com/kotlin/feed/",
       "title": "Kotlin : A concise multiplatform language developed by JetBrains | The JetBrains Blog",
@@ -5415,7 +5667,7 @@
       "kind": "article",
       "nature": "media",
       "tags": [
-        "books-reading"
+        "literature"
       ],
       "fulltext": "feed",
       "perDay": 4.4,
@@ -5440,6 +5692,25 @@
       "status": "trial",
       "addedAt": "2026-12-14",
       "lastPublished": "2026-12-14",
+      "failures": 0
+    },
+    {
+      "id": "boxingscene-com-rss",
+      "url": "https://www.boxingscene.com/rss",
+      "title": "BoxingScene.com - Full Text RSS Feed",
+      "siteUrl": "https://www.boxingscene.com",
+      "lang": "en",
+      "region": "",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "combat-sports"
+      ],
+      "fulltext": "feed",
+      "perDay": 7.2,
+      "status": "trial",
+      "addedAt": "2026-12-19",
+      "lastPublished": "2026-12-19",
       "failures": 0
     },
     {
@@ -5758,7 +6029,8 @@
       "nature": "news",
       "ownership": "public",
       "tags": [
-        "politics-society"
+        "politics-society",
+        "general-news"
       ],
       "fulltext": "page",
       "perDay": 7.2,
@@ -5902,6 +6174,26 @@
       "failures": 0
     },
     {
+      "id": "cen-acs-org-feeds-rss-latestnews-xml",
+      "url": "https://cen.acs.org/feeds/rss/latestnews.xml",
+      "title": "Chemical & Engineering News: Latest News",
+      "siteUrl": "https://cen.acs.org/most-recent.html",
+      "lang": "en",
+      "region": "",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "science",
+        "chemistry"
+      ],
+      "fulltext": "page",
+      "perDay": 4.5,
+      "status": "trial",
+      "addedAt": "2026-12-19",
+      "lastPublished": "2026-12-18",
+      "failures": 0
+    },
+    {
       "id": "census-gov-economic-indicators-indicator-xml",
       "url": "https://www.census.gov/economic-indicators/indicator.xml",
       "title": "U.S. Census Bureau（Economic Indicators）",
@@ -6041,7 +6333,8 @@
       "kind": "article",
       "nature": "news",
       "tags": [
-        "politics-society"
+        "politics-society",
+        "general-news"
       ],
       "fulltext": "page",
       "perDay": 7.4,
@@ -6061,7 +6354,8 @@
       "nature": "media",
       "ownership": "public",
       "tags": [
-        "politics-society"
+        "politics-society",
+        "general-news"
       ],
       "fulltext": "page",
       "perDay": 19,
@@ -6081,7 +6375,8 @@
       "nature": "news",
       "ownership": "public",
       "tags": [
-        "politics-society"
+        "politics-society",
+        "general-news"
       ],
       "fulltext": "page",
       "perDay": 19,
@@ -6147,6 +6442,26 @@
       "failures": 0
     },
     {
+      "id": "climbing-com-feed",
+      "url": "https://www.climbing.com/feed/",
+      "title": "Climbing",
+      "siteUrl": "https://www.climbing.com/",
+      "lang": "en",
+      "region": "",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "travel-regional",
+        "outdoors"
+      ],
+      "fulltext": "feed",
+      "perDay": 1.1,
+      "status": "trial",
+      "addedAt": "2026-12-19",
+      "lastPublished": "2026-12-18",
+      "failures": 0
+    },
+    {
       "id": "cnet-com-rss-news",
       "url": "https://www.cnet.com/rss/news/",
       "title": "News – CNET",
@@ -6201,6 +6516,46 @@
       "status": "trial",
       "addedAt": "2026-12-13",
       "lastPublished": "2026-12-14",
+      "failures": 0
+    },
+    {
+      "id": "companionanimalpsychology-com-feeds-posts-default",
+      "url": "https://www.companionanimalpsychology.com/feeds/posts/default",
+      "title": "Companion Animal Psychology",
+      "siteUrl": "https://www.companionanimalpsychology.com/",
+      "lang": "en",
+      "region": "",
+      "kind": "article",
+      "nature": "personal",
+      "tags": [
+        "lifestyle",
+        "pets"
+      ],
+      "fulltext": "feed",
+      "perDay": 0.2,
+      "status": "trial",
+      "addedAt": "2026-12-19",
+      "lastPublished": "2026-12-18",
+      "failures": 0
+    },
+    {
+      "id": "compoundchem-com-feed",
+      "url": "https://www.compoundchem.com/feed/",
+      "title": "Compound Interest",
+      "siteUrl": "https://www.compoundchem.com",
+      "lang": "en",
+      "region": "",
+      "kind": "article",
+      "nature": "personal",
+      "tags": [
+        "science",
+        "chemistry"
+      ],
+      "fulltext": "page",
+      "perDay": 0.1,
+      "status": "trial",
+      "addedAt": "2026-12-19",
+      "lastPublished": "2026-12-04",
       "failures": 0
     },
     {
@@ -6455,7 +6810,8 @@
       "kind": "article",
       "nature": "media",
       "tags": [
-        "politics-society"
+        "politics-society",
+        "general-news"
       ],
       "fulltext": "page",
       "perDay": 5.3,
@@ -6493,7 +6849,8 @@
       "kind": "article",
       "nature": "personal",
       "tags": [
-        "mobile"
+        "mobile",
+        "os-platforms"
       ],
       "fulltext": "feed",
       "perDay": 1.9,
@@ -6531,7 +6888,8 @@
       "kind": "article",
       "nature": "news",
       "tags": [
-        "politics-society"
+        "politics-society",
+        "general-news"
       ],
       "fulltext": "page",
       "perDay": 14,
@@ -6550,7 +6908,8 @@
       "kind": "article",
       "nature": "official",
       "tags": [
-        "world-news"
+        "world-news",
+        "defense"
       ],
       "fulltext": "page",
       "status": "trial",
@@ -6568,7 +6927,8 @@
       "kind": "article",
       "nature": "media",
       "tags": [
-        "world-news"
+        "world-news",
+        "defense"
       ],
       "fulltext": "page",
       "status": "trial",
@@ -6682,13 +7042,14 @@
       "nature": "media",
       "tags": [
         "video-games",
-        "sports"
+        "sports",
+        "esports"
       ],
       "fulltext": "page",
-      "perDay": 16,
+      "perDay": 21.9,
       "status": "trial",
       "addedAt": "2026-12-13",
-      "lastPublished": "2026-12-13",
+      "lastPublished": "2026-12-19",
       "failures": 0
     },
     {
@@ -6747,6 +7108,26 @@
       "status": "trial",
       "addedAt": "2026-12-13",
       "lastPublished": "2026-12-09",
+      "failures": 0
+    },
+    {
+      "id": "dogstodaymagazine-co-uk-feed",
+      "url": "https://www.dogstodaymagazine.co.uk/feed/",
+      "title": "Dogs Today Magazine",
+      "siteUrl": "https://dogstodaymagazine.co.uk/",
+      "lang": "en",
+      "region": "GB",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "lifestyle",
+        "pets"
+      ],
+      "fulltext": "feed",
+      "perDay": 0.7,
+      "status": "trial",
+      "addedAt": "2026-12-19",
+      "lastPublished": "2026-12-18",
       "failures": 0
     },
     {
@@ -7076,6 +7457,26 @@
       "failures": 0
     },
     {
+      "id": "eos-org-feed",
+      "url": "https://eos.org/feed",
+      "title": "Eos",
+      "siteUrl": "https://eos.org/",
+      "lang": "en",
+      "region": "",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "science",
+        "earth-science"
+      ],
+      "fulltext": "feed",
+      "perDay": 3.6,
+      "status": "trial",
+      "addedAt": "2026-12-19",
+      "lastPublished": "2026-12-18",
+      "failures": 0
+    },
+    {
       "id": "epoch-ai-atom-xml",
       "url": "https://epoch.ai/atom.xml",
       "title": "Epoch AI — Latest",
@@ -7133,6 +7534,44 @@
       "failures": 0
     },
     {
+      "id": "espn-com-espn-rss-boxing-news",
+      "url": "https://www.espn.com/espn/rss/boxing/news",
+      "title": "www.espn.com - BOXING",
+      "siteUrl": "https://www.espn.com",
+      "lang": "en",
+      "region": "",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "combat-sports"
+      ],
+      "fulltext": "page",
+      "perDay": 2.8,
+      "status": "trial",
+      "addedAt": "2026-12-19",
+      "lastPublished": "2026-12-19",
+      "failures": 0
+    },
+    {
+      "id": "espn-com-espn-rss-tennis-news",
+      "url": "https://www.espn.com/espn/rss/tennis/news",
+      "title": "www.espn.com - TENNIS",
+      "siteUrl": "https://www.espn.com",
+      "lang": "en",
+      "region": "US",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "tennis"
+      ],
+      "fulltext": "page",
+      "perDay": 0.8,
+      "status": "trial",
+      "addedAt": "2026-12-19",
+      "lastPublished": "2026-12-16",
+      "failures": 0
+    },
+    {
       "id": "espncricinfo-com-rss-content-story-feeds-0-xml",
       "url": "https://www.espncricinfo.com/rss/content/story/feeds/0.xml",
       "title": "Cricket news from Cricinfo.com",
@@ -7153,6 +7592,25 @@
       "failures": 0
     },
     {
+      "id": "esportsinsider-com-feed",
+      "url": "https://esportsinsider.com/feed",
+      "title": "Esports Insider",
+      "siteUrl": "https://esportsinsider.com/",
+      "lang": "en",
+      "region": "",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "esports"
+      ],
+      "fulltext": "feed",
+      "perDay": 1,
+      "status": "trial",
+      "addedAt": "2026-12-19",
+      "lastPublished": "2026-12-19",
+      "failures": 0
+    },
+    {
       "id": "eurohoops-net-en-feed",
       "url": "https://www.eurohoops.net/en/feed/",
       "title": "EN (English) – Eurohoops",
@@ -7169,6 +7627,26 @@
       "status": "trial",
       "addedAt": "2026-12-13",
       "lastPublished": "2026-12-14",
+      "failures": 0
+    },
+    {
+      "id": "explorersweb-com-feed",
+      "url": "https://explorersweb.com/feed/",
+      "title": "Explorersweb",
+      "siteUrl": "https://explorersweb.com/",
+      "lang": "en",
+      "region": "",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "travel-regional",
+        "outdoors"
+      ],
+      "fulltext": "feed",
+      "perDay": 1.7,
+      "status": "trial",
+      "addedAt": "2026-12-19",
+      "lastPublished": "2026-12-19",
       "failures": 0
     },
     {
@@ -7219,7 +7697,8 @@
       "kind": "article",
       "nature": "media",
       "tags": [
-        "politics-society"
+        "politics-society",
+        "general-news"
       ],
       "fulltext": "page",
       "perDay": 19,
@@ -7238,7 +7717,8 @@
       "kind": "article",
       "nature": "media",
       "tags": [
-        "politics-society"
+        "politics-society",
+        "general-news"
       ],
       "fulltext": "feed",
       "perDay": 21.3,
@@ -7283,6 +7763,25 @@
       "status": "trial",
       "addedAt": "2026-12-13",
       "lastPublished": "2026-12-11",
+      "failures": 0
+    },
+    {
+      "id": "fluentin3months-com-feed",
+      "url": "https://www.fluentin3months.com/feed/",
+      "title": "Fluent in 3 Months",
+      "siteUrl": "https://www.fluentin3months.com/",
+      "lang": "en",
+      "region": "",
+      "kind": "article",
+      "nature": "personal",
+      "tags": [
+        "language-learning"
+      ],
+      "fulltext": "feed",
+      "perDay": 0.1,
+      "status": "trial",
+      "addedAt": "2026-12-19",
+      "lastPublished": "2026-12-16",
       "failures": 0
     },
     {
@@ -7484,7 +7983,8 @@
       "kind": "article",
       "nature": "media",
       "tags": [
-        "hobbies-making"
+        "hobbies-making",
+        "gardening"
       ],
       "fulltext": "feed",
       "perDay": 0.9,
@@ -7528,6 +8028,25 @@
       "status": "trial",
       "addedAt": "2026-12-14",
       "lastPublished": "2026-12-10",
+      "failures": 0
+    },
+    {
+      "id": "gdacs-org-xml-rss-xml",
+      "url": "https://www.gdacs.org/xml/rss.xml",
+      "title": "GDACS RSS information",
+      "siteUrl": "http://www.gdacs.org/",
+      "lang": "en",
+      "region": "",
+      "kind": "article",
+      "nature": "official",
+      "tags": [
+        "disaster-weather"
+      ],
+      "fulltext": "page",
+      "perDay": 1,
+      "status": "trial",
+      "addedAt": "2026-12-19",
+      "lastPublished": "2026-12-19",
       "failures": 0
     },
     {
@@ -7586,6 +8105,46 @@
       "status": "trial",
       "addedAt": "2026-12-13",
       "lastPublished": "2026-11-10",
+      "failures": 0
+    },
+    {
+      "id": "golf-com-feed",
+      "url": "https://golf.com/feed/",
+      "title": "Golf.com - Top Stories",
+      "siteUrl": "https://golf.com/",
+      "lang": "en",
+      "region": "US",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "sports",
+        "golf"
+      ],
+      "fulltext": "page",
+      "perDay": 9,
+      "status": "trial",
+      "addedAt": "2026-12-19",
+      "lastPublished": "2026-12-19",
+      "failures": 0
+    },
+    {
+      "id": "golfmonthly-com-feeds-all",
+      "url": "https://www.golfmonthly.com/feeds/all",
+      "title": "Latest from Golf Monthly",
+      "siteUrl": "https://www.golfmonthly.com/feeds.xml",
+      "lang": "en",
+      "region": "GB",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "sports",
+        "golf"
+      ],
+      "fulltext": "page",
+      "perDay": 6.9,
+      "status": "trial",
+      "addedAt": "2026-12-19",
+      "lastPublished": "2026-12-19",
       "failures": 0
     },
     {
@@ -7673,7 +8232,8 @@
       "kind": "article",
       "nature": "official",
       "tags": [
-        "world-news"
+        "world-news",
+        "defense"
       ],
       "fulltext": "page",
       "status": "trial",
@@ -7904,7 +8464,8 @@
       "kind": "article",
       "nature": "media",
       "tags": [
-        "design-art"
+        "design-art",
+        "fine-art"
       ],
       "fulltext": "feed",
       "perDay": 9.1,
@@ -8074,7 +8635,8 @@
       "kind": "article",
       "nature": "media",
       "tags": [
-        "politics-society"
+        "politics-society",
+        "general-news"
       ],
       "fulltext": "page",
       "perDay": 26,
@@ -8112,7 +8674,8 @@
       "kind": "article",
       "nature": "media",
       "tags": [
-        "environment"
+        "environment",
+        "nature"
       ],
       "fulltext": "feed",
       "perDay": 1.9,
@@ -8131,7 +8694,8 @@
       "kind": "article",
       "nature": "media",
       "tags": [
-        "politics-society"
+        "politics-society",
+        "general-news"
       ],
       "fulltext": "page",
       "status": "trial",
@@ -8168,7 +8732,8 @@
       "kind": "article",
       "nature": "media",
       "tags": [
-        "politics-society"
+        "politics-society",
+        "general-news"
       ],
       "fulltext": "page",
       "perDay": 19,
@@ -8303,7 +8868,8 @@
       "kind": "article",
       "nature": "media",
       "tags": [
-        "politics-society"
+        "politics-society",
+        "general-news"
       ],
       "fulltext": "page",
       "perDay": 29,
@@ -8322,7 +8888,8 @@
       "kind": "article",
       "nature": "media",
       "tags": [
-        "politics-society"
+        "politics-society",
+        "general-news"
       ],
       "fulltext": "page",
       "perDay": 23,
@@ -8464,6 +9031,25 @@
       "failures": 0
     },
     {
+      "id": "johndcook-com-blog-feed",
+      "url": "https://www.johndcook.com/blog/feed/",
+      "title": "John D. Cook",
+      "siteUrl": "https://www.johndcook.com/blog",
+      "lang": "en",
+      "region": "",
+      "kind": "article",
+      "nature": "personal",
+      "tags": [
+        "mathematics"
+      ],
+      "fulltext": "feed",
+      "perDay": 1.4,
+      "status": "trial",
+      "addedAt": "2026-12-19",
+      "lastPublished": "2026-12-19",
+      "failures": 0
+    },
+    {
       "id": "joshbersin-com-feed",
       "url": "https://joshbersin.com/feed/",
       "title": "JOSH BERSIN",
@@ -8587,7 +9173,8 @@
       "kind": "article",
       "nature": "media",
       "tags": [
-        "medicine"
+        "medicine",
+        "public-health"
       ],
       "fulltext": "feed",
       "perDay": 1.3,
@@ -8712,6 +9299,44 @@
       "failures": 0
     },
     {
+      "id": "languagehat-com-feed",
+      "url": "https://languagehat.com/feed/",
+      "title": "languagehat.com",
+      "siteUrl": "https://languagehat.com",
+      "lang": "en",
+      "region": "",
+      "kind": "article",
+      "nature": "personal",
+      "tags": [
+        "linguistics"
+      ],
+      "fulltext": "feed",
+      "perDay": 1.1,
+      "status": "trial",
+      "addedAt": "2026-12-19",
+      "lastPublished": "2026-12-18",
+      "failures": 0
+    },
+    {
+      "id": "languagelog-ldc-upenn-edu-nll",
+      "url": "https://languagelog.ldc.upenn.edu/nll/?feed=rss2",
+      "title": "Language Log",
+      "siteUrl": "https://languagelog.ldc.upenn.edu/nll",
+      "lang": "en",
+      "region": "",
+      "kind": "article",
+      "nature": "personal",
+      "tags": [
+        "linguistics"
+      ],
+      "fulltext": "feed",
+      "perDay": 0.6,
+      "status": "trial",
+      "addedAt": "2026-12-19",
+      "lastPublished": "2026-12-16",
+      "failures": 0
+    },
+    {
       "id": "lawfaremedia-org-feeds-articles",
       "url": "https://www.lawfaremedia.org/feeds/articles",
       "title": "Lawfare",
@@ -8722,7 +9347,8 @@
       "nature": "media",
       "tags": [
         "law",
-        "world-news"
+        "world-news",
+        "defense"
       ],
       "fulltext": "page",
       "status": "trial",
@@ -8984,7 +9610,7 @@
       "kind": "article",
       "nature": "media",
       "tags": [
-        "books-reading"
+        "literature"
       ],
       "fulltext": "page",
       "perDay": 21,
@@ -9234,7 +9860,8 @@
       "kind": "article",
       "nature": "media",
       "tags": [
-        "politics-society"
+        "politics-society",
+        "general-news"
       ],
       "fulltext": "page",
       "perDay": 16.2,
@@ -9298,6 +9925,25 @@
       "status": "trial",
       "addedAt": "2026-12-13",
       "lastPublished": "2026-12-13",
+      "failures": 0
+    },
+    {
+      "id": "mmafighting-com-rss-index-xml",
+      "url": "https://www.mmafighting.com/rss/index.xml",
+      "title": "MMA Fighting",
+      "siteUrl": "https://www.mmafighting.com",
+      "lang": "en",
+      "region": "",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "combat-sports"
+      ],
+      "fulltext": "feed",
+      "perDay": 7.9,
+      "status": "trial",
+      "addedAt": "2026-12-19",
+      "lastPublished": "2026-12-19",
       "failures": 0
     },
     {
@@ -9387,13 +10033,14 @@
       "kind": "article",
       "nature": "media",
       "tags": [
-        "sports"
+        "sports",
+        "motorsport"
       ],
       "fulltext": "page",
-      "perDay": 12.8,
+      "perDay": 13.4,
       "status": "trial",
       "addedAt": "2026-12-13",
-      "lastPublished": "2026-12-13",
+      "lastPublished": "2026-12-19",
       "failures": 0
     },
     {
@@ -9710,7 +10357,8 @@
       "kind": "article",
       "nature": "media",
       "tags": [
-        "politics-society"
+        "politics-society",
+        "general-news"
       ],
       "fulltext": "page",
       "perDay": 39,
@@ -9749,7 +10397,8 @@
       "kind": "article",
       "nature": "media",
       "tags": [
-        "politics-society"
+        "politics-society",
+        "general-news"
       ],
       "fulltext": "feed",
       "perDay": 6.9,
@@ -10018,7 +10667,6 @@
       "kind": "article",
       "nature": "media",
       "tags": [
-        "books-reading",
         "literature"
       ],
       "fulltext": "page",
@@ -10038,7 +10686,8 @@
       "kind": "article",
       "nature": "media",
       "tags": [
-        "politics-society"
+        "politics-society",
+        "general-news"
       ],
       "fulltext": "page",
       "perDay": 9,
@@ -10210,7 +10859,8 @@
       "nature": "media",
       "tags": [
         "politics-society",
-        "world-news"
+        "world-news",
+        "defense"
       ],
       "fulltext": "page",
       "status": "trial",
@@ -10303,7 +10953,8 @@
       "nature": "news",
       "ownership": "public",
       "tags": [
-        "politics-society"
+        "politics-society",
+        "general-news"
       ],
       "fulltext": "page",
       "perDay": 17.4,
@@ -10406,6 +11057,46 @@
       "failures": 0
     },
     {
+      "id": "phys-org-rss-feed-chemistry-news",
+      "url": "https://phys.org/rss-feed/chemistry-news/",
+      "title": "Chemistry News - Latest Research | Phys.org",
+      "siteUrl": "https://phys.org/chemistry-news/",
+      "lang": "en",
+      "region": "",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "science",
+        "chemistry"
+      ],
+      "fulltext": "page",
+      "perDay": 9.7,
+      "status": "trial",
+      "addedAt": "2026-12-19",
+      "lastPublished": "2026-12-19",
+      "failures": 0
+    },
+    {
+      "id": "phys-org-rss-feed-earth-news-earth-sciences",
+      "url": "https://phys.org/rss-feed/earth-news/earth-sciences/",
+      "title": "Geology & Hydrology News - Latest Research | Phys.org",
+      "siteUrl": "https://phys.org/earth-news/earth-sciences/",
+      "lang": "en",
+      "region": "",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "science",
+        "earth-science"
+      ],
+      "fulltext": "page",
+      "perDay": 3.7,
+      "status": "trial",
+      "addedAt": "2026-12-19",
+      "lastPublished": "2026-12-18",
+      "failures": 0
+    },
+    {
       "id": "physicsworld-com-feed",
       "url": "https://physicsworld.com/feed/",
       "title": "Physics World",
@@ -10494,6 +11185,25 @@
       "status": "trial",
       "addedAt": "2026-12-13",
       "lastPublished": "2026-12-13",
+      "failures": 0
+    },
+    {
+      "id": "planetrugby-com-feed",
+      "url": "https://www.planetrugby.com/feed",
+      "title": "Planet Rugby - news articles, features, everything - we're only giving away a teaser, we want to promote everything we've got so that people come to the sites to read it",
+      "siteUrl": "https://www.planetrugby.com/feed",
+      "lang": "en",
+      "region": "",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "rugby"
+      ],
+      "fulltext": "page",
+      "perDay": 11,
+      "status": "trial",
+      "addedAt": "2026-12-19",
+      "lastPublished": "2026-12-19",
       "failures": 0
     },
     {
@@ -10655,7 +11365,8 @@
       "kind": "article",
       "nature": "media",
       "tags": [
-        "politics-society"
+        "politics-society",
+        "general-news"
       ],
       "fulltext": "page",
       "perDay": 14,
@@ -10741,6 +11452,44 @@
       "failures": 0
     },
     {
+      "id": "psychologicalscience-org-feed",
+      "url": "https://www.psychologicalscience.org/feed",
+      "title": "Association for Psychological Science – APS",
+      "siteUrl": "https://www.psychologicalscience.org",
+      "lang": "en",
+      "region": "",
+      "kind": "article",
+      "nature": "official",
+      "tags": [
+        "psychology"
+      ],
+      "fulltext": "feed",
+      "perDay": 1.3,
+      "status": "trial",
+      "addedAt": "2026-12-19",
+      "lastPublished": "2026-12-18",
+      "failures": 0
+    },
+    {
+      "id": "psypost-org-feed",
+      "url": "https://www.psypost.org/feed/",
+      "title": "PsyPost – Psychology News",
+      "siteUrl": "https://www.psypost.org/",
+      "lang": "en",
+      "region": "",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "psychology"
+      ],
+      "fulltext": "feed",
+      "perDay": 13,
+      "status": "trial",
+      "addedAt": "2026-12-19",
+      "lastPublished": "2026-12-19",
+      "failures": 0
+    },
+    {
       "id": "publishersweekly-com-pw-feeds-recent-index-xml-feed",
       "url": "https://www.publishersweekly.com/pw/feeds/recent/index.xml/feed/",
       "title": "PublishersWeekly.com",
@@ -10750,7 +11499,7 @@
       "kind": "article",
       "nature": "media",
       "tags": [
-        "books-reading"
+        "literature"
       ],
       "fulltext": "page",
       "perDay": 0.1,
@@ -10769,7 +11518,8 @@
       "kind": "article",
       "nature": "media",
       "tags": [
-        "politics-society"
+        "politics-society",
+        "general-news"
       ],
       "fulltext": "page",
       "perDay": 29,
@@ -10829,7 +11579,8 @@
       "nature": "media",
       "tags": [
         "world-news",
-        "politics-society"
+        "politics-society",
+        "defense"
       ],
       "fulltext": "page",
       "status": "trial",
@@ -10847,7 +11598,8 @@
       "kind": "article",
       "nature": "media",
       "tags": [
-        "politics-society"
+        "politics-society",
+        "general-news"
       ],
       "fulltext": "feed",
       "perDay": 9,
@@ -11169,7 +11921,8 @@
       "kind": "article",
       "nature": "news",
       "tags": [
-        "politics-society"
+        "politics-society",
+        "general-news"
       ],
       "fulltext": "page",
       "perDay": 46,
@@ -11285,7 +12038,8 @@
       "kind": "article",
       "nature": "media",
       "tags": [
-        "politics-society"
+        "politics-society",
+        "general-news"
       ],
       "fulltext": "page",
       "perDay": 4.1,
@@ -11362,7 +12116,8 @@
       "nature": "news",
       "ownership": "public",
       "tags": [
-        "politics-society"
+        "politics-society",
+        "general-news"
       ],
       "fulltext": "page",
       "perDay": 20.7,
@@ -11409,6 +12164,25 @@
       "status": "trial",
       "addedAt": "2026-12-13",
       "lastPublished": "2026-12-13",
+      "failures": 0
+    },
+    {
+      "id": "rugbyworld-com-feed",
+      "url": "https://www.rugbyworld.com/feed",
+      "title": "Rugby World",
+      "siteUrl": "https://www.rugbyworld.com",
+      "lang": "en",
+      "region": "GB",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "rugby"
+      ],
+      "fulltext": "page",
+      "perDay": 1.1,
+      "status": "trial",
+      "addedAt": "2026-12-19",
+      "lastPublished": "2026-12-17",
       "failures": 0
     },
     {
@@ -11459,7 +12233,8 @@
       "nature": "news",
       "ownership": "public",
       "tags": [
-        "politics-society"
+        "politics-society",
+        "general-news"
       ],
       "fulltext": "page",
       "status": "trial",
@@ -11544,6 +12319,26 @@
       "failures": 0
     },
     {
+      "id": "sciencedaily-com-rss-earth-climate-geology-xml",
+      "url": "https://www.sciencedaily.com/rss/earth_climate/geology.xml",
+      "title": "Geology News -- ScienceDaily",
+      "siteUrl": "https://www.sciencedaily.com/news/earth_climate/geology/",
+      "lang": "en",
+      "region": "",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "science",
+        "earth-science"
+      ],
+      "fulltext": "page",
+      "perDay": 0.4,
+      "status": "trial",
+      "addedAt": "2026-12-19",
+      "lastPublished": "2026-12-19",
+      "failures": 0
+    },
+    {
       "id": "sciencedaily-com-rss-health-medicine-fitness-xml",
       "url": "https://www.sciencedaily.com/rss/health_medicine/fitness.xml",
       "title": "Fitness News -- ScienceDaily",
@@ -11617,6 +12412,45 @@
       "status": "trial",
       "addedAt": "2026-12-13",
       "lastPublished": "2026-12-11",
+      "failures": 0
+    },
+    {
+      "id": "sciencedaily-com-rss-mind-brain-psychology-xml",
+      "url": "https://www.sciencedaily.com/rss/mind_brain/psychology.xml",
+      "title": "Psychology Research News -- ScienceDaily",
+      "siteUrl": "https://www.sciencedaily.com/news/mind_brain/psychology/",
+      "lang": "en",
+      "region": "",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "psychology"
+      ],
+      "fulltext": "page",
+      "perDay": 1,
+      "status": "trial",
+      "addedAt": "2026-12-19",
+      "lastPublished": "2026-12-10",
+      "failures": 0
+    },
+    {
+      "id": "sciencedaily-com-rss-plants-animals-dogs-xml",
+      "url": "https://www.sciencedaily.com/rss/plants_animals/dogs.xml",
+      "title": "Dogs News -- ScienceDaily",
+      "siteUrl": "https://www.sciencedaily.com/news/plants_animals/dogs/",
+      "lang": "en",
+      "region": "",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "lifestyle",
+        "pets"
+      ],
+      "fulltext": "page",
+      "perDay": 0.1,
+      "status": "trial",
+      "addedAt": "2026-12-19",
+      "lastPublished": "2026-12-17",
       "failures": 0
     },
     {
@@ -11771,6 +12605,25 @@
       "failures": 0
     },
     {
+      "id": "severe-weather-eu-feed",
+      "url": "https://www.severe-weather.eu/feed/",
+      "title": "Severe Weather Europe",
+      "siteUrl": "https://www.severe-weather.eu/",
+      "lang": "en",
+      "region": "",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "disaster-weather"
+      ],
+      "fulltext": "page",
+      "perDay": 0.2,
+      "status": "trial",
+      "addedAt": "2026-12-19",
+      "lastPublished": "2026-12-19",
+      "failures": 0
+    },
+    {
       "id": "shutupandsitdown-com-feed",
       "url": "https://www.shutupandsitdown.com/feed/",
       "title": "Shut Up & Sit Down",
@@ -11857,7 +12710,8 @@
       "kind": "article",
       "nature": "personal",
       "tags": [
-        "mobile"
+        "mobile",
+        "os-platforms"
       ],
       "fulltext": "feed",
       "perDay": 1.8,
@@ -11895,7 +12749,8 @@
       "kind": "article",
       "nature": "news",
       "tags": [
-        "politics-society"
+        "politics-society",
+        "general-news"
       ],
       "fulltext": "page",
       "status": "trial",
@@ -11913,7 +12768,8 @@
       "kind": "article",
       "nature": "news",
       "tags": [
-        "politics-society"
+        "politics-society",
+        "general-news"
       ],
       "fulltext": "page",
       "perDay": 3.1,
@@ -11951,7 +12807,7 @@
       "kind": "article",
       "nature": "official",
       "tags": [
-        "sleep"
+        "mental-health"
       ],
       "fulltext": "feed",
       "perDay": 0.1,
@@ -12028,7 +12884,8 @@
       "kind": "article",
       "nature": "media",
       "tags": [
-        "politics-society"
+        "politics-society",
+        "general-news"
       ],
       "fulltext": "page",
       "perDay": 19,
@@ -12198,7 +13055,8 @@
       "kind": "article",
       "nature": "media",
       "tags": [
-        "politics-society"
+        "politics-society",
+        "general-news"
       ],
       "fulltext": "page",
       "perDay": 18.6,
@@ -12237,13 +13095,33 @@
       "kind": "article",
       "nature": "media",
       "tags": [
-        "politics-society"
+        "politics-society",
+        "general-news"
       ],
       "fulltext": "page",
       "perDay": 3.5,
       "status": "trial",
       "addedAt": "2026-12-13",
       "lastPublished": "2026-12-14",
+      "failures": 0
+    },
+    {
+      "id": "superlinguo-com-rss",
+      "url": "https://www.superlinguo.com/rss",
+      "title": "Superlinguo",
+      "siteUrl": "https://www.superlinguo.com/",
+      "lang": "en",
+      "region": "",
+      "kind": "article",
+      "nature": "personal",
+      "tags": [
+        "linguistics"
+      ],
+      "fulltext": "feed",
+      "perDay": 0.1,
+      "status": "trial",
+      "addedAt": "2026-12-19",
+      "lastPublished": "2026-12-13",
       "failures": 0
     },
     {
@@ -12363,6 +13241,25 @@
       "failures": 0
     },
     {
+      "id": "terrytao-wordpress-com-feed",
+      "url": "https://terrytao.wordpress.com/feed/",
+      "title": "What's new",
+      "siteUrl": "https://terrytao.wordpress.com",
+      "lang": "en",
+      "region": "",
+      "kind": "article",
+      "nature": "personal",
+      "tags": [
+        "mathematics"
+      ],
+      "fulltext": "feed",
+      "perDay": 0.4,
+      "status": "trial",
+      "addedAt": "2026-12-19",
+      "lastPublished": "2026-12-15",
+      "failures": 0
+    },
+    {
       "id": "texastribune-org-feed",
       "url": "https://www.texastribune.org/feed/",
       "title": "The Texas Tribune",
@@ -12391,13 +13288,14 @@
       "kind": "article",
       "nature": "media",
       "tags": [
-        "sports"
+        "sports",
+        "motorsport"
       ],
       "fulltext": "feed",
-      "perDay": 4.1,
+      "perDay": 3.7,
       "status": "trial",
       "addedAt": "2026-12-13",
-      "lastPublished": "2026-12-13",
+      "lastPublished": "2026-12-19",
       "failures": 0
     },
     {
@@ -12429,7 +13327,8 @@
       "kind": "article",
       "nature": "media",
       "tags": [
-        "politics-society"
+        "politics-society",
+        "general-news"
       ],
       "fulltext": "page",
       "perDay": 19,
@@ -12599,7 +13498,8 @@
       "kind": "article",
       "nature": "media",
       "tags": [
-        "politics-society"
+        "politics-society",
+        "general-news"
       ],
       "fulltext": "page",
       "perDay": 9.6,
@@ -12825,7 +13725,8 @@
       "kind": "article",
       "nature": "media",
       "tags": [
-        "politics-society"
+        "politics-society",
+        "general-news"
       ],
       "fulltext": "page",
       "perDay": 0,
@@ -12882,7 +13783,7 @@
       "kind": "article",
       "nature": "personal",
       "tags": [
-        "books-reading",
+        "literature",
         "philosophy"
       ],
       "fulltext": "feed",
@@ -12921,7 +13822,8 @@
       "kind": "article",
       "nature": "media",
       "tags": [
-        "world-news"
+        "world-news",
+        "social-issues"
       ],
       "fulltext": "page",
       "status": "trial",
@@ -13044,6 +13946,26 @@
       "failures": 0
     },
     {
+      "id": "thetrek-co-feed",
+      "url": "https://thetrek.co/feed/",
+      "title": "The Trek",
+      "siteUrl": "https://thetrek.co/",
+      "lang": "en",
+      "region": "US",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "travel-regional",
+        "outdoors"
+      ],
+      "fulltext": "page",
+      "perDay": 8,
+      "status": "trial",
+      "addedAt": "2026-12-19",
+      "lastPublished": "2026-12-19",
+      "failures": 0
+    },
+    {
       "id": "thetyee-ca-rss2-xml",
       "url": "https://thetyee.ca/rss2.xml",
       "title": "The Tyee | BC's home for today's news, analysis and updates",
@@ -13053,7 +13975,8 @@
       "kind": "article",
       "nature": "media",
       "tags": [
-        "politics-society"
+        "politics-society",
+        "general-news"
       ],
       "fulltext": "page",
       "perDay": 3.3,
@@ -13130,7 +14053,8 @@
       "kind": "article",
       "nature": "media",
       "tags": [
-        "politics-society"
+        "politics-society",
+        "general-news"
       ],
       "fulltext": "page",
       "perDay": 23.4,
@@ -13378,7 +14302,8 @@
       "kind": "article",
       "nature": "media",
       "tags": [
-        "politics-society"
+        "politics-society",
+        "general-news"
       ],
       "fulltext": "feed",
       "perDay": 19,
@@ -13427,6 +14352,26 @@
       "failures": 0
     },
     {
+      "id": "volcano-si-edu-news-weeklyvolcanorss-xml",
+      "url": "https://volcano.si.edu/news/WeeklyVolcanoRSS.xml",
+      "title": "Smithsonian / USGS Weekly Volcanic Activity Report",
+      "siteUrl": "https://volcano.si.edu/reports_weekly.cfm",
+      "lang": "en",
+      "region": "",
+      "kind": "article",
+      "nature": "official",
+      "tags": [
+        "science",
+        "earth-science"
+      ],
+      "fulltext": "page",
+      "perDay": 22,
+      "status": "trial",
+      "addedAt": "2026-12-19",
+      "lastPublished": "2026-12-02",
+      "failures": 0
+    },
+    {
       "id": "vox-com-rss-index-xml",
       "url": "https://www.vox.com/rss/index.xml",
       "title": "Vox",
@@ -13436,7 +14381,8 @@
       "kind": "article",
       "nature": "media",
       "tags": [
-        "politics-society"
+        "politics-society",
+        "general-news"
       ],
       "fulltext": "feed",
       "perDay": 4.7,
@@ -13455,7 +14401,8 @@
       "kind": "article",
       "nature": "media",
       "tags": [
-        "world-news"
+        "world-news",
+        "defense"
       ],
       "fulltext": "page",
       "perDay": 1.7,
@@ -13499,6 +14446,26 @@
       "status": "trial",
       "addedAt": "2026-12-14",
       "lastPublished": "2026-12-13",
+      "failures": 0
+    },
+    {
+      "id": "whole-dog-journal-com-feed",
+      "url": "https://www.whole-dog-journal.com/feed/",
+      "title": "Whole Dog Journal",
+      "siteUrl": "https://www.whole-dog-journal.com/",
+      "lang": "en",
+      "region": "",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "lifestyle",
+        "pets"
+      ],
+      "fulltext": "feed",
+      "perDay": 1,
+      "status": "trial",
+      "addedAt": "2026-12-19",
+      "lastPublished": "2026-12-18",
       "failures": 0
     },
     {
@@ -13616,6 +14583,25 @@
       "failures": 0
     },
     {
+      "id": "yaleclimateconnections-org-topic-eye-on-the-storm-feed",
+      "url": "https://yaleclimateconnections.org/topic/eye-on-the-storm/feed/",
+      "title": "Eye on the Storm Archives » Yale Climate Connections",
+      "siteUrl": "https://yaleclimateconnections.org/topic/eye-on-the-storm/",
+      "lang": "en",
+      "region": "US",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "disaster-weather"
+      ],
+      "fulltext": "page",
+      "perDay": 0.4,
+      "status": "trial",
+      "addedAt": "2026-12-19",
+      "lastPublished": "2026-12-17",
+      "failures": 0
+    },
+    {
       "id": "yourstory-com-feed",
       "url": "https://yourstory.com/feed",
       "title": "YourStory RSS Feed",
@@ -13632,6 +14618,405 @@
       "status": "trial",
       "addedAt": "2026-12-13",
       "lastPublished": "2026-12-14",
+      "failures": 0
+    },
+    {
+      "id": "youtube-com-feeds-videos-xml",
+      "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULFehBsZIPmlXUedqF9bKRSqw",
+      "title": "AnimalWised",
+      "siteUrl": "http://www.youtube.com/feeds/videos.xml?playlist_id=UULFehBsZIPmlXUedqF9bKRSqw",
+      "lang": "en",
+      "region": "",
+      "kind": "video",
+      "nature": "media",
+      "tags": [
+        "lifestyle",
+        "pets"
+      ],
+      "fulltext": "feed",
+      "perDay": 0.4,
+      "status": "trial",
+      "addedAt": "2026-12-19",
+      "lastPublished": "2026-12-18",
+      "failures": 0
+    },
+    {
+      "id": "youtube-com-feeds-videos-xml",
+      "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULFaBIVVpHjq6j3tSyxwTE-8Q",
+      "title": "WTA",
+      "siteUrl": "http://www.youtube.com/feeds/videos.xml?playlist_id=UULFaBIVVpHjq6j3tSyxwTE-8Q",
+      "lang": "en",
+      "region": "",
+      "kind": "video",
+      "nature": "official",
+      "tags": [
+        "sports",
+        "tennis"
+      ],
+      "fulltext": "feed",
+      "perDay": 0.5,
+      "status": "trial",
+      "addedAt": "2026-12-13",
+      "lastPublished": "2026-12-16",
+      "failures": 0
+    },
+    {
+      "id": "youtube-com-feeds-videos-xml",
+      "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULF52kszkc08-acFOuogFl5jw",
+      "title": "Tibees",
+      "siteUrl": "http://www.youtube.com/feeds/videos.xml?playlist_id=UULF52kszkc08-acFOuogFl5jw",
+      "lang": "en",
+      "region": "",
+      "kind": "video",
+      "nature": "personal",
+      "tags": [
+        "science",
+        "mathematics"
+      ],
+      "fulltext": "feed",
+      "perDay": 0.1,
+      "status": "trial",
+      "addedAt": "2026-12-13",
+      "lastPublished": "2026-12-17",
+      "failures": 0
+    },
+    {
+      "id": "youtube-com-feeds-videos-xml",
+      "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULFHaHD477h-FeBbVh9Sh7syA",
+      "title": "BBC Learning English",
+      "siteUrl": "http://www.youtube.com/feeds/videos.xml?playlist_id=UULFHaHD477h-FeBbVh9Sh7syA",
+      "lang": "en",
+      "region": "GB",
+      "kind": "video",
+      "nature": "official",
+      "ownership": "public",
+      "tags": [
+        "learning",
+        "language-learning"
+      ],
+      "fulltext": "feed",
+      "perDay": 0.6,
+      "status": "trial",
+      "addedAt": "2026-12-13",
+      "lastPublished": "2026-12-17",
+      "failures": 0
+    },
+    {
+      "id": "youtube-com-feeds-videos-xml",
+      "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULFtESv1e7ntJaLJYKIO1FoYw",
+      "title": "Periodic Videos",
+      "siteUrl": "http://www.youtube.com/feeds/videos.xml?playlist_id=UULFtESv1e7ntJaLJYKIO1FoYw",
+      "lang": "en",
+      "region": "",
+      "kind": "video",
+      "nature": "personal",
+      "tags": [
+        "science",
+        "chemistry"
+      ],
+      "fulltext": "feed",
+      "perDay": 0,
+      "status": "trial",
+      "addedAt": "2026-12-19",
+      "lastPublished": "2026-11-15",
+      "failures": 0
+    },
+    {
+      "id": "youtube-com-feeds-videos-xml",
+      "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULF33-OkQ6VCYk8xtml8Pk4-g",
+      "title": "NRL - National Rugby League",
+      "siteUrl": "http://www.youtube.com/feeds/videos.xml?playlist_id=UULF33-OkQ6VCYk8xtml8Pk4-g",
+      "lang": "en",
+      "region": "AU",
+      "kind": "video",
+      "nature": "official",
+      "tags": [
+        "sports",
+        "rugby"
+      ],
+      "fulltext": "feed",
+      "perDay": 10.7,
+      "status": "trial",
+      "addedAt": "2026-12-13",
+      "lastPublished": "2026-12-19",
+      "failures": 0
+    },
+    {
+      "id": "youtube-com-feeds-videos-xml",
+      "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULFxJGMJbjokfnr2-s4_RXPxQ",
+      "title": "Speak English With Vanessa",
+      "siteUrl": "http://www.youtube.com/feeds/videos.xml?playlist_id=UULFxJGMJbjokfnr2-s4_RXPxQ",
+      "lang": "en",
+      "region": "",
+      "kind": "video",
+      "nature": "personal",
+      "tags": [
+        "learning",
+        "language-learning"
+      ],
+      "fulltext": "feed",
+      "perDay": 0.1,
+      "status": "trial",
+      "addedAt": "2026-12-13",
+      "lastPublished": "2026-12-18",
+      "failures": 0
+    },
+    {
+      "id": "youtube-com-feeds-videos-xml",
+      "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULF5uH43CVzGWg9XGYGuLwI_w",
+      "title": "GEO GIRL",
+      "siteUrl": "http://www.youtube.com/feeds/videos.xml?playlist_id=UULF5uH43CVzGWg9XGYGuLwI_w",
+      "lang": "en",
+      "region": "",
+      "kind": "video",
+      "nature": "personal",
+      "tags": [
+        "science",
+        "earth-science"
+      ],
+      "fulltext": "feed",
+      "perDay": 0.2,
+      "status": "trial",
+      "addedAt": "2026-12-19",
+      "lastPublished": "2026-12-13",
+      "failures": 0
+    },
+    {
+      "id": "youtube-com-feeds-videos-xml",
+      "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULFvgfXK4nTYKudb0rFR6noLA",
+      "title": "UFC",
+      "siteUrl": "http://www.youtube.com/feeds/videos.xml?playlist_id=UULFvgfXK4nTYKudb0rFR6noLA",
+      "lang": "en",
+      "region": "",
+      "kind": "video",
+      "nature": "official",
+      "tags": [
+        "sports",
+        "combat-sports"
+      ],
+      "fulltext": "feed",
+      "perDay": 2.6,
+      "status": "trial",
+      "addedAt": "2026-12-13",
+      "lastPublished": "2026-12-18",
+      "failures": 0
+    },
+    {
+      "id": "youtube-com-feeds-videos-xml",
+      "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULFNhX3WQEkraW3VHPyup8jkQ",
+      "title": "Langfocus",
+      "siteUrl": "http://www.youtube.com/feeds/videos.xml?playlist_id=UULFNhX3WQEkraW3VHPyup8jkQ",
+      "lang": "en",
+      "region": "",
+      "kind": "video",
+      "nature": "personal",
+      "tags": [
+        "learning",
+        "linguistics"
+      ],
+      "fulltext": "feed",
+      "perDay": 0,
+      "status": "trial",
+      "addedAt": "2026-12-13",
+      "lastPublished": "2026-12-10",
+      "failures": 0
+    },
+    {
+      "id": "youtube-com-feeds-videos-xml",
+      "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULF4a9LfdavRlVMaSSWFdIciA",
+      "title": "RobWords",
+      "siteUrl": "http://www.youtube.com/feeds/videos.xml?playlist_id=UULF4a9LfdavRlVMaSSWFdIciA",
+      "lang": "en",
+      "region": "",
+      "kind": "video",
+      "nature": "personal",
+      "tags": [
+        "linguistics"
+      ],
+      "fulltext": "feed",
+      "perDay": 0.1,
+      "status": "trial",
+      "addedAt": "2026-12-19",
+      "lastPublished": "2026-12-19",
+      "failures": 0
+    },
+    {
+      "id": "youtube-com-feeds-videos-xml",
+      "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULFYO_jab_esuFRV4b17AJtAw",
+      "title": "3Blue1Brown",
+      "siteUrl": "http://www.youtube.com/feeds/videos.xml?playlist_id=UULFYO_jab_esuFRV4b17AJtAw",
+      "lang": "en",
+      "region": "",
+      "kind": "video",
+      "nature": "personal",
+      "tags": [
+        "science",
+        "mathematics"
+      ],
+      "fulltext": "feed",
+      "perDay": 0,
+      "status": "trial",
+      "addedAt": "2026-12-13",
+      "lastPublished": "2026-12-16",
+      "failures": 0
+    },
+    {
+      "id": "youtube-com-feeds-videos-xml",
+      "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULFKwGZZMrhNYKzucCtTPY2Nw",
+      "title": "PGA Tour",
+      "siteUrl": "http://www.youtube.com/feeds/videos.xml?playlist_id=UULFKwGZZMrhNYKzucCtTPY2Nw",
+      "lang": "en",
+      "region": "US",
+      "kind": "video",
+      "nature": "official",
+      "tags": [
+        "sports",
+        "golf"
+      ],
+      "fulltext": "feed",
+      "perDay": 1,
+      "status": "trial",
+      "addedAt": "2026-12-19",
+      "lastPublished": "2026-12-19",
+      "failures": 0
+    },
+    {
+      "id": "youtube-com-feeds-videos-xml",
+      "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULFB_qr75-ydFVKSF9Dmo6izg",
+      "title": "FORMULA 1",
+      "siteUrl": "http://www.youtube.com/feeds/videos.xml?playlist_id=UULFB_qr75-ydFVKSF9Dmo6izg",
+      "lang": "en",
+      "region": "",
+      "kind": "video",
+      "nature": "official",
+      "tags": [
+        "sports",
+        "motorsport"
+      ],
+      "fulltext": "feed",
+      "perDay": 1.4,
+      "status": "trial",
+      "addedAt": "2026-12-13",
+      "lastPublished": "2026-12-19",
+      "failures": 0
+    },
+    {
+      "id": "youtube-com-feeds-videos-xml",
+      "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULFoxcjq-8xIDTYp3uz647V5A",
+      "title": "Numberphile",
+      "siteUrl": "http://www.youtube.com/feeds/videos.xml?playlist_id=UULFoxcjq-8xIDTYp3uz647V5A",
+      "lang": "en",
+      "region": "",
+      "kind": "video",
+      "nature": "personal",
+      "tags": [
+        "science",
+        "mathematics"
+      ],
+      "fulltext": "feed",
+      "perDay": 0.3,
+      "status": "trial",
+      "addedAt": "2026-12-13",
+      "lastPublished": "2026-12-09",
+      "failures": 0
+    },
+    {
+      "id": "youtube-com-feeds-videos-xml",
+      "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULFvqRdlKsE5Q8mf8YXbdIJLw",
+      "title": "LoL Esports",
+      "siteUrl": "http://www.youtube.com/feeds/videos.xml?playlist_id=UULFvqRdlKsE5Q8mf8YXbdIJLw",
+      "lang": "en",
+      "region": "",
+      "kind": "video",
+      "nature": "official",
+      "tags": [
+        "video-games",
+        "esports"
+      ],
+      "fulltext": "feed",
+      "perDay": 0.5,
+      "status": "trial",
+      "addedAt": "2026-12-13",
+      "lastPublished": "2026-12-11",
+      "failures": 0
+    },
+    {
+      "id": "youtube-com-feeds-videos-xml",
+      "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULFE28rwYoaV7jvU6GVzdu_GQ",
+      "title": "World Rugby",
+      "siteUrl": "http://www.youtube.com/feeds/videos.xml?playlist_id=UULFE28rwYoaV7jvU6GVzdu_GQ",
+      "lang": "en",
+      "region": "",
+      "kind": "video",
+      "nature": "official",
+      "tags": [
+        "rugby"
+      ],
+      "fulltext": "feed",
+      "perDay": 1.1,
+      "status": "trial",
+      "addedAt": "2026-12-19",
+      "lastPublished": "2026-12-18",
+      "failures": 0
+    },
+    {
+      "id": "youtube-com-feeds-videos-xml",
+      "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULFY_5h5zaSwN7Or4kIJDYNXA",
+      "title": "ATP Tour",
+      "siteUrl": "http://www.youtube.com/feeds/videos.xml?playlist_id=UULFY_5h5zaSwN7Or4kIJDYNXA",
+      "lang": "en",
+      "region": "",
+      "kind": "video",
+      "nature": "official",
+      "tags": [
+        "sports",
+        "tennis"
+      ],
+      "fulltext": "feed",
+      "perDay": 2,
+      "status": "trial",
+      "addedAt": "2026-12-13",
+      "lastPublished": "2026-12-18",
+      "failures": 0
+    },
+    {
+      "id": "youtube-com-feeds-videos-xml",
+      "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULFSju5G2aFaWMqn-_0YBtq5A",
+      "title": "Stand-up Maths",
+      "siteUrl": "http://www.youtube.com/feeds/videos.xml?playlist_id=UULFSju5G2aFaWMqn-_0YBtq5A",
+      "lang": "en",
+      "region": "",
+      "kind": "video",
+      "nature": "personal",
+      "tags": [
+        "science",
+        "mathematics"
+      ],
+      "fulltext": "feed",
+      "perDay": 0.1,
+      "status": "trial",
+      "addedAt": "2026-12-13",
+      "lastPublished": "2026-12-18",
+      "failures": 0
+    },
+    {
+      "id": "youtube-com-feeds-videos-xml",
+      "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULFz4tgANd4yy8Oe0iXCdSWfA",
+      "title": "English with Lucy",
+      "siteUrl": "http://www.youtube.com/feeds/videos.xml?playlist_id=UULFz4tgANd4yy8Oe0iXCdSWfA",
+      "lang": "en",
+      "region": "",
+      "kind": "video",
+      "nature": "personal",
+      "tags": [
+        "learning",
+        "language-learning"
+      ],
+      "fulltext": "feed",
+      "perDay": 0.1,
+      "status": "trial",
+      "addedAt": "2026-12-13",
+      "lastPublished": "2026-12-18",
       "failures": 0
     },
     {
@@ -13719,7 +15104,8 @@
       "nature": "news",
       "ownership": "public",
       "tags": [
-        "politics-society"
+        "politics-society",
+        "general-news"
       ],
       "fulltext": "feed",
       "status": "trial",
@@ -13737,7 +15123,8 @@
       "kind": "video",
       "nature": "media",
       "tags": [
-        "politics-society"
+        "politics-society",
+        "general-news"
       ],
       "fulltext": "feed",
       "status": "trial",
@@ -13793,7 +15180,8 @@
       "nature": "news",
       "ownership": "public",
       "tags": [
-        "politics-society"
+        "politics-society",
+        "general-news"
       ],
       "fulltext": "feed",
       "status": "trial",
@@ -13847,7 +15235,8 @@
       "kind": "video",
       "nature": "media",
       "tags": [
-        "politics-society"
+        "politics-society",
+        "general-news"
       ],
       "fulltext": "feed",
       "status": "trial",
@@ -13865,7 +15254,8 @@
       "kind": "video",
       "nature": "media",
       "tags": [
-        "politics-society"
+        "politics-society",
+        "general-news"
       ],
       "fulltext": "feed",
       "status": "trial",
@@ -13883,7 +15273,8 @@
       "kind": "video",
       "nature": "media",
       "tags": [
-        "politics-society"
+        "politics-society",
+        "general-news"
       ],
       "fulltext": "feed",
       "status": "trial",
@@ -13938,7 +15329,8 @@
       "kind": "video",
       "nature": "media",
       "tags": [
-        "politics-society"
+        "politics-society",
+        "general-news"
       ],
       "fulltext": "feed",
       "status": "trial",
@@ -13974,7 +15366,8 @@
       "kind": "video",
       "nature": "media",
       "tags": [
-        "world-news"
+        "world-news",
+        "defense"
       ],
       "fulltext": "feed",
       "status": "trial",
@@ -14048,7 +15441,8 @@
       "kind": "video",
       "nature": "official",
       "tags": [
-        "health"
+        "health",
+        "public-health"
       ],
       "fulltext": "feed",
       "status": "trial",
@@ -14102,7 +15496,8 @@
       "kind": "video",
       "nature": "media",
       "tags": [
-        "world-news"
+        "world-news",
+        "defense"
       ],
       "fulltext": "feed",
       "status": "trial",
@@ -14139,7 +15534,8 @@
       "nature": "news",
       "tags": [
         "politics-society",
-        "world-news"
+        "world-news",
+        "general-news"
       ],
       "fulltext": "feed",
       "perDay": 8.7,
@@ -14184,25 +15580,6 @@
       "status": "trial",
       "addedAt": "2026-12-13",
       "lastPublished": "2026-12-13",
-      "failures": 0
-    },
-    {
-      "id": "youtube-com-feeds-videos-xml",
-      "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULFYO_jab_esuFRV4b17AJtAw",
-      "title": "3Blue1Brown",
-      "siteUrl": "http://www.youtube.com/feeds/videos.xml?playlist_id=UULFYO_jab_esuFRV4b17AJtAw",
-      "lang": "en",
-      "region": "",
-      "kind": "video",
-      "nature": "personal",
-      "tags": [
-        "science"
-      ],
-      "fulltext": "feed",
-      "perDay": 0,
-      "status": "trial",
-      "addedAt": "2026-12-13",
-      "lastPublished": "2026-11-22",
       "failures": 0
     },
     {
@@ -14311,7 +15688,8 @@
       "kind": "video",
       "nature": "official",
       "tags": [
-        "design-art"
+        "design-art",
+        "fine-art"
       ],
       "fulltext": "feed",
       "perDay": 0.2,
@@ -14531,25 +15909,6 @@
     },
     {
       "id": "youtube-com-feeds-videos-xml",
-      "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULFz4tgANd4yy8Oe0iXCdSWfA",
-      "title": "English with Lucy",
-      "siteUrl": "http://www.youtube.com/feeds/videos.xml?playlist_id=UULFz4tgANd4yy8Oe0iXCdSWfA",
-      "lang": "en",
-      "region": "",
-      "kind": "video",
-      "nature": "personal",
-      "tags": [
-        "learning"
-      ],
-      "fulltext": "feed",
-      "perDay": 0.1,
-      "status": "trial",
-      "addedAt": "2026-12-13",
-      "lastPublished": "2026-12-13",
-      "failures": 0
-    },
-    {
-      "id": "youtube-com-feeds-videos-xml",
       "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULFqJ-Xo29CKyLTjn6z2XwYAw",
       "title": "Game Maker's Toolkit",
       "siteUrl": "http://www.youtube.com/feeds/videos.xml?playlist_id=UULFqJ-Xo29CKyLTjn6z2XwYAw",
@@ -14654,7 +16013,8 @@
       "nature": "news",
       "ownership": "public",
       "tags": [
-        "politics-society"
+        "politics-society",
+        "general-news"
       ],
       "fulltext": "feed",
       "perDay": 14,
@@ -14713,7 +16073,8 @@
       "nature": "news",
       "ownership": "public",
       "tags": [
-        "politics-society"
+        "politics-society",
+        "general-news"
       ],
       "fulltext": "feed",
       "perDay": 6.5,
@@ -14733,7 +16094,8 @@
       "nature": "news",
       "ownership": "public",
       "tags": [
-        "politics-society"
+        "politics-society",
+        "general-news"
       ],
       "fulltext": "feed",
       "perDay": 9.2,
@@ -14771,7 +16133,8 @@
       "kind": "video",
       "nature": "news",
       "tags": [
-        "politics-society"
+        "politics-society",
+        "general-news"
       ],
       "fulltext": "feed",
       "perDay": 3.5,
@@ -14829,7 +16192,8 @@
       "kind": "video",
       "nature": "news",
       "tags": [
-        "politics-society"
+        "politics-society",
+        "general-news"
       ],
       "fulltext": "feed",
       "perDay": 14,
@@ -14887,7 +16251,8 @@
       "kind": "video",
       "nature": "news",
       "tags": [
-        "politics-society"
+        "politics-society",
+        "general-news"
       ],
       "fulltext": "feed",
       "perDay": 6.3,
@@ -14982,7 +16347,8 @@
       "kind": "video",
       "nature": "media",
       "tags": [
-        "politics-society"
+        "politics-society",
+        "general-news"
       ],
       "fulltext": "feed",
       "perDay": 0.6,
@@ -15145,25 +16511,6 @@
     },
     {
       "id": "youtube-com-feeds-videos-xml",
-      "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULFoxcjq-8xIDTYp3uz647V5A",
-      "title": "Numberphile",
-      "siteUrl": "http://www.youtube.com/feeds/videos.xml?playlist_id=UULFoxcjq-8xIDTYp3uz647V5A",
-      "lang": "en",
-      "region": "",
-      "kind": "video",
-      "nature": "personal",
-      "tags": [
-        "science"
-      ],
-      "fulltext": "feed",
-      "perDay": 0.3,
-      "status": "trial",
-      "addedAt": "2026-12-13",
-      "lastPublished": "2026-12-09",
-      "failures": 0
-    },
-    {
-      "id": "youtube-com-feeds-videos-xml",
       "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULF7_gcs09iThXybpVgjHZ_7g",
       "title": "PBS Space Time",
       "siteUrl": "http://www.youtube.com/feeds/videos.xml?playlist_id=UULF7_gcs09iThXybpVgjHZ_7g",
@@ -15298,25 +16645,6 @@
     },
     {
       "id": "youtube-com-feeds-videos-xml",
-      "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULFSju5G2aFaWMqn-_0YBtq5A",
-      "title": "Stand-up Maths",
-      "siteUrl": "http://www.youtube.com/feeds/videos.xml?playlist_id=UULFSju5G2aFaWMqn-_0YBtq5A",
-      "lang": "en",
-      "region": "",
-      "kind": "video",
-      "nature": "personal",
-      "tags": [
-        "science"
-      ],
-      "fulltext": "feed",
-      "perDay": 0.1,
-      "status": "trial",
-      "addedAt": "2026-12-13",
-      "lastPublished": "2026-11-25",
-      "failures": 0
-    },
-    {
-      "id": "youtube-com-feeds-videos-xml",
       "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULFEIwxahdLz7bap-VDs9h35A",
       "title": "Steve Mould",
       "siteUrl": "http://www.youtube.com/feeds/videos.xml?playlist_id=UULFEIwxahdLz7bap-VDs9h35A",
@@ -15389,25 +16717,6 @@
       "status": "trial",
       "addedAt": "2026-12-13",
       "lastPublished": "2026-12-11",
-      "failures": 0
-    },
-    {
-      "id": "youtube-com-feeds-videos-xml",
-      "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULF52kszkc08-acFOuogFl5jw",
-      "title": "Tibees",
-      "siteUrl": "http://www.youtube.com/feeds/videos.xml?playlist_id=UULF52kszkc08-acFOuogFl5jw",
-      "lang": "en",
-      "region": "",
-      "kind": "video",
-      "nature": "personal",
-      "tags": [
-        "science"
-      ],
-      "fulltext": "feed",
-      "perDay": 0,
-      "status": "trial",
-      "addedAt": "2026-12-13",
-      "lastPublished": "2026-12-05",
       "failures": 0
     },
     {
@@ -15535,7 +16844,8 @@
       "nature": "official",
       "tags": [
         "design-art",
-        "history"
+        "history",
+        "fine-art"
       ],
       "fulltext": "feed",
       "perDay": 0.3,
@@ -15573,7 +16883,8 @@
       "kind": "video",
       "nature": "official",
       "tags": [
-        "design-art"
+        "design-art",
+        "fine-art"
       ],
       "fulltext": "feed",
       "perDay": 0.1,
@@ -16974,26 +18285,6 @@
     },
     {
       "id": "youtube-com-feeds-videos-xml",
-      "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULFHaHD477h-FeBbVh9Sh7syA",
-      "title": "BBC Learning English",
-      "siteUrl": "http://www.youtube.com/feeds/videos.xml?playlist_id=UULFHaHD477h-FeBbVh9Sh7syA",
-      "lang": "en",
-      "region": "GB",
-      "kind": "video",
-      "nature": "official",
-      "ownership": "public",
-      "tags": [
-        "learning"
-      ],
-      "fulltext": "feed",
-      "perDay": 0.6,
-      "status": "trial",
-      "addedAt": "2026-12-13",
-      "lastPublished": "2026-12-10",
-      "failures": 0
-    },
-    {
-      "id": "youtube-com-feeds-videos-xml",
       "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULF4a-Gbdw7vOaccHmFo40b9g",
       "title": "Khan Academy",
       "siteUrl": "http://www.youtube.com/feeds/videos.xml?playlist_id=UULF4a-Gbdw7vOaccHmFo40b9g",
@@ -17013,25 +18304,6 @@
     },
     {
       "id": "youtube-com-feeds-videos-xml",
-      "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULFNhX3WQEkraW3VHPyup8jkQ",
-      "title": "Langfocus",
-      "siteUrl": "http://www.youtube.com/feeds/videos.xml?playlist_id=UULFNhX3WQEkraW3VHPyup8jkQ",
-      "lang": "en",
-      "region": "",
-      "kind": "video",
-      "nature": "personal",
-      "tags": [
-        "learning"
-      ],
-      "fulltext": "feed",
-      "perDay": 0,
-      "status": "trial",
-      "addedAt": "2026-12-13",
-      "lastPublished": "2026-12-10",
-      "failures": 0
-    },
-    {
-      "id": "youtube-com-feeds-videos-xml",
       "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULF0cd_-e49hZpWLH3UIwoWRA",
       "title": "Professor Dave Explains",
       "siteUrl": "http://www.youtube.com/feeds/videos.xml?playlist_id=UULF0cd_-e49hZpWLH3UIwoWRA",
@@ -17047,25 +18319,6 @@
       "status": "trial",
       "addedAt": "2026-12-13",
       "lastPublished": "2026-12-14",
-      "failures": 0
-    },
-    {
-      "id": "youtube-com-feeds-videos-xml",
-      "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULFxJGMJbjokfnr2-s4_RXPxQ",
-      "title": "Speak English With Vanessa",
-      "siteUrl": "http://www.youtube.com/feeds/videos.xml?playlist_id=UULFxJGMJbjokfnr2-s4_RXPxQ",
-      "lang": "en",
-      "region": "",
-      "kind": "video",
-      "nature": "personal",
-      "tags": [
-        "learning"
-      ],
-      "fulltext": "feed",
-      "perDay": 0.1,
-      "status": "trial",
-      "addedAt": "2026-12-13",
-      "lastPublished": "2026-12-11",
       "failures": 0
     },
     {
@@ -17165,25 +18418,6 @@
     },
     {
       "id": "youtube-com-feeds-videos-xml",
-      "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULFvqRdlKsE5Q8mf8YXbdIJLw",
-      "title": "LoL Esports",
-      "siteUrl": "http://www.youtube.com/feeds/videos.xml?playlist_id=UULFvqRdlKsE5Q8mf8YXbdIJLw",
-      "lang": "en",
-      "region": "",
-      "kind": "video",
-      "nature": "official",
-      "tags": [
-        "video-games"
-      ],
-      "fulltext": "feed",
-      "perDay": 0.5,
-      "status": "trial",
-      "addedAt": "2026-12-13",
-      "lastPublished": "2026-12-11",
-      "failures": 0
-    },
-    {
-      "id": "youtube-com-feeds-videos-xml",
       "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULFGIY_O-8vW4rfX98KlMkvRg",
       "title": "Nintendo of America",
       "siteUrl": "http://www.youtube.com/feeds/videos.xml?playlist_id=UULFGIY_O-8vW4rfX98KlMkvRg",
@@ -17260,25 +18494,6 @@
     },
     {
       "id": "youtube-com-feeds-videos-xml",
-      "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULFY_5h5zaSwN7Or4kIJDYNXA",
-      "title": "ATP Tour",
-      "siteUrl": "http://www.youtube.com/feeds/videos.xml?playlist_id=UULFY_5h5zaSwN7Or4kIJDYNXA",
-      "lang": "en",
-      "region": "",
-      "kind": "video",
-      "nature": "official",
-      "tags": [
-        "sports"
-      ],
-      "fulltext": "feed",
-      "perDay": 4.8,
-      "status": "trial",
-      "addedAt": "2026-12-13",
-      "lastPublished": "2026-12-13",
-      "failures": 0
-    },
-    {
-      "id": "youtube-com-feeds-videos-xml",
       "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULFiWLfSweyRNmLpgEHekhoAg",
       "title": "ESPN",
       "siteUrl": "http://www.youtube.com/feeds/videos.xml?playlist_id=UULFiWLfSweyRNmLpgEHekhoAg",
@@ -17310,25 +18525,6 @@
       ],
       "fulltext": "feed",
       "perDay": 5.5,
-      "status": "trial",
-      "addedAt": "2026-12-13",
-      "lastPublished": "2026-12-13",
-      "failures": 0
-    },
-    {
-      "id": "youtube-com-feeds-videos-xml",
-      "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULFB_qr75-ydFVKSF9Dmo6izg",
-      "title": "FORMULA 1",
-      "siteUrl": "http://www.youtube.com/feeds/videos.xml?playlist_id=UULFB_qr75-ydFVKSF9Dmo6izg",
-      "lang": "en",
-      "region": "",
-      "kind": "video",
-      "nature": "official",
-      "tags": [
-        "sports"
-      ],
-      "fulltext": "feed",
-      "perDay": 2,
       "status": "trial",
       "addedAt": "2026-12-13",
       "lastPublished": "2026-12-13",
@@ -17382,7 +18578,8 @@
       "kind": "video",
       "nature": "official",
       "tags": [
-        "sports"
+        "sports",
+        "american-football"
       ],
       "fulltext": "feed",
       "perDay": 14,
@@ -17408,25 +18605,6 @@
       "status": "trial",
       "addedAt": "2026-12-13",
       "lastPublished": "2026-12-14",
-      "failures": 0
-    },
-    {
-      "id": "youtube-com-feeds-videos-xml",
-      "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULF33-OkQ6VCYk8xtml8Pk4-g",
-      "title": "NRL - National Rugby League",
-      "siteUrl": "http://www.youtube.com/feeds/videos.xml?playlist_id=UULF33-OkQ6VCYk8xtml8Pk4-g",
-      "lang": "en",
-      "region": "AU",
-      "kind": "video",
-      "nature": "official",
-      "tags": [
-        "sports"
-      ],
-      "fulltext": "feed",
-      "perDay": 1.4,
-      "status": "trial",
-      "addedAt": "2026-12-13",
-      "lastPublished": "2026-12-11",
       "failures": 0
     },
     {
@@ -17465,44 +18643,6 @@
       "status": "trial",
       "addedAt": "2026-12-13",
       "lastPublished": "2026-12-14",
-      "failures": 0
-    },
-    {
-      "id": "youtube-com-feeds-videos-xml",
-      "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULFvgfXK4nTYKudb0rFR6noLA",
-      "title": "UFC",
-      "siteUrl": "http://www.youtube.com/feeds/videos.xml?playlist_id=UULFvgfXK4nTYKudb0rFR6noLA",
-      "lang": "en",
-      "region": "",
-      "kind": "video",
-      "nature": "official",
-      "tags": [
-        "sports"
-      ],
-      "fulltext": "feed",
-      "perDay": 14,
-      "status": "trial",
-      "addedAt": "2026-12-13",
-      "lastPublished": "2026-12-13",
-      "failures": 0
-    },
-    {
-      "id": "youtube-com-feeds-videos-xml",
-      "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULFaBIVVpHjq6j3tSyxwTE-8Q",
-      "title": "WTA",
-      "siteUrl": "http://www.youtube.com/feeds/videos.xml?playlist_id=UULFaBIVVpHjq6j3tSyxwTE-8Q",
-      "lang": "en",
-      "region": "",
-      "kind": "video",
-      "nature": "official",
-      "tags": [
-        "sports"
-      ],
-      "fulltext": "feed",
-      "perDay": 0.5,
-      "status": "trial",
-      "addedAt": "2026-12-13",
-      "lastPublished": "2026-12-11",
       "failures": 0
     },
     {
@@ -18277,7 +19417,8 @@
       "kind": "article",
       "nature": "media",
       "tags": [
-        "politics-society"
+        "politics-society",
+        "general-news"
       ],
       "fulltext": "feed",
       "perDay": 0.6,
@@ -18315,7 +19456,8 @@
       "kind": "article",
       "nature": "media",
       "tags": [
-        "politics-society"
+        "politics-society",
+        "general-news"
       ],
       "fulltext": "feed",
       "perDay": 24,
@@ -18503,7 +19645,8 @@
       "kind": "article",
       "nature": "media",
       "tags": [
-        "politics-society"
+        "politics-society",
+        "general-news"
       ],
       "fulltext": "page",
       "status": "trial",
@@ -18672,7 +19815,8 @@
       "kind": "article",
       "nature": "media",
       "tags": [
-        "politics-society"
+        "politics-society",
+        "general-news"
       ],
       "fulltext": "page",
       "status": "trial",
@@ -18728,7 +19872,8 @@
       "kind": "article",
       "nature": "media",
       "tags": [
-        "politics-society"
+        "politics-society",
+        "general-news"
       ],
       "fulltext": "feed",
       "perDay": 14,
@@ -18824,12 +19969,33 @@
       "nature": "media",
       "tags": [
         "politics-society",
-        "law"
+        "law",
+        "social-issues"
       ],
       "fulltext": "page",
       "status": "trial",
       "addedAt": "2026-12-14",
       "lastPublished": "2026-12-13",
+      "failures": 0
+    },
+    {
+      "id": "desnivel-com-feed",
+      "url": "https://desnivel.com/feed/",
+      "title": "Desnivel.com",
+      "siteUrl": "https://www.desnivel.com",
+      "lang": "es",
+      "region": "ES",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "travel-regional",
+        "outdoors"
+      ],
+      "fulltext": "page",
+      "perDay": 3.7,
+      "status": "trial",
+      "addedAt": "2026-12-19",
+      "lastPublished": "2026-12-19",
       "failures": 0
     },
     {
@@ -18880,7 +20046,8 @@
       "kind": "article",
       "nature": "media",
       "tags": [
-        "politics-society"
+        "politics-society",
+        "general-news"
       ],
       "fulltext": "page",
       "status": "trial",
@@ -19014,7 +20181,8 @@
       "kind": "article",
       "nature": "media",
       "tags": [
-        "politics-society"
+        "politics-society",
+        "general-news"
       ],
       "fulltext": "feed",
       "perDay": 7.8,
@@ -19033,7 +20201,8 @@
       "kind": "article",
       "nature": "media",
       "tags": [
-        "politics-society"
+        "politics-society",
+        "general-news"
       ],
       "fulltext": "feed",
       "perDay": 1.4,
@@ -19052,7 +20221,8 @@
       "kind": "article",
       "nature": "media",
       "tags": [
-        "politics-society"
+        "politics-society",
+        "general-news"
       ],
       "fulltext": "page",
       "status": "trial",
@@ -19089,7 +20259,8 @@
       "kind": "article",
       "nature": "media",
       "tags": [
-        "politics-society"
+        "politics-society",
+        "general-news"
       ],
       "fulltext": "page",
       "perDay": 8,
@@ -19147,7 +20318,8 @@
       "kind": "article",
       "nature": "media",
       "tags": [
-        "politics-society"
+        "politics-society",
+        "general-news"
       ],
       "fulltext": "page",
       "perDay": 14.7,
@@ -19203,7 +20375,8 @@
       "kind": "article",
       "nature": "news",
       "tags": [
-        "politics-society"
+        "politics-society",
+        "general-news"
       ],
       "fulltext": "page",
       "perDay": 7.1,
@@ -19318,7 +20491,8 @@
       "kind": "article",
       "nature": "media",
       "tags": [
-        "politics-society"
+        "politics-society",
+        "general-news"
       ],
       "fulltext": "page",
       "perDay": 9,
@@ -19337,7 +20511,8 @@
       "kind": "article",
       "nature": "media",
       "tags": [
-        "politics-society"
+        "politics-society",
+        "general-news"
       ],
       "fulltext": "page",
       "status": "trial",
@@ -19381,6 +20556,44 @@
       "status": "trial",
       "addedAt": "2026-12-14",
       "lastPublished": "2026-12-14",
+      "failures": 0
+    },
+    {
+      "id": "es-motorsport-com-rss-f1-news",
+      "url": "https://es.motorsport.com/rss/f1/news/",
+      "title": "Motorsport.com - Fórmula 1 - Historias",
+      "siteUrl": "https://es.motorsport.com/f1/news/?utm_source=RSS&utm_medium=referral&utm_campaign=RSS-F1&utm_term=News&utm_content=es",
+      "lang": "es",
+      "region": "ES",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "motorsport"
+      ],
+      "fulltext": "page",
+      "perDay": 11.9,
+      "status": "trial",
+      "addedAt": "2026-12-19",
+      "lastPublished": "2026-12-19",
+      "failures": 0
+    },
+    {
+      "id": "espabox-com-feed",
+      "url": "https://www.espabox.com/feed/",
+      "title": "Espabox",
+      "siteUrl": "https://www.espabox.com/",
+      "lang": "es",
+      "region": "",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "combat-sports"
+      ],
+      "fulltext": "feed",
+      "perDay": 4.5,
+      "status": "trial",
+      "addedAt": "2026-12-19",
+      "lastPublished": "2026-12-19",
       "failures": 0
     },
     {
@@ -19523,7 +20736,8 @@
       "kind": "article",
       "nature": "media",
       "tags": [
-        "politics-society"
+        "politics-society",
+        "general-news"
       ],
       "fulltext": "feed",
       "perDay": 19,
@@ -19730,7 +20944,8 @@
       "kind": "article",
       "nature": "media",
       "tags": [
-        "politics-society"
+        "politics-society",
+        "general-news"
       ],
       "fulltext": "feed",
       "perDay": 1.8,
@@ -19767,7 +20982,8 @@
       "kind": "article",
       "nature": "media",
       "tags": [
-        "politics-society"
+        "politics-society",
+        "general-news"
       ],
       "fulltext": "page",
       "perDay": 82,
@@ -19804,7 +21020,8 @@
       "kind": "article",
       "nature": "media",
       "tags": [
-        "politics-society"
+        "politics-society",
+        "general-news"
       ],
       "fulltext": "feed",
       "perDay": 88,
@@ -19898,7 +21115,8 @@
       "kind": "article",
       "nature": "media",
       "tags": [
-        "politics-society"
+        "politics-society",
+        "general-news"
       ],
       "fulltext": "feed",
       "perDay": 56.3,
@@ -20232,6 +21450,25 @@
       "failures": 0
     },
     {
+      "id": "psicologiaymente-com-feed",
+      "url": "https://psicologiaymente.com/feed",
+      "title": "Psicología y Mente",
+      "siteUrl": "https://psicologiaymente.com",
+      "lang": "es",
+      "region": "ES",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "psychology"
+      ],
+      "fulltext": "feed",
+      "perDay": 9.1,
+      "status": "trial",
+      "addedAt": "2026-12-19",
+      "lastPublished": "2026-12-19",
+      "failures": 0
+    },
+    {
       "id": "realinstitutoelcano-org-feed",
       "url": "https://www.realinstitutoelcano.org/feed/",
       "title": "Real Instituto Elcano",
@@ -20316,7 +21553,8 @@
       "kind": "article",
       "nature": "media",
       "tags": [
-        "politics-society"
+        "politics-society",
+        "general-news"
       ],
       "fulltext": "feed",
       "perDay": 46.9,
@@ -20355,7 +21593,8 @@
       "kind": "article",
       "nature": "media",
       "tags": [
-        "politics-society"
+        "politics-society",
+        "general-news"
       ],
       "fulltext": "feed",
       "perDay": 0.5,
@@ -20374,7 +21613,8 @@
       "kind": "article",
       "nature": "media",
       "tags": [
-        "politics-society"
+        "politics-society",
+        "general-news"
       ],
       "fulltext": "page",
       "status": "trial",
@@ -20603,7 +21843,8 @@
       "kind": "video",
       "nature": "media",
       "tags": [
-        "politics-society"
+        "politics-society",
+        "general-news"
       ],
       "fulltext": "feed",
       "status": "trial",
@@ -20621,7 +21862,8 @@
       "kind": "video",
       "nature": "media",
       "tags": [
-        "politics-society"
+        "politics-society",
+        "general-news"
       ],
       "fulltext": "feed",
       "status": "trial",
@@ -20658,7 +21900,8 @@
       "kind": "video",
       "nature": "media",
       "tags": [
-        "politics-society"
+        "politics-society",
+        "general-news"
       ],
       "fulltext": "feed",
       "status": "trial",
@@ -20712,7 +21955,8 @@
       "kind": "video",
       "nature": "media",
       "tags": [
-        "politics-society"
+        "politics-society",
+        "general-news"
       ],
       "fulltext": "feed",
       "status": "trial",
@@ -20730,7 +21974,8 @@
       "kind": "video",
       "nature": "news",
       "tags": [
-        "politics-society"
+        "politics-society",
+        "general-news"
       ],
       "fulltext": "feed",
       "status": "trial",
@@ -20748,7 +21993,8 @@
       "kind": "video",
       "nature": "media",
       "tags": [
-        "politics-society"
+        "politics-society",
+        "general-news"
       ],
       "fulltext": "feed",
       "status": "trial",
@@ -21071,7 +22317,8 @@
       "kind": "video",
       "nature": "media",
       "tags": [
-        "politics-society"
+        "politics-society",
+        "general-news"
       ],
       "fulltext": "feed",
       "perDay": 8.7,
@@ -21090,7 +22337,8 @@
       "kind": "video",
       "nature": "media",
       "tags": [
-        "politics-society"
+        "politics-society",
+        "general-news"
       ],
       "fulltext": "feed",
       "perDay": 7.8,
@@ -21109,7 +22357,8 @@
       "kind": "video",
       "nature": "news",
       "tags": [
-        "politics-society"
+        "politics-society",
+        "general-news"
       ],
       "fulltext": "feed",
       "perDay": 14,
@@ -21128,7 +22377,8 @@
       "kind": "video",
       "nature": "news",
       "tags": [
-        "politics-society"
+        "politics-society",
+        "general-news"
       ],
       "fulltext": "feed",
       "perDay": 11.6,
@@ -21147,7 +22397,8 @@
       "kind": "video",
       "nature": "news",
       "tags": [
-        "politics-society"
+        "politics-society",
+        "general-news"
       ],
       "fulltext": "feed",
       "perDay": 11.6,
@@ -21185,7 +22436,7 @@
       "kind": "article",
       "nature": "media",
       "tags": [
-        "books-reading"
+        "literature"
       ],
       "fulltext": "feed",
       "perDay": 9,
@@ -21206,7 +22457,8 @@
       "ownership": "public",
       "tags": [
         "politics-society",
-        "world-news"
+        "world-news",
+        "general-news"
       ],
       "fulltext": "page",
       "status": "trial",
@@ -21244,7 +22496,8 @@
       "nature": "media",
       "tags": [
         "politics-society",
-        "world-news"
+        "world-news",
+        "general-news"
       ],
       "fulltext": "page",
       "status": "trial",
@@ -21262,7 +22515,8 @@
       "kind": "article",
       "nature": "media",
       "tags": [
-        "politics-society"
+        "politics-society",
+        "general-news"
       ],
       "fulltext": "page",
       "status": "trial",
@@ -21281,7 +22535,8 @@
       "nature": "news",
       "ownership": "public",
       "tags": [
-        "politics-society"
+        "politics-society",
+        "general-news"
       ],
       "fulltext": "page",
       "status": "trial",
@@ -21301,7 +22556,8 @@
       "ownership": "public",
       "tags": [
         "politics-society",
-        "world-news"
+        "world-news",
+        "general-news"
       ],
       "fulltext": "page",
       "status": "trial",
@@ -21320,7 +22576,8 @@
       "nature": "news",
       "ownership": "public",
       "tags": [
-        "politics-society"
+        "politics-society",
+        "general-news"
       ],
       "fulltext": "feed",
       "status": "trial",
@@ -21339,7 +22596,8 @@
       "nature": "news",
       "ownership": "public",
       "tags": [
-        "politics-society"
+        "politics-society",
+        "general-news"
       ],
       "fulltext": "feed",
       "status": "trial",
@@ -21357,7 +22615,8 @@
       "kind": "video",
       "nature": "media",
       "tags": [
-        "politics-society"
+        "politics-society",
+        "general-news"
       ],
       "fulltext": "feed",
       "status": "trial",
@@ -21393,7 +22652,8 @@
       "kind": "article",
       "nature": "media",
       "tags": [
-        "politics-society"
+        "politics-society",
+        "general-news"
       ],
       "fulltext": "page",
       "status": "trial",
@@ -21429,7 +22689,8 @@
       "kind": "video",
       "nature": "news",
       "tags": [
-        "politics-society"
+        "politics-society",
+        "general-news"
       ],
       "fulltext": "feed",
       "status": "trial",
@@ -21447,7 +22708,8 @@
       "kind": "video",
       "nature": "news",
       "tags": [
-        "politics-society"
+        "politics-society",
+        "general-news"
       ],
       "fulltext": "feed",
       "status": "trial",
@@ -21465,7 +22727,8 @@
       "kind": "video",
       "nature": "media",
       "tags": [
-        "politics-society"
+        "politics-society",
+        "general-news"
       ],
       "fulltext": "feed",
       "status": "trial",
@@ -21502,7 +22765,8 @@
       "kind": "article",
       "nature": "media",
       "tags": [
-        "politics-society"
+        "politics-society",
+        "general-news"
       ],
       "fulltext": "page",
       "perDay": 5.9,
@@ -21521,7 +22785,8 @@
       "kind": "article",
       "nature": "media",
       "tags": [
-        "politics-society"
+        "politics-society",
+        "general-news"
       ],
       "fulltext": "page",
       "perDay": 0.1,
@@ -21540,7 +22805,8 @@
       "kind": "article",
       "nature": "media",
       "tags": [
-        "politics-society"
+        "politics-society",
+        "general-news"
       ],
       "fulltext": "page",
       "perDay": 29,
@@ -21607,6 +22873,26 @@
       "failures": 0
     },
     {
+      "id": "alpinemag-fr-feed",
+      "url": "https://alpinemag.fr/feed/",
+      "title": "Alpine Mag",
+      "siteUrl": "https://alpinemag.fr",
+      "lang": "fr",
+      "region": "FR",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "travel-regional",
+        "outdoors"
+      ],
+      "fulltext": "page",
+      "perDay": 2.2,
+      "status": "trial",
+      "addedAt": "2026-12-19",
+      "lastPublished": "2026-12-18",
+      "failures": 0
+    },
+    {
       "id": "alsacreations-com-rss-actualites-xml",
       "url": "https://www.alsacreations.com/rss/actualites.xml",
       "title": "Alsacreations.com - Actualités",
@@ -21635,7 +22921,8 @@
       "kind": "article",
       "nature": "media",
       "tags": [
-        "politics-society"
+        "politics-society",
+        "social-issues"
       ],
       "fulltext": "page",
       "status": "trial",
@@ -21691,7 +22978,8 @@
       "kind": "article",
       "nature": "media",
       "tags": [
-        "politics-society"
+        "politics-society",
+        "general-news"
       ],
       "fulltext": "page",
       "perDay": 29,
@@ -21845,7 +23133,8 @@
       "kind": "article",
       "nature": "media",
       "tags": [
-        "design-art"
+        "design-art",
+        "fine-art"
       ],
       "fulltext": "feed",
       "perDay": 3.9,
@@ -22007,6 +23296,25 @@
       "failures": 0
     },
     {
+      "id": "fr-motorsport-com-rss-f1-news",
+      "url": "https://fr.motorsport.com/rss/f1/news/",
+      "title": "Motorsport.com - Formule 1 - Informations",
+      "siteUrl": "https://fr.motorsport.com/f1/news/?utm_source=RSS&utm_medium=referral&utm_campaign=RSS-F1&utm_term=News&utm_content=fr",
+      "lang": "fr",
+      "region": "FR",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "motorsport"
+      ],
+      "fulltext": "page",
+      "perDay": 7,
+      "status": "trial",
+      "addedAt": "2026-12-19",
+      "lastPublished": "2026-12-19",
+      "failures": 0
+    },
+    {
       "id": "framboise314-fr-feed",
       "url": "https://www.framboise314.fr/feed/",
       "title": "Framboise 314, le Raspberry Pi à la sauce française….",
@@ -22076,7 +23384,8 @@
       "nature": "news",
       "ownership": "public",
       "tags": [
-        "politics-society"
+        "politics-society",
+        "general-news"
       ],
       "fulltext": "page",
       "status": "trial",
@@ -22152,7 +23461,8 @@
       "kind": "article",
       "nature": "media",
       "tags": [
-        "world-news"
+        "world-news",
+        "defense"
       ],
       "fulltext": "page",
       "status": "trial",
@@ -22189,7 +23499,8 @@
       "kind": "article",
       "nature": "media",
       "tags": [
-        "politics-society"
+        "politics-society",
+        "general-news"
       ],
       "fulltext": "page",
       "perDay": 19,
@@ -22209,7 +23520,8 @@
       "nature": "news",
       "ownership": "public",
       "tags": [
-        "politics-society"
+        "politics-society",
+        "general-news"
       ],
       "fulltext": "page",
       "perDay": 12,
@@ -22322,7 +23634,8 @@
       "kind": "article",
       "nature": "media",
       "tags": [
-        "politics-society"
+        "politics-society",
+        "general-news"
       ],
       "fulltext": "page",
       "status": "trial",
@@ -22416,7 +23729,8 @@
       "kind": "article",
       "nature": "media",
       "tags": [
-        "politics-society"
+        "politics-society",
+        "general-news"
       ],
       "fulltext": "page",
       "status": "trial",
@@ -22453,7 +23767,8 @@
       "kind": "article",
       "nature": "media",
       "tags": [
-        "politics-society"
+        "politics-society",
+        "general-news"
       ],
       "fulltext": "page",
       "status": "trial",
@@ -22471,7 +23786,8 @@
       "kind": "article",
       "nature": "media",
       "tags": [
-        "politics-society"
+        "politics-society",
+        "general-news"
       ],
       "fulltext": "page",
       "perDay": 44.2,
@@ -22490,7 +23806,8 @@
       "kind": "article",
       "nature": "media",
       "tags": [
-        "politics-society"
+        "politics-society",
+        "general-news"
       ],
       "fulltext": "page",
       "status": "trial",
@@ -22508,7 +23825,8 @@
       "kind": "article",
       "nature": "media",
       "tags": [
-        "politics-society"
+        "politics-society",
+        "general-news"
       ],
       "fulltext": "page",
       "perDay": 9,
@@ -22584,7 +23902,8 @@
       "kind": "article",
       "nature": "media",
       "tags": [
-        "politics-society"
+        "politics-society",
+        "general-news"
       ],
       "fulltext": "page",
       "perDay": 8.6,
@@ -22603,7 +23922,8 @@
       "kind": "article",
       "nature": "media",
       "tags": [
-        "politics-society"
+        "politics-society",
+        "general-news"
       ],
       "fulltext": "page",
       "status": "trial",
@@ -22621,7 +23941,8 @@
       "kind": "article",
       "nature": "media",
       "tags": [
-        "politics-society"
+        "politics-society",
+        "general-news"
       ],
       "fulltext": "page",
       "perDay": 17,
@@ -22750,7 +24071,8 @@
       "kind": "article",
       "nature": "news",
       "tags": [
-        "politics-society"
+        "politics-society",
+        "general-news"
       ],
       "fulltext": "page",
       "perDay": 15,
@@ -22769,7 +24091,8 @@
       "kind": "article",
       "nature": "media",
       "tags": [
-        "politics-society"
+        "politics-society",
+        "general-news"
       ],
       "fulltext": "page",
       "status": "trial",
@@ -22825,7 +24148,8 @@
       "kind": "article",
       "nature": "media",
       "tags": [
-        "politics-society"
+        "politics-society",
+        "general-news"
       ],
       "fulltext": "page",
       "status": "trial",
@@ -22843,7 +24167,8 @@
       "kind": "article",
       "nature": "media",
       "tags": [
-        "politics-society"
+        "politics-society",
+        "general-news"
       ],
       "fulltext": "feed",
       "perDay": 20,
@@ -22881,7 +24206,8 @@
       "kind": "article",
       "nature": "media",
       "tags": [
-        "politics-society"
+        "politics-society",
+        "general-news"
       ],
       "fulltext": "feed",
       "perDay": 17.3,
@@ -22900,7 +24226,8 @@
       "kind": "article",
       "nature": "media",
       "tags": [
-        "politics-society"
+        "politics-society",
+        "general-news"
       ],
       "fulltext": "page",
       "status": "trial",
@@ -22994,7 +24321,8 @@
       "kind": "article",
       "nature": "media",
       "tags": [
-        "politics-society"
+        "politics-society",
+        "general-news"
       ],
       "fulltext": "page",
       "perDay": 7.6,
@@ -23013,7 +24341,8 @@
       "kind": "article",
       "nature": "media",
       "tags": [
-        "politics-society"
+        "politics-society",
+        "general-news"
       ],
       "fulltext": "page",
       "perDay": 9,
@@ -23162,7 +24491,8 @@
       "kind": "article",
       "nature": "media",
       "tags": [
-        "politics-society"
+        "politics-society",
+        "general-news"
       ],
       "fulltext": "page",
       "perDay": 0.6,
@@ -23220,7 +24550,8 @@
       "kind": "article",
       "nature": "media",
       "tags": [
-        "politics-society"
+        "politics-society",
+        "general-news"
       ],
       "fulltext": "page",
       "perDay": 9,
@@ -23276,7 +24607,8 @@
       "kind": "article",
       "nature": "media",
       "tags": [
-        "politics-society"
+        "politics-society",
+        "general-news"
       ],
       "fulltext": "page",
       "status": "trial",
@@ -23349,7 +24681,8 @@
       "kind": "article",
       "nature": "news",
       "tags": [
-        "politics-society"
+        "politics-society",
+        "general-news"
       ],
       "fulltext": "page",
       "perDay": 19,
@@ -23465,7 +24798,8 @@
       "kind": "article",
       "nature": "media",
       "tags": [
-        "politics-society"
+        "politics-society",
+        "general-news"
       ],
       "fulltext": "page",
       "perDay": 16.1,
@@ -23485,7 +24819,8 @@
       "nature": "news",
       "ownership": "public",
       "tags": [
-        "politics-society"
+        "politics-society",
+        "general-news"
       ],
       "fulltext": "page",
       "perDay": 24,
@@ -23578,7 +24913,8 @@
       "kind": "article",
       "nature": "media",
       "tags": [
-        "politics-society"
+        "politics-society",
+        "general-news"
       ],
       "fulltext": "page",
       "status": "trial",
@@ -23596,7 +24932,8 @@
       "kind": "article",
       "nature": "media",
       "tags": [
-        "politics-society"
+        "politics-society",
+        "general-news"
       ],
       "fulltext": "page",
       "perDay": 4.9,
@@ -23690,7 +25027,8 @@
       "kind": "article",
       "nature": "media",
       "tags": [
-        "politics-society"
+        "politics-society",
+        "general-news"
       ],
       "fulltext": "feed",
       "perDay": 9,
@@ -23734,6 +25072,45 @@
       "status": "trial",
       "addedAt": "2026-12-14",
       "lastPublished": "2026-12-11",
+      "failures": 0
+    },
+    {
+      "id": "welovetennis-fr-feed",
+      "url": "https://www.welovetennis.fr/feed",
+      "title": "We Love Tennis",
+      "siteUrl": "https://www.welovetennis.fr/",
+      "lang": "fr",
+      "region": "FR",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "tennis"
+      ],
+      "fulltext": "page",
+      "perDay": 19,
+      "status": "trial",
+      "addedAt": "2026-12-19",
+      "lastPublished": "2026-12-19",
+      "failures": 0
+    },
+    {
+      "id": "youtube-com-feeds-videos-xml",
+      "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULFofQxJWd4qkqc7ZgaLkZfcw",
+      "title": "Linguisticae",
+      "siteUrl": "http://www.youtube.com/feeds/videos.xml?playlist_id=UULFofQxJWd4qkqc7ZgaLkZfcw",
+      "lang": "fr",
+      "region": "FR",
+      "kind": "video",
+      "nature": "personal",
+      "tags": [
+        "culture-humanities",
+        "linguistics"
+      ],
+      "fulltext": "feed",
+      "perDay": 0,
+      "status": "trial",
+      "addedAt": "2026-12-13",
+      "lastPublished": "2026-11-29",
       "failures": 0
     },
     {
@@ -23804,7 +25181,8 @@
       "nature": "news",
       "ownership": "public",
       "tags": [
-        "politics-society"
+        "politics-society",
+        "general-news"
       ],
       "fulltext": "feed",
       "status": "trial",
@@ -23823,7 +25201,8 @@
       "nature": "news",
       "ownership": "public",
       "tags": [
-        "politics-society"
+        "politics-society",
+        "general-news"
       ],
       "fulltext": "feed",
       "status": "trial",
@@ -23842,7 +25221,8 @@
       "nature": "news",
       "ownership": "public",
       "tags": [
-        "politics-society"
+        "politics-society",
+        "general-news"
       ],
       "fulltext": "feed",
       "status": "trial",
@@ -23861,7 +25241,8 @@
       "nature": "news",
       "ownership": "public",
       "tags": [
-        "politics-society"
+        "politics-society",
+        "general-news"
       ],
       "fulltext": "feed",
       "status": "trial",
@@ -23936,7 +25317,8 @@
       "kind": "video",
       "nature": "news",
       "tags": [
-        "politics-society"
+        "politics-society",
+        "general-news"
       ],
       "fulltext": "feed",
       "perDay": 0.5,
@@ -23975,7 +25357,8 @@
       "kind": "video",
       "nature": "news",
       "tags": [
-        "politics-society"
+        "politics-society",
+        "general-news"
       ],
       "fulltext": "feed",
       "perDay": 14,
@@ -24081,25 +25464,6 @@
     },
     {
       "id": "youtube-com-feeds-videos-xml",
-      "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULFofQxJWd4qkqc7ZgaLkZfcw",
-      "title": "Linguisticae",
-      "siteUrl": "http://www.youtube.com/feeds/videos.xml?playlist_id=UULFofQxJWd4qkqc7ZgaLkZfcw",
-      "lang": "fr",
-      "region": "FR",
-      "kind": "video",
-      "nature": "personal",
-      "tags": [
-        "culture-humanities"
-      ],
-      "fulltext": "feed",
-      "perDay": 0,
-      "status": "trial",
-      "addedAt": "2026-12-13",
-      "lastPublished": "2026-11-29",
-      "failures": 0
-    },
-    {
-      "id": "youtube-com-feeds-videos-xml",
       "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULFP46_MXP_WG_auH88FnfS1A",
       "title": "Nota Bene",
       "siteUrl": "http://www.youtube.com/feeds/videos.xml?playlist_id=UULFP46_MXP_WG_auH88FnfS1A",
@@ -24184,7 +25548,8 @@
       "kind": "video",
       "nature": "news",
       "tags": [
-        "politics-society"
+        "politics-society",
+        "general-news"
       ],
       "fulltext": "feed",
       "perDay": 9.7,
@@ -24222,7 +25587,8 @@
       "kind": "video",
       "nature": "news",
       "tags": [
-        "politics-society"
+        "politics-society",
+        "general-news"
       ],
       "fulltext": "feed",
       "perDay": 6.6,
@@ -24279,7 +25645,8 @@
       "kind": "video",
       "nature": "news",
       "tags": [
-        "politics-society"
+        "politics-society",
+        "general-news"
       ],
       "fulltext": "feed",
       "perDay": 6.5,
@@ -24298,7 +25665,8 @@
       "kind": "video",
       "nature": "media",
       "tags": [
-        "politics-society"
+        "politics-society",
+        "general-news"
       ],
       "fulltext": "feed",
       "perDay": 2.5,
@@ -24317,7 +25685,8 @@
       "kind": "video",
       "nature": "media",
       "tags": [
-        "politics-society"
+        "politics-society",
+        "general-news"
       ],
       "fulltext": "feed",
       "perDay": 0.5,
@@ -24336,7 +25705,8 @@
       "kind": "article",
       "nature": "media",
       "tags": [
-        "politics-society"
+        "politics-society",
+        "general-news"
       ],
       "fulltext": "page",
       "perDay": 16.9,
@@ -24355,7 +25725,8 @@
       "kind": "article",
       "nature": "media",
       "tags": [
-        "politics-society"
+        "politics-society",
+        "general-news"
       ],
       "fulltext": "page",
       "perDay": 16,
@@ -24392,7 +25763,8 @@
       "kind": "article",
       "nature": "media",
       "tags": [
-        "politics-society"
+        "politics-society",
+        "general-news"
       ],
       "fulltext": "page",
       "perDay": 10,
@@ -24468,7 +25840,7 @@
       "kind": "article",
       "nature": "news",
       "tags": [
-        "books-reading",
+        "literature",
         "culture-humanities"
       ],
       "fulltext": "page",
@@ -24641,7 +26013,8 @@
       "kind": "article",
       "nature": "news",
       "tags": [
-        "politics-society"
+        "politics-society",
+        "general-news"
       ],
       "fulltext": "feed",
       "perDay": 15.2,
@@ -24718,7 +26091,8 @@
       "kind": "article",
       "nature": "news",
       "tags": [
-        "politics-society"
+        "politics-society",
+        "general-news"
       ],
       "fulltext": "page",
       "perDay": 99,
@@ -24871,7 +26245,8 @@
       "kind": "article",
       "nature": "media",
       "tags": [
-        "environment"
+        "environment",
+        "nature"
       ],
       "fulltext": "feed",
       "status": "trial",
@@ -24908,7 +26283,8 @@
       "kind": "article",
       "nature": "media",
       "tags": [
-        "politics-society"
+        "politics-society",
+        "general-news"
       ],
       "fulltext": "page",
       "status": "trial",
@@ -24926,7 +26302,8 @@
       "kind": "article",
       "nature": "media",
       "tags": [
-        "politics-society"
+        "politics-society",
+        "general-news"
       ],
       "fulltext": "page",
       "perDay": 11.6,
@@ -24945,7 +26322,8 @@
       "kind": "article",
       "nature": "media",
       "tags": [
-        "politics-society"
+        "politics-society",
+        "general-news"
       ],
       "fulltext": "page",
       "perDay": 10.3,
@@ -24964,7 +26342,8 @@
       "kind": "article",
       "nature": "media",
       "tags": [
-        "politics-society"
+        "politics-society",
+        "general-news"
       ],
       "fulltext": "page",
       "perDay": 0.1,
@@ -24983,7 +26362,8 @@
       "kind": "article",
       "nature": "media",
       "tags": [
-        "politics-society"
+        "politics-society",
+        "general-news"
       ],
       "fulltext": "feed",
       "perDay": 3,
@@ -25039,7 +26419,8 @@
       "kind": "article",
       "nature": "media",
       "tags": [
-        "politics-society"
+        "politics-society",
+        "general-news"
       ],
       "fulltext": "feed",
       "perDay": 15,
@@ -25058,7 +26439,8 @@
       "kind": "article",
       "nature": "media",
       "tags": [
-        "politics-society"
+        "politics-society",
+        "general-news"
       ],
       "fulltext": "feed",
       "perDay": 0.1,
@@ -25077,7 +26459,8 @@
       "kind": "article",
       "nature": "media",
       "tags": [
-        "politics-society"
+        "politics-society",
+        "general-news"
       ],
       "fulltext": "feed",
       "perDay": 9,
@@ -25096,7 +26479,8 @@
       "kind": "article",
       "nature": "media",
       "tags": [
-        "politics-society"
+        "politics-society",
+        "general-news"
       ],
       "fulltext": "page",
       "status": "trial",
@@ -25114,7 +26498,8 @@
       "kind": "article",
       "nature": "media",
       "tags": [
-        "politics-society"
+        "politics-society",
+        "general-news"
       ],
       "fulltext": "feed",
       "perDay": 29,
@@ -25170,7 +26555,8 @@
       "nature": "news",
       "ownership": "public",
       "tags": [
-        "politics-society"
+        "politics-society",
+        "general-news"
       ],
       "fulltext": "feed",
       "status": "trial",
@@ -25188,7 +26574,8 @@
       "kind": "video",
       "nature": "media",
       "tags": [
-        "politics-society"
+        "politics-society",
+        "general-news"
       ],
       "fulltext": "feed",
       "status": "trial",
@@ -25225,7 +26612,8 @@
       "nature": "news",
       "ownership": "public",
       "tags": [
-        "politics-society"
+        "politics-society",
+        "general-news"
       ],
       "fulltext": "feed",
       "status": "trial",
@@ -25262,7 +26650,8 @@
       "kind": "video",
       "nature": "news",
       "tags": [
-        "politics-society"
+        "politics-society",
+        "general-news"
       ],
       "fulltext": "feed",
       "perDay": 14,
@@ -25281,7 +26670,8 @@
       "kind": "video",
       "nature": "news",
       "tags": [
-        "politics-society"
+        "politics-society",
+        "general-news"
       ],
       "fulltext": "feed",
       "perDay": 14,
@@ -25300,7 +26690,8 @@
       "kind": "video",
       "nature": "news",
       "tags": [
-        "politics-society"
+        "politics-society",
+        "general-news"
       ],
       "fulltext": "feed",
       "perDay": 5.3,
@@ -25338,7 +26729,8 @@
       "kind": "video",
       "nature": "news",
       "tags": [
-        "politics-society"
+        "politics-society",
+        "general-news"
       ],
       "fulltext": "feed",
       "perDay": 14,
@@ -25357,7 +26749,8 @@
       "kind": "video",
       "nature": "news",
       "tags": [
-        "politics-society"
+        "politics-society",
+        "general-news"
       ],
       "fulltext": "feed",
       "perDay": 14,
@@ -25376,7 +26769,8 @@
       "kind": "video",
       "nature": "media",
       "tags": [
-        "politics-society"
+        "politics-society",
+        "general-news"
       ],
       "fulltext": "feed",
       "perDay": 14,
@@ -25395,7 +26789,8 @@
       "kind": "video",
       "nature": "news",
       "tags": [
-        "politics-society"
+        "politics-society",
+        "general-news"
       ],
       "fulltext": "feed",
       "perDay": 14,
@@ -25625,7 +27020,8 @@
       "kind": "video",
       "nature": "media",
       "tags": [
-        "politics-society"
+        "politics-society",
+        "general-news"
       ],
       "fulltext": "feed",
       "perDay": 13.3,
@@ -25644,7 +27040,8 @@
       "kind": "video",
       "nature": "news",
       "tags": [
-        "politics-society"
+        "politics-society",
+        "general-news"
       ],
       "fulltext": "feed",
       "perDay": 14,
@@ -25740,7 +27137,8 @@
       "nature": "news",
       "ownership": "state",
       "tags": [
-        "politics-society"
+        "politics-society",
+        "general-news"
       ],
       "fulltext": "page",
       "perDay": 49,
@@ -25874,7 +27272,8 @@
       "kind": "article",
       "nature": "media",
       "tags": [
-        "politics-society"
+        "politics-society",
+        "general-news"
       ],
       "fulltext": "page",
       "perDay": 48.4,
@@ -26255,7 +27654,8 @@
       "kind": "article",
       "nature": "media",
       "tags": [
-        "politics-society"
+        "politics-society",
+        "general-news"
       ],
       "fulltext": "feed",
       "perDay": 24,
@@ -26274,7 +27674,8 @@
       "kind": "article",
       "nature": "media",
       "tags": [
-        "politics-society"
+        "politics-society",
+        "general-news"
       ],
       "fulltext": "page",
       "perDay": 43.6,
@@ -26331,7 +27732,8 @@
       "kind": "article",
       "nature": "media",
       "tags": [
-        "environment"
+        "environment",
+        "nature"
       ],
       "fulltext": "feed",
       "perDay": 6.6,
@@ -26350,7 +27752,8 @@
       "kind": "article",
       "nature": "media",
       "tags": [
-        "politics-society"
+        "politics-society",
+        "general-news"
       ],
       "fulltext": "page",
       "perDay": 29,
@@ -26425,7 +27828,8 @@
       "kind": "article",
       "nature": "media",
       "tags": [
-        "politics-society"
+        "politics-society",
+        "general-news"
       ],
       "fulltext": "page",
       "perDay": 14,
@@ -26464,7 +27868,8 @@
       "kind": "article",
       "nature": "media",
       "tags": [
-        "politics-society"
+        "politics-society",
+        "general-news"
       ],
       "fulltext": "page",
       "perDay": 1.1,
@@ -26503,7 +27908,8 @@
       "kind": "article",
       "nature": "media",
       "tags": [
-        "politics-society"
+        "politics-society",
+        "general-news"
       ],
       "fulltext": "page",
       "perDay": 29,
@@ -26655,7 +28061,8 @@
       "kind": "video",
       "nature": "news",
       "tags": [
-        "politics-society"
+        "politics-society",
+        "general-news"
       ],
       "fulltext": "feed",
       "perDay": 14,
@@ -26674,7 +28081,8 @@
       "kind": "video",
       "nature": "news",
       "tags": [
-        "politics-society"
+        "politics-society",
+        "general-news"
       ],
       "fulltext": "feed",
       "perDay": 14,
@@ -26693,7 +28101,8 @@
       "kind": "video",
       "nature": "news",
       "tags": [
-        "politics-society"
+        "politics-society",
+        "general-news"
       ],
       "fulltext": "feed",
       "perDay": 0.2,
@@ -26864,7 +28273,8 @@
       "kind": "video",
       "nature": "news",
       "tags": [
-        "politics-society"
+        "politics-society",
+        "general-news"
       ],
       "fulltext": "feed",
       "perDay": 14,
@@ -26883,7 +28293,8 @@
       "kind": "video",
       "nature": "media",
       "tags": [
-        "politics-society"
+        "politics-society",
+        "general-news"
       ],
       "fulltext": "feed",
       "perDay": 0.4,
@@ -26902,7 +28313,8 @@
       "kind": "video",
       "nature": "news",
       "tags": [
-        "politics-society"
+        "politics-society",
+        "general-news"
       ],
       "fulltext": "feed",
       "perDay": 14,
@@ -26921,7 +28333,8 @@
       "kind": "article",
       "nature": "news",
       "tags": [
-        "politics-society"
+        "politics-society",
+        "general-news"
       ],
       "fulltext": "page",
       "perDay": 19,
@@ -26940,7 +28353,8 @@
       "kind": "article",
       "nature": "news",
       "tags": [
-        "politics-society"
+        "politics-society",
+        "general-news"
       ],
       "fulltext": "feed",
       "perDay": 19,
@@ -26977,7 +28391,8 @@
       "kind": "article",
       "nature": "news",
       "tags": [
-        "politics-society"
+        "politics-society",
+        "general-news"
       ],
       "fulltext": "page",
       "perDay": 8.5,
@@ -26996,7 +28411,8 @@
       "kind": "article",
       "nature": "media",
       "tags": [
-        "design-art"
+        "design-art",
+        "fine-art"
       ],
       "fulltext": "feed",
       "perDay": 9,
@@ -27186,7 +28602,8 @@
       "kind": "article",
       "nature": "media",
       "tags": [
-        "politics-society"
+        "politics-society",
+        "general-news"
       ],
       "fulltext": "page",
       "perDay": 36,
@@ -27224,7 +28641,8 @@
       "kind": "article",
       "nature": "media",
       "tags": [
-        "design-art"
+        "design-art",
+        "fine-art"
       ],
       "fulltext": "feed",
       "perDay": 9.9,
@@ -27397,7 +28815,8 @@
       "kind": "article",
       "nature": "media",
       "tags": [
-        "politics-society"
+        "politics-society",
+        "general-news"
       ],
       "fulltext": "feed",
       "perDay": 24,
@@ -27416,7 +28835,7 @@
       "kind": "article",
       "nature": "media",
       "tags": [
-        "books-reading"
+        "literature"
       ],
       "fulltext": "page",
       "perDay": 4.6,
@@ -27435,7 +28854,8 @@
       "kind": "article",
       "nature": "media",
       "tags": [
-        "politics-society"
+        "politics-society",
+        "general-news"
       ],
       "fulltext": "page",
       "perDay": 31.7,
@@ -27473,7 +28893,8 @@
       "kind": "article",
       "nature": "news",
       "tags": [
-        "politics-society"
+        "politics-society",
+        "general-news"
       ],
       "fulltext": "page",
       "perDay": 10,
@@ -27578,6 +28999,25 @@
       "failures": 0
     },
     {
+      "id": "it-motorsport-com-rss-f1-news",
+      "url": "https://it.motorsport.com/rss/f1/news/",
+      "title": "Motorsport.com - Formula 1 - Storie",
+      "siteUrl": "https://it.motorsport.com/f1/news/?utm_source=RSS&utm_medium=referral&utm_campaign=RSS-F1&utm_term=News&utm_content=it",
+      "lang": "it",
+      "region": "IT",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "motorsport"
+      ],
+      "fulltext": "page",
+      "perDay": 5.6,
+      "status": "trial",
+      "addedAt": "2026-12-19",
+      "lastPublished": "2026-12-19",
+      "failures": 0
+    },
+    {
       "id": "lastampa-it-rss-copertina-xml",
       "url": "https://www.lastampa.it/rss/copertina.xml",
       "title": "La Stampa - News, inchieste e approfondimenti La Stampa",
@@ -27587,7 +29027,8 @@
       "kind": "article",
       "nature": "media",
       "tags": [
-        "politics-society"
+        "politics-society",
+        "general-news"
       ],
       "fulltext": "page",
       "perDay": 6.5,
@@ -27643,7 +29084,8 @@
       "kind": "article",
       "nature": "media",
       "tags": [
-        "politics-society"
+        "politics-society",
+        "general-news"
       ],
       "fulltext": "feed",
       "perDay": 5.5,
@@ -27759,7 +29201,8 @@
       "kind": "article",
       "nature": "media",
       "tags": [
-        "politics-society"
+        "politics-society",
+        "general-news"
       ],
       "fulltext": "page",
       "perDay": 11,
@@ -27836,7 +29279,8 @@
       "kind": "article",
       "nature": "news",
       "tags": [
-        "politics-society"
+        "politics-society",
+        "general-news"
       ],
       "fulltext": "page",
       "perDay": 39,
@@ -27874,7 +29318,8 @@
       "kind": "article",
       "nature": "media",
       "tags": [
-        "politics-society"
+        "politics-society",
+        "general-news"
       ],
       "fulltext": "page",
       "perDay": 29,
@@ -27951,7 +29396,8 @@
       "nature": "news",
       "ownership": "public",
       "tags": [
-        "politics-society"
+        "politics-society",
+        "general-news"
       ],
       "fulltext": "page",
       "perDay": 25.4,
@@ -28027,7 +29473,8 @@
       "kind": "article",
       "nature": "news",
       "tags": [
-        "politics-society"
+        "politics-society",
+        "general-news"
       ],
       "fulltext": "page",
       "perDay": 29,
@@ -28046,7 +29493,8 @@
       "kind": "article",
       "nature": "media",
       "tags": [
-        "politics-society"
+        "politics-society",
+        "general-news"
       ],
       "fulltext": "page",
       "perDay": 24,
@@ -28113,6 +29561,25 @@
       "failures": 0
     },
     {
+      "id": "ubitennis-com-feed",
+      "url": "https://www.ubitennis.com/feed/",
+      "title": "Ubitennis",
+      "siteUrl": "https://www.ubitennis.com/",
+      "lang": "it",
+      "region": "IT",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "tennis"
+      ],
+      "fulltext": "page",
+      "perDay": 8.9,
+      "status": "trial",
+      "addedAt": "2026-12-19",
+      "lastPublished": "2026-12-19",
+      "failures": 0
+    },
+    {
       "id": "wallstreetitalia-com-feed",
       "url": "https://www.wallstreetitalia.com/feed/",
       "title": "Wall Street Italia",
@@ -28160,7 +29627,8 @@
       "kind": "video",
       "nature": "personal",
       "tags": [
-        "politics-society"
+        "politics-society",
+        "general-news"
       ],
       "fulltext": "feed",
       "perDay": 0.5,
@@ -28179,7 +29647,8 @@
       "kind": "video",
       "nature": "news",
       "tags": [
-        "politics-society"
+        "politics-society",
+        "general-news"
       ],
       "fulltext": "feed",
       "perDay": 3.4,
@@ -28198,7 +29667,8 @@
       "kind": "video",
       "nature": "news",
       "tags": [
-        "politics-society"
+        "politics-society",
+        "general-news"
       ],
       "fulltext": "feed",
       "perDay": 14,
@@ -28331,7 +29801,8 @@
       "kind": "video",
       "nature": "media",
       "tags": [
-        "politics-society"
+        "politics-society",
+        "general-news"
       ],
       "fulltext": "feed",
       "perDay": 11.2,
@@ -28350,7 +29821,8 @@
       "kind": "video",
       "nature": "media",
       "tags": [
-        "politics-society"
+        "politics-society",
+        "general-news"
       ],
       "fulltext": "feed",
       "perDay": 2.3,
@@ -28388,7 +29860,8 @@
       "kind": "video",
       "nature": "media",
       "tags": [
-        "politics-society"
+        "politics-society",
+        "general-news"
       ],
       "fulltext": "feed",
       "perDay": 11.8,
@@ -28407,7 +29880,8 @@
       "kind": "video",
       "nature": "news",
       "tags": [
-        "politics-society"
+        "politics-society",
+        "general-news"
       ],
       "fulltext": "feed",
       "perDay": 1,
@@ -28512,6 +29986,25 @@
       "failures": 0
     },
     {
+      "id": "as-web-jp-feed",
+      "url": "https://www.as-web.jp/feed",
+      "title": "autosport web",
+      "siteUrl": "https://www.as-web.jp/",
+      "lang": "ja",
+      "region": "JP",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "motorsport"
+      ],
+      "fulltext": "feed",
+      "perDay": 8,
+      "status": "trial",
+      "addedAt": "2026-12-19",
+      "lastPublished": "2026-12-19",
+      "failures": 0
+    },
+    {
       "id": "asahi-com-rss-asahi-newsheadlines-rdf",
       "url": "https://www.asahi.com/rss/asahi/newsheadlines.rdf",
       "title": "朝日新聞",
@@ -28521,7 +30014,8 @@
       "kind": "article",
       "nature": "media",
       "tags": [
-        "politics-society"
+        "politics-society",
+        "general-news"
       ],
       "fulltext": "page",
       "perDay": 11,
@@ -28657,12 +30151,33 @@
       "ownership": "public",
       "tags": [
         "politics-society",
-        "world-news"
+        "world-news",
+        "general-news"
       ],
       "fulltext": "page",
       "status": "trial",
       "addedAt": "2026-12-14",
       "lastPublished": "2026-12-14",
+      "failures": 0
+    },
+    {
+      "id": "bepal-net-feed",
+      "url": "https://www.bepal.net/feed",
+      "title": "【BE-PAL】キャンプ、アウトドア、自然派生活の情報源ビーパル",
+      "siteUrl": "https://www.bepal.net",
+      "lang": "ja",
+      "region": "JP",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "travel-regional",
+        "outdoors"
+      ],
+      "fulltext": "feed",
+      "perDay": 9,
+      "status": "trial",
+      "addedAt": "2026-12-19",
+      "lastPublished": "2026-12-19",
       "failures": 0
     },
     {
@@ -28713,14 +30228,32 @@
       "kind": "article",
       "nature": "media",
       "tags": [
-        "literature",
-        "books-reading"
+        "literature"
       ],
       "fulltext": "feed",
       "perDay": 9,
       "status": "trial",
       "addedAt": "2026-12-13",
       "lastPublished": "2026-12-13",
+      "failures": 0
+    },
+    {
+      "id": "boxingnews-jp-feed",
+      "url": "https://boxingnews.jp/feed",
+      "title": "Boxing News（ボクシングニュース）",
+      "siteUrl": "https://boxingnews.jp",
+      "lang": "ja",
+      "region": "JP",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "combat-sports"
+      ],
+      "fulltext": "page",
+      "perDay": 3.7,
+      "status": "trial",
+      "addedAt": "2026-12-19",
+      "lastPublished": "2026-12-19",
       "failures": 0
     },
     {
@@ -28800,6 +30333,26 @@
       "failures": 0
     },
     {
+      "id": "camphack-nap-camp-com-feed",
+      "url": "https://camphack.nap-camp.com/feed",
+      "title": "【CAMP HACK】日本最大級のキャンプ・アウトドア・ニュースマガジン – キャンプハック",
+      "siteUrl": "https://camphack.nap-camp.com",
+      "lang": "ja",
+      "region": "JP",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "travel-regional",
+        "outdoors"
+      ],
+      "fulltext": "page",
+      "perDay": 3.7,
+      "status": "trial",
+      "addedAt": "2026-12-19",
+      "lastPublished": "2026-12-19",
+      "failures": 0
+    },
+    {
       "id": "cao-go-jp-rss-news-rdf",
       "url": "https://www.cao.go.jp/rss/news.rdf",
       "title": "内閣府",
@@ -28854,6 +30407,26 @@
       "status": "trial",
       "addedAt": "2026-12-13",
       "lastPublished": "2026-12-14",
+      "failures": 0
+    },
+    {
+      "id": "chem-station-com-feed",
+      "url": "https://www.chem-station.com/feed",
+      "title": "Chem-Station (ケムステ)",
+      "siteUrl": "https://www.chem-station.com",
+      "lang": "ja",
+      "region": "JP",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "science",
+        "chemistry"
+      ],
+      "fulltext": "page",
+      "perDay": 0.9,
+      "status": "trial",
+      "addedAt": "2026-12-19",
+      "lastPublished": "2026-12-19",
       "failures": 0
     },
     {
@@ -28991,6 +30564,64 @@
       "failures": 0
     },
     {
+      "id": "eikaiwa-dmm-com-blog-feed",
+      "url": "https://eikaiwa.dmm.com/blog/feed/",
+      "title": "DMM英会話ブログ",
+      "siteUrl": "https://eikaiwa.dmm.com/blog/",
+      "lang": "ja",
+      "region": "JP",
+      "kind": "article",
+      "nature": "official",
+      "tags": [
+        "language-learning"
+      ],
+      "fulltext": "feed",
+      "perDay": 0.1,
+      "status": "trial",
+      "addedAt": "2026-12-19",
+      "lastPublished": "2026-12-11",
+      "failures": 0
+    },
+    {
+      "id": "eri-u-tokyo-ac-jp-feed",
+      "url": "https://www.eri.u-tokyo.ac.jp/feed/",
+      "title": "東京大学地震研究所",
+      "siteUrl": "https://www.eri.u-tokyo.ac.jp",
+      "lang": "ja",
+      "region": "JP",
+      "kind": "article",
+      "nature": "official",
+      "tags": [
+        "science",
+        "earth-science"
+      ],
+      "fulltext": "page",
+      "perDay": 0.5,
+      "status": "trial",
+      "addedAt": "2026-12-19",
+      "lastPublished": "2026-12-15",
+      "failures": 0
+    },
+    {
+      "id": "esports-world-jp-feed",
+      "url": "https://esports-world.jp/feed",
+      "title": "eSports World（eスポーツワールド）",
+      "siteUrl": "https://esports-world.jp",
+      "lang": "ja",
+      "region": "JP",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "esports"
+      ],
+      "fulltext": "page",
+      "perDay": 4.7,
+      "status": "trial",
+      "addedAt": "2026-12-19",
+      "lastPublished": "2026-12-19",
+      "failures": 0
+    },
+    {
       "id": "factcheckcenter-jp-feed",
       "url": "https://www.factcheckcenter.jp/feed/",
       "title": "日本ファクトチェックセンター（JFC）",
@@ -29037,7 +30668,8 @@
       "kind": "article",
       "nature": "media",
       "tags": [
-        "technology"
+        "technology",
+        "os-platforms"
       ],
       "fulltext": "page",
       "perDay": 10,
@@ -29084,6 +30716,26 @@
       "failures": 0
     },
     {
+      "id": "funq-jp-peaks-feed",
+      "url": "https://funq.jp/peaks/feed",
+      "title": "【公式】PEAKS（ピークス） | 山との出会いに喜びを感じるアウトドア専門誌",
+      "siteUrl": "https://www.funq.jp/peaks/",
+      "lang": "ja",
+      "region": "JP",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "travel-regional",
+        "outdoors"
+      ],
+      "fulltext": "page",
+      "perDay": 0.4,
+      "status": "trial",
+      "addedAt": "2026-12-19",
+      "lastPublished": "2026-12-17",
+      "failures": 0
+    },
+    {
       "id": "gamespark-jp-rss-index-rdf",
       "url": "https://www.gamespark.jp/rss/index.rdf",
       "title": "Game*Spark",
@@ -29112,7 +30764,8 @@
       "kind": "article",
       "nature": "media",
       "tags": [
-        "politics-society"
+        "politics-society",
+        "general-news"
       ],
       "fulltext": "feed",
       "perDay": 23.3,
@@ -29199,6 +30852,25 @@
       "failures": 0
     },
     {
+      "id": "hapaeikaiwa-com-feed",
+      "url": "https://hapaeikaiwa.com/feed/",
+      "title": "英語学習サイト：Hapa 英会話",
+      "siteUrl": "https://hapaeikaiwa.com",
+      "lang": "ja",
+      "region": "JP",
+      "kind": "article",
+      "nature": "personal",
+      "tags": [
+        "language-learning"
+      ],
+      "fulltext": "page",
+      "perDay": 0.9,
+      "status": "trial",
+      "addedAt": "2026-12-19",
+      "lastPublished": "2026-12-18",
+      "failures": 0
+    },
+    {
       "id": "hon-jp-news-feed",
       "url": "https://hon.jp/news/feed",
       "title": "HON[.]jp News Blog",
@@ -29208,7 +30880,7 @@
       "kind": "article",
       "nature": "media",
       "tags": [
-        "books-reading"
+        "literature"
       ],
       "fulltext": "page",
       "perDay": 1,
@@ -29227,7 +30899,8 @@
       "kind": "article",
       "nature": "media",
       "tags": [
-        "politics-society"
+        "politics-society",
+        "general-news"
       ],
       "fulltext": "page",
       "perDay": 29,
@@ -29341,13 +31014,33 @@
       "kind": "article",
       "nature": "news",
       "tags": [
-        "politics-society"
+        "politics-society",
+        "general-news"
       ],
       "fulltext": "page",
       "perDay": 9,
       "status": "trial",
       "addedAt": "2026-12-13",
       "lastPublished": "2026-12-14",
+      "failures": 0
+    },
+    {
+      "id": "jp-motorsport-com-rss-f1-news",
+      "url": "https://jp.motorsport.com/rss/f1/news/",
+      "title": "motorsport.com - F1 - ストーリー",
+      "siteUrl": "https://jp.motorsport.com/f1/news/?utm_source=RSS&utm_medium=referral&utm_campaign=RSS-F1&utm_term=News&utm_content=jp",
+      "lang": "ja",
+      "region": "JP",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "motorsport"
+      ],
+      "fulltext": "page",
+      "perDay": 6.7,
+      "status": "trial",
+      "addedAt": "2026-12-19",
+      "lastPublished": "2026-12-19",
       "failures": 0
     },
     {
@@ -29367,6 +31060,26 @@
       "status": "trial",
       "addedAt": "2026-12-13",
       "lastPublished": "2026-12-14",
+      "failures": 0
+    },
+    {
+      "id": "jpgu-org-feed",
+      "url": "https://www.jpgu.org/feed/",
+      "title": "日本地球惑星科学連合",
+      "siteUrl": "https://www.jpgu.org",
+      "lang": "ja",
+      "region": "JP",
+      "kind": "article",
+      "nature": "official",
+      "tags": [
+        "science",
+        "earth-science"
+      ],
+      "fulltext": "page",
+      "perDay": 0.1,
+      "status": "trial",
+      "addedAt": "2026-12-19",
+      "lastPublished": "2026-12-15",
       "failures": 0
     },
     {
@@ -29405,6 +31118,25 @@
       "status": "trial",
       "addedAt": "2026-12-13",
       "lastPublished": "2026-12-13",
+      "failures": 0
+    },
+    {
+      "id": "kotobaken-jp-feed",
+      "url": "https://kotobaken.jp/feed/",
+      "title": "ことば研究館 | 国立国語研究所",
+      "siteUrl": "https://kotoba.ninjal.ac.jp/",
+      "lang": "ja",
+      "region": "JP",
+      "kind": "article",
+      "nature": "official",
+      "tags": [
+        "linguistics"
+      ],
+      "fulltext": "feed",
+      "perDay": 0.2,
+      "status": "trial",
+      "addedAt": "2026-12-19",
+      "lastPublished": "2026-12-18",
       "failures": 0
     },
     {
@@ -29475,7 +31207,8 @@
       "kind": "article",
       "nature": "media",
       "tags": [
-        "politics-society"
+        "politics-society",
+        "general-news"
       ],
       "fulltext": "page",
       "perDay": 19,
@@ -29532,7 +31265,8 @@
       "kind": "article",
       "nature": "official",
       "tags": [
-        "health"
+        "health",
+        "public-health"
       ],
       "fulltext": "page",
       "perDay": 9.2,
@@ -29561,6 +31295,26 @@
       "failures": 0
     },
     {
+      "id": "my-golfdigest-jp-feed",
+      "url": "https://my-golfdigest.jp/feed/",
+      "title": "Myゴルフダイジェスト",
+      "siteUrl": "https://my-golfdigest.jp",
+      "lang": "ja",
+      "region": "JP",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "sports",
+        "golf"
+      ],
+      "fulltext": "page",
+      "perDay": 4.2,
+      "status": "trial",
+      "addedAt": "2026-12-19",
+      "lastPublished": "2026-12-19",
+      "failures": 0
+    },
+    {
       "id": "nao-ac-jp-atom-xml",
       "url": "https://www.nao.ac.jp/atom.xml",
       "title": "国立天文台(NAOJ)",
@@ -29577,6 +31331,25 @@
       "status": "trial",
       "addedAt": "2026-12-13",
       "lastPublished": "2026-12-11",
+      "failures": 0
+    },
+    {
+      "id": "negitaku-org-rss",
+      "url": "https://www.negitaku.org/rss",
+      "title": "Negitaku.org esports",
+      "siteUrl": "https://www.negitaku.org",
+      "lang": "ja",
+      "region": "JP",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "esports"
+      ],
+      "fulltext": "feed",
+      "perDay": 1.8,
+      "status": "trial",
+      "addedAt": "2026-12-19",
+      "lastPublished": "2026-12-19",
       "failures": 0
     },
     {
@@ -29672,6 +31445,25 @@
       "status": "trial",
       "addedAt": "2026-12-13",
       "lastPublished": "2026-12-14",
+      "failures": 0
+    },
+    {
+      "id": "psych-or-jp-feed",
+      "url": "https://psych.or.jp/feed/",
+      "title": "日本心理学会",
+      "siteUrl": "https://psych.or.jp",
+      "lang": "ja",
+      "region": "JP",
+      "kind": "article",
+      "nature": "official",
+      "tags": [
+        "psychology"
+      ],
+      "fulltext": "page",
+      "perDay": 0.1,
+      "status": "trial",
+      "addedAt": "2026-12-19",
+      "lastPublished": "2026-12-18",
       "failures": 0
     },
     {
@@ -29789,6 +31581,25 @@
       "failures": 0
     },
     {
+      "id": "risktaisaku-com-list-feed-rss",
+      "url": "https://www.risktaisaku.com/list/feed/rss",
+      "title": "リスク対策.com",
+      "siteUrl": "https://www.risktaisaku.com/",
+      "lang": "ja",
+      "region": "JP",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "disaster-weather"
+      ],
+      "fulltext": "page",
+      "perDay": 16.3,
+      "status": "trial",
+      "addedAt": "2026-12-19",
+      "lastPublished": "2026-12-17",
+      "failures": 0
+    },
+    {
       "id": "roomie-jp-feed",
       "url": "https://www.roomie.jp/feed/",
       "title": "ROOMIE（ルーミー）",
@@ -29881,6 +31692,25 @@
       "status": "trial",
       "addedAt": "2026-12-14",
       "lastPublished": "2026-12-14",
+      "failures": 0
+    },
+    {
+      "id": "rugby-rp-com-feed",
+      "url": "https://rugby-rp.com/feed",
+      "title": "ラグビーリパブリック",
+      "siteUrl": "https://rugby-rp.com",
+      "lang": "ja",
+      "region": "JP",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "rugby"
+      ],
+      "fulltext": "page",
+      "perDay": 7.6,
+      "status": "trial",
+      "addedAt": "2026-12-19",
+      "lastPublished": "2026-12-19",
       "failures": 0
     },
     {
@@ -30035,6 +31865,25 @@
       "failures": 0
     },
     {
+      "id": "tsujimotter-hatenablog-com-feed",
+      "url": "https://tsujimotter.hatenablog.com/feed",
+      "title": "tsujimotterのノートブック",
+      "siteUrl": "https://tsujimotter.hatenablog.com/",
+      "lang": "ja",
+      "region": "JP",
+      "kind": "article",
+      "nature": "personal",
+      "tags": [
+        "mathematics"
+      ],
+      "fulltext": "feed",
+      "perDay": 0.1,
+      "status": "trial",
+      "addedAt": "2026-12-19",
+      "lastPublished": "2026-12-19",
+      "failures": 0
+    },
+    {
       "id": "webcartop-jp-feed",
       "url": "https://www.webcartop.jp/feed/",
       "title": "WEB CARTOP",
@@ -30122,7 +31971,8 @@
       "nature": "news",
       "ownership": "public",
       "tags": [
-        "politics-society"
+        "politics-society",
+        "social-issues"
       ],
       "fulltext": "page",
       "perDay": 44.1,
@@ -30274,6 +32124,46 @@
     },
     {
       "id": "youtube-com-feeds-videos-xml",
+      "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULFqmWJJolqAgjIdLqK3zD1QQ",
+      "title": "予備校のノリで学ぶ「大学の数学・物理」",
+      "siteUrl": "http://www.youtube.com/feeds/videos.xml?playlist_id=UULFqmWJJolqAgjIdLqK3zD1QQ",
+      "lang": "ja",
+      "region": "JP",
+      "kind": "video",
+      "nature": "personal",
+      "tags": [
+        "science",
+        "mathematics"
+      ],
+      "fulltext": "feed",
+      "perDay": 0.2,
+      "status": "trial",
+      "addedAt": "2026-12-13",
+      "lastPublished": "2026-12-11",
+      "failures": 0
+    },
+    {
+      "id": "youtube-com-feeds-videos-xml",
+      "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULFgeaC4OEk0t54m2hWQtjjIw",
+      "title": "Atsueigo",
+      "siteUrl": "http://www.youtube.com/feeds/videos.xml?playlist_id=UULFgeaC4OEk0t54m2hWQtjjIw",
+      "lang": "ja",
+      "region": "JP",
+      "kind": "video",
+      "nature": "personal",
+      "tags": [
+        "learning",
+        "language-learning"
+      ],
+      "fulltext": "feed",
+      "perDay": 0.1,
+      "status": "trial",
+      "addedAt": "2026-12-13",
+      "lastPublished": "2026-12-19",
+      "failures": 0
+    },
+    {
+      "id": "youtube-com-feeds-videos-xml",
       "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULFCcey5CP5GDZeom987gqTdg",
       "title": "BBC News Japan",
       "siteUrl": "https://www.youtube.com/@BBCNewsJapan",
@@ -30301,7 +32191,8 @@
       "kind": "video",
       "nature": "news",
       "tags": [
-        "politics-society"
+        "politics-society",
+        "general-news"
       ],
       "fulltext": "feed",
       "perDay": 14,
@@ -30320,7 +32211,8 @@
       "kind": "video",
       "nature": "news",
       "tags": [
-        "politics-society"
+        "politics-society",
+        "general-news"
       ],
       "fulltext": "feed",
       "perDay": 2.6,
@@ -30339,7 +32231,8 @@
       "kind": "video",
       "nature": "news",
       "tags": [
-        "politics-society"
+        "politics-society",
+        "general-news"
       ],
       "fulltext": "feed",
       "perDay": 14,
@@ -30365,25 +32258,6 @@
       "status": "trial",
       "addedAt": "2026-12-13",
       "lastPublished": "2026-12-13",
-      "failures": 0
-    },
-    {
-      "id": "youtube-com-feeds-videos-xml",
-      "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULFqmWJJolqAgjIdLqK3zD1QQ",
-      "title": "予備校のノリで学ぶ「大学の数学・物理」",
-      "siteUrl": "http://www.youtube.com/feeds/videos.xml?playlist_id=UULFqmWJJolqAgjIdLqK3zD1QQ",
-      "lang": "ja",
-      "region": "JP",
-      "kind": "video",
-      "nature": "personal",
-      "tags": [
-        "science"
-      ],
-      "fulltext": "feed",
-      "perDay": 0.2,
-      "status": "trial",
-      "addedAt": "2026-12-13",
-      "lastPublished": "2026-12-11",
       "failures": 0
     },
     {
@@ -30445,25 +32319,6 @@
     },
     {
       "id": "youtube-com-feeds-videos-xml",
-      "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULFgeaC4OEk0t54m2hWQtjjIw",
-      "title": "Atsueigo",
-      "siteUrl": "http://www.youtube.com/feeds/videos.xml?playlist_id=UULFgeaC4OEk0t54m2hWQtjjIw",
-      "lang": "ja",
-      "region": "JP",
-      "kind": "video",
-      "nature": "personal",
-      "tags": [
-        "learning"
-      ],
-      "fulltext": "feed",
-      "perDay": 0.1,
-      "status": "trial",
-      "addedAt": "2026-12-13",
-      "lastPublished": "2026-12-05",
-      "failures": 0
-    },
-    {
-      "id": "youtube-com-feeds-videos-xml",
       "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULFfIgNVCiAei8r-haGHDnedg",
       "title": "4GamerSP",
       "siteUrl": "http://www.youtube.com/feeds/videos.xml?playlist_id=UULFfIgNVCiAei8r-haGHDnedg",
@@ -30491,7 +32346,8 @@
       "kind": "video",
       "nature": "news",
       "tags": [
-        "politics-society"
+        "politics-society",
+        "general-news"
       ],
       "fulltext": "feed",
       "perDay": 14,
@@ -30548,7 +32404,8 @@
       "kind": "video",
       "nature": "news",
       "tags": [
-        "politics-society"
+        "politics-society",
+        "general-news"
       ],
       "fulltext": "feed",
       "perDay": 5.3,
@@ -30567,7 +32424,8 @@
       "kind": "video",
       "nature": "news",
       "tags": [
-        "politics-society"
+        "politics-society",
+        "general-news"
       ],
       "fulltext": "feed",
       "perDay": 14,
@@ -30586,7 +32444,8 @@
       "kind": "video",
       "nature": "news",
       "tags": [
-        "politics-society"
+        "politics-society",
+        "general-news"
       ],
       "fulltext": "feed",
       "perDay": 1.4,
@@ -30605,7 +32464,8 @@
       "kind": "video",
       "nature": "media",
       "tags": [
-        "politics-society"
+        "politics-society",
+        "general-news"
       ],
       "fulltext": "feed",
       "perDay": 3.7,
@@ -30815,7 +32675,8 @@
       "kind": "article",
       "nature": "media",
       "tags": [
-        "design-art"
+        "design-art",
+        "fine-art"
       ],
       "fulltext": "feed",
       "perDay": 11.1,
@@ -30910,7 +32771,8 @@
       "kind": "article",
       "nature": "media",
       "tags": [
-        "politics-society"
+        "politics-society",
+        "general-news"
       ],
       "fulltext": "feed",
       "perDay": 8.7,
@@ -30929,7 +32791,8 @@
       "kind": "article",
       "nature": "media",
       "tags": [
-        "politics-society"
+        "politics-society",
+        "general-news"
       ],
       "fulltext": "page",
       "perDay": 38.8,
@@ -31062,7 +32925,8 @@
       "kind": "article",
       "nature": "media",
       "tags": [
-        "politics-society"
+        "politics-society",
+        "general-news"
       ],
       "fulltext": "page",
       "status": "trial",
@@ -31215,7 +33079,8 @@
       "kind": "article",
       "nature": "news",
       "tags": [
-        "politics-society"
+        "politics-society",
+        "general-news"
       ],
       "fulltext": "page",
       "perDay": 17.5,
@@ -31368,7 +33233,8 @@
       "kind": "article",
       "nature": "media",
       "tags": [
-        "politics-society"
+        "politics-society",
+        "general-news"
       ],
       "fulltext": "page",
       "status": "trial",
@@ -31424,7 +33290,8 @@
       "kind": "article",
       "nature": "media",
       "tags": [
-        "design-art"
+        "design-art",
+        "fine-art"
       ],
       "fulltext": "page",
       "perDay": 2.9,
@@ -31480,7 +33347,8 @@
       "kind": "article",
       "nature": "news",
       "tags": [
-        "politics-society"
+        "politics-society",
+        "general-news"
       ],
       "fulltext": "page",
       "status": "trial",
@@ -31555,7 +33423,8 @@
       "kind": "article",
       "nature": "media",
       "tags": [
-        "politics-society"
+        "politics-society",
+        "general-news"
       ],
       "fulltext": "page",
       "status": "trial",
@@ -31592,7 +33461,8 @@
       "kind": "article",
       "nature": "media",
       "tags": [
-        "politics-society"
+        "politics-society",
+        "general-news"
       ],
       "fulltext": "page",
       "perDay": 19,
@@ -31611,7 +33481,8 @@
       "kind": "article",
       "nature": "media",
       "tags": [
-        "politics-society"
+        "politics-society",
+        "general-news"
       ],
       "fulltext": "page",
       "perDay": 19,
@@ -31838,7 +33709,8 @@
       "kind": "article",
       "nature": "news",
       "tags": [
-        "politics-society"
+        "politics-society",
+        "general-news"
       ],
       "fulltext": "page",
       "perDay": 119,
@@ -31878,7 +33750,8 @@
       "ownership": "public",
       "tags": [
         "politics-society",
-        "world-news"
+        "world-news",
+        "general-news"
       ],
       "fulltext": "feed",
       "status": "trial",
@@ -31915,7 +33788,8 @@
       "kind": "video",
       "nature": "news",
       "tags": [
-        "politics-society"
+        "politics-society",
+        "general-news"
       ],
       "fulltext": "feed",
       "perDay": 14,
@@ -31934,7 +33808,8 @@
       "kind": "video",
       "nature": "news",
       "tags": [
-        "politics-society"
+        "politics-society",
+        "general-news"
       ],
       "fulltext": "feed",
       "perDay": 14,
@@ -31953,7 +33828,8 @@
       "kind": "video",
       "nature": "news",
       "tags": [
-        "politics-society"
+        "politics-society",
+        "general-news"
       ],
       "fulltext": "feed",
       "perDay": 14,
@@ -31972,7 +33848,8 @@
       "kind": "video",
       "nature": "news",
       "tags": [
-        "politics-society"
+        "politics-society",
+        "general-news"
       ],
       "fulltext": "feed",
       "perDay": 14,
@@ -32124,7 +34001,8 @@
       "kind": "video",
       "nature": "news",
       "tags": [
-        "politics-society"
+        "politics-society",
+        "general-news"
       ],
       "fulltext": "feed",
       "perDay": 14,
@@ -32143,7 +34021,8 @@
       "kind": "video",
       "nature": "news",
       "tags": [
-        "politics-society"
+        "politics-society",
+        "general-news"
       ],
       "fulltext": "feed",
       "perDay": 14,
@@ -32200,7 +34079,8 @@
       "kind": "video",
       "nature": "news",
       "tags": [
-        "politics-society"
+        "politics-society",
+        "general-news"
       ],
       "fulltext": "feed",
       "perDay": 14,
@@ -32219,7 +34099,8 @@
       "kind": "video",
       "nature": "news",
       "tags": [
-        "politics-society"
+        "politics-society",
+        "general-news"
       ],
       "fulltext": "feed",
       "perDay": 14,
@@ -32260,7 +34141,8 @@
       "ownership": "public",
       "tags": [
         "politics-society",
-        "world-news"
+        "world-news",
+        "general-news"
       ],
       "fulltext": "page",
       "status": "trial",
@@ -32279,7 +34161,8 @@
       "nature": "official",
       "tags": [
         "health",
-        "medicine"
+        "medicine",
+        "public-health"
       ],
       "fulltext": "page",
       "perDay": 9,
@@ -32488,7 +34371,8 @@
       "kind": "article",
       "nature": "media",
       "tags": [
-        "politics-society"
+        "politics-society",
+        "general-news"
       ],
       "fulltext": "page",
       "perDay": 32,
@@ -32545,7 +34429,8 @@
       "kind": "article",
       "nature": "media",
       "tags": [
-        "politics-society"
+        "politics-society",
+        "general-news"
       ],
       "fulltext": "page",
       "perDay": 19,
@@ -32640,7 +34525,8 @@
       "kind": "article",
       "nature": "media",
       "tags": [
-        "politics-society"
+        "politics-society",
+        "general-news"
       ],
       "fulltext": "page",
       "perDay": 19,
@@ -32697,7 +34583,8 @@
       "kind": "article",
       "nature": "media",
       "tags": [
-        "politics-society"
+        "politics-society",
+        "general-news"
       ],
       "fulltext": "feed",
       "perDay": 5,
@@ -32792,7 +34679,8 @@
       "kind": "article",
       "nature": "media",
       "tags": [
-        "politics-society"
+        "politics-society",
+        "general-news"
       ],
       "fulltext": "feed",
       "perDay": 12.3,
@@ -32850,7 +34738,8 @@
       "kind": "article",
       "nature": "media",
       "tags": [
-        "politics-society"
+        "politics-society",
+        "general-news"
       ],
       "fulltext": "page",
       "perDay": 9,
@@ -32869,7 +34758,8 @@
       "kind": "article",
       "nature": "news",
       "tags": [
-        "politics-society"
+        "politics-society",
+        "general-news"
       ],
       "fulltext": "feed",
       "perDay": 99,
@@ -33002,7 +34892,8 @@
       "kind": "article",
       "nature": "media",
       "tags": [
-        "politics-society"
+        "politics-society",
+        "general-news"
       ],
       "fulltext": "feed",
       "perDay": 9,
@@ -33059,7 +34950,8 @@
       "kind": "article",
       "nature": "media",
       "tags": [
-        "politics-society"
+        "politics-society",
+        "general-news"
       ],
       "fulltext": "feed",
       "perDay": 9,
@@ -33153,7 +35045,8 @@
       "kind": "article",
       "nature": "media",
       "tags": [
-        "politics-society"
+        "politics-society",
+        "general-news"
       ],
       "fulltext": "feed",
       "perDay": 19,
@@ -33180,6 +35073,25 @@
       "status": "trial",
       "addedAt": "2026-12-13",
       "lastPublished": "2026-12-13",
+      "failures": 0
+    },
+    {
+      "id": "motorsport-uol-com-br-rss-f1-news",
+      "url": "https://motorsport.uol.com.br/rss/f1/news/",
+      "title": "Motorsport.com - Fórmula 1 - Matérias",
+      "siteUrl": "https://motorsport.uol.com.br/f1/news/?utm_source=RSS&utm_medium=referral&utm_campaign=RSS-F1&utm_term=News&utm_content=br",
+      "lang": "pt-BR",
+      "region": "BR",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "motorsport"
+      ],
+      "fulltext": "page",
+      "perDay": 8.1,
+      "status": "trial",
+      "addedAt": "2026-12-19",
+      "lastPublished": "2026-12-19",
       "failures": 0
     },
     {
@@ -33211,7 +35123,8 @@
       "kind": "article",
       "nature": "media",
       "tags": [
-        "politics-society"
+        "politics-society",
+        "general-news"
       ],
       "fulltext": "feed",
       "perDay": 5.9,
@@ -33268,7 +35181,8 @@
       "kind": "article",
       "nature": "media",
       "tags": [
-        "politics-society"
+        "politics-society",
+        "general-news"
       ],
       "fulltext": "page",
       "perDay": 50,
@@ -33287,7 +35201,8 @@
       "kind": "article",
       "nature": "media",
       "tags": [
-        "environment"
+        "environment",
+        "nature"
       ],
       "fulltext": "page",
       "perDay": 8.6,
@@ -33440,7 +35355,7 @@
       "kind": "article",
       "nature": "media",
       "tags": [
-        "books-reading"
+        "literature"
       ],
       "fulltext": "feed",
       "perDay": 2.8,
@@ -33596,7 +35511,8 @@
       "nature": "news",
       "ownership": "public",
       "tags": [
-        "politics-society"
+        "politics-society",
+        "general-news"
       ],
       "fulltext": "page",
       "perDay": 49,
@@ -33615,7 +35531,8 @@
       "kind": "article",
       "nature": "media",
       "tags": [
-        "politics-society"
+        "politics-society",
+        "general-news"
       ],
       "fulltext": "page",
       "perDay": 0.7,
@@ -33634,7 +35551,8 @@
       "kind": "article",
       "nature": "media",
       "tags": [
-        "design-art"
+        "design-art",
+        "fine-art"
       ],
       "fulltext": "page",
       "perDay": 0.8,
@@ -33729,7 +35647,8 @@
       "kind": "article",
       "nature": "media",
       "tags": [
-        "politics-society"
+        "politics-society",
+        "general-news"
       ],
       "fulltext": "page",
       "perDay": 9,
@@ -33824,7 +35743,8 @@
       "kind": "article",
       "nature": "media",
       "tags": [
-        "politics-society"
+        "politics-society",
+        "general-news"
       ],
       "fulltext": "feed",
       "perDay": 19,
@@ -33880,7 +35800,8 @@
       "kind": "video",
       "nature": "news",
       "tags": [
-        "politics-society"
+        "politics-society",
+        "general-news"
       ],
       "fulltext": "feed",
       "status": "trial",
@@ -33936,7 +35857,8 @@
       "kind": "video",
       "nature": "news",
       "tags": [
-        "politics-society"
+        "politics-society",
+        "general-news"
       ],
       "fulltext": "feed",
       "perDay": 14,
@@ -34165,7 +36087,8 @@
       "kind": "video",
       "nature": "news",
       "tags": [
-        "politics-society"
+        "politics-society",
+        "general-news"
       ],
       "fulltext": "feed",
       "perDay": 14,
@@ -34184,7 +36107,8 @@
       "kind": "video",
       "nature": "media",
       "tags": [
-        "politics-society"
+        "politics-society",
+        "general-news"
       ],
       "fulltext": "feed",
       "perDay": 3.7,
@@ -34203,7 +36127,8 @@
       "kind": "video",
       "nature": "media",
       "tags": [
-        "politics-society"
+        "politics-society",
+        "general-news"
       ],
       "fulltext": "feed",
       "perDay": 0.4,
@@ -34222,7 +36147,8 @@
       "kind": "video",
       "nature": "news",
       "tags": [
-        "politics-society"
+        "politics-society",
+        "general-news"
       ],
       "fulltext": "feed",
       "perDay": 14,
@@ -34241,7 +36167,8 @@
       "kind": "video",
       "nature": "media",
       "tags": [
-        "politics-society"
+        "politics-society",
+        "general-news"
       ],
       "fulltext": "feed",
       "perDay": 14,
@@ -34260,7 +36187,8 @@
       "kind": "video",
       "nature": "news",
       "tags": [
-        "politics-society"
+        "politics-society",
+        "general-news"
       ],
       "fulltext": "feed",
       "perDay": 4.3,
@@ -34279,7 +36207,8 @@
       "kind": "video",
       "nature": "news",
       "tags": [
-        "politics-society"
+        "politics-society",
+        "general-news"
       ],
       "fulltext": "feed",
       "perDay": 14,
@@ -34298,7 +36227,8 @@
       "kind": "video",
       "nature": "media",
       "tags": [
-        "politics-society"
+        "politics-society",
+        "general-news"
       ],
       "fulltext": "feed",
       "perDay": 14,
@@ -34336,7 +36266,8 @@
       "kind": "article",
       "nature": "media",
       "tags": [
-        "politics-society"
+        "politics-society",
+        "general-news"
       ],
       "fulltext": "page",
       "status": "trial",
@@ -34356,7 +36287,8 @@
       "ownership": "public",
       "tags": [
         "politics-society",
-        "world-news"
+        "world-news",
+        "general-news"
       ],
       "fulltext": "page",
       "status": "trial",
@@ -34523,7 +36455,8 @@
       "nature": "news",
       "ownership": "public",
       "tags": [
-        "politics-society"
+        "politics-society",
+        "general-news"
       ],
       "fulltext": "page",
       "status": "trial",
@@ -34542,7 +36475,8 @@
       "nature": "media",
       "tags": [
         "politics-society",
-        "world-news"
+        "world-news",
+        "general-news"
       ],
       "fulltext": "page",
       "status": "trial",
@@ -34560,7 +36494,8 @@
       "kind": "article",
       "nature": "media",
       "tags": [
-        "politics-society"
+        "politics-society",
+        "general-news"
       ],
       "fulltext": "page",
       "status": "trial",
@@ -34597,7 +36532,8 @@
       "nature": "media",
       "tags": [
         "politics-society",
-        "law"
+        "law",
+        "social-issues"
       ],
       "fulltext": "page",
       "status": "trial",
@@ -34653,7 +36589,8 @@
       "ownership": "public",
       "tags": [
         "politics-society",
-        "world-news"
+        "world-news",
+        "general-news"
       ],
       "fulltext": "page",
       "status": "trial",
@@ -34691,7 +36628,8 @@
       "nature": "news",
       "ownership": "public",
       "tags": [
-        "politics-society"
+        "politics-society",
+        "general-news"
       ],
       "fulltext": "page",
       "status": "trial",
@@ -34710,7 +36648,8 @@
       "nature": "news",
       "ownership": "public",
       "tags": [
-        "politics-society"
+        "politics-society",
+        "general-news"
       ],
       "fulltext": "page",
       "status": "trial",
@@ -34729,7 +36668,8 @@
       "nature": "news",
       "ownership": "public",
       "tags": [
-        "politics-society"
+        "politics-society",
+        "general-news"
       ],
       "fulltext": "page",
       "status": "trial",
@@ -34747,7 +36687,8 @@
       "kind": "article",
       "nature": "media",
       "tags": [
-        "politics-society"
+        "politics-society",
+        "general-news"
       ],
       "fulltext": "page",
       "status": "trial",
@@ -34766,7 +36707,8 @@
       "nature": "news",
       "ownership": "public",
       "tags": [
-        "politics-society"
+        "politics-society",
+        "general-news"
       ],
       "fulltext": "page",
       "status": "trial",
@@ -34784,7 +36726,8 @@
       "kind": "article",
       "nature": "news",
       "tags": [
-        "politics-society"
+        "politics-society",
+        "general-news"
       ],
       "fulltext": "page",
       "status": "trial",
@@ -34822,7 +36765,8 @@
       "nature": "media",
       "tags": [
         "politics-society",
-        "world-news"
+        "world-news",
+        "general-news"
       ],
       "fulltext": "page",
       "status": "trial",
@@ -34840,7 +36784,8 @@
       "kind": "article",
       "nature": "news",
       "tags": [
-        "politics-society"
+        "politics-society",
+        "general-news"
       ],
       "fulltext": "page",
       "status": "trial",
@@ -34858,7 +36803,8 @@
       "kind": "article",
       "nature": "media",
       "tags": [
-        "politics-society"
+        "politics-society",
+        "general-news"
       ],
       "fulltext": "page",
       "status": "trial",
@@ -34876,7 +36822,8 @@
       "kind": "article",
       "nature": "media",
       "tags": [
-        "politics-society"
+        "politics-society",
+        "general-news"
       ],
       "fulltext": "page",
       "status": "trial",
@@ -34894,7 +36841,8 @@
       "kind": "video",
       "nature": "news",
       "tags": [
-        "politics-society"
+        "politics-society",
+        "general-news"
       ],
       "fulltext": "feed",
       "status": "trial",
@@ -34933,7 +36881,8 @@
       "ownership": "public",
       "tags": [
         "politics-society",
-        "world-news"
+        "world-news",
+        "general-news"
       ],
       "fulltext": "feed",
       "status": "trial",
@@ -34953,7 +36902,8 @@
       "ownership": "public",
       "tags": [
         "politics-society",
-        "world-news"
+        "world-news",
+        "general-news"
       ],
       "fulltext": "feed",
       "status": "trial",
@@ -34989,7 +36939,8 @@
       "kind": "video",
       "nature": "media",
       "tags": [
-        "politics-society"
+        "politics-society",
+        "general-news"
       ],
       "fulltext": "feed",
       "status": "trial",
@@ -35008,7 +36959,8 @@
       "nature": "news",
       "ownership": "public",
       "tags": [
-        "politics-society"
+        "politics-society",
+        "general-news"
       ],
       "fulltext": "feed",
       "status": "trial",
@@ -35045,7 +36997,8 @@
       "nature": "media",
       "tags": [
         "politics-society",
-        "law"
+        "law",
+        "social-issues"
       ],
       "fulltext": "page",
       "status": "trial",
@@ -35065,7 +37018,8 @@
       "ownership": "public",
       "tags": [
         "politics-society",
-        "world-news"
+        "world-news",
+        "general-news"
       ],
       "fulltext": "page",
       "status": "trial",
@@ -35122,7 +37076,8 @@
       "ownership": "public",
       "tags": [
         "politics-society",
-        "world-news"
+        "world-news",
+        "general-news"
       ],
       "fulltext": "page",
       "status": "trial",
@@ -35140,7 +37095,8 @@
       "kind": "article",
       "nature": "media",
       "tags": [
-        "politics-society"
+        "politics-society",
+        "general-news"
       ],
       "fulltext": "page",
       "status": "trial",
@@ -35160,7 +37116,8 @@
       "ownership": "public",
       "tags": [
         "politics-society",
-        "world-news"
+        "world-news",
+        "general-news"
       ],
       "fulltext": "feed",
       "status": "trial",
@@ -35178,7 +37135,8 @@
       "kind": "video",
       "nature": "media",
       "tags": [
-        "politics-society"
+        "politics-society",
+        "general-news"
       ],
       "fulltext": "feed",
       "status": "trial",
@@ -35196,7 +37154,8 @@
       "kind": "video",
       "nature": "news",
       "tags": [
-        "politics-society"
+        "politics-society",
+        "general-news"
       ],
       "fulltext": "feed",
       "status": "trial",
@@ -35234,7 +37193,8 @@
       "ownership": "public",
       "tags": [
         "politics-society",
-        "world-news"
+        "world-news",
+        "general-news"
       ],
       "fulltext": "page",
       "status": "trial",
@@ -35252,7 +37212,8 @@
       "kind": "article",
       "nature": "media",
       "tags": [
-        "politics-society"
+        "politics-society",
+        "general-news"
       ],
       "fulltext": "page",
       "status": "trial",
@@ -35270,7 +37231,8 @@
       "kind": "article",
       "nature": "media",
       "tags": [
-        "politics-society"
+        "politics-society",
+        "general-news"
       ],
       "fulltext": "page",
       "status": "trial",
@@ -35290,7 +37252,8 @@
       "ownership": "public",
       "tags": [
         "politics-society",
-        "world-news"
+        "world-news",
+        "general-news"
       ],
       "fulltext": "page",
       "status": "trial",
@@ -35310,7 +37273,8 @@
       "ownership": "public",
       "tags": [
         "politics-society",
-        "world-news"
+        "world-news",
+        "general-news"
       ],
       "fulltext": "page",
       "status": "trial",
@@ -35346,7 +37310,8 @@
       "kind": "article",
       "nature": "media",
       "tags": [
-        "politics-society"
+        "politics-society",
+        "general-news"
       ],
       "fulltext": "page",
       "status": "trial",
@@ -35383,7 +37348,8 @@
       "kind": "article",
       "nature": "media",
       "tags": [
-        "politics-society"
+        "politics-society",
+        "general-news"
       ],
       "fulltext": "page",
       "status": "trial",
@@ -35438,7 +37404,8 @@
       "kind": "article",
       "nature": "news",
       "tags": [
-        "politics-society"
+        "politics-society",
+        "general-news"
       ],
       "fulltext": "page",
       "status": "trial",
@@ -35494,7 +37461,8 @@
       "kind": "article",
       "nature": "media",
       "tags": [
-        "politics-society"
+        "politics-society",
+        "general-news"
       ],
       "fulltext": "page",
       "status": "trial",
@@ -35513,7 +37481,8 @@
       "nature": "news",
       "ownership": "public",
       "tags": [
-        "politics-society"
+        "politics-society",
+        "general-news"
       ],
       "fulltext": "feed",
       "status": "trial",
@@ -35533,7 +37502,8 @@
       "ownership": "public",
       "tags": [
         "politics-society",
-        "world-news"
+        "world-news",
+        "general-news"
       ],
       "fulltext": "feed",
       "status": "trial",
@@ -35551,7 +37521,8 @@
       "kind": "video",
       "nature": "media",
       "tags": [
-        "politics-society"
+        "politics-society",
+        "general-news"
       ],
       "fulltext": "feed",
       "status": "trial",
@@ -35571,7 +37542,8 @@
       "ownership": "public",
       "tags": [
         "politics-society",
-        "world-news"
+        "world-news",
+        "general-news"
       ],
       "fulltext": "page",
       "status": "trial",
@@ -35607,7 +37579,8 @@
       "kind": "article",
       "nature": "media",
       "tags": [
-        "politics-society"
+        "politics-society",
+        "general-news"
       ],
       "fulltext": "page",
       "status": "trial",
@@ -35644,7 +37617,8 @@
       "kind": "article",
       "nature": "news",
       "tags": [
-        "politics-society"
+        "politics-society",
+        "general-news"
       ],
       "fulltext": "page",
       "status": "trial",
@@ -35662,7 +37636,8 @@
       "kind": "article",
       "nature": "media",
       "tags": [
-        "politics-society"
+        "politics-society",
+        "general-news"
       ],
       "fulltext": "page",
       "status": "trial",
@@ -35738,7 +37713,8 @@
       "kind": "article",
       "nature": "media",
       "tags": [
-        "politics-society"
+        "politics-society",
+        "general-news"
       ],
       "fulltext": "page",
       "status": "trial",
@@ -35775,7 +37751,8 @@
       "kind": "article",
       "nature": "media",
       "tags": [
-        "politics-society"
+        "politics-society",
+        "general-news"
       ],
       "fulltext": "page",
       "status": "trial",
@@ -35813,7 +37790,8 @@
       "ownership": "public",
       "tags": [
         "politics-society",
-        "world-news"
+        "world-news",
+        "general-news"
       ],
       "fulltext": "page",
       "status": "trial",
@@ -35926,7 +37904,8 @@
       "ownership": "public",
       "tags": [
         "politics-society",
-        "world-news"
+        "world-news",
+        "general-news"
       ],
       "fulltext": "feed",
       "status": "trial",
@@ -35946,7 +37925,8 @@
       "ownership": "public",
       "tags": [
         "politics-society",
-        "world-news"
+        "world-news",
+        "general-news"
       ],
       "fulltext": "feed",
       "status": "trial",
@@ -36022,7 +38002,8 @@
       "ownership": "public",
       "tags": [
         "politics-society",
-        "world-news"
+        "world-news",
+        "general-news"
       ],
       "fulltext": "page",
       "status": "trial",
@@ -36040,7 +38021,8 @@
       "kind": "article",
       "nature": "media",
       "tags": [
-        "politics-society"
+        "politics-society",
+        "general-news"
       ],
       "fulltext": "page",
       "status": "trial",
@@ -36058,7 +38040,8 @@
       "kind": "article",
       "nature": "media",
       "tags": [
-        "politics-society"
+        "politics-society",
+        "general-news"
       ],
       "fulltext": "page",
       "status": "trial",
@@ -36076,7 +38059,8 @@
       "kind": "article",
       "nature": "media",
       "tags": [
-        "politics-society"
+        "politics-society",
+        "general-news"
       ],
       "fulltext": "page",
       "status": "trial",
@@ -36113,7 +38097,8 @@
       "kind": "article",
       "nature": "media",
       "tags": [
-        "politics-society"
+        "politics-society",
+        "general-news"
       ],
       "fulltext": "page",
       "status": "trial",
@@ -36133,7 +38118,8 @@
       "ownership": "public",
       "tags": [
         "politics-society",
-        "world-news"
+        "world-news",
+        "general-news"
       ],
       "fulltext": "page",
       "status": "trial",
@@ -36188,7 +38174,8 @@
       "kind": "article",
       "nature": "media",
       "tags": [
-        "politics-society"
+        "politics-society",
+        "general-news"
       ],
       "fulltext": "page",
       "status": "trial",
@@ -36206,7 +38193,8 @@
       "kind": "article",
       "nature": "media",
       "tags": [
-        "politics-society"
+        "politics-society",
+        "general-news"
       ],
       "fulltext": "page",
       "status": "trial",
@@ -36226,7 +38214,8 @@
       "ownership": "public",
       "tags": [
         "politics-society",
-        "world-news"
+        "world-news",
+        "general-news"
       ],
       "fulltext": "feed",
       "status": "trial",
@@ -36246,7 +38235,8 @@
       "ownership": "public",
       "tags": [
         "politics-society",
-        "world-news"
+        "world-news",
+        "general-news"
       ],
       "fulltext": "feed",
       "status": "trial",
@@ -36264,7 +38254,8 @@
       "kind": "video",
       "nature": "news",
       "tags": [
-        "politics-society"
+        "politics-society",
+        "general-news"
       ],
       "fulltext": "feed",
       "status": "trial",
@@ -36282,7 +38273,8 @@
       "kind": "video",
       "nature": "news",
       "tags": [
-        "politics-society"
+        "politics-society",
+        "general-news"
       ],
       "fulltext": "feed",
       "status": "trial",
@@ -36300,7 +38292,8 @@
       "kind": "video",
       "nature": "media",
       "tags": [
-        "politics-society"
+        "politics-society",
+        "general-news"
       ],
       "fulltext": "feed",
       "status": "trial",
@@ -36338,7 +38331,8 @@
       "ownership": "public",
       "tags": [
         "politics-society",
-        "world-news"
+        "world-news",
+        "general-news"
       ],
       "fulltext": "page",
       "status": "trial",
@@ -36393,7 +38387,8 @@
       "kind": "article",
       "nature": "media",
       "tags": [
-        "politics-society"
+        "politics-society",
+        "general-news"
       ],
       "fulltext": "page",
       "status": "trial",
@@ -36430,7 +38425,8 @@
       "nature": "news",
       "ownership": "public",
       "tags": [
-        "politics-society"
+        "politics-society",
+        "general-news"
       ],
       "fulltext": "page",
       "status": "trial",
@@ -36450,7 +38446,8 @@
       "ownership": "public",
       "tags": [
         "politics-society",
-        "world-news"
+        "world-news",
+        "general-news"
       ],
       "fulltext": "page",
       "status": "trial",
@@ -36468,7 +38465,8 @@
       "kind": "article",
       "nature": "media",
       "tags": [
-        "politics-society"
+        "politics-society",
+        "general-news"
       ],
       "fulltext": "page",
       "status": "trial",
@@ -36507,7 +38505,8 @@
       "ownership": "public",
       "tags": [
         "politics-society",
-        "world-news"
+        "world-news",
+        "general-news"
       ],
       "fulltext": "feed",
       "status": "trial",
@@ -36584,7 +38583,8 @@
       "kind": "article",
       "nature": "news",
       "tags": [
-        "politics-society"
+        "politics-society",
+        "general-news"
       ],
       "fulltext": "page",
       "perDay": 19,
@@ -36821,7 +38821,8 @@
       "nature": "news",
       "ownership": "state",
       "tags": [
-        "politics-society"
+        "politics-society",
+        "general-news"
       ],
       "fulltext": "page",
       "perDay": 29,
@@ -37267,7 +39268,8 @@
       "nature": "media",
       "ownership": "public",
       "tags": [
-        "politics-society"
+        "politics-society",
+        "general-news"
       ],
       "fulltext": "page",
       "perDay": 0.1,
@@ -37964,7 +39966,8 @@
       "kind": "article",
       "nature": "media",
       "tags": [
-        "politics-society"
+        "politics-society",
+        "general-news"
       ],
       "fulltext": "page",
       "status": "trial",
@@ -38134,7 +40137,8 @@
       "kind": "article",
       "nature": "media",
       "tags": [
-        "politics-society"
+        "politics-society",
+        "general-news"
       ],
       "fulltext": "feed",
       "perDay": 3.3,
@@ -38249,7 +40253,8 @@
       "kind": "article",
       "nature": "media",
       "tags": [
-        "politics-society"
+        "politics-society",
+        "general-news"
       ],
       "fulltext": "page",
       "perDay": 0.4,
@@ -38342,7 +40347,8 @@
       "kind": "article",
       "nature": "media",
       "tags": [
-        "politics-society"
+        "politics-society",
+        "general-news"
       ],
       "fulltext": "page",
       "perDay": 39,
@@ -38360,7 +40366,8 @@
       "kind": "article",
       "nature": "news",
       "tags": [
-        "politics-society"
+        "politics-society",
+        "general-news"
       ],
       "fulltext": "page",
       "perDay": 24,
@@ -38495,7 +40502,8 @@
       "nature": "news",
       "ownership": "state",
       "tags": [
-        "politics-society"
+        "politics-society",
+        "general-news"
       ],
       "fulltext": "page",
       "perDay": 19,
@@ -38665,7 +40673,8 @@
       "kind": "article",
       "nature": "media",
       "tags": [
-        "politics-society"
+        "politics-society",
+        "general-news"
       ],
       "fulltext": "page",
       "status": "trial",
@@ -38758,7 +40767,8 @@
       "nature": "news",
       "ownership": "public",
       "tags": [
-        "politics-society"
+        "politics-society",
+        "general-news"
       ],
       "fulltext": "feed",
       "status": "trial",
@@ -38815,7 +40825,8 @@
       "nature": "news",
       "ownership": "state",
       "tags": [
-        "politics-society"
+        "politics-society",
+        "general-news"
       ],
       "fulltext": "feed",
       "perDay": 14,
@@ -38834,7 +40845,8 @@
       "kind": "video",
       "nature": "news",
       "tags": [
-        "politics-society"
+        "politics-society",
+        "general-news"
       ],
       "fulltext": "feed",
       "perDay": 14,
@@ -38853,7 +40865,8 @@
       "kind": "video",
       "nature": "news",
       "tags": [
-        "politics-society"
+        "politics-society",
+        "general-news"
       ],
       "fulltext": "feed",
       "perDay": 14,
@@ -38929,7 +40942,8 @@
       "kind": "video",
       "nature": "news",
       "tags": [
-        "politics-society"
+        "politics-society",
+        "general-news"
       ],
       "fulltext": "feed",
       "perDay": 14,
@@ -38948,7 +40962,8 @@
       "kind": "video",
       "nature": "media",
       "tags": [
-        "politics-society"
+        "politics-society",
+        "general-news"
       ],
       "fulltext": "feed",
       "perDay": 1.5,
@@ -38967,7 +40982,8 @@
       "kind": "video",
       "nature": "news",
       "tags": [
-        "politics-society"
+        "politics-society",
+        "general-news"
       ],
       "fulltext": "feed",
       "perDay": 14,
@@ -38986,7 +41002,8 @@
       "kind": "video",
       "nature": "news",
       "tags": [
-        "politics-society"
+        "politics-society",
+        "general-news"
       ],
       "fulltext": "feed",
       "perDay": 14,
@@ -39005,7 +41022,8 @@
       "kind": "video",
       "nature": "news",
       "tags": [
-        "politics-society"
+        "politics-society",
+        "general-news"
       ],
       "fulltext": "feed",
       "perDay": 14,

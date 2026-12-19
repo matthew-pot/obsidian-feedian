@@ -23,9 +23,9 @@
 | 7 | 下位話題0件 | モバイル（iPhone・Android）の専門媒体 | 全13言語（まず en、ja、ko、zh、es、pt-BR） | mobile, gadgets | media / article | 0件 | P1 | 噂記事の転載ばかりのサイトは除く |
 | 8 | 下位話題0件 | プログラミング言語の公式ブログ・リリース告知 | 言語非依存（en中心）＋各言語のコミュニティ | programming-languages, open-source | official / article | 0件 | P1 | 公式の告知（Python、Rust、TypeScript、Go など）は国際向けで region は空。各公式ブログのフィードURLは実際に取得して確かめる |
 | 9 | 下位話題0件 | 脳科学・神経科学 | en、ja、de、fr、es | neuroscience | media / official / article | 0件 | P2 | 大学・研究機関のプレスリリースも可。疑似科学を除く |
-| 10 | 下位話題0件 | 栄養・メンタルヘルス・睡眠・フィットネス | 全13言語 | nutrition, mental-health, sleep, fitness | official / media / article | 4話題とも0件 | P1 | 健康分野は誤情報の害が大きい。公的機関・医学会・医学系媒体を優先し、サプリや商品の販売サイトを除く |
+| 10 | 下位話題0件 | 栄養・メンタルヘルス・睡眠・フィットネス | 全13言語 | nutrition, mental-health, fitness | official / media / article | 4話題とも0件 | P1 | 健康分野は誤情報の害が大きい。公的機関・医学会・医学系媒体を優先し、サプリや商品の販売サイトを除く |
 | 11 | 下位話題0件 | 法律（判例、法改正、法曹向けニュース） | 国ごと（JP、US、GB、DE、FR、IN、BR など） | law | official / media / article | 0件 | P1 | 管轄に強く依存するため region を必ず付ける。裁判所・議会・官報の公式フィードを優先 |
-| 12 | 下位話題0件 | 文学・詩・書評 | 全13言語 | literature, books-reading | media / personal / article | literature 0件 | P2 | 出版社の宣伝ばかりのものを除く |
+| 12 | 下位話題0件 | 文学・詩・書評 | 全13言語 | literature | media / personal / article | literature 0件 | P2 | 出版社の宣伝ばかりのものを除く |
 | 13 | 下位話題0件 | 宗教・精神文化 | ar、hi、id、en、es、it ほか | religion | media / official / article | 0件 | P2 | 一宗派の布教媒体だけにならないよう、学術的・報道的な媒体と組み合わせる。占いは収載しない |
 | 14 | 下位話題0件 | 自動車・EV・モビリティ | 全13言語。region を付ける（市場が国ごとに違う） | cars, energy | media / article | 0件 | P1 | 試乗記の広告記事ばかりのものを除く |
 | 15 | 下位話題0件 | 仕事・キャリア（就職・転職・労働市場） | 国ごと | careers | media / official / article | 0件 | P2 | 求人サイトそのもののフィードは宣伝なので除く。労働統計・労働行政の公式は可 |

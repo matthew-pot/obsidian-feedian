@@ -3,7 +3,7 @@
 // 言語ごとの比重に合わせて枠を割り当てる。
 
 import { Graph, personalizedPageRank } from "../graph/graph";
-import { CONCEPTS, TERM_INDEX, VOCAB, normalizeTerm, topField } from "./vocab";
+import { CONCEPTS, TERM_INDEX, VOCAB, mainTopic, normalizeTerm, topField } from "./vocab";
 import { REGIONAL_FIELDS, regionFactor } from "./regions";
 import { LANGUAGE_LEAD, PRIORITY_BETA, betaFromLead, rankWeight } from "./priority";
 
@@ -203,7 +203,7 @@ export function suggestFeeds(catalog: Catalog, tags: string[], opts: SuggestOpti
     const place = regionFactor(feed.region, opts.regions ?? [], regional);
     const tag = via.get(node)!.tag;
     const c = resolveTag(tag);
-    const concept = c && feed.tags.includes(c) ? c : (feed.tags.find((t) => c && isUnder(t, c)) ?? feed.tags[0] ?? "");
+    const concept = c && feed.tags.includes(c) ? c : (feed.tags.find((t) => c && isUnder(t, c)) ?? mainTopic(feed.tags));
     ranked.push({ feed, score: s * trial * place * (direct(feed) ? 1 : INDIRECT), viaTag: tag, concept });
   }
   ranked.sort((a, b) => b.score - a.score);
@@ -378,7 +378,7 @@ export function searchCatalog(catalog: Catalog, query: string, opts: SearchOptio
     const regional = feed.tags.some((t) => REGIONAL_FIELDS.has(topField(t)));
     const place = Math.min(1.3, Math.max(0.5, regionFactor(feed.region, opts.regions ?? [], regional)));
     const trial = feed.status === "trial" ? 0.9 : 1;
-    hits.push({ feed, score: match * lang * place * trial, concept: concept || feed.tags[0] || "", loose: looseTopic && !(text && named) });
+    hits.push({ feed, score: match * lang * place * trial, concept: concept || mainTopic(feed.tags), loose: looseTopic && !(text && named) });
   }
   return hits.sort((a, b) => b.score - a.score || a.feed.title.localeCompare(b.feed.title)).slice(0, opts.limit ?? 40);
 }

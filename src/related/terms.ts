@@ -89,7 +89,7 @@ export const AMBIGUOUS = new Set(
   ["reading", "books", "learning", "memory", "study", "life", "home", "local", "news", "world", "international", "research", "money",
     "budget", "diet", "stress", "brain", "trip", "food", "art", "design", "energy", "space", "cloud", "game", "games", "sport", "drama",
     "camera", "drawing", "craft", "habits", "tax", "law", "legal", "font", "devices", "web", "internet", "mobile", "music", "film",
-    "本", "研究", "生活", "地方", "ローカル"].map((w) => normalizeTerm(w)),
+    "本", "研究", "生活", "地域", "地方", "ローカル", "ニュース", "時事", "動物", "pets", "nature", "top stories"].map((w) => normalizeTerm(w)),
 );
 
 /** 文章に現れる語彙の概念（どの言語の表記でも）。 */

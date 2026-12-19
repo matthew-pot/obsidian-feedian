@@ -1,5 +1,5 @@
 // タグの統制語彙（SKOS の考え方：代表の表記 prefLabel・別の表記 altLabel・上位 broader・関連 related）。
-// 最上位は18分野で、25言語の表記を持つ（0.21.0 で足した12言語は MORE_FIELD_LABELS）。下位の話題は当面、英語と日本語の表記と別名だけを持ち、
+// 最上位は19分野で、25言語の表記を持つ（0.21.0 で足した12言語は MORE_FIELD_LABELS）。下位の話題は当面、英語と日本語の表記と別名だけを持ち、
 // 他の言語では英語の表記を使う。
 
 import { SUB_LABELS } from "./sub-labels";
@@ -22,14 +22,14 @@ export interface Concept {
   /** 別の表記（言語を問わない） */
   alt?: string[];
   /**
-   * 分類の軸（ランガナタンのファセット）。ふつうは主題（何について）。"scope" は報道の範囲（国際・地域）で、
+   * 分類の軸（ランガナタンのファセット）。ふつうは主題（何について）。"scope" は報道の範囲（総合・国際・地域）で、
    * 主題とは別の軸なので、タグの意味を推定するときには使わない（「国際」という語が出てくるだけで「国際ニュース」にしない）
    */
   facet?: "scope";
 }
 
 /** 報道の範囲を表す概念（主題ではない） */
-const SCOPE_CONCEPTS = new Set(["world-news", "local"]);
+const SCOPE_CONCEPTS = new Set(["news", "general-news", "world-news", "local"]);
 
 /** 主題の概念か（範囲の軸でない） */
 export function isSubject(id: string): boolean {
@@ -45,6 +45,7 @@ function l13(v: L13): Concept["labels"] {
 }
 
 const FIELDS: Concept[] = [
+  { id: "news", labels: l13(["News", "ニュース", "뉴스", "新闻", "新聞", "Noticias", "Notícias", "الأخبار", "समाचार", "Berita", "Actualités", "Nachrichten", "Notizie"]), alt: ["時事", "headlines", "current affairs"], related: ["politics-society"], facet: "scope" },
   { id: "technology", labels: l13(["Technology", "テクノロジー", "기술", "科技", "科技", "Tecnología", "Tecnologia", "التكنولوجيا", "प्रौद्योगिकी", "Teknologi", "Technologie", "Technologie", "Tecnologia"]), alt: ["tech", "テック", "IT"] },
   { id: "software-dev", labels: l13(["Software development", "ソフトウェア開発", "소프트웨어 개발", "软件开发", "軟體開發", "Desarrollo de software", "Desenvolvimento de software", "تطوير البرمجيات", "सॉफ़्टवेयर विकास", "Pengembangan perangkat lunak", "Développement logiciel", "Softwareentwicklung", "Sviluppo software"]), alt: ["programming", "プログラミング", "開発", "coding", "dev"], related: ["technology"] },
   { id: "ai-data", labels: l13(["AI & data", "AI・データ", "AI·데이터", "人工智能与数据", "人工智慧與資料", "IA y datos", "IA e dados", "الذكاء الاصطناعي والبيانات", "एआई और डेटा", "AI & data", "IA et données", "KI & Daten", "IA e dati"]), alt: ["AI", "人工知能", "artificial intelligence", "인공지능", "人工智能", "KI", "IA"], related: ["technology", "software-dev"] },
@@ -53,14 +54,15 @@ const FIELDS: Concept[] = [
   { id: "environment", labels: l13(["Environment & energy", "環境・エネルギー", "환경·에너지", "环境与能源", "環境與能源", "Medio ambiente y energía", "Meio ambiente e energia", "البيئة والطاقة", "पर्यावरण और ऊर्जा", "Lingkungan & energi", "Environnement et énergie", "Umwelt & Energie", "Ambiente ed energia"]), alt: ["環境", "エネルギー", "environment", "energy"], related: ["science"] },
   { id: "business", labels: l13(["Business & economy", "ビジネス・経済", "비즈니스·경제", "商业与经济", "商業與經濟", "Negocios y economía", "Negócios e economia", "الأعمال والاقتصاد", "व्यापार और अर्थव्यवस्था", "Bisnis & ekonomi", "Économie et entreprises", "Wirtschaft", "Economia e impresa"]), alt: ["ビジネス", "経済", "business", "economy"] },
   { id: "finance", labels: l13(["Finance & investing", "金融・投資", "금융·투자", "金融与投资", "金融與投資", "Finanzas e inversión", "Finanças e investimentos", "المال والاستثمار", "वित्त और निवेश", "Keuangan & investasi", "Finance et investissement", "Finanzen & Geldanlage", "Finanza e investimenti"]), alt: ["金融", "投資", "finance", "money", "お金"], related: ["business"] },
-  { id: "politics-society", labels: l13(["Politics & society", "政治・社会", "정치·사회", "政治与社会", "政治與社會", "Política y sociedad", "Política e sociedade", "السياسة والمجتمع", "राजनीति और समाज", "Politik & masyarakat", "Politique et société", "Politik & Gesellschaft", "Politica e società"]), alt: ["政治", "社会", "politics", "society", "news", "ニュース", "時事"] },
+  { id: "politics-society", labels: l13(["Politics & society", "政治・社会", "정치·사회", "政治与社会", "政治與社會", "Política y sociedad", "Política e sociedade", "السياسة والمجتمع", "राजनीति और समाज", "Politik & masyarakat", "Politique et société", "Politik & Gesellschaft", "Politica e società"]), alt: ["政治", "社会", "politics", "society"] },
   { id: "culture-humanities", labels: l13(["Culture & humanities", "文化・人文", "문화·인문", "文化与人文", "文化與人文", "Cultura y humanidades", "Cultura e humanidades", "الثقافة والعلوم الإنسانية", "संस्कृति और मानविकी", "Budaya & humaniora", "Culture et sciences humaines", "Kultur & Geisteswissenschaften", "Cultura e scienze umane"]), alt: ["文化", "人文", "culture", "humanities"] },
-  { id: "design-art", labels: l13(["Design & art", "デザイン・アート", "디자인·아트", "设计与艺术", "設計與藝術", "Diseño y arte", "Design e arte", "التصميم والفن", "डिज़ाइन और कला", "Desain & seni", "Design et art", "Design & Kunst", "Design e arte"]), alt: ["デザイン", "アート", "design", "art", "美術"] },
+  { id: "design-art", labels: l13(["Design & art", "デザイン・アート", "디자인·아트", "设计与艺术", "設計與藝術", "Diseño y arte", "Design e arte", "التصميم والفن", "डिज़ाइन और कला", "Desain & seni", "Design et art", "Design & Kunst", "Design e arte"]), alt: ["デザイン", "アート", "design", "art"] },
   { id: "entertainment", labels: l13(["Entertainment", "エンタメ", "엔터테인먼트", "娱乐", "娛樂", "Entretenimiento", "Entretenimento", "الترفيه", "मनोरंजन", "Hiburan", "Divertissement", "Unterhaltung", "Intrattenimento"]), alt: ["エンターテインメント", "芸能"] },
   { id: "games", labels: l13(["Games", "ゲーム", "게임", "游戏", "遊戲", "Videojuegos", "Games", "الألعاب", "गेम्स", "Gim", "Jeux vidéo", "Spiele", "Videogiochi"]), alt: ["gaming", "game"] },
   { id: "sports", labels: l13(["Sports", "スポーツ", "스포츠", "体育", "體育", "Deportes", "Esportes", "الرياضة", "खेल", "Olahraga", "Sport", "Sport", "Sport"]), alt: ["sport"] },
   { id: "lifestyle", labels: l13(["Lifestyle", "暮らし", "라이프스타일", "生活", "生活", "Estilo de vida", "Estilo de vida", "أسلوب الحياة", "जीवनशैली", "Gaya hidup", "Art de vivre", "Leben & Alltag", "Stile di vita"]), alt: ["ライフスタイル", "生活", "life"] },
-  { id: "travel-regional", labels: l13(["Travel & places", "旅行・地域", "여행·지역", "旅行与地方", "旅行與地方", "Viajes y lugares", "Viagem e lugares", "السفر والأماكن", "यात्रा और स्थान", "Perjalanan & daerah", "Voyages et territoires", "Reisen & Regionen", "Viaggi e territori"]), alt: ["旅行", "地域", "travel", "観光"] },
+  // id は、地域のニュースもここにあった頃のもの（利用者の設定に残っているので変えない）
+  { id: "travel-regional", labels: l13(["Travel & outdoors", "旅行・アウトドア", "여행·아웃도어", "旅行与户外", "旅行與戶外", "Viajes y aire libre", "Viagem e ar livre", "السفر والأنشطة الخارجية", "यात्रा और आउटडोर", "Perjalanan & alam terbuka", "Voyages et plein air", "Reisen & Outdoor", "Viaggi e outdoor"]), alt: ["旅行・地域", "Travel & places", "travel", "観光"] },
   { id: "education", labels: l13(["Education & learning", "教育・学習", "교육·학습", "教育与学习", "教育與學習", "Educación y aprendizaje", "Educação e aprendizagem", "التعليم والتعلم", "शिक्षा और अधिगम", "Pendidikan & belajar", "Éducation et apprentissage", "Bildung & Lernen", "Istruzione e apprendimento"]), alt: ["教育", "学習", "勉強", "education", "learning"] },
   { id: "hobbies-making", labels: l13(["Hobbies & making", "趣味・ものづくり", "취미·만들기", "爱好与创作", "嗜好與創作", "Aficiones y creación", "Hobbies e criação", "الهوايات والصناعة اليدوية", "शौक और निर्माण", "Hobi & kerajinan", "Loisirs et création", "Hobbys & Selbermachen", "Hobby e fai da te"]), alt: ["趣味", "ものづくり", "hobby", "DIY", "maker"] },
 ];
@@ -68,6 +70,7 @@ const FIELDS: Concept[] = [
 // 0.21.0 で足した12言語の分野の名前。順序: ru tr fa ur bn vi th fil sw mr te ta
 const MORE_LANGS = ["ru", "tr", "fa", "ur", "bn", "vi", "th", "fil", "sw", "mr", "te", "ta"] as const;
 const MORE_FIELD_LABELS: Record<string, string[]> = {
+  news: ["Новости", "Haberler", "اخبار", "خبریں", "সংবাদ", "Tin tức", "ข่าว", "Balita", "Habari", "बातम्या", "వార్తలు", "செய்திகள்"],
   technology: ["Технологии", "Teknoloji", "فناوری", "ٹیکنالوجی", "প্রযুক্তি", "Công nghệ", "เทคโนโลยี", "Teknolohiya", "Teknolojia", "तंत्रज्ञान", "సాంకేతికత", "தொழில்நுட்பம்"],
   "software-dev": ["Разработка ПО", "Yazılım geliştirme", "توسعه نرم‌افزار", "سافٹ ویئر ڈیولپمنٹ", "সফটওয়্যার ডেভেলপমেন্ট", "Phát triển phần mềm", "การพัฒนาซอฟต์แวร์", "Pagbuo ng software", "Uundaji wa programu", "सॉफ्टवेअर विकास", "సాఫ్ట్‌వేర్ అభివృద్ధి", "மென்பொருள் உருவாக்கம்"],
   "ai-data": ["ИИ и данные", "Yapay zekâ ve veri", "هوش مصنوعی و داده", "مصنوعی ذہانت اور ڈیٹا", "এআই ও ডেটা", "AI và dữ liệu", "AI และข้อมูล", "AI at datos", "AI na data", "एआय आणि डेटा", "ఏఐ మరియు డేటా", "செயற்கை நுண்ணறிவு & தரவு"],
@@ -83,18 +86,23 @@ const MORE_FIELD_LABELS: Record<string, string[]> = {
   games: ["Игры", "Oyunlar", "بازی‌ها", "گیمز", "গেমস", "Trò chơi", "เกม", "Mga laro", "Michezo ya video", "गेम्स", "గేమ్స్", "கேம்கள்"],
   sports: ["Спорт", "Spor", "ورزش", "کھیل", "খেলাধুলা", "Thể thao", "กีฬา", "Palakasan", "Michezo", "खेळ", "క్రీడలు", "விளையாட்டு"],
   lifestyle: ["Образ жизни", "Yaşam tarzı", "سبک زندگی", "طرز زندگی", "জীবনধারা", "Phong cách sống", "ไลฟ์สไตล์", "Pamumuhay", "Mtindo wa maisha", "जीवनशैली", "జీవనశైలి", "வாழ்க்கை முறை"],
-  "travel-regional": ["Путешествия и места", "Seyahat ve yerler", "سفر و مکان‌ها", "سفر اور مقامات", "ভ্রমণ ও স্থান", "Du lịch và địa phương", "ท่องเที่ยวและท้องถิ่น", "Paglalakbay at mga lugar", "Safari na maeneo", "प्रवास आणि ठिकाणे", "ప్రయాణం మరియు ప్రదేశాలు", "பயணம் & இடங்கள்"],
+  "travel-regional": ["Путешествия и активный отдых", "Seyahat ve açık hava", "سفر و طبیعت‌گردی", "سفر اور آؤٹ ڈور", "ভ্রমণ ও আউটডোর", "Du lịch và dã ngoại", "ท่องเที่ยวและกิจกรรมกลางแจ้ง", "Paglalakbay at outdoor", "Safari na shughuli za nje", "प्रवास आणि आउटडोअर", "ప్రయాణం మరియు అవుట్‌డోర్", "பயணம் & வெளிப்புறச் செயல்பாடுகள்"],
   education: ["Образование и обучение", "Eğitim ve öğrenme", "آموزش و یادگیری", "تعلیم اور سیکھنا", "শিক্ষা ও শেখা", "Giáo dục và học tập", "การศึกษาและการเรียนรู้", "Edukasyon at pag-aaral", "Elimu na kujifunza", "शिक्षण आणि अध्ययन", "విద్య మరియు అభ్యాసం", "கல்வி & கற்றல்"],
   "hobbies-making": ["Хобби и творчество", "Hobiler ve üretim", "سرگرمی‌ها و ساختن", "مشاغل اور تخلیق", "শখ ও সৃজন", "Sở thích và tự làm", "งานอดิเรกและงานประดิษฐ์", "Mga hilig at paggawa", "Mambo ya kupenda na ufundi", "छंद आणि निर्मिती", "అభిరుచులు మరియు తయారీ", "பொழுதுபோக்குகள் & உருவாக்கம்"],
 };
 for (const f of FIELDS) MORE_LANGS.forEach((lang, i) => (f.labels[lang] = MORE_FIELD_LABELS[f.id]?.[i] ?? f.labels.en));
 
 type Sub = [id: string, broader: string, en: string, ja: string, alt?: string[], related?: string[]];
+// 列を足す画面には、この並びのまま出る
 const SUBS: Sub[] = [
+  ["general-news", "news", "General news", "総合ニュース", ["top stories", "主要ニュース", "トップニュース"]],
+  ["world-news", "news", "World news", "国際ニュース", ["国際", "world", "international"]],
+  ["local", "news", "Local & regional", "地域・ローカル", ["地域", "地方", "ローカル", "local news"]],
   ["gadgets", "technology", "Gadgets", "ガジェット", ["devices", "デバイス", "スマートフォン", "smartphone"]],
-  ["web", "technology", "The web", "ウェブ", ["internet", "インターネット"]],
+  ["web", "technology", "Internet & social media", "インターネット・SNS", ["the web", "web", "ウェブ", "internet", "インターネット", "SNS", "social media", "ソーシャルメディア"]],
   ["security", "technology", "Security", "セキュリティ", ["cybersecurity", "サイバーセキュリティ", "infosec"], ["software-dev"]],
   ["mobile", "technology", "Mobile", "モバイル", ["iPhone", "Android"], ["gadgets"]],
+  ["os-platforms", "technology", "Operating systems & platforms", "OS・プラットフォーム", ["operating system", "オペレーティングシステム", "Windows", "macOS", "iOS", "Linux", "ChromeOS"], ["mobile"]],
   ["programming-languages", "software-dev", "Programming languages", "プログラミング言語", ["TypeScript", "Python", "Rust", "JavaScript", "Go"]],
   ["web-dev", "software-dev", "Web development", "ウェブ開発", ["frontend", "フロントエンド", "CSS", "HTML"], ["web"]],
   ["open-source", "software-dev", "Open source", "オープンソース", ["OSS", "GitHub"]],
@@ -104,70 +112,78 @@ const SUBS: Sub[] = [
   ["data-science", "ai-data", "Data science", "データサイエンス", ["データ分析", "data analysis", "statistics", "統計"]],
   ["space-astronomy", "science", "Space & astronomy", "宇宙・天文", ["宇宙", "天文", "space", "astronomy", "天体観測"]],
   ["physics", "science", "Physics", "物理学", ["物理", "quantum", "量子"]],
+  ["chemistry", "science", "Chemistry", "化学", ["有機化学", "organic chemistry", "materials science", "材料科学"], ["physics"]],
   ["mathematics", "science", "Mathematics", "数学", ["math", "maths", "mathematics", "数理", "定理", "theorem"]],
-  ["psychology", "science", "Psychology", "心理学", ["psychology", "心理", "行動科学", "behavioral science"], ["neuroscience", "mental-health"]],
   ["biology", "science", "Biology", "生物学", ["生物", "genetics", "遺伝"], ["medicine"]],
-  ["neuroscience", "science", "Neuroscience", "脳科学", ["脳", "brain", "認知科学", "cognitive science"], ["sleep", "mental-health"]],
+  ["earth-science", "science", "Earth science", "地球科学", ["geology", "地質学", "地質", "oceanography", "海洋学", "volcano", "火山", "地学"], ["climate", "disaster-weather"]],
+  ["neuroscience", "science", "Neuroscience", "脳科学", ["脳", "brain", "認知科学", "cognitive science"], ["mental-health"]],
+  ["psychology", "science", "Psychology", "心理学", ["psychology", "心理", "行動科学", "behavioral science"], ["neuroscience", "mental-health"]],
   ["medicine", "health", "Medicine", "医学", ["医療", "医学研究"]],
+  ["public-health", "health", "Public health & infectious diseases", "公衆衛生・感染症", ["public health", "公衆衛生", "感染症", "infectious disease", "infectious diseases", "epidemiology", "疫学", "vaccine", "ワクチン", "pandemic", "パンデミック"], ["medicine"]],
   ["nutrition", "health", "Nutrition", "栄養", ["diet", "食事", "栄養学"], ["food-cooking"]],
-  ["mental-health", "health", "Mental health", "メンタルヘルス", ["心の健康", "ストレス", "stress"]],
-  ["sleep", "health", "Sleep", "睡眠", ["眠り"], ["neuroscience"]],
+  ["mental-health", "health", "Mental health & sleep", "メンタルヘルス・睡眠", ["mental health", "メンタルヘルス", "心の健康", "ストレス", "stress", "sleep", "睡眠", "眠り"], ["neuroscience"]],
+  ["fitness", "health", "Fitness", "フィットネス", ["exercise", "workout", "運動", "筋トレ", "ランニング"], ["sports"]],
   ["climate", "environment", "Climate", "気候変動", ["climate change", "温暖化", "気候"]],
   ["energy", "environment", "Energy", "エネルギー", ["再生可能エネルギー", "renewables", "電力"]],
+  ["nature", "environment", "Nature & biodiversity", "自然・生物多様性", ["biodiversity", "生物多様性", "wildlife", "野生動物", "自然保護", "nature conservation", "生態系", "ecosystem"], ["biology"]],
+  ["disaster-weather", "environment", "Weather & disasters", "気象・防災", ["weather", "天気", "気象", "防災", "disaster", "地震", "earthquake", "台風", "hurricane"], ["climate"]],
   ["startups", "business", "Startups", "スタートアップ", ["起業", "venture", "ベンチャー"], ["technology"]],
   ["management", "business", "Management", "マネジメント", ["経営", "組織", "leadership", "リーダーシップ", "意思決定"]],
   ["marketing", "business", "Marketing", "マーケティング", ["広告", "branding", "ブランディング"]],
-  ["economics", "business", "Economics", "経済学", ["economics", "経済政策", "インフレ", "inflation", "GDP"], ["finance"]],
+  ["economics", "business", "Economy & economic policy", "経済・経済政策", ["economics", "経済学", "経済政策", "economic policy", "インフレ", "inflation", "GDP"], ["finance"]],
+  ["careers", "business", "Jobs & careers", "仕事・キャリア", ["jobs", "careers", "就職", "転職", "キャリア"], ["education"]],
   ["investing", "finance", "Investing", "投資", ["株式", "stocks", "資産運用"]],
   ["personal-finance", "finance", "Personal finance", "家計・個人の金融", ["家計", "節約", "確定申告", "税金", "tax", "帳簿", "budget"]],
   ["crypto", "finance", "Crypto", "暗号資産", ["bitcoin", "ビットコイン", "blockchain", "ブロックチェーン", "仮想通貨"]],
-  ["world-news", "politics-society", "World news", "国際ニュース", ["国際", "world", "international"]],
-  ["domestic-politics", "politics-society", "Domestic politics", "国内政治", ["選挙", "election", "国会"]],
+  ["domestic-politics", "politics-society", "Politics & policy by country", "各国の政治・政策", ["domestic politics", "国内政治", "選挙", "election", "国会"]],
+  ["defense", "politics-society", "Security & defense", "安全保障・防衛", ["安全保障", "防衛", "軍事", "defense", "defence", "military", "national security"], ["world-news"]],
   ["law", "politics-society", "Law", "法律", ["法", "legal", "裁判"]],
-  ["books-reading", "culture-humanities", "Books & reading", "本・読書", ["読書", "本", "books", "reading", "書評", "読書ノート"], ["education"]],
+  ["social-issues", "politics-society", "Social issues & human rights", "社会問題・人権", ["社会問題", "人権", "social issues", "human rights", "貧困", "poverty", "格差", "inequality", "ジェンダー", "gender equality"], ["law"]],
+  ["literature", "culture-humanities", "Books & literature", "本・文学", ["literature", "文学", "poetry", "詩", "小説", "fiction", "books & reading", "本・読書", "読書", "本", "books", "reading", "書評", "読書ノート"], ["education"]],
   ["history", "culture-humanities", "History", "歴史", ["歴史学"]],
   ["philosophy", "culture-humanities", "Philosophy", "哲学", ["倫理", "ethics", "思想", "古典"]],
   ["linguistics", "culture-humanities", "Linguistics", "言語学", ["linguistics", "語源", "etymology", "文法", "grammar"], ["language-learning"]],
+  ["religion", "culture-humanities", "Religion & spirituality", "宗教・精神文化", ["religion", "spirituality", "宗教", "astrology", "占い"], ["philosophy"]],
+  ["fine-art", "design-art", "Fine art", "美術・アート", ["美術", "現代美術", "contemporary art", "絵画", "painting", "彫刻", "sculpture", "美術館", "art museum", "展覧会"]],
   ["ui-ux", "design-art", "UI/UX", "UI・UX", ["UX", "UI", "user experience", "ユーザー体験", "インターフェース"], ["web-dev"]],
   ["typography", "design-art", "Typography", "タイポグラフィ", ["フォント", "font", "書体"]],
   ["illustration", "design-art", "Illustration", "イラスト", ["drawing", "絵"]],
   ["architecture", "design-art", "Architecture", "建築", ["建築デザイン"]],
   ["film", "entertainment", "Film", "映画", ["movies", "cinema"]],
   ["music", "entertainment", "Music", "音楽", ["音楽制作"]],
-  ["anime-manga", "entertainment", "Anime & manga", "アニメ・マンガ", ["アニメ", "マンガ", "漫画", "anime", "manga"]],
+  ["anime-manga", "entertainment", "Anime & manga", "アニメ・漫画", ["アニメ", "マンガ", "漫画", "anime", "manga"]],
   ["tv", "entertainment", "TV & streaming", "テレビ・配信", ["ドラマ", "drama", "streaming", "配信"]],
   ["video-games", "games", "Video games", "ビデオゲーム", ["コンソール", "PC games", "Nintendo", "PlayStation"]],
   ["board-games", "games", "Board games", "ボードゲーム", ["boardgame", "テーブルゲーム", "ボドゲ"]],
+  ["esports", "games", "Esports", "eスポーツ", ["e-sports", "competitive gaming", "League of Legends", "Valorant"], ["sports", "video-games"]],
   ["football", "sports", "Football", "サッカー", ["soccer"]],
   ["baseball", "sports", "Baseball", "野球", ["MLB", "プロ野球"]],
-  ["food-cooking", "lifestyle", "Food & cooking", "料理・食", ["料理", "レシピ", "recipe", "cooking", "food", "グルメ"]],
-  ["home", "lifestyle", "Home", "住まい", ["インテリア", "interior", "家事"]],
-  ["parenting", "lifestyle", "Parenting", "子育て", ["育児", "家族"]],
-  ["productivity", "lifestyle", "Productivity", "仕事術・生産性", ["生産性", "仕事術", "PKM", "ノート術", "note-taking", "Obsidian", "習慣", "habits", "集中"], ["education"]],
-  ["travel", "travel-regional", "Travel", "旅行", ["trip", "観光", "旅"]],
-  ["local", "travel-regional", "Local & regional", "地域・ローカル", ["地方", "ローカル"]],
-  ["learning", "education", "Learning", "学び方", ["勉強法", "study", "記憶", "memory"]],
-  ["edtech", "education", "EdTech", "教育テック", ["eラーニング", "e-learning"]],
-  ["diy-electronics", "hobbies-making", "DIY electronics", "電子工作", ["Arduino", "Raspberry Pi", "ラズパイ", "maker"]],
-  ["photography", "hobbies-making", "Photography", "写真", ["カメラ", "camera"]],
-  ["crafts", "hobbies-making", "Crafts", "手芸・クラフト", ["手芸", "craft", "工作"]],
-  ["cars", "lifestyle", "Cars & mobility", "自動車・モビリティ", ["cars", "automotive", "EV", "電気自動車", "車", "クルマ"], ["technology", "energy"]],
-  ["fashion-beauty", "lifestyle", "Fashion & beauty", "ファッション・美容", ["fashion", "beauty", "ファッション", "美容", "コスメ"]],
-  ["fitness", "health", "Fitness", "フィットネス", ["exercise", "workout", "運動", "筋トレ", "ランニング"], ["sports"]],
-  ["literature", "culture-humanities", "Literature", "文学", ["poetry", "詩", "小説", "fiction"], ["books-reading"]],
-  ["religion", "culture-humanities", "Religion & spirituality", "宗教・精神文化", ["religion", "spirituality", "宗教", "astrology", "占い"], ["philosophy"]],
-  ["schools", "education", "Schools & teaching", "学校・教育現場", ["school", "teachers", "学校", "教員", "教師"]],
-  ["higher-ed", "education", "Universities & study abroad", "大学・留学", ["university", "college", "study abroad", "大学", "留学"]],
-  ["careers", "business", "Jobs & careers", "仕事・キャリア", ["jobs", "careers", "就職", "転職", "キャリア"], ["education"]],
+  ["american-football", "sports", "American football", "アメリカンフットボール", ["NFL", "アメフト", "Super Bowl", "スーパーボウル"]],
   ["cricket", "sports", "Cricket", "クリケット", ["IPL"]],
   ["basketball", "sports", "Basketball", "バスケットボール", ["NBA", "バスケ"]],
   ["motorsport", "sports", "Motorsport", "モータースポーツ", ["F1", "Formula 1", "MotoGP", "IndyCar", "WRC", "モータースポーツ", "レース"]],
   ["tennis", "sports", "Tennis", "テニス", ["ATP", "WTA", "Wimbledon", "ウィンブルドン", "全豪オープン", "全仏オープン", "全米オープン", "Grand Slam"]],
+  ["golf", "sports", "Golf", "ゴルフ", ["PGA", "LPGA", "PGA Tour"]],
   ["rugby", "sports", "Rugby", "ラグビー", ["rugby union", "rugby league", "Six Nations"]],
   ["combat-sports", "sports", "Combat sports", "格闘技", ["boxing", "ボクシング", "MMA", "UFC", "柔道", "judo", "相撲", "sumo", "wrestling", "レスリング"]],
-  ["esports", "games", "Esports", "eスポーツ", ["e-sports", "competitive gaming", "League of Legends", "Valorant"], ["sports", "video-games"]],
+  ["food-cooking", "lifestyle", "Food & cooking", "料理・食", ["料理", "レシピ", "recipe", "cooking", "food", "グルメ"]],
+  ["home", "lifestyle", "Home", "住まい", ["インテリア", "interior", "家事"]],
+  ["parenting", "lifestyle", "Parenting", "子育て", ["育児", "家族"]],
+  ["pets", "lifestyle", "Pets & animals", "ペット・動物", ["pets", "ペット", "動物", "dogs", "cats", "愛犬", "愛猫"], ["nature"]],
+  ["productivity", "lifestyle", "Productivity", "仕事術・生産性", ["生産性", "仕事術", "PKM", "ノート術", "note-taking", "Obsidian", "習慣", "habits", "集中"], ["education"]],
+  ["cars", "lifestyle", "Cars & mobility", "自動車・モビリティ", ["cars", "automotive", "EV", "電気自動車", "車", "クルマ"], ["technology", "energy"]],
+  ["fashion-beauty", "lifestyle", "Fashion & beauty", "ファッション・美容", ["fashion", "beauty", "ファッション", "美容", "コスメ"]],
+  ["travel", "travel-regional", "Travel", "旅行", ["trip", "観光", "旅"]],
+  ["outdoors", "travel-regional", "Outdoors & hiking", "アウトドア・登山", ["outdoors", "アウトドア", "登山", "hiking", "mountaineering", "キャンプ", "camping", "トレッキング", "trekking"], ["nature", "fitness"]],
+  ["learning", "education", "Learning", "学び方", ["勉強法", "study", "記憶", "memory"]],
+  ["edtech", "education", "EdTech", "教育テック", ["eラーニング", "e-learning"]],
+  ["schools", "education", "Schools & teaching", "学校・教育現場", ["school", "teachers", "学校", "教員", "教師"]],
+  ["higher-ed", "education", "Universities & study abroad", "大学・留学", ["university", "college", "study abroad", "大学", "留学"]],
   ["language-learning", "education", "Language learning", "語学学習", ["語学", "英語学習", "foreign languages", "外国語", "英会話"], ["learning"]],
-  ["disaster-weather", "environment", "Weather & disasters", "気象・防災", ["weather", "天気", "気象", "防災", "disaster", "地震", "earthquake", "台風", "hurricane"], ["climate"]],
+  ["diy-electronics", "hobbies-making", "DIY electronics", "電子工作", ["Arduino", "Raspberry Pi", "ラズパイ", "maker"]],
+  ["gardening", "hobbies-making", "Gardening", "園芸", ["ガーデニング", "家庭菜園", "gardens"], ["nature", "home"]],
+  ["photography", "hobbies-making", "Photography", "写真", ["カメラ", "camera"]],
+  ["crafts", "hobbies-making", "Crafts", "手芸・クラフト", ["手芸", "craft", "工作"]],
 ];
 
 export const VOCAB: Concept[] = [
@@ -204,6 +220,20 @@ export function topField(id: string): string {
 
 export function normalizeTerm(s: string): string {
   return s.normalize("NFKC").toLowerCase().replace(/^#/, "").replace(/[\s_\-・/]+/g, "");
+}
+
+/** なくした話題 → まとめた先の話題。利用者の設定に残っている古い id を読み替える */
+export const MERGED_CONCEPTS: Readonly<Record<string, string>> = { sleep: "mental-health", "books-reading": "literature" };
+
+/** 記事の列を決めるとき、並びの先頭のタグより優先する話題 */
+const LEADING = ["general-news", "defense"];
+
+/**
+ * フィードの主な話題。ふつうは先頭のタグ。0.37 で足した話題は、それを知らない前の版でも列の名前が崩れないように、
+ * カタログでは前からある話題の後ろに書いてある。そのうち分野が変わるものだけ、ここで先に見る
+ */
+export function mainTopic(tags: readonly string[]): string {
+  return LEADING.find((t) => tags.includes(t)) ?? tags[0] ?? "";
 }
 
 /** 表記（どの言語の代表・別の表記でも）→ 概念 id */

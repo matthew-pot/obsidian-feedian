@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.37.0 — 2026-12-20
+
+- **Fields and topics reorganized.** News is a new field, with general, world, and local news. There are now 19 fields and 89 topics. New topics: operating systems & platforms, chemistry, earth science, public health & infectious diseases, nature & biodiversity, security & defense, social issues & human rights, fine art, American football, golf, pets & animals, outdoors & hiking, and gardening.
+- Mental health and sleep are now one topic, and so are books and literature. Travel & places is now Travel & outdoors. Columns you added, their order and the names you gave them carry over.
+- News feeds that were placed automatically in Politics & society or Travel & places move to the News column. Feeds you moved yourself, and feeds subscribed from a tag such as "politics", stay where they are.
+- Fifteen topics that had no feeds, such as chemistry, mathematics, psychology, tennis, golf, pets and language learning, now have some. 79 feeds were added to the catalog.
+
 ## 0.36.0 — 2026-12-18
 
 - **Make a note of the original article.** A new button in the article popup, next to **Read the original** (and the command "Make a note of the original article"), makes a note beside the article's note, named "Title (original)", with the original web page embedded in it as it appears on the site. The note also links to the page and to the article's note, because some sites refuse to be shown inside a note. Pressing the button again opens the note you already made.

@@ -1,5 +1,5 @@
 // 地域：同じ言語でも、国によって関心は違う（英語ならアメリカ・イギリス・インド、スペイン語ならスペイン・メキシコ・アルゼンチン）。
-// 政治・社会、スポーツ、経済、教育、暮らし、旅行・地域、エンタメは特に国ごとの差が大きい。
+// ニュース、政治・社会、スポーツ、経済、教育、暮らし、旅行、エンタメは特に国ごとの差が大きい。
 // 利用者は自分の国や関心のある国・地域を（複数）選び、カタログの各フィードには主な読者の国（region）を付ける。
 // 国際的に読まれる媒体（テクノロジー・科学など）は region を空にする。
 
@@ -47,7 +47,7 @@ export const MAIN_REGIONS: Record<string, string[]> = {
 };
 
 /** 国によって関心が大きく違う分野 */
-export const REGIONAL_FIELDS = new Set(["politics-society", "sports", "business", "finance", "education", "lifestyle", "travel-regional", "entertainment"]);
+export const REGIONAL_FIELDS = new Set(["news", "politics-society", "sports", "business", "finance", "education", "lifestyle", "travel-regional", "entertainment"]);
 
 /** 端末の言語設定とタイムゾーンから、利用者の国を推定する（初期値。わからなければ空） */
 export function guessRegions(locales: readonly string[] = navigatorLocales(), timeZone = currentTimeZone()): string[] {

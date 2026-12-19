@@ -14,7 +14,8 @@ import { parseXSource, xReady, xSourceUrl, isXUrl, fetchXPosts, xMe, xUserByName
 import { parseFeed, discoverFeeds, discoverIcons, youtubeFeedUrl, youtubeNoShorts, htmlToText, type ParsedFeed, type ParsedItem } from "./feeds/parse";
 import { clampLead, leadFromWeights } from "./catalog/priority";
 import { languageOrder, resolveTag, tagQuotas, searchCatalog, suggestFeeds, type Catalog, type CatalogFeed, type SearchHit, type Suggestion } from "./catalog/catalog";
-import { topField, normalizeTerm } from "./catalog/vocab";
+import { mainTopic, topField, normalizeTerm } from "./catalog/vocab";
+import { moveNewsFeeds, renameMergedTopics } from "./catalog/migrate";
 import { askAI, localReady, type AskEngineId } from "./ai";
 import { askInput, askNoteEntry, askSystemPrompt, type AskTurn } from "./ask";
 import { formatDateTime } from "./view/time";
@@ -57,7 +58,7 @@ import { folderFilter, syncIgnore } from "./ignore";
 import { LANG_NAMES, normalizeLang, pickLang, sameLanguage, sameTarget, spanishFor, supportsTarget, targetForUi } from "./languages";
 
 /** 設定の移行の番号（loadAll を参照） */
-const SETTINGS_VERSION = 4;
+const SETTINGS_VERSION = 5;
 const CATALOG_URL = "https://raw.githubusercontent.com/matthew-pot/obsidian-feedian/main/catalog/feeds.json";
 const FIRST_FETCH_LIMIT = 20;
 /** quiet：うまくいかなくても知らせない（次の候補を試すとき）。onAdded：購読した（または購読済みの）フィード */
@@ -385,6 +386,9 @@ export default class FeedianPlugin extends Plugin {
     // スペイン語を地域で分ける前に選んでいた設定
     if (this.settings.translation.target === "es") this.settings.translation.target = spanishFor(navigator.language);
     this.data = { ...raw, settings: this.settings, seen: raw.seen ?? {}, settingsVersion: SETTINGS_VERSION };
+    // 0.36 まで：「ニュース」の分野がなく、「睡眠」「本・読書」は独立した話題だった
+    renameMergedTopics(this.settings);
+    if (version < 5) moveNewsFeeds(this.settings, (url) => this.catalogTagsByUrl().get(url));
   }
 
   async saveAll(): Promise<void> {
@@ -1624,7 +1628,7 @@ export default class FeedianPlugin extends Plugin {
       siteUrl: f.siteUrl,
       lang: f.lang,
       kind: f.kind,
-      group: topField(concept || f.tags[0] || ""),
+      group: topField(concept || mainTopic(f.tags)),
       fulltext: f.fulltext,
       fromTag: viaTag,
     };
@@ -1687,7 +1691,7 @@ export default class FeedianPlugin extends Plugin {
         ...(lang ? { lang } : {}),
         kind: it.kind,
         // 列が分からなければ、カタログにあるフィードはその分野の列にする
-        group: it.group || topField(this.catalogTagsByUrl().get(it.url)?.[0] ?? ""),
+        group: it.group || topField(mainTopic(this.catalogTagsByUrl().get(it.url) ?? [])),
         ...(it.fulltext ? { fulltext: it.fulltext } : {}),
         ...(it.watch ? { watch: it.watch } : {}),
         ...(it.also ? { also: it.also } : {}),

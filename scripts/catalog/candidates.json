@@ -214,7 +214,8 @@
     "ownership": "public",
     "tags": [
       "politics-society",
-      "world-news"
+      "world-news",
+      "general-news"
     ]
   },
   {
@@ -416,7 +417,8 @@
     "nature": "news",
     "ownership": "public",
     "tags": [
-      "politics-society"
+      "politics-society",
+      "social-issues"
     ]
   },
   {
@@ -526,7 +528,8 @@
     "kind": "article",
     "nature": "news",
     "tags": [
-      "politics-society"
+      "politics-society",
+      "general-news"
     ]
   },
   {
@@ -611,7 +614,8 @@
     "kind": "article",
     "nature": "news",
     "tags": [
-      "politics-society"
+      "politics-society",
+      "general-news"
     ]
   },
   {
@@ -643,7 +647,8 @@
     "kind": "article",
     "nature": "news",
     "tags": [
-      "politics-society"
+      "politics-society",
+      "general-news"
     ]
   },
   {
@@ -708,7 +713,8 @@
     "nature": "news",
     "ownership": "state",
     "tags": [
-      "politics-society"
+      "politics-society",
+      "general-news"
     ]
   },
   {
@@ -729,7 +735,8 @@
     "kind": "article",
     "nature": "news",
     "tags": [
-      "politics-society"
+      "politics-society",
+      "general-news"
     ]
   },
   {
@@ -762,7 +769,8 @@
     "nature": "news",
     "ownership": "public",
     "tags": [
-      "politics-society"
+      "politics-society",
+      "general-news"
     ]
   },
   {
@@ -782,7 +790,8 @@
     "kind": "article",
     "nature": "news",
     "tags": [
-      "politics-society"
+      "politics-society",
+      "general-news"
     ]
   },
   {
@@ -1092,7 +1101,8 @@
     "kind": "article",
     "nature": "official",
     "tags": [
-      "health"
+      "health",
+      "public-health"
     ]
   },
   {
@@ -1132,7 +1142,8 @@
     "kind": "article",
     "nature": "media",
     "tags": [
-      "politics-society"
+      "politics-society",
+      "general-news"
     ]
   },
   {
@@ -1142,7 +1153,8 @@
     "kind": "article",
     "nature": "media",
     "tags": [
-      "politics-society"
+      "politics-society",
+      "general-news"
     ]
   },
   {
@@ -1162,7 +1174,7 @@
     "kind": "article",
     "nature": "media",
     "tags": [
-      "books-reading"
+      "literature"
     ]
   },
   {
@@ -1567,7 +1579,8 @@
     "nature": "media",
     "ownership": "public",
     "tags": [
-      "politics-society"
+      "politics-society",
+      "general-news"
     ]
   },
   {
@@ -1578,7 +1591,8 @@
     "nature": "news",
     "ownership": "state",
     "tags": [
-      "politics-society"
+      "politics-society",
+      "general-news"
     ]
   },
   {
@@ -1770,7 +1784,8 @@
     "nature": "news",
     "ownership": "state",
     "tags": [
-      "politics-society"
+      "politics-society",
+      "general-news"
     ]
   },
   {
@@ -1850,7 +1865,8 @@
     "kind": "article",
     "nature": "news",
     "tags": [
-      "politics-society"
+      "politics-society",
+      "general-news"
     ]
   },
   {
@@ -1880,7 +1896,8 @@
     "kind": "article",
     "nature": "news",
     "tags": [
-      "politics-society"
+      "politics-society",
+      "general-news"
     ]
   },
   {
@@ -1920,7 +1937,8 @@
     "kind": "article",
     "nature": "media",
     "tags": [
-      "politics-society"
+      "politics-society",
+      "general-news"
     ]
   },
   {
@@ -2136,7 +2154,8 @@
     "kind": "article",
     "nature": "news",
     "tags": [
-      "politics-society"
+      "politics-society",
+      "general-news"
     ]
   },
   {
@@ -2156,7 +2175,8 @@
     "kind": "article",
     "nature": "media",
     "tags": [
-      "politics-society"
+      "politics-society",
+      "general-news"
     ]
   },
   {
@@ -2247,7 +2267,8 @@
     "kind": "article",
     "nature": "media",
     "tags": [
-      "politics-society"
+      "politics-society",
+      "general-news"
     ]
   },
   {
@@ -2289,7 +2310,8 @@
     "nature": "news",
     "ownership": "public",
     "tags": [
-      "politics-society"
+      "politics-society",
+      "general-news"
     ]
   },
   {
@@ -2321,7 +2343,8 @@
     "nature": "news",
     "ownership": "public",
     "tags": [
-      "politics-society"
+      "politics-society",
+      "general-news"
     ]
   },
   {
@@ -2486,7 +2509,8 @@
     "kind": "article",
     "nature": "news",
     "tags": [
-      "politics-society"
+      "politics-society",
+      "general-news"
     ]
   },
   {
@@ -2743,7 +2767,7 @@
     "kind": "article",
     "nature": "news",
     "tags": [
-      "books-reading",
+      "literature",
       "culture-humanities"
     ]
   },
@@ -2797,7 +2821,8 @@
     "kind": "article",
     "nature": "media",
     "tags": [
-      "design-art"
+      "design-art",
+      "fine-art"
     ]
   },
   {
@@ -2807,7 +2832,8 @@
     "kind": "article",
     "nature": "media",
     "tags": [
-      "design-art"
+      "design-art",
+      "fine-art"
     ]
   },
   {
@@ -3094,7 +3120,8 @@
     "kind": "article",
     "nature": "media",
     "tags": [
-      "politics-society"
+      "politics-society",
+      "general-news"
     ]
   },
   {
@@ -3104,7 +3131,8 @@
     "kind": "article",
     "nature": "media",
     "tags": [
-      "politics-society"
+      "politics-society",
+      "general-news"
     ]
   },
   {
@@ -3114,7 +3142,8 @@
     "kind": "article",
     "nature": "media",
     "tags": [
-      "politics-society"
+      "politics-society",
+      "general-news"
     ]
   },
   {
@@ -3124,7 +3153,8 @@
     "kind": "article",
     "nature": "media",
     "tags": [
-      "politics-society"
+      "politics-society",
+      "general-news"
     ]
   },
   {
@@ -3134,7 +3164,8 @@
     "kind": "article",
     "nature": "media",
     "tags": [
-      "politics-society"
+      "politics-society",
+      "general-news"
     ]
   },
   {
@@ -3144,7 +3175,7 @@
     "kind": "article",
     "nature": "media",
     "tags": [
-      "books-reading"
+      "literature"
     ]
   },
   {
@@ -3502,7 +3533,8 @@
     "nature": "official",
     "tags": [
       "health",
-      "medicine"
+      "medicine",
+      "public-health"
     ]
   },
   {
@@ -3512,7 +3544,8 @@
     "kind": "article",
     "nature": "media",
     "tags": [
-      "environment"
+      "environment",
+      "nature"
     ]
   },
   {
@@ -3592,7 +3625,8 @@
     "kind": "article",
     "nature": "media",
     "tags": [
-      "politics-society"
+      "politics-society",
+      "general-news"
     ]
   },
   {
@@ -3603,7 +3637,8 @@
     "nature": "news",
     "ownership": "public",
     "tags": [
-      "politics-society"
+      "politics-society",
+      "general-news"
     ]
   },
   {
@@ -3624,7 +3659,7 @@
     "kind": "article",
     "nature": "media",
     "tags": [
-      "books-reading"
+      "literature"
     ]
   },
   {
@@ -3644,7 +3679,8 @@
     "kind": "article",
     "nature": "media",
     "tags": [
-      "design-art"
+      "design-art",
+      "fine-art"
     ]
   },
   {
@@ -3856,7 +3892,8 @@
     "kind": "article",
     "nature": "media",
     "tags": [
-      "environment"
+      "environment",
+      "nature"
     ]
   },
   {
@@ -3917,7 +3954,8 @@
     "kind": "article",
     "nature": "media",
     "tags": [
-      "politics-society"
+      "politics-society",
+      "general-news"
     ]
   },
   {
@@ -4209,7 +4247,8 @@
     "kind": "article",
     "nature": "media",
     "tags": [
-      "politics-society"
+      "politics-society",
+      "general-news"
     ]
   },
   {
@@ -4219,7 +4258,8 @@
     "kind": "article",
     "nature": "media",
     "tags": [
-      "politics-society"
+      "politics-society",
+      "general-news"
     ]
   },
   {
@@ -4230,7 +4270,8 @@
     "nature": "news",
     "ownership": "public",
     "tags": [
-      "politics-society"
+      "politics-society",
+      "general-news"
     ]
   },
   {
@@ -4241,7 +4282,8 @@
     "nature": "news",
     "ownership": "public",
     "tags": [
-      "politics-society"
+      "politics-society",
+      "general-news"
     ]
   },
   {
@@ -4261,7 +4303,8 @@
     "kind": "article",
     "nature": "media",
     "tags": [
-      "design-art"
+      "design-art",
+      "fine-art"
     ]
   },
   {
@@ -4619,7 +4662,8 @@
     "kind": "article",
     "nature": "media",
     "tags": [
-      "politics-society"
+      "politics-society",
+      "general-news"
     ]
   },
   {
@@ -4629,7 +4673,8 @@
     "kind": "article",
     "nature": "media",
     "tags": [
-      "politics-society"
+      "politics-society",
+      "general-news"
     ]
   },
   {
@@ -4639,7 +4684,8 @@
     "kind": "article",
     "nature": "media",
     "tags": [
-      "politics-society"
+      "politics-society",
+      "general-news"
     ]
   },
   {
@@ -4650,7 +4696,8 @@
     "nature": "news",
     "ownership": "public",
     "tags": [
-      "politics-society"
+      "politics-society",
+      "general-news"
     ]
   },
   {
@@ -4660,7 +4707,8 @@
     "kind": "article",
     "nature": "media",
     "tags": [
-      "politics-society"
+      "politics-society",
+      "general-news"
     ]
   },
   {
@@ -4671,7 +4719,8 @@
     "nature": "news",
     "ownership": "public",
     "tags": [
-      "politics-society"
+      "politics-society",
+      "general-news"
     ]
   },
   {
@@ -4722,7 +4771,8 @@
     "kind": "article",
     "nature": "media",
     "tags": [
-      "design-art"
+      "design-art",
+      "fine-art"
     ]
   },
   {
@@ -5017,7 +5067,8 @@
     "kind": "article",
     "nature": "media",
     "tags": [
-      "politics-society"
+      "politics-society",
+      "general-news"
     ]
   },
   {
@@ -5027,7 +5078,8 @@
     "kind": "article",
     "nature": "media",
     "tags": [
-      "politics-society"
+      "politics-society",
+      "general-news"
     ]
   },
   {
@@ -5038,7 +5090,8 @@
     "nature": "news",
     "ownership": "public",
     "tags": [
-      "politics-society"
+      "politics-society",
+      "general-news"
     ]
   },
   {
@@ -5058,7 +5111,7 @@
     "kind": "article",
     "nature": "media",
     "tags": [
-      "books-reading"
+      "literature"
     ]
   },
   {
@@ -5068,7 +5121,8 @@
     "kind": "article",
     "nature": "media",
     "tags": [
-      "design-art"
+      "design-art",
+      "fine-art"
     ]
   },
   {
@@ -5078,7 +5132,8 @@
     "kind": "article",
     "nature": "media",
     "tags": [
-      "design-art"
+      "design-art",
+      "fine-art"
     ]
   },
   {
@@ -5273,7 +5328,8 @@
     "kind": "article",
     "nature": "media",
     "tags": [
-      "politics-society"
+      "politics-society",
+      "general-news"
     ]
   },
   {
@@ -5294,7 +5350,8 @@
     "kind": "article",
     "nature": "media",
     "tags": [
-      "politics-society"
+      "politics-society",
+      "general-news"
     ]
   },
   {
@@ -5304,7 +5361,8 @@
     "kind": "article",
     "nature": "media",
     "tags": [
-      "politics-society"
+      "politics-society",
+      "general-news"
     ]
   },
   {
@@ -5314,7 +5372,8 @@
     "kind": "article",
     "nature": "media",
     "tags": [
-      "politics-society"
+      "politics-society",
+      "general-news"
     ]
   },
   {
@@ -5324,7 +5383,8 @@
     "kind": "article",
     "nature": "media",
     "tags": [
-      "politics-society"
+      "politics-society",
+      "general-news"
     ]
   },
   {
@@ -5334,7 +5394,8 @@
     "kind": "article",
     "nature": "media",
     "tags": [
-      "politics-society"
+      "politics-society",
+      "general-news"
     ]
   },
   {
@@ -5344,7 +5405,8 @@
     "kind": "article",
     "nature": "media",
     "tags": [
-      "politics-society"
+      "politics-society",
+      "general-news"
     ]
   },
   {
@@ -5455,7 +5517,8 @@
     "nature": "news",
     "tags": [
       "politics-society",
-      "world-news"
+      "world-news",
+      "general-news"
     ]
   },
   {
@@ -5465,7 +5528,8 @@
     "kind": "video",
     "nature": "news",
     "tags": [
-      "politics-society"
+      "politics-society",
+      "general-news"
     ]
   },
   {
@@ -5485,7 +5549,8 @@
     "kind": "article",
     "nature": "media",
     "tags": [
-      "politics-society"
+      "politics-society",
+      "general-news"
     ]
   },
   {
@@ -5505,7 +5570,8 @@
     "kind": "article",
     "nature": "media",
     "tags": [
-      "politics-society"
+      "politics-society",
+      "general-news"
     ]
   },
   {
@@ -5515,7 +5581,8 @@
     "kind": "article",
     "nature": "media",
     "tags": [
-      "politics-society"
+      "politics-society",
+      "general-news"
     ]
   },
   {
@@ -5568,7 +5635,8 @@
     "nature": "media",
     "ownership": "public",
     "tags": [
-      "politics-society"
+      "politics-society",
+      "general-news"
     ]
   },
   {
@@ -5588,7 +5656,8 @@
     "kind": "article",
     "nature": "media",
     "tags": [
-      "politics-society"
+      "politics-society",
+      "general-news"
     ]
   },
   {
@@ -5833,7 +5902,8 @@
     "nature": "news",
     "ownership": "public",
     "tags": [
-      "politics-society"
+      "politics-society",
+      "general-news"
     ]
   },
   {
@@ -5843,7 +5913,8 @@
     "kind": "article",
     "nature": "media",
     "tags": [
-      "politics-society"
+      "politics-society",
+      "general-news"
     ]
   },
   {
@@ -5853,7 +5924,8 @@
     "kind": "article",
     "nature": "media",
     "tags": [
-      "politics-society"
+      "politics-society",
+      "general-news"
     ]
   },
   {
@@ -5863,7 +5935,8 @@
     "kind": "article",
     "nature": "news",
     "tags": [
-      "politics-society"
+      "politics-society",
+      "general-news"
     ]
   },
   {
@@ -5874,7 +5947,8 @@
     "nature": "news",
     "ownership": "public",
     "tags": [
-      "politics-society"
+      "politics-society",
+      "general-news"
     ]
   },
   {
@@ -5975,7 +6049,8 @@
     "kind": "video",
     "nature": "personal",
     "tags": [
-      "science"
+      "science",
+      "mathematics"
     ]
   },
   {
@@ -6036,7 +6111,8 @@
     "kind": "video",
     "nature": "official",
     "tags": [
-      "design-art"
+      "design-art",
+      "fine-art"
     ]
   },
   {
@@ -6156,7 +6232,8 @@
     "kind": "video",
     "nature": "personal",
     "tags": [
-      "learning"
+      "learning",
+      "language-learning"
     ]
   },
   {
@@ -6278,8 +6355,7 @@
     "kind": "article",
     "nature": "media",
     "tags": [
-      "literature",
-      "books-reading"
+      "literature"
     ]
   },
   {
@@ -6399,7 +6475,8 @@
     "kind": "video",
     "nature": "news",
     "tags": [
-      "politics-society"
+      "politics-society",
+      "general-news"
     ]
   },
   {
@@ -6409,7 +6486,8 @@
     "kind": "video",
     "nature": "news",
     "tags": [
-      "politics-society"
+      "politics-society",
+      "general-news"
     ]
   },
   {
@@ -6419,7 +6497,8 @@
     "kind": "video",
     "nature": "news",
     "tags": [
-      "politics-society"
+      "politics-society",
+      "general-news"
     ]
   },
   {
@@ -6439,7 +6518,8 @@
     "kind": "video",
     "nature": "personal",
     "tags": [
-      "science"
+      "science",
+      "mathematics"
     ]
   },
   {
@@ -6479,7 +6559,8 @@
     "kind": "video",
     "nature": "personal",
     "tags": [
-      "learning"
+      "learning",
+      "language-learning"
     ]
   },
   {
@@ -6612,7 +6693,8 @@
     "kind": "article",
     "nature": "media",
     "tags": [
-      "politics-society"
+      "politics-society",
+      "general-news"
     ]
   },
   {
@@ -6622,7 +6704,8 @@
     "kind": "article",
     "nature": "media",
     "tags": [
-      "politics-society"
+      "politics-society",
+      "general-news"
     ]
   },
   {
@@ -6632,7 +6715,8 @@
     "kind": "article",
     "nature": "media",
     "tags": [
-      "politics-society"
+      "politics-society",
+      "general-news"
     ]
   },
   {
@@ -6652,7 +6736,8 @@
     "kind": "video",
     "nature": "news",
     "tags": [
-      "politics-society"
+      "politics-society",
+      "general-news"
     ]
   },
   {
@@ -6662,7 +6747,8 @@
     "kind": "video",
     "nature": "news",
     "tags": [
-      "politics-society"
+      "politics-society",
+      "general-news"
     ]
   },
   {
@@ -6672,7 +6758,8 @@
     "kind": "video",
     "nature": "news",
     "tags": [
-      "politics-society"
+      "politics-society",
+      "general-news"
     ]
   },
   {
@@ -6682,7 +6769,8 @@
     "kind": "video",
     "nature": "news",
     "tags": [
-      "politics-society"
+      "politics-society",
+      "general-news"
     ]
   },
   {
@@ -6847,7 +6935,8 @@
     "kind": "article",
     "nature": "news",
     "tags": [
-      "politics-society"
+      "politics-society",
+      "general-news"
     ]
   },
   {
@@ -7043,7 +7132,8 @@
     "kind": "article",
     "nature": "media",
     "tags": [
-      "politics-society"
+      "politics-society",
+      "general-news"
     ]
   },
   {
@@ -7053,7 +7143,8 @@
     "kind": "article",
     "nature": "news",
     "tags": [
-      "politics-society"
+      "politics-society",
+      "general-news"
     ]
   },
   {
@@ -7063,7 +7154,8 @@
     "kind": "article",
     "nature": "media",
     "tags": [
-      "politics-society"
+      "politics-society",
+      "general-news"
     ]
   },
   {
@@ -7074,7 +7166,8 @@
     "nature": "news",
     "ownership": "state",
     "tags": [
-      "politics-society"
+      "politics-society",
+      "general-news"
     ]
   },
   {
@@ -7084,7 +7177,8 @@
     "kind": "video",
     "nature": "news",
     "tags": [
-      "politics-society"
+      "politics-society",
+      "general-news"
     ]
   },
   {
@@ -7094,7 +7188,8 @@
     "kind": "video",
     "nature": "news",
     "tags": [
-      "politics-society"
+      "politics-society",
+      "general-news"
     ]
   },
   {
@@ -7226,7 +7321,8 @@
     "kind": "article",
     "nature": "media",
     "tags": [
-      "politics-society"
+      "politics-society",
+      "general-news"
     ]
   },
   {
@@ -7236,7 +7332,8 @@
     "kind": "article",
     "nature": "media",
     "tags": [
-      "politics-society"
+      "politics-society",
+      "general-news"
     ]
   },
   {
@@ -7256,7 +7353,8 @@
     "kind": "article",
     "nature": "media",
     "tags": [
-      "politics-society"
+      "politics-society",
+      "general-news"
     ]
   },
   {
@@ -7287,7 +7385,8 @@
     "kind": "article",
     "nature": "media",
     "tags": [
-      "politics-society"
+      "politics-society",
+      "general-news"
     ]
   },
   {
@@ -7297,7 +7396,8 @@
     "kind": "article",
     "nature": "media",
     "tags": [
-      "politics-society"
+      "politics-society",
+      "general-news"
     ]
   },
   {
@@ -7528,7 +7628,8 @@
     "kind": "article",
     "nature": "media",
     "tags": [
-      "politics-society"
+      "politics-society",
+      "general-news"
     ]
   },
   {
@@ -7538,7 +7639,8 @@
     "kind": "article",
     "nature": "media",
     "tags": [
-      "politics-society"
+      "politics-society",
+      "general-news"
     ]
   },
   {
@@ -7578,7 +7680,8 @@
     "kind": "article",
     "nature": "media",
     "tags": [
-      "politics-society"
+      "politics-society",
+      "general-news"
     ]
   },
   {
@@ -7598,7 +7701,8 @@
     "kind": "article",
     "nature": "media",
     "tags": [
-      "politics-society"
+      "politics-society",
+      "general-news"
     ]
   },
   {
@@ -7608,7 +7712,8 @@
     "kind": "article",
     "nature": "media",
     "tags": [
-      "politics-society"
+      "politics-society",
+      "general-news"
     ]
   },
   {
@@ -7759,7 +7864,8 @@
     "kind": "article",
     "nature": "media",
     "tags": [
-      "politics-society"
+      "politics-society",
+      "general-news"
     ]
   },
   {
@@ -7769,7 +7875,8 @@
     "kind": "article",
     "nature": "media",
     "tags": [
-      "politics-society"
+      "politics-society",
+      "general-news"
     ]
   },
   {
@@ -7830,7 +7937,8 @@
     "kind": "article",
     "nature": "media",
     "tags": [
-      "politics-society"
+      "politics-society",
+      "general-news"
     ]
   },
   {
@@ -7851,7 +7959,8 @@
     "kind": "article",
     "nature": "media",
     "tags": [
-      "politics-society"
+      "politics-society",
+      "general-news"
     ]
   },
   {
@@ -8005,7 +8114,8 @@
     "kind": "article",
     "nature": "media",
     "tags": [
-      "environment"
+      "environment",
+      "nature"
     ]
   },
   {
@@ -8026,7 +8136,8 @@
     "kind": "article",
     "nature": "media",
     "tags": [
-      "politics-society"
+      "politics-society",
+      "general-news"
     ]
   },
   {
@@ -8036,7 +8147,8 @@
     "kind": "article",
     "nature": "media",
     "tags": [
-      "politics-society"
+      "politics-society",
+      "general-news"
     ]
   },
   {
@@ -8046,7 +8158,8 @@
     "kind": "article",
     "nature": "media",
     "tags": [
-      "politics-society"
+      "politics-society",
+      "general-news"
     ]
   },
   {
@@ -8056,7 +8169,8 @@
     "kind": "article",
     "nature": "media",
     "tags": [
-      "politics-society"
+      "politics-society",
+      "general-news"
     ]
   },
   {
@@ -8066,7 +8180,8 @@
     "kind": "article",
     "nature": "media",
     "tags": [
-      "politics-society"
+      "politics-society",
+      "general-news"
     ]
   },
   {
@@ -8076,7 +8191,8 @@
     "kind": "article",
     "nature": "media",
     "tags": [
-      "politics-society"
+      "politics-society",
+      "general-news"
     ]
   },
   {
@@ -8086,7 +8202,8 @@
     "kind": "video",
     "nature": "news",
     "tags": [
-      "politics-society"
+      "politics-society",
+      "general-news"
     ]
   },
   {
@@ -8096,7 +8213,8 @@
     "kind": "video",
     "nature": "news",
     "tags": [
-      "politics-society"
+      "politics-society",
+      "general-news"
     ]
   },
   {
@@ -8106,7 +8224,8 @@
     "kind": "video",
     "nature": "news",
     "tags": [
-      "politics-society"
+      "politics-society",
+      "general-news"
     ]
   },
   {
@@ -8126,7 +8245,8 @@
     "kind": "video",
     "nature": "news",
     "tags": [
-      "politics-society"
+      "politics-society",
+      "general-news"
     ]
   },
   {
@@ -8136,7 +8256,8 @@
     "kind": "video",
     "nature": "news",
     "tags": [
-      "politics-society"
+      "politics-society",
+      "general-news"
     ]
   },
   {
@@ -8146,7 +8267,8 @@
     "kind": "video",
     "nature": "media",
     "tags": [
-      "politics-society"
+      "politics-society",
+      "general-news"
     ]
   },
   {
@@ -8156,7 +8278,8 @@
     "kind": "video",
     "nature": "news",
     "tags": [
-      "politics-society"
+      "politics-society",
+      "general-news"
     ]
   },
   {
@@ -8361,7 +8484,8 @@
     "kind": "article",
     "nature": "media",
     "tags": [
-      "politics-society"
+      "politics-society",
+      "general-news"
     ]
   },
   {
@@ -8371,7 +8495,8 @@
     "kind": "article",
     "nature": "media",
     "tags": [
-      "politics-society"
+      "politics-society",
+      "general-news"
     ]
   },
   {
@@ -8381,7 +8506,8 @@
     "kind": "article",
     "nature": "media",
     "tags": [
-      "politics-society"
+      "politics-society",
+      "general-news"
     ]
   },
   {
@@ -8401,7 +8527,8 @@
     "kind": "video",
     "nature": "news",
     "tags": [
-      "politics-society"
+      "politics-society",
+      "general-news"
     ]
   },
   {
@@ -8411,7 +8538,8 @@
     "kind": "video",
     "nature": "news",
     "tags": [
-      "politics-society"
+      "politics-society",
+      "general-news"
     ]
   },
   {
@@ -8421,7 +8549,8 @@
     "kind": "video",
     "nature": "news",
     "tags": [
-      "politics-society"
+      "politics-society",
+      "general-news"
     ]
   },
   {
@@ -8632,7 +8761,8 @@
     "kind": "article",
     "nature": "media",
     "tags": [
-      "politics-society"
+      "politics-society",
+      "general-news"
     ]
   },
   {
@@ -8642,7 +8772,8 @@
     "kind": "article",
     "nature": "media",
     "tags": [
-      "politics-society"
+      "politics-society",
+      "general-news"
     ]
   },
   {
@@ -8652,7 +8783,8 @@
     "kind": "article",
     "nature": "media",
     "tags": [
-      "politics-society"
+      "politics-society",
+      "general-news"
     ]
   },
   {
@@ -8662,7 +8794,8 @@
     "kind": "article",
     "nature": "media",
     "tags": [
-      "politics-society"
+      "politics-society",
+      "general-news"
     ]
   },
   {
@@ -8692,7 +8825,8 @@
     "kind": "article",
     "nature": "media",
     "tags": [
-      "politics-society"
+      "politics-society",
+      "general-news"
     ]
   },
   {
@@ -8702,7 +8836,8 @@
     "kind": "video",
     "nature": "news",
     "tags": [
-      "politics-society"
+      "politics-society",
+      "general-news"
     ]
   },
   {
@@ -8723,7 +8858,8 @@
     "kind": "video",
     "nature": "news",
     "tags": [
-      "politics-society"
+      "politics-society",
+      "general-news"
     ]
   },
   {
@@ -8783,7 +8919,8 @@
     "kind": "video",
     "nature": "personal",
     "tags": [
-      "culture-humanities"
+      "culture-humanities",
+      "linguistics"
     ]
   },
   {
@@ -8884,8 +9021,7 @@
     "kind": "article",
     "nature": "aggregator",
     "tags": [
-      "literature",
-      "books-reading"
+      "literature"
     ]
   },
   {
@@ -8906,7 +9042,8 @@
     "kind": "article",
     "nature": "media",
     "tags": [
-      "politics-society"
+      "politics-society",
+      "general-news"
     ]
   },
   {
@@ -8926,7 +9063,8 @@
     "kind": "article",
     "nature": "news",
     "tags": [
-      "politics-society"
+      "politics-society",
+      "general-news"
     ]
   },
   {
@@ -8936,7 +9074,8 @@
     "kind": "article",
     "nature": "media",
     "tags": [
-      "politics-society"
+      "politics-society",
+      "general-news"
     ]
   },
   {
@@ -8946,7 +9085,8 @@
     "kind": "article",
     "nature": "media",
     "tags": [
-      "politics-society"
+      "politics-society",
+      "general-news"
     ]
   },
   {
@@ -8956,7 +9096,8 @@
     "kind": "article",
     "nature": "media",
     "tags": [
-      "politics-society"
+      "politics-society",
+      "general-news"
     ]
   },
   {
@@ -8966,7 +9107,8 @@
     "kind": "video",
     "nature": "news",
     "tags": [
-      "politics-society"
+      "politics-society",
+      "general-news"
     ]
   },
   {
@@ -8986,7 +9128,8 @@
     "kind": "video",
     "nature": "news",
     "tags": [
-      "politics-society"
+      "politics-society",
+      "general-news"
     ]
   },
   {
@@ -9087,7 +9230,8 @@
     "kind": "video",
     "nature": "personal",
     "tags": [
-      "learning"
+      "learning",
+      "language-learning"
     ]
   },
   {
@@ -9229,7 +9373,8 @@
     "kind": "article",
     "nature": "news",
     "tags": [
-      "politics-society"
+      "politics-society",
+      "general-news"
     ]
   },
   {
@@ -9239,7 +9384,8 @@
     "kind": "article",
     "nature": "media",
     "tags": [
-      "politics-society"
+      "politics-society",
+      "general-news"
     ]
   },
   {
@@ -9269,7 +9415,8 @@
     "kind": "article",
     "nature": "media",
     "tags": [
-      "politics-society"
+      "politics-society",
+      "general-news"
     ]
   },
   {
@@ -9279,7 +9426,8 @@
     "kind": "article",
     "nature": "media",
     "tags": [
-      "politics-society"
+      "politics-society",
+      "general-news"
     ]
   },
   {
@@ -9289,7 +9437,8 @@
     "kind": "video",
     "nature": "personal",
     "tags": [
-      "politics-society"
+      "politics-society",
+      "general-news"
     ]
   },
   {
@@ -9299,7 +9448,8 @@
     "kind": "video",
     "nature": "news",
     "tags": [
-      "politics-society"
+      "politics-society",
+      "general-news"
     ]
   },
   {
@@ -9309,7 +9459,8 @@
     "kind": "video",
     "nature": "news",
     "tags": [
-      "politics-society"
+      "politics-society",
+      "general-news"
     ]
   },
   {
@@ -9732,7 +9883,8 @@
     "kind": "article",
     "nature": "media",
     "tags": [
-      "design-art"
+      "design-art",
+      "fine-art"
     ]
   },
   {
@@ -9782,7 +9934,8 @@
     "kind": "article",
     "nature": "media",
     "tags": [
-      "design-art"
+      "design-art",
+      "fine-art"
     ]
   },
   {
@@ -9863,7 +10016,8 @@
     "kind": "article",
     "nature": "official",
     "tags": [
-      "hobbies-making"
+      "hobbies-making",
+      "nature"
     ]
   },
   {
@@ -9913,7 +10067,8 @@
     "kind": "article",
     "nature": "media",
     "tags": [
-      "hobbies-making"
+      "hobbies-making",
+      "gardening"
     ]
   },
   {
@@ -9974,7 +10129,8 @@
     "kind": "article",
     "nature": "media",
     "tags": [
-      "mobile"
+      "mobile",
+      "os-platforms"
     ]
   },
   {
@@ -9994,7 +10150,8 @@
     "kind": "article",
     "nature": "media",
     "tags": [
-      "mobile"
+      "mobile",
+      "os-platforms"
     ]
   },
   {
@@ -10004,7 +10161,8 @@
     "kind": "article",
     "nature": "media",
     "tags": [
-      "mobile"
+      "mobile",
+      "os-platforms"
     ]
   },
   {
@@ -10024,7 +10182,8 @@
     "kind": "article",
     "nature": "personal",
     "tags": [
-      "mobile"
+      "mobile",
+      "os-platforms"
     ]
   },
   {
@@ -10074,7 +10233,8 @@
     "kind": "article",
     "nature": "personal",
     "tags": [
-      "mobile"
+      "mobile",
+      "os-platforms"
     ]
   },
   {
@@ -10266,7 +10426,8 @@
     "kind": "article",
     "nature": "media",
     "tags": [
-      "medicine"
+      "medicine",
+      "public-health"
     ]
   },
   {
@@ -10327,7 +10488,7 @@
     "kind": "article",
     "nature": "official",
     "tags": [
-      "sleep"
+      "mental-health"
     ]
   },
   {
@@ -10449,7 +10610,7 @@
     "kind": "article",
     "nature": "media",
     "tags": [
-      "books-reading"
+      "literature"
     ]
   },
   {
@@ -10469,7 +10630,7 @@
     "kind": "article",
     "nature": "media",
     "tags": [
-      "books-reading"
+      "literature"
     ]
   },
   {
@@ -10479,7 +10640,7 @@
     "kind": "article",
     "nature": "media",
     "tags": [
-      "books-reading"
+      "literature"
     ]
   },
   {
@@ -10489,7 +10650,7 @@
     "kind": "article",
     "nature": "personal",
     "tags": [
-      "books-reading",
+      "literature",
       "philosophy"
     ]
   },
@@ -10500,7 +10661,6 @@
     "kind": "article",
     "nature": "media",
     "tags": [
-      "books-reading",
       "literature"
     ]
   },
@@ -10753,7 +10913,8 @@
     "kind": "article",
     "nature": "media",
     "tags": [
-      "sports"
+      "sports",
+      "motorsport"
     ]
   },
   {
@@ -10774,7 +10935,8 @@
     "nature": "media",
     "tags": [
       "video-games",
-      "sports"
+      "sports",
+      "esports"
     ]
   },
   {
@@ -10784,7 +10946,8 @@
     "kind": "article",
     "nature": "media",
     "tags": [
-      "sports"
+      "sports",
+      "motorsport"
     ]
   },
   {
@@ -10794,7 +10957,8 @@
     "kind": "article",
     "nature": "media",
     "tags": [
-      "sports"
+      "sports",
+      "motorsport"
     ]
   },
   {
@@ -10824,7 +10988,8 @@
     "kind": "article",
     "nature": "news",
     "tags": [
-      "politics-society"
+      "politics-society",
+      "general-news"
     ]
   },
   {
@@ -10865,7 +11030,8 @@
     "kind": "article",
     "nature": "media",
     "tags": [
-      "politics-society"
+      "politics-society",
+      "general-news"
     ]
   },
   {
@@ -10918,7 +11084,8 @@
     "kind": "article",
     "nature": "media",
     "tags": [
-      "politics-society"
+      "politics-society",
+      "general-news"
     ]
   },
   {
@@ -10949,7 +11116,8 @@
     "kind": "article",
     "nature": "media",
     "tags": [
-      "politics-society"
+      "politics-society",
+      "general-news"
     ]
   },
   {
@@ -10959,7 +11127,8 @@
     "kind": "article",
     "nature": "media",
     "tags": [
-      "politics-society"
+      "politics-society",
+      "general-news"
     ]
   },
   {
@@ -10969,7 +11138,8 @@
     "kind": "article",
     "nature": "media",
     "tags": [
-      "politics-society"
+      "politics-society",
+      "general-news"
     ]
   },
   {
@@ -11050,7 +11220,8 @@
     "kind": "article",
     "nature": "media",
     "tags": [
-      "politics-society"
+      "politics-society",
+      "general-news"
     ]
   },
   {
@@ -11060,7 +11231,8 @@
     "kind": "article",
     "nature": "media",
     "tags": [
-      "politics-society"
+      "politics-society",
+      "general-news"
     ]
   },
   {
@@ -11080,7 +11252,8 @@
     "kind": "article",
     "nature": "media",
     "tags": [
-      "politics-society"
+      "politics-society",
+      "general-news"
     ]
   },
   {
@@ -11090,7 +11263,8 @@
     "kind": "article",
     "nature": "media",
     "tags": [
-      "politics-society"
+      "politics-society",
+      "general-news"
     ]
   },
   {
@@ -11221,7 +11395,8 @@
     "kind": "article",
     "nature": "media",
     "tags": [
-      "environment"
+      "environment",
+      "nature"
     ]
   },
   {
@@ -11714,7 +11889,8 @@
     "kind": "article",
     "nature": "news",
     "tags": [
-      "politics-society"
+      "politics-society",
+      "general-news"
     ]
   },
   {
@@ -11775,7 +11951,8 @@
     "kind": "article",
     "nature": "media",
     "tags": [
-      "politics-society"
+      "politics-society",
+      "general-news"
     ]
   },
   {
@@ -11817,7 +11994,8 @@
     "nature": "news",
     "ownership": "public",
     "tags": [
-      "politics-society"
+      "politics-society",
+      "general-news"
     ]
   },
   {
@@ -11947,7 +12125,8 @@
     "kind": "article",
     "nature": "media",
     "tags": [
-      "politics-society"
+      "politics-society",
+      "general-news"
     ]
   },
   {
@@ -11977,7 +12156,8 @@
     "kind": "article",
     "nature": "media",
     "tags": [
-      "politics-society"
+      "politics-society",
+      "general-news"
     ]
   },
   {
@@ -11987,7 +12167,8 @@
     "kind": "article",
     "nature": "media",
     "tags": [
-      "world-news"
+      "world-news",
+      "defense"
     ]
   },
   {
@@ -11998,7 +12179,8 @@
     "nature": "news",
     "ownership": "public",
     "tags": [
-      "politics-society"
+      "politics-society",
+      "general-news"
     ]
   },
   {
@@ -12030,7 +12212,8 @@
     "nature": "news",
     "ownership": "public",
     "tags": [
-      "politics-society"
+      "politics-society",
+      "general-news"
     ]
   },
   {
@@ -12041,7 +12224,8 @@
     "nature": "news",
     "ownership": "public",
     "tags": [
-      "politics-society"
+      "politics-society",
+      "general-news"
     ]
   },
   {
@@ -12061,7 +12245,8 @@
     "kind": "video",
     "nature": "news",
     "tags": [
-      "politics-society"
+      "politics-society",
+      "general-news"
     ]
   },
   {
@@ -12092,7 +12277,8 @@
     "kind": "video",
     "nature": "news",
     "tags": [
-      "politics-society"
+      "politics-society",
+      "general-news"
     ]
   },
   {
@@ -12123,7 +12309,8 @@
     "kind": "video",
     "nature": "news",
     "tags": [
-      "politics-society"
+      "politics-society",
+      "general-news"
     ]
   },
   {
@@ -12173,7 +12360,8 @@
     "kind": "video",
     "nature": "media",
     "tags": [
-      "politics-society"
+      "politics-society",
+      "general-news"
     ]
   },
   {
@@ -12263,7 +12451,8 @@
     "kind": "video",
     "nature": "personal",
     "tags": [
-      "science"
+      "science",
+      "mathematics"
     ]
   },
   {
@@ -12344,7 +12533,8 @@
     "kind": "video",
     "nature": "personal",
     "tags": [
-      "science"
+      "science",
+      "mathematics"
     ]
   },
   {
@@ -12394,7 +12584,8 @@
     "kind": "video",
     "nature": "personal",
     "tags": [
-      "science"
+      "science",
+      "mathematics"
     ]
   },
   {
@@ -12465,7 +12656,8 @@
     "nature": "official",
     "tags": [
       "design-art",
-      "history"
+      "history",
+      "fine-art"
     ]
   },
   {
@@ -12485,7 +12677,8 @@
     "kind": "video",
     "nature": "official",
     "tags": [
-      "design-art"
+      "design-art",
+      "fine-art"
     ]
   },
   {
@@ -13229,7 +13422,8 @@
     "nature": "official",
     "ownership": "public",
     "tags": [
-      "learning"
+      "learning",
+      "language-learning"
     ]
   },
   {
@@ -13249,7 +13443,8 @@
     "kind": "video",
     "nature": "personal",
     "tags": [
-      "learning"
+      "learning",
+      "linguistics"
     ]
   },
   {
@@ -13269,7 +13464,8 @@
     "kind": "video",
     "nature": "personal",
     "tags": [
-      "learning"
+      "learning",
+      "language-learning"
     ]
   },
   {
@@ -13329,7 +13525,8 @@
     "kind": "video",
     "nature": "official",
     "tags": [
-      "video-games"
+      "video-games",
+      "esports"
     ]
   },
   {
@@ -13379,7 +13576,8 @@
     "kind": "video",
     "nature": "official",
     "tags": [
-      "sports"
+      "sports",
+      "tennis"
     ]
   },
   {
@@ -13409,7 +13607,8 @@
     "kind": "video",
     "nature": "official",
     "tags": [
-      "sports"
+      "sports",
+      "motorsport"
     ]
   },
   {
@@ -13439,7 +13638,8 @@
     "kind": "video",
     "nature": "official",
     "tags": [
-      "sports"
+      "sports",
+      "american-football"
     ]
   },
   {
@@ -13459,7 +13659,8 @@
     "kind": "video",
     "nature": "official",
     "tags": [
-      "sports"
+      "sports",
+      "rugby"
     ]
   },
   {
@@ -13489,7 +13690,8 @@
     "kind": "video",
     "nature": "official",
     "tags": [
-      "sports"
+      "sports",
+      "combat-sports"
     ]
   },
   {
@@ -13499,7 +13701,8 @@
     "kind": "video",
     "nature": "official",
     "tags": [
-      "sports"
+      "sports",
+      "tennis"
     ]
   },
   {
@@ -13891,7 +14094,8 @@
     "kind": "article",
     "nature": "media",
     "tags": [
-      "politics-society"
+      "politics-society",
+      "general-news"
     ]
   },
   {
@@ -13971,7 +14175,8 @@
     "kind": "article",
     "nature": "media",
     "tags": [
-      "technology"
+      "technology",
+      "os-platforms"
     ]
   },
   {
@@ -14031,7 +14236,8 @@
     "kind": "article",
     "nature": "media",
     "tags": [
-      "politics-society"
+      "politics-society",
+      "general-news"
     ]
   },
   {
@@ -14061,7 +14267,8 @@
     "kind": "article",
     "nature": "news",
     "tags": [
-      "politics-society"
+      "politics-society",
+      "general-news"
     ]
   },
   {
@@ -14071,7 +14278,8 @@
     "kind": "article",
     "nature": "media",
     "tags": [
-      "politics-society"
+      "politics-society",
+      "general-news"
     ]
   },
   {
@@ -14081,7 +14289,8 @@
     "kind": "video",
     "nature": "news",
     "tags": [
-      "politics-society"
+      "politics-society",
+      "general-news"
     ]
   },
   {
@@ -14111,7 +14320,8 @@
     "kind": "video",
     "nature": "news",
     "tags": [
-      "politics-society"
+      "politics-society",
+      "general-news"
     ]
   },
   {
@@ -14121,7 +14331,8 @@
     "kind": "video",
     "nature": "news",
     "tags": [
-      "politics-society"
+      "politics-society",
+      "general-news"
     ]
   },
   {
@@ -14131,7 +14342,8 @@
     "kind": "video",
     "nature": "news",
     "tags": [
-      "politics-society"
+      "politics-society",
+      "general-news"
     ]
   },
   {
@@ -14141,7 +14353,8 @@
     "kind": "video",
     "nature": "media",
     "tags": [
-      "politics-society"
+      "politics-society",
+      "general-news"
     ]
   },
   {
@@ -14181,7 +14394,8 @@
     "kind": "article",
     "nature": "news",
     "tags": [
-      "politics-society"
+      "politics-society",
+      "general-news"
     ]
   },
   {
@@ -14201,7 +14415,8 @@
     "kind": "article",
     "nature": "media",
     "tags": [
-      "politics-society"
+      "politics-society",
+      "general-news"
     ]
   },
   {
@@ -14211,7 +14426,8 @@
     "kind": "article",
     "nature": "media",
     "tags": [
-      "politics-society"
+      "politics-society",
+      "general-news"
     ]
   },
   {
@@ -14231,7 +14447,8 @@
     "kind": "video",
     "nature": "news",
     "tags": [
-      "politics-society"
+      "politics-society",
+      "general-news"
     ]
   },
   {
@@ -14241,7 +14458,8 @@
     "kind": "video",
     "nature": "news",
     "tags": [
-      "politics-society"
+      "politics-society",
+      "general-news"
     ]
   },
   {
@@ -14271,7 +14489,8 @@
     "kind": "video",
     "nature": "news",
     "tags": [
-      "politics-society"
+      "politics-society",
+      "general-news"
     ]
   },
   {
@@ -14281,7 +14500,8 @@
     "kind": "video",
     "nature": "news",
     "tags": [
-      "politics-society"
+      "politics-society",
+      "general-news"
     ]
   },
   {
@@ -14372,7 +14592,8 @@
     "kind": "article",
     "nature": "media",
     "tags": [
-      "politics-society"
+      "politics-society",
+      "general-news"
     ]
   },
   {
@@ -14382,7 +14603,8 @@
     "kind": "video",
     "nature": "news",
     "tags": [
-      "politics-society"
+      "politics-society",
+      "general-news"
     ]
   },
   {
@@ -14392,7 +14614,8 @@
     "kind": "video",
     "nature": "media",
     "tags": [
-      "politics-society"
+      "politics-society",
+      "general-news"
     ]
   },
   {
@@ -14402,7 +14625,8 @@
     "kind": "video",
     "nature": "news",
     "tags": [
-      "politics-society"
+      "politics-society",
+      "general-news"
     ]
   },
   {
@@ -14412,7 +14636,8 @@
     "kind": "video",
     "nature": "news",
     "tags": [
-      "politics-society"
+      "politics-society",
+      "general-news"
     ]
   },
   {
@@ -14422,7 +14647,8 @@
     "kind": "video",
     "nature": "news",
     "tags": [
-      "politics-society"
+      "politics-society",
+      "general-news"
     ]
   },
   {
@@ -14432,7 +14658,8 @@
     "kind": "article",
     "nature": "media",
     "tags": [
-      "politics-society"
+      "politics-society",
+      "general-news"
     ]
   },
   {
@@ -14442,7 +14669,8 @@
     "kind": "article",
     "nature": "media",
     "tags": [
-      "politics-society"
+      "politics-society",
+      "general-news"
     ]
   },
   {
@@ -14463,7 +14691,8 @@
     "kind": "article",
     "nature": "media",
     "tags": [
-      "politics-society"
+      "politics-society",
+      "general-news"
     ]
   },
   {
@@ -14473,7 +14702,8 @@
     "kind": "article",
     "nature": "media",
     "tags": [
-      "politics-society"
+      "politics-society",
+      "general-news"
     ]
   },
   {
@@ -14494,7 +14724,8 @@
     "kind": "article",
     "nature": "media",
     "tags": [
-      "politics-society"
+      "politics-society",
+      "general-news"
     ]
   },
   {
@@ -14504,7 +14735,8 @@
     "kind": "video",
     "nature": "media",
     "tags": [
-      "politics-society"
+      "politics-society",
+      "general-news"
     ]
   },
   {
@@ -14514,7 +14746,8 @@
     "kind": "video",
     "nature": "media",
     "tags": [
-      "politics-society"
+      "politics-society",
+      "general-news"
     ]
   },
   {
@@ -14524,7 +14757,8 @@
     "kind": "video",
     "nature": "news",
     "tags": [
-      "politics-society"
+      "politics-society",
+      "general-news"
     ]
   },
   {
@@ -14534,7 +14768,8 @@
     "kind": "video",
     "nature": "news",
     "tags": [
-      "politics-society"
+      "politics-society",
+      "general-news"
     ]
   },
   {
@@ -14544,7 +14779,8 @@
     "kind": "video",
     "nature": "news",
     "tags": [
-      "politics-society"
+      "politics-society",
+      "general-news"
     ]
   },
   {
@@ -14564,7 +14800,8 @@
     "kind": "article",
     "nature": "media",
     "tags": [
-      "politics-society"
+      "politics-society",
+      "general-news"
     ]
   },
   {
@@ -14574,7 +14811,8 @@
     "kind": "article",
     "nature": "media",
     "tags": [
-      "politics-society"
+      "politics-society",
+      "general-news"
     ]
   },
   {
@@ -14594,7 +14832,8 @@
     "kind": "article",
     "nature": "media",
     "tags": [
-      "politics-society"
+      "politics-society",
+      "general-news"
     ]
   },
   {
@@ -14615,7 +14854,8 @@
     "kind": "article",
     "nature": "media",
     "tags": [
-      "politics-society"
+      "politics-society",
+      "general-news"
     ]
   },
   {
@@ -14625,7 +14865,8 @@
     "kind": "article",
     "nature": "media",
     "tags": [
-      "politics-society"
+      "politics-society",
+      "general-news"
     ]
   },
   {
@@ -14635,7 +14876,8 @@
     "kind": "article",
     "nature": "media",
     "tags": [
-      "politics-society"
+      "politics-society",
+      "general-news"
     ]
   },
   {
@@ -14666,7 +14908,8 @@
     "kind": "article",
     "nature": "media",
     "tags": [
-      "politics-society"
+      "politics-society",
+      "general-news"
     ]
   },
   {
@@ -14676,7 +14919,8 @@
     "kind": "article",
     "nature": "media",
     "tags": [
-      "politics-society"
+      "politics-society",
+      "general-news"
     ]
   },
   {
@@ -14686,7 +14930,8 @@
     "kind": "video",
     "nature": "news",
     "tags": [
-      "politics-society"
+      "politics-society",
+      "general-news"
     ]
   },
   {
@@ -14696,7 +14941,8 @@
     "kind": "video",
     "nature": "media",
     "tags": [
-      "politics-society"
+      "politics-society",
+      "general-news"
     ]
   },
   {
@@ -14706,7 +14952,8 @@
     "kind": "video",
     "nature": "media",
     "tags": [
-      "politics-society"
+      "politics-society",
+      "general-news"
     ]
   },
   {
@@ -14716,7 +14963,8 @@
     "kind": "video",
     "nature": "news",
     "tags": [
-      "politics-society"
+      "politics-society",
+      "general-news"
     ]
   },
   {
@@ -14726,7 +14974,8 @@
     "kind": "video",
     "nature": "media",
     "tags": [
-      "politics-society"
+      "politics-society",
+      "general-news"
     ]
   },
   {
@@ -14736,7 +14985,8 @@
     "kind": "video",
     "nature": "news",
     "tags": [
-      "politics-society"
+      "politics-society",
+      "general-news"
     ]
   },
   {
@@ -14746,7 +14996,8 @@
     "kind": "video",
     "nature": "news",
     "tags": [
-      "politics-society"
+      "politics-society",
+      "general-news"
     ]
   },
   {
@@ -14756,7 +15007,8 @@
     "kind": "video",
     "nature": "media",
     "tags": [
-      "politics-society"
+      "politics-society",
+      "general-news"
     ]
   },
   {
@@ -14776,7 +15028,8 @@
     "kind": "article",
     "nature": "media",
     "tags": [
-      "politics-society"
+      "politics-society",
+      "general-news"
     ]
   },
   {
@@ -14806,7 +15059,8 @@
     "kind": "article",
     "nature": "media",
     "tags": [
-      "politics-society"
+      "politics-society",
+      "general-news"
     ]
   },
   {
@@ -14816,7 +15070,8 @@
     "kind": "article",
     "nature": "media",
     "tags": [
-      "politics-society"
+      "politics-society",
+      "general-news"
     ]
   },
   {
@@ -14858,7 +15113,8 @@
     "kind": "article",
     "nature": "media",
     "tags": [
-      "politics-society"
+      "politics-society",
+      "general-news"
     ]
   },
   {
@@ -14868,7 +15124,8 @@
     "kind": "article",
     "nature": "media",
     "tags": [
-      "politics-society"
+      "politics-society",
+      "general-news"
     ]
   },
   {
@@ -14878,7 +15135,8 @@
     "kind": "article",
     "nature": "media",
     "tags": [
-      "politics-society"
+      "politics-society",
+      "general-news"
     ]
   },
   {
@@ -14888,7 +15146,8 @@
     "kind": "article",
     "nature": "media",
     "tags": [
-      "politics-society"
+      "politics-society",
+      "general-news"
     ]
   },
   {
@@ -14908,7 +15167,8 @@
     "kind": "article",
     "nature": "media",
     "tags": [
-      "politics-society"
+      "politics-society",
+      "general-news"
     ]
   },
   {
@@ -14918,7 +15178,8 @@
     "kind": "video",
     "nature": "media",
     "tags": [
-      "politics-society"
+      "politics-society",
+      "general-news"
     ]
   },
   {
@@ -14928,7 +15189,8 @@
     "kind": "video",
     "nature": "news",
     "tags": [
-      "politics-society"
+      "politics-society",
+      "general-news"
     ]
   },
   {
@@ -14998,7 +15260,8 @@
     "kind": "article",
     "nature": "media",
     "tags": [
-      "politics-society"
+      "politics-society",
+      "general-news"
     ]
   },
   {
@@ -15008,7 +15271,8 @@
     "kind": "article",
     "nature": "media",
     "tags": [
-      "politics-society"
+      "politics-society",
+      "general-news"
     ]
   },
   {
@@ -15018,7 +15282,8 @@
     "kind": "article",
     "nature": "media",
     "tags": [
-      "politics-society"
+      "politics-society",
+      "general-news"
     ]
   },
   {
@@ -15038,7 +15303,8 @@
     "kind": "video",
     "nature": "news",
     "tags": [
-      "politics-society"
+      "politics-society",
+      "general-news"
     ]
   },
   {
@@ -15048,7 +15314,8 @@
     "kind": "video",
     "nature": "media",
     "tags": [
-      "politics-society"
+      "politics-society",
+      "general-news"
     ]
   },
   {
@@ -15058,7 +15325,8 @@
     "kind": "video",
     "nature": "news",
     "tags": [
-      "politics-society"
+      "politics-society",
+      "general-news"
     ]
   },
   {
@@ -15088,7 +15356,8 @@
     "kind": "article",
     "nature": "media",
     "tags": [
-      "politics-society"
+      "politics-society",
+      "general-news"
     ]
   },
   {
@@ -15098,7 +15367,8 @@
     "kind": "article",
     "nature": "media",
     "tags": [
-      "politics-society"
+      "politics-society",
+      "general-news"
     ]
   },
   {
@@ -15108,7 +15378,8 @@
     "kind": "article",
     "nature": "media",
     "tags": [
-      "politics-society"
+      "politics-society",
+      "general-news"
     ]
   },
   {
@@ -15118,7 +15389,8 @@
     "kind": "article",
     "nature": "media",
     "tags": [
-      "politics-society"
+      "politics-society",
+      "general-news"
     ]
   },
   {
@@ -15149,7 +15421,8 @@
     "kind": "article",
     "nature": "news",
     "tags": [
-      "politics-society"
+      "politics-society",
+      "general-news"
     ]
   },
   {
@@ -15169,7 +15442,8 @@
     "kind": "article",
     "nature": "media",
     "tags": [
-      "politics-society"
+      "politics-society",
+      "general-news"
     ]
   },
   {
@@ -15179,7 +15453,8 @@
     "kind": "article",
     "nature": "media",
     "tags": [
-      "politics-society"
+      "politics-society",
+      "general-news"
     ]
   },
   {
@@ -15189,7 +15464,8 @@
     "kind": "article",
     "nature": "media",
     "tags": [
-      "politics-society"
+      "politics-society",
+      "general-news"
     ]
   },
   {
@@ -15219,7 +15495,8 @@
     "kind": "article",
     "nature": "media",
     "tags": [
-      "politics-society"
+      "politics-society",
+      "general-news"
     ]
   },
   {
@@ -15229,7 +15506,8 @@
     "kind": "article",
     "nature": "media",
     "tags": [
-      "politics-society"
+      "politics-society",
+      "general-news"
     ]
   },
   {
@@ -15261,7 +15539,8 @@
     "kind": "article",
     "nature": "media",
     "tags": [
-      "politics-society"
+      "politics-society",
+      "general-news"
     ]
   },
   {
@@ -15271,7 +15550,8 @@
     "kind": "video",
     "nature": "news",
     "tags": [
-      "politics-society"
+      "politics-society",
+      "general-news"
     ]
   },
   {
@@ -15291,7 +15571,8 @@
     "kind": "video",
     "nature": "news",
     "tags": [
-      "politics-society"
+      "politics-society",
+      "general-news"
     ]
   },
   {
@@ -15321,7 +15602,8 @@
     "kind": "video",
     "nature": "news",
     "tags": [
-      "politics-society"
+      "politics-society",
+      "general-news"
     ]
   },
   {
@@ -15331,7 +15613,8 @@
     "kind": "video",
     "nature": "media",
     "tags": [
-      "politics-society"
+      "politics-society",
+      "general-news"
     ]
   },
   {
@@ -15341,7 +15624,8 @@
     "kind": "video",
     "nature": "media",
     "tags": [
-      "politics-society"
+      "politics-society",
+      "general-news"
     ]
   },
   {
@@ -15351,7 +15635,8 @@
     "kind": "article",
     "nature": "media",
     "tags": [
-      "politics-society"
+      "politics-society",
+      "general-news"
     ]
   },
   {
@@ -15361,7 +15646,8 @@
     "kind": "article",
     "nature": "media",
     "tags": [
-      "politics-society"
+      "politics-society",
+      "general-news"
     ]
   },
   {
@@ -15371,7 +15657,8 @@
     "kind": "article",
     "nature": "media",
     "tags": [
-      "politics-society"
+      "politics-society",
+      "general-news"
     ]
   },
   {
@@ -15412,7 +15699,8 @@
     "kind": "article",
     "nature": "media",
     "tags": [
-      "politics-society"
+      "politics-society",
+      "general-news"
     ]
   },
   {
@@ -15422,7 +15710,8 @@
     "kind": "article",
     "nature": "media",
     "tags": [
-      "politics-society"
+      "politics-society",
+      "general-news"
     ]
   },
   {
@@ -15432,7 +15721,8 @@
     "kind": "article",
     "nature": "media",
     "tags": [
-      "politics-society"
+      "politics-society",
+      "general-news"
     ]
   },
   {
@@ -15442,7 +15732,8 @@
     "kind": "article",
     "nature": "news",
     "tags": [
-      "politics-society"
+      "politics-society",
+      "general-news"
     ]
   },
   {
@@ -15452,7 +15743,8 @@
     "kind": "article",
     "nature": "news",
     "tags": [
-      "politics-society"
+      "politics-society",
+      "general-news"
     ]
   },
   {
@@ -15462,7 +15754,8 @@
     "kind": "article",
     "nature": "news",
     "tags": [
-      "politics-society"
+      "politics-society",
+      "general-news"
     ]
   },
   {
@@ -15482,7 +15775,8 @@
     "kind": "article",
     "nature": "news",
     "tags": [
-      "politics-society"
+      "politics-society",
+      "general-news"
     ]
   },
   {
@@ -15492,7 +15786,8 @@
     "kind": "article",
     "nature": "media",
     "tags": [
-      "politics-society"
+      "politics-society",
+      "general-news"
     ]
   },
   {
@@ -15502,7 +15797,8 @@
     "kind": "video",
     "nature": "news",
     "tags": [
-      "politics-society"
+      "politics-society",
+      "general-news"
     ]
   },
   {
@@ -15522,7 +15818,8 @@
     "kind": "video",
     "nature": "media",
     "tags": [
-      "politics-society"
+      "politics-society",
+      "general-news"
     ]
   },
   {
@@ -15532,7 +15829,8 @@
     "kind": "video",
     "nature": "news",
     "tags": [
-      "politics-society"
+      "politics-society",
+      "general-news"
     ]
   },
   {
@@ -15572,7 +15870,8 @@
     "kind": "article",
     "nature": "news",
     "tags": [
-      "politics-society"
+      "politics-society",
+      "general-news"
     ]
   },
   {
@@ -15582,7 +15881,8 @@
     "kind": "article",
     "nature": "media",
     "tags": [
-      "politics-society"
+      "politics-society",
+      "general-news"
     ]
   },
   {
@@ -15602,7 +15902,8 @@
     "kind": "article",
     "nature": "news",
     "tags": [
-      "politics-society"
+      "politics-society",
+      "general-news"
     ]
   },
   {
@@ -15612,7 +15913,8 @@
     "kind": "article",
     "nature": "media",
     "tags": [
-      "politics-society"
+      "politics-society",
+      "general-news"
     ]
   },
   {
@@ -15622,7 +15924,8 @@
     "kind": "article",
     "nature": "news",
     "tags": [
-      "politics-society"
+      "politics-society",
+      "general-news"
     ]
   },
   {
@@ -15632,7 +15935,8 @@
     "kind": "article",
     "nature": "news",
     "tags": [
-      "politics-society"
+      "politics-society",
+      "general-news"
     ]
   },
   {
@@ -15642,7 +15946,8 @@
     "kind": "article",
     "nature": "media",
     "tags": [
-      "politics-society"
+      "politics-society",
+      "general-news"
     ]
   },
   {
@@ -15652,7 +15957,8 @@
     "kind": "video",
     "nature": "media",
     "tags": [
-      "politics-society"
+      "politics-society",
+      "general-news"
     ]
   },
   {
@@ -15662,7 +15968,8 @@
     "kind": "video",
     "nature": "media",
     "tags": [
-      "politics-society"
+      "politics-society",
+      "general-news"
     ]
   },
   {
@@ -15682,7 +15989,8 @@
     "kind": "video",
     "nature": "media",
     "tags": [
-      "politics-society"
+      "politics-society",
+      "general-news"
     ]
   },
   {
@@ -15692,7 +16000,8 @@
     "kind": "video",
     "nature": "news",
     "tags": [
-      "politics-society"
+      "politics-society",
+      "general-news"
     ]
   },
   {
@@ -15733,7 +16042,8 @@
     "kind": "article",
     "nature": "media",
     "tags": [
-      "world-news"
+      "world-news",
+      "defense"
     ]
   },
   {
@@ -15785,7 +16095,8 @@
     "nature": "media",
     "tags": [
       "law",
-      "world-news"
+      "world-news",
+      "defense"
     ]
   },
   {
@@ -15817,7 +16128,8 @@
     "nature": "media",
     "tags": [
       "world-news",
-      "politics-society"
+      "politics-society",
+      "defense"
     ]
   },
   {
@@ -15952,7 +16264,8 @@
     "kind": "article",
     "nature": "official",
     "tags": [
-      "world-news"
+      "world-news",
+      "defense"
     ]
   },
   {
@@ -15974,7 +16287,8 @@
     "nature": "news",
     "ownership": "public",
     "tags": [
-      "politics-society"
+      "politics-society",
+      "general-news"
     ]
   },
   {
@@ -16007,7 +16321,8 @@
     "kind": "article",
     "nature": "news",
     "tags": [
-      "politics-society"
+      "politics-society",
+      "general-news"
     ]
   },
   {
@@ -16164,7 +16479,8 @@
     "kind": "article",
     "nature": "official",
     "tags": [
-      "world-news"
+      "world-news",
+      "defense"
     ]
   },
   {
@@ -16218,7 +16534,8 @@
     "nature": "news",
     "ownership": "public",
     "tags": [
-      "politics-society"
+      "politics-society",
+      "general-news"
     ]
   },
   {
@@ -16228,7 +16545,8 @@
     "kind": "video",
     "nature": "media",
     "tags": [
-      "politics-society"
+      "politics-society",
+      "general-news"
     ]
   },
   {
@@ -16363,7 +16681,8 @@
     "nature": "news",
     "ownership": "public",
     "tags": [
-      "politics-society"
+      "politics-society",
+      "general-news"
     ]
   },
   {
@@ -16384,7 +16703,8 @@
     "nature": "news",
     "ownership": "public",
     "tags": [
-      "politics-society"
+      "politics-society",
+      "general-news"
     ]
   },
   {
@@ -16414,7 +16734,8 @@
     "kind": "article",
     "nature": "media",
     "tags": [
-      "world-news"
+      "world-news",
+      "defense"
     ]
   },
   {
@@ -16495,7 +16816,8 @@
     "kind": "article",
     "nature": "media",
     "tags": [
-      "politics-society"
+      "politics-society",
+      "general-news"
     ]
   },
   {
@@ -16565,7 +16887,8 @@
     "kind": "video",
     "nature": "media",
     "tags": [
-      "politics-society"
+      "politics-society",
+      "general-news"
     ]
   },
   {
@@ -16575,7 +16898,8 @@
     "kind": "video",
     "nature": "media",
     "tags": [
-      "politics-society"
+      "politics-society",
+      "general-news"
     ]
   },
   {
@@ -16585,7 +16909,8 @@
     "kind": "video",
     "nature": "media",
     "tags": [
-      "politics-society"
+      "politics-society",
+      "general-news"
     ]
   },
   {
@@ -16688,7 +17013,8 @@
     "kind": "video",
     "nature": "media",
     "tags": [
-      "politics-society"
+      "politics-society",
+      "general-news"
     ]
   },
   {
@@ -16708,7 +17034,8 @@
     "kind": "video",
     "nature": "media",
     "tags": [
-      "world-news"
+      "world-news",
+      "defense"
     ]
   },
   {
@@ -16825,7 +17152,8 @@
     "kind": "article",
     "nature": "media",
     "tags": [
-      "world-news"
+      "world-news",
+      "social-issues"
     ]
   },
   {
@@ -16866,7 +17194,8 @@
     "kind": "video",
     "nature": "official",
     "tags": [
-      "health"
+      "health",
+      "public-health"
     ]
   },
   {
@@ -16896,7 +17225,8 @@
     "kind": "video",
     "nature": "media",
     "tags": [
-      "world-news"
+      "world-news",
+      "defense"
     ]
   },
   {
@@ -17041,7 +17371,8 @@
     "kind": "article",
     "nature": "media",
     "tags": [
-      "politics-society"
+      "politics-society",
+      "general-news"
     ]
   },
   {
@@ -17093,7 +17424,8 @@
     "nature": "news",
     "ownership": "public",
     "tags": [
-      "politics-society"
+      "politics-society",
+      "general-news"
     ]
   },
   {
@@ -17113,7 +17445,8 @@
     "kind": "article",
     "nature": "media",
     "tags": [
-      "politics-society"
+      "politics-society",
+      "general-news"
     ]
   },
   {
@@ -17291,7 +17624,8 @@
     "nature": "news",
     "ownership": "public",
     "tags": [
-      "politics-society"
+      "politics-society",
+      "general-news"
     ]
   },
   {
@@ -17301,7 +17635,8 @@
     "kind": "video",
     "nature": "media",
     "tags": [
-      "politics-society"
+      "politics-society",
+      "general-news"
     ]
   },
   {
@@ -17322,7 +17657,8 @@
     "nature": "news",
     "ownership": "public",
     "tags": [
-      "politics-society"
+      "politics-society",
+      "general-news"
     ]
   },
   {
@@ -17343,7 +17679,8 @@
     "kind": "article",
     "nature": "media",
     "tags": [
-      "politics-society"
+      "politics-society",
+      "general-news"
     ]
   },
   {
@@ -17353,7 +17690,8 @@
     "kind": "article",
     "nature": "media",
     "tags": [
-      "politics-society"
+      "politics-society",
+      "general-news"
     ]
   },
   {
@@ -17405,7 +17743,8 @@
     "kind": "article",
     "nature": "media",
     "tags": [
-      "politics-society"
+      "politics-society",
+      "general-news"
     ]
   },
   {
@@ -17547,7 +17886,8 @@
     "kind": "article",
     "nature": "media",
     "tags": [
-      "politics-society"
+      "politics-society",
+      "general-news"
     ]
   },
   {
@@ -17568,7 +17908,8 @@
     "kind": "video",
     "nature": "media",
     "tags": [
-      "politics-society"
+      "politics-society",
+      "general-news"
     ]
   },
   {
@@ -17578,7 +17919,8 @@
     "kind": "video",
     "nature": "media",
     "tags": [
-      "politics-society"
+      "politics-society",
+      "general-news"
     ]
   },
   {
@@ -17683,7 +18025,8 @@
     "kind": "video",
     "nature": "media",
     "tags": [
-      "politics-society"
+      "politics-society",
+      "general-news"
     ]
   },
   {
@@ -17693,7 +18036,8 @@
     "kind": "article",
     "nature": "media",
     "tags": [
-      "politics-society"
+      "politics-society",
+      "general-news"
     ]
   },
   {
@@ -17724,7 +18068,8 @@
     "kind": "article",
     "nature": "media",
     "tags": [
-      "politics-society"
+      "politics-society",
+      "general-news"
     ]
   },
   {
@@ -17786,7 +18131,8 @@
     "kind": "article",
     "nature": "media",
     "tags": [
-      "politics-society"
+      "politics-society",
+      "general-news"
     ]
   },
   {
@@ -17807,7 +18153,8 @@
     "kind": "article",
     "nature": "media",
     "tags": [
-      "politics-society"
+      "politics-society",
+      "general-news"
     ]
   },
   {
@@ -17817,7 +18164,8 @@
     "kind": "video",
     "nature": "media",
     "tags": [
-      "politics-society"
+      "politics-society",
+      "general-news"
     ]
   },
   {
@@ -17827,7 +18175,8 @@
     "kind": "video",
     "nature": "news",
     "tags": [
-      "politics-society"
+      "politics-society",
+      "general-news"
     ]
   },
   {
@@ -17859,7 +18208,8 @@
     "nature": "media",
     "tags": [
       "politics-society",
-      "law"
+      "law",
+      "social-issues"
     ]
   },
   {
@@ -17879,7 +18229,8 @@
     "kind": "video",
     "nature": "media",
     "tags": [
-      "politics-society"
+      "politics-society",
+      "general-news"
     ]
   },
   {
@@ -18004,7 +18355,8 @@
     "kind": "video",
     "nature": "news",
     "tags": [
-      "politics-society"
+      "politics-society",
+      "general-news"
     ]
   },
   {
@@ -18163,7 +18515,8 @@
     "kind": "article",
     "nature": "media",
     "tags": [
-      "politics-society"
+      "politics-society",
+      "general-news"
     ]
   },
   {
@@ -18183,7 +18536,8 @@
     "kind": "article",
     "nature": "media",
     "tags": [
-      "politics-society"
+      "politics-society",
+      "general-news"
     ]
   },
   {
@@ -18193,7 +18547,8 @@
     "kind": "article",
     "nature": "media",
     "tags": [
-      "politics-society"
+      "politics-society",
+      "general-news"
     ]
   },
   {
@@ -18215,7 +18570,8 @@
     "nature": "media",
     "tags": [
       "politics-society",
-      "law"
+      "law",
+      "social-issues"
     ]
   },
   {
@@ -18248,7 +18604,8 @@
     "kind": "article",
     "nature": "media",
     "tags": [
-      "politics-society"
+      "politics-society",
+      "general-news"
     ]
   },
   {
@@ -18258,7 +18615,8 @@
     "kind": "article",
     "nature": "media",
     "tags": [
-      "politics-society"
+      "politics-society",
+      "general-news"
     ]
   },
   {
@@ -18268,7 +18626,8 @@
     "kind": "article",
     "nature": "media",
     "tags": [
-      "politics-society"
+      "politics-society",
+      "general-news"
     ]
   },
   {
@@ -18300,7 +18659,8 @@
     "kind": "video",
     "nature": "media",
     "tags": [
-      "politics-society"
+      "politics-society",
+      "general-news"
     ]
   },
   {
@@ -18311,7 +18671,8 @@
     "nature": "news",
     "ownership": "public",
     "tags": [
-      "politics-society"
+      "politics-society",
+      "general-news"
     ]
   },
   {
@@ -18321,7 +18682,8 @@
     "kind": "article",
     "nature": "media",
     "tags": [
-      "politics-society"
+      "politics-society",
+      "general-news"
     ]
   },
   {
@@ -18468,7 +18830,8 @@
     "nature": "news",
     "ownership": "public",
     "tags": [
-      "politics-society"
+      "politics-society",
+      "general-news"
     ]
   },
   {
@@ -18478,7 +18841,8 @@
     "kind": "article",
     "nature": "media",
     "tags": [
-      "politics-society"
+      "politics-society",
+      "general-news"
     ]
   },
   {
@@ -18488,7 +18852,8 @@
     "kind": "article",
     "nature": "media",
     "tags": [
-      "politics-society"
+      "politics-society",
+      "general-news"
     ]
   },
   {
@@ -18539,7 +18904,8 @@
     "kind": "article",
     "nature": "media",
     "tags": [
-      "politics-society"
+      "politics-society",
+      "general-news"
     ]
   },
   {
@@ -18550,7 +18916,8 @@
     "nature": "news",
     "ownership": "public",
     "tags": [
-      "politics-society"
+      "politics-society",
+      "general-news"
     ]
   },
   {
@@ -18561,7 +18928,8 @@
     "nature": "news",
     "ownership": "public",
     "tags": [
-      "politics-society"
+      "politics-society",
+      "general-news"
     ]
   },
   {
@@ -18581,7 +18949,8 @@
     "kind": "article",
     "nature": "media",
     "tags": [
-      "politics-society"
+      "politics-society",
+      "social-issues"
     ]
   },
   {
@@ -18591,7 +18960,8 @@
     "kind": "article",
     "nature": "media",
     "tags": [
-      "world-news"
+      "world-news",
+      "defense"
     ]
   },
   {
@@ -18623,7 +18993,8 @@
     "kind": "article",
     "nature": "media",
     "tags": [
-      "politics-society"
+      "politics-society",
+      "general-news"
     ]
   },
   {
@@ -18634,7 +19005,8 @@
     "nature": "news",
     "ownership": "public",
     "tags": [
-      "politics-society"
+      "politics-society",
+      "general-news"
     ]
   },
   {
@@ -18718,7 +19090,8 @@
     "kind": "article",
     "nature": "media",
     "tags": [
-      "politics-society"
+      "politics-society",
+      "general-news"
     ]
   },
   {
@@ -18728,7 +19101,8 @@
     "kind": "article",
     "nature": "media",
     "tags": [
-      "politics-society"
+      "politics-society",
+      "general-news"
     ]
   },
   {
@@ -18738,7 +19112,8 @@
     "kind": "article",
     "nature": "media",
     "tags": [
-      "politics-society"
+      "politics-society",
+      "general-news"
     ]
   },
   {
@@ -18748,7 +19123,8 @@
     "kind": "article",
     "nature": "media",
     "tags": [
-      "politics-society"
+      "politics-society",
+      "general-news"
     ]
   },
   {
@@ -18758,7 +19134,8 @@
     "kind": "article",
     "nature": "media",
     "tags": [
-      "politics-society"
+      "politics-society",
+      "general-news"
     ]
   },
   {
@@ -18842,7 +19219,8 @@
     "kind": "article",
     "nature": "media",
     "tags": [
-      "politics-society"
+      "politics-society",
+      "general-news"
     ]
   },
   {
@@ -18853,7 +19231,8 @@
     "nature": "news",
     "ownership": "public",
     "tags": [
-      "politics-society"
+      "politics-society",
+      "general-news"
     ]
   },
   {
@@ -18896,7 +19275,8 @@
     "kind": "article",
     "nature": "personal",
     "tags": [
-      "world-news"
+      "world-news",
+      "defense"
     ]
   },
   {
@@ -18926,7 +19306,8 @@
     "kind": "article",
     "nature": "media",
     "tags": [
-      "world-news"
+      "world-news",
+      "defense"
     ]
   },
   {
@@ -18977,7 +19358,8 @@
     "kind": "article",
     "nature": "media",
     "tags": [
-      "politics-society"
+      "politics-society",
+      "general-news"
     ]
   },
   {
@@ -18998,7 +19380,8 @@
     "nature": "news",
     "ownership": "public",
     "tags": [
-      "politics-society"
+      "politics-society",
+      "general-news"
     ]
   },
   {
@@ -19008,7 +19391,8 @@
     "kind": "video",
     "nature": "media",
     "tags": [
-      "politics-society"
+      "politics-society",
+      "general-news"
     ]
   },
   {
@@ -19039,7 +19423,8 @@
     "kind": "article",
     "nature": "media",
     "tags": [
-      "politics-society"
+      "politics-society",
+      "general-news"
     ]
   },
   {
@@ -19049,7 +19434,8 @@
     "kind": "article",
     "nature": "media",
     "tags": [
-      "politics-society"
+      "politics-society",
+      "general-news"
     ]
   },
   {
@@ -19060,7 +19446,8 @@
     "nature": "news",
     "ownership": "public",
     "tags": [
-      "politics-society"
+      "politics-society",
+      "general-news"
     ]
   },
   {
@@ -19082,7 +19469,8 @@
     "nature": "media",
     "tags": [
       "politics-society",
-      "world-news"
+      "world-news",
+      "general-news"
     ]
   },
   {
@@ -19125,7 +19513,8 @@
     "ownership": "public",
     "tags": [
       "politics-society",
-      "world-news"
+      "world-news",
+      "general-news"
     ]
   },
   {
@@ -19293,7 +19682,8 @@
     "kind": "article",
     "nature": "news",
     "tags": [
-      "politics-society"
+      "politics-society",
+      "general-news"
     ]
   },
   {
@@ -19303,7 +19693,8 @@
     "kind": "article",
     "nature": "media",
     "tags": [
-      "politics-society"
+      "politics-society",
+      "general-news"
     ]
   },
   {
@@ -19313,7 +19704,8 @@
     "kind": "article",
     "nature": "media",
     "tags": [
-      "politics-society"
+      "politics-society",
+      "general-news"
     ]
   },
   {
@@ -19346,7 +19738,8 @@
     "ownership": "public",
     "tags": [
       "politics-society",
-      "world-news"
+      "world-news",
+      "general-news"
     ]
   },
   {
@@ -19441,7 +19834,8 @@
     "ownership": "public",
     "tags": [
       "politics-society",
-      "world-news"
+      "world-news",
+      "general-news"
     ]
   },
   {
@@ -19453,7 +19847,8 @@
     "ownership": "public",
     "tags": [
       "politics-society",
-      "world-news"
+      "world-news",
+      "general-news"
     ]
   },
   {
@@ -19463,7 +19858,8 @@
     "kind": "article",
     "nature": "media",
     "tags": [
-      "politics-society"
+      "politics-society",
+      "general-news"
     ]
   },
   {
@@ -19473,7 +19869,8 @@
     "kind": "article",
     "nature": "media",
     "tags": [
-      "politics-society"
+      "politics-society",
+      "general-news"
     ]
   },
   {
@@ -19483,7 +19880,8 @@
     "kind": "article",
     "nature": "media",
     "tags": [
-      "politics-society"
+      "politics-society",
+      "general-news"
     ]
   },
   {
@@ -19505,7 +19903,8 @@
     "ownership": "public",
     "tags": [
       "politics-society",
-      "world-news"
+      "world-news",
+      "general-news"
     ]
   },
   {
@@ -19517,7 +19916,8 @@
     "ownership": "public",
     "tags": [
       "politics-society",
-      "world-news"
+      "world-news",
+      "general-news"
     ]
   },
   {
@@ -19527,7 +19927,8 @@
     "kind": "video",
     "nature": "news",
     "tags": [
-      "politics-society"
+      "politics-society",
+      "general-news"
     ]
   },
   {
@@ -19537,7 +19938,8 @@
     "kind": "video",
     "nature": "news",
     "tags": [
-      "politics-society"
+      "politics-society",
+      "general-news"
     ]
   },
   {
@@ -19558,7 +19960,8 @@
     "kind": "article",
     "nature": "media",
     "tags": [
-      "politics-society"
+      "politics-society",
+      "general-news"
     ]
   },
   {
@@ -19600,7 +20003,8 @@
     "nature": "media",
     "tags": [
       "politics-society",
-      "world-news"
+      "world-news",
+      "defense"
     ]
   },
   {
@@ -19620,7 +20024,8 @@
     "kind": "article",
     "nature": "media",
     "tags": [
-      "politics-society"
+      "politics-society",
+      "general-news"
     ]
   },
   {
@@ -19630,7 +20035,8 @@
     "kind": "article",
     "nature": "media",
     "tags": [
-      "politics-society"
+      "politics-society",
+      "general-news"
     ]
   },
   {
@@ -19640,7 +20046,8 @@
     "kind": "video",
     "nature": "media",
     "tags": [
-      "politics-society"
+      "politics-society",
+      "general-news"
     ]
   },
   {
@@ -19652,7 +20059,8 @@
     "ownership": "public",
     "tags": [
       "politics-society",
-      "world-news"
+      "world-news",
+      "general-news"
     ]
   },
   {
@@ -19664,7 +20072,8 @@
     "ownership": "public",
     "tags": [
       "politics-society",
-      "world-news"
+      "world-news",
+      "general-news"
     ]
   },
   {
@@ -19675,7 +20084,8 @@
     "nature": "news",
     "ownership": "public",
     "tags": [
-      "politics-society"
+      "politics-society",
+      "general-news"
     ]
   },
   {
@@ -19685,7 +20095,8 @@
     "kind": "article",
     "nature": "media",
     "tags": [
-      "politics-society"
+      "politics-society",
+      "general-news"
     ]
   },
   {
@@ -19696,7 +20107,8 @@
     "nature": "media",
     "tags": [
       "politics-society",
-      "world-news"
+      "world-news",
+      "general-news"
     ]
   },
   {
@@ -19707,7 +20119,8 @@
     "nature": "news",
     "ownership": "public",
     "tags": [
-      "politics-society"
+      "politics-society",
+      "general-news"
     ]
   },
   {
@@ -19718,7 +20131,8 @@
     "nature": "news",
     "ownership": "public",
     "tags": [
-      "politics-society"
+      "politics-society",
+      "general-news"
     ]
   },
   {
@@ -19728,7 +20142,8 @@
     "kind": "video",
     "nature": "media",
     "tags": [
-      "politics-society"
+      "politics-society",
+      "general-news"
     ]
   },
   {
@@ -19761,7 +20176,8 @@
     "ownership": "public",
     "tags": [
       "politics-society",
-      "world-news"
+      "world-news",
+      "general-news"
     ]
   },
   {
@@ -19773,7 +20189,8 @@
     "ownership": "public",
     "tags": [
       "politics-society",
-      "world-news"
+      "world-news",
+      "general-news"
     ]
   },
   {
@@ -19793,7 +20210,8 @@
     "kind": "article",
     "nature": "media",
     "tags": [
-      "politics-society"
+      "politics-society",
+      "general-news"
     ]
   },
   {
@@ -19805,7 +20223,8 @@
     "ownership": "public",
     "tags": [
       "politics-society",
-      "world-news"
+      "world-news",
+      "general-news"
     ]
   },
   {
@@ -19815,7 +20234,8 @@
     "kind": "video",
     "nature": "media",
     "tags": [
-      "politics-society"
+      "politics-society",
+      "general-news"
     ]
   },
   {
@@ -19825,7 +20245,8 @@
     "kind": "video",
     "nature": "news",
     "tags": [
-      "politics-society"
+      "politics-society",
+      "general-news"
     ]
   },
   {
@@ -19868,7 +20289,8 @@
     "nature": "media",
     "tags": [
       "politics-society",
-      "world-news"
+      "world-news",
+      "general-news"
     ]
   },
   {
@@ -19878,7 +20300,8 @@
     "kind": "article",
     "nature": "media",
     "tags": [
-      "politics-society"
+      "politics-society",
+      "general-news"
     ]
   },
   {
@@ -19888,7 +20311,8 @@
     "kind": "article",
     "nature": "news",
     "tags": [
-      "politics-society"
+      "politics-society",
+      "general-news"
     ]
   },
   {
@@ -19899,7 +20323,8 @@
     "nature": "media",
     "tags": [
       "politics-society",
-      "world-news"
+      "world-news",
+      "general-news"
     ]
   },
   {
@@ -19910,7 +20335,8 @@
     "nature": "media",
     "tags": [
       "politics-society",
-      "law"
+      "law",
+      "social-issues"
     ]
   },
   {
@@ -19932,7 +20358,8 @@
     "ownership": "public",
     "tags": [
       "politics-society",
-      "world-news"
+      "world-news",
+      "general-news"
     ]
   },
   {
@@ -19944,7 +20371,8 @@
     "ownership": "public",
     "tags": [
       "politics-society",
-      "world-news"
+      "world-news",
+      "general-news"
     ]
   },
   {
@@ -19955,7 +20383,8 @@
     "nature": "news",
     "ownership": "public",
     "tags": [
-      "politics-society"
+      "politics-society",
+      "general-news"
     ]
   },
   {
@@ -20018,7 +20447,8 @@
     "kind": "video",
     "nature": "news",
     "tags": [
-      "politics-society"
+      "politics-society",
+      "general-news"
     ]
   },
   {
@@ -20041,7 +20471,8 @@
     "ownership": "public",
     "tags": [
       "politics-society",
-      "world-news"
+      "world-news",
+      "general-news"
     ]
   },
   {
@@ -20053,7 +20484,8 @@
     "ownership": "public",
     "tags": [
       "politics-society",
-      "world-news"
+      "world-news",
+      "general-news"
     ]
   },
   {
@@ -20073,7 +20505,8 @@
     "kind": "video",
     "nature": "media",
     "tags": [
-      "politics-society"
+      "politics-society",
+      "general-news"
     ]
   },
   {
@@ -20094,7 +20527,8 @@
     "kind": "article",
     "nature": "media",
     "tags": [
-      "politics-society"
+      "politics-society",
+      "general-news"
     ]
   },
   {
@@ -20104,7 +20538,8 @@
     "kind": "article",
     "nature": "media",
     "tags": [
-      "politics-society"
+      "politics-society",
+      "general-news"
     ]
   },
   {
@@ -20136,7 +20571,8 @@
     "nature": "media",
     "tags": [
       "politics-society",
-      "law"
+      "law",
+      "social-issues"
     ]
   },
   {
@@ -20177,7 +20613,8 @@
     "kind": "article",
     "nature": "media",
     "tags": [
-      "politics-society"
+      "politics-society",
+      "general-news"
     ]
   },
   {
@@ -20198,7 +20635,8 @@
     "kind": "article",
     "nature": "news",
     "tags": [
-      "politics-society"
+      "politics-society",
+      "general-news"
     ]
   },
   {
@@ -20209,7 +20647,8 @@
     "nature": "news",
     "ownership": "public",
     "tags": [
-      "politics-society"
+      "politics-society",
+      "general-news"
     ]
   },
   {
@@ -20220,7 +20659,8 @@
     "nature": "news",
     "ownership": "public",
     "tags": [
-      "politics-society"
+      "politics-society",
+      "general-news"
     ]
   },
   {
@@ -20241,7 +20681,8 @@
     "nature": "news",
     "ownership": "public",
     "tags": [
-      "politics-society"
+      "politics-society",
+      "general-news"
     ]
   },
   {
@@ -20252,7 +20693,8 @@
     "nature": "news",
     "ownership": "public",
     "tags": [
-      "politics-society"
+      "politics-society",
+      "general-news"
     ]
   },
   {
@@ -20263,7 +20705,8 @@
     "nature": "news",
     "ownership": "public",
     "tags": [
-      "politics-society"
+      "politics-society",
+      "general-news"
     ]
   },
   {
@@ -20273,7 +20716,8 @@
     "kind": "article",
     "nature": "media",
     "tags": [
-      "politics-society"
+      "politics-society",
+      "general-news"
     ]
   },
   {
@@ -20295,7 +20739,8 @@
     "ownership": "public",
     "tags": [
       "politics-society",
-      "world-news"
+      "world-news",
+      "general-news"
     ]
   },
   {
@@ -20307,7 +20752,8 @@
     "ownership": "public",
     "tags": [
       "politics-society",
-      "world-news"
+      "world-news",
+      "general-news"
     ]
   },
   {
@@ -20317,7 +20763,8 @@
     "kind": "article",
     "nature": "media",
     "tags": [
-      "politics-society"
+      "politics-society",
+      "general-news"
     ]
   },
   {
@@ -20327,7 +20774,8 @@
     "kind": "article",
     "nature": "media",
     "tags": [
-      "politics-society"
+      "politics-society",
+      "general-news"
     ]
   },
   {
@@ -20337,7 +20785,8 @@
     "kind": "article",
     "nature": "media",
     "tags": [
-      "politics-society"
+      "politics-society",
+      "general-news"
     ]
   },
   {
@@ -20347,7 +20796,8 @@
     "kind": "article",
     "nature": "news",
     "tags": [
-      "politics-society"
+      "politics-society",
+      "general-news"
     ]
   },
   {
@@ -20401,7 +20851,8 @@
     "kind": "article",
     "nature": "media",
     "tags": [
-      "politics-society"
+      "politics-society",
+      "general-news"
     ]
   },
   {
@@ -20413,7 +20864,8 @@
     "ownership": "public",
     "tags": [
       "politics-society",
-      "world-news"
+      "world-news",
+      "general-news"
     ]
   },
   {
@@ -20425,7 +20877,8 @@
     "ownership": "public",
     "tags": [
       "politics-society",
-      "world-news"
+      "world-news",
+      "general-news"
     ]
   },
   {
@@ -20554,7 +21007,8 @@
     "ownership": "public",
     "tags": [
       "politics-society",
-      "world-news"
+      "world-news",
+      "general-news"
     ]
   },
   {
@@ -20566,7 +21020,8 @@
     "ownership": "public",
     "tags": [
       "politics-society",
-      "world-news"
+      "world-news",
+      "general-news"
     ]
   },
   {
@@ -20577,7 +21032,8 @@
     "nature": "news",
     "ownership": "public",
     "tags": [
-      "politics-society"
+      "politics-society",
+      "general-news"
     ]
   },
   {
@@ -20598,7 +21054,8 @@
     "kind": "article",
     "nature": "media",
     "tags": [
-      "politics-society"
+      "politics-society",
+      "general-news"
     ]
   },
   {
@@ -20610,7 +21067,8 @@
     "ownership": "public",
     "tags": [
       "politics-society",
-      "world-news"
+      "world-news",
+      "general-news"
     ]
   },
   {
@@ -20641,7 +21099,8 @@
     "kind": "article",
     "nature": "media",
     "tags": [
-      "politics-society"
+      "politics-society",
+      "general-news"
     ]
   },
   {
@@ -20671,7 +21130,8 @@
     "kind": "article",
     "nature": "media",
     "tags": [
-      "politics-society"
+      "politics-society",
+      "general-news"
     ]
   },
   {
@@ -20681,7 +21141,8 @@
     "kind": "article",
     "nature": "media",
     "tags": [
-      "politics-society"
+      "politics-society",
+      "general-news"
     ]
   },
   {
@@ -20691,7 +21152,8 @@
     "kind": "article",
     "nature": "media",
     "tags": [
-      "politics-society"
+      "politics-society",
+      "general-news"
     ]
   },
   {
@@ -20701,7 +21163,8 @@
     "kind": "article",
     "nature": "news",
     "tags": [
-      "politics-society"
+      "politics-society",
+      "general-news"
     ]
   },
   {
@@ -20713,7 +21176,8 @@
     "ownership": "public",
     "tags": [
       "politics-society",
-      "world-news"
+      "world-news",
+      "general-news"
     ]
   },
   {
@@ -20746,7 +21210,8 @@
     "nature": "news",
     "ownership": "public",
     "tags": [
-      "politics-society"
+      "politics-society",
+      "general-news"
     ]
   },
   {
@@ -20758,7 +21223,8 @@
     "ownership": "public",
     "tags": [
       "politics-society",
-      "world-news"
+      "world-news",
+      "general-news"
     ]
   },
   {
@@ -20768,7 +21234,8 @@
     "kind": "video",
     "nature": "media",
     "tags": [
-      "politics-society"
+      "politics-society",
+      "general-news"
     ]
   },
   {
@@ -20820,7 +21287,8 @@
     "kind": "article",
     "nature": "media",
     "tags": [
-      "politics-society"
+      "politics-society",
+      "general-news"
     ]
   },
   {
@@ -20832,7 +21300,8 @@
     "ownership": "public",
     "tags": [
       "politics-society",
-      "world-news"
+      "world-news",
+      "general-news"
     ]
   },
   {
@@ -20844,7 +21313,8 @@
     "ownership": "public",
     "tags": [
       "politics-society",
-      "world-news"
+      "world-news",
+      "general-news"
     ]
   },
   {
@@ -20866,7 +21336,8 @@
     "ownership": "public",
     "tags": [
       "politics-society",
-      "world-news"
+      "world-news",
+      "general-news"
     ]
   },
   {
@@ -20876,7 +21347,8 @@
     "kind": "video",
     "nature": "media",
     "tags": [
-      "politics-society"
+      "politics-society",
+      "general-news"
     ]
   },
   {
@@ -20886,7 +21358,8 @@
     "kind": "video",
     "nature": "news",
     "tags": [
-      "politics-society"
+      "politics-society",
+      "general-news"
     ]
   },
   {
@@ -20916,7 +21389,8 @@
     "kind": "article",
     "nature": "media",
     "tags": [
-      "politics-society"
+      "politics-society",
+      "general-news"
     ]
   },
   {
@@ -20926,7 +21400,8 @@
     "kind": "video",
     "nature": "news",
     "tags": [
-      "politics-society"
+      "politics-society",
+      "general-news"
     ]
   },
   {
@@ -20936,7 +21411,8 @@
     "kind": "article",
     "nature": "media",
     "tags": [
-      "politics-society"
+      "politics-society",
+      "general-news"
     ]
   },
   {
@@ -20956,7 +21432,8 @@
     "kind": "video",
     "nature": "news",
     "tags": [
-      "politics-society"
+      "politics-society",
+      "general-news"
     ]
   },
   {
@@ -20966,7 +21443,8 @@
     "kind": "video",
     "nature": "news",
     "tags": [
-      "politics-society"
+      "politics-society",
+      "general-news"
     ]
   },
   {
@@ -20976,7 +21454,8 @@
     "kind": "video",
     "nature": "media",
     "tags": [
-      "politics-society"
+      "politics-society",
+      "general-news"
     ]
   },
   {
@@ -21009,7 +21488,8 @@
     "ownership": "public",
     "tags": [
       "politics-society",
-      "world-news"
+      "world-news",
+      "general-news"
     ]
   },
   {
@@ -21021,7 +21501,8 @@
     "ownership": "public",
     "tags": [
       "politics-society",
-      "world-news"
+      "world-news",
+      "general-news"
     ]
   },
   {
@@ -21033,7 +21514,8 @@
     "ownership": "public",
     "tags": [
       "politics-society",
-      "world-news"
+      "world-news",
+      "general-news"
     ]
   },
   {
@@ -21043,7 +21525,8 @@
     "kind": "article",
     "nature": "media",
     "tags": [
-      "politics-society"
+      "politics-society",
+      "general-news"
     ]
   },
   {
@@ -21053,7 +21536,831 @@
     "kind": "article",
     "nature": "media",
     "tags": [
-      "politics-society"
+      "politics-society",
+      "general-news"
+    ]
+  },
+  {
+    "url": "https://www.compoundchem.com/feed/",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "personal",
+    "tags": [
+      "science",
+      "chemistry"
+    ]
+  },
+  {
+    "url": "https://phys.org/rss-feed/chemistry-news/",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "science",
+      "chemistry"
+    ]
+  },
+  {
+    "url": "https://cen.acs.org/feeds/rss/latestnews.xml",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "science",
+      "chemistry"
+    ]
+  },
+  {
+    "url": "https://www.chem-station.com/feed",
+    "lang": "ja",
+    "region": "JP",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "science",
+      "chemistry"
+    ]
+  },
+  {
+    "url": "https://terrytao.wordpress.com/feed/",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "personal",
+    "tags": [
+      "mathematics"
+    ]
+  },
+  {
+    "url": "https://aperiodical.com/feed/",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "mathematics"
+    ]
+  },
+  {
+    "url": "https://www.johndcook.com/blog/feed/",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "personal",
+    "tags": [
+      "mathematics"
+    ]
+  },
+  {
+    "url": "https://tsujimotter.hatenablog.com/feed",
+    "lang": "ja",
+    "region": "JP",
+    "kind": "article",
+    "nature": "personal",
+    "tags": [
+      "mathematics"
+    ]
+  },
+  {
+    "url": "https://eos.org/feed",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "science",
+      "earth-science"
+    ]
+  },
+  {
+    "url": "https://phys.org/rss-feed/earth-news/earth-sciences/",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "science",
+      "earth-science"
+    ]
+  },
+  {
+    "url": "https://www.sciencedaily.com/rss/earth_climate/geology.xml",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "science",
+      "earth-science"
+    ]
+  },
+  {
+    "url": "https://volcano.si.edu/news/WeeklyVolcanoRSS.xml",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "official",
+    "tags": [
+      "science",
+      "earth-science"
+    ]
+  },
+  {
+    "url": "https://www.psypost.org/feed/",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "psychology"
+    ]
+  },
+  {
+    "url": "https://www.psychologicalscience.org/feed",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "official",
+    "tags": [
+      "psychology"
+    ]
+  },
+  {
+    "url": "https://www.sciencedaily.com/rss/mind_brain/psychology.xml",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "psychology"
+    ]
+  },
+  {
+    "url": "https://psych.or.jp/feed/",
+    "lang": "ja",
+    "region": "JP",
+    "kind": "article",
+    "nature": "official",
+    "tags": [
+      "psychology"
+    ]
+  },
+  {
+    "url": "https://psicologiaymente.com/feed",
+    "lang": "es",
+    "region": "ES",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "psychology"
+    ]
+  },
+  {
+    "url": "https://www.severe-weather.eu/feed/",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "disaster-weather"
+    ]
+  },
+  {
+    "url": "https://yaleclimateconnections.org/topic/eye-on-the-storm/feed/",
+    "lang": "en",
+    "region": "US",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "disaster-weather"
+    ]
+  },
+  {
+    "url": "https://www.gdacs.org/xml/rss.xml",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "official",
+    "tags": [
+      "disaster-weather"
+    ]
+  },
+  {
+    "url": "https://www.risktaisaku.com/list/feed/rss",
+    "lang": "ja",
+    "region": "JP",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "disaster-weather"
+    ]
+  },
+  {
+    "url": "https://languagelog.ldc.upenn.edu/nll/?feed=rss2",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "personal",
+    "tags": [
+      "linguistics"
+    ]
+  },
+  {
+    "url": "https://allthingslinguistic.com/rss",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "personal",
+    "tags": [
+      "linguistics"
+    ]
+  },
+  {
+    "url": "https://languagehat.com/feed/",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "personal",
+    "tags": [
+      "linguistics"
+    ]
+  },
+  {
+    "url": "https://www.superlinguo.com/rss",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "personal",
+    "tags": [
+      "linguistics"
+    ]
+  },
+  {
+    "url": "https://esportsinsider.com/feed",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "esports"
+    ]
+  },
+  {
+    "url": "https://esports-world.jp/feed",
+    "lang": "ja",
+    "region": "JP",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "esports"
+    ]
+  },
+  {
+    "url": "https://www.negitaku.org/rss",
+    "lang": "ja",
+    "region": "JP",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "esports"
+    ]
+  },
+  {
+    "url": "https://golf.com/feed/",
+    "lang": "en",
+    "region": "US",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "sports",
+      "golf"
+    ]
+  },
+  {
+    "url": "https://www.golfmonthly.com/feeds/all",
+    "lang": "en",
+    "region": "GB",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "sports",
+      "golf"
+    ]
+  },
+  {
+    "url": "https://my-golfdigest.jp/feed/",
+    "lang": "ja",
+    "region": "JP",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "sports",
+      "golf"
+    ]
+  },
+  {
+    "url": "https://www.planetrugby.com/feed",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "rugby"
+    ]
+  },
+  {
+    "url": "https://www.rugbyworld.com/feed",
+    "lang": "en",
+    "region": "GB",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "rugby"
+    ]
+  },
+  {
+    "url": "https://feeds.bbci.co.uk/sport/rugby-union/rss.xml",
+    "lang": "en",
+    "region": "GB",
+    "kind": "article",
+    "nature": "news",
+    "ownership": "public",
+    "tags": [
+      "rugby"
+    ]
+  },
+  {
+    "url": "https://rugby-rp.com/feed",
+    "lang": "ja",
+    "region": "JP",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "rugby"
+    ]
+  },
+  {
+    "url": "https://feeds.bbci.co.uk/sport/tennis/rss.xml",
+    "lang": "en",
+    "region": "GB",
+    "kind": "article",
+    "nature": "news",
+    "ownership": "public",
+    "tags": [
+      "tennis"
+    ]
+  },
+  {
+    "url": "https://www.espn.com/espn/rss/tennis/news",
+    "lang": "en",
+    "region": "US",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "tennis"
+    ]
+  },
+  {
+    "url": "https://www.ubitennis.com/feed/",
+    "lang": "it",
+    "region": "IT",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "tennis"
+    ]
+  },
+  {
+    "url": "https://jp.motorsport.com/rss/f1/news/",
+    "lang": "ja",
+    "region": "JP",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "motorsport"
+    ]
+  },
+  {
+    "url": "https://www.as-web.jp/feed",
+    "lang": "ja",
+    "region": "JP",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "motorsport"
+    ]
+  },
+  {
+    "url": "https://es.motorsport.com/rss/f1/news/",
+    "lang": "es",
+    "region": "ES",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "motorsport"
+    ]
+  },
+  {
+    "url": "https://fr.motorsport.com/rss/f1/news/",
+    "lang": "fr",
+    "region": "FR",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "motorsport"
+    ]
+  },
+  {
+    "url": "https://de.motorsport.com/rss/f1/news/",
+    "lang": "de",
+    "region": "DE",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "motorsport"
+    ]
+  },
+  {
+    "url": "https://it.motorsport.com/rss/f1/news/",
+    "lang": "it",
+    "region": "IT",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "motorsport"
+    ]
+  },
+  {
+    "url": "https://motorsport.uol.com.br/rss/f1/news/",
+    "lang": "pt-BR",
+    "region": "BR",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "motorsport"
+    ]
+  },
+  {
+    "url": "https://www.mmafighting.com/rss/index.xml",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "combat-sports"
+    ]
+  },
+  {
+    "url": "https://www.badlefthook.com/rss/index.xml",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "combat-sports"
+    ]
+  },
+  {
+    "url": "https://www.boxingscene.com/rss",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "combat-sports"
+    ]
+  },
+  {
+    "url": "https://www.espn.com/espn/rss/boxing/news",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "combat-sports"
+    ]
+  },
+  {
+    "url": "https://boxingnews.jp/feed",
+    "lang": "ja",
+    "region": "JP",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "combat-sports"
+    ]
+  },
+  {
+    "url": "https://www.companionanimalpsychology.com/feeds/posts/default",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "personal",
+    "tags": [
+      "lifestyle",
+      "pets"
+    ]
+  },
+  {
+    "url": "https://www.backpacker.com/feed/",
+    "lang": "en",
+    "region": "US",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "travel-regional",
+      "outdoors"
+    ]
+  },
+  {
+    "url": "https://www.climbing.com/feed/",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "travel-regional",
+      "outdoors"
+    ]
+  },
+  {
+    "url": "https://explorersweb.com/feed/",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "travel-regional",
+      "outdoors"
+    ]
+  },
+  {
+    "url": "https://thetrek.co/feed/",
+    "lang": "en",
+    "region": "US",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "travel-regional",
+      "outdoors"
+    ]
+  },
+  {
+    "url": "https://www.adventure-journal.com/feed/",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "travel-regional",
+      "outdoors"
+    ]
+  },
+  {
+    "url": "https://www.bepal.net/feed",
+    "lang": "ja",
+    "region": "JP",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "travel-regional",
+      "outdoors"
+    ]
+  },
+  {
+    "url": "https://funq.jp/peaks/feed",
+    "lang": "ja",
+    "region": "JP",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "travel-regional",
+      "outdoors"
+    ]
+  },
+  {
+    "url": "https://camphack.nap-camp.com/feed",
+    "lang": "ja",
+    "region": "JP",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "travel-regional",
+      "outdoors"
+    ]
+  },
+  {
+    "url": "https://alpinemag.fr/feed/",
+    "lang": "fr",
+    "region": "FR",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "travel-regional",
+      "outdoors"
+    ]
+  },
+  {
+    "url": "https://desnivel.com/feed/",
+    "lang": "es",
+    "region": "ES",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "travel-regional",
+      "outdoors"
+    ]
+  },
+  {
+    "url": "https://www.fluentin3months.com/feed/",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "personal",
+    "tags": [
+      "language-learning"
+    ]
+  },
+  {
+    "url": "https://blog.duolingo.com/rss/",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "official",
+    "tags": [
+      "language-learning"
+    ]
+  },
+  {
+    "url": "https://www.dogstodaymagazine.co.uk/feed/",
+    "lang": "en",
+    "region": "GB",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "lifestyle",
+      "pets"
+    ]
+  },
+  {
+    "url": "https://www.sciencedaily.com/rss/plants_animals/dogs.xml",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "lifestyle",
+      "pets"
+    ]
+  },
+  {
+    "url": "https://eikaiwa.dmm.com/blog/feed/",
+    "lang": "ja",
+    "region": "JP",
+    "kind": "article",
+    "nature": "official",
+    "tags": [
+      "language-learning"
+    ]
+  },
+  {
+    "url": "https://www.eri.u-tokyo.ac.jp/feed/",
+    "lang": "ja",
+    "region": "JP",
+    "kind": "article",
+    "nature": "official",
+    "tags": [
+      "science",
+      "earth-science"
+    ]
+  },
+  {
+    "url": "https://www.welovetennis.fr/feed",
+    "lang": "fr",
+    "region": "FR",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "tennis"
+    ]
+  },
+  {
+    "url": "https://www.whole-dog-journal.com/feed/",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "lifestyle",
+      "pets"
+    ]
+  },
+  {
+    "url": "https://www.jpgu.org/feed/",
+    "lang": "ja",
+    "region": "JP",
+    "kind": "article",
+    "nature": "official",
+    "tags": [
+      "science",
+      "earth-science"
+    ]
+  },
+  {
+    "url": "https://kotobaken.jp/feed/",
+    "lang": "ja",
+    "region": "JP",
+    "kind": "article",
+    "nature": "official",
+    "tags": [
+      "linguistics"
+    ]
+  },
+  {
+    "url": "https://hapaeikaiwa.com/feed/",
+    "lang": "ja",
+    "region": "JP",
+    "kind": "article",
+    "nature": "personal",
+    "tags": [
+      "language-learning"
+    ]
+  },
+  {
+    "url": "https://www.espabox.com/feed/",
+    "lang": "es",
+    "region": "",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "combat-sports"
+    ]
+  },
+  {
+    "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULFtESv1e7ntJaLJYKIO1FoYw",
+    "lang": "en",
+    "region": "",
+    "kind": "video",
+    "nature": "personal",
+    "tags": [
+      "science",
+      "chemistry"
+    ]
+  },
+  {
+    "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULF5uH43CVzGWg9XGYGuLwI_w",
+    "lang": "en",
+    "region": "",
+    "kind": "video",
+    "nature": "personal",
+    "tags": [
+      "science",
+      "earth-science"
+    ]
+  },
+  {
+    "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULF4a9LfdavRlVMaSSWFdIciA",
+    "lang": "en",
+    "region": "",
+    "kind": "video",
+    "nature": "personal",
+    "tags": [
+      "linguistics"
+    ]
+  },
+  {
+    "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULFKwGZZMrhNYKzucCtTPY2Nw",
+    "lang": "en",
+    "region": "US",
+    "kind": "video",
+    "nature": "official",
+    "tags": [
+      "sports",
+      "golf"
+    ]
+  },
+  {
+    "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULFE28rwYoaV7jvU6GVzdu_GQ",
+    "lang": "en",
+    "region": "",
+    "kind": "video",
+    "nature": "official",
+    "tags": [
+      "rugby"
+    ]
+  },
+  {
+    "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULFehBsZIPmlXUedqF9bKRSqw",
+    "lang": "en",
+    "region": "",
+    "kind": "video",
+    "nature": "media",
+    "tags": [
+      "lifestyle",
+      "pets"
     ]
   }
 ]
