@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.40.0 — 2026-12-20
+
+- Many more English feeds, above all for the topics added in 0.37–0.39 (instruments, marketing, crypto, badminton, jazz, gardening, baseball and more).
+- Feeds from many more English-speaking countries: India, Pakistan, Australia, New Zealand, Canada, Ireland, South Africa, Nigeria, Kenya, Tanzania, Uganda, Singapore, Hong Kong, the UAE, Malaysia, the Philippines, Bangladesh, Sri Lanka, the Maldives, Jamaica, Belize and others.
+- Malay is now a content language (26 in all), with feeds from Malaysia; Malaysian feeds in Chinese are added too.
+- More of the well-known Chinese media: Huxiu, TMTPost, Jiemian, Forbes China, Cyzone and ScienceNet in Chinese; Sixth Tone, Sinocism, Pandaily and others in English.
+- More countries can be chosen in the language and region settings, and more English-speaking countries are offered as quick choices.
+
 ## 0.39.0 — 2026-12-20
 
 - **Many more music genres, and a Dance topic.** Music goes from 15 topics to 46.

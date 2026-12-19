@@ -6,9 +6,10 @@
 import { sortName } from "../sort-name";
 import { PRIORITY_BETA, rankWeight } from "./priority";
 
-/** 選べる国・地域（ISO 3166-1 の国コード）。カタログの25言語の主な読者の国 */
+/** 選べる国・地域（ISO 3166-1 の国コード）。カタログの26言語の主な読者の国 */
 export const REGIONS = [
-  "US", "GB", "IN", "CA", "AU", "IE", "NZ", "SG", "ZA", "NG", "PH",
+  "US", "GB", "IN", "CA", "AU", "IE", "NZ", "SG", "ZA", "NG", "PH", "MY", "GH", "LK", "JM",
+  "UG", "RW", "ZM", "ZW", "NA", "MW", "BZ", "TT", "BB", "BS", "GY", "LC", "FJ", "PG", "MT", "MV",
   "JP", "KR", "CN", "TW", "HK",
   "ES", "MX", "AR", "CO", "CL", "PE", "BR", "PT",
   "FR", "BE", "CH", "DE", "AT", "IT",
@@ -19,10 +20,10 @@ export const REGIONS = [
 
 /** 言語ごとの主な国（言語と国・地域の画面で、すぐ足せる候補として出す） */
 export const MAIN_REGIONS: Record<string, string[]> = {
-  en: ["US", "GB", "IN", "CA", "AU"],
+  en: ["US", "GB", "IN", "CA", "AU", "NZ", "IE", "ZA", "SG", "HK", "AE", "PK"],
   ja: ["JP"],
   ko: ["KR"],
-  "zh-Hans": ["CN", "SG"],
+  "zh-Hans": ["CN", "SG", "MY"],
   "zh-Hant": ["TW", "HK"],
   es: ["ES", "MX", "AR", "CO"],
   "pt-BR": ["BR", "PT"],
@@ -44,6 +45,7 @@ export const MAIN_REGIONS: Record<string, string[]> = {
   mr: ["IN"],
   te: ["IN"],
   ta: ["IN"],
+  ms: ["MY"],
 };
 
 /** 国によって関心が大きく違う分野 */
@@ -122,6 +124,10 @@ const TZ_REGION: Record<string, string> = {
   "America/Toronto": "CA", "America/Vancouver": "CA", "America/Edmonton": "CA", "America/Winnipeg": "CA", "America/Halifax": "CA", "America/Montreal": "CA",
   "Australia/Sydney": "AU", "Australia/Melbourne": "AU", "Australia/Brisbane": "AU", "Australia/Perth": "AU", "Australia/Adelaide": "AU",
   "Pacific/Auckland": "NZ", "Asia/Singapore": "SG", "Africa/Johannesburg": "ZA", "Africa/Lagos": "NG", "Asia/Manila": "PH",
+  "Asia/Kuala_Lumpur": "MY", "Asia/Kuching": "MY", "Africa/Accra": "GH", "Asia/Colombo": "LK", "America/Jamaica": "JM",
+  "Africa/Kampala": "UG", "Africa/Kigali": "RW", "Africa/Lusaka": "ZM", "Africa/Harare": "ZW", "Africa/Windhoek": "NA", "Africa/Blantyre": "MW",
+  "America/Belize": "BZ", "America/Port_of_Spain": "TT", "America/Barbados": "BB", "America/Nassau": "BS", "America/Guyana": "GY", "America/St_Lucia": "LC",
+  "Pacific/Fiji": "FJ", "Pacific/Port_Moresby": "PG", "Europe/Malta": "MT", "Indian/Maldives": "MV",
   "Europe/Madrid": "ES", "America/Mexico_City": "MX", "America/Argentina/Buenos_Aires": "AR", "America/Buenos_Aires": "AR", "America/Bogota": "CO", "America/Santiago": "CL", "America/Lima": "PE",
   "America/Sao_Paulo": "BR", "Europe/Lisbon": "PT", "Europe/Paris": "FR", "Europe/Brussels": "BE", "Europe/Zurich": "CH",
   "Europe/Berlin": "DE", "Europe/Vienna": "AT", "Europe/Rome": "IT",

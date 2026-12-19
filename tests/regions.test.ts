@@ -102,6 +102,7 @@ describe("languages added in 0.21.0", () => {
     const { conceptLabel } = await import("../src/catalog/vocab");
     expect(conceptLabel("science", "ru")).toBe("Наука");
     expect(conceptLabel("sports", "sw")).toBe("Michezo");
+    expect(conceptLabel("sports", "ms")).toBe("Sukan");
     expect(conceptLabel("politics-society", "tr")).toBe("Siyaset ve toplum");
   });
 });

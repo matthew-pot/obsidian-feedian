@@ -41,6 +41,8 @@ const DEFAULT_MARKET: Record<string, string> = {
   ar: "ar-SA",
   hi: "hi-IN",
   id: "id-ID",
+  // マレー語の市場はないので、マレーシアの英語の市場
+  ms: "en-MY",
   fr: "fr-FR",
   de: "de-DE",
   it: "it-IT",
@@ -62,7 +64,7 @@ export function newsMarket(lang: string, regions: readonly string[]): string {
 }
 
 /** ラテン文字で書く言語 */
-const LATIN_LANGS = new Set(["en", "es", "pt", "fr", "de", "it", "id", "tr", "vi", "fil", "sw"]);
+const LATIN_LANGS = new Set(["en", "es", "pt", "fr", "de", "it", "id", "tr", "vi", "fil", "sw", "ms"]);
 
 /**
  * 検索語の言語：読む言語のうち、検索語の文字から推定した言語に合うもの。

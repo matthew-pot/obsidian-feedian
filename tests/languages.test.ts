@@ -1,4 +1,7 @@
+import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
+import { suggestFeeds } from "../src/catalog/catalog";
+import { newsLanguage, newsMarket } from "../src/feeds/news";
 import { CONTENT_LANGS } from "../src/catalog/vocab";
 import { extraName } from "../src/language-names";
 import { detectLanguage } from "../src/langdetect";
@@ -6,6 +9,22 @@ import { LANG_NAMES, TARGET_LANGS, normalizeLang, pickLang, sameLanguage, sameTa
 import { regionOptions } from "../src/catalog/regions";
 import { sortName } from "../src/sort-name";
 import { autoTranslationReady, swissSpelling } from "../src/translate";
+
+describe("Malay", () => {
+  it("trusts a Malay feed when its text looks Indonesian", () => {
+    expect(pickLang(detectLanguage("Kerajaan akan mengumumkan bantuan baharu untuk rakyat yang terjejas dan bantuan itu akan diberikan pada bulan ini."), "ms")).toBe("ms");
+  });
+  it("has feeds to suggest", () => {
+    const real = JSON.parse(readFileSync("catalog/feeds.json", "utf8"));
+    const top = suggestFeeds(real as never, ["Sukan", "Berita"], { languages: ["ms"], limit: 5, regions: ["MY"] });
+    expect(top.length).toBeGreaterThan(0);
+    for (const s of top) expect(s.feed.lang).toBe("ms");
+  });
+  it("searches news in Malay, not Indonesian", () => {
+    expect(newsLanguage("banjir yang melanda dan bantuan untuk mangsa", "id", ["ms"], "en")).toBe("ms");
+    expect(newsMarket("ms", ["MY"])).toBe("en-MY");
+  });
+});
 
 describe("languages to translate into", () => {
   it("covers every catalog language, with no duplicates", () => {
