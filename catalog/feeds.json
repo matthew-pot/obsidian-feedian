@@ -1,5 +1,5 @@
 {
-  "version": "2026-12-19T22:15:34.979Z",
+  "version": "2026-12-19T23:04:25.295Z",
   "feeds": [
     {
       "id": "3arrafni-com-feed-xml",
@@ -1108,13 +1108,14 @@
       "nature": "media",
       "tags": [
         "lifestyle",
-        "fashion-beauty"
+        "fashion-beauty",
+        "beauty"
       ],
       "fulltext": "page",
-      "perDay": 44.1,
+      "perDay": 35.6,
       "status": "trial",
       "addedAt": "2026-12-13",
-      "lastPublished": "2026-12-13",
+      "lastPublished": "2026-12-19",
       "failures": 0
     },
     {
@@ -1211,6 +1212,46 @@
       "status": "trial",
       "addedAt": "2026-12-13",
       "lastPublished": null,
+      "failures": 0
+    },
+    {
+      "id": "youtube-com-feeds-videos-xml",
+      "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULFNhqvQMXIgRfjAGmxQqdNRw",
+      "title": "Rotana",
+      "siteUrl": "http://www.youtube.com/feeds/videos.xml?playlist_id=UULFNhqvQMXIgRfjAGmxQqdNRw",
+      "lang": "ar",
+      "region": "",
+      "kind": "video",
+      "nature": "official",
+      "tags": [
+        "music",
+        "arabic-music"
+      ],
+      "fulltext": "feed",
+      "perDay": 2,
+      "status": "trial",
+      "addedAt": "2026-12-19",
+      "lastPublished": "2026-12-18",
+      "failures": 0
+    },
+    {
+      "id": "youtube-com-feeds-videos-xml",
+      "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULFYZ54P_oHqLCS4JhvSsJOmA",
+      "title": "Billboard Arabia",
+      "siteUrl": "http://www.youtube.com/feeds/videos.xml?playlist_id=UULFYZ54P_oHqLCS4JhvSsJOmA",
+      "lang": "ar",
+      "region": "",
+      "kind": "video",
+      "nature": "official",
+      "tags": [
+        "music",
+        "arabic-music"
+      ],
+      "fulltext": "feed",
+      "perDay": 0.3,
+      "status": "trial",
+      "addedAt": "2026-12-19",
+      "lastPublished": "2026-12-16",
       "failures": 0
     },
     {
@@ -1877,13 +1918,14 @@
       "nature": "media",
       "tags": [
         "lifestyle",
-        "fashion-beauty"
+        "fashion-beauty",
+        "beauty"
       ],
       "fulltext": "feed",
-      "perDay": 10.4,
+      "perDay": 6.5,
       "status": "trial",
       "addedAt": "2026-12-13",
-      "lastPublished": "2026-12-14",
+      "lastPublished": "2026-12-21",
       "failures": 0
     },
     {
@@ -2328,6 +2370,27 @@
       "failures": 0
     },
     {
+      "id": "fazemag-de-feed",
+      "url": "https://www.fazemag.de/feed/",
+      "title": "FAZEmag",
+      "siteUrl": "https://www.fazemag.de/",
+      "lang": "de",
+      "region": "DE",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "music",
+        "house",
+        "techno"
+      ],
+      "fulltext": "feed",
+      "perDay": 7.1,
+      "status": "trial",
+      "addedAt": "2026-12-19",
+      "lastPublished": "2026-12-19",
+      "failures": 0
+    },
+    {
       "id": "fr-de-rssfeed-rdf",
       "url": "https://www.fr.de/rssfeed.rdf",
       "title": "Frankfurter Rundschau - Startseite",
@@ -2385,6 +2448,27 @@
       "status": "trial",
       "addedAt": "2026-12-13",
       "lastPublished": "2026-12-13",
+      "failures": 0
+    },
+    {
+      "id": "groove-de-feed",
+      "url": "https://groove.de/feed/",
+      "title": "Groove",
+      "siteUrl": "https://groove.de/",
+      "lang": "de",
+      "region": "DE",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "music",
+        "house",
+        "techno"
+      ],
+      "fulltext": "page",
+      "perDay": 4.2,
+      "status": "trial",
+      "addedAt": "2026-12-19",
+      "lastPublished": "2026-12-18",
       "failures": 0
     },
     {
@@ -2500,6 +2584,26 @@
       "status": "trial",
       "addedAt": "2026-12-13",
       "lastPublished": "2026-12-12",
+      "failures": 0
+    },
+    {
+      "id": "irieites-de-feed",
+      "url": "https://www.irieites.de/feed/",
+      "title": "Irie Ites Magazine",
+      "siteUrl": "https://www.irieites.de",
+      "lang": "de",
+      "region": "DE",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "music",
+        "reggae"
+      ],
+      "fulltext": "page",
+      "perDay": 0.6,
+      "status": "trial",
+      "addedAt": "2026-12-19",
+      "lastPublished": "2026-12-19",
       "failures": 0
     },
     {
@@ -3433,6 +3537,26 @@
       "failures": 0
     },
     {
+      "id": "tanz-dance-feed",
+      "url": "https://tanz.dance/feed/",
+      "title": "tanz.dance",
+      "siteUrl": "https://tanz.dance/",
+      "lang": "de",
+      "region": "",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "entertainment",
+        "dance"
+      ],
+      "fulltext": "feed",
+      "perDay": 0,
+      "status": "trial",
+      "addedAt": "2026-12-19",
+      "lastPublished": "2026-12-09",
+      "failures": 0
+    },
+    {
       "id": "taz-de-p4608-rss",
       "url": "https://taz.de/!p4608;rss/",
       "title": "taz",
@@ -4192,6 +4316,26 @@
       "failures": 0
     },
     {
+      "id": "5mag-net-feed",
+      "url": "https://5mag.net/feed/",
+      "title": "5 Magazine",
+      "siteUrl": "https://5mag.net/",
+      "lang": "en",
+      "region": "",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "music",
+        "house"
+      ],
+      "fulltext": "page",
+      "perDay": 0.9,
+      "status": "trial",
+      "addedAt": "2026-12-19",
+      "lastPublished": "2026-12-18",
+      "failures": 0
+    },
+    {
       "id": "9to5google-com-feed",
       "url": "https://9to5google.com/feed/",
       "title": "9to5Google",
@@ -4292,6 +4436,26 @@
       "failures": 0
     },
     {
+      "id": "ablogtowatch-com-feed",
+      "url": "https://www.ablogtowatch.com/feed/",
+      "title": "aBlogtoWatch",
+      "siteUrl": "https://www.ablogtowatch.com/",
+      "lang": "en",
+      "region": "",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "lifestyle",
+        "watches"
+      ],
+      "fulltext": "page",
+      "perDay": 3.1,
+      "status": "trial",
+      "addedAt": "2026-12-19",
+      "lastPublished": "2026-12-19",
+      "failures": 0
+    },
+    {
       "id": "about-gitlab-com-atom-xml",
       "url": "https://about.gitlab.com/atom.xml",
       "title": "GitLab",
@@ -4349,6 +4513,26 @@
       "failures": 0
     },
     {
+      "id": "acloserlisten-com-feed",
+      "url": "https://acloserlisten.com/feed/",
+      "title": "a closer listen",
+      "siteUrl": "https://acloserlisten.com",
+      "lang": "en",
+      "region": "",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "music",
+        "ambient"
+      ],
+      "fulltext": "feed",
+      "perDay": 1,
+      "status": "trial",
+      "addedAt": "2026-12-19",
+      "lastPublished": "2026-12-18",
+      "failures": 0
+    },
+    {
       "id": "adrinstitute-org-feed",
       "url": "https://adrinstitute.org/feed/",
       "title": "Stratbase ADR Institute",
@@ -4384,6 +4568,26 @@
       "status": "trial",
       "addedAt": "2026-12-19",
       "lastPublished": "2026-12-12",
+      "failures": 0
+    },
+    {
+      "id": "advrider-com-feed",
+      "url": "https://advrider.com/feed/",
+      "title": "Adventure Rider",
+      "siteUrl": "https://www.advrider.com/",
+      "lang": "en",
+      "region": "",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "lifestyle",
+        "motorcycles"
+      ],
+      "fulltext": "feed",
+      "perDay": 3.9,
+      "status": "trial",
+      "addedAt": "2026-12-19",
+      "lastPublished": "2026-12-18",
       "failures": 0
     },
     {
@@ -4483,6 +4687,26 @@
       "failures": 0
     },
     {
+      "id": "albumtalks-com-feed",
+      "url": "https://albumtalks.com/feed/",
+      "title": "Album Talks",
+      "siteUrl": "https://albumtalks.com/",
+      "lang": "en",
+      "region": "",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "music",
+        "afrobeats"
+      ],
+      "fulltext": "feed",
+      "perDay": 1.9,
+      "status": "trial",
+      "addedAt": "2026-12-19",
+      "lastPublished": "2026-12-19",
+      "failures": 0
+    },
+    {
       "id": "alistapart-com-main-feed",
       "url": "https://alistapart.com/main/feed/",
       "title": "A List Apart: The Full Feed",
@@ -4561,6 +4785,26 @@
       "failures": 0
     },
     {
+      "id": "allure-com-feed-rss",
+      "url": "https://www.allure.com/feed/rss",
+      "title": "Allure",
+      "siteUrl": "https://www.allure.com",
+      "lang": "en",
+      "region": "",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "lifestyle",
+        "beauty"
+      ],
+      "fulltext": "page",
+      "perDay": 6,
+      "status": "trial",
+      "addedAt": "2026-12-19",
+      "lastPublished": "2026-12-19",
+      "failures": 0
+    },
+    {
       "id": "altnews-in-feed",
       "url": "https://www.altnews.in/feed/",
       "title": "Alt News",
@@ -4575,6 +4819,26 @@
       "fulltext": "page",
       "status": "trial",
       "addedAt": "2026-12-14",
+      "lastPublished": "2026-12-14",
+      "failures": 0
+    },
+    {
+      "id": "ambientblog-net-blog-feed",
+      "url": "https://www.ambientblog.net/blog/feed/",
+      "title": "Ambientblog",
+      "siteUrl": "https://www.ambientblog.net/",
+      "lang": "en",
+      "region": "",
+      "kind": "article",
+      "nature": "personal",
+      "tags": [
+        "music",
+        "ambient"
+      ],
+      "fulltext": "page",
+      "perDay": 0.2,
+      "status": "trial",
+      "addedAt": "2026-12-19",
       "lastPublished": "2026-12-14",
       "failures": 0
     },
@@ -4608,7 +4872,7 @@
       "nature": "media",
       "tags": [
         "music",
-        "jazz"
+        "blues"
       ],
       "fulltext": "feed",
       "perDay": 0.3,
@@ -5004,6 +5268,26 @@
       "failures": 0
     },
     {
+      "id": "athleticsweekly-com-feed",
+      "url": "https://athleticsweekly.com/feed/",
+      "title": "Athletics Weekly",
+      "siteUrl": "https://athleticsweekly.com",
+      "lang": "en",
+      "region": "",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "sports",
+        "athletics"
+      ],
+      "fulltext": "page",
+      "perDay": 1.6,
+      "status": "trial",
+      "addedAt": "2026-12-19",
+      "lastPublished": "2026-12-19",
+      "failures": 0
+    },
+    {
       "id": "atlanticcouncil-org-feed",
       "url": "https://www.atlanticcouncil.org/feed/",
       "title": "Atlantic Council",
@@ -5038,6 +5322,27 @@
       "status": "trial",
       "addedAt": "2026-12-13",
       "lastPublished": "2026-12-12",
+      "failures": 0
+    },
+    {
+      "id": "attackmagazine-com-feed",
+      "url": "https://www.attackmagazine.com/feed/",
+      "title": "Attack Magazine",
+      "siteUrl": "https://www.attackmagazine.com/",
+      "lang": "en",
+      "region": "",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "music",
+        "house",
+        "techno"
+      ],
+      "fulltext": "feed",
+      "perDay": 0.9,
+      "status": "trial",
+      "addedAt": "2026-12-19",
+      "lastPublished": "2026-12-17",
       "failures": 0
     },
     {
@@ -5193,6 +5498,26 @@
       "status": "trial",
       "addedAt": "2026-12-13",
       "lastPublished": "2026-12-05",
+      "failures": 0
+    },
+    {
+      "id": "balancebeamsituation-com-feed",
+      "url": "https://balancebeamsituation.com/feed/",
+      "title": "Balance Beam Situation",
+      "siteUrl": "https://balancebeamsituation.com",
+      "lang": "en",
+      "region": "",
+      "kind": "article",
+      "nature": "personal",
+      "tags": [
+        "sports",
+        "gymnastics"
+      ],
+      "fulltext": "page",
+      "perDay": 0.1,
+      "status": "trial",
+      "addedAt": "2026-12-19",
+      "lastPublished": "2026-12-11",
       "failures": 0
     },
     {
@@ -5473,6 +5798,26 @@
       "failures": 0
     },
     {
+      "id": "beautyindependent-com-feed",
+      "url": "https://www.beautyindependent.com/feed/",
+      "title": "Beauty Independent",
+      "siteUrl": "https://www.beautyindependent.com/",
+      "lang": "en",
+      "region": "",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "lifestyle",
+        "beauty"
+      ],
+      "fulltext": "page",
+      "perDay": 2.3,
+      "status": "trial",
+      "addedAt": "2026-12-19",
+      "lastPublished": "2026-12-18",
+      "failures": 0
+    },
+    {
       "id": "bellingcat-com-feed",
       "url": "https://www.bellingcat.com/feed/",
       "title": "Bellingcat",
@@ -5526,6 +5871,47 @@
       "status": "trial",
       "addedAt": "2026-12-13",
       "lastPublished": "2026-12-11",
+      "failures": 0
+    },
+    {
+      "id": "bikeexif-com-feed",
+      "url": "https://www.bikeexif.com/feed",
+      "title": "BikeEXIF",
+      "siteUrl": "https://www.bikeexif.com",
+      "lang": "en",
+      "region": "",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "lifestyle",
+        "motorcycles"
+      ],
+      "fulltext": "page",
+      "perDay": 0.4,
+      "status": "trial",
+      "addedAt": "2026-12-19",
+      "lastPublished": "2026-12-17",
+      "failures": 0
+    },
+    {
+      "id": "billboard-com-c-music-latin-feed",
+      "url": "https://www.billboard.com/c/music/latin/feed/",
+      "title": "Latin",
+      "siteUrl": "https://www.billboard.com",
+      "lang": "en",
+      "region": "",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "music",
+        "reggaeton",
+        "latin-music"
+      ],
+      "fulltext": "feed",
+      "perDay": 2.4,
+      "status": "trial",
+      "addedAt": "2026-12-19",
+      "lastPublished": "2026-12-19",
       "failures": 0
     },
     {
@@ -5752,7 +6138,7 @@
       "nature": "media",
       "tags": [
         "music",
-        "jazz"
+        "blues"
       ],
       "fulltext": "feed",
       "perDay": 1.3,
@@ -5988,6 +6374,26 @@
       "status": "trial",
       "addedAt": "2026-12-13",
       "lastPublished": "2026-12-14",
+      "failures": 0
+    },
+    {
+      "id": "butterflyonline-com-feed",
+      "url": "https://butterflyonline.com/feed/",
+      "title": "Butterfly Table Tennis & Ping Pong Equipment | Butterfly Online",
+      "siteUrl": "https://butterflyonline.com",
+      "lang": "en",
+      "region": "",
+      "kind": "article",
+      "nature": "official",
+      "tags": [
+        "sports",
+        "table-tennis"
+      ],
+      "fulltext": "page",
+      "perDay": 2.3,
+      "status": "trial",
+      "addedAt": "2026-12-19",
+      "lastPublished": "2026-12-16",
       "failures": 0
     },
     {
@@ -6317,6 +6723,26 @@
       "status": "trial",
       "addedAt": "2026-12-13",
       "lastPublished": "2026-12-14",
+      "failures": 0
+    },
+    {
+      "id": "ccmmagazine-com-feed",
+      "url": "https://www.ccmmagazine.com/feed/",
+      "title": "CCM Magazine",
+      "siteUrl": "https://www.ccmmagazine.com",
+      "lang": "en",
+      "region": "US",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "music",
+        "gospel"
+      ],
+      "fulltext": "feed",
+      "perDay": 0.6,
+      "status": "trial",
+      "addedAt": "2026-12-19",
+      "lastPublished": "2026-12-17",
       "failures": 0
     },
     {
@@ -6655,7 +7081,8 @@
       "nature": "media",
       "tags": [
         "travel-regional",
-        "outdoors"
+        "outdoors",
+        "climbing"
       ],
       "fulltext": "feed",
       "perDay": 1.1,
@@ -6968,6 +7395,26 @@
       "failures": 0
     },
     {
+      "id": "criticaldance-org-feed",
+      "url": "https://criticaldance.org/feed/",
+      "title": "CriticalDance",
+      "siteUrl": "https://criticaldance.org/",
+      "lang": "en",
+      "region": "",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "entertainment",
+        "dance"
+      ],
+      "fulltext": "feed",
+      "perDay": 0.1,
+      "status": "trial",
+      "addedAt": "2026-12-19",
+      "lastPublished": "2026-12-06",
+      "failures": 0
+    },
+    {
       "id": "cset-georgetown-edu-feed",
       "url": "https://cset.georgetown.edu/feed/",
       "title": "CSET（Georgetown）",
@@ -7006,6 +7453,26 @@
       "failures": 0
     },
     {
+      "id": "cyclingelectric-com-feed",
+      "url": "https://www.cyclingelectric.com/feed",
+      "title": "Cycling Electric",
+      "siteUrl": "https://www.cyclingelectric.com/",
+      "lang": "en",
+      "region": "",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "lifestyle",
+        "bicycles"
+      ],
+      "fulltext": "feed",
+      "perDay": 1,
+      "status": "trial",
+      "addedAt": "2026-12-19",
+      "lastPublished": "2026-12-17",
+      "failures": 0
+    },
+    {
       "id": "cyclingnews-com-feeds-all",
       "url": "https://www.cyclingnews.com/feeds/all",
       "title": "Latest from Cyclingnews",
@@ -7015,13 +7482,34 @@
       "kind": "article",
       "nature": "media",
       "tags": [
-        "sports"
+        "sports",
+        "cycling"
       ],
       "fulltext": "page",
-      "perDay": 10,
+      "perDay": 15.1,
       "status": "trial",
       "addedAt": "2026-12-13",
-      "lastPublished": "2026-12-13",
+      "lastPublished": "2026-12-19",
+      "failures": 0
+    },
+    {
+      "id": "cyclingweekly-com-feeds-xml",
+      "url": "https://www.cyclingweekly.com/feeds.xml",
+      "title": "Latest from Cycling Weekly",
+      "siteUrl": "https://www.cyclingweekly.com/feeds.xml",
+      "lang": "en",
+      "region": "",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "sports",
+        "cycling"
+      ],
+      "fulltext": "page",
+      "perDay": 6.1,
+      "status": "trial",
+      "addedAt": "2026-12-19",
+      "lastPublished": "2026-12-19",
       "failures": 0
     },
     {
@@ -7066,6 +7554,26 @@
       "failures": 0
     },
     {
+      "id": "dance-teacher-com-feed",
+      "url": "https://dance-teacher.com/feed/",
+      "title": "Dance Teacher",
+      "siteUrl": "https://dance-teacher.com/",
+      "lang": "en",
+      "region": "US",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "entertainment",
+        "dance"
+      ],
+      "fulltext": "feed",
+      "perDay": 0.4,
+      "status": "trial",
+      "addedAt": "2026-12-19",
+      "lastPublished": "2026-12-18",
+      "failures": 0
+    },
+    {
       "id": "dancehallmag-com-feed",
       "url": "https://www.dancehallmag.com/feed",
       "title": "DancehallMag",
@@ -7076,13 +7584,54 @@
       "nature": "media",
       "tags": [
         "music",
-        "world-music"
+        "dancehall",
+        "reggae"
       ],
       "fulltext": "page",
       "perDay": 19,
       "status": "trial",
       "addedAt": "2026-12-19",
       "lastPublished": "2026-12-19",
+      "failures": 0
+    },
+    {
+      "id": "danceinforma-com-feed",
+      "url": "https://www.danceinforma.com/feed/",
+      "title": "Dance Informa Magazine",
+      "siteUrl": "https://www.danceinforma.com/",
+      "lang": "en",
+      "region": "",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "entertainment",
+        "dance"
+      ],
+      "fulltext": "feed",
+      "perDay": 0.9,
+      "status": "trial",
+      "addedAt": "2026-12-19",
+      "lastPublished": "2026-12-18",
+      "failures": 0
+    },
+    {
+      "id": "dancemagazine-com-feed",
+      "url": "https://dancemagazine.com/feed/",
+      "title": "Dance Magazine",
+      "siteUrl": "https://dancemagazine.com/",
+      "lang": "en",
+      "region": "US",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "entertainment",
+        "dance"
+      ],
+      "fulltext": "feed",
+      "perDay": 0.7,
+      "status": "trial",
+      "addedAt": "2026-12-19",
+      "lastPublished": "2026-12-15",
       "failures": 0
     },
     {
@@ -7164,6 +7713,27 @@
       "failures": 0
     },
     {
+      "id": "decodedmagazine-com-feed",
+      "url": "https://www.decodedmagazine.com/feed/",
+      "title": "Decoded Magazine",
+      "siteUrl": "https://www.decodedmagazine.com/",
+      "lang": "en",
+      "region": "",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "music",
+        "house",
+        "techno"
+      ],
+      "fulltext": "feed",
+      "perDay": 1.4,
+      "status": "trial",
+      "addedAt": "2026-12-19",
+      "lastPublished": "2026-12-18",
+      "failures": 0
+    },
+    {
       "id": "defense-gov-desktopmodules-articlecs-rss-ashx",
       "url": "https://www.defense.gov/DesktopModules/ArticleCS/RSS.ashx?ContentType=1&Site=945&max=10",
       "title": "U.S. Department of Defense（Department of War）News",
@@ -7199,6 +7769,26 @@
       "status": "trial",
       "addedAt": "2026-12-14",
       "lastPublished": "2026-12-14",
+      "failures": 0
+    },
+    {
+      "id": "deployant-com-feed",
+      "url": "https://deployant.com/feed/",
+      "title": "DEPLOYANT",
+      "siteUrl": "https://deployant.com",
+      "lang": "en",
+      "region": "",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "lifestyle",
+        "watches"
+      ],
+      "fulltext": "page",
+      "perDay": 1,
+      "status": "trial",
+      "addedAt": "2026-12-19",
+      "lastPublished": "2026-12-19",
       "failures": 0
     },
     {
@@ -7357,6 +7947,26 @@
       "failures": 0
     },
     {
+      "id": "disquiet-com-feed",
+      "url": "https://disquiet.com/feed/",
+      "title": "Disquiet",
+      "siteUrl": "https://disquiet.com",
+      "lang": "en",
+      "region": "",
+      "kind": "article",
+      "nature": "personal",
+      "tags": [
+        "music",
+        "ambient"
+      ],
+      "fulltext": "feed",
+      "perDay": 1,
+      "status": "trial",
+      "addedAt": "2026-12-19",
+      "lastPublished": "2026-12-19",
+      "failures": 0
+    },
+    {
       "id": "djmag-com-rss-xml",
       "url": "https://djmag.com/rss.xml",
       "title": "DJ Mag",
@@ -7450,6 +8060,26 @@
       "status": "trial",
       "addedAt": "2026-12-13",
       "lastPublished": "2026-12-09",
+      "failures": 0
+    },
+    {
+      "id": "dyingscene-com-feed",
+      "url": "https://dyingscene.com/feed/",
+      "title": "Dying Scene",
+      "siteUrl": "https://dyingscene.com",
+      "lang": "en",
+      "region": "",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "music",
+        "punk"
+      ],
+      "fulltext": "feed",
+      "perDay": 0.6,
+      "status": "trial",
+      "addedAt": "2026-12-19",
+      "lastPublished": "2026-12-18",
       "failures": 0
     },
     {
@@ -7588,6 +8218,26 @@
       "failures": 0
     },
     {
+      "id": "eddietrunk-com-feed",
+      "url": "https://eddietrunk.com/feed/",
+      "title": "Eddie Trunk",
+      "siteUrl": "https://eddietrunk.com",
+      "lang": "en",
+      "region": "",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "music",
+        "hard-rock"
+      ],
+      "fulltext": "feed",
+      "perDay": 1.3,
+      "status": "trial",
+      "addedAt": "2026-12-19",
+      "lastPublished": "2026-12-16",
+      "failures": 0
+    },
+    {
       "id": "edsurge-com-articles-rss",
       "url": "https://www.edsurge.com/articles_rss",
       "title": "EdSurge Articles",
@@ -7687,6 +8337,26 @@
       "failures": 0
     },
     {
+      "id": "electrek-co-guides-ebikes-feed",
+      "url": "https://electrek.co/guides/ebikes/feed/",
+      "title": "ebikes | Electrek",
+      "siteUrl": "https://electrek.co/guides/ebikes/",
+      "lang": "en",
+      "region": "",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "lifestyle",
+        "bicycles"
+      ],
+      "fulltext": "page",
+      "perDay": 0.7,
+      "status": "trial",
+      "addedAt": "2026-12-19",
+      "lastPublished": "2026-12-16",
+      "failures": 0
+    },
+    {
       "id": "electricliterature-com-feed",
       "url": "https://electricliterature.com/feed/",
       "title": "Electric Literature",
@@ -7703,6 +8373,26 @@
       "status": "trial",
       "addedAt": "2026-12-13",
       "lastPublished": "2026-12-11",
+      "failures": 0
+    },
+    {
+      "id": "elle-com-rss-fashion-xml",
+      "url": "https://www.elle.com/rss/fashion.xml/",
+      "title": "Fashion - ELLE",
+      "siteUrl": "https://www.elle.com/fashion/",
+      "lang": "en",
+      "region": "",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "lifestyle",
+        "fashion-beauty"
+      ],
+      "fulltext": "page",
+      "perDay": 5.3,
+      "status": "trial",
+      "addedAt": "2026-12-19",
+      "lastPublished": "2026-12-19",
       "failures": 0
     },
     {
@@ -7818,6 +8508,26 @@
       "status": "trial",
       "addedAt": "2026-12-13",
       "lastPublished": "2026-12-10",
+      "failures": 0
+    },
+    {
+      "id": "escapecollective-com-feed",
+      "url": "https://escapecollective.com/feed/",
+      "title": "Escape Collective",
+      "siteUrl": "https://escapecollective.com/",
+      "lang": "en",
+      "region": "",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "sports",
+        "cycling"
+      ],
+      "fulltext": "feed",
+      "perDay": 7.8,
+      "status": "trial",
+      "addedAt": "2026-12-19",
+      "lastPublished": "2026-12-19",
       "failures": 0
     },
     {
@@ -7956,6 +8666,26 @@
       "failures": 0
     },
     {
+      "id": "fashionista-com-rss-full",
+      "url": "https://fashionista.com/.rss/full/",
+      "title": "Fashionista Full",
+      "siteUrl": "https://fashionista.com",
+      "lang": "en",
+      "region": "",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "lifestyle",
+        "fashion-beauty"
+      ],
+      "fulltext": "feed",
+      "perDay": 4.6,
+      "status": "trial",
+      "addedAt": "2026-12-19",
+      "lastPublished": "2026-12-19",
+      "failures": 0
+    },
+    {
       "id": "fastcompany-com-work-life-rss",
       "url": "https://www.fastcompany.com/work-life/rss",
       "title": "Fast Company - work-life",
@@ -7972,6 +8702,26 @@
       "status": "trial",
       "addedAt": "2026-12-13",
       "lastPublished": "2026-12-13",
+      "failures": 0
+    },
+    {
+      "id": "fasterskier-com-feed",
+      "url": "https://fasterskier.com/feed/",
+      "title": "FasterSkier",
+      "siteUrl": "https://fasterskier.com",
+      "lang": "en",
+      "region": "",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "sports",
+        "skiing"
+      ],
+      "fulltext": "page",
+      "perDay": 1.7,
+      "status": "trial",
+      "addedAt": "2026-12-19",
+      "lastPublished": "2026-12-19",
       "failures": 0
     },
     {
@@ -8070,6 +8820,26 @@
       "status": "trial",
       "addedAt": "2026-12-19",
       "lastPublished": "2026-12-19",
+      "failures": 0
+    },
+    {
+      "id": "fjordreview-com-blogs-all-atom",
+      "url": "https://fjordreview.com/blogs/all.atom",
+      "title": "Fjord Review - All",
+      "siteUrl": "https://fjordreview.com/blogs/all",
+      "lang": "en",
+      "region": "",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "entertainment",
+        "dance"
+      ],
+      "fulltext": "page",
+      "perDay": 0.8,
+      "status": "trial",
+      "addedAt": "2026-12-19",
+      "lastPublished": "2026-12-18",
       "failures": 0
     },
     {
@@ -8206,6 +8976,26 @@
       "failures": 0
     },
     {
+      "id": "fratellowatches-com-feed",
+      "url": "https://www.fratellowatches.com/feed/",
+      "title": "Fratello Watches – The Magazine Dedicated To Luxury Watches",
+      "siteUrl": "https://www.fratellowatches.com/",
+      "lang": "en",
+      "region": "",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "lifestyle",
+        "watches"
+      ],
+      "fulltext": "page",
+      "perDay": 4.1,
+      "status": "trial",
+      "addedAt": "2026-12-19",
+      "lastPublished": "2026-12-19",
+      "failures": 0
+    },
+    {
       "id": "fs-blog-feed",
       "url": "https://fs.blog/feed/",
       "title": "Farnam Street",
@@ -8222,6 +9012,26 @@
       "status": "trial",
       "addedAt": "2026-12-13",
       "lastPublished": "2026-12-03",
+      "failures": 0
+    },
+    {
+      "id": "fs-gossips-com-feed",
+      "url": "https://fs-gossips.com/feed/",
+      "title": "⛸ FS Gossips",
+      "siteUrl": "https://fs-gossips.com",
+      "lang": "en",
+      "region": "",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "sports",
+        "figure-skating"
+      ],
+      "fulltext": "page",
+      "perDay": 4,
+      "status": "trial",
+      "addedAt": "2026-12-19",
+      "lastPublished": "2026-12-19",
       "failures": 0
     },
     {
@@ -8434,6 +9244,26 @@
       "failures": 0
     },
     {
+      "id": "goldenskate-com-feed",
+      "url": "https://www.goldenskate.com/feed/",
+      "title": "Golden Skate",
+      "siteUrl": "https://www.goldenskate.com/",
+      "lang": "en",
+      "region": "",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "sports",
+        "figure-skating"
+      ],
+      "fulltext": "feed",
+      "perDay": 0.4,
+      "status": "trial",
+      "addedAt": "2026-12-19",
+      "lastPublished": "2026-12-12",
+      "failures": 0
+    },
+    {
       "id": "golf-com-feed",
       "url": "https://golf.com/feed/",
       "title": "Golf.com - Top Stories",
@@ -8568,6 +9398,26 @@
       "failures": 0
     },
     {
+      "id": "gramilano-com-feed",
+      "url": "https://www.gramilano.com/feed/",
+      "title": "gramilano.com",
+      "siteUrl": "https://www.gramilano.com",
+      "lang": "en",
+      "region": "",
+      "kind": "article",
+      "nature": "personal",
+      "tags": [
+        "entertainment",
+        "dance"
+      ],
+      "fulltext": "page",
+      "perDay": 1.3,
+      "status": "trial",
+      "addedAt": "2026-12-19",
+      "lastPublished": "2026-12-19",
+      "failures": 0
+    },
+    {
       "id": "grattan-edu-au-feed",
       "url": "https://grattan.edu.au/feed/",
       "title": "Grattan Institute",
@@ -8584,6 +9434,26 @@
       "status": "trial",
       "addedAt": "2026-12-14",
       "lastPublished": "2026-12-06",
+      "failures": 0
+    },
+    {
+      "id": "gripped-com-feed",
+      "url": "https://gripped.com/feed/",
+      "title": "Gripped Magazine",
+      "siteUrl": "https://gripped.com/",
+      "lang": "en",
+      "region": "",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "sports",
+        "climbing"
+      ],
+      "fulltext": "feed",
+      "perDay": 2.4,
+      "status": "trial",
+      "addedAt": "2026-12-19",
+      "lastPublished": "2026-12-19",
       "failures": 0
     },
     {
@@ -8622,6 +9492,26 @@
       "status": "trial",
       "addedAt": "2026-12-13",
       "lastPublished": "2026-12-14",
+      "failures": 0
+    },
+    {
+      "id": "gymcastic-com-feed",
+      "url": "https://gymcastic.com/feed/",
+      "title": "GymCastic",
+      "siteUrl": "https://gymcastic.com/",
+      "lang": "en",
+      "region": "",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "sports",
+        "gymnastics"
+      ],
+      "fulltext": "page",
+      "perDay": 0.2,
+      "status": "trial",
+      "addedAt": "2026-12-19",
+      "lastPublished": "2026-12-18",
       "failures": 0
     },
     {
@@ -8664,6 +9554,46 @@
       "failures": 0
     },
     {
+      "id": "handball-planet-com-feed",
+      "url": "https://www.handball-planet.com/feed/",
+      "title": "Handball Planet",
+      "siteUrl": "https://www.handball-planet.com/",
+      "lang": "en",
+      "region": "",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "sports",
+        "handball"
+      ],
+      "fulltext": "page",
+      "perDay": 9,
+      "status": "trial",
+      "addedAt": "2026-12-19",
+      "lastPublished": "2026-12-19",
+      "failures": 0
+    },
+    {
+      "id": "headphonecommute-com-feed",
+      "url": "https://headphonecommute.com/feed/",
+      "title": "Headphone Commute",
+      "siteUrl": "https://headphonecommute.com",
+      "lang": "en",
+      "region": "",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "music",
+        "ambient"
+      ],
+      "fulltext": "page",
+      "perDay": 0.1,
+      "status": "trial",
+      "addedAt": "2026-12-19",
+      "lastPublished": "2026-11-25",
+      "failures": 0
+    },
+    {
       "id": "heathercoxrichardson-substack-com-feed",
       "url": "https://heathercoxrichardson.substack.com/feed",
       "title": "Letters from an American",
@@ -8700,6 +9630,26 @@
       "status": "trial",
       "addedAt": "2026-12-13",
       "lastPublished": "2026-12-11",
+      "failures": 0
+    },
+    {
+      "id": "highsnobiety-com-feeds-rss",
+      "url": "https://www.highsnobiety.com/feeds/rss",
+      "title": "Highsnobiety",
+      "siteUrl": "https://www.highsnobiety.com/",
+      "lang": "en",
+      "region": "",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "lifestyle",
+        "fashion-beauty"
+      ],
+      "fulltext": "feed",
+      "perDay": 8,
+      "status": "trial",
+      "addedAt": "2026-12-19",
+      "lastPublished": "2026-12-19",
       "failures": 0
     },
     {
@@ -8742,6 +9692,26 @@
       "failures": 0
     },
     {
+      "id": "hodinkee-com-articles-rss-xml",
+      "url": "https://www.hodinkee.com/articles/rss.xml",
+      "title": "Hodinkee",
+      "siteUrl": "https://www.hodinkee.com/",
+      "lang": "en",
+      "region": "",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "lifestyle",
+        "watches"
+      ],
+      "fulltext": "feed",
+      "perDay": 2.9,
+      "status": "trial",
+      "addedAt": "2026-12-19",
+      "lastPublished": "2026-12-19",
+      "failures": 0
+    },
+    {
       "id": "hoover-org-rss-xml",
       "url": "https://www.hoover.org/rss.xml",
       "title": "Hoover Institution",
@@ -8778,6 +9748,26 @@
       "status": "trial",
       "addedAt": "2026-12-13",
       "lastPublished": "2026-12-11",
+      "failures": 0
+    },
+    {
+      "id": "hypebeast-com-fashion-feed",
+      "url": "https://hypebeast.com/fashion/feed",
+      "title": "Hypebeast",
+      "siteUrl": "https://hypebeast.com/",
+      "lang": "en",
+      "region": "",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "lifestyle",
+        "fashion-beauty"
+      ],
+      "fulltext": "feed",
+      "perDay": 6.8,
+      "status": "trial",
+      "addedAt": "2026-12-19",
+      "lastPublished": "2026-12-19",
       "failures": 0
     },
     {
@@ -8873,6 +9863,26 @@
       "status": "trial",
       "addedAt": "2026-12-14",
       "lastPublished": "2026-12-07",
+      "failures": 0
+    },
+    {
+      "id": "igloomag-com-feed",
+      "url": "https://igloomag.com/feed",
+      "title": "Igloo Magazine",
+      "siteUrl": "https://igloomag.com",
+      "lang": "en",
+      "region": "",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "music",
+        "ambient"
+      ],
+      "fulltext": "feed",
+      "perDay": 2.1,
+      "status": "trial",
+      "addedAt": "2026-12-19",
+      "lastPublished": "2026-12-19",
       "failures": 0
     },
     {
@@ -9089,6 +10099,26 @@
       "failures": 0
     },
     {
+      "id": "insidegymnastics-com-feed",
+      "url": "https://insidegymnastics.com/feed/",
+      "title": "Inside Gymnastics Magazine | Defending Champ Oklahoma Tops 2027 WCGA Preseason Poll",
+      "siteUrl": "https://www.insidegymnastics.com",
+      "lang": "en",
+      "region": "",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "sports",
+        "gymnastics"
+      ],
+      "fulltext": "page",
+      "perDay": 0.3,
+      "status": "trial",
+      "addedAt": "2026-12-19",
+      "lastPublished": "2026-12-17",
+      "failures": 0
+    },
+    {
       "id": "insidehighered-com-rss-xml",
       "url": "https://www.insidehighered.com/rss.xml",
       "title": "Inside Higher Ed",
@@ -9106,6 +10136,26 @@
       "status": "trial",
       "addedAt": "2026-12-13",
       "lastPublished": "2026-12-11",
+      "failures": 0
+    },
+    {
+      "id": "insideskating-net-feed",
+      "url": "https://www.insideskating.net/feed",
+      "title": "Inside Skating",
+      "siteUrl": "https://www.insideskating.net",
+      "lang": "en",
+      "region": "",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "sports",
+        "figure-skating"
+      ],
+      "fulltext": "page",
+      "perDay": 0.1,
+      "status": "trial",
+      "addedAt": "2026-12-19",
+      "lastPublished": "2026-12-16",
       "failures": 0
     },
     {
@@ -9244,6 +10294,26 @@
       "failures": 0
     },
     {
+      "id": "irunfar-com-feed",
+      "url": "https://www.irunfar.com/feed",
+      "title": "iRunFar",
+      "siteUrl": "https://www.irunfar.com/",
+      "lang": "en",
+      "region": "",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "sports",
+        "athletics"
+      ],
+      "fulltext": "feed",
+      "perDay": 1.7,
+      "status": "trial",
+      "addedAt": "2026-12-19",
+      "lastPublished": "2026-12-18",
+      "failures": 0
+    },
+    {
       "id": "isc-sans-edu-rssfeed-xml",
       "url": "https://isc.sans.edu/rssfeed.xml",
       "title": "SANS Internet Storm Center, InfoCON: green",
@@ -9319,6 +10389,48 @@
       "failures": 0
     },
     {
+      "id": "jamaicansmusic-com-feed",
+      "url": "https://jamaicansmusic.com/feed/",
+      "title": "JamaicansMusic — News & Culture",
+      "siteUrl": "https://jamaicansmusic.com/news/",
+      "lang": "en",
+      "region": "",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "music",
+        "dancehall",
+        "reggae"
+      ],
+      "fulltext": "page",
+      "perDay": 0.3,
+      "status": "trial",
+      "addedAt": "2026-12-19",
+      "lastPublished": "2026-12-14",
+      "failures": 0
+    },
+    {
+      "id": "jamaicaobserver-com-category-entertainment-feed",
+      "url": "https://www.jamaicaobserver.com/category/entertainment/feed/",
+      "title": "Entertainment - Jamaica Observer",
+      "siteUrl": "https://www.jamaicaobserver.com/jamaicaobserver/news",
+      "lang": "en",
+      "region": "",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "music",
+        "dancehall",
+        "reggae"
+      ],
+      "fulltext": "feed",
+      "perDay": 5.5,
+      "status": "trial",
+      "addedAt": "2026-12-19",
+      "lastPublished": "2026-12-19",
+      "failures": 0
+    },
+    {
       "id": "japantimes-co-jp-feed",
       "url": "https://www.japantimes.co.jp/feed/",
       "title": "Latest articles - The Japan Times",
@@ -9374,6 +10486,26 @@
       "status": "trial",
       "addedAt": "2026-12-13",
       "lastPublished": "2026-12-11",
+      "failures": 0
+    },
+    {
+      "id": "jenkemmag-com-home-feed",
+      "url": "https://www.jenkemmag.com/home/feed/",
+      "title": "Jenkem Magazine",
+      "siteUrl": "https://www.jenkemmag.com/home/",
+      "lang": "en",
+      "region": "",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "sports",
+        "skateboarding"
+      ],
+      "fulltext": "feed",
+      "perDay": 0.2,
+      "status": "trial",
+      "addedAt": "2026-12-19",
+      "lastPublished": "2026-12-17",
       "failures": 0
     },
     {
@@ -9434,6 +10566,26 @@
       "failures": 0
     },
     {
+      "id": "journalofgospelmusic-com-feed",
+      "url": "https://journalofgospelmusic.com/feed/",
+      "title": "Journal of Gospel Music",
+      "siteUrl": "https://journalofgospelmusic.com/",
+      "lang": "en",
+      "region": "US",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "music",
+        "gospel"
+      ],
+      "fulltext": "feed",
+      "perDay": 0.3,
+      "status": "trial",
+      "addedAt": "2026-12-19",
+      "lastPublished": "2026-12-19",
+      "failures": 0
+    },
+    {
       "id": "jpl-nasa-gov-feeds-news",
       "url": "https://www.jpl.nasa.gov/feeds/news/",
       "title": "News and Features - NASA's Jet Propulsion Laboratory",
@@ -9488,6 +10640,26 @@
       "status": "trial",
       "addedAt": "2026-12-13",
       "lastPublished": "2026-12-13",
+      "failures": 0
+    },
+    {
+      "id": "kabaddiadda-com-feed",
+      "url": "https://www.kabaddiadda.com/feed",
+      "title": "Kabaddi Adda - Latest kabaddi news",
+      "siteUrl": "https://kabaddiadda.com/",
+      "lang": "en",
+      "region": "IN",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "sports",
+        "kabaddi"
+      ],
+      "fulltext": "page",
+      "perDay": 1.1,
+      "status": "trial",
+      "addedAt": "2026-12-19",
+      "lastPublished": "2026-11-02",
       "failures": 0
     },
     {
@@ -9559,7 +10731,7 @@
       "nature": "media",
       "tags": [
         "music",
-        "folk-country"
+        "folk"
       ],
       "fulltext": "page",
       "perDay": 1.8,
@@ -9665,6 +10837,26 @@
       "failures": 0
     },
     {
+      "id": "labmuffin-com-feed",
+      "url": "https://labmuffin.com/feed/",
+      "title": "Lab Muffin Beauty Science",
+      "siteUrl": "https://labmuffin.com",
+      "lang": "en",
+      "region": "",
+      "kind": "article",
+      "nature": "personal",
+      "tags": [
+        "lifestyle",
+        "beauty"
+      ],
+      "fulltext": "page",
+      "perDay": 0,
+      "status": "trial",
+      "addedAt": "2026-12-19",
+      "lastPublished": "2026-12-17",
+      "failures": 0
+    },
+    {
       "id": "languagehat-com-feed",
       "url": "https://languagehat.com/feed/",
       "title": "languagehat.com",
@@ -9739,6 +10931,26 @@
       "status": "trial",
       "addedAt": "2026-12-13",
       "lastPublished": "2026-12-14",
+      "failures": 0
+    },
+    {
+      "id": "lehwego-com-feed",
+      "url": "https://www.lehwego.com/feed/",
+      "title": "lehwego.com",
+      "siteUrl": "https://lehwego.com",
+      "lang": "en",
+      "region": "",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "music",
+        "soca"
+      ],
+      "fulltext": "page",
+      "perDay": 0.1,
+      "status": "trial",
+      "addedAt": "2026-12-19",
+      "lastPublished": "2026-11-09",
       "failures": 0
     },
     {
@@ -9961,7 +11173,8 @@
       "nature": "media",
       "tags": [
         "music",
-        "rock"
+        "rock",
+        "hard-rock"
       ],
       "fulltext": "page",
       "perDay": 12.3,
@@ -10103,6 +11316,26 @@
       "status": "trial",
       "addedAt": "2026-12-13",
       "lastPublished": "2026-12-12",
+      "failures": 0
+    },
+    {
+      "id": "magneticmag-com-feed",
+      "url": "https://www.magneticmag.com/feed/",
+      "title": "Magnetic Magazine",
+      "siteUrl": "https://magneticmag.com",
+      "lang": "en",
+      "region": "",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "music",
+        "electronic-music"
+      ],
+      "fulltext": "feed",
+      "perDay": 9,
+      "status": "trial",
+      "addedAt": "2026-12-19",
+      "lastPublished": "2026-12-19",
       "failures": 0
     },
     {
@@ -10395,6 +11628,26 @@
       "failures": 0
     },
     {
+      "id": "momentummag-com-feed",
+      "url": "https://momentummag.com/feed/",
+      "title": "Momentum Mag",
+      "siteUrl": "https://momentummag.com/",
+      "lang": "en",
+      "region": "",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "lifestyle",
+        "bicycles"
+      ],
+      "fulltext": "page",
+      "perDay": 1.1,
+      "status": "trial",
+      "addedAt": "2026-12-19",
+      "lastPublished": "2026-12-19",
+      "failures": 0
+    },
+    {
       "id": "momus-ca-feed",
       "url": "https://momus.ca/feed/",
       "title": "Momus",
@@ -10452,6 +11705,26 @@
       "status": "trial",
       "addedAt": "2026-12-13",
       "lastPublished": "2026-12-14",
+      "failures": 0
+    },
+    {
+      "id": "monochrome-watches-com-feed",
+      "url": "https://monochrome-watches.com/feed/",
+      "title": "Monochrome Watches",
+      "siteUrl": "https://monochrome-watches.com/",
+      "lang": "en",
+      "region": "",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "lifestyle",
+        "watches"
+      ],
+      "fulltext": "page",
+      "perDay": 3.1,
+      "status": "trial",
+      "addedAt": "2026-12-19",
+      "lastPublished": "2026-12-19",
       "failures": 0
     },
     {
@@ -10572,6 +11845,27 @@
       "status": "trial",
       "addedAt": "2026-12-19",
       "lastPublished": "2026-11-04",
+      "failures": 0
+    },
+    {
+      "id": "musicismysanctuary-com-feed",
+      "url": "https://www.musicismysanctuary.com/feed",
+      "title": "Music Is My Sanctuary",
+      "siteUrl": "https://musicismysanctuary.com",
+      "lang": "en",
+      "region": "",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "music",
+        "funk",
+        "disco"
+      ],
+      "fulltext": "page",
+      "perDay": 0.1,
+      "status": "trial",
+      "addedAt": "2026-12-19",
+      "lastPublished": "2026-12-17",
       "failures": 0
     },
     {
@@ -11161,10 +12455,31 @@
       "nature": "media",
       "tags": [
         "music",
-        "folk-country"
+        "folk-country",
+        "folk"
       ],
       "fulltext": "feed",
       "perDay": 2,
+      "status": "trial",
+      "addedAt": "2026-12-19",
+      "lastPublished": "2026-12-18",
+      "failures": 0
+    },
+    {
+      "id": "noecho-net-feed",
+      "url": "https://www.noecho.net/feed",
+      "title": "No Echo",
+      "siteUrl": "https://www.noecho.net/",
+      "lang": "en",
+      "region": "",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "music",
+        "punk"
+      ],
+      "fulltext": "page",
+      "perDay": 2.1,
       "status": "trial",
       "addedAt": "2026-12-19",
       "lastPublished": "2026-12-18",
@@ -11187,6 +12502,26 @@
       "status": "trial",
       "addedAt": "2026-12-13",
       "lastPublished": "2026-12-01",
+      "failures": 0
+    },
+    {
+      "id": "notjustok-com-feed",
+      "url": "https://notjustok.com/feed/",
+      "title": "NotjustOk",
+      "siteUrl": "https://notjustok.com/",
+      "lang": "en",
+      "region": "NG",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "music",
+        "afrobeats"
+      ],
+      "fulltext": "feed",
+      "perDay": 11.8,
+      "status": "trial",
+      "addedAt": "2026-12-19",
+      "lastPublished": "2026-12-19",
       "failures": 0
     },
     {
@@ -11438,6 +12773,26 @@
       "status": "trial",
       "addedAt": "2026-12-13",
       "lastPublished": "2026-12-07",
+      "failures": 0
+    },
+    {
+      "id": "outdoorswimmer-com-feed",
+      "url": "https://www.outdoorswimmer.com/feed/",
+      "title": "Outdoor Swimmer Magazine",
+      "siteUrl": "https://outdoorswimmer.com/",
+      "lang": "en",
+      "region": "",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "sports",
+        "swimming"
+      ],
+      "fulltext": "feed",
+      "perDay": 1,
+      "status": "trial",
+      "addedAt": "2026-12-19",
+      "lastPublished": "2026-12-17",
       "failures": 0
     },
     {
@@ -11892,6 +13247,26 @@
       "failures": 0
     },
     {
+      "id": "pointemagazine-com-feed",
+      "url": "https://pointemagazine.com/feed/",
+      "title": "Pointe Magazine",
+      "siteUrl": "https://pointemagazine.com/",
+      "lang": "en",
+      "region": "US",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "entertainment",
+        "dance"
+      ],
+      "fulltext": "feed",
+      "perDay": 0.8,
+      "status": "trial",
+      "addedAt": "2026-12-19",
+      "lastPublished": "2026-12-18",
+      "failures": 0
+    },
+    {
       "id": "policyoptions-irpp-org-feed",
       "url": "https://policyoptions.irpp.org/feed/",
       "title": "Policy Options（IRPP）",
@@ -11967,6 +13342,26 @@
       "failures": 0
     },
     {
+      "id": "powder-com-feed",
+      "url": "https://www.powder.com/feed",
+      "title": "POWDER",
+      "siteUrl": "https://www.powder.com",
+      "lang": "en",
+      "region": "",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "sports",
+        "skiing"
+      ],
+      "fulltext": "feed",
+      "perDay": 6.1,
+      "status": "trial",
+      "addedAt": "2026-12-19",
+      "lastPublished": "2026-12-19",
+      "failures": 0
+    },
+    {
       "id": "premiumtimesng-com-feed",
       "url": "https://www.premiumtimesng.com/feed",
       "title": "Premium Times Nigeria",
@@ -12002,6 +13397,26 @@
       "status": "trial",
       "addedAt": "2026-12-14",
       "lastPublished": "2026-12-14",
+      "failures": 0
+    },
+    {
+      "id": "prohockeyrumors-com-feed",
+      "url": "https://www.prohockeyrumors.com/feed",
+      "title": "Pro Hockey Rumors",
+      "siteUrl": "https://www.prohockeyrumors.com",
+      "lang": "en",
+      "region": "",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "sports",
+        "ice-hockey"
+      ],
+      "fulltext": "feed",
+      "perDay": 14,
+      "status": "trial",
+      "addedAt": "2026-12-19",
+      "lastPublished": "2026-12-19",
       "failures": 0
     },
     {
@@ -12140,6 +13555,26 @@
       "failures": 0
     },
     {
+      "id": "punktastic-com-feed",
+      "url": "https://www.punktastic.com/feed/",
+      "title": "Punktastic",
+      "siteUrl": "https://www.punktastic.com",
+      "lang": "en",
+      "region": "",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "music",
+        "punk"
+      ],
+      "fulltext": "feed",
+      "perDay": 0.4,
+      "status": "trial",
+      "addedAt": "2026-12-19",
+      "lastPublished": "2026-12-15",
+      "failures": 0
+    },
+    {
       "id": "quantamagazine-org-feed",
       "url": "https://www.quantamagazine.org/feed/",
       "title": "Quanta Magazine",
@@ -12158,6 +13593,26 @@
       "status": "trial",
       "addedAt": "2026-12-13",
       "lastPublished": "2026-12-11",
+      "failures": 0
+    },
+    {
+      "id": "radii-co-feed",
+      "url": "https://radii.co/feed",
+      "title": "RADII",
+      "siteUrl": "https://radii.co",
+      "lang": "en",
+      "region": "",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "music",
+        "chinese-music"
+      ],
+      "fulltext": "feed",
+      "perDay": 1.3,
+      "status": "trial",
+      "addedAt": "2026-12-19",
+      "lastPublished": "2026-12-18",
       "failures": 0
     },
     {
@@ -12372,6 +13827,26 @@
       "failures": 0
     },
     {
+      "id": "reggaefestivalguide-com-feed",
+      "url": "https://reggaefestivalguide.com/feed/",
+      "title": "Reggae Festival Guide Magazine and Online Directory of Reggae Festivals",
+      "siteUrl": "https://reggaefestivalguide.com/",
+      "lang": "en",
+      "region": "",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "music",
+        "reggae"
+      ],
+      "fulltext": "feed",
+      "perDay": 0.2,
+      "status": "trial",
+      "addedAt": "2026-12-19",
+      "lastPublished": "2026-12-19",
+      "failures": 0
+    },
+    {
       "id": "religiondispatches-org-feed",
       "url": "https://religiondispatches.org/feed",
       "title": "Religion Dispatches",
@@ -12563,6 +14038,46 @@
       "failures": 0
     },
     {
+      "id": "rideapart-com-rss-articles-all",
+      "url": "https://www.rideapart.com/rss/articles/all/",
+      "title": "RideApart - Articles",
+      "siteUrl": "https://www.rideapart.com/articles/",
+      "lang": "en",
+      "region": "",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "lifestyle",
+        "motorcycles"
+      ],
+      "fulltext": "page",
+      "perDay": 6.3,
+      "status": "trial",
+      "addedAt": "2026-12-19",
+      "lastPublished": "2026-12-19",
+      "failures": 0
+    },
+    {
+      "id": "ridermagazine-com-feed",
+      "url": "https://ridermagazine.com/feed/",
+      "title": "Rider Magazine",
+      "siteUrl": "https://ridermagazine.com/",
+      "lang": "en",
+      "region": "",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "lifestyle",
+        "motorcycles"
+      ],
+      "fulltext": "feed",
+      "perDay": 0.5,
+      "status": "trial",
+      "addedAt": "2026-12-19",
+      "lastPublished": "2026-12-18",
+      "failures": 0
+    },
+    {
       "id": "rnz-co-nz-rss-business-xml",
       "url": "https://www.rnz.co.nz/rss/business.xml",
       "title": "RNZ Business Headlines",
@@ -12643,6 +14158,27 @@
       "failures": 0
     },
     {
+      "id": "road-cc-rss",
+      "url": "https://road.cc/rss",
+      "title": "Roadcc RSS Feed",
+      "siteUrl": "https://road.cc/rss",
+      "lang": "en",
+      "region": "",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "sports",
+        "cycling",
+        "bicycles"
+      ],
+      "fulltext": "page",
+      "perDay": 5.6,
+      "status": "trial",
+      "addedAt": "2026-12-19",
+      "lastPublished": "2026-12-19",
+      "failures": 0
+    },
+    {
       "id": "rockpapershotgun-com-feed",
       "url": "https://www.rockpapershotgun.com/feed",
       "title": "Rock Paper Shotgun Latest Articles Feed",
@@ -12694,6 +14230,47 @@
       ],
       "fulltext": "page",
       "perDay": 8,
+      "status": "trial",
+      "addedAt": "2026-12-19",
+      "lastPublished": "2026-12-19",
+      "failures": 0
+    },
+    {
+      "id": "rollingstone-com-music-music-latin-feed",
+      "url": "https://www.rollingstone.com/music/music-latin/feed/",
+      "title": "Latin Music – Rolling Stone",
+      "siteUrl": "https://www.rollingstone.com",
+      "lang": "en",
+      "region": "",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "music",
+        "reggaeton",
+        "latin-music"
+      ],
+      "fulltext": "page",
+      "perDay": 0.3,
+      "status": "trial",
+      "addedAt": "2026-12-19",
+      "lastPublished": "2026-12-17",
+      "failures": 0
+    },
+    {
+      "id": "rollingstoneindia-com-feed",
+      "url": "https://rollingstoneindia.com/feed/",
+      "title": "Rolling Stone India",
+      "siteUrl": "https://rollingstoneindia.com/",
+      "lang": "en",
+      "region": "IN",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "music",
+        "indian-music"
+      ],
+      "fulltext": "feed",
+      "perDay": 3.2,
       "status": "trial",
       "addedAt": "2026-12-19",
       "lastPublished": "2026-12-19",
@@ -12885,13 +14462,54 @@
       "kind": "article",
       "nature": "media",
       "tags": [
-        "fitness"
+        "fitness",
+        "athletics"
       ],
       "fulltext": "page",
       "perDay": 4.9,
       "status": "trial",
       "addedAt": "2026-12-13",
-      "lastPublished": "2026-12-13",
+      "lastPublished": "2026-12-19",
+      "failures": 0
+    },
+    {
+      "id": "runningmagazine-ca-feed",
+      "url": "https://runningmagazine.ca/feed/",
+      "title": "Canadian Running Magazine",
+      "siteUrl": "https://runningmagazine.ca/",
+      "lang": "en",
+      "region": "",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "sports",
+        "athletics"
+      ],
+      "fulltext": "page",
+      "perDay": 6.9,
+      "status": "trial",
+      "addedAt": "2026-12-19",
+      "lastPublished": "2026-12-18",
+      "failures": 0
+    },
+    {
+      "id": "sahiphopmag-co-za-feed",
+      "url": "https://sahiphopmag.co.za/feed/",
+      "title": "SA Hip Hop Mag",
+      "siteUrl": "https://sahiphopmag.co.za/",
+      "lang": "en",
+      "region": "ZA",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "music",
+        "hip-hop-rnb"
+      ],
+      "fulltext": "feed",
+      "perDay": 3.5,
+      "status": "trial",
+      "addedAt": "2026-12-19",
+      "lastPublished": "2026-12-19",
       "failures": 0
     },
     {
@@ -13251,7 +14869,7 @@
       "tags": [
         "design-art",
         "fine-art",
-        "painting-sculpture"
+        "sculpture"
       ],
       "fulltext": "page",
       "perDay": 0.3,
@@ -13298,6 +14916,26 @@
       "failures": 0
     },
     {
+      "id": "seeingdance-com-feed",
+      "url": "https://www.seeingdance.com/feed/",
+      "title": "SeeingDance",
+      "siteUrl": "https://www.seeingdance.com",
+      "lang": "en",
+      "region": "",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "entertainment",
+        "dance"
+      ],
+      "fulltext": "page",
+      "perDay": 0.7,
+      "status": "trial",
+      "addedAt": "2026-12-19",
+      "lastPublished": "2026-12-19",
+      "failures": 0
+    },
+    {
       "id": "seenandheard-international-com-feed",
       "url": "https://seenandheard-international.com/feed/",
       "title": "Seen and Heard International",
@@ -13335,6 +14973,26 @@
       "status": "trial",
       "addedAt": "2026-12-19",
       "lastPublished": "2026-12-16",
+      "failures": 0
+    },
+    {
+      "id": "serenademagazine-com-feed",
+      "url": "https://serenademagazine.com/feed/",
+      "title": "Serenade Magazine",
+      "siteUrl": "https://serenademagazine.com/",
+      "lang": "en",
+      "region": "IN",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "music",
+        "indian-music"
+      ],
+      "fulltext": "feed",
+      "perDay": 0.5,
+      "status": "trial",
+      "addedAt": "2026-12-19",
+      "lastPublished": "2026-12-18",
       "failures": 0
     },
     {
@@ -13492,6 +15150,46 @@
       "failures": 0
     },
     {
+      "id": "skateboarding-com-feed",
+      "url": "https://www.skateboarding.com/feed",
+      "title": "TransWorld SKATEboarding - News",
+      "siteUrl": "https://www.skateboarding.com/blogs/news",
+      "lang": "en",
+      "region": "",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "sports",
+        "skateboarding"
+      ],
+      "fulltext": "feed",
+      "perDay": 0.3,
+      "status": "trial",
+      "addedAt": "2026-12-19",
+      "lastPublished": "2026-10-23",
+      "failures": 0
+    },
+    {
+      "id": "skimag-com-feed",
+      "url": "https://www.skimag.com/feed/",
+      "title": "SKI",
+      "siteUrl": "https://www.skimag.com/",
+      "lang": "en",
+      "region": "",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "sports",
+        "skiing"
+      ],
+      "fulltext": "page",
+      "perDay": 1.4,
+      "status": "trial",
+      "addedAt": "2026-12-19",
+      "lastPublished": "2026-12-18",
+      "failures": 0
+    },
+    {
       "id": "skynews-com-feeds-rss-business-xml",
       "url": "https://feeds.skynews.com/feeds/rss/business.xml",
       "title": "Business News - Markets reports and financial news from Sky",
@@ -13569,6 +15267,26 @@
       "failures": 0
     },
     {
+      "id": "sleazeroxx-com-feed",
+      "url": "https://sleazeroxx.com/feed/",
+      "title": "Sleaze Roxx",
+      "siteUrl": "https://sleazeroxx.com",
+      "lang": "en",
+      "region": "",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "music",
+        "hard-rock"
+      ],
+      "fulltext": "page",
+      "perDay": 1.5,
+      "status": "trial",
+      "addedAt": "2026-12-19",
+      "lastPublished": "2026-12-18",
+      "failures": 0
+    },
+    {
       "id": "sleepeducation-org-feed",
       "url": "https://sleepeducation.org/feed/",
       "title": "Sleep Education",
@@ -13585,6 +15303,27 @@
       "status": "trial",
       "addedAt": "2026-12-13",
       "lastPublished": "2026-11-17",
+      "failures": 0
+    },
+    {
+      "id": "slikouronlife-co-za-feed",
+      "url": "https://slikouronlife.co.za/feed/",
+      "title": "SlikourOnLife",
+      "siteUrl": "https://slikouronlife.co.za/",
+      "lang": "en",
+      "region": "ZA",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "music",
+        "amapiano",
+        "hip-hop-rnb"
+      ],
+      "fulltext": "feed",
+      "perDay": 2.3,
+      "status": "trial",
+      "addedAt": "2026-12-19",
+      "lastPublished": "2026-12-18",
       "failures": 0
     },
     {
@@ -13685,6 +15424,46 @@
       "failures": 0
     },
     {
+      "id": "snowbrains-com-feed",
+      "url": "https://snowbrains.com/feed/",
+      "title": "SnowBrains",
+      "siteUrl": "https://snowbrains.com/",
+      "lang": "en",
+      "region": "",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "sports",
+        "skiing"
+      ],
+      "fulltext": "feed",
+      "perDay": 15.1,
+      "status": "trial",
+      "addedAt": "2026-12-19",
+      "lastPublished": "2026-12-19",
+      "failures": 0
+    },
+    {
+      "id": "socanews-com-feed",
+      "url": "https://socanews.com/feed",
+      "title": "Soca News",
+      "siteUrl": "https://socanews.com",
+      "lang": "en",
+      "region": "",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "music",
+        "soca"
+      ],
+      "fulltext": "page",
+      "perDay": 3.1,
+      "status": "trial",
+      "addedAt": "2026-12-19",
+      "lastPublished": "2026-12-19",
+      "failures": 0
+    },
+    {
       "id": "soompi-com-feed",
       "url": "https://www.soompi.com/feed",
       "title": "Soompi",
@@ -13745,6 +15524,26 @@
       "failures": 0
     },
     {
+      "id": "soundsandcolours-com-subjects-music-brazil-feed",
+      "url": "https://soundsandcolours.com/subjects/music/brazil/feed/",
+      "title": "Brazil – Sounds and Colours",
+      "siteUrl": "https://soundsandcolours.com",
+      "lang": "en",
+      "region": "",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "music",
+        "brazilian-music"
+      ],
+      "fulltext": "feed",
+      "perDay": 0.2,
+      "status": "trial",
+      "addedAt": "2026-12-19",
+      "lastPublished": "2026-12-08",
+      "failures": 0
+    },
+    {
       "id": "space-com-feeds-all",
       "url": "https://www.space.com/feeds/all",
       "title": "Latest from Space.com",
@@ -13780,6 +15579,26 @@
       "status": "trial",
       "addedAt": "2026-12-13",
       "lastPublished": "2026-12-14",
+      "failures": 0
+    },
+    {
+      "id": "stabmag-com-feed",
+      "url": "https://stabmag.com/feed/",
+      "title": "Stab Mag",
+      "siteUrl": "https://stabmag.com/",
+      "lang": "en",
+      "region": "",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "sports",
+        "surfing"
+      ],
+      "fulltext": "feed",
+      "perDay": 2.6,
+      "status": "trial",
+      "addedAt": "2026-12-19",
+      "lastPublished": "2026-12-19",
       "failures": 0
     },
     {
@@ -13976,6 +15795,66 @@
       "failures": 0
     },
     {
+      "id": "surfer-com-feed",
+      "url": "https://www.surfer.com/feed",
+      "title": "Surfer",
+      "siteUrl": "https://www.surfer.com",
+      "lang": "en",
+      "region": "",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "sports",
+        "surfing"
+      ],
+      "fulltext": "feed",
+      "perDay": 4.4,
+      "status": "trial",
+      "addedAt": "2026-12-19",
+      "lastPublished": "2026-12-19",
+      "failures": 0
+    },
+    {
+      "id": "swimmingworldmagazine-com-news-feed",
+      "url": "https://www.swimmingworldmagazine.com/news/feed/",
+      "title": "Swimming World",
+      "siteUrl": "https://www.swimmingworldmagazine.com/news/",
+      "lang": "en",
+      "region": "",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "sports",
+        "swimming"
+      ],
+      "fulltext": "page",
+      "perDay": 8.3,
+      "status": "trial",
+      "addedAt": "2026-12-19",
+      "lastPublished": "2026-12-19",
+      "failures": 0
+    },
+    {
+      "id": "swimswam-com-feed",
+      "url": "https://swimswam.com/feed/",
+      "title": "SwimSwam",
+      "siteUrl": "https://swimswam.com/",
+      "lang": "en",
+      "region": "",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "sports",
+        "swimming"
+      ],
+      "fulltext": "feed",
+      "perDay": 9,
+      "status": "trial",
+      "addedAt": "2026-12-19",
+      "lastPublished": "2026-12-19",
+      "failures": 0
+    },
+    {
       "id": "synthtopia-com-feed",
       "url": "https://www.synthtopia.com/feed/",
       "title": "Synthtopia",
@@ -13993,6 +15872,26 @@
       "status": "trial",
       "addedAt": "2026-12-19",
       "lastPublished": "2026-12-19",
+      "failures": 0
+    },
+    {
+      "id": "tabletennisengland-co-uk-feed",
+      "url": "https://www.tabletennisengland.co.uk/feed/",
+      "title": "Table Tennis England",
+      "siteUrl": "https://www.tabletennisengland.co.uk/",
+      "lang": "en",
+      "region": "",
+      "kind": "article",
+      "nature": "official",
+      "tags": [
+        "sports",
+        "table-tennis"
+      ],
+      "fulltext": "feed",
+      "perDay": 3,
+      "status": "trial",
+      "addedAt": "2026-12-19",
+      "lastPublished": "2026-12-18",
       "failures": 0
     },
     {
@@ -14093,6 +15992,26 @@
       "failures": 0
     },
     {
+      "id": "technostation-tv-feed",
+      "url": "https://technostation.tv/feed/",
+      "title": "Techno Station",
+      "siteUrl": "https://technostation.tv",
+      "lang": "en",
+      "region": "",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "music",
+        "techno"
+      ],
+      "fulltext": "page",
+      "perDay": 0.8,
+      "status": "trial",
+      "addedAt": "2026-12-19",
+      "lastPublished": "2026-12-18",
+      "failures": 0
+    },
+    {
       "id": "techradar-com-rss",
       "url": "https://www.techradar.com/rss",
       "title": "Latest from TechRadar",
@@ -14109,6 +16028,26 @@
       "status": "trial",
       "addedAt": "2026-12-13",
       "lastPublished": "2026-12-14",
+      "failures": 0
+    },
+    {
+      "id": "tejanonation-net-feed",
+      "url": "https://tejanonation.net/feed/",
+      "title": "Tejano Nation",
+      "siteUrl": "https://tejanonation.net",
+      "lang": "en",
+      "region": "",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "music",
+        "mexican-music"
+      ],
+      "fulltext": "feed",
+      "perDay": 1.7,
+      "status": "trial",
+      "addedAt": "2026-12-19",
+      "lastPublished": "2026-12-19",
       "failures": 0
     },
     {
@@ -14147,6 +16086,26 @@
       "status": "trial",
       "addedAt": "2026-12-13",
       "lastPublished": "2026-12-13",
+      "failures": 0
+    },
+    {
+      "id": "texxandthecity-com-feed",
+      "url": "https://texxandthecity.com/feed/",
+      "title": "Texx and the City",
+      "siteUrl": "https://texxandthecity.com",
+      "lang": "en",
+      "region": "ZA",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "music",
+        "amapiano"
+      ],
+      "fulltext": "feed",
+      "perDay": 1.1,
+      "status": "trial",
+      "addedAt": "2026-12-19",
+      "lastPublished": "2026-12-18",
       "failures": 0
     },
     {
@@ -14516,6 +16475,26 @@
       "failures": 3
     },
     {
+      "id": "thegymter-net-feed",
+      "url": "https://thegymter.net/feed/",
+      "title": "The Gymternet",
+      "siteUrl": "https://thegymter.net",
+      "lang": "en",
+      "region": "",
+      "kind": "article",
+      "nature": "personal",
+      "tags": [
+        "sports",
+        "gymnastics"
+      ],
+      "fulltext": "feed",
+      "perDay": 0.5,
+      "status": "trial",
+      "addedAt": "2026-12-19",
+      "lastPublished": "2026-12-19",
+      "failures": 0
+    },
+    {
       "id": "thehindu-com-business-economy-feeder-default-rss",
       "url": "https://www.thehindu.com/business/Economy/feeder/default.rss",
       "title": "The Hindu（Economy）",
@@ -14630,6 +16609,46 @@
       "failures": 0
     },
     {
+      "id": "thehockeynews-com-feed",
+      "url": "https://thehockeynews.com/feed",
+      "title": "The Hockey News",
+      "siteUrl": "https://thehockeynews.com/news",
+      "lang": "en",
+      "region": "",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "sports",
+        "ice-hockey"
+      ],
+      "fulltext": "feed",
+      "perDay": 8,
+      "status": "trial",
+      "addedAt": "2026-12-19",
+      "lastPublished": "2026-12-19",
+      "failures": 0
+    },
+    {
+      "id": "thehockeywriters-com-feed",
+      "url": "https://thehockeywriters.com/feed/",
+      "title": "The Hockey Writers",
+      "siteUrl": "https://thehockeywriters.com/",
+      "lang": "en",
+      "region": "",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "sports",
+        "ice-hockey"
+      ],
+      "fulltext": "page",
+      "perDay": 7,
+      "status": "trial",
+      "addedAt": "2026-12-19",
+      "lastPublished": "2026-12-19",
+      "failures": 0
+    },
+    {
       "id": "thehub-ca-feed",
       "url": "https://thehub.ca/feed/",
       "title": "The Hub",
@@ -14645,6 +16664,46 @@
       "status": "trial",
       "addedAt": "2026-12-14",
       "lastPublished": "2026-12-14",
+      "failures": 0
+    },
+    {
+      "id": "theindianmusicdiaries-com-feed",
+      "url": "https://www.theindianmusicdiaries.com/feed/",
+      "title": "The Indian Music Diaries",
+      "siteUrl": "https://theindianmusicdiaries.com",
+      "lang": "en",
+      "region": "IN",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "music",
+        "indian-music"
+      ],
+      "fulltext": "page",
+      "perDay": 0.6,
+      "status": "trial",
+      "addedAt": "2026-12-19",
+      "lastPublished": "2026-12-18",
+      "failures": 0
+    },
+    {
+      "id": "theinertia-com-feed",
+      "url": "https://www.theinertia.com/feed/",
+      "title": "The Inertia",
+      "siteUrl": "https://www.theinertia.com",
+      "lang": "en",
+      "region": "",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "sports",
+        "surfing"
+      ],
+      "fulltext": "feed",
+      "perDay": 9.8,
+      "status": "trial",
+      "addedAt": "2026-12-19",
+      "lastPublished": "2026-12-18",
       "failures": 0
     },
     {
@@ -14745,6 +16804,26 @@
       "failures": 0
     },
     {
+      "id": "thenativemag-com-feed",
+      "url": "https://thenativemag.com/feed/",
+      "title": "The NATIVE",
+      "siteUrl": "https://thenativemag.com/",
+      "lang": "en",
+      "region": "NG",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "music",
+        "afrobeats"
+      ],
+      "fulltext": "feed",
+      "perDay": 0.5,
+      "status": "trial",
+      "addedAt": "2026-12-19",
+      "lastPublished": "2026-12-12",
+      "failures": 0
+    },
+    {
       "id": "thenewhumanitarian-org-rss-all-xml",
       "url": "https://www.thenewhumanitarian.org/rss/all.xml",
       "title": "The New Humanitarian",
@@ -14803,6 +16882,26 @@
       "failures": 0
     },
     {
+      "id": "thepier-org-feed",
+      "url": "https://www.thepier.org/feed/",
+      "title": "The Pier",
+      "siteUrl": "https://thepier.org/",
+      "lang": "en",
+      "region": "",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "music",
+        "reggae"
+      ],
+      "fulltext": "feed",
+      "perDay": 1.8,
+      "status": "trial",
+      "addedAt": "2026-12-19",
+      "lastPublished": "2026-12-18",
+      "failures": 0
+    },
+    {
       "id": "theprint-in-category-india-feed",
       "url": "https://theprint.in/category/india/feed/",
       "title": "ThePrint（India）",
@@ -14818,6 +16917,26 @@
       "status": "trial",
       "addedAt": "2026-12-14",
       "lastPublished": "2026-12-14",
+      "failures": 0
+    },
+    {
+      "id": "thepunksite-com-feed",
+      "url": "https://thepunksite.com/feed/",
+      "title": "ThePunkSite.com",
+      "siteUrl": "https://www.thepunksite.com/",
+      "lang": "en",
+      "region": "",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "music",
+        "punk"
+      ],
+      "fulltext": "page",
+      "perDay": 3,
+      "status": "trial",
+      "addedAt": "2026-12-19",
+      "lastPublished": "2026-12-19",
       "failures": 0
     },
     {
@@ -14996,6 +17115,26 @@
       "failures": 0
     },
     {
+      "id": "timeandtidewatches-com-feed",
+      "url": "https://timeandtidewatches.com/feed/",
+      "title": "Time+Tide Watches",
+      "siteUrl": "https://timeandtidewatches.com/",
+      "lang": "en",
+      "region": "",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "lifestyle",
+        "watches"
+      ],
+      "fulltext": "page",
+      "perDay": 2.1,
+      "status": "trial",
+      "addedAt": "2026-12-19",
+      "lastPublished": "2026-12-19",
+      "failures": 0
+    },
+    {
       "id": "timesofindia-indiatimes-com-rssfeedstopstories-cms",
       "url": "https://timesofindia.indiatimes.com/rssfeedstopstories.cms",
       "title": "Times of India",
@@ -15054,6 +17193,26 @@
       "failures": 0
     },
     {
+      "id": "topshelfreggae-com-feed",
+      "url": "https://topshelfreggae.com/feed/",
+      "title": "Top Shelf Music",
+      "siteUrl": "https://topshelfmusicmag.com/",
+      "lang": "en",
+      "region": "",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "music",
+        "reggae"
+      ],
+      "fulltext": "feed",
+      "perDay": 0.6,
+      "status": "trial",
+      "addedAt": "2026-12-19",
+      "lastPublished": "2026-12-16",
+      "failures": 0
+    },
+    {
       "id": "tricycle-org-feed",
       "url": "https://tricycle.org/feed/",
       "title": "Tricycle: The Buddhist Review",
@@ -15092,6 +17251,26 @@
       "failures": 0
     },
     {
+      "id": "ugospel-com-feed",
+      "url": "https://ugospel.com/feed/",
+      "title": "uGospel.com",
+      "siteUrl": "https://www.ugospel.com",
+      "lang": "en",
+      "region": "",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "music",
+        "gospel"
+      ],
+      "fulltext": "feed",
+      "perDay": 0.3,
+      "status": "trial",
+      "addedAt": "2026-12-19",
+      "lastPublished": "2026-12-17",
+      "failures": 0
+    },
+    {
       "id": "ukandeu-ac-uk-feed",
       "url": "https://ukandeu.ac.uk/feed/",
       "title": "UK in a Changing Europe",
@@ -15108,6 +17287,27 @@
       "status": "trial",
       "addedAt": "2026-12-14",
       "lastPublished": "2026-12-14",
+      "failures": 0
+    },
+    {
+      "id": "ukf-com-feed",
+      "url": "https://ukf.com/feed/",
+      "title": "UKF",
+      "siteUrl": "https://ukf.com/",
+      "lang": "en",
+      "region": "",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "music",
+        "drum-and-bass",
+        "dubstep"
+      ],
+      "fulltext": "feed",
+      "perDay": 1.1,
+      "status": "trial",
+      "addedAt": "2026-12-19",
+      "lastPublished": "2026-11-02",
       "failures": 0
     },
     {
@@ -15140,10 +17340,31 @@
       "nature": "media",
       "tags": [
         "music",
-        "rock"
+        "rock",
+        "hard-rock"
       ],
       "fulltext": "page",
       "perDay": 4.2,
+      "status": "trial",
+      "addedAt": "2026-12-19",
+      "lastPublished": "2026-12-19",
+      "failures": 0
+    },
+    {
+      "id": "ultimatemotorcycling-com-feed",
+      "url": "https://ultimatemotorcycling.com/feed/",
+      "title": "Ultimate Motorcycling",
+      "siteUrl": "https://ultimatemotorcycling.com/",
+      "lang": "en",
+      "region": "",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "lifestyle",
+        "motorcycles"
+      ],
+      "fulltext": "page",
+      "perDay": 2.7,
       "status": "trial",
       "addedAt": "2026-12-19",
       "lastPublished": "2026-12-19",
@@ -15345,6 +17566,86 @@
       "failures": 0
     },
     {
+      "id": "velo-outsideonline-com-feed",
+      "url": "https://velo.outsideonline.com/feed/",
+      "title": "Velo",
+      "siteUrl": "https://velo.outsideonline.com/",
+      "lang": "en",
+      "region": "",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "sports",
+        "cycling"
+      ],
+      "fulltext": "page",
+      "perDay": 5.7,
+      "status": "trial",
+      "addedAt": "2026-12-19",
+      "lastPublished": "2026-12-19",
+      "failures": 0
+    },
+    {
+      "id": "visordown-com-rss",
+      "url": "https://www.visordown.com/rss",
+      "title": "Visordown",
+      "siteUrl": "https://www.visordown.com/",
+      "lang": "en",
+      "region": "",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "lifestyle",
+        "motorcycles"
+      ],
+      "fulltext": "page",
+      "perDay": 6.2,
+      "status": "trial",
+      "addedAt": "2026-12-19",
+      "lastPublished": "2026-12-19",
+      "failures": 0
+    },
+    {
+      "id": "vogue-com-feed-beauty-rss",
+      "url": "https://www.vogue.com/feed/beauty/rss",
+      "title": "Beauty: Tips and Trends, Beauty Product Reviews - Vogue",
+      "siteUrl": "https://www.vogue.com",
+      "lang": "en",
+      "region": "",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "lifestyle",
+        "beauty"
+      ],
+      "fulltext": "page",
+      "perDay": 4.7,
+      "status": "trial",
+      "addedAt": "2026-12-19",
+      "lastPublished": "2026-12-19",
+      "failures": 0
+    },
+    {
+      "id": "vogue-com-feed-fashion-rss",
+      "url": "https://www.vogue.com/feed/fashion/rss",
+      "title": "Fashion News and Trends: Designers, Models, Style Guides - Vogue",
+      "siteUrl": "https://www.vogue.com",
+      "lang": "en",
+      "region": "",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "lifestyle",
+        "fashion-beauty"
+      ],
+      "fulltext": "page",
+      "perDay": 9.3,
+      "status": "trial",
+      "addedAt": "2026-12-19",
+      "lastPublished": "2026-12-19",
+      "failures": 0
+    },
+    {
       "id": "volcano-si-edu-news-weeklyvolcanorss-xml",
       "url": "https://volcano.si.edu/news/WeeklyVolcanoRSS.xml",
       "title": "Smithsonian / USGS Weekly Volcanic Activity Report",
@@ -15362,6 +17663,26 @@
       "status": "trial",
       "addedAt": "2026-12-19",
       "lastPublished": "2026-12-02",
+      "failures": 0
+    },
+    {
+      "id": "volleyballmag-com-feed",
+      "url": "https://volleyballmag.com/feed/",
+      "title": "Volleyballmag.com",
+      "siteUrl": "https://volleyballmag.com/",
+      "lang": "en",
+      "region": "",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "sports",
+        "volleyball"
+      ],
+      "fulltext": "feed",
+      "perDay": 1.3,
+      "status": "trial",
+      "addedAt": "2026-12-19",
+      "lastPublished": "2026-12-19",
       "failures": 0
     },
     {
@@ -15405,6 +17726,46 @@
       "failures": 0
     },
     {
+      "id": "watchesbysjx-com-feed",
+      "url": "https://watchesbysjx.com/feed",
+      "title": "SJX Watches",
+      "siteUrl": "https://watchesbysjx.com",
+      "lang": "en",
+      "region": "",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "lifestyle",
+        "watches"
+      ],
+      "fulltext": "feed",
+      "perDay": 1.1,
+      "status": "trial",
+      "addedAt": "2026-12-19",
+      "lastPublished": "2026-12-18",
+      "failures": 0
+    },
+    {
+      "id": "webbikeworld-com-feed",
+      "url": "https://www.webbikeworld.com/feed/",
+      "title": "webBikeWorld",
+      "siteUrl": "https://www.webbikeworld.com/",
+      "lang": "en",
+      "region": "",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "lifestyle",
+        "motorcycles"
+      ],
+      "fulltext": "feed",
+      "perDay": 9,
+      "status": "trial",
+      "addedAt": "2026-12-19",
+      "lastPublished": "2026-12-15",
+      "failures": 0
+    },
+    {
       "id": "wheresyoured-at-rss",
       "url": "https://www.wheresyoured.at/rss/",
       "title": "Ed Zitron's Where's Your Ed At",
@@ -15442,6 +17803,26 @@
       "failures": 0
     },
     {
+      "id": "whitelines-com-feed",
+      "url": "https://whitelines.com/feed",
+      "title": "Whitelines Snowboarding",
+      "siteUrl": "https://whitelines.com",
+      "lang": "en",
+      "region": "",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "sports",
+        "snowboarding"
+      ],
+      "fulltext": "page",
+      "perDay": 0.9,
+      "status": "trial",
+      "addedAt": "2026-12-19",
+      "lastPublished": "2026-12-18",
+      "failures": 0
+    },
+    {
       "id": "whole-dog-journal-com-feed",
       "url": "https://www.whole-dog-journal.com/feed/",
       "title": "Whole Dog Journal",
@@ -15459,6 +17840,26 @@
       "status": "trial",
       "addedAt": "2026-12-19",
       "lastPublished": "2026-12-18",
+      "failures": 0
+    },
+    {
+      "id": "whowhatwear-com-rss",
+      "url": "https://www.whowhatwear.com/rss",
+      "title": "Latest from Who What Wear",
+      "siteUrl": "https://www.whowhatwear.com/feeds.xml",
+      "lang": "en",
+      "region": "",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "lifestyle",
+        "fashion-beauty"
+      ],
+      "fulltext": "page",
+      "perDay": 29.1,
+      "status": "trial",
+      "addedAt": "2026-12-19",
+      "lastPublished": "2026-12-19",
       "failures": 0
     },
     {
@@ -15536,6 +17937,46 @@
       "status": "trial",
       "addedAt": "2026-12-13",
       "lastPublished": "2026-12-09",
+      "failures": 0
+    },
+    {
+      "id": "worldareggae-com-feed",
+      "url": "https://worldareggae.com/feed/",
+      "title": "World A Reggae Entertainment",
+      "siteUrl": "https://www.worldareggae.com/",
+      "lang": "en",
+      "region": "",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "music",
+        "reggae"
+      ],
+      "fulltext": "page",
+      "perDay": 0.5,
+      "status": "trial",
+      "addedAt": "2026-12-19",
+      "lastPublished": "2026-12-13",
+      "failures": 0
+    },
+    {
+      "id": "wornandwound-com-feed",
+      "url": "https://wornandwound.com/feed/",
+      "title": "Worn & Wound",
+      "siteUrl": "https://wornandwound.com/",
+      "lang": "en",
+      "region": "",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "lifestyle",
+        "watches"
+      ],
+      "fulltext": "feed",
+      "perDay": 2.3,
+      "status": "trial",
+      "addedAt": "2026-12-19",
+      "lastPublished": "2026-12-19",
       "failures": 0
     },
     {
@@ -15631,6 +18072,148 @@
       "status": "trial",
       "addedAt": "2026-12-13",
       "lastPublished": "2026-12-14",
+      "failures": 0
+    },
+    {
+      "id": "youtube-com-feeds-videos-xml",
+      "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULFqFMzb-4AUf6WAIbl132QKA",
+      "title": "NHL",
+      "siteUrl": "http://www.youtube.com/feeds/videos.xml?playlist_id=UULFqFMzb-4AUf6WAIbl132QKA",
+      "lang": "en",
+      "region": "",
+      "kind": "video",
+      "nature": "official",
+      "tags": [
+        "sports",
+        "ice-hockey"
+      ],
+      "fulltext": "feed",
+      "perDay": 14,
+      "status": "trial",
+      "addedAt": "2026-12-13",
+      "lastPublished": "2026-12-19",
+      "failures": 0
+    },
+    {
+      "id": "youtube-com-feeds-videos-xml",
+      "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULFYzx8QoAiRb69fEgyBInAug",
+      "title": "keinemusik",
+      "siteUrl": "http://www.youtube.com/feeds/videos.xml?playlist_id=UULFYzx8QoAiRb69fEgyBInAug",
+      "lang": "en",
+      "region": "",
+      "kind": "video",
+      "nature": "official",
+      "tags": [
+        "music",
+        "afro-house",
+        "house"
+      ],
+      "fulltext": "feed",
+      "perDay": 0,
+      "status": "trial",
+      "addedAt": "2026-12-19",
+      "lastPublished": "2026-12-18",
+      "failures": 0
+    },
+    {
+      "id": "youtube-com-feeds-videos-xml",
+      "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULFyBggvUMg-gM1XCSKT1wbQQ",
+      "title": "Glitterbox",
+      "siteUrl": "http://www.youtube.com/feeds/videos.xml?playlist_id=UULFyBggvUMg-gM1XCSKT1wbQQ",
+      "lang": "en",
+      "region": "",
+      "kind": "video",
+      "nature": "official",
+      "tags": [
+        "music",
+        "disco",
+        "house"
+      ],
+      "fulltext": "feed",
+      "perDay": 0.1,
+      "status": "trial",
+      "addedAt": "2026-12-19",
+      "lastPublished": "2026-12-17",
+      "failures": 0
+    },
+    {
+      "id": "youtube-com-feeds-videos-xml",
+      "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULFHS5XKgf2FCBF8pZllE_bjw",
+      "title": "Royal Ballet and Opera",
+      "siteUrl": "http://www.youtube.com/feeds/videos.xml?playlist_id=UULFHS5XKgf2FCBF8pZllE_bjw",
+      "lang": "en",
+      "region": "",
+      "kind": "video",
+      "nature": "official",
+      "tags": [
+        "entertainment",
+        "dance"
+      ],
+      "fulltext": "feed",
+      "perDay": 0.5,
+      "status": "trial",
+      "addedAt": "2026-12-19",
+      "lastPublished": "2026-12-10",
+      "failures": 0
+    },
+    {
+      "id": "youtube-com-feeds-videos-xml",
+      "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULFg1UaFOsQ7BkCWAxNIpE4uQ",
+      "title": "New York City Ballet",
+      "siteUrl": "http://www.youtube.com/feeds/videos.xml?playlist_id=UULFg1UaFOsQ7BkCWAxNIpE4uQ",
+      "lang": "en",
+      "region": "",
+      "kind": "video",
+      "nature": "official",
+      "tags": [
+        "entertainment",
+        "dance"
+      ],
+      "fulltext": "feed",
+      "perDay": 0.1,
+      "status": "trial",
+      "addedAt": "2026-12-19",
+      "lastPublished": "2026-12-01",
+      "failures": 0
+    },
+    {
+      "id": "youtube-com-feeds-videos-xml",
+      "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULFz98WUC8uWURqbNaTobcRbw",
+      "title": "Red Bull Dance",
+      "siteUrl": "http://www.youtube.com/feeds/videos.xml?playlist_id=UULFz98WUC8uWURqbNaTobcRbw",
+      "lang": "en",
+      "region": "",
+      "kind": "video",
+      "nature": "official",
+      "tags": [
+        "entertainment",
+        "dance"
+      ],
+      "fulltext": "feed",
+      "perDay": 0,
+      "status": "trial",
+      "addedAt": "2026-12-19",
+      "lastPublished": "2026-11-24",
+      "failures": 0
+    },
+    {
+      "id": "youtube-com-feeds-videos-xml",
+      "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULF8xib1EjaAbsstncxXSUNZg",
+      "title": "Official World of Dance",
+      "siteUrl": "http://www.youtube.com/feeds/videos.xml?playlist_id=UULF8xib1EjaAbsstncxXSUNZg",
+      "lang": "en",
+      "region": "",
+      "kind": "video",
+      "nature": "official",
+      "tags": [
+        "entertainment",
+        "dance"
+      ],
+      "fulltext": "feed",
+      "perDay": 2.1,
+      "status": "trial",
+      "addedAt": "2026-12-19",
+      "lastPublished": "2026-12-19",
       "failures": 0
     },
     {
@@ -19767,25 +22350,6 @@
     },
     {
       "id": "youtube-com-feeds-videos-xml",
-      "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULFqFMzb-4AUf6WAIbl132QKA",
-      "title": "NHL",
-      "siteUrl": "http://www.youtube.com/feeds/videos.xml?playlist_id=UULFqFMzb-4AUf6WAIbl132QKA",
-      "lang": "en",
-      "region": "",
-      "kind": "video",
-      "nature": "official",
-      "tags": [
-        "sports"
-      ],
-      "fulltext": "feed",
-      "perDay": 13.4,
-      "status": "trial",
-      "addedAt": "2026-12-13",
-      "lastPublished": "2026-12-14",
-      "failures": 0
-    },
-    {
-      "id": "youtube-com-feeds-videos-xml",
       "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULFTl3QQTvqHFjurroKxexy2Q",
       "title": "Olympic Games",
       "siteUrl": "http://www.youtube.com/feeds/videos.xml?playlist_id=UULFTl3QQTvqHFjurroKxexy2Q",
@@ -22745,6 +25309,26 @@
       "failures": 0
     },
     {
+      "id": "solarlatinclub-com-feed",
+      "url": "https://solarlatinclub.com/feed/",
+      "title": "Solar Latin Club",
+      "siteUrl": "https://www.solarlatinclub.com/",
+      "lang": "es",
+      "region": "",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "music",
+        "salsa"
+      ],
+      "fulltext": "feed",
+      "perDay": 2.8,
+      "status": "trial",
+      "addedAt": "2026-12-19",
+      "lastPublished": "2026-12-19",
+      "failures": 0
+    },
+    {
       "id": "sopitas-com-feed",
       "url": "https://www.sopitas.com/feed/",
       "title": "Sopitas.com",
@@ -22917,6 +25501,46 @@
       "status": "trial",
       "addedAt": "2026-12-13",
       "lastPublished": "2026-12-13",
+      "failures": 0
+    },
+    {
+      "id": "youtube-com-feeds-videos-xml",
+      "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULFAruFBYLugQOEkhy-Kh6ZiQ",
+      "title": "Rochy RD",
+      "siteUrl": "http://www.youtube.com/feeds/videos.xml?playlist_id=UULFAruFBYLugQOEkhy-Kh6ZiQ",
+      "lang": "es",
+      "region": "",
+      "kind": "video",
+      "nature": "official",
+      "tags": [
+        "music",
+        "dembow"
+      ],
+      "fulltext": "feed",
+      "perDay": 0.2,
+      "status": "trial",
+      "addedAt": "2026-12-19",
+      "lastPublished": "2026-11-22",
+      "failures": 0
+    },
+    {
+      "id": "youtube-com-feeds-videos-xml",
+      "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULF8ZpFsxodudZcJRBLq6aQTA",
+      "title": "Fania Records",
+      "siteUrl": "http://www.youtube.com/feeds/videos.xml?playlist_id=UULF8ZpFsxodudZcJRBLq6aQTA",
+      "lang": "es",
+      "region": "",
+      "kind": "video",
+      "nature": "official",
+      "tags": [
+        "music",
+        "salsa"
+      ],
+      "fulltext": "feed",
+      "perDay": 1.8,
+      "status": "trial",
+      "addedAt": "2026-12-19",
+      "lastPublished": "2026-12-18",
       "failures": 0
     },
     {
@@ -24324,6 +26948,26 @@
       "failures": 0
     },
     {
+      "id": "dansesaveclaplume-com-feed",
+      "url": "https://www.dansesaveclaplume.com/feed/",
+      "title": "Danses avec la plume – L'actualité de la danse",
+      "siteUrl": "https://www.dansesaveclaplume.com",
+      "lang": "fr",
+      "region": "FR",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "entertainment",
+        "dance"
+      ],
+      "fulltext": "page",
+      "perDay": 1.8,
+      "status": "trial",
+      "addedAt": "2026-12-19",
+      "lastPublished": "2026-12-19",
+      "failures": 0
+    },
+    {
       "id": "developpez-com-index-rss",
       "url": "https://www.developpez.com/index/rss",
       "title": "Flux général Developpez.com",
@@ -24610,6 +27254,26 @@
       "status": "trial",
       "addedAt": "2026-12-14",
       "lastPublished": "2026-12-10",
+      "failures": 0
+    },
+    {
+      "id": "handnews-fr-feed",
+      "url": "https://handnews.fr/feed/",
+      "title": "HandNews - Le handball à portée de clic",
+      "siteUrl": "https://handnews.fr/",
+      "lang": "fr",
+      "region": "FR",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "sports",
+        "handball"
+      ],
+      "fulltext": "feed",
+      "perDay": 9,
+      "status": "trial",
+      "addedAt": "2026-12-19",
+      "lastPublished": "2026-12-19",
       "failures": 0
     },
     {
@@ -25531,6 +28195,26 @@
       "failures": 0
     },
     {
+      "id": "montres-de-luxe-com-xml-syndication-rss",
+      "url": "https://www.montres-de-luxe.com/xml/syndication.rss",
+      "title": "Montres-de-luxe.com",
+      "siteUrl": "https://www.montres-de-luxe.com/",
+      "lang": "fr",
+      "region": "FR",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "lifestyle",
+        "watches"
+      ],
+      "fulltext": "page",
+      "perDay": 1.9,
+      "status": "trial",
+      "addedAt": "2026-12-19",
+      "lastPublished": "2026-12-18",
+      "failures": 0
+    },
+    {
       "id": "nbb-be-fr-news-rss-xml",
       "url": "https://www.nbb.be/fr/news_rss.xml",
       "title": "Banque nationale de Belgique（Actualités）",
@@ -25775,6 +28459,26 @@
       "status": "trial",
       "addedAt": "2026-12-13",
       "lastPublished": "2026-12-13",
+      "failures": 0
+    },
+    {
+      "id": "premiumbeautynews-com-spip-php",
+      "url": "https://www.premiumbeautynews.com/spip.php?page=backend",
+      "title": "Premium Beauty News",
+      "siteUrl": "https://www.premiumbeautynews.com/",
+      "lang": "fr",
+      "region": "FR",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "lifestyle",
+        "beauty"
+      ],
+      "fulltext": "page",
+      "perDay": 3.5,
+      "status": "trial",
+      "addedAt": "2026-12-19",
+      "lastPublished": "2026-12-19",
       "failures": 0
     },
     {
@@ -30296,6 +33000,26 @@
       "failures": 0
     },
     {
+      "id": "moto-it-rss-news-xml",
+      "url": "https://www.moto.it/rss/news.xml",
+      "title": "Moto.it - News",
+      "siteUrl": "https://www.moto.it/news",
+      "lang": "it",
+      "region": "IT",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "lifestyle",
+        "motorcycles"
+      ],
+      "fulltext": "page",
+      "perDay": 7.4,
+      "status": "trial",
+      "addedAt": "2026-12-19",
+      "lastPublished": "2026-12-19",
+      "failures": 0
+    },
+    {
       "id": "movieplayer-it-rss-news-xml",
       "url": "https://movieplayer.it/rss/news.xml",
       "title": "News su Movieplayer.it",
@@ -30718,6 +33442,26 @@
       ],
       "fulltext": "page",
       "perDay": 8.9,
+      "status": "trial",
+      "addedAt": "2026-12-19",
+      "lastPublished": "2026-12-19",
+      "failures": 0
+    },
+    {
+      "id": "volleynews-it-feed",
+      "url": "https://www.volleynews.it/feed/",
+      "title": "Volley News",
+      "siteUrl": "https://www.volleynews.it",
+      "lang": "it",
+      "region": "IT",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "sports",
+        "volleyball"
+      ],
+      "fulltext": "feed",
+      "perDay": 7.4,
       "status": "trial",
       "addedAt": "2026-12-19",
       "lastPublished": "2026-12-19",
@@ -31249,6 +33993,26 @@
       "failures": 0
     },
     {
+      "id": "autoby-jp-rss-rss20-xml",
+      "url": "https://www.autoby.jp/_rss/rss20.xml",
+      "title": "webオートバイ",
+      "siteUrl": "https://www.autoby.jp",
+      "lang": "ja",
+      "region": "JP",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "lifestyle",
+        "motorcycles"
+      ],
+      "fulltext": "page",
+      "perDay": 6.3,
+      "status": "trial",
+      "addedAt": "2026-12-19",
+      "lastPublished": "2026-12-19",
+      "failures": 0
+    },
+    {
       "id": "automaton-media-com-feed",
       "url": "https://automaton-media.com/feed/",
       "title": "AUTOMATON",
@@ -31346,6 +34110,26 @@
       "failures": 0
     },
     {
+      "id": "badspi-jp-feed",
+      "url": "https://www.badspi.jp/feed/",
+      "title": "バドスピ | BADMINTON SPIRIT",
+      "siteUrl": "https://www.badspi.jp",
+      "lang": "ja",
+      "region": "JP",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "sports",
+        "badminton"
+      ],
+      "fulltext": "feed",
+      "perDay": 1.5,
+      "status": "trial",
+      "addedAt": "2026-12-19",
+      "lastPublished": "2026-12-18",
+      "failures": 0
+    },
+    {
       "id": "barks-jp-rss",
       "url": "https://www.barks.jp/rss",
       "title": "BARKS",
@@ -31395,7 +34179,7 @@
       "nature": "media",
       "tags": [
         "music",
-        "music-production"
+        "instruments"
       ],
       "fulltext": "page",
       "perDay": 0.9,
@@ -31440,6 +34224,26 @@
       ],
       "fulltext": "feed",
       "perDay": 9,
+      "status": "trial",
+      "addedAt": "2026-12-19",
+      "lastPublished": "2026-12-19",
+      "failures": 0
+    },
+    {
+      "id": "bike-news-jp-feed",
+      "url": "https://bike-news.jp/feed",
+      "title": "バイクのニュース",
+      "siteUrl": "https://bike-news.jp",
+      "lang": "ja",
+      "region": "JP",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "lifestyle",
+        "motorcycles"
+      ],
+      "fulltext": "page",
+      "perDay": 3.4,
       "status": "trial",
       "addedAt": "2026-12-19",
       "lastPublished": "2026-12-19",
@@ -31755,6 +34559,26 @@
       "failures": 0
     },
     {
+      "id": "climbing-net-com-feed",
+      "url": "https://www.climbing-net.com/feed/",
+      "title": "山と溪谷社のクライミング・ボルダリング総合サイト CLIMBING-net クライミングネット",
+      "siteUrl": "https://www.climbing-net.com",
+      "lang": "ja",
+      "region": "JP",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "sports",
+        "climbing"
+      ],
+      "fulltext": "feed",
+      "perDay": 0.1,
+      "status": "trial",
+      "addedAt": "2026-12-19",
+      "lastPublished": "2026-12-16",
+      "failures": 0
+    },
+    {
       "id": "codezine-jp-rss-new-index-xml",
       "url": "https://codezine.jp/rss/new/index.xml",
       "title": "CodeZine:新着一覧",
@@ -31809,6 +34633,86 @@
       "perDay": 6.9,
       "status": "trial",
       "addedAt": "2026-12-13",
+      "lastPublished": "2026-12-11",
+      "failures": 0
+    },
+    {
+      "id": "cyclehack-jp-feed",
+      "url": "https://cyclehack.jp/feed",
+      "title": "CYCLE HACK（サイクルハック）- 自転車をもっと楽しもう",
+      "siteUrl": "https://cyclehack.jp",
+      "lang": "ja",
+      "region": "JP",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "lifestyle",
+        "bicycles"
+      ],
+      "fulltext": "page",
+      "perDay": 4,
+      "status": "trial",
+      "addedAt": "2026-12-19",
+      "lastPublished": "2026-12-17",
+      "failures": 0
+    },
+    {
+      "id": "cyclesports-jp-feed",
+      "url": "https://www.cyclesports.jp/feed/",
+      "title": "サイクルスポーツがお届けするスポーツ自転車総合情報サイト｜cyclesports.jp",
+      "siteUrl": "https://www.cyclesports.jp",
+      "lang": "ja",
+      "region": "JP",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "sports",
+        "cycling"
+      ],
+      "fulltext": "page",
+      "perDay": 5.7,
+      "status": "trial",
+      "addedAt": "2026-12-19",
+      "lastPublished": "2026-12-19",
+      "failures": 0
+    },
+    {
+      "id": "cyclowired-jp-rss-xml",
+      "url": "https://www.cyclowired.jp/rss.xml",
+      "title": "cyclowired - シクロワイアードは、スポーツ自転車の総合情報サイトです。ロードレースなどのレース情報から、フレームやパーツ、イベントやショップの情報に至るまで、皆さんの自転車ライフに役立つ情報を日々ご紹介しています。",
+      "siteUrl": "https://www.cyclowired.jp/",
+      "lang": "ja",
+      "region": "JP",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "sports",
+        "cycling"
+      ],
+      "fulltext": "page",
+      "perDay": 7.4,
+      "status": "trial",
+      "addedAt": "2026-12-19",
+      "lastPublished": "2026-12-19",
+      "failures": 0
+    },
+    {
+      "id": "dancedition-com-feed",
+      "url": "https://dancedition.com/feed/",
+      "title": "dancedition",
+      "siteUrl": "https://dancedition.com",
+      "lang": "ja",
+      "region": "JP",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "entertainment",
+        "dance"
+      ],
+      "fulltext": "feed",
+      "perDay": 0,
+      "status": "trial",
+      "addedAt": "2026-12-19",
       "lastPublished": "2026-12-11",
       "failures": 0
     },
@@ -31887,6 +34791,26 @@
       "status": "trial",
       "addedAt": "2026-12-14",
       "lastPublished": "2026-12-14",
+      "failures": 0
+    },
+    {
+      "id": "dmksnowboard-com-feed",
+      "url": "https://dmksnowboard.com/feed/",
+      "title": "日本一わかりやすいスノーボードサイト！DMKsnowboard",
+      "siteUrl": "https://dmksnowboard.com",
+      "lang": "ja",
+      "region": "JP",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "sports",
+        "snowboarding"
+      ],
+      "fulltext": "page",
+      "perDay": 7.7,
+      "status": "trial",
+      "addedAt": "2026-12-19",
+      "lastPublished": "2026-12-19",
       "failures": 0
     },
     {
@@ -32026,6 +34950,26 @@
       "failures": 0
     },
     {
+      "id": "fashionsnap-com-rss-xml",
+      "url": "https://www.fashionsnap.com/rss.xml",
+      "title": "FASHIONSNAP【ファッションスナップ】",
+      "siteUrl": "https://www.fashionsnap.com",
+      "lang": "ja",
+      "region": "JP",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "lifestyle",
+        "fashion-beauty"
+      ],
+      "fulltext": "page",
+      "perDay": 29.8,
+      "status": "trial",
+      "addedAt": "2026-12-19",
+      "lastPublished": "2026-12-19",
+      "failures": 0
+    },
+    {
       "id": "football-zone-net-feed",
       "url": "https://www.football-zone.net/feed",
       "title": "FOOTBALL ZONE/フットボールゾーンFOOTBALL ZONE/フットボールゾーン",
@@ -32099,6 +35043,26 @@
       "status": "trial",
       "addedAt": "2026-12-13",
       "lastPublished": "2026-12-14",
+      "failures": 0
+    },
+    {
+      "id": "funq-jp-bicycle-club-feed",
+      "url": "https://funq.jp/bicycle-club/feed/",
+      "title": "【公式】Bicycle Club（バイシクルクラブ） | ロードバイクやMTBを楽しむ人に向けて、最新バイクやツーリング、スポーツバイクライフのコンテンツを提供する専門メディア",
+      "siteUrl": "https://www.funq.jp/bicycle-club/",
+      "lang": "ja",
+      "region": "JP",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "lifestyle",
+        "bicycles"
+      ],
+      "fulltext": "page",
+      "perDay": 4,
+      "status": "trial",
+      "addedAt": "2026-12-19",
+      "lastPublished": "2026-12-19",
       "failures": 0
     },
     {
@@ -32248,7 +35212,7 @@
       "nature": "media",
       "tags": [
         "music",
-        "music-production"
+        "instruments"
       ],
       "fulltext": "feed",
       "perDay": 3.6,
@@ -32274,6 +35238,26 @@
       "status": "trial",
       "addedAt": "2026-12-19",
       "lastPublished": "2026-12-18",
+      "failures": 0
+    },
+    {
+      "id": "hodinkee-jp-articles-rss-xml",
+      "url": "https://www.hodinkee.jp/articles/rss.xml",
+      "title": "HODINKEE",
+      "siteUrl": "https://www.hodinkee.com/",
+      "lang": "ja",
+      "region": "JP",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "lifestyle",
+        "watches"
+      ],
+      "fulltext": "feed",
+      "perDay": 2.3,
+      "status": "trial",
+      "addedAt": "2026-12-19",
+      "lastPublished": "2026-12-19",
       "failures": 0
     },
     {
@@ -32823,6 +35807,26 @@
       "failures": 0
     },
     {
+      "id": "mg-runtrip-jp-feed",
+      "url": "https://mg.runtrip.jp/feed",
+      "title": "RuntripMagazine[ラントリップマガジン]",
+      "siteUrl": "https://mg.runtrip.jp",
+      "lang": "ja",
+      "region": "JP",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "sports",
+        "athletics"
+      ],
+      "fulltext": "feed",
+      "perDay": 1.8,
+      "status": "trial",
+      "addedAt": "2026-12-19",
+      "lastPublished": "2026-12-19",
+      "failures": 0
+    },
+    {
       "id": "mhlw-go-jp-stf-news-rdf",
       "url": "https://www.mhlw.go.jp/stf/news.rdf",
       "title": "厚生労働省新着情報",
@@ -32843,6 +35847,26 @@
       "failures": 0
     },
     {
+      "id": "mixmag-asia-rss-xml",
+      "url": "https://mixmag.asia/rss.xml",
+      "title": "Mixmag",
+      "siteUrl": "https://mixmag.asia/",
+      "lang": "ja",
+      "region": "JP",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "music",
+        "electronic-music"
+      ],
+      "fulltext": "page",
+      "perDay": 2.2,
+      "status": "trial",
+      "addedAt": "2026-12-19",
+      "lastPublished": "2026-12-18",
+      "failures": 0
+    },
+    {
       "id": "mof-go-jp-news-rss",
       "url": "https://www.mof.go.jp/news.rss",
       "title": "財務省",
@@ -32859,6 +35883,26 @@
       "status": "trial",
       "addedAt": "2026-12-14",
       "lastPublished": "2026-12-14",
+      "failures": 0
+    },
+    {
+      "id": "mr-bike-jp-mb-feed",
+      "url": "https://mr-bike.jp/mb/feed",
+      "title": "WEB Mr.Bike",
+      "siteUrl": "https://mr-bike.jp/mb",
+      "lang": "ja",
+      "region": "JP",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "lifestyle",
+        "motorcycles"
+      ],
+      "fulltext": "feed",
+      "perDay": 1.7,
+      "status": "trial",
+      "addedAt": "2026-12-19",
+      "lastPublished": "2026-12-18",
       "failures": 0
     },
     {
@@ -32954,6 +35998,26 @@
       ],
       "fulltext": "feed",
       "perDay": 1.8,
+      "status": "trial",
+      "addedAt": "2026-12-19",
+      "lastPublished": "2026-12-19",
+      "failures": 0
+    },
+    {
+      "id": "news-webike-net-feed",
+      "url": "https://news.webike.net/feed/",
+      "title": "Webikeプラス",
+      "siteUrl": "https://news.webike.net",
+      "lang": "ja",
+      "region": "JP",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "lifestyle",
+        "motorcycles"
+      ],
+      "fulltext": "feed",
+      "perDay": 17.4,
       "status": "trial",
       "addedAt": "2026-12-19",
       "lastPublished": "2026-12-19",
@@ -33056,6 +36120,26 @@
       "failures": 0
     },
     {
+      "id": "powerwatch-jp-feed",
+      "url": "https://www.powerwatch.jp/feed/",
+      "title": "Watch LIFE NEWS｜ウオッチライフを楽しむ時計総合ニュースサイト",
+      "siteUrl": "https://www.powerwatch.jp",
+      "lang": "ja",
+      "region": "JP",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "lifestyle",
+        "watches"
+      ],
+      "fulltext": "feed",
+      "perDay": 4.9,
+      "status": "trial",
+      "addedAt": "2026-12-19",
+      "lastPublished": "2026-12-19",
+      "failures": 0
+    },
+    {
       "id": "president-jp-list-rss",
       "url": "https://president.jp/list/rss",
       "title": "PRESIDENT Online：プレジデント社の総合情報サイト",
@@ -33133,6 +36217,26 @@
       "failures": 0
     },
     {
+      "id": "rallys-online-feed",
+      "url": "https://rallys.online/feed/",
+      "title": "卓球メディア｜Rallys（ラリーズ）",
+      "siteUrl": "https://rallys.online",
+      "lang": "ja",
+      "region": "JP",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "sports",
+        "table-tennis"
+      ],
+      "fulltext": "page",
+      "perDay": 9.3,
+      "status": "trial",
+      "addedAt": "2026-12-19",
+      "lastPublished": "2026-12-19",
+      "failures": 0
+    },
+    {
       "id": "realsound-jp-book-atom-xml",
       "url": "https://realsound.jp/book/atom.xml",
       "title": "リアルサウンド",
@@ -33205,6 +36309,26 @@
       "status": "trial",
       "addedAt": "2026-12-14",
       "lastPublished": "2026-12-11",
+      "failures": 0
+    },
+    {
+      "id": "rikujyokyogi-co-jp-feed",
+      "url": "https://www.rikujyokyogi.co.jp/feed",
+      "title": "月陸Online",
+      "siteUrl": "https://www.rikujyokyogi.co.jp",
+      "lang": "ja",
+      "region": "JP",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "sports",
+        "athletics"
+      ],
+      "fulltext": "page",
+      "perDay": 10.4,
+      "status": "trial",
+      "addedAt": "2026-12-19",
+      "lastPublished": "2026-12-19",
       "failures": 0
     },
     {
@@ -33380,6 +36504,26 @@
       "failures": 0
     },
     {
+      "id": "skinet-jp-feed",
+      "url": "https://www.skinet.jp/feed",
+      "title": "スキーネット skinet スキー総合情報サイト",
+      "siteUrl": "https://skinet.jp",
+      "lang": "ja",
+      "region": "JP",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "sports",
+        "skiing"
+      ],
+      "fulltext": "page",
+      "perDay": 9,
+      "status": "trial",
+      "addedAt": "2026-12-19",
+      "lastPublished": "2026-12-18",
+      "failures": 0
+    },
+    {
       "id": "smhn-info-feed",
       "url": "https://smhn.info/feed",
       "title": "すまほん!!",
@@ -33453,6 +36597,46 @@
       "status": "trial",
       "addedAt": "2026-12-14",
       "lastPublished": "2026-12-11",
+      "failures": 0
+    },
+    {
+      "id": "steep-jp-feed",
+      "url": "https://steep.jp/feed/",
+      "title": "スキー・スノーボード情報メディア | STEEP",
+      "siteUrl": "https://steep.jp",
+      "lang": "ja",
+      "region": "JP",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "sports",
+        "skiing"
+      ],
+      "fulltext": "feed",
+      "perDay": 1.5,
+      "status": "trial",
+      "addedAt": "2026-12-19",
+      "lastPublished": "2026-12-19",
+      "failures": 0
+    },
+    {
+      "id": "surfnews-jp-feed",
+      "url": "https://www.surfnews.jp/feed/",
+      "title": "THE SURF NEWS「サーフニュース」",
+      "siteUrl": "https://www.surfnews.jp/",
+      "lang": "ja",
+      "region": "JP",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "sports",
+        "surfing"
+      ],
+      "fulltext": "feed",
+      "perDay": 4.8,
+      "status": "trial",
+      "addedAt": "2026-12-19",
+      "lastPublished": "2026-12-19",
       "failures": 0
     },
     {
@@ -33570,6 +36754,26 @@
       "failures": 0
     },
     {
+      "id": "vbm-link-feed",
+      "url": "https://vbm.link/feed/",
+      "title": "バレーボールマガジン",
+      "siteUrl": "https://volleyballmagazine.jp",
+      "lang": "ja",
+      "region": "JP",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "sports",
+        "volleyball"
+      ],
+      "fulltext": "feed",
+      "perDay": 4.5,
+      "status": "trial",
+      "addedAt": "2026-12-19",
+      "lastPublished": "2026-12-19",
+      "failures": 0
+    },
+    {
       "id": "webcartop-jp-feed",
       "url": "https://www.webcartop.jp/feed/",
       "title": "WEB CARTOP",
@@ -33644,6 +36848,44 @@
       "status": "trial",
       "addedAt": "2026-12-13",
       "lastPublished": "2026-12-14",
+      "failures": 0
+    },
+    {
+      "id": "wwdjapan-com-category-beauty-feed",
+      "url": "https://www.wwdjapan.com/category/beauty/feed",
+      "title": "ビューティ 記事一覧 - WWDJAPAN ‐ 最新ファッション＆ビューティニュース情報",
+      "lang": "ja",
+      "region": "JP",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "lifestyle",
+        "beauty"
+      ],
+      "fulltext": "feed",
+      "perDay": 5.5,
+      "status": "trial",
+      "addedAt": "2026-12-19",
+      "lastPublished": "2026-12-19",
+      "failures": 0
+    },
+    {
+      "id": "wwdjapan-com-feed",
+      "url": "https://www.wwdjapan.com/feed",
+      "title": "WWDJAPAN ‐ 最新ファッション＆ビューティニュース情報",
+      "lang": "ja",
+      "region": "JP",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "lifestyle",
+        "fashion-beauty"
+      ],
+      "fulltext": "feed",
+      "perDay": 23.1,
+      "status": "trial",
+      "addedAt": "2026-12-19",
+      "lastPublished": "2026-12-19",
       "failures": 0
     },
     {
@@ -33806,6 +37048,27 @@
       "status": "trial",
       "addedAt": "2026-12-14",
       "lastPublished": "2026-12-14",
+      "failures": 0
+    },
+    {
+      "id": "youngguitar-jp-feed",
+      "url": "https://youngguitar.jp/feed",
+      "title": "YOUNG GUITAR",
+      "siteUrl": "https://youngguitar.jp",
+      "lang": "ja",
+      "region": "",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "music",
+        "instruments",
+        "hard-rock"
+      ],
+      "fulltext": "page",
+      "perDay": 1.1,
+      "status": "trial",
+      "addedAt": "2026-12-19",
+      "lastPublished": "2026-12-18",
       "failures": 0
     },
     {
@@ -36802,6 +40065,26 @@
       "failures": 0
     },
     {
+      "id": "musicainstantanea-com-br-feed",
+      "url": "https://musicainstantanea.com.br/feed/",
+      "title": "Música Instantânea",
+      "siteUrl": "http://musicainstantanea.com.br/",
+      "lang": "pt-BR",
+      "region": "",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "music",
+        "brazilian-music"
+      ],
+      "fulltext": "feed",
+      "perDay": 9,
+      "status": "trial",
+      "addedAt": "2026-12-19",
+      "lastPublished": "2026-12-18",
+      "failures": 0
+    },
+    {
       "id": "neofeed-com-br-feed",
       "url": "https://neofeed.com.br/feed/",
       "title": "NeoFeed",
@@ -37091,6 +40374,26 @@
       "failures": 0
     },
     {
+      "id": "rapdab-com-br-feed",
+      "url": "https://www.rapdab.com.br/feed/",
+      "title": "Rap Dab – Tudo sobre Rap Nacional",
+      "siteUrl": "https://www.rapdab.com.br/",
+      "lang": "pt-BR",
+      "region": "BR",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "music",
+        "hip-hop-rnb"
+      ],
+      "fulltext": "feed",
+      "perDay": 8,
+      "status": "trial",
+      "addedAt": "2026-12-19",
+      "lastPublished": "2026-12-19",
+      "failures": 0
+    },
+    {
       "id": "record-pt-rss",
       "url": "https://www.record.pt/rss",
       "title": "Record",
@@ -37246,6 +40549,26 @@
       "status": "trial",
       "addedAt": "2026-12-13",
       "lastPublished": "2026-12-14",
+      "failures": 0
+    },
+    {
+      "id": "screamyell-com-br-site-feed",
+      "url": "https://screamyell.com.br/site/feed/",
+      "title": "SCREAM & YELL",
+      "siteUrl": "https://screamyell.com.br/site",
+      "lang": "pt-BR",
+      "region": "",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "music",
+        "brazilian-music"
+      ],
+      "fulltext": "feed",
+      "perDay": 1.2,
+      "status": "trial",
+      "addedAt": "2026-12-19",
+      "lastPublished": "2026-12-19",
       "failures": 0
     },
     {
@@ -37495,6 +40818,48 @@
       "status": "trial",
       "addedAt": "2026-12-14",
       "lastPublished": "2026-12-14",
+      "failures": 0
+    },
+    {
+      "id": "youtube-com-feeds-videos-xml",
+      "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULFNUQK9mQoqi4yNXw2_Rj6SA",
+      "title": "GR6 EXPLODE",
+      "siteUrl": "http://www.youtube.com/feeds/videos.xml?playlist_id=UULFNUQK9mQoqi4yNXw2_Rj6SA",
+      "lang": "pt-BR",
+      "region": "",
+      "kind": "video",
+      "nature": "official",
+      "tags": [
+        "music",
+        "baile-funk",
+        "brazilian-music"
+      ],
+      "fulltext": "feed",
+      "perDay": 1.3,
+      "status": "trial",
+      "addedAt": "2026-12-19",
+      "lastPublished": "2026-12-15",
+      "failures": 0
+    },
+    {
+      "id": "youtube-com-feeds-videos-xml",
+      "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULF9OMsuaqvGdF0MtK3gYYNkA",
+      "title": "Love Funk",
+      "siteUrl": "http://www.youtube.com/feeds/videos.xml?playlist_id=UULF9OMsuaqvGdF0MtK3gYYNkA",
+      "lang": "pt-BR",
+      "region": "",
+      "kind": "video",
+      "nature": "official",
+      "tags": [
+        "music",
+        "baile-funk",
+        "brazilian-music"
+      ],
+      "fulltext": "feed",
+      "perDay": 0.3,
+      "status": "trial",
+      "addedAt": "2026-12-19",
+      "lastPublished": "2026-12-19",
       "failures": 0
     },
     {
@@ -39238,6 +42603,26 @@
       "failures": 0
     },
     {
+      "id": "bantmag-com-feed",
+      "url": "https://bantmag.com/feed/",
+      "title": "bant mag",
+      "siteUrl": "https://bantmag.com/",
+      "lang": "tr",
+      "region": "TR",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "music",
+        "turkish-music"
+      ],
+      "fulltext": "page",
+      "perDay": 3.1,
+      "status": "trial",
+      "addedAt": "2026-12-19",
+      "lastPublished": "2026-12-18",
+      "failures": 0
+    },
+    {
       "id": "bbci-co-uk-turkce-rss-xml",
       "url": "https://feeds.bbci.co.uk/turkce/rss.xml",
       "title": "BBC News Türkçe",
@@ -39331,6 +42716,26 @@
       "status": "trial",
       "addedAt": "2026-12-14",
       "lastPublished": "2026-12-14",
+      "failures": 0
+    },
+    {
+      "id": "dadanizm-com-feed",
+      "url": "https://dadanizm.com/feed/",
+      "title": "Dadanizm",
+      "siteUrl": "https://dadanizm.com/",
+      "lang": "tr",
+      "region": "TR",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "music",
+        "turkish-music"
+      ],
+      "fulltext": "feed",
+      "perDay": 0.4,
+      "status": "trial",
+      "addedAt": "2026-12-19",
+      "lastPublished": "2026-12-18",
       "failures": 0
     },
     {
@@ -39483,6 +42888,26 @@
       "status": "trial",
       "addedAt": "2026-12-14",
       "lastPublished": "2026-12-13",
+      "failures": 0
+    },
+    {
+      "id": "muzikonair-com-feed",
+      "url": "https://muzikonair.com/feed/",
+      "title": "Müzikonair",
+      "siteUrl": "https://muzikonair.com/",
+      "lang": "tr",
+      "region": "TR",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "music",
+        "turkish-music"
+      ],
+      "fulltext": "feed",
+      "perDay": 8.8,
+      "status": "trial",
+      "addedAt": "2026-12-19",
+      "lastPublished": "2026-12-19",
       "failures": 0
     },
     {
@@ -41371,6 +44796,26 @@
       "failures": 0
     },
     {
+      "id": "blow-streetvoice-com-feed",
+      "url": "https://blow.streetvoice.com/feed/",
+      "title": "Blow 吹音樂",
+      "siteUrl": "https://blow.streetvoice.com/",
+      "lang": "zh-Hant",
+      "region": "TW",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "music",
+        "indie-alternative"
+      ],
+      "fulltext": "feed",
+      "perDay": 3.5,
+      "status": "trial",
+      "addedAt": "2026-12-19",
+      "lastPublished": "2026-12-18",
+      "failures": 0
+    },
+    {
       "id": "buzzorange-com-techorange-feed",
       "url": "https://buzzorange.com/techorange/feed/",
       "title": "TechOrange 科技報橘",
@@ -42400,13 +45845,14 @@
       "nature": "media",
       "tags": [
         "lifestyle",
-        "fashion-beauty"
+        "fashion-beauty",
+        "beauty"
       ],
       "fulltext": "page",
-      "perDay": 7.9,
+      "perDay": 11.9,
       "status": "trial",
       "addedAt": "2026-12-13",
-      "lastPublished": "2026-12-14",
+      "lastPublished": "2026-12-19",
       "failures": 0
     },
     {

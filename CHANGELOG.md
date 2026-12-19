@@ -1,5 +1,18 @@
 # Changelog
 
+## 0.39.0 — 2026-12-20
+
+- **Many more music genres, and a Dance topic.** Music goes from 15 topics to 46.
+  - Latin America, the Caribbean and Africa: reggaeton, dembow, salsa, bachata, cumbia, Mexican music, Brazilian music, baile funk, reggae, dancehall, soca, Afrobeats, amapiano and Afro house.
+  - Countries and regions: Chinese, Indian, Arabic and Turkish music.
+  - Also: hard rock, funk, disco, gospel, house, techno, drum and bass, dubstep and ambient.
+  - Dance is a topic under Entertainment. It covers ballet, street dance, dance battles and more.
+- **16 more sports.** Volleyball, track and field, swimming, cycle racing, badminton, table tennis, handball, gymnastics, skiing, snowboarding, figure skating, ice hockey, surfing, skateboarding, climbing and kabaddi.
+- **Bicycles, Motorcycles, Beauty and Watches topics.** Bicycles is about everyday riding, including commuting and e-bikes. Fashion & beauty is now Fashion and Beauty.
+- **Names that joined two genres are now one name or two topics.** Metal & punk is now Heavy metal and Punk rock, Jazz & blues is Jazz and Blues, Folk & country is Country music and Folk music, Music production & instruments is Music production and Musical instruments, and Painting & sculpture is Painting and Sculpture. The Design & architecture field is now Design.
+- Columns you added stay, and only their names change. Where a topic was split, the column takes the first name listed above.
+- There are now 159 topics in all. Feeds for the new topics were added to the catalog.
+
 ## 0.38.0 — 2026-12-20
 
 - **Art and music are now fields of their own.** There are now 21 fields and 106 topics.

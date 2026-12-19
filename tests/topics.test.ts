@@ -29,7 +29,7 @@ describe("fields and topics", () => {
   });
   it("lists an older topic first in the catalog, for plugin versions that do not know the new ones", () => {
     const added = ["news", "general-news", "os-platforms", "chemistry", "earth-science", "public-health", "nature", "defense", "social-issues", "fine-art", "american-football", "golf", "pets", "outdoors", "gardening",
-      "painting-sculpture", "contemporary-art", "art-history", "museums", "pop-music", "rock", "indie-alternative", "metal-punk", "k-pop", "japanese-music", "hip-hop-rnb", "electronic-music", "jazz", "classical-music", "folk-country", "latin-music", "world-music", "soundtracks", "music-production"];
+      "painting-sculpture", "contemporary-art", "art-history", "museums", "pop-music", "rock", "indie-alternative", "metal-punk", "k-pop", "japanese-music", "bicycles", "motorcycles", "beauty", "watches", "volleyball", "athletics", "swimming", "cycling", "badminton", "table-tennis", "handball", "gymnastics", "skiing", "snowboarding", "figure-skating", "ice-hockey", "surfing", "skateboarding", "climbing", "kabaddi", "hard-rock", "punk", "funk", "disco", "gospel", "house", "techno", "drum-and-bass", "dubstep", "ambient", "blues", "folk", "instruments", "sculpture", "bachata", "cumbia", "reggaeton", "dembow", "salsa", "mexican-music", "brazilian-music", "baile-funk", "reggae", "dancehall", "soca", "afrobeats", "amapiano", "afro-house", "indian-music", "arabic-music", "turkish-music", "chinese-music", "dance", "hip-hop-rnb", "electronic-music", "jazz", "classical-music", "folk-country", "latin-music", "world-music", "soundtracks", "music-production"];
     for (const id of added) expect(CONCEPTS.has(id), id).toBe(true);
     for (const f of (real as Catalog).feeds) expect(added, f.url).not.toContain(f.tags[0]);
   });
@@ -45,7 +45,7 @@ describe("fields and topics", () => {
     expect(mainTopic([])).toBe("");
   });
   it("tells the music genres apart", () => {
-    const names: Record<string, string> = { ロック: "rock", rock: "rock", ポップス: "pop-music", "K-POP": "k-pop", "J-POP": "japanese-music", ボカロ: "japanese-music", 日本語ラップ: "japanese-music", "HIPHOP/R&B": "hip-hop-rnb", ヒップホップ: "hip-hop-rnb", "R&B": "hip-hop-rnb", クラシック: "classical-music", 音楽: "music", 美術: "fine-art", アート: "fine-art", デザイン: "design-art" };
+    const names: Record<string, string> = { ロック: "rock", rock: "rock", ポップス: "pop-music", "K-POP": "k-pop", ハードロック: "hard-rock", スキー: "skiing", バイク: "motorcycles", オートバイ: "motorcycles", 自転車: "bicycles", 自転車競技: "cycling", ファッション: "fashion-beauty", 美容: "beauty", コスメ: "beauty", 腕時計: "watches", バレーボール: "volleyball", 駅伝: "athletics", ヘビーメタル: "metal-punk", パンク: "punk", アフロビーツ: "afrobeats", レゲエ: "reggae", レゲトン: "reggaeton", ダンスホール: "dancehall", アマピアノ: "amapiano", バイリファンキ: "baile-funk", デンボウ: "dembow", 中国の音楽: "chinese-music", "C-pop": "chinese-music", ダンス: "dance", バレエ: "dance", "J-POP": "japanese-music", ボカロ: "japanese-music", 日本語ラップ: "japanese-music", "HIPHOP/R&B": "hip-hop-rnb", ヒップホップ: "hip-hop-rnb", "R&B": "hip-hop-rnb", クラシック: "classical-music", 音楽: "music", 美術: "fine-art", アート: "fine-art", デザイン: "design-art" };
     for (const [name, id] of Object.entries(names)) expect(resolveTag(name), name).toBe(id);
   });
   it("does not read a genre into a word that only contains its name", () => {
@@ -55,6 +55,17 @@ describe("fields and topics", () => {
     const m = makeColumnMatcher(["rock", "hip-hop-rnb", "metal-punk", "classical-music"]);
     const src = { tags: ["technology"], kind: "article" as const };
     for (const t of ["ブロックチェーンの新技術", "Oldest rock found in Canada", "新しいラップトップ", "タイヤのパンクを直す", "野球のクラシックが開幕"]) expect(m(art(t), src), t).toBeNull();
+    const more = makeColumnMatcher(["dance", "disco", "salsa", "brazilian-music"]);
+    for (const t of ["新入生向けガイダンス", "ディスコードの新機能", "Tomato salsa recipe", "Samba server setup"]) expect(more(art(t), src), t).toBeNull();
+    expect(more(art("名門バレエ団が来日"), src)).toBe("dance");
+    const ski = makeColumnMatcher(["skiing", "climbing"]);
+    for (const t of ["国産ウイスキーの蒸留所", "データベースのスキーマ設計", "Oil prices are climbing again", "The best sci-fi of the year"]) expect(ski(art(t), src), t).toBeNull();
+    expect(ski(art("週末に開くスキー場"), src)).toBe("skiing");
+    const ride = makeColumnMatcher(["motorcycles", "cycling", "bicycles", "watches", "beauty", "fashion-beauty"]);
+    expect(ride(art("初めてのクロスバイク選び"), src)).toBe("bicycles");
+    expect(ride(art("ツール・ド・フランスが開幕"), src)).toBe("cycling");
+    expect(ride(art("新型オートバイを発表"), src)).toBe("motorcycles");
+    for (const t of ["He watches the sky", "How to use dark mode", "The beauty of prime numbers"]) expect(ride(art(t), src), t).toBeNull();
     expect(m(art("人気ロックバンドが新作"), src)).toBe("rock");
     expect(m(art("ヒップホップの歴史"), src)).toBe("hip-hop-rnb");
     const fields = makeColumnMatcher(["music", "fine-art", "science"]);

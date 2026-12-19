@@ -2459,7 +2459,8 @@
     "nature": "media",
     "tags": [
       "lifestyle",
-      "fashion-beauty"
+      "fashion-beauty",
+      "beauty"
     ]
   },
   {
@@ -2801,7 +2802,8 @@
     "nature": "media",
     "tags": [
       "lifestyle",
-      "fashion-beauty"
+      "fashion-beauty",
+      "beauty"
     ]
   },
   {
@@ -4866,7 +4868,8 @@
     "nature": "media",
     "tags": [
       "lifestyle",
-      "fashion-beauty"
+      "fashion-beauty",
+      "beauty"
     ]
   },
   {
@@ -10484,7 +10487,8 @@
     "kind": "article",
     "nature": "media",
     "tags": [
-      "fitness"
+      "fitness",
+      "athletics"
     ]
   },
   {
@@ -10930,7 +10934,8 @@
     "kind": "article",
     "nature": "media",
     "tags": [
-      "sports"
+      "sports",
+      "cycling"
     ]
   },
   {
@@ -13657,7 +13662,8 @@
     "kind": "video",
     "nature": "official",
     "tags": [
-      "sports"
+      "sports",
+      "ice-hockey"
     ]
   },
   {
@@ -22096,7 +22102,8 @@
     "nature": "media",
     "tags": [
       "travel-regional",
-      "outdoors"
+      "outdoors",
+      "climbing"
     ]
   },
   {
@@ -22426,7 +22433,8 @@
     "nature": "media",
     "tags": [
       "music",
-      "rock"
+      "rock",
+      "hard-rock"
     ]
   },
   {
@@ -22437,7 +22445,8 @@
     "nature": "media",
     "tags": [
       "music",
-      "rock"
+      "rock",
+      "hard-rock"
     ]
   },
   {
@@ -22723,7 +22732,7 @@
     "nature": "media",
     "tags": [
       "music",
-      "jazz"
+      "blues"
     ]
   },
   {
@@ -22734,7 +22743,7 @@
     "nature": "media",
     "tags": [
       "music",
-      "jazz"
+      "blues"
     ]
   },
   {
@@ -22833,7 +22842,7 @@
     "nature": "media",
     "tags": [
       "music",
-      "folk-country"
+      "folk"
     ]
   },
   {
@@ -22855,7 +22864,8 @@
     "nature": "media",
     "tags": [
       "music",
-      "folk-country"
+      "folk-country",
+      "folk"
     ]
   },
   {
@@ -22899,7 +22909,8 @@
     "nature": "media",
     "tags": [
       "music",
-      "world-music"
+      "dancehall",
+      "reggae"
     ]
   },
   {
@@ -22976,7 +22987,7 @@
     "nature": "media",
     "tags": [
       "music",
-      "music-production"
+      "instruments"
     ]
   },
   {
@@ -22987,7 +22998,7 @@
     "nature": "media",
     "tags": [
       "music",
-      "music-production"
+      "instruments"
     ]
   },
   {
@@ -23207,7 +23218,7 @@
     "tags": [
       "design-art",
       "fine-art",
-      "painting-sculpture"
+      "sculpture"
     ]
   },
   {
@@ -23313,6 +23324,1904 @@
       "design-art",
       "fine-art",
       "art-history"
+    ]
+  },
+  {
+    "url": "https://notjustok.com/feed/",
+    "lang": "en",
+    "region": "NG",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "music",
+      "afrobeats"
+    ]
+  },
+  {
+    "url": "https://albumtalks.com/feed/",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "music",
+      "afrobeats"
+    ]
+  },
+  {
+    "url": "https://thenativemag.com/feed/",
+    "lang": "en",
+    "region": "NG",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "music",
+      "afrobeats"
+    ]
+  },
+  {
+    "url": "https://slikouronlife.co.za/feed/",
+    "lang": "en",
+    "region": "ZA",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "music",
+      "amapiano",
+      "hip-hop-rnb"
+    ]
+  },
+  {
+    "url": "https://texxandthecity.com/feed/",
+    "lang": "en",
+    "region": "ZA",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "music",
+      "amapiano"
+    ]
+  },
+  {
+    "url": "https://sahiphopmag.co.za/feed/",
+    "lang": "en",
+    "region": "ZA",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "music",
+      "hip-hop-rnb"
+    ]
+  },
+  {
+    "url": "https://www.rapdab.com.br/feed/",
+    "lang": "pt-BR",
+    "region": "BR",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "music",
+      "hip-hop-rnb"
+    ]
+  },
+  {
+    "url": "https://www.irieites.de/feed/",
+    "lang": "de",
+    "region": "DE",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "music",
+      "reggae"
+    ]
+  },
+  {
+    "url": "https://worldareggae.com/feed/",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "music",
+      "reggae"
+    ]
+  },
+  {
+    "url": "https://www.thepier.org/feed/",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "music",
+      "reggae"
+    ]
+  },
+  {
+    "url": "https://reggaefestivalguide.com/feed/",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "music",
+      "reggae"
+    ]
+  },
+  {
+    "url": "https://topshelfreggae.com/feed/",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "music",
+      "reggae"
+    ]
+  },
+  {
+    "url": "https://www.jamaicaobserver.com/category/entertainment/feed/",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "music",
+      "dancehall",
+      "reggae"
+    ]
+  },
+  {
+    "url": "https://jamaicansmusic.com/feed/",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "music",
+      "dancehall",
+      "reggae"
+    ]
+  },
+  {
+    "url": "https://www.billboard.com/c/music/latin/feed/",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "music",
+      "reggaeton",
+      "latin-music"
+    ]
+  },
+  {
+    "url": "https://www.rollingstone.com/music/music-latin/feed/",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "music",
+      "reggaeton",
+      "latin-music"
+    ]
+  },
+  {
+    "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULFAruFBYLugQOEkhy-Kh6ZiQ",
+    "lang": "es",
+    "region": "",
+    "kind": "video",
+    "nature": "official",
+    "tags": [
+      "music",
+      "dembow"
+    ]
+  },
+  {
+    "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULFNUQK9mQoqi4yNXw2_Rj6SA",
+    "lang": "pt-BR",
+    "region": "",
+    "kind": "video",
+    "nature": "official",
+    "tags": [
+      "music",
+      "baile-funk",
+      "brazilian-music"
+    ]
+  },
+  {
+    "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULF9OMsuaqvGdF0MtK3gYYNkA",
+    "lang": "pt-BR",
+    "region": "",
+    "kind": "video",
+    "nature": "official",
+    "tags": [
+      "music",
+      "baile-funk",
+      "brazilian-music"
+    ]
+  },
+  {
+    "url": "https://screamyell.com.br/site/feed/",
+    "lang": "pt-BR",
+    "region": "",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "music",
+      "brazilian-music"
+    ]
+  },
+  {
+    "url": "https://musicainstantanea.com.br/feed/",
+    "lang": "pt-BR",
+    "region": "",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "music",
+      "brazilian-music"
+    ]
+  },
+  {
+    "url": "https://soundsandcolours.com/subjects/music/brazil/feed/",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "music",
+      "brazilian-music"
+    ]
+  },
+  {
+    "url": "https://tejanonation.net/feed/",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "music",
+      "mexican-music"
+    ]
+  },
+  {
+    "url": "https://solarlatinclub.com/feed/",
+    "lang": "es",
+    "region": "",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "music",
+      "salsa"
+    ]
+  },
+  {
+    "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULF8ZpFsxodudZcJRBLq6aQTA",
+    "lang": "es",
+    "region": "",
+    "kind": "video",
+    "nature": "official",
+    "tags": [
+      "music",
+      "salsa"
+    ]
+  },
+  {
+    "url": "https://socanews.com/feed",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "music",
+      "soca"
+    ]
+  },
+  {
+    "url": "https://www.lehwego.com/feed/",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "music",
+      "soca"
+    ]
+  },
+  {
+    "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULFYzx8QoAiRb69fEgyBInAug",
+    "lang": "en",
+    "region": "",
+    "kind": "video",
+    "nature": "official",
+    "tags": [
+      "music",
+      "afro-house",
+      "house"
+    ]
+  },
+  {
+    "url": "https://rollingstoneindia.com/feed/",
+    "lang": "en",
+    "region": "IN",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "music",
+      "indian-music"
+    ]
+  },
+  {
+    "url": "https://www.theindianmusicdiaries.com/feed/",
+    "lang": "en",
+    "region": "IN",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "music",
+      "indian-music"
+    ]
+  },
+  {
+    "url": "https://serenademagazine.com/feed/",
+    "lang": "en",
+    "region": "IN",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "music",
+      "indian-music"
+    ]
+  },
+  {
+    "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULFNhqvQMXIgRfjAGmxQqdNRw",
+    "lang": "ar",
+    "region": "",
+    "kind": "video",
+    "nature": "official",
+    "tags": [
+      "music",
+      "arabic-music"
+    ]
+  },
+  {
+    "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULFYZ54P_oHqLCS4JhvSsJOmA",
+    "lang": "ar",
+    "region": "",
+    "kind": "video",
+    "nature": "official",
+    "tags": [
+      "music",
+      "arabic-music"
+    ]
+  },
+  {
+    "url": "https://muzikonair.com/feed/",
+    "lang": "tr",
+    "region": "TR",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "music",
+      "turkish-music"
+    ]
+  },
+  {
+    "url": "https://bantmag.com/feed/",
+    "lang": "tr",
+    "region": "TR",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "music",
+      "turkish-music"
+    ]
+  },
+  {
+    "url": "https://dadanizm.com/feed/",
+    "lang": "tr",
+    "region": "TR",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "music",
+      "turkish-music"
+    ]
+  },
+  {
+    "url": "https://5mag.net/feed/",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "music",
+      "house"
+    ]
+  },
+  {
+    "url": "https://www.attackmagazine.com/feed/",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "music",
+      "house",
+      "techno"
+    ]
+  },
+  {
+    "url": "https://www.decodedmagazine.com/feed/",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "music",
+      "house",
+      "techno"
+    ]
+  },
+  {
+    "url": "https://groove.de/feed/",
+    "lang": "de",
+    "region": "DE",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "music",
+      "house",
+      "techno"
+    ]
+  },
+  {
+    "url": "https://www.fazemag.de/feed/",
+    "lang": "de",
+    "region": "DE",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "music",
+      "house",
+      "techno"
+    ]
+  },
+  {
+    "url": "https://technostation.tv/feed/",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "music",
+      "techno"
+    ]
+  },
+  {
+    "url": "https://www.magneticmag.com/feed/",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "music",
+      "electronic-music"
+    ]
+  },
+  {
+    "url": "https://mixmag.asia/rss.xml",
+    "lang": "ja",
+    "region": "JP",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "music",
+      "electronic-music"
+    ]
+  },
+  {
+    "url": "https://ukf.com/feed/",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "music",
+      "drum-and-bass",
+      "dubstep"
+    ]
+  },
+  {
+    "url": "https://www.ambientblog.net/blog/feed/",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "personal",
+    "tags": [
+      "music",
+      "ambient"
+    ]
+  },
+  {
+    "url": "https://headphonecommute.com/feed/",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "music",
+      "ambient"
+    ]
+  },
+  {
+    "url": "https://igloomag.com/feed",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "music",
+      "ambient"
+    ]
+  },
+  {
+    "url": "https://disquiet.com/feed/",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "personal",
+    "tags": [
+      "music",
+      "ambient"
+    ]
+  },
+  {
+    "url": "https://acloserlisten.com/feed/",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "music",
+      "ambient"
+    ]
+  },
+  {
+    "url": "https://journalofgospelmusic.com/feed/",
+    "lang": "en",
+    "region": "US",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "music",
+      "gospel"
+    ]
+  },
+  {
+    "url": "https://www.ccmmagazine.com/feed/",
+    "lang": "en",
+    "region": "US",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "music",
+      "gospel"
+    ]
+  },
+  {
+    "url": "https://ugospel.com/feed/",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "music",
+      "gospel"
+    ]
+  },
+  {
+    "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULFyBggvUMg-gM1XCSKT1wbQQ",
+    "lang": "en",
+    "region": "",
+    "kind": "video",
+    "nature": "official",
+    "tags": [
+      "music",
+      "disco",
+      "house"
+    ]
+  },
+  {
+    "url": "https://www.musicismysanctuary.com/feed",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "music",
+      "funk",
+      "disco"
+    ]
+  },
+  {
+    "url": "https://radii.co/feed",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "music",
+      "chinese-music"
+    ]
+  },
+  {
+    "url": "https://blow.streetvoice.com/feed/",
+    "lang": "zh-Hant",
+    "region": "TW",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "music",
+      "indie-alternative"
+    ]
+  },
+  {
+    "url": "https://fjordreview.com/blogs/all.atom",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "entertainment",
+      "dance"
+    ]
+  },
+  {
+    "url": "https://dance-teacher.com/feed/",
+    "lang": "en",
+    "region": "US",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "entertainment",
+      "dance"
+    ]
+  },
+  {
+    "url": "https://www.dansesaveclaplume.com/feed/",
+    "lang": "fr",
+    "region": "FR",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "entertainment",
+      "dance"
+    ]
+  },
+  {
+    "url": "https://www.gramilano.com/feed/",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "personal",
+    "tags": [
+      "entertainment",
+      "dance"
+    ]
+  },
+  {
+    "url": "https://dancemagazine.com/feed/",
+    "lang": "en",
+    "region": "US",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "entertainment",
+      "dance"
+    ]
+  },
+  {
+    "url": "https://pointemagazine.com/feed/",
+    "lang": "en",
+    "region": "US",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "entertainment",
+      "dance"
+    ]
+  },
+  {
+    "url": "https://dancedition.com/feed/",
+    "lang": "ja",
+    "region": "JP",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "entertainment",
+      "dance"
+    ]
+  },
+  {
+    "url": "https://www.seeingdance.com/feed/",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "entertainment",
+      "dance"
+    ]
+  },
+  {
+    "url": "https://www.danceinforma.com/feed/",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "entertainment",
+      "dance"
+    ]
+  },
+  {
+    "url": "https://criticaldance.org/feed/",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "entertainment",
+      "dance"
+    ]
+  },
+  {
+    "url": "https://tanz.dance/feed/",
+    "lang": "de",
+    "region": "",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "entertainment",
+      "dance"
+    ]
+  },
+  {
+    "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULFHS5XKgf2FCBF8pZllE_bjw",
+    "lang": "en",
+    "region": "",
+    "kind": "video",
+    "nature": "official",
+    "tags": [
+      "entertainment",
+      "dance"
+    ]
+  },
+  {
+    "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULFg1UaFOsQ7BkCWAxNIpE4uQ",
+    "lang": "en",
+    "region": "",
+    "kind": "video",
+    "nature": "official",
+    "tags": [
+      "entertainment",
+      "dance"
+    ]
+  },
+  {
+    "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULFz98WUC8uWURqbNaTobcRbw",
+    "lang": "en",
+    "region": "",
+    "kind": "video",
+    "nature": "official",
+    "tags": [
+      "entertainment",
+      "dance"
+    ]
+  },
+  {
+    "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULF8xib1EjaAbsstncxXSUNZg",
+    "lang": "en",
+    "region": "",
+    "kind": "video",
+    "nature": "official",
+    "tags": [
+      "entertainment",
+      "dance"
+    ]
+  },
+  {
+    "url": "https://sleazeroxx.com/feed/",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "music",
+      "hard-rock"
+    ]
+  },
+  {
+    "url": "https://eddietrunk.com/feed/",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "music",
+      "hard-rock"
+    ]
+  },
+  {
+    "url": "https://youngguitar.jp/feed",
+    "lang": "ja",
+    "region": "",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "music",
+      "instruments",
+      "hard-rock"
+    ]
+  },
+  {
+    "url": "https://dyingscene.com/feed/",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "music",
+      "punk"
+    ]
+  },
+  {
+    "url": "https://thepunksite.com/feed/",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "music",
+      "punk"
+    ]
+  },
+  {
+    "url": "https://www.punktastic.com/feed/",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "music",
+      "punk"
+    ]
+  },
+  {
+    "url": "https://www.noecho.net/feed",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "music",
+      "punk"
+    ]
+  },
+  {
+    "url": "https://volleyballmag.com/feed/",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "sports",
+      "volleyball"
+    ]
+  },
+  {
+    "url": "https://vbm.link/feed/",
+    "lang": "ja",
+    "region": "JP",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "sports",
+      "volleyball"
+    ]
+  },
+  {
+    "url": "https://www.volleynews.it/feed/",
+    "lang": "it",
+    "region": "IT",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "sports",
+      "volleyball"
+    ]
+  },
+  {
+    "url": "https://athleticsweekly.com/feed/",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "sports",
+      "athletics"
+    ]
+  },
+  {
+    "url": "https://runningmagazine.ca/feed/",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "sports",
+      "athletics"
+    ]
+  },
+  {
+    "url": "https://www.irunfar.com/feed",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "sports",
+      "athletics"
+    ]
+  },
+  {
+    "url": "https://www.rikujyokyogi.co.jp/feed",
+    "lang": "ja",
+    "region": "JP",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "sports",
+      "athletics"
+    ]
+  },
+  {
+    "url": "https://mg.runtrip.jp/feed",
+    "lang": "ja",
+    "region": "JP",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "sports",
+      "athletics"
+    ]
+  },
+  {
+    "url": "https://swimswam.com/feed/",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "sports",
+      "swimming"
+    ]
+  },
+  {
+    "url": "https://www.outdoorswimmer.com/feed/",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "sports",
+      "swimming"
+    ]
+  },
+  {
+    "url": "https://www.swimmingworldmagazine.com/news/feed/",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "sports",
+      "swimming"
+    ]
+  },
+  {
+    "url": "https://escapecollective.com/feed/",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "sports",
+      "cycling"
+    ]
+  },
+  {
+    "url": "https://velo.outsideonline.com/feed/",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "sports",
+      "cycling"
+    ]
+  },
+  {
+    "url": "https://www.cyclingweekly.com/feeds.xml",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "sports",
+      "cycling"
+    ]
+  },
+  {
+    "url": "https://road.cc/rss",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "sports",
+      "cycling",
+      "bicycles"
+    ]
+  },
+  {
+    "url": "https://www.cyclesports.jp/feed/",
+    "lang": "ja",
+    "region": "JP",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "sports",
+      "cycling"
+    ]
+  },
+  {
+    "url": "https://www.cyclowired.jp/rss.xml",
+    "lang": "ja",
+    "region": "JP",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "sports",
+      "cycling"
+    ]
+  },
+  {
+    "url": "https://funq.jp/bicycle-club/feed/",
+    "lang": "ja",
+    "region": "JP",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "lifestyle",
+      "bicycles"
+    ]
+  },
+  {
+    "url": "https://www.badspi.jp/feed/",
+    "lang": "ja",
+    "region": "JP",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "sports",
+      "badminton"
+    ]
+  },
+  {
+    "url": "https://rallys.online/feed/",
+    "lang": "ja",
+    "region": "JP",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "sports",
+      "table-tennis"
+    ]
+  },
+  {
+    "url": "https://www.tabletennisengland.co.uk/feed/",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "official",
+    "tags": [
+      "sports",
+      "table-tennis"
+    ]
+  },
+  {
+    "url": "https://butterflyonline.com/feed/",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "official",
+    "tags": [
+      "sports",
+      "table-tennis"
+    ]
+  },
+  {
+    "url": "https://www.handball-planet.com/feed/",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "sports",
+      "handball"
+    ]
+  },
+  {
+    "url": "https://handnews.fr/feed/",
+    "lang": "fr",
+    "region": "FR",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "sports",
+      "handball"
+    ]
+  },
+  {
+    "url": "https://gymcastic.com/feed/",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "sports",
+      "gymnastics"
+    ]
+  },
+  {
+    "url": "https://insidegymnastics.com/feed/",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "sports",
+      "gymnastics"
+    ]
+  },
+  {
+    "url": "https://balancebeamsituation.com/feed/",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "personal",
+    "tags": [
+      "sports",
+      "gymnastics"
+    ]
+  },
+  {
+    "url": "https://thegymter.net/feed/",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "personal",
+    "tags": [
+      "sports",
+      "gymnastics"
+    ]
+  },
+  {
+    "url": "https://www.skimag.com/feed/",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "sports",
+      "skiing"
+    ]
+  },
+  {
+    "url": "https://www.powder.com/feed",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "sports",
+      "skiing"
+    ]
+  },
+  {
+    "url": "https://fasterskier.com/feed/",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "sports",
+      "skiing"
+    ]
+  },
+  {
+    "url": "https://snowbrains.com/feed/",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "sports",
+      "skiing"
+    ]
+  },
+  {
+    "url": "https://steep.jp/feed/",
+    "lang": "ja",
+    "region": "JP",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "sports",
+      "skiing"
+    ]
+  },
+  {
+    "url": "https://www.skinet.jp/feed",
+    "lang": "ja",
+    "region": "JP",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "sports",
+      "skiing"
+    ]
+  },
+  {
+    "url": "https://whitelines.com/feed",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "sports",
+      "snowboarding"
+    ]
+  },
+  {
+    "url": "https://dmksnowboard.com/feed/",
+    "lang": "ja",
+    "region": "JP",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "sports",
+      "snowboarding"
+    ]
+  },
+  {
+    "url": "https://www.goldenskate.com/feed/",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "sports",
+      "figure-skating"
+    ]
+  },
+  {
+    "url": "https://fs-gossips.com/feed/",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "sports",
+      "figure-skating"
+    ]
+  },
+  {
+    "url": "https://www.insideskating.net/feed",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "sports",
+      "figure-skating"
+    ]
+  },
+  {
+    "url": "https://thehockeynews.com/feed",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "sports",
+      "ice-hockey"
+    ]
+  },
+  {
+    "url": "https://thehockeywriters.com/feed/",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "sports",
+      "ice-hockey"
+    ]
+  },
+  {
+    "url": "https://www.prohockeyrumors.com/feed",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "sports",
+      "ice-hockey"
+    ]
+  },
+  {
+    "url": "https://stabmag.com/feed/",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "sports",
+      "surfing"
+    ]
+  },
+  {
+    "url": "https://www.surfer.com/feed",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "sports",
+      "surfing"
+    ]
+  },
+  {
+    "url": "https://www.theinertia.com/feed/",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "sports",
+      "surfing"
+    ]
+  },
+  {
+    "url": "https://www.surfnews.jp/feed/",
+    "lang": "ja",
+    "region": "JP",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "sports",
+      "surfing"
+    ]
+  },
+  {
+    "url": "https://www.jenkemmag.com/home/feed/",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "sports",
+      "skateboarding"
+    ]
+  },
+  {
+    "url": "https://www.skateboarding.com/feed",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "sports",
+      "skateboarding"
+    ]
+  },
+  {
+    "url": "https://gripped.com/feed/",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "sports",
+      "climbing"
+    ]
+  },
+  {
+    "url": "https://www.climbing-net.com/feed/",
+    "lang": "ja",
+    "region": "JP",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "sports",
+      "climbing"
+    ]
+  },
+  {
+    "url": "https://www.kabaddiadda.com/feed",
+    "lang": "en",
+    "region": "IN",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "sports",
+      "kabaddi"
+    ]
+  },
+  {
+    "url": "https://bike-news.jp/feed",
+    "lang": "ja",
+    "region": "JP",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "lifestyle",
+      "motorcycles"
+    ]
+  },
+  {
+    "url": "https://www.autoby.jp/_rss/rss20.xml",
+    "lang": "ja",
+    "region": "JP",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "lifestyle",
+      "motorcycles"
+    ]
+  },
+  {
+    "url": "https://mr-bike.jp/mb/feed",
+    "lang": "ja",
+    "region": "JP",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "lifestyle",
+      "motorcycles"
+    ]
+  },
+  {
+    "url": "https://news.webike.net/feed/",
+    "lang": "ja",
+    "region": "JP",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "lifestyle",
+      "motorcycles"
+    ]
+  },
+  {
+    "url": "https://ridermagazine.com/feed/",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "lifestyle",
+      "motorcycles"
+    ]
+  },
+  {
+    "url": "https://advrider.com/feed/",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "lifestyle",
+      "motorcycles"
+    ]
+  },
+  {
+    "url": "https://ultimatemotorcycling.com/feed/",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "lifestyle",
+      "motorcycles"
+    ]
+  },
+  {
+    "url": "https://www.bikeexif.com/feed",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "lifestyle",
+      "motorcycles"
+    ]
+  },
+  {
+    "url": "https://www.visordown.com/rss",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "lifestyle",
+      "motorcycles"
+    ]
+  },
+  {
+    "url": "https://www.rideapart.com/rss/articles/all/",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "lifestyle",
+      "motorcycles"
+    ]
+  },
+  {
+    "url": "https://www.webbikeworld.com/feed/",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "lifestyle",
+      "motorcycles"
+    ]
+  },
+  {
+    "url": "https://www.moto.it/rss/news.xml",
+    "lang": "it",
+    "region": "IT",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "lifestyle",
+      "motorcycles"
+    ]
+  },
+  {
+    "url": "https://www.cyclingelectric.com/feed",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "lifestyle",
+      "bicycles"
+    ]
+  },
+  {
+    "url": "https://momentummag.com/feed/",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "lifestyle",
+      "bicycles"
+    ]
+  },
+  {
+    "url": "https://cyclehack.jp/feed",
+    "lang": "ja",
+    "region": "JP",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "lifestyle",
+      "bicycles"
+    ]
+  },
+  {
+    "url": "https://electrek.co/guides/ebikes/feed/",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "lifestyle",
+      "bicycles"
+    ]
+  },
+  {
+    "url": "https://www.hodinkee.com/articles/rss.xml",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "lifestyle",
+      "watches"
+    ]
+  },
+  {
+    "url": "https://www.hodinkee.jp/articles/rss.xml",
+    "lang": "ja",
+    "region": "JP",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "lifestyle",
+      "watches"
+    ]
+  },
+  {
+    "url": "https://www.powerwatch.jp/feed/",
+    "lang": "ja",
+    "region": "JP",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "lifestyle",
+      "watches"
+    ]
+  },
+  {
+    "url": "https://www.ablogtowatch.com/feed/",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "lifestyle",
+      "watches"
+    ]
+  },
+  {
+    "url": "https://wornandwound.com/feed/",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "lifestyle",
+      "watches"
+    ]
+  },
+  {
+    "url": "https://monochrome-watches.com/feed/",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "lifestyle",
+      "watches"
+    ]
+  },
+  {
+    "url": "https://www.fratellowatches.com/feed/",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "lifestyle",
+      "watches"
+    ]
+  },
+  {
+    "url": "https://timeandtidewatches.com/feed/",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "lifestyle",
+      "watches"
+    ]
+  },
+  {
+    "url": "https://watchesbysjx.com/feed",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "lifestyle",
+      "watches"
+    ]
+  },
+  {
+    "url": "https://deployant.com/feed/",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "lifestyle",
+      "watches"
+    ]
+  },
+  {
+    "url": "https://www.montres-de-luxe.com/xml/syndication.rss",
+    "lang": "fr",
+    "region": "FR",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "lifestyle",
+      "watches"
+    ]
+  },
+  {
+    "url": "https://www.allure.com/feed/rss",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "lifestyle",
+      "beauty"
+    ]
+  },
+  {
+    "url": "https://www.beautyindependent.com/feed/",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "lifestyle",
+      "beauty"
+    ]
+  },
+  {
+    "url": "https://www.vogue.com/feed/beauty/rss",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "lifestyle",
+      "beauty"
+    ]
+  },
+  {
+    "url": "https://www.wwdjapan.com/category/beauty/feed",
+    "lang": "ja",
+    "region": "JP",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "lifestyle",
+      "beauty"
+    ]
+  },
+  {
+    "url": "https://www.premiumbeautynews.com/spip.php?page=backend",
+    "lang": "fr",
+    "region": "FR",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "lifestyle",
+      "beauty"
+    ]
+  },
+  {
+    "url": "https://labmuffin.com/feed/",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "personal",
+    "tags": [
+      "lifestyle",
+      "beauty"
+    ]
+  },
+  {
+    "url": "https://www.fashionsnap.com/rss.xml",
+    "lang": "ja",
+    "region": "JP",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "lifestyle",
+      "fashion-beauty"
+    ]
+  },
+  {
+    "url": "https://www.wwdjapan.com/feed",
+    "lang": "ja",
+    "region": "JP",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "lifestyle",
+      "fashion-beauty"
+    ]
+  },
+  {
+    "url": "https://www.vogue.com/feed/fashion/rss",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "lifestyle",
+      "fashion-beauty"
+    ]
+  },
+  {
+    "url": "https://www.elle.com/rss/fashion.xml/",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "lifestyle",
+      "fashion-beauty"
+    ]
+  },
+  {
+    "url": "https://hypebeast.com/fashion/feed",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "lifestyle",
+      "fashion-beauty"
+    ]
+  },
+  {
+    "url": "https://www.whowhatwear.com/rss",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "lifestyle",
+      "fashion-beauty"
+    ]
+  },
+  {
+    "url": "https://fashionista.com/.rss/full/",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "lifestyle",
+      "fashion-beauty"
+    ]
+  },
+  {
+    "url": "https://www.highsnobiety.com/feeds/rss",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "lifestyle",
+      "fashion-beauty"
     ]
   }
 ]
