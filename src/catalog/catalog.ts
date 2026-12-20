@@ -28,6 +28,8 @@ export interface CatalogFeed {
   ownership?: "state" | "public";
   /** 1日あたりの記事の数（確認のときの推定）。多すぎるフィードは一つで列を埋め尽くす */
   perDay?: number;
+  /** フィードの無いサイト：更新の見つけ方。url はサイトマップか、記事の並ぶページ */
+  watch?: "sitemap" | "page";
 }
 
 export interface Catalog {
@@ -44,6 +46,21 @@ export function currentCatalog(catalog: Catalog): Catalog {
     current.set(catalog, c);
   }
   return c;
+}
+
+/** 取りに行った一覧が、カタログとして読める形か */
+export function isCatalog(c: unknown): c is Catalog {
+  const x = c as Catalog | null;
+  return typeof x?.version === "string" && Array.isArray(x.feeds) && x.feeds.every((f) => typeof f?.url === "string" && typeof f.title === "string" && Array.isArray(f.tags));
+}
+
+/**
+ * 「検索のみ」の一覧（catalog/search-only.json）を読む。利用者が探したときだけ出し、自動の購読にもおすすめにも使わない。
+ * feeds.json と分けるのは、この区別を知らない古い版が自動で購読しないように。この版の知らない受け取り方のものは外す
+ */
+export function searchOnlyCatalog(c: Catalog): Catalog {
+  const known = (f: CatalogFeed) => !f.watch || f.watch === "sitemap" || f.watch === "page";
+  return currentCatalog({ ...c, feeds: c.feeds.filter(known) });
 }
 
 export interface LanguageWeight {
@@ -422,7 +439,9 @@ export function searchCatalog(catalog: Catalog, query: string, opts: SearchOptio
     const regional = feed.tags.some((t) => REGIONAL_FIELDS.has(topField(t)));
     const place = Math.min(1.3, Math.max(0.5, regionFactor(feed.region, opts.regions ?? [], regional)));
     const trial = feed.status === "trial" ? 0.9 : 1;
-    hits.push({ feed, score: match * lang * place * trial, concept: concept || mainTopic(feed.tags), loose: looseTopic && !(text && named) });
+    // 同じくらい合うなら、フィードのあるものを上に（軽く、早く届く）
+    const site = feed.watch ? 0.9 : 1;
+    hits.push({ feed, score: match * lang * place * trial * site, concept: concept || mainTopic(feed.tags), loose: looseTopic && !(text && named) });
   }
   return hits.sort((a, b) => b.score - a.score || a.feed.title.localeCompare(b.feed.title)).slice(0, opts.limit ?? 40);
 }

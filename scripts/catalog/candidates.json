@@ -684,17 +684,6 @@
     ]
   },
   {
-    "url": "https://www.aljazeera.net/aljazeerarss/a7c186be-1baa-4bd4-9d80-a84db769f779/73d0e1b4-532f-45ef-b135-bfdff8b8cab9",
-    "lang": "ar",
-    "region": "",
-    "kind": "article",
-    "nature": "news",
-    "ownership": "state",
-    "tags": [
-      "world-news"
-    ]
-  },
-  {
     "url": "https://feeds.bbci.co.uk/hindi/rss.xml",
     "lang": "hi",
     "region": "",
@@ -703,18 +692,6 @@
     "ownership": "public",
     "tags": [
       "world-news"
-    ]
-  },
-  {
-    "url": "https://www.antaranews.com/rss/terkini.xml",
-    "lang": "id",
-    "region": "ID",
-    "kind": "article",
-    "nature": "news",
-    "ownership": "state",
-    "tags": [
-      "politics-society",
-      "general-news"
     ]
   },
   {
@@ -1584,29 +1561,6 @@
     ]
   },
   {
-    "url": "https://www.chinanews.com.cn/rss/scroll-news.xml",
-    "lang": "zh-Hans",
-    "region": "CN",
-    "kind": "article",
-    "nature": "news",
-    "ownership": "state",
-    "tags": [
-      "politics-society",
-      "general-news"
-    ]
-  },
-  {
-    "url": "https://www.chinanews.com.cn/rss/culture.xml",
-    "lang": "zh-Hans",
-    "region": "CN",
-    "kind": "article",
-    "nature": "news",
-    "ownership": "state",
-    "tags": [
-      "culture-humanities"
-    ]
-  },
-  {
     "url": "https://www.gcores.com/rss",
     "lang": "zh-Hans",
     "region": "CN",
@@ -1624,17 +1578,6 @@
     "nature": "media",
     "tags": [
       "video-games"
-    ]
-  },
-  {
-    "url": "https://www.chinanews.com.cn/rss/sports.xml",
-    "lang": "zh-Hans",
-    "region": "CN",
-    "kind": "article",
-    "nature": "news",
-    "ownership": "state",
-    "tags": [
-      "sports"
     ]
   },
   {
@@ -1774,18 +1717,6 @@
     "ownership": "public",
     "tags": [
       "local"
-    ]
-  },
-  {
-    "url": "https://rthk.hk/rthk/news/rss/c_expressnews_clocal.xml",
-    "lang": "zh-Hant",
-    "region": "HK",
-    "kind": "article",
-    "nature": "news",
-    "ownership": "state",
-    "tags": [
-      "politics-society",
-      "general-news"
     ]
   },
   {
@@ -2051,29 +1982,6 @@
     "tags": [
       "software-dev",
       "devops-cloud"
-    ]
-  },
-  {
-    "url": "https://www.chinanews.com.cn/rss/health.xml",
-    "lang": "zh-Hans",
-    "region": "CN",
-    "kind": "article",
-    "nature": "news",
-    "ownership": "state",
-    "tags": [
-      "health"
-    ]
-  },
-  {
-    "url": "https://www.chinanews.com.cn/rss/finance.xml",
-    "lang": "zh-Hans",
-    "region": "CN",
-    "kind": "article",
-    "nature": "news",
-    "ownership": "state",
-    "tags": [
-      "business",
-      "finance"
     ]
   },
   {
@@ -2607,28 +2515,6 @@
     ]
   },
   {
-    "url": "https://www.chinanews.com.cn/rss/edu.xml",
-    "lang": "zh-Hans",
-    "region": "CN",
-    "kind": "article",
-    "nature": "news",
-    "ownership": "state",
-    "tags": [
-      "education"
-    ]
-  },
-  {
-    "url": "https://www.chinanews.com.cn/rss/life.xml",
-    "lang": "zh-Hans",
-    "region": "CN",
-    "kind": "article",
-    "nature": "news",
-    "ownership": "state",
-    "tags": [
-      "lifestyle"
-    ]
-  },
-  {
     "url": "https://ithelp.ithome.com.tw/rss/articles/",
     "lang": "zh-Hant",
     "region": "TW",
@@ -2770,17 +2656,6 @@
     "tags": [
       "literature",
       "culture-humanities"
-    ]
-  },
-  {
-    "url": "https://www.chinanews.com.cn/rss/chuangyi.xml",
-    "lang": "zh-Hans",
-    "region": "CN",
-    "kind": "article",
-    "nature": "news",
-    "ownership": "state",
-    "tags": [
-      "design-art"
     ]
   },
   {
@@ -3897,17 +3772,6 @@
     "tags": [
       "environment",
       "nature"
-    ]
-  },
-  {
-    "url": "https://www.antaranews.com/rss/warta-bumi.xml",
-    "lang": "id",
-    "region": "ID",
-    "kind": "article",
-    "nature": "news",
-    "ownership": "state",
-    "tags": [
-      "environment"
     ]
   },
   {
@@ -5571,17 +5435,6 @@
     ]
   },
   {
-    "url": "https://www.aljazeera.net/aljazeerarss/a7c186be-1baa-4bd4-9d80-a84db769f779/73d0e1b4-532f-45ef-b135-bfdfff8f86c2",
-    "lang": "ar",
-    "region": "QA",
-    "kind": "article",
-    "nature": "media",
-    "tags": [
-      "politics-society",
-      "general-news"
-    ]
-  },
-  {
     "url": "https://royanews.tv/rss",
     "lang": "ar",
     "region": "JO",
@@ -6027,16 +5880,6 @@
     "tags": [
       "business",
       "technology"
-    ]
-  },
-  {
-    "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULFNye-wNBqNL5ZzHSJj3l8Bg",
-    "lang": "en",
-    "region": "",
-    "kind": "video",
-    "nature": "news",
-    "tags": [
-      "world-news"
     ]
   },
   {
@@ -7168,18 +7011,6 @@
     ]
   },
   {
-    "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULF6of7UYhctnYmqABjUqzuxw",
-    "lang": "zh-Hant",
-    "region": "HK",
-    "kind": "video",
-    "nature": "news",
-    "ownership": "state",
-    "tags": [
-      "politics-society",
-      "general-news"
-    ]
-  },
-  {
     "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULF5nwNW4KdC0SzrhF9BXEYOQ",
     "lang": "zh-Hant",
     "region": "TW",
@@ -7973,44 +7804,11 @@
     ]
   },
   {
-    "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULFnVGseMUtv2yFNC-dQ2JdSw",
-    "lang": "ar",
-    "region": "",
-    "kind": "video",
-    "nature": "news",
-    "ownership": "state",
-    "tags": [
-      "world-news"
-    ]
-  },
-  {
-    "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULF0LSnqrwqtMwl2YwfUpO66g",
-    "lang": "ar",
-    "region": "",
-    "kind": "video",
-    "nature": "news",
-    "ownership": "state",
-    "tags": [
-      "world-news"
-    ]
-  },
-  {
     "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULFahpxixMCwoANAftn6IxkTg",
     "lang": "ar",
     "region": "",
     "kind": "video",
     "nature": "news",
-    "tags": [
-      "world-news"
-    ]
-  },
-  {
-    "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULFfiwzLy-8yKzIbsmZTzxDgw",
-    "lang": "ar",
-    "region": "",
-    "kind": "video",
-    "nature": "news",
-    "ownership": "state",
     "tags": [
       "world-news"
     ]
@@ -11866,17 +11664,6 @@
     ]
   },
   {
-    "url": "https://www.aljazeera.com/xml/rss/all.xml",
-    "lang": "en",
-    "region": "",
-    "kind": "article",
-    "nature": "media",
-    "ownership": "state",
-    "tags": [
-      "world-news"
-    ]
-  },
-  {
     "url": "https://allafrica.com/tools/headlines/rdf/latest/headlines.rdf",
     "lang": "en",
     "region": "",
@@ -15097,17 +14884,6 @@
     ]
   },
   {
-    "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULFCv1Pd24oPErw5S7zJWltnQ",
-    "lang": "ar",
-    "region": "",
-    "kind": "video",
-    "nature": "news",
-    "ownership": "state",
-    "tags": [
-      "world-news"
-    ]
-  },
-  {
     "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULFxjpGbfoLy6oodYdiyzQE4g",
     "lang": "ar",
     "region": "",
@@ -17534,18 +17310,6 @@
     ]
   },
   {
-    "url": "https://rthk.hk/rthk/news/rss/c_expressnews_cfinance.xml",
-    "lang": "zh-Hant",
-    "region": "HK",
-    "kind": "article",
-    "nature": "news",
-    "ownership": "state",
-    "tags": [
-      "business",
-      "finance"
-    ]
-  },
-  {
     "url": "https://thewitnesshk.com/feed/",
     "lang": "zh-Hant",
     "region": "HK",
@@ -18594,29 +18358,6 @@
       "politics-society",
       "law",
       "social-issues"
-    ]
-  },
-  {
-    "url": "https://qna.org.qa/ar-QA/Pages/RSS-Feeds/Qatar",
-    "lang": "ar",
-    "region": "QA",
-    "kind": "article",
-    "nature": "news",
-    "ownership": "state",
-    "tags": [
-      "domestic-politics"
-    ]
-  },
-  {
-    "url": "https://qna.org.qa/ar-QA/Pages/RSS-Feeds/Economy-Local",
-    "lang": "ar",
-    "region": "QA",
-    "kind": "article",
-    "nature": "news",
-    "ownership": "state",
-    "tags": [
-      "economics",
-      "business"
     ]
   },
   {
@@ -28250,17 +27991,6 @@
     ]
   },
   {
-    "url": "https://rthk.hk/rthk/news/rss/e_expressnews_elocal.xml",
-    "lang": "en",
-    "region": "HK",
-    "kind": "article",
-    "nature": "media",
-    "tags": [
-      "politics-society",
-      "general-news"
-    ]
-  },
-  {
     "url": "https://www.scmp.com/rss/2/feed",
     "lang": "en",
     "region": "HK",
@@ -28301,16 +28031,6 @@
     "tags": [
       "lifestyle",
       "parenting"
-    ]
-  },
-  {
-    "url": "https://rthk9.rthk.hk/rthk/news/rss/e_expressnews_esport.xml",
-    "lang": "en",
-    "region": "HK",
-    "kind": "article",
-    "nature": "media",
-    "tags": [
-      "sports"
     ]
   },
   {
@@ -31938,16 +31658,6 @@
     "tags": [
       "culture-humanities",
       "literature"
-    ]
-  },
-  {
-    "url": "https://www.sixthtone.com/rss",
-    "lang": "en",
-    "region": "",
-    "kind": "article",
-    "nature": "media",
-    "tags": [
-      "world-news"
     ]
   },
   {

@@ -26,6 +26,8 @@ list.forEach((c, i) => {
   }
   if (seen.has(c.url)) err("duplicate url");
   seen.add(c.url);
+  // 国営の媒体は自動で購読させない：検索のみの一覧（search-only-candidates.json）に入れる
+  if (c.ownership === "state" && !/search-only/.test(path)) err("state-run media belong in search-only-candidates.json");
   if (!LANGS.includes(c.lang)) err(`lang must be one of ${LANGS.join(", ")}`);
   if (typeof c.region !== "string") err('region is required ("" for international)');
   else if (c.region && !REGIONS.includes(c.region)) err(`region ${c.region} is not in REGIONS (src/catalog/regions.ts)`);

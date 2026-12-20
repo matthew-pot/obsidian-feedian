@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.44.0 — 2026-12-20
+
+- **Some outlets are now found only by searching.** State-run media, Fox News, Sankei Shimbun, JAPAN Forward and nippon.com (Japanese) appear when you search for a feed, but Feedian no longer suggests them or subscribes to them on its own. Feeds you already follow stay as they are. Public broadcasters are not affected.
+- **English-language papers from Japan, Korea and Taiwan** joined the catalog: The Japan News (Yomiuri), The Mainichi, The Korea Times, The Korea Herald, The Hankyoreh, Taipei Times and Focus Taiwan. So did the Yomiuri Shimbun's YouTube channel, in Japanese.
+- Very large sitemaps of sites without a feed are read faster.
+
+
 ## 0.43.0 — 2026-12-20
 
 - **Reorder columns by holding.** On the bar above the columns, a short sideways drag still scrolls them. Keep holding for over half a second and the column you grabbed lifts off, so you can drop it somewhere else. Pulling a name up or down still works too, and Esc cancels.

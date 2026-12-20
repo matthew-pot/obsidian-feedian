@@ -81,7 +81,7 @@ npm run build
 
 ## 카탈로그
 
-카탈로그(`catalog/feeds.json`)에는 작동이 확인된 피드가 언어, 주제와 함께 실려 있습니다. 매주 스크립트가 모든 피드를 다시 확인하고, 업데이트가 멈추거나 응답하지 않는 피드는 중단됨으로 표시합니다. 매달 Claude가 [`scripts/catalog/REVIEW.md`](scripts/catalog/REVIEW.md)에 따라 피드가 적은 언어와 주제를 찾아 좋은 피드를 추가합니다. 자동 요청을 거부하는 사이트는 제외합니다.
+카탈로그(`catalog/feeds.json`)에는 작동이 확인된 피드가 언어, 주제와 함께 실려 있습니다. 매주 스크립트가 모든 피드를 다시 확인하고, 업데이트가 멈추거나 응답하지 않는 피드는 중단됨으로 표시합니다. 매달 Claude가 [`scripts/catalog/REVIEW.md`](scripts/catalog/REVIEW.md)에 따라 피드가 적은 언어와 주제를 찾아 좋은 피드를 추가합니다. 자동 요청을 거부하는 사이트는 제외합니다. 국영 매체와 직접 고른 일부 매체는 별도 목록(`catalog/search-only.json`)에 있습니다. 검색하면 나오지만, Feedian이 추천하거나 자동으로 구독하지는 않습니다.
 
 ## 개인정보
 

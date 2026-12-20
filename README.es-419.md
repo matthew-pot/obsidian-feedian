@@ -81,7 +81,7 @@ La importación también lee listas JSON y archivos CSV de otros lectores: una c
 
 ## El catálogo
 
-El catálogo (`catalog/feeds.json`) reúne fuentes que se comprobó que funcionan, con su idioma y sus temas. Cada semana, un script vuelve a revisar cada fuente; las que dejan de actualizarse o de responder se marcan como detenidas. Cada mes, Claude busca idiomas y temas con pocas fuentes y agrega otras buenas, siguiendo [`scripts/catalog/REVIEW.md`](scripts/catalog/REVIEW.md). Los sitios que rechazan las solicitudes automatizadas quedan fuera.
+El catálogo (`catalog/feeds.json`) reúne fuentes que se comprobó que funcionan, con su idioma y sus temas. Cada semana, un script vuelve a revisar cada fuente; las que dejan de actualizarse o de responder se marcan como detenidas. Cada mes, Claude busca idiomas y temas con pocas fuentes y agrega otras buenas, siguiendo [`scripts/catalog/REVIEW.md`](scripts/catalog/REVIEW.md). Los sitios que rechazan las solicitudes automatizadas quedan fuera. Los medios estatales y algunos medios elegidos a mano están en una lista aparte (`catalog/search-only.json`): aparecen cuando buscas, pero Feedian nunca los sugiere ni se suscribe a ellos por su cuenta.
 
 ## Privacidad
 

@@ -171,6 +171,8 @@ export interface FeedianData {
   seen: Record<string, number>;
   /** 取得した新しいカタログ（自動更新を有効にしたときだけ） */
   remoteCatalog?: unknown;
+  /** 取得した新しい「検索のみ」の一覧 */
+  remoteSearchOnly?: unknown;
   /** 記事への行動の記録（パーソナライズ順に使う） */
   interactions?: Interaction[];
   /** 記事を目にしたが開かなかった回数 */

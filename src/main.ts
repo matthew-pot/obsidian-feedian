@@ -5,6 +5,7 @@ import { finalUrl } from "./redirect";
 import { openUrl, webViewerName, webViewerOn } from "./browser";
 import { WEB_VIEW, WebTranslator } from "./web/translator";
 import bundledCatalog from "../catalog/feeds.json";
+import bundledSearchOnly from "../catalog/search-only.json";
 import type { ArticleMeta, FeedianData, FeedianSettings, Rating, Subscription } from "./types";
 import { defaultSettings, FeedianSettingTab } from "./settings";
 import { I18n, contentLangFor } from "./i18n";
@@ -13,7 +14,7 @@ import { originalNote } from "./original-note";
 import { parseXSource, xReady, xSourceUrl, isXUrl, fetchXPosts, xMe, xUserByName, xListName, compareIds, type XSource, type XFetcher } from "./feeds/x";
 import { parseFeed, discoverFeeds, discoverIcons, youtubeFeedUrl, youtubeNoShorts, htmlToText, type ParsedFeed, type ParsedItem } from "./feeds/parse";
 import { clampLead, leadFromWeights } from "./catalog/priority";
-import { currentCatalog, languageOrder, resolveTag, tagQuotas, searchCatalog, suggestFeeds, type Catalog, type CatalogFeed, type SearchHit, type Suggestion } from "./catalog/catalog";
+import { currentCatalog, isCatalog, languageOrder, resolveTag, tagQuotas, searchCatalog, searchOnlyCatalog, suggestFeeds, type Catalog, type CatalogFeed, type SearchHit, type Suggestion } from "./catalog/catalog";
 import { mainTopic, topField, normalizeTerm } from "./catalog/vocab";
 import { moveToNewFields, renameMergedTopics } from "./catalog/migrate";
 import { askAI, localReady, type AskEngineId } from "./ai";
@@ -61,6 +62,7 @@ import { LANG_NAMES, normalizeLang, pickLang, sameLanguage, sameTarget, spanishF
 /** 設定の移行の番号（loadAll を参照） */
 const SETTINGS_VERSION = 6;
 const CATALOG_URL = "https://raw.githubusercontent.com/matthew-pot/obsidian-feedian/main/catalog/feeds.json";
+const SEARCH_ONLY_URL = "https://raw.githubusercontent.com/matthew-pot/obsidian-feedian/main/catalog/search-only.json";
 const FIRST_FETCH_LIMIT = 20;
 /** quiet：うまくいかなくても知らせない（次の候補を試すとき）。onAdded：購読した（または購読済みの）フィード */
 interface AddOptions {
@@ -407,10 +409,34 @@ export default class FeedianPlugin extends Plugin {
     return currentCatalog(bundled);
   }
 
+  private searchOnlyOf: { from: Catalog; catalog: Catalog } | null = null;
+  /** 検索のみの媒体。利用者が自分で探したときだけ出し、自動の購読やおすすめには使わない */
+  searchOnly(): Catalog {
+    const bundled = bundledSearchOnly as Catalog;
+    const remote = this.data.remoteSearchOnly;
+    const from = isCatalog(remote) && remote.version > bundled.version ? remote : bundled;
+    if (this.searchOnlyOf?.from !== from) this.searchOnlyOf = { from, catalog: searchOnlyCatalog(from) };
+    return this.searchOnlyOf.catalog;
+  }
+
+  private async updateSearchOnly(): Promise<void> {
+    try {
+      const res = await requestUrl({ url: SEARCH_ONLY_URL, throw: false });
+      if (res.status !== 200) return;
+      const c: unknown = res.json;
+      if (!isCatalog(c) || c.version <= this.searchOnly().version) return;
+      this.data.remoteSearchOnly = c;
+      await this.saveAll();
+    } catch (e) {
+      console.warn("Feedian: search-only list update failed", e);
+    }
+  }
+
   /** GitHub のカタログを取りに行く（起動時と、その後は1時間ごと）。新しい版なら、その場で自動購読をやり直す */
   private async updateCatalog(): Promise<void> {
     if (!this.settings.catalogAutoUpdate || Date.now() - this.lastCatalogCheck < 3600_000) return;
     this.lastCatalogCheck = Date.now();
+    void this.updateSearchOnly();
     try {
       const res = await requestUrl({ url: CATALOG_URL, throw: false });
       if (res.status !== 200) return;
@@ -1002,10 +1028,12 @@ export default class FeedianPlugin extends Plugin {
     return cat.get(sub.url) ?? (sub.group ? [sub.group] : []);
   }
 
-  private tagsByUrl: { catalog: Catalog; map: Map<string, string[]> } | null = null;
+  private tagsByUrl: { catalog: Catalog; searchOnly: Catalog; map: Map<string, string[]> } | null = null;
   private catalogTagsByUrl(): Map<string, string[]> {
     const catalog = this.catalog();
-    if (this.tagsByUrl?.catalog !== catalog) this.tagsByUrl = { catalog, map: new Map(catalog.feeds.map((f) => [f.url, f.tags])) };
+    const searchOnly = this.searchOnly();
+    if (this.tagsByUrl?.catalog !== catalog || this.tagsByUrl.searchOnly !== searchOnly)
+      this.tagsByUrl = { catalog, searchOnly, map: new Map([...searchOnly.feeds, ...catalog.feeds].map((f) => [f.url, f.tags])) };
     return this.tagsByUrl.map;
   }
 
@@ -1020,7 +1048,8 @@ export default class FeedianPlugin extends Plugin {
   /** フィードを追加する画面の検索：読む言語と国のものを上にして、カタログから探す */
   searchCatalog(query: string): SearchHit[] {
     const s = this.settings;
-    return searchCatalog(this.catalog(), query, { languages: s.languages, languageLead: s.languageLead, regions: s.regions, limit: 40 });
+    const catalog = this.catalog();
+    return searchCatalog({ ...catalog, feeds: [...catalog.feeds, ...this.searchOnly().feeds] }, query, { languages: s.languages, languageLead: s.languageLead, regions: s.regions, limit: 40 });
   }
 
   /** フィードを追加する画面で、何も入れていないときのおすすめ（関心のタグに合うもの） */
@@ -1650,6 +1679,7 @@ export default class FeedianPlugin extends Plugin {
       group: topField(concept || mainTopic(f.tags)),
       fulltext: f.fulltext,
       fromTag: viaTag,
+      ...(f.watch ? { watch: f.watch } : {}),
     };
   }
 

@@ -81,7 +81,7 @@ A importação também lê listas JSON e arquivos CSV de outros leitores: uma co
 
 ## O catálogo
 
-O catálogo (`catalog/feeds.json`) reúne feeds que foram testados e funcionam, com o idioma e os temas de cada um. Toda semana, um script verifica cada feed de novo; os que param de atualizar ou de responder são marcados como parados. Todo mês, o Claude procura idiomas e temas com poucos feeds e adiciona bons feeds, seguindo [`scripts/catalog/REVIEW.md`](scripts/catalog/REVIEW.md). Sites que recusam acessos automatizados ficam de fora.
+O catálogo (`catalog/feeds.json`) reúne feeds que foram testados e funcionam, com o idioma e os temas de cada um. Toda semana, um script verifica cada feed de novo; os que param de atualizar ou de responder são marcados como parados. Todo mês, o Claude procura idiomas e temas com poucos feeds e adiciona bons feeds, seguindo [`scripts/catalog/REVIEW.md`](scripts/catalog/REVIEW.md). Sites que recusam acessos automatizados ficam de fora. Veículos estatais e alguns veículos escolhidos à mão ficam em uma lista separada (`catalog/search-only.json`): eles aparecem quando você pesquisa, mas o Feedian nunca os sugere nem os assina por conta própria.
 
 ## Privacidade
 

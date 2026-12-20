@@ -81,7 +81,7 @@ npm run build
 
 ## 目錄
 
-目錄（`catalog/feeds.json`）收錄經檢驗可正常運作的訂閱來源，並標註語言和主題。每週會有指令碼重新檢查每個訂閱來源，並加入先前無法連線的候選來源；停止更新或不再回應的訂閱來源會標示為已停止。每個月 Claude 會依照 [`scripts/catalog/REVIEW.md`](scripts/catalog/REVIEW.md) 找出訂閱來源較少的語言和主題，並補充優質的來源。拒絕自動存取的網站不會收錄。
+目錄（`catalog/feeds.json`）收錄經檢驗可正常運作的訂閱來源，並標註語言和主題。每週會有指令碼重新檢查每個訂閱來源，並加入先前無法連線的候選來源；停止更新或不再回應的訂閱來源會標示為已停止。每個月 Claude 會依照 [`scripts/catalog/REVIEW.md`](scripts/catalog/REVIEW.md) 找出訂閱來源較少的語言和主題，並補充優質的來源。拒絕自動存取的網站不會收錄。官方媒體和少數人工選定的媒體放在另外的清單（`catalog/search-only.json`）中：搜尋時找得到，但 Feedian 不會推薦，也不會自動訂閱。
 
 ## 隱私
 

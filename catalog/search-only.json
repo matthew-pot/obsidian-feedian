@@ -1,0 +1,673 @@
+{
+  "version": "2026-12-20T05:13:43.000Z",
+  "feeds": [
+    {
+      "id": "aljazeera-net-aljazeerarss-a7c186be-1baa-4bd4-9d80-a84db769f",
+      "url": "https://www.aljazeera.net/aljazeerarss/a7c186be-1baa-4bd4-9d80-a84db769f779/73d0e1b4-532f-45ef-b135-bfdff8b8cab9",
+      "title": "الجزيرة نت",
+      "siteUrl": "https://www.aljazeera.net",
+      "lang": "ar",
+      "region": "",
+      "kind": "article",
+      "nature": "news",
+      "ownership": "state",
+      "tags": [
+        "world-news"
+      ],
+      "fulltext": "page",
+      "perDay": 24,
+      "status": "trial",
+      "addedAt": "2026-12-13",
+      "lastPublished": "2026-12-20",
+      "failures": 0
+    },
+    {
+      "id": "aljazeera-net-aljazeerarss-a7c186be-1baa-4bd4-9d80-a84db769f",
+      "url": "https://www.aljazeera.net/aljazeerarss/a7c186be-1baa-4bd4-9d80-a84db769f779/73d0e1b4-532f-45ef-b135-bfdfff8f86c2",
+      "title": "الجزيرة نت",
+      "siteUrl": "https://www.aljazeera.net",
+      "lang": "ar",
+      "region": "QA",
+      "kind": "article",
+      "nature": "media",
+      "ownership": "state",
+      "tags": [
+        "politics-society",
+        "general-news"
+      ],
+      "fulltext": "page",
+      "perDay": 24,
+      "status": "trial",
+      "addedAt": "2026-12-13",
+      "lastPublished": "2026-12-20",
+      "failures": 0
+    },
+    {
+      "id": "qna-org-qa-ar-qa-pages-rss-feeds-economy-local",
+      "url": "https://qna.org.qa/ar-QA/Pages/RSS-Feeds/Economy-Local",
+      "title": "قنا / Qatar News Agency（اقتصاد محلي）",
+      "siteUrl": "اقتصاد محلي",
+      "lang": "ar",
+      "region": "QA",
+      "kind": "article",
+      "nature": "news",
+      "ownership": "state",
+      "tags": [
+        "economics",
+        "business"
+      ],
+      "fulltext": "page",
+      "perDay": 7.3,
+      "status": "trial",
+      "addedAt": "2026-12-14",
+      "lastPublished": "2026-12-19",
+      "failures": 0
+    },
+    {
+      "id": "qna-org-qa-ar-qa-pages-rss-feeds-qatar",
+      "url": "https://qna.org.qa/ar-QA/Pages/RSS-Feeds/Qatar",
+      "title": "قنا / Qatar News Agency（قطر）",
+      "siteUrl": "قطر",
+      "lang": "ar",
+      "region": "QA",
+      "kind": "article",
+      "nature": "news",
+      "ownership": "state",
+      "tags": [
+        "domestic-politics"
+      ],
+      "fulltext": "page",
+      "perDay": 21.5,
+      "status": "trial",
+      "addedAt": "2026-12-14",
+      "lastPublished": "2026-12-19",
+      "failures": 0
+    },
+    {
+      "id": "youtube-com-feeds-videos-xml",
+      "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULFnVGseMUtv2yFNC-dQ2JdSw",
+      "title": "AJ+ عربي",
+      "siteUrl": "http://www.youtube.com/feeds/videos.xml?playlist_id=UULFnVGseMUtv2yFNC-dQ2JdSw",
+      "lang": "ar",
+      "region": "",
+      "kind": "video",
+      "nature": "news",
+      "ownership": "state",
+      "tags": [
+        "world-news"
+      ],
+      "fulltext": "feed",
+      "perDay": 0.2,
+      "status": "trial",
+      "addedAt": "2026-12-13",
+      "lastPublished": "2026-12-19",
+      "failures": 0
+    },
+    {
+      "id": "youtube-com-feeds-videos-xml",
+      "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULF0LSnqrwqtMwl2YwfUpO66g",
+      "title": "Al Jazeera Documentary الجزيرة الوثائقية",
+      "siteUrl": "http://www.youtube.com/feeds/videos.xml?playlist_id=UULF0LSnqrwqtMwl2YwfUpO66g",
+      "lang": "ar",
+      "region": "",
+      "kind": "video",
+      "nature": "news",
+      "ownership": "state",
+      "tags": [
+        "world-news"
+      ],
+      "fulltext": "feed",
+      "perDay": 1.4,
+      "status": "trial",
+      "addedAt": "2026-12-13",
+      "lastPublished": "2026-12-19",
+      "failures": 0
+    },
+    {
+      "id": "youtube-com-feeds-videos-xml",
+      "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULFfiwzLy-8yKzIbsmZTzxDgw",
+      "title": "AlJazeera Arabic  قناة الجزيرة",
+      "siteUrl": "http://www.youtube.com/feeds/videos.xml?playlist_id=UULFfiwzLy-8yKzIbsmZTzxDgw",
+      "lang": "ar",
+      "region": "",
+      "kind": "video",
+      "nature": "news",
+      "ownership": "state",
+      "tags": [
+        "world-news"
+      ],
+      "fulltext": "feed",
+      "perDay": 14,
+      "status": "trial",
+      "addedAt": "2026-12-13",
+      "lastPublished": "2026-12-20",
+      "failures": 0
+    },
+    {
+      "id": "youtube-com-feeds-videos-xml",
+      "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULFCv1Pd24oPErw5S7zJWltnQ",
+      "title": "Aljazeera Mubasher - الجزيرة مباشر",
+      "siteUrl": "http://www.youtube.com/feeds/videos.xml?playlist_id=UULFCv1Pd24oPErw5S7zJWltnQ",
+      "lang": "ar",
+      "region": "",
+      "kind": "video",
+      "nature": "news",
+      "ownership": "state",
+      "tags": [
+        "world-news"
+      ],
+      "fulltext": "feed",
+      "perDay": 0.2,
+      "status": "trial",
+      "addedAt": "2026-12-13",
+      "lastPublished": "2026-12-10",
+      "failures": 0
+    },
+    {
+      "id": "aljazeera-com-xml-rss-all-xml",
+      "url": "https://www.aljazeera.com/xml/rss/all.xml",
+      "title": "Al Jazeera – Breaking News, World News and Video from Al Jazeera",
+      "siteUrl": "https://www.aljazeera.com",
+      "lang": "en",
+      "region": "",
+      "kind": "article",
+      "nature": "media",
+      "ownership": "state",
+      "tags": [
+        "world-news"
+      ],
+      "fulltext": "page",
+      "perDay": 24,
+      "status": "trial",
+      "addedAt": "2026-12-13",
+      "lastPublished": "2026-12-20",
+      "failures": 0
+    },
+    {
+      "id": "japan-forward-com-feed",
+      "url": "https://japan-forward.com/feed/",
+      "title": "JAPAN Forward (Sankei)",
+      "siteUrl": "https://japan-forward.com",
+      "lang": "en",
+      "region": "JP",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "politics-society",
+        "general-news"
+      ],
+      "fulltext": "page",
+      "perDay": 3.9,
+      "status": "trial",
+      "addedAt": "2026-12-20",
+      "lastPublished": "2026-12-19",
+      "failures": 0
+    },
+    {
+      "id": "moxie-foxnews-com-google-publisher-politics-xml",
+      "url": "https://moxie.foxnews.com/google-publisher/politics.xml",
+      "title": "Fox News – Politics",
+      "siteUrl": "https://www.foxnews.com/politics",
+      "lang": "en",
+      "region": "US",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "politics-society",
+        "domestic-politics"
+      ],
+      "fulltext": "feed",
+      "perDay": 17,
+      "status": "trial",
+      "addedAt": "2026-12-20",
+      "lastPublished": "2026-12-20",
+      "failures": 0
+    },
+    {
+      "id": "moxie-foxnews-com-google-publisher-us-xml",
+      "url": "https://moxie.foxnews.com/google-publisher/us.xml",
+      "title": "Fox News – U.S.",
+      "siteUrl": "https://www.foxnews.com/us",
+      "lang": "en",
+      "region": "US",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "politics-society",
+        "general-news"
+      ],
+      "fulltext": "feed",
+      "perDay": 17.7,
+      "status": "trial",
+      "addedAt": "2026-12-20",
+      "lastPublished": "2026-12-20",
+      "failures": 0
+    },
+    {
+      "id": "moxie-foxnews-com-google-publisher-world-xml",
+      "url": "https://moxie.foxnews.com/google-publisher/world.xml",
+      "title": "Fox News – World",
+      "siteUrl": "https://www.foxnews.com/world",
+      "lang": "en",
+      "region": "US",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "politics-society",
+        "world-news"
+      ],
+      "fulltext": "feed",
+      "perDay": 7,
+      "status": "trial",
+      "addedAt": "2026-12-20",
+      "lastPublished": "2026-12-20",
+      "failures": 0
+    },
+    {
+      "id": "rthk-hk-rthk-news-rss-e-expressnews-elocal-xml",
+      "url": "https://rthk.hk/rthk/news/rss/e_expressnews_elocal.xml",
+      "title": "rthk.hk - Express News: Local",
+      "siteUrl": "https://news.rthk.hk",
+      "lang": "en",
+      "region": "HK",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "politics-society",
+        "general-news"
+      ],
+      "fulltext": "page",
+      "perDay": 13.5,
+      "status": "trial",
+      "addedAt": "2026-12-19",
+      "lastPublished": "2026-12-19",
+      "failures": 0,
+      "ownership": "state"
+    },
+    {
+      "id": "rthk9-rthk-hk-rthk-news-rss-e-expressnews-esport-xml",
+      "url": "https://rthk9.rthk.hk/rthk/news/rss/e_expressnews_esport.xml",
+      "title": "rthk.hk - Express News: Sport",
+      "siteUrl": "https://news.rthk.hk",
+      "lang": "en",
+      "region": "HK",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "sports"
+      ],
+      "fulltext": "feed",
+      "perDay": 3.1,
+      "status": "trial",
+      "addedAt": "2026-12-19",
+      "lastPublished": "2026-12-18",
+      "failures": 0,
+      "ownership": "state"
+    },
+    {
+      "id": "sixthtone-com-rss",
+      "url": "https://www.sixthtone.com/rss",
+      "title": "Sixth Tone RSS",
+      "siteUrl": "https://www.sixthtone.com",
+      "lang": "en",
+      "region": "",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "world-news"
+      ],
+      "fulltext": "page",
+      "perDay": 1.4,
+      "status": "trial",
+      "addedAt": "2026-12-19",
+      "lastPublished": "2026-12-17",
+      "failures": 0,
+      "ownership": "state"
+    },
+    {
+      "id": "youtube-com-feeds-videos-xml",
+      "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULFNye-wNBqNL5ZzHSJj3l8Bg",
+      "title": "Al Jazeera English",
+      "siteUrl": "http://www.youtube.com/feeds/videos.xml?playlist_id=UULFNye-wNBqNL5ZzHSJj3l8Bg",
+      "lang": "en",
+      "region": "",
+      "kind": "video",
+      "nature": "news",
+      "tags": [
+        "world-news"
+      ],
+      "fulltext": "feed",
+      "perDay": 12.9,
+      "status": "trial",
+      "addedAt": "2026-12-13",
+      "lastPublished": "2026-12-14",
+      "failures": 0,
+      "ownership": "state"
+    },
+    {
+      "id": "antaranews-com-rss-terkini-xml",
+      "url": "https://www.antaranews.com/rss/terkini.xml",
+      "title": "Berita Terkini - ANTARA News",
+      "siteUrl": "https://www.antaranews.com",
+      "lang": "id",
+      "region": "ID",
+      "kind": "article",
+      "nature": "news",
+      "ownership": "state",
+      "tags": [
+        "politics-society",
+        "general-news"
+      ],
+      "fulltext": "page",
+      "perDay": 49,
+      "status": "trial",
+      "addedAt": "2026-12-13",
+      "lastPublished": "2026-12-20",
+      "failures": 0
+    },
+    {
+      "id": "antaranews-com-rss-warta-bumi-xml",
+      "url": "https://www.antaranews.com/rss/warta-bumi.xml",
+      "title": "Warta Bumi - ANTARA News",
+      "siteUrl": "https://www.antaranews.com",
+      "lang": "id",
+      "region": "ID",
+      "kind": "article",
+      "nature": "news",
+      "ownership": "state",
+      "tags": [
+        "environment"
+      ],
+      "fulltext": "page",
+      "perDay": 0.3,
+      "status": "trial",
+      "addedAt": "2026-12-13",
+      "lastPublished": "2026-12-15",
+      "failures": 0
+    },
+    {
+      "id": "assets-wor-jp-rss-rdf-sankei-flash-rdf",
+      "url": "https://assets.wor.jp/rss/rdf/sankei/flash.rdf",
+      "title": "産経新聞",
+      "siteUrl": "https://www.sankei.com/flash/",
+      "lang": "ja",
+      "region": "JP",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "politics-society",
+        "general-news"
+      ],
+      "fulltext": "page",
+      "perDay": 23,
+      "status": "trial",
+      "addedAt": "2026-12-20",
+      "lastPublished": "2026-12-20",
+      "failures": 0
+    },
+    {
+      "id": "nippon-com-ja-feed",
+      "url": "https://www.nippon.com/ja/feed/",
+      "title": "nippon.com",
+      "siteUrl": "https://www.nippon.com/",
+      "lang": "ja",
+      "region": "JP",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "politics-society",
+        "culture-humanities"
+      ],
+      "fulltext": "page",
+      "perDay": 1.2,
+      "status": "trial",
+      "addedAt": "2026-12-20",
+      "lastPublished": "2026-12-20",
+      "failures": 0
+    },
+    {
+      "id": "youtube-com-feeds-videos-xml",
+      "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULF1zYGo1jIIjMVDTLL3dydow",
+      "title": "産経ニュース",
+      "siteUrl": "http://www.youtube.com/feeds/videos.xml?playlist_id=UULF1zYGo1jIIjMVDTLL3dydow",
+      "lang": "ja",
+      "region": "JP",
+      "kind": "video",
+      "nature": "media",
+      "tags": [
+        "politics-society",
+        "general-news"
+      ],
+      "fulltext": "feed",
+      "perDay": 3.5,
+      "status": "trial",
+      "addedAt": "2026-12-20",
+      "lastPublished": "2026-12-19",
+      "failures": 0
+    },
+    {
+      "id": "chinanews-com-cn-rss-chuangyi-xml",
+      "url": "https://www.chinanews.com.cn/rss/chuangyi.xml",
+      "title": "中新网创意",
+      "siteUrl": "https://www.chinanews.com.cn/chuangyi/",
+      "lang": "zh-Hans",
+      "region": "CN",
+      "kind": "article",
+      "nature": "news",
+      "ownership": "state",
+      "tags": [
+        "design-art"
+      ],
+      "fulltext": "page",
+      "status": "trial",
+      "addedAt": "2026-12-13",
+      "lastPublished": "2026-12-02",
+      "failures": 1
+    },
+    {
+      "id": "chinanews-com-cn-rss-culture-xml",
+      "url": "https://www.chinanews.com.cn/rss/culture.xml",
+      "title": "中新网文化新闻",
+      "siteUrl": "http://www.chinanews.com/wenhua.shtml",
+      "lang": "zh-Hans",
+      "region": "CN",
+      "kind": "article",
+      "nature": "news",
+      "ownership": "state",
+      "tags": [
+        "culture-humanities"
+      ],
+      "fulltext": "page",
+      "perDay": 16.7,
+      "status": "trial",
+      "addedAt": "2026-12-13",
+      "lastPublished": "2026-12-20",
+      "failures": 0
+    },
+    {
+      "id": "chinanews-com-cn-rss-edu-xml",
+      "url": "https://www.chinanews.com.cn/rss/edu.xml",
+      "title": "中新网教育新闻",
+      "siteUrl": "http://www.chinanews.com/jiaoyu.shtml",
+      "lang": "zh-Hans",
+      "region": "CN",
+      "kind": "article",
+      "nature": "news",
+      "ownership": "state",
+      "tags": [
+        "education"
+      ],
+      "fulltext": "page",
+      "perDay": 1.7,
+      "status": "trial",
+      "addedAt": "2026-12-13",
+      "lastPublished": "2026-12-20",
+      "failures": 0
+    },
+    {
+      "id": "chinanews-com-cn-rss-finance-xml",
+      "url": "https://www.chinanews.com.cn/rss/finance.xml",
+      "title": "中新网财经新闻",
+      "siteUrl": "http://www.chinanews.com/finance/index.shtml",
+      "lang": "zh-Hans",
+      "region": "CN",
+      "kind": "article",
+      "nature": "news",
+      "ownership": "state",
+      "tags": [
+        "business",
+        "finance"
+      ],
+      "fulltext": "page",
+      "perDay": 29,
+      "status": "trial",
+      "addedAt": "2026-12-13",
+      "lastPublished": "2026-12-20",
+      "failures": 0
+    },
+    {
+      "id": "chinanews-com-cn-rss-health-xml",
+      "url": "https://www.chinanews.com.cn/rss/health.xml",
+      "title": "中新网健康新闻",
+      "siteUrl": "http://www.chinanews.com/health.shtml",
+      "lang": "zh-Hans",
+      "region": "CN",
+      "kind": "article",
+      "nature": "news",
+      "ownership": "state",
+      "tags": [
+        "health"
+      ],
+      "fulltext": "page",
+      "perDay": 5,
+      "status": "trial",
+      "addedAt": "2026-12-13",
+      "lastPublished": "2026-12-20",
+      "failures": 0
+    },
+    {
+      "id": "chinanews-com-cn-rss-life-xml",
+      "url": "https://www.chinanews.com.cn/rss/life.xml",
+      "title": "中新网生活",
+      "siteUrl": "http://www.chinanews.com.cn/life/",
+      "lang": "zh-Hans",
+      "region": "CN",
+      "kind": "article",
+      "nature": "news",
+      "ownership": "state",
+      "tags": [
+        "lifestyle"
+      ],
+      "fulltext": "page",
+      "perDay": 5.6,
+      "status": "trial",
+      "addedAt": "2026-12-13",
+      "lastPublished": "2026-12-20",
+      "failures": 0
+    },
+    {
+      "id": "chinanews-com-cn-rss-scroll-news-xml",
+      "url": "https://www.chinanews.com.cn/rss/scroll-news.xml",
+      "title": "中新网即时新闻",
+      "siteUrl": "https://www.chinanews.com.cn/scroll-news/news1.html",
+      "lang": "zh-Hans",
+      "region": "CN",
+      "kind": "article",
+      "nature": "news",
+      "ownership": "state",
+      "tags": [
+        "politics-society",
+        "general-news"
+      ],
+      "fulltext": "page",
+      "perDay": 29,
+      "status": "trial",
+      "addedAt": "2026-12-13",
+      "lastPublished": "2026-12-20",
+      "failures": 0
+    },
+    {
+      "id": "chinanews-com-cn-rss-sports-xml",
+      "url": "https://www.chinanews.com.cn/rss/sports.xml",
+      "title": "中新网体育新闻",
+      "siteUrl": "http://www.chinanews.com/sportchannel/index.shtml",
+      "lang": "zh-Hans",
+      "region": "CN",
+      "kind": "article",
+      "nature": "news",
+      "ownership": "state",
+      "tags": [
+        "sports"
+      ],
+      "fulltext": "page",
+      "perDay": 15.7,
+      "status": "trial",
+      "addedAt": "2026-12-13",
+      "lastPublished": "2026-12-20",
+      "failures": 0
+    },
+    {
+      "id": "rthk-hk-rthk-news-rss-c-expressnews-cfinance-xml",
+      "url": "https://rthk.hk/rthk/news/rss/c_expressnews_cfinance.xml",
+      "title": "香港電台 / RTHK（財經）",
+      "siteUrl": "https://news.rthk.hk",
+      "lang": "zh-Hant",
+      "region": "HK",
+      "kind": "article",
+      "nature": "news",
+      "ownership": "state",
+      "tags": [
+        "business",
+        "finance"
+      ],
+      "fulltext": "page",
+      "perDay": 10.4,
+      "status": "trial",
+      "addedAt": "2026-12-14",
+      "lastPublished": "2026-12-20",
+      "failures": 0
+    },
+    {
+      "id": "rthk-hk-rthk-news-rss-c-expressnews-clocal-xml",
+      "url": "https://rthk.hk/rthk/news/rss/c_expressnews_clocal.xml",
+      "title": "rthk.hk - 即時新聞: 本地",
+      "siteUrl": "https://news.rthk.hk",
+      "lang": "zh-Hant",
+      "region": "HK",
+      "kind": "article",
+      "nature": "news",
+      "ownership": "state",
+      "tags": [
+        "politics-society",
+        "general-news"
+      ],
+      "fulltext": "page",
+      "perDay": 19,
+      "status": "trial",
+      "addedAt": "2026-12-13",
+      "lastPublished": "2026-12-20",
+      "failures": 0
+    },
+    {
+      "id": "youtube-com-feeds-videos-xml",
+      "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULF6of7UYhctnYmqABjUqzuxw",
+      "title": "RTHK 香港電台",
+      "siteUrl": "http://www.youtube.com/feeds/videos.xml?playlist_id=UULF6of7UYhctnYmqABjUqzuxw",
+      "lang": "zh-Hant",
+      "region": "HK",
+      "kind": "video",
+      "nature": "news",
+      "ownership": "state",
+      "tags": [
+        "politics-society",
+        "general-news"
+      ],
+      "fulltext": "feed",
+      "perDay": 12.1,
+      "status": "trial",
+      "addedAt": "2026-12-13",
+      "lastPublished": "2026-12-20",
+      "failures": 0
+    }
+  ]
+}

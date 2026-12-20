@@ -81,7 +81,7 @@ Beim Import werden auch JSON-Listen und CSV-Dateien anderer Reader gelesen: Eine
 
 ## Der Katalog
 
-Der Katalog (`catalog/feeds.json`) enthält Feeds, deren Funktion geprüft wurde, mit Sprache und Themen. Jede Woche prüft ein Skript jeden Feed erneut und nimmt Kandidaten auf, die vorher nicht erreichbar waren; Feeds, die nicht mehr aktualisiert werden oder nicht mehr antworten, werden als eingestellt markiert. Jeden Monat sucht Claude nach Sprachen und Themen mit wenigen Feeds und ergänzt gute, nach den Regeln in [`scripts/catalog/REVIEW.md`](scripts/catalog/REVIEW.md). Websites, die automatische Anfragen ablehnen, werden nicht aufgenommen.
+Der Katalog (`catalog/feeds.json`) enthält Feeds, deren Funktion geprüft wurde, mit Sprache und Themen. Jede Woche prüft ein Skript jeden Feed erneut und nimmt Kandidaten auf, die vorher nicht erreichbar waren; Feeds, die nicht mehr aktualisiert werden oder nicht mehr antworten, werden als eingestellt markiert. Jeden Monat sucht Claude nach Sprachen und Themen mit wenigen Feeds und ergänzt gute, nach den Regeln in [`scripts/catalog/REVIEW.md`](scripts/catalog/REVIEW.md). Websites, die automatische Anfragen ablehnen, werden nicht aufgenommen. Staatliche Medien und einige von Hand ausgewählte Medien stehen in einer eigenen Liste (`catalog/search-only.json`): Sie erscheinen bei der Suche, aber Feedian schlägt sie nie vor und abonniert sie nie von sich aus.
 
 ## Datenschutz
 

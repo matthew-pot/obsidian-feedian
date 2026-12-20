@@ -81,7 +81,7 @@ npm run build
 
 ## 目录
 
-目录（`catalog/feeds.json`）收录了经过检验、可以正常使用的订阅源，并标注了语言和主题。每周会有脚本重新检查每个订阅源，停止更新或不再响应的订阅源会被标记为已停止。每月 Claude 会按照 [`scripts/catalog/REVIEW.md`](scripts/catalog/REVIEW.md) 寻找订阅源较少的语言和主题，并补充优质的订阅源。拒绝自动访问的网站不会收录。
+目录（`catalog/feeds.json`）收录了经过检验、可以正常使用的订阅源，并标注了语言和主题。每周会有脚本重新检查每个订阅源，停止更新或不再响应的订阅源会被标记为已停止。每月 Claude 会按照 [`scripts/catalog/REVIEW.md`](scripts/catalog/REVIEW.md) 寻找订阅源较少的语言和主题，并补充优质的订阅源。拒绝自动访问的网站不会收录。官方媒体和少数人工选定的媒体放在单独的列表（`catalog/search-only.json`）中：搜索时可以找到，但 Feedian 不会推荐，也不会自动订阅。
 
 ## 隐私
 

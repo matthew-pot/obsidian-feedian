@@ -1,0 +1,384 @@
+[
+  {
+    "url": "https://www.aljazeera.net/aljazeerarss/a7c186be-1baa-4bd4-9d80-a84db769f779/73d0e1b4-532f-45ef-b135-bfdff8b8cab9",
+    "lang": "ar",
+    "region": "",
+    "kind": "article",
+    "nature": "news",
+    "ownership": "state",
+    "tags": [
+      "world-news"
+    ]
+  },
+  {
+    "url": "https://www.antaranews.com/rss/terkini.xml",
+    "lang": "id",
+    "region": "ID",
+    "kind": "article",
+    "nature": "news",
+    "ownership": "state",
+    "tags": [
+      "politics-society",
+      "general-news"
+    ]
+  },
+  {
+    "url": "https://www.chinanews.com.cn/rss/scroll-news.xml",
+    "lang": "zh-Hans",
+    "region": "CN",
+    "kind": "article",
+    "nature": "news",
+    "ownership": "state",
+    "tags": [
+      "politics-society",
+      "general-news"
+    ]
+  },
+  {
+    "url": "https://www.chinanews.com.cn/rss/culture.xml",
+    "lang": "zh-Hans",
+    "region": "CN",
+    "kind": "article",
+    "nature": "news",
+    "ownership": "state",
+    "tags": [
+      "culture-humanities"
+    ]
+  },
+  {
+    "url": "https://www.chinanews.com.cn/rss/sports.xml",
+    "lang": "zh-Hans",
+    "region": "CN",
+    "kind": "article",
+    "nature": "news",
+    "ownership": "state",
+    "tags": [
+      "sports"
+    ]
+  },
+  {
+    "url": "https://rthk.hk/rthk/news/rss/c_expressnews_clocal.xml",
+    "lang": "zh-Hant",
+    "region": "HK",
+    "kind": "article",
+    "nature": "news",
+    "ownership": "state",
+    "tags": [
+      "politics-society",
+      "general-news"
+    ]
+  },
+  {
+    "url": "https://www.chinanews.com.cn/rss/health.xml",
+    "lang": "zh-Hans",
+    "region": "CN",
+    "kind": "article",
+    "nature": "news",
+    "ownership": "state",
+    "tags": [
+      "health"
+    ]
+  },
+  {
+    "url": "https://www.chinanews.com.cn/rss/finance.xml",
+    "lang": "zh-Hans",
+    "region": "CN",
+    "kind": "article",
+    "nature": "news",
+    "ownership": "state",
+    "tags": [
+      "business",
+      "finance"
+    ]
+  },
+  {
+    "url": "https://www.chinanews.com.cn/rss/edu.xml",
+    "lang": "zh-Hans",
+    "region": "CN",
+    "kind": "article",
+    "nature": "news",
+    "ownership": "state",
+    "tags": [
+      "education"
+    ]
+  },
+  {
+    "url": "https://www.chinanews.com.cn/rss/life.xml",
+    "lang": "zh-Hans",
+    "region": "CN",
+    "kind": "article",
+    "nature": "news",
+    "ownership": "state",
+    "tags": [
+      "lifestyle"
+    ]
+  },
+  {
+    "url": "https://www.chinanews.com.cn/rss/chuangyi.xml",
+    "lang": "zh-Hans",
+    "region": "CN",
+    "kind": "article",
+    "nature": "news",
+    "ownership": "state",
+    "tags": [
+      "design-art"
+    ]
+  },
+  {
+    "url": "https://www.antaranews.com/rss/warta-bumi.xml",
+    "lang": "id",
+    "region": "ID",
+    "kind": "article",
+    "nature": "news",
+    "ownership": "state",
+    "tags": [
+      "environment"
+    ]
+  },
+  {
+    "url": "https://www.aljazeera.net/aljazeerarss/a7c186be-1baa-4bd4-9d80-a84db769f779/73d0e1b4-532f-45ef-b135-bfdfff8f86c2",
+    "lang": "ar",
+    "region": "QA",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "politics-society",
+      "general-news"
+    ],
+    "ownership": "state"
+  },
+  {
+    "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULF6of7UYhctnYmqABjUqzuxw",
+    "lang": "zh-Hant",
+    "region": "HK",
+    "kind": "video",
+    "nature": "news",
+    "ownership": "state",
+    "tags": [
+      "politics-society",
+      "general-news"
+    ]
+  },
+  {
+    "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULFnVGseMUtv2yFNC-dQ2JdSw",
+    "lang": "ar",
+    "region": "",
+    "kind": "video",
+    "nature": "news",
+    "ownership": "state",
+    "tags": [
+      "world-news"
+    ]
+  },
+  {
+    "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULF0LSnqrwqtMwl2YwfUpO66g",
+    "lang": "ar",
+    "region": "",
+    "kind": "video",
+    "nature": "news",
+    "ownership": "state",
+    "tags": [
+      "world-news"
+    ]
+  },
+  {
+    "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULFfiwzLy-8yKzIbsmZTzxDgw",
+    "lang": "ar",
+    "region": "",
+    "kind": "video",
+    "nature": "news",
+    "ownership": "state",
+    "tags": [
+      "world-news"
+    ]
+  },
+  {
+    "url": "https://www.aljazeera.com/xml/rss/all.xml",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "media",
+    "ownership": "state",
+    "tags": [
+      "world-news"
+    ]
+  },
+  {
+    "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULFCv1Pd24oPErw5S7zJWltnQ",
+    "lang": "ar",
+    "region": "",
+    "kind": "video",
+    "nature": "news",
+    "ownership": "state",
+    "tags": [
+      "world-news"
+    ]
+  },
+  {
+    "url": "https://rthk.hk/rthk/news/rss/c_expressnews_cfinance.xml",
+    "lang": "zh-Hant",
+    "region": "HK",
+    "kind": "article",
+    "nature": "news",
+    "ownership": "state",
+    "tags": [
+      "business",
+      "finance"
+    ],
+    "title": "香港電台 / RTHK（財經）"
+  },
+  {
+    "url": "https://qna.org.qa/ar-QA/Pages/RSS-Feeds/Qatar",
+    "lang": "ar",
+    "region": "QA",
+    "kind": "article",
+    "nature": "news",
+    "ownership": "state",
+    "tags": [
+      "domestic-politics"
+    ],
+    "title": "قنا / Qatar News Agency（قطر）"
+  },
+  {
+    "url": "https://qna.org.qa/ar-QA/Pages/RSS-Feeds/Economy-Local",
+    "lang": "ar",
+    "region": "QA",
+    "kind": "article",
+    "nature": "news",
+    "ownership": "state",
+    "tags": [
+      "economics",
+      "business"
+    ],
+    "title": "قنا / Qatar News Agency（اقتصاد محلي）"
+  },
+  {
+    "url": "https://moxie.foxnews.com/google-publisher/us.xml",
+    "lang": "en",
+    "region": "US",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "politics-society",
+      "general-news"
+    ],
+    "title": "Fox News – U.S."
+  },
+  {
+    "url": "https://moxie.foxnews.com/google-publisher/politics.xml",
+    "lang": "en",
+    "region": "US",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "politics-society",
+      "domestic-politics"
+    ],
+    "title": "Fox News – Politics"
+  },
+  {
+    "url": "https://moxie.foxnews.com/google-publisher/world.xml",
+    "lang": "en",
+    "region": "US",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "politics-society",
+      "world-news"
+    ],
+    "title": "Fox News – World"
+  },
+  {
+    "url": "https://assets.wor.jp/rss/rdf/sankei/flash.rdf",
+    "lang": "ja",
+    "region": "JP",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "politics-society",
+      "general-news"
+    ],
+    "title": "産経新聞"
+  },
+  {
+    "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULF1zYGo1jIIjMVDTLL3dydow",
+    "lang": "ja",
+    "region": "JP",
+    "kind": "video",
+    "nature": "media",
+    "tags": [
+      "politics-society",
+      "general-news"
+    ],
+    "title": "産経ニュース"
+  },
+  {
+    "url": "https://japan-forward.com/feed/",
+    "lang": "en",
+    "region": "JP",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "politics-society",
+      "general-news"
+    ],
+    "title": "JAPAN Forward (Sankei)"
+  },
+  {
+    "url": "https://www.nippon.com/ja/feed/",
+    "lang": "ja",
+    "region": "JP",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "politics-society",
+      "culture-humanities"
+    ],
+    "title": "nippon.com"
+  },
+  {
+    "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULFNye-wNBqNL5ZzHSJj3l8Bg",
+    "lang": "en",
+    "region": "",
+    "kind": "video",
+    "nature": "news",
+    "tags": [
+      "world-news"
+    ],
+    "ownership": "state"
+  },
+  {
+    "url": "https://rthk.hk/rthk/news/rss/e_expressnews_elocal.xml",
+    "lang": "en",
+    "region": "HK",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "politics-society",
+      "general-news"
+    ],
+    "ownership": "state"
+  },
+  {
+    "url": "https://rthk9.rthk.hk/rthk/news/rss/e_expressnews_esport.xml",
+    "lang": "en",
+    "region": "HK",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "sports"
+    ],
+    "ownership": "state"
+  },
+  {
+    "url": "https://www.sixthtone.com/rss",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "world-news"
+    ],
+    "ownership": "state"
+  }
+]

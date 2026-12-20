@@ -362,6 +362,8 @@ export class AddFeedModal extends Modal {
     })();
     const parts = [host, feed.lang.toUpperCase(), feed.region ? regionName(feed.region, ui) : "", concept ? conceptLabel(concept, ui) : ""];
     if (feed.kind === "video") parts.push(t("card.video"));
+    // フィードの無いサイトは、更新の受け取り方を示す
+    if (feed.watch) parts.push(t(feed.watch === "sitemap" ? "settings.watchSitemap" : "settings.watchPage"));
     // 国営か公共メディアかを示す（読む人が情報源の性格を知るため）
     if (feed.ownership === "state") parts.push(t("search.state"));
     else if (feed.ownership === "public") parts.push(t("search.public"));

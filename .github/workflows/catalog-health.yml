@@ -22,9 +22,12 @@ jobs:
           # 候補の一覧（カタログの元）を確かめる。前の確認で一時的に取れなかった候補（YouTube の 503 など）も、取れた週に載る
           node scripts/catalog/verify.mjs scripts/catalog/candidates.json catalog/.last-check.json
           node scripts/catalog/build.mjs catalog/.last-check.json catalog/feeds.json --prune
+          # 検索のみの一覧（自動では購読しない媒体）も同じように確かめる
+          node scripts/catalog/verify.mjs scripts/catalog/search-only-candidates.json catalog/.last-check.json
+          node scripts/catalog/build.mjs catalog/.last-check.json catalog/search-only.json --prune
       - name: Commit the catalog if it changed
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add catalog/feeds.json
+          git add catalog/feeds.json catalog/search-only.json
           git diff --cached --quiet || (git commit -m "Catalog health check" && git push)

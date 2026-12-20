@@ -81,7 +81,7 @@ L’import lit aussi les listes JSON et les fichiers CSV d’autres lecteurs : 
 
 ## Le catalogue
 
-Le catalogue (`catalog/feeds.json`) répertorie des flux dont le fonctionnement a été vérifié, avec leur langue et leurs thèmes. Chaque semaine, un script vérifie à nouveau chaque flux et ajoute les candidats qui étaient injoignables jusque-là ; les flux qui ne sont plus mis à jour ou ne répondent plus sont marqués comme arrêtés. Chaque mois, Claude cherche les langues et les thèmes qui ont peu de flux et en ajoute de bons, en suivant [`scripts/catalog/REVIEW.md`](scripts/catalog/REVIEW.md). Les sites qui refusent les requêtes automatiques ne sont pas inclus.
+Le catalogue (`catalog/feeds.json`) répertorie des flux dont le fonctionnement a été vérifié, avec leur langue et leurs thèmes. Chaque semaine, un script vérifie à nouveau chaque flux et ajoute les candidats qui étaient injoignables jusque-là ; les flux qui ne sont plus mis à jour ou ne répondent plus sont marqués comme arrêtés. Chaque mois, Claude cherche les langues et les thèmes qui ont peu de flux et en ajoute de bons, en suivant [`scripts/catalog/REVIEW.md`](scripts/catalog/REVIEW.md). Les sites qui refusent les requêtes automatiques ne sont pas inclus. Les médias d’État et quelques médias choisis à la main figurent dans une liste à part (`catalog/search-only.json`) : ils apparaissent quand vous cherchez, mais Feedian ne les suggère jamais et ne s’y abonne jamais de lui-même.
 
 ## Confidentialité
 

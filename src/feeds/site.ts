@@ -122,16 +122,24 @@ export function parseSitemap(xml: string): { urls: SitemapEntry[]; sitemaps: Sit
   if (doc.getElementsByTagName("parsererror").length) return null;
   const root = doc.documentElement?.localName;
   if (root !== "urlset" && root !== "sitemapindex") return null;
-  const child = (el: Element, name: string) => Array.from(el.getElementsByTagName("*")).find((e) => e.localName === name)?.textContent?.trim() || null;
-  const entries = (tag: string) =>
-    Array.from(doc.getElementsByTagName("*"))
-      .filter((e) => e.localName === tag)
-      .map((e) => ({
-        loc: child(e, "loc") ?? "",
-        date: child(e, "publication_date") ?? child(e, "lastmod"),
-        title: child(e, "title"),
-      }))
-      .filter((e) => /^https?:\/\//i.test(e.loc));
+  // 大きなサイトマップ（数万件）でも遅くならないよう、一覧を作らずに順にたどる
+  const find = (el: Element, name: string): Element | null => {
+    for (let c = el.firstElementChild; c; c = c.nextElementSibling) {
+      const hit = c.localName === name ? c : find(c, name);
+      if (hit) return hit;
+    }
+    return null;
+  };
+  const child = (el: Element, name: string) => find(el, name)?.textContent?.trim() || null;
+  const entries = (tag: string) => {
+    const out: SitemapEntry[] = [];
+    for (let e = doc.documentElement.firstElementChild; e; e = e.nextElementSibling) {
+      if (e.localName !== tag) continue;
+      const loc = child(e, "loc") ?? "";
+      if (/^https?:\/\//i.test(loc)) out.push({ loc, date: child(e, "publication_date") ?? child(e, "lastmod"), title: child(e, "title") });
+    }
+    return out;
+  };
   return root === "urlset" ? { urls: entries("url"), sitemaps: [] } : { urls: [], sitemaps: entries("sitemap") };
 }
 

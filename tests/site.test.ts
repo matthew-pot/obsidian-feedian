@@ -170,3 +170,13 @@ describe("article pages", () => {
     expect(titleFromUrl("https://example.org/research/daily-update-december-14.html")).toBe("Daily update december 14");
   });
 });
+
+describe("large sitemaps", () => {
+  it("reads tens of thousands of pages without freezing", () => {
+    const url = (i: number) => `<url><loc>https://example.org/news/${i}</loc><image:image><image:loc>https://example.org/${i}.jpg</image:loc></image:image><lastmod>2026-12-01</lastmod></url>`;
+    const xml = `<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">${Array.from({ length: 20000 }, (_, i) => url(i)).join("")}</urlset>`;
+    const urls = parseSitemap(xml)?.urls ?? [];
+    expect(urls).toHaveLength(20000);
+    expect(urls[19999]).toEqual({ loc: "https://example.org/news/19999", date: "2026-12-01", title: null });
+  }, 10000);
+});
