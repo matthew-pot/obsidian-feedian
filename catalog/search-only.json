@@ -1,5 +1,5 @@
 {
-  "version": "2026-12-20T06:52:41.000Z",
+  "version": "2026-12-20T09:27:39.714Z",
   "feeds": [
     {
       "id": "aljazeera-net-aljazeerarss-a7c186be-1baa-4bd4-9d80-a84db769f",
@@ -101,7 +101,10 @@
       "status": "trial",
       "addedAt": "2026-12-13",
       "lastPublished": "2026-12-19",
-      "failures": 0
+      "failures": 0,
+      "blockedIn": [
+        "CN"
+      ]
     },
     {
       "id": "youtube-com-feeds-videos-xml",
@@ -121,7 +124,10 @@
       "status": "trial",
       "addedAt": "2026-12-13",
       "lastPublished": "2026-12-19",
-      "failures": 0
+      "failures": 0,
+      "blockedIn": [
+        "CN"
+      ]
     },
     {
       "id": "youtube-com-feeds-videos-xml",
@@ -141,7 +147,10 @@
       "status": "trial",
       "addedAt": "2026-12-13",
       "lastPublished": "2026-12-20",
-      "failures": 0
+      "failures": 0,
+      "blockedIn": [
+        "CN"
+      ]
     },
     {
       "id": "youtube-com-feeds-videos-xml",
@@ -161,7 +170,10 @@
       "status": "trial",
       "addedAt": "2026-12-13",
       "lastPublished": "2026-12-10",
-      "failures": 0
+      "failures": 0,
+      "blockedIn": [
+        "CN"
+      ]
     },
     {
       "id": "aljazeera-com-xml-rss-all-xml",
@@ -181,6 +193,105 @@
       "status": "trial",
       "addedAt": "2026-12-13",
       "lastPublished": "2026-12-20",
+      "failures": 0
+    },
+    {
+      "id": "bing-com-news-search",
+      "url": "https://www.bing.com/news/search?q=site%3Aicc-cricket.com&format=rss&mkt=en-US&qft=sortbydate%3D%221%22",
+      "title": "International Cricket Council",
+      "siteUrl": "https://www.icc-cricket.com/",
+      "lang": "en",
+      "region": "",
+      "kind": "article",
+      "nature": "official",
+      "tags": [
+        "sports",
+        "cricket"
+      ],
+      "fulltext": "none",
+      "perDay": 5.5,
+      "status": "trial",
+      "addedAt": "2026-12-20",
+      "lastPublished": "2026-12-20",
+      "failures": 0
+    },
+    {
+      "id": "bing-com-news-search",
+      "url": "https://www.bing.com/news/search?q=site%3Aworldarchery.sport&format=rss&mkt=en-US&qft=sortbydate%3D%221%22",
+      "title": "World Archery",
+      "siteUrl": "https://www.worldarchery.sport/",
+      "lang": "en",
+      "region": "",
+      "kind": "article",
+      "nature": "official",
+      "tags": [
+        "sports"
+      ],
+      "fulltext": "none",
+      "perDay": 1,
+      "status": "trial",
+      "addedAt": "2026-12-20",
+      "lastPublished": "2026-12-18",
+      "failures": 0
+    },
+    {
+      "id": "bing-com-news-search",
+      "url": "https://www.bing.com/news/search?q=site%3Awri.org&format=rss&mkt=en-US&qft=sortbydate%3D%221%22",
+      "title": "World Resources Institute",
+      "siteUrl": "https://www.wri.org/",
+      "lang": "en",
+      "region": "",
+      "kind": "article",
+      "nature": "official",
+      "tags": [
+        "environment",
+        "climate"
+      ],
+      "fulltext": "none",
+      "perDay": 0,
+      "status": "trial",
+      "addedAt": "2026-12-20",
+      "lastPublished": "2026-12-14",
+      "failures": 0
+    },
+    {
+      "id": "bing-com-news-search",
+      "url": "https://www.bing.com/news/search?q=site%3Aeurohandball.com&format=rss&mkt=en-US&qft=sortbydate%3D%221%22",
+      "title": "European Handball Federation",
+      "siteUrl": "https://www.eurohandball.com/",
+      "lang": "en",
+      "region": "",
+      "kind": "article",
+      "nature": "official",
+      "tags": [
+        "sports",
+        "handball"
+      ],
+      "fulltext": "none",
+      "perDay": 11,
+      "status": "trial",
+      "addedAt": "2026-12-20",
+      "lastPublished": "2026-12-19",
+      "failures": 0
+    },
+    {
+      "id": "bing-com-news-search",
+      "url": "https://www.bing.com/news/search?q=site%3Amuseumsassociation.org&format=rss&mkt=en-US&qft=sortbydate%3D%221%22",
+      "title": "Museums Association",
+      "siteUrl": "https://www.museumsassociation.org/",
+      "lang": "en",
+      "region": "GB",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "culture-humanities",
+        "museums"
+      ],
+      "fulltext": "none",
+      "perDay": 0.1,
+      "status": "trial",
+      "addedAt": "2026-12-20",
+      "lastPublished": "2026-12-18",
       "failures": 0
     },
     {
@@ -1059,6 +1170,86 @@
       "failures": 0
     },
     {
+      "id": "classicfm-com-sitemap-xml",
+      "url": "https://www.classicfm.com/sitemap.xml",
+      "title": "Classic FM",
+      "siteUrl": "https://www.classicfm.com/",
+      "lang": "en",
+      "region": "GB",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "music",
+        "classical-music"
+      ],
+      "fulltext": "page",
+      "watch": "sitemap",
+      "status": "trial",
+      "addedAt": "2026-12-20",
+      "lastPublished": null,
+      "failures": 0
+    },
+    {
+      "id": "europeantour-com-dpworld-tour-news",
+      "url": "https://www.europeantour.com/dpworld-tour/news",
+      "title": "DP World Tour",
+      "siteUrl": "https://www.europeantour.com/",
+      "lang": "en",
+      "region": "",
+      "kind": "article",
+      "nature": "official",
+      "tags": [
+        "sports",
+        "golf"
+      ],
+      "fulltext": "page",
+      "watch": "page",
+      "status": "trial",
+      "addedAt": "2026-12-20",
+      "lastPublished": null,
+      "failures": 0
+    },
+    {
+      "id": "fiba-basketball-en-news",
+      "url": "https://www.fiba.basketball/en/news",
+      "title": "FIBA",
+      "siteUrl": "https://www.fiba.basketball/",
+      "lang": "en",
+      "region": "",
+      "kind": "article",
+      "nature": "official",
+      "tags": [
+        "sports",
+        "basketball"
+      ],
+      "fulltext": "page",
+      "watch": "page",
+      "status": "trial",
+      "addedAt": "2026-12-20",
+      "lastPublished": null,
+      "failures": 0
+    },
+    {
+      "id": "iea-org-news",
+      "url": "https://www.iea.org/news",
+      "title": "International Energy Agency",
+      "siteUrl": "https://www.iea.org/",
+      "lang": "en",
+      "region": "",
+      "kind": "article",
+      "nature": "official",
+      "tags": [
+        "environment",
+        "energy"
+      ],
+      "fulltext": "page",
+      "watch": "page",
+      "status": "trial",
+      "addedAt": "2026-12-20",
+      "lastPublished": null,
+      "failures": 0
+    },
+    {
       "id": "japan-forward-com-feed",
       "url": "https://japan-forward.com/feed/",
       "title": "JAPAN Forward (Sankei)",
@@ -1076,6 +1267,27 @@
       "status": "trial",
       "addedAt": "2026-12-20",
       "lastPublished": "2026-12-19",
+      "failures": 0
+    },
+    {
+      "id": "ligo-caltech-edu-news",
+      "url": "https://www.ligo.caltech.edu/news",
+      "title": "LIGO",
+      "siteUrl": "https://www.ligo.caltech.edu/",
+      "lang": "en",
+      "region": "",
+      "kind": "article",
+      "nature": "official",
+      "tags": [
+        "science",
+        "physics",
+        "space-astronomy"
+      ],
+      "fulltext": "page",
+      "watch": "page",
+      "status": "trial",
+      "addedAt": "2026-12-20",
+      "lastPublished": null,
       "failures": 0
     },
     {
@@ -1217,7 +1429,10 @@
       "addedAt": "2026-12-13",
       "lastPublished": "2026-12-14",
       "failures": 0,
-      "ownership": "state"
+      "ownership": "state",
+      "blockedIn": [
+        "CN"
+      ]
     },
     {
       "id": "antaranews-com-rss-terkini-xml",
@@ -1318,7 +1533,10 @@
       "status": "trial",
       "addedAt": "2026-12-20",
       "lastPublished": "2026-12-19",
-      "failures": 0
+      "failures": 0,
+      "blockedIn": [
+        "CN"
+      ]
     },
     {
       "id": "chinanews-com-cn-rss-chuangyi-xml",
@@ -1542,7 +1760,10 @@
       "status": "trial",
       "addedAt": "2026-12-13",
       "lastPublished": "2026-12-20",
-      "failures": 0
+      "failures": 0,
+      "blockedIn": [
+        "CN"
+      ]
     }
   ]
 }

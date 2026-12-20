@@ -36,6 +36,27 @@ function first(re, s) {
   return m ? decode(m[1]) : "";
 }
 
+/** サイトマップなら住所が、ページなら記事らしい長さの名前のリンクが、3件以上あればよい。題とサイトは候補に書いたものを使う */
+function checkWatched(entry, res, text) {
+  const isMap = /<(urlset|sitemapindex)[\s>]/i.test(text);
+  if (isMap !== (entry.watch === "sitemap")) throw new Error("not a " + entry.watch);
+  const host = new URL(entry.url).hostname;
+  const links = isMap
+    ? [...text.matchAll(/<loc>\s*([^<\s]+)/gi)].map((m) => m[1])
+    : [...text.matchAll(/<a\b[^>]*href=["']([^"'#]+)/gi)]
+        .filter((m) => URL.canParse(decode(m[1]), entry.url))
+        .map((m) => new URL(decode(m[1]), entry.url))
+        .filter((u) => u.hostname === host && u.pathname.split("/").pop().length >= 10)
+        .map((u) => u.href);
+  res.items = new Set(links).size;
+  if (res.items < 3) throw new Error("no article links");
+  const dates = isMap ? [...text.matchAll(/<(?:lastmod|(?:\w+:)?publication_date)>\s*([^<\s]+)/gi)].map((m) => Date.parse(m[1])).filter((n) => !Number.isNaN(n)) : [];
+  res.lastPublished = dates.length ? new Date(dates.reduce((a, b) => Math.max(a, b))).toISOString() : null;
+  res.fulltext = entry.fulltext ?? "page";
+  res.ok = true;
+  return res;
+}
+
 async function check(entry) {
   const res = { ...entry, ok: false };
   try {
@@ -46,6 +67,8 @@ async function check(entry) {
     res.status = r.status;
     if (!r.ok) throw new Error(`HTTP ${r.status}`);
     const xml = await r.text();
+    // フィードの無いサイト（watch）：url はサイトマップか、記事の並ぶページ。記事のリンクが残っているかだけを見る
+    if (entry.watch) return checkWatched(entry, res, xml);
     const kind = /<rss[\s>]/i.test(xml) ? "rss" : /<feed[\s>]/i.test(xml) ? "atom" : /<rdf:RDF/i.test(xml) ? "rdf" : null;
     if (!kind) throw new Error("not a feed");
     const items = xml.match(kind === "atom" ? /<entry[\s>][\s\S]*?<\/entry>/gi : /<item[\s>][\s\S]*?<\/item>/gi) ?? [];

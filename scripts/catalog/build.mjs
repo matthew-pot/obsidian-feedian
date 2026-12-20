@@ -49,6 +49,8 @@ for (const r of results) {
     tags: r.tags,
     fulltext: kind === "video" ? "feed" : r.fulltext,
     ...(r.perDay !== undefined ? { perDay: r.perDay } : prev?.perDay !== undefined ? { perDay: prev.perDay } : {}),
+    // フィードの無いサイトの、更新の見つけ方（検索のみの一覧だけ）
+    ...(r.watch ? { watch: r.watch } : {}),
     status: stale ? "stopped" : !prev || (prev.status === "trial" && !trialOver(prev.addedAt)) ? "trial" : "active",
     addedAt: prev?.addedAt ?? checkedAt.slice(0, 10),
     lastPublished: r.lastPublished?.slice(0, 10) ?? null,

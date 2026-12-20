@@ -33,6 +33,12 @@ list.forEach((c, i) => {
     if (!/search-only/.test(path)) err("news search feeds belong in search-only-candidates.json");
     if (!c.title || !c.siteUrl || c.fulltext !== "none") err('news search feeds need title, siteUrl and fulltext "none"');
   }
+  // フィードの無いサイト：この区別を知らない古い版が購読しないよう、検索のみの一覧だけに置く
+  if (c.watch !== undefined) {
+    if (!["sitemap", "page"].includes(c.watch)) err("watch must be sitemap or page");
+    if (!/search-only/.test(path)) err("sites without a feed (watch) belong in search-only-candidates.json");
+    if (!c.title || !c.siteUrl) err("sites without a feed need title and siteUrl");
+  }
   if (c.fulltext !== undefined && c.fulltext !== "none") err('fulltext may only be "none" (leave it out otherwise)');
   if (!LANGS.includes(c.lang)) err(`lang must be one of ${LANGS.join(", ")}`);
   if (typeof c.region !== "string") err('region is required ("" for international)');

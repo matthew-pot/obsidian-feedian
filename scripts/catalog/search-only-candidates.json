@@ -993,5 +993,145 @@
       "environment",
       "nature"
     ]
+  },
+  {
+    "url": "https://www.bing.com/news/search?q=site%3Aicc-cricket.com&format=rss&mkt=en-US&qft=sortbydate%3D%221%22",
+    "siteUrl": "https://www.icc-cricket.com/",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "official",
+    "title": "International Cricket Council",
+    "fulltext": "none",
+    "tags": [
+      "sports",
+      "cricket"
+    ]
+  },
+  {
+    "url": "https://www.bing.com/news/search?q=site%3Aworldarchery.sport&format=rss&mkt=en-US&qft=sortbydate%3D%221%22",
+    "siteUrl": "https://www.worldarchery.sport/",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "official",
+    "title": "World Archery",
+    "fulltext": "none",
+    "tags": [
+      "sports"
+    ]
+  },
+  {
+    "url": "https://www.bing.com/news/search?q=site%3Awri.org&format=rss&mkt=en-US&qft=sortbydate%3D%221%22",
+    "siteUrl": "https://www.wri.org/",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "official",
+    "title": "World Resources Institute",
+    "fulltext": "none",
+    "tags": [
+      "environment",
+      "climate"
+    ]
+  },
+  {
+    "url": "https://www.bing.com/news/search?q=site%3Aeurohandball.com&format=rss&mkt=en-US&qft=sortbydate%3D%221%22",
+    "siteUrl": "https://www.eurohandball.com/",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "official",
+    "title": "European Handball Federation",
+    "fulltext": "none",
+    "tags": [
+      "sports",
+      "handball"
+    ]
+  },
+  {
+    "url": "https://www.bing.com/news/search?q=site%3Amuseumsassociation.org&format=rss&mkt=en-US&qft=sortbydate%3D%221%22",
+    "siteUrl": "https://www.museumsassociation.org/",
+    "lang": "en",
+    "region": "GB",
+    "kind": "article",
+    "nature": "media",
+    "title": "Museums Association",
+    "fulltext": "none",
+    "tags": [
+      "culture-humanities",
+      "museums"
+    ]
+  },
+  {
+    "url": "https://www.europeantour.com/dpworld-tour/news",
+    "siteUrl": "https://www.europeantour.com/",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "official",
+    "title": "DP World Tour",
+    "watch": "page",
+    "tags": [
+      "sports",
+      "golf"
+    ]
+  },
+  {
+    "url": "https://www.fiba.basketball/en/news",
+    "siteUrl": "https://www.fiba.basketball/",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "official",
+    "title": "FIBA",
+    "watch": "page",
+    "tags": [
+      "sports",
+      "basketball"
+    ]
+  },
+  {
+    "url": "https://www.ligo.caltech.edu/news",
+    "siteUrl": "https://www.ligo.caltech.edu/",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "official",
+    "title": "LIGO",
+    "watch": "page",
+    "tags": [
+      "science",
+      "physics",
+      "space-astronomy"
+    ]
+  },
+  {
+    "url": "https://www.classicfm.com/sitemap.xml",
+    "siteUrl": "https://www.classicfm.com/",
+    "lang": "en",
+    "region": "GB",
+    "kind": "article",
+    "nature": "media",
+    "title": "Classic FM",
+    "watch": "sitemap",
+    "tags": [
+      "music",
+      "classical-music"
+    ]
+  },
+  {
+    "url": "https://www.iea.org/news",
+    "siteUrl": "https://www.iea.org/",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "official",
+    "title": "International Energy Agency",
+    "watch": "page",
+    "tags": [
+      "environment",
+      "energy"
+    ]
   }
 ]

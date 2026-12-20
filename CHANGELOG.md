@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.46.1 — 2026-12-20
+
+- **Feedian no longer reads the pages of 72 more sites** in the catalog (93 feeds). Their terms forbid or restrict automated reading, they refused our check or asked for proof of being human, or their robots.txt closes the whole site to automated readers. Headlines and summaries still arrive through the feeds as before; open the original to read the rest. This also applies to feeds you already follow.
+- **15 organizations and outlets that have no general news feed.** Suggested like any other feed: CDC Newsroom, and the YouTube channels of Boston Consulting Group, Penguin Books UK, the FIA World Endurance Championship and BrainFacts.org. Found only when you search: the International Cricket Council, World Archery, the World Resources Institute, the European Handball Federation and the Museums Association (through Bing News), and the DP World Tour, FIBA, LIGO, Classic FM and the International Energy Agency (Feedian watches their news pages or sitemap).
+
 ## 0.46.0 — 2026-12-20
 
 - **Better suggestions in mainland China.** If China is first in your list of countries and regions, Feedian no longer suggests or automatically subscribes to feeds that probably cannot be reached there without a VPN: YouTube, the BBC, The New York Times and others, 997 in all. You can still find them by searching. Feeds you already follow stay as they are, and nothing changes if another country is first.
