@@ -64,6 +64,39 @@ export function searchOnlyCatalog(c: Catalog): Catalog {
   return currentCatalog({ ...c, feeds: c.feeds.filter(known) });
 }
 
+/** 住所のサイト（ホスト名。www. は除く）。住所として読めなければ "" */
+function siteOf(url: string | undefined): string {
+  try {
+    return new URL(url ?? "").hostname.replace(/^www\./, "");
+  } catch {
+    return "";
+  }
+}
+
+/**
+ * 記事のページを読んではいけないもの（カタログの fulltext "none"：規約で禁じるか、自動の読み込みを断るサイト）。
+ * 購読は、追加したときの fulltext を覚えたままなので、ページを読む前にカタログとも照らし合わせる。
+ * ニュースの検索など、別のフィードから届いた同じサイトの記事も、記事のサイトで見分ける
+ */
+export class ClosedPages {
+  private feeds = new Set<string>();
+  private sites = new Set<string>();
+
+  constructor(feeds: readonly CatalogFeed[]) {
+    for (const f of feeds) {
+      if (f.fulltext !== "none") continue;
+      this.feeds.add(f.url);
+      const site = siteOf(f.siteUrl || f.url);
+      if (site) this.sites.add(site);
+    }
+  }
+
+  /** feedUrl のフィードから届いた記事などで、pageUrl のページを読んではいけないか */
+  has(feedUrl: string | undefined, pageUrl: string | undefined): boolean {
+    return (!!feedUrl && this.feeds.has(feedUrl)) || this.sites.has(siteOf(pageUrl));
+  }
+}
+
 export interface LanguageWeight {
   lang: string;
   weight: number;

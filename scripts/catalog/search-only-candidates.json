@@ -8,7 +8,8 @@
     "ownership": "state",
     "tags": [
       "world-news"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://www.antaranews.com/rss/terkini.xml",
@@ -145,7 +146,8 @@
       "politics-society",
       "general-news"
     ],
-    "ownership": "state"
+    "ownership": "state",
+    "fulltext": "none"
   },
   {
     "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULF6of7UYhctnYmqABjUqzuxw",
@@ -201,7 +203,8 @@
     "ownership": "state",
     "tags": [
       "world-news"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULFCv1Pd24oPErw5S7zJWltnQ",
@@ -262,7 +265,8 @@
       "politics-society",
       "general-news"
     ],
-    "title": "Fox News – U.S."
+    "title": "Fox News – U.S.",
+    "fulltext": "none"
   },
   {
     "url": "https://moxie.foxnews.com/google-publisher/politics.xml",
@@ -274,7 +278,8 @@
       "politics-society",
       "domestic-politics"
     ],
-    "title": "Fox News – Politics"
+    "title": "Fox News – Politics",
+    "fulltext": "none"
   },
   {
     "url": "https://moxie.foxnews.com/google-publisher/world.xml",
@@ -286,7 +291,8 @@
       "politics-society",
       "world-news"
     ],
-    "title": "Fox News – World"
+    "title": "Fox News – World",
+    "fulltext": "none"
   },
   {
     "url": "https://assets.wor.jp/rss/rdf/sankei/flash.rdf",
@@ -298,7 +304,8 @@
       "politics-society",
       "general-news"
     ],
-    "title": "産経新聞"
+    "title": "産経新聞",
+    "fulltext": "none"
   },
   {
     "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULF1zYGo1jIIjMVDTLL3dydow",
@@ -322,7 +329,8 @@
       "politics-society",
       "general-news"
     ],
-    "title": "JAPAN Forward (Sankei)"
+    "title": "JAPAN Forward (Sankei)",
+    "fulltext": "none"
   },
   {
     "url": "https://www.nippon.com/ja/feed/",

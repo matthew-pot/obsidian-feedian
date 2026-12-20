@@ -8,7 +8,8 @@
     "tags": [
       "technology",
       "science"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://www.theverge.com/rss/index.xml",
@@ -19,7 +20,8 @@
     "tags": [
       "technology",
       "gadgets"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://www.wired.com/feed/rss",
@@ -30,7 +32,8 @@
     "tags": [
       "technology",
       "science"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://techcrunch.com/feed/",
@@ -41,7 +44,8 @@
     "tags": [
       "technology",
       "startups"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://hnrss.org/frontpage",
@@ -115,7 +119,8 @@
     "nature": "media",
     "tags": [
       "web-dev"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://huggingface.co/blog/feed.xml",
@@ -159,7 +164,8 @@
       "science",
       "physics",
       "biology"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://www.sciencedaily.com/rss/all.xml",
@@ -191,7 +197,8 @@
     "tags": [
       "health",
       "medicine"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://feeds.bbci.co.uk/news/business/rss.xml",
@@ -203,7 +210,8 @@
     "tags": [
       "business",
       "finance"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://feeds.bbci.co.uk/news/world/rss.xml",
@@ -216,7 +224,8 @@
       "politics-society",
       "world-news",
       "general-news"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://aeon.co/feed.rss",
@@ -227,7 +236,8 @@
     "tags": [
       "philosophy",
       "culture-humanities"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://www.smashingmagazine.com/feed/",
@@ -271,7 +281,8 @@
     "nature": "media",
     "tags": [
       "video-games"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://www.rockpapershotgun.com/feed",
@@ -292,7 +303,8 @@
     "ownership": "public",
     "tags": [
       "sports"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://www.theguardian.com/food/rss",
@@ -323,7 +335,8 @@
     "tags": [
       "education",
       "edtech"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://hackaday.com/blog/feed/",
@@ -344,7 +357,8 @@
     "nature": "media",
     "tags": [
       "photography"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://rss.itmedia.co.jp/rss/2.0/itmedia_all.xml",
@@ -541,7 +555,8 @@
     "ownership": "public",
     "tags": [
       "world-news"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://www.bloter.net/rss/allArticle.xml",
@@ -562,7 +577,8 @@
     "tags": [
       "technology",
       "productivity"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://www.ifanr.com/feed",
@@ -584,7 +600,8 @@
     "ownership": "public",
     "tags": [
       "world-news"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://technews.tw/feed/",
@@ -605,7 +622,8 @@
     "ownership": "public",
     "tags": [
       "world-news"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://feeds.elpais.com/mrss-s/pages/ep/site/elpais.com/portada",
@@ -638,7 +656,8 @@
     "ownership": "public",
     "tags": [
       "world-news"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://g1.globo.com/rss/g1/",
@@ -659,7 +678,8 @@
     "nature": "media",
     "tags": [
       "technology"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://feeds.bbci.co.uk/portuguese/rss.xml",
@@ -670,7 +690,8 @@
     "ownership": "public",
     "tags": [
       "world-news"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://feeds.bbci.co.uk/arabic/rss.xml",
@@ -681,7 +702,8 @@
     "ownership": "public",
     "tags": [
       "world-news"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://feeds.bbci.co.uk/hindi/rss.xml",
@@ -692,7 +714,8 @@
     "ownership": "public",
     "tags": [
       "world-news"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://feeds.bbci.co.uk/indonesia/rss.xml",
@@ -703,7 +726,8 @@
     "ownership": "public",
     "tags": [
       "world-news"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://www.lemonde.fr/rss/une.xml",
@@ -758,7 +782,8 @@
     "nature": "media",
     "tags": [
       "science"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://www.ansa.it/sito/ansait_rss.xml",
@@ -769,7 +794,8 @@
     "tags": [
       "politics-society",
       "general-news"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://www.wired.it/feed/rss",
@@ -790,7 +816,8 @@
     "tags": [
       "health",
       "medicine"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://sciencebasedmedicine.org/feed/",
@@ -896,7 +923,8 @@
     "tags": [
       "architecture",
       "design-art"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://variety.com/feed/",
@@ -907,7 +935,8 @@
     "tags": [
       "film",
       "tv"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://pitchfork.com/rss/news/",
@@ -917,7 +946,8 @@
     "nature": "media",
     "tags": [
       "music"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://www.rogerebert.com/feed",
@@ -927,7 +957,8 @@
     "nature": "media",
     "tags": [
       "film"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://www.animenewsnetwork.com/news/rss.xml",
@@ -947,7 +978,8 @@
     "nature": "media",
     "tags": [
       "home"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://www.thekitchn.com/main.rss",
@@ -957,7 +989,8 @@
     "nature": "media",
     "tags": [
       "food-cooking"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://lifehacker.com/feed/rss",
@@ -967,7 +1000,8 @@
     "nature": "media",
     "tags": [
       "productivity"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://www.atlasobscura.com/feeds/latest",
@@ -977,7 +1011,8 @@
     "nature": "media",
     "tags": [
       "travel"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://www.nomadicmatt.com/feed/",
@@ -997,7 +1032,8 @@
     "nature": "media",
     "tags": [
       "travel"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://hechingerreport.org/feed/",
@@ -1028,7 +1064,8 @@
     "tags": [
       "education",
       "higher-ed"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://rss.itmedia.co.jp/rss/2.0/aiplus.xml",
@@ -1100,7 +1137,8 @@
     "nature": "media",
     "tags": [
       "business"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://rss.itmedia.co.jp/rss/2.0/business.xml",
@@ -1121,7 +1159,8 @@
     "tags": [
       "politics-society",
       "general-news"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://mainichi.jp/rss/etc/mainichi-flash.rss",
@@ -1142,7 +1181,8 @@
     "nature": "media",
     "tags": [
       "culture-humanities"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://hon.jp/news/feed",
@@ -1363,7 +1403,8 @@
     "nature": "media",
     "tags": [
       "business"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://www.hankyung.com/feed/finance",
@@ -1373,7 +1414,8 @@
     "nature": "media",
     "tags": [
       "finance"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://www.blockmedia.co.kr/feed",
@@ -1413,7 +1455,8 @@
     "nature": "media",
     "tags": [
       "entertainment"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://www.inven.co.kr/webzine/news/rss.php",
@@ -1463,7 +1506,8 @@
     "nature": "media",
     "tags": [
       "lifestyle"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://www.traveltimes.co.kr/rss/allArticle.xml",
@@ -1737,7 +1781,8 @@
     "nature": "media",
     "tags": [
       "technology"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://www.amarujala.com/rss/business.xml",
@@ -1747,7 +1792,8 @@
     "nature": "news",
     "tags": [
       "business"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://www.amarujala.com/rss/sports.xml",
@@ -1757,7 +1803,8 @@
     "nature": "news",
     "tags": [
       "sports"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://www.amarujala.com/rss/entertainment.xml",
@@ -1767,7 +1814,8 @@
     "nature": "news",
     "tags": [
       "entertainment"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://www.amarujala.com/rss/lifestyle.xml",
@@ -1777,7 +1825,8 @@
     "nature": "news",
     "tags": [
       "lifestyle"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://www.amarujala.com/rss/education.xml",
@@ -1787,7 +1836,8 @@
     "nature": "news",
     "tags": [
       "education"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://feeds.feedburner.com/ndtvkhabar-latest",
@@ -1880,7 +1930,8 @@
     "nature": "media",
     "tags": [
       "sports"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://www.skysports.com/rss/12040",
@@ -1950,7 +2001,8 @@
     "nature": "media",
     "tags": [
       "culture-humanities"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://www.khan.co.kr/rss/rssdata/life_news.xml",
@@ -1960,7 +2012,8 @@
     "nature": "media",
     "tags": [
       "lifestyle"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://www.leiphone.com/feed",
@@ -2033,7 +2086,8 @@
     "nature": "news",
     "tags": [
       "lifestyle"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://www.nok6a.net/feed/",
@@ -2053,7 +2107,8 @@
     "nature": "media",
     "tags": [
       "video-games"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://feeds.skynews.com/feeds/rss/uk.xml",
@@ -2064,7 +2119,8 @@
     "tags": [
       "politics-society",
       "general-news"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://feeds.skynews.com/feeds/rss/business.xml",
@@ -2074,7 +2130,8 @@
     "nature": "news",
     "tags": [
       "business"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://www.independent.co.uk/news/uk/rss",
@@ -2095,7 +2152,8 @@
     "nature": "media",
     "tags": [
       "personal-finance"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://www.moneysavingexpert.com/news/feeds/news.rss",
@@ -2105,7 +2163,8 @@
     "nature": "media",
     "tags": [
       "personal-finance"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://www.nme.com/feed",
@@ -2145,7 +2204,8 @@
     "nature": "media",
     "tags": [
       "business"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://www.livemint.com/rss/markets",
@@ -2155,7 +2215,8 @@
     "nature": "media",
     "tags": [
       "investing"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://www.espncricinfo.com/rss/content/story/feeds/0.xml",
@@ -2166,7 +2227,8 @@
     "tags": [
       "sports",
       "cricket"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://feeds.feedburner.com/ScrollinArticles.rss",
@@ -2379,7 +2441,8 @@
     "nature": "media",
     "tags": [
       "health"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://feeds.footballco.com/kooora/feed/6p5bsxot7te8yick",
@@ -2389,7 +2452,8 @@
     "nature": "media",
     "tags": [
       "football"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://www.bhaskar.com/rss-v1--category-1051.xml",
@@ -2399,7 +2463,8 @@
     "nature": "news",
     "tags": [
       "business"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://www.bhaskar.com/rss-v1--category-1053.xml",
@@ -2409,7 +2474,8 @@
     "nature": "news",
     "tags": [
       "sports"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://www.bhaskar.com/rss-v1--category-1061.xml",
@@ -2420,7 +2486,8 @@
     "tags": [
       "politics-society",
       "general-news"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://www.bhaskar.com/rss-v1--category-11215.xml",
@@ -2430,7 +2497,8 @@
     "nature": "news",
     "tags": [
       "film"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://www.bhaskar.com/rss-v1--category-11945.xml",
@@ -2440,7 +2508,8 @@
     "nature": "news",
     "tags": [
       "education"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://www.bhaskar.com/rss-v1--category-7911.xml",
@@ -2451,7 +2520,8 @@
     "tags": [
       "science",
       "health"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://www.amarujala.com/rss/world-news.xml",
@@ -2461,7 +2531,8 @@
     "nature": "news",
     "tags": [
       "world-news"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://www.ithome.com/rss/",
@@ -2645,7 +2716,8 @@
     "nature": "news",
     "tags": [
       "travel"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://www.amarujala.com/rss/kavya.xml",
@@ -2656,7 +2728,8 @@
     "tags": [
       "literature",
       "culture-humanities"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://finance.technews.tw/feed/",
@@ -2722,7 +2795,8 @@
     "tags": [
       "technology",
       "science"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://arabic.cnn.com/api/v1/rss/travel/rss.xml",
@@ -2966,7 +3040,8 @@
     "nature": "media",
     "tags": [
       "crypto"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://www.cronista.com/files/rss/finanzas.xml",
@@ -3010,7 +3085,8 @@
     "tags": [
       "politics-society",
       "general-news"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://www.jornada.com.mx/rss/edicion.xml",
@@ -3021,7 +3097,8 @@
     "tags": [
       "politics-society",
       "general-news"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://www.lanacion.com.ar/arc/outboundfeeds/rss/?outputType=xml",
@@ -3144,7 +3221,8 @@
     "nature": "news",
     "tags": [
       "sports"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://www.ole.com.ar/rss/ultimas-noticias/",
@@ -3196,7 +3274,8 @@
     "tags": [
       "lifestyle",
       "local"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://www.lanacion.com.ar/arc/outboundfeeds/rss/category/lifestyle/?outputType=xml",
@@ -3358,7 +3437,8 @@
     "nature": "media",
     "tags": [
       "data-science"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://mittechreview.com.br/feed/",
@@ -3369,7 +3449,8 @@
     "tags": [
       "ai-data",
       "technology"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://revistapesquisa.fapesp.br/feed/",
@@ -3453,7 +3534,8 @@
     "nature": "media",
     "tags": [
       "business"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://eco.sapo.pt/feed/",
@@ -3493,7 +3575,8 @@
     "nature": "media",
     "tags": [
       "politics-society"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://observador.pt/feed/",
@@ -3691,7 +3774,8 @@
     "tags": [
       "diy-electronics",
       "embedded"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://blog.eletrogate.com/feed/",
@@ -3792,7 +3876,8 @@
     "nature": "media",
     "tags": [
       "startups"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://www.cnbcindonesia.com/market/rss",
@@ -3964,7 +4049,8 @@
     "nature": "personal",
     "tags": [
       "technology"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://linuxfr.org/news.atom",
@@ -4005,7 +4091,8 @@
     "tags": [
       "ai-data",
       "marketing"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://www.futura-sciences.com/rss/actualites.xml",
@@ -4055,7 +4142,8 @@
     "nature": "media",
     "tags": [
       "environment"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://www.revolution-energetique.com/feed/",
@@ -4127,7 +4215,8 @@
     "tags": [
       "politics-society",
       "general-news"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://ici.radio-canada.ca/rss/4159",
@@ -4172,7 +4261,8 @@
     "tags": [
       "design-art",
       "fine-art"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://www.etapes.com/feed",
@@ -4234,7 +4324,8 @@
     "nature": "media",
     "tags": [
       "sports"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://www.francetvinfo.fr/sports.rss",
@@ -4543,7 +4634,8 @@
     "tags": [
       "politics-society",
       "general-news"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://www.derstandard.at/rss",
@@ -4766,7 +4858,8 @@
     "tags": [
       "education",
       "higher-ed"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://www.heise.de/make/rss/hardware-hacks-atom.xml",
@@ -4927,7 +5020,8 @@
     "nature": "media",
     "tags": [
       "investing"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://www.ilfattoquotidiano.it/feed/",
@@ -5085,7 +5179,8 @@
     "nature": "media",
     "tags": [
       "travel"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://www.zingarate.com/feed",
@@ -5095,7 +5190,8 @@
     "nature": "media",
     "tags": [
       "travel"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://www.orizzontescuola.it/feed/",
@@ -5157,7 +5253,8 @@
     "tags": [
       "technology",
       "gadgets"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://aawsat.com/feed/economy",
@@ -5200,7 +5297,8 @@
     "tags": [
       "politics-society",
       "general-news"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://www.rnz.co.nz/rss/political.xml",
@@ -5222,7 +5320,8 @@
     "tags": [
       "politics-society",
       "general-news"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://www.dailymaverick.co.za/dmrss/",
@@ -5328,7 +5427,8 @@
     "nature": "media",
     "tags": [
       "mobile"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://blog.rust-lang.org/feed.xml",
@@ -5368,7 +5468,8 @@
     "nature": "media",
     "tags": [
       "programming-languages"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://arabic.cnn.com/api/v1/rss/rss.xml",
@@ -5453,7 +5554,8 @@
     "nature": "media",
     "tags": [
       "business"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://www.nzherald.co.nz/arc/outboundfeeds/rss/section/business/?outputType=xml",
@@ -5497,7 +5599,8 @@
     "tags": [
       "politics-society",
       "general-news"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://www.businesstimes.com.sg/rss/top-stories",
@@ -5507,7 +5610,8 @@
     "nature": "media",
     "tags": [
       "business"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://www.iol.co.za/rss",
@@ -5518,7 +5622,8 @@
     "tags": [
       "politics-society",
       "general-news"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://www.philstar.com/rss/headlines",
@@ -5588,7 +5693,8 @@
     "nature": "media",
     "tags": [
       "law"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://verfassungsblog.de/feed/",
@@ -5608,7 +5714,8 @@
     "nature": "media",
     "tags": [
       "cars"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://www.motor1.com/rss/articles/all/",
@@ -5618,7 +5725,8 @@
     "nature": "media",
     "tags": [
       "cars"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://www.autocar.co.uk/rss",
@@ -5628,7 +5736,8 @@
     "nature": "media",
     "tags": [
       "cars"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://electrek.co/feed/",
@@ -5659,7 +5768,8 @@
     "nature": "media",
     "tags": [
       "literature"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://9to5mac.com/feed/",
@@ -5732,7 +5842,8 @@
     "nature": "media",
     "tags": [
       "neuroscience"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://www.legalfutures.co.uk/feed",
@@ -5752,7 +5863,8 @@
     "nature": "media",
     "tags": [
       "cars"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://www.channelnewsasia.com/rssfeeds/8395986",
@@ -5764,7 +5876,8 @@
     "tags": [
       "politics-society",
       "general-news"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://newsinfo.inquirer.net/feed",
@@ -5775,7 +5888,8 @@
     "tags": [
       "politics-society",
       "general-news"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://mg.co.za/rss",
@@ -5869,7 +5983,8 @@
     "nature": "personal",
     "tags": [
       "business"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://stratechery.com/feed/",
@@ -5880,7 +5995,8 @@
     "tags": [
       "business",
       "technology"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULFW39zufHfsuGgpLviKh297Q",
@@ -6176,7 +6292,8 @@
     "tags": [
       "programming-languages",
       "software-dev"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://gihyo.jp/feed/rss1",
@@ -6455,7 +6572,8 @@
     "tags": [
       "mobile",
       "gadgets"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://tech.kakao.com/feed/",
@@ -6495,7 +6613,8 @@
     "nature": "media",
     "tags": [
       "law"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://cdn.motorgraph.com/rss/allArticle.xml",
@@ -6568,7 +6687,8 @@
     "tags": [
       "politics-society",
       "general-news"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULFsJ6RuBiTVWRX156FVbeaGg",
@@ -6715,7 +6835,8 @@
     "tags": [
       "film",
       "entertainment"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://www.8world.com/api/v1/rss-outbound-feed?_format=xml&category=201",
@@ -6725,7 +6846,8 @@
     "nature": "news",
     "tags": [
       "sports"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://www.8world.com/api/v1/rss-outbound-feed?_format=xml&category=196",
@@ -6736,7 +6858,8 @@
     "tags": [
       "finance",
       "business"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://www.solidot.org/index.rss",
@@ -6789,7 +6912,8 @@
     "tags": [
       "politics-society",
       "general-news"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://www.appinn.com/feed/",
@@ -6912,7 +7036,8 @@
     "nature": "media",
     "tags": [
       "technology"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://buzzorange.com/techorange/feed/",
@@ -6923,7 +7048,8 @@
     "tags": [
       "technology",
       "business"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://www.gvm.com.tw/rss",
@@ -6944,7 +7070,8 @@
     "tags": [
       "mobile",
       "gadgets"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://feeds.feedburner.com/techbang/daily",
@@ -6975,7 +7102,8 @@
     "tags": [
       "basketball",
       "sports"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://www.inmediahk.net/rss.xml",
@@ -6986,7 +7114,8 @@
     "tags": [
       "politics-society",
       "general-news"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://news.pts.org.tw/xml/newsfeed.xml",
@@ -7008,7 +7137,8 @@
     "tags": [
       "politics-society",
       "general-news"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULF5nwNW4KdC0SzrhF9BXEYOQ",
@@ -7112,7 +7242,8 @@
     "nature": "media",
     "tags": [
       "law"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://letraslibres.com/feed/",
@@ -7195,7 +7326,8 @@
     "tags": [
       "politics-society",
       "general-news"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://www.lasillavacia.com/feed/",
@@ -7227,7 +7359,8 @@
     "tags": [
       "politics-society",
       "general-news"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://www.elmundo.es/rss/googlenews/portada.xml",
@@ -7419,7 +7552,8 @@
     "nature": "media",
     "tags": [
       "law"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://blog.companhiadasletras.com.br/feed/",
@@ -7470,7 +7604,8 @@
     "tags": [
       "politics-society",
       "general-news"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://sapo.pt/rss/destaques",
@@ -7532,7 +7667,8 @@
     "nature": "media",
     "tags": [
       "politics-society"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://www.metropoles.com/feed",
@@ -7543,7 +7679,8 @@
     "tags": [
       "politics-society",
       "general-news"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://www.nexojornal.com.br/rss.xml",
@@ -7706,7 +7843,8 @@
     "tags": [
       "politics-society",
       "general-news"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://www.youm7.com/rss/SectionRss?SectionID=65",
@@ -7748,7 +7886,8 @@
     "nature": "media",
     "tags": [
       "world-news"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://www.annahar.com/rss",
@@ -7779,7 +7918,8 @@
     "tags": [
       "politics-society",
       "general-news"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://www.france24.com/ar/rss",
@@ -7934,7 +8074,8 @@
     "tags": [
       "finance",
       "business"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://www.abplive.com/home/feed",
@@ -7956,7 +8097,8 @@
     "tags": [
       "politics-society",
       "general-news"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://hindi.oneindia.com/rss/hindi-news-fb.xml",
@@ -7967,7 +8109,8 @@
     "tags": [
       "politics-society",
       "general-news"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://www.tv9hindi.com/feed",
@@ -7978,7 +8121,8 @@
     "tags": [
       "politics-society",
       "general-news"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://www.prabhatkhabar.com/feed/",
@@ -8000,7 +8144,8 @@
     "tags": [
       "politics-society",
       "general-news"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULFRWFSbif-RFENbBrSiez1DA",
@@ -8592,7 +8737,8 @@
     "tags": [
       "politics-society",
       "general-news"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://www.letemps.ch/feed/",
@@ -8840,7 +8986,8 @@
     "tags": [
       "cars",
       "energy"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://www.diepresse.com/rss",
@@ -9070,7 +9217,8 @@
     "nature": "media",
     "tags": [
       "gadgets"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://www.tuttoandroid.net/feed/",
@@ -9090,7 +9238,8 @@
     "nature": "media",
     "tags": [
       "science"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://www.lescienze.it/rss",
@@ -9111,7 +9260,8 @@
     "tags": [
       "fitness",
       "nutrition"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://www.diritto.it/feed/",
@@ -9141,7 +9291,8 @@
     "nature": "media",
     "tags": [
       "cars"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://www.istat.it/feed/",
@@ -9338,7 +9489,8 @@
     "nature": "personal",
     "tags": [
       "ai-data"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://aws.amazon.com/blogs/aws/feed/",
@@ -9348,7 +9500,8 @@
     "nature": "official",
     "tags": [
       "devops-cloud"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://magazine.sebastianraschka.com/feed",
@@ -9358,7 +9511,8 @@
     "nature": "personal",
     "tags": [
       "machine-learning"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://changelog.com/feed",
@@ -9438,7 +9592,8 @@
     "nature": "personal",
     "tags": [
       "data-science"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://about.gitlab.com/atom.xml",
@@ -9478,7 +9633,8 @@
     "nature": "personal",
     "tags": [
       "generative-ai"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://feed.infoq.com/",
@@ -9498,7 +9654,8 @@
     "nature": "personal",
     "tags": [
       "machine-learning"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://www.joshwcomeau.com/rss.xml",
@@ -9518,7 +9675,8 @@
     "nature": "media",
     "tags": [
       "data-science"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://kubernetes.io/feed.xml",
@@ -9569,7 +9727,8 @@
     "nature": "personal",
     "tags": [
       "generative-ai"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://www.microsoft.com/en-us/research/feed/",
@@ -9599,7 +9758,8 @@
     "nature": "official",
     "tags": [
       "software-dev"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://www.oneusefulthing.org/feed",
@@ -9609,7 +9769,8 @@
     "nature": "personal",
     "tags": [
       "generative-ai"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://openai.com/news/rss.xml",
@@ -9649,7 +9810,8 @@
     "nature": "personal",
     "tags": [
       "data-science"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://fly.io/blog/feed.xml",
@@ -9681,7 +9843,8 @@
     "tags": [
       "software-dev",
       "management"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://www.artnews.com/feed/",
@@ -9692,7 +9855,8 @@
     "tags": [
       "design-art",
       "fine-art"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://www.archdaily.com/feed",
@@ -9753,7 +9917,8 @@
     "nature": "personal",
     "tags": [
       "typography"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://linesandcolors.com/feed/",
@@ -9785,7 +9950,8 @@
     "nature": "aggregator",
     "tags": [
       "ui-ux"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://www.designboom.com/feed/",
@@ -9827,7 +9993,8 @@
     "tags": [
       "hobbies-making",
       "nature"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://boardgamegeek.com/rss/blog/1",
@@ -9837,7 +10004,8 @@
     "nature": "aggregator",
     "tags": [
       "board-games"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://www.cnx-software.com/feed/",
@@ -9879,7 +10047,8 @@
     "tags": [
       "hobbies-making",
       "gardening"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://www.jeffgeerling.com/blog.xml",
@@ -9910,7 +10079,8 @@
     "tags": [
       "crafts",
       "hobbies-making"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://www.raspberrypi.com/news/feed/",
@@ -9920,7 +10090,8 @@
     "nature": "official",
     "tags": [
       "diy-electronics"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://www.shutupandsitdown.com/feed/",
@@ -9951,7 +10122,8 @@
     "nature": "media",
     "tags": [
       "mobile"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://www.androidcentral.com/feed",
@@ -9973,7 +10145,8 @@
     "tags": [
       "mobile",
       "os-platforms"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://www.cnet.com/rss/news/",
@@ -9983,7 +10156,8 @@
     "nature": "media",
     "tags": [
       "gadgets"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://daringfireball.net/feeds/main",
@@ -10014,7 +10188,8 @@
     "nature": "media",
     "tags": [
       "gadgets"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://liliputing.com/feed",
@@ -10024,7 +10199,8 @@
     "nature": "media",
     "tags": [
       "gadgets"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://www.servethehome.com/feed/",
@@ -10095,7 +10271,8 @@
     "nature": "media",
     "tags": [
       "gadgets"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://knowablemagazine.org/rss",
@@ -10106,7 +10283,8 @@
     "tags": [
       "neuroscience",
       "science"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://www.livescience.com/feeds/all",
@@ -10146,7 +10324,8 @@
     "nature": "media",
     "tags": [
       "physics"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://psyche.co/feed",
@@ -10157,7 +10336,8 @@
     "tags": [
       "neuroscience",
       "philosophy"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://retractionwatch.com/feed/",
@@ -10177,7 +10357,8 @@
     "nature": "media",
     "tags": [
       "science"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://www.science.org/rss/news_current.xml",
@@ -10187,7 +10368,8 @@
     "nature": "media",
     "tags": [
       "science"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://www.scientificamerican.com/platform/syndication/rss/",
@@ -10197,7 +10379,8 @@
     "nature": "media",
     "tags": [
       "science"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://www.space.com/feeds/all",
@@ -10217,7 +10400,8 @@
     "nature": "media",
     "tags": [
       "science"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://www.universetoday.com/feed/",
@@ -10238,7 +10422,8 @@
     "tags": [
       "medicine",
       "public-health"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://www.medpagetoday.com/rss/headlines.xml",
@@ -10258,7 +10443,8 @@
     "nature": "media",
     "tags": [
       "medicine"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://rss.nytimes.com/services/xml/rss/nyt/Well.xml",
@@ -10269,7 +10455,8 @@
     "tags": [
       "health",
       "mental-health"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://www.outsideonline.com/feed/",
@@ -10279,7 +10466,8 @@
     "nature": "media",
     "tags": [
       "fitness"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://www.runnersworld.com/rss/all.xml/",
@@ -10290,7 +10478,8 @@
     "tags": [
       "fitness",
       "athletics"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://sleepeducation.org/feed/",
@@ -10300,7 +10489,8 @@
     "nature": "official",
     "tags": [
       "mental-health"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://www.abajournal.com/news/rss",
@@ -10320,7 +10510,8 @@
     "nature": "media",
     "tags": [
       "law"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://balkin.blogspot.com/feeds/posts/default",
@@ -10350,7 +10541,8 @@
     "nature": "media",
     "tags": [
       "law"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://www.eff.org/rss/updates.xml",
@@ -10432,7 +10624,8 @@
     "nature": "media",
     "tags": [
       "literature"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://www.lrb.co.uk/feeds/rss",
@@ -10452,7 +10645,8 @@
     "nature": "media",
     "tags": [
       "literature"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://www.themarginalian.org/feed/",
@@ -10543,7 +10737,8 @@
     "nature": "media",
     "tags": [
       "religion"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://religiondispatches.org/feed",
@@ -10553,7 +10748,8 @@
     "nature": "media",
     "tags": [
       "religion"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://forward.com/feed/",
@@ -10563,7 +10759,8 @@
     "nature": "media",
     "tags": [
       "religion"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://tricycle.org/feed/",
@@ -10593,7 +10790,8 @@
     "nature": "media",
     "tags": [
       "cars"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://www.hagerty.com/media/feed/",
@@ -10603,7 +10801,8 @@
     "nature": "media",
     "tags": [
       "cars"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://insideevs.com/rss/news/all/",
@@ -10614,7 +10813,8 @@
     "tags": [
       "cars",
       "energy"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://jalopnik.com/rss",
@@ -10634,7 +10834,8 @@
     "nature": "media",
     "tags": [
       "cars"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://usa.streetsblog.org/feed/",
@@ -10665,7 +10866,8 @@
     "nature": "personal",
     "tags": [
       "careers"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://www.fastcompany.com/work-life/rss",
@@ -10675,7 +10877,8 @@
     "nature": "media",
     "tags": [
       "careers"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://www.hiringlab.org/feed/",
@@ -10705,7 +10908,8 @@
     "nature": "media",
     "tags": [
       "basketball"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://www.eurohoops.net/en/feed/",
@@ -10726,7 +10930,8 @@
     "tags": [
       "sports",
       "motorsport"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://www.cyclingnews.com/feeds/all",
@@ -10760,7 +10965,8 @@
     "tags": [
       "sports",
       "motorsport"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://www.the-race.com/rss/",
@@ -10812,7 +11018,8 @@
     "nature": "media",
     "tags": [
       "business"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://www.moneyweb.co.za/feed/",
@@ -10823,7 +11030,8 @@
     "tags": [
       "business",
       "finance"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://nairametrics.com/feed/",
@@ -10844,7 +11052,8 @@
     "tags": [
       "politics-society",
       "general-news"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://www.ricemedia.co/feed/",
@@ -10909,7 +11118,8 @@
     "tags": [
       "startups",
       "technology"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://techcentral.co.za/feed/",
@@ -10930,7 +11140,8 @@
     "tags": [
       "politics-society",
       "general-news"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://www.nzherald.co.nz/arc/outboundfeeds/rss/curated/78/?outputType=xml",
@@ -10952,7 +11163,8 @@
     "tags": [
       "politics-society",
       "general-news"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://www.afr.com/rss/feed.xml",
@@ -10982,7 +11194,8 @@
     "nature": "media",
     "tags": [
       "startups"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://www.crikey.com.au/feed/",
@@ -11077,7 +11290,8 @@
     "tags": [
       "politics-society",
       "general-news"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://universityaffairs.ca/feed/",
@@ -11107,7 +11321,8 @@
     "nature": "media",
     "tags": [
       "travel"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://www.bbcgoodfood.com/feed",
@@ -11137,7 +11352,8 @@
     "nature": "media",
     "tags": [
       "food-cooking"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://www.edweek.org/feed.rss",
@@ -11167,7 +11383,8 @@
     "nature": "media",
     "tags": [
       "startups"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://www.kiplinger.com/feeds/all",
@@ -11187,7 +11404,8 @@
     "nature": "media",
     "tags": [
       "finance"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://www.medianama.com/feed/",
@@ -11229,7 +11447,8 @@
     "nature": "media",
     "tags": [
       "home"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://www.the74million.org/feed/",
@@ -11349,7 +11568,8 @@
     "nature": "media",
     "tags": [
       "biology"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://www.eso.org/public/news/feed/",
@@ -11389,7 +11609,8 @@
     "nature": "official",
     "tags": [
       "space-astronomy"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://www.nejm.org/action/showFeed?jc=nejm&type=etoc&feed=rss",
@@ -11399,7 +11620,8 @@
     "nature": "media",
     "tags": [
       "medicine"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://www.noaa.gov/rss.xml",
@@ -11409,7 +11631,8 @@
     "nature": "official",
     "tags": [
       "climate"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://www.nsf.gov/rss/rss_www_news.xml",
@@ -11429,7 +11652,8 @@
     "nature": "media",
     "tags": [
       "science"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://www.bmj.com/rss.xml",
@@ -11439,7 +11663,8 @@
     "nature": "media",
     "tags": [
       "medicine"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://www.thelancet.com/rssfeed/lancet_current.xml",
@@ -11449,7 +11674,8 @@
     "nature": "media",
     "tags": [
       "medicine"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://www.bleepingcomputer.com/feed/",
@@ -11459,7 +11685,8 @@
     "nature": "media",
     "tags": [
       "security"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://googleprojectzero.blogspot.com/feeds/posts/default",
@@ -11499,7 +11726,8 @@
     "nature": "media",
     "tags": [
       "security"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://therecord.media/feed",
@@ -11529,7 +11757,8 @@
     "nature": "media",
     "tags": [
       "security"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://pib.gov.in/RssMain.aspx?ModId=6&Lang=1&Regid=3",
@@ -11570,7 +11799,8 @@
     "tags": [
       "philosophy",
       "science"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://www.construction-physics.com/feed",
@@ -11580,7 +11810,8 @@
     "nature": "personal",
     "tags": [
       "energy"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://heathercoxrichardson.substack.com/feed",
@@ -11591,7 +11822,8 @@
     "tags": [
       "history",
       "domestic-politics"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://paulkrugman.substack.com/feed",
@@ -11601,7 +11833,8 @@
     "nature": "personal",
     "tags": [
       "business"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://www.platformer.news/rss/",
@@ -11631,7 +11864,8 @@
     "nature": "personal",
     "tags": [
       "domestic-politics"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://www.wheresyoured.at/rss/",
@@ -11681,7 +11915,8 @@
     "nature": "media",
     "tags": [
       "local"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://www.channel4.com/news/feed",
@@ -11703,7 +11938,8 @@
     "tags": [
       "world-news",
       "business"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://www.foreignaffairs.com/rss.xml",
@@ -11754,7 +11990,8 @@
     "tags": [
       "politics-society",
       "general-news"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://www.nationalreview.com/feed/",
@@ -11764,7 +12001,8 @@
     "nature": "media",
     "tags": [
       "politics-society"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://www.newstatesman.com/feed",
@@ -11837,7 +12075,8 @@
     "nature": "media",
     "tags": [
       "politics-society"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://www.thebulwark.com/feed",
@@ -11847,7 +12086,8 @@
     "nature": "media",
     "tags": [
       "politics-society"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://thediplomat.com/feed/",
@@ -11867,7 +12107,8 @@
     "nature": "media",
     "tags": [
       "politics-society"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://www.economist.com/the-world-this-week/rss.xml",
@@ -11877,7 +12118,8 @@
     "nature": "media",
     "tags": [
       "world-news"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://www.thefp.com/feed",
@@ -11887,7 +12129,8 @@
     "nature": "media",
     "tags": [
       "politics-society"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://www.japantimes.co.jp/feed/",
@@ -11917,7 +12160,8 @@
     "nature": "media",
     "tags": [
       "politics-society"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://rss.nytimes.com/services/xml/rss/nyt/HomePage.xml",
@@ -11928,7 +12172,8 @@
     "tags": [
       "politics-society",
       "general-news"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://www.texastribune.org/feed/",
@@ -11959,7 +12204,8 @@
     "tags": [
       "politics-society",
       "general-news"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://warontherocks.com/feed/",
@@ -11970,7 +12216,8 @@
     "tags": [
       "world-news",
       "defense"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULFVgO39Bk5sMo66-6o6Spn6Q",
@@ -13905,7 +14152,8 @@
     "tags": [
       "politics-society",
       "general-news"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULF2D2CMWXMOVWx7giW1n3LIg",
@@ -13965,7 +14213,8 @@
     "nature": "media",
     "tags": [
       "technology"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://www.gizmodo.jp/index.xml",
@@ -14036,7 +14285,8 @@
     "nature": "media",
     "tags": [
       "business"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://www.huffingtonpost.jp/feeds/index.xml",
@@ -14057,7 +14307,8 @@
     "nature": "media",
     "tags": [
       "business"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://business.nikkei.com/rss/all_nb.rdf",
@@ -14089,7 +14340,8 @@
     "tags": [
       "politics-society",
       "general-news"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULFoQBJMzcwmXrRSHBFAlTsIw",
@@ -14247,7 +14499,8 @@
     "nature": "media",
     "tags": [
       "business"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULFsU-I-vHLiaMfV_ceaYz5rQ",
@@ -14381,7 +14634,8 @@
     "nature": "news",
     "tags": [
       "world-news"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://www.rfi.fr/tw/rss",
@@ -14849,7 +15103,8 @@
     "nature": "news",
     "tags": [
       "world-news"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://news.un.org/feed/subscribe/ar/news/all/rss.xml",
@@ -14902,7 +15157,8 @@
     "tags": [
       "finance",
       "business"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://www.amarujala.com/rss/breaking-news.xml",
@@ -14913,7 +15169,8 @@
     "tags": [
       "politics-society",
       "general-news"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://www.aajtak.in/rssfeeds/?id=home",
@@ -14924,7 +15181,8 @@
     "tags": [
       "politics-society",
       "general-news"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://www.navjivanindia.com/feed/",
@@ -14946,7 +15204,8 @@
     "tags": [
       "politics-society",
       "general-news"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://news.un.org/feed/subscribe/hi/news/all/rss.xml",
@@ -14967,7 +15226,8 @@
     "tags": [
       "politics-society",
       "general-news"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULFl8wUKzoUVzg7U6ky1ZR8hQ",
@@ -15178,7 +15438,8 @@
     "tags": [
       "politics-society",
       "general-news"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://www.bfmtv.com/rss/news-24-7/",
@@ -15231,7 +15492,8 @@
     "nature": "media",
     "tags": [
       "world-news"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://www.lexpress.fr/arc/outboundfeeds/rss/alaune.xml",
@@ -15284,7 +15546,8 @@
     "nature": "media",
     "tags": [
       "world-news"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://www.marianne.net/rss.xml",
@@ -15295,7 +15558,8 @@
     "tags": [
       "politics-society",
       "general-news"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://www.ouest-france.fr/rss/une",
@@ -15339,7 +15603,8 @@
     "tags": [
       "politics-society",
       "general-news"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULFXwDLMDV86ldKoFVc_g8P0g",
@@ -15713,7 +15978,8 @@
     "tags": [
       "politics-society",
       "general-news"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://www.rainews.it/rss/tutti",
@@ -15746,7 +16012,8 @@
     "tags": [
       "politics-society",
       "general-news"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULF2lCxEqj8bfRfYbK1FNNNkQ",
@@ -15820,7 +16087,8 @@
     "nature": "media",
     "tags": [
       "domestic-politics"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://feeds.content.dowjones.io/public/rss/RSSMarketsMain",
@@ -15831,7 +16099,8 @@
     "tags": [
       "finance",
       "investing"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://www.defensenews.com/arc/outboundfeeds/rss/?outputType=xml",
@@ -15842,7 +16111,8 @@
     "tags": [
       "world-news",
       "defense"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://politifact.com/feed/",
@@ -15895,7 +16165,8 @@
       "law",
       "world-news",
       "defense"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://calculatedrisk.substack.com/feed",
@@ -15905,7 +16176,8 @@
     "nature": "personal",
     "tags": [
       "economics"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://www.brookings.edu/feed/?post_type=article",
@@ -15916,7 +16188,8 @@
     "tags": [
       "politics-society",
       "economics"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://www.rand.org/news/press.xml",
@@ -15928,7 +16201,8 @@
       "world-news",
       "politics-society",
       "defense"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://www.piie.com/rss/update.xml",
@@ -15938,7 +16212,8 @@
     "nature": "media",
     "tags": [
       "economics"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://www.pewresearch.org/feed/",
@@ -15948,7 +16223,8 @@
     "nature": "media",
     "tags": [
       "politics-society"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://www.aei.org/feed/",
@@ -15980,7 +16256,8 @@
     "nature": "media",
     "tags": [
       "world-news"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://www.cato.org/rss/recent-opeds",
@@ -15991,7 +16268,8 @@
     "tags": [
       "economics",
       "politics-society"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://www.hoover.org/rss.xml",
@@ -16022,7 +16300,8 @@
     "nature": "official",
     "tags": [
       "world-news"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://www.whitehouse.gov/news/feed/",
@@ -16075,7 +16354,8 @@
     "tags": [
       "economics",
       "domestic-politics"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://feeds.bbci.co.uk/news/rss.xml",
@@ -16087,7 +16367,8 @@
     "tags": [
       "politics-society",
       "general-news"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://feeds.bbci.co.uk/news/science_and_environment/rss.xml",
@@ -16099,7 +16380,8 @@
     "tags": [
       "science",
       "environment"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://www.economist.com/finance-and-economics/rss.xml",
@@ -16110,7 +16392,8 @@
     "tags": [
       "economics",
       "finance"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://feeds.skynews.com/feeds/rss/home.xml",
@@ -16121,7 +16404,8 @@
     "tags": [
       "politics-society",
       "general-news"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://fullfact.org/feed/",
@@ -16174,7 +16458,8 @@
     "tags": [
       "economics",
       "finance"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://www.chathamhouse.org/path/83/feed.xml",
@@ -16418,7 +16703,8 @@
     "tags": [
       "politics-society",
       "world-news"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://www.fraserinstitute.org/rss.xml",
@@ -16429,7 +16715,8 @@
     "tags": [
       "economics",
       "politics-society"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://www150.statcan.gc.ca/n1/rss/dai-quo/0-eng.atom",
@@ -16439,7 +16726,8 @@
     "nature": "official",
     "tags": [
       "economics"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://api.io.canada.ca/io-server/gc/news/en/v2?dept=departmentfinance&sort=publishedDate&orderBy=desc&pick=50&format=atom&atomtitle=Canada.ca",
@@ -16544,7 +16832,8 @@
     "nature": "media",
     "tags": [
       "world-news"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://grattan.edu.au/feed/",
@@ -16555,7 +16844,8 @@
     "tags": [
       "politics-society",
       "economics"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://cpd.org.au/feed/",
@@ -16565,7 +16855,8 @@
     "nature": "media",
     "tags": [
       "politics-society"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://perthusasia.edu.au/feed/",
@@ -16616,7 +16907,8 @@
     "tags": [
       "politics-society",
       "general-news"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://www.livemint.com/rss/economy",
@@ -16626,7 +16918,8 @@
     "nature": "media",
     "tags": [
       "economics"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://www.business-standard.com/rss/economy-102.rss",
@@ -16636,7 +16929,8 @@
     "nature": "media",
     "tags": [
       "economics"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://theprint.in/category/india/feed/",
@@ -16666,7 +16960,8 @@
     "nature": "media",
     "tags": [
       "politics-society"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://www.downtoearth.org.in/feed",
@@ -16791,7 +17086,8 @@
     "nature": "media",
     "tags": [
       "world-news"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULF_Lnb8ZHqqgLbp-7hltuT9w",
@@ -16866,7 +17162,8 @@
     "tags": [
       "startups",
       "technology"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://e27.co/feed/",
@@ -16877,7 +17174,8 @@
     "tags": [
       "startups",
       "technology"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://www.academia.sg/feed/",
@@ -16952,7 +17250,8 @@
     "tags": [
       "world-news",
       "social-issues"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://restofworld.org/feed/latest",
@@ -17045,7 +17344,8 @@
     "nature": "media",
     "tags": [
       "economics"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://www.project-syndicate.org/rss",
@@ -17066,7 +17366,8 @@
     "nature": "media",
     "tags": [
       "world-news"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://cepr.org/rss/discussion-paper",
@@ -17076,7 +17377,8 @@
     "nature": "media",
     "tags": [
       "economics"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://press.un.org/en/rss.xml",
@@ -17108,7 +17410,8 @@
     "tags": [
       "world-news",
       "energy"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://www.ftchinese.com/rss/news",
@@ -17140,7 +17443,8 @@
     "nature": "media",
     "tags": [
       "politics-society"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://www.stats.gov.cn/sj/zxfb/rss.xml",
@@ -17245,7 +17549,8 @@
     "tags": [
       "politics-society",
       "general-news"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://www.mygopen.com/feeds/posts/default",
@@ -17318,7 +17623,8 @@
     "tags": [
       "law",
       "politics-society"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULFYRpTuLTvC7S6zfATKNfDXw",
@@ -17400,7 +17706,8 @@
     "nature": "media",
     "tags": [
       "politics-society"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULFc7pPNFBvIhI4iV7m8plJuA",
@@ -17489,7 +17796,8 @@
     "tags": [
       "politics-society",
       "local"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://vigyanvishwa.in/feed/",
@@ -17510,7 +17818,8 @@
     "tags": [
       "gadgets",
       "technology"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://pib.gov.in/RssMain.aspx?ModId=6&Lang=2&Regid=3",
@@ -17612,7 +17921,8 @@
     "nature": "media",
     "tags": [
       "world-news"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://fedea.net/feed/",
@@ -17685,7 +17995,8 @@
     "tags": [
       "politics-society",
       "law"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULFafNntv_qTQB26AvbEQNHPw",
@@ -17835,7 +18146,8 @@
     "tags": [
       "business",
       "finance"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULFyxig93YR3E9UiGO8BZhugg",
@@ -17930,7 +18242,8 @@
     "tags": [
       "economics",
       "business"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://cambiocolombia.com/feeds/articulos/",
@@ -17941,7 +18254,8 @@
     "tags": [
       "politics-society",
       "general-news"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULFFYdMS-M4mRdbxPuErz1CVw",
@@ -17996,7 +18310,8 @@
       "politics-society",
       "law",
       "social-issues"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://www.fastcheck.cl/feed/",
@@ -18091,7 +18406,8 @@
     "tags": [
       "business",
       "economics"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://www.estadao.com.br/arc/outboundfeeds/feeds/rss/sections/politica/?body=%7B%22layout%22:%22google-news%22%7D",
@@ -18132,7 +18448,8 @@
     "nature": "media",
     "tags": [
       "politics-society"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULFp6RRaz93Pt2xYZoEye_rLA",
@@ -18165,7 +18482,8 @@
     "tags": [
       "law",
       "politics-society"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://igarape.org.br/feed/",
@@ -18324,7 +18642,8 @@
     "tags": [
       "politics-society",
       "general-news"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://www.almasryalyoum.com/rss/rssfeeds",
@@ -18335,7 +18654,8 @@
     "tags": [
       "politics-society",
       "general-news"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://enterpriseam.com/egypt-ar/feed/",
@@ -18447,7 +18767,8 @@
     "tags": [
       "politics-society",
       "general-news"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://www.lemonde.fr/les-decodeurs/rss_full.xml",
@@ -18467,7 +18788,8 @@
     "nature": "media",
     "tags": [
       "science"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://disclose.ngo/feed/",
@@ -18606,7 +18928,8 @@
     "tags": [
       "politics-society",
       "general-news"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://pivot.quebec/feed/",
@@ -18736,7 +19059,8 @@
     "tags": [
       "finance",
       "economics"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://www.nbb.be/fr/publication_rss.xml",
@@ -18747,7 +19071,8 @@
     "tags": [
       "economics",
       "finance"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://www.letemps.ch/articles.rss",
@@ -18855,7 +19180,8 @@
     "tags": [
       "politics-society",
       "general-news"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://lefaso.net/spip.php?page=backend",
@@ -18910,7 +19236,8 @@
     "tags": [
       "business",
       "economics"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULFm4fSpMpPIZ9z6KHoezLUAg",
@@ -19123,7 +19450,8 @@
     "tags": [
       "politics-society",
       "general-news"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://www.mimikama.org/feed/",
@@ -19133,7 +19461,8 @@
     "nature": "media",
     "tags": [
       "politics-society"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULF6xM7GvKd85duq5fw8qKBOQ",
@@ -19188,7 +19517,8 @@
     "tags": [
       "politics-society",
       "general-news"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://www.woz.ch/t/startseite/feed",
@@ -19278,7 +19608,8 @@
       "politics-society",
       "world-news",
       "general-news"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://www.factcheckcenter.jp/feed/",
@@ -19361,7 +19692,8 @@
     "tags": [
       "economics",
       "finance"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://www.ide.go.jp/rss/japanese_download.xml",
@@ -19447,7 +19779,8 @@
     "tags": [
       "politics-society",
       "general-news"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://rss.donga.com/total.xml",
@@ -19458,7 +19791,8 @@
     "tags": [
       "politics-society",
       "general-news"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://www.mk.co.kr/rss/30000001/",
@@ -19469,7 +19803,8 @@
     "tags": [
       "business",
       "economics"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://feeds.feedburner.com/zdkorea",
@@ -19544,7 +19879,8 @@
     "nature": "media",
     "tags": [
       "politics-society"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://turnbackhoax.id/feed/",
@@ -19588,7 +19924,8 @@
       "politics-society",
       "world-news",
       "general-news"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://rss.dw.com/rdf/rss-urd-all",
@@ -19735,7 +20072,8 @@
     "nature": "media",
     "tags": [
       "economics"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://issi.org.pk/feed/",
@@ -19813,7 +20151,8 @@
       "politics-society",
       "world-news",
       "general-news"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://rss.dw.com/rdf/rss-per-all",
@@ -19849,7 +20188,8 @@
     "tags": [
       "politics-society",
       "general-news"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://www.independentpersian.com/rss.xml",
@@ -19930,7 +20270,8 @@
       "politics-society",
       "world-news",
       "general-news"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://www.rfi.fr/sw/rss",
@@ -20112,7 +20453,8 @@
       "politics-society",
       "world-news",
       "general-news"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://rss.dw.com/rdf/rss-ru-all",
@@ -20180,7 +20522,8 @@
     "nature": "media",
     "tags": [
       "science"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://elementy.ru/rss/news",
@@ -20313,7 +20656,8 @@
     "nature": "media",
     "tags": [
       "politics-society"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://ovd.info/rss.xml",
@@ -20435,7 +20779,8 @@
     "tags": [
       "politics-society",
       "general-news"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://rus.lsm.lv/rss/",
@@ -20493,7 +20838,8 @@
       "politics-society",
       "world-news",
       "general-news"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://rss.dw.com/rdf/rss-tur-all",
@@ -20517,7 +20863,8 @@
     "tags": [
       "politics-society",
       "general-news"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://bianet.org/biamag.rss",
@@ -20561,7 +20908,8 @@
     "tags": [
       "business",
       "economics"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://www.ekonomim.com/rss",
@@ -20573,7 +20921,8 @@
       "business",
       "economics",
       "finance"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://www.bloomberght.com/rss",
@@ -20594,7 +20943,8 @@
     "nature": "media",
     "tags": [
       "politics-society"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://kisadalga.net/rss",
@@ -20761,7 +21111,8 @@
       "politics-society",
       "world-news",
       "general-news"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://www.rfi.fr/vi/rss",
@@ -20808,7 +21159,8 @@
     "tags": [
       "politics-society",
       "general-news"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULFpoNfKwZbecrcFpzm0ET4uw",
@@ -20906,7 +21258,8 @@
     "tags": [
       "politics-society",
       "general-news"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://www.thairath.co.th/rss/news",
@@ -20917,7 +21270,8 @@
     "tags": [
       "politics-society",
       "general-news"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://feeds.bbci.co.uk/thai/rss.xml",
@@ -20930,7 +21284,8 @@
       "politics-society",
       "world-news",
       "general-news"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://www.prachachat.net/feed",
@@ -20941,7 +21296,8 @@
     "tags": [
       "business",
       "economics"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://thaipublica.org/feed/",
@@ -21020,7 +21376,8 @@
     "nature": "media",
     "tags": [
       "technology"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://tdri.or.th/feed/",
@@ -21054,7 +21411,8 @@
       "politics-society",
       "world-news",
       "general-news"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://rss.dw.com/rdf/rss-ben-all",
@@ -21143,7 +21501,8 @@
     "tags": [
       "politics-society",
       "general-news"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULFv3rFzn-GHGtqzXiaq3sWNg",
@@ -21165,7 +21524,8 @@
     "tags": [
       "politics-society",
       "general-news"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://pcij.org/feed/",
@@ -21242,7 +21602,8 @@
       "politics-society",
       "world-news",
       "general-news"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://feeds.bbci.co.uk/telugu/rss.xml",
@@ -21255,7 +21616,8 @@
       "politics-society",
       "world-news",
       "general-news"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://feeds.bbci.co.uk/tamil/rss.xml",
@@ -21268,7 +21630,8 @@
       "politics-society",
       "world-news",
       "general-news"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://www.hindutamil.in/stories.rss",
@@ -21418,7 +21781,8 @@
     "tags": [
       "science",
       "earth-science"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://www.psypost.org/feed/",
@@ -21528,7 +21892,8 @@
     "nature": "personal",
     "tags": [
       "linguistics"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://languagehat.com/feed/",
@@ -21548,7 +21913,8 @@
     "nature": "personal",
     "tags": [
       "linguistics"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://esportsinsider.com/feed",
@@ -21558,7 +21924,8 @@
     "nature": "media",
     "tags": [
       "esports"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://esports-world.jp/feed",
@@ -21589,7 +21956,8 @@
     "tags": [
       "sports",
       "golf"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://www.golfmonthly.com/feeds/all",
@@ -21621,7 +21989,8 @@
     "nature": "media",
     "tags": [
       "rugby"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://www.rugbyworld.com/feed",
@@ -21642,7 +22011,8 @@
     "ownership": "public",
     "tags": [
       "rugby"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://rugby-rp.com/feed",
@@ -21663,7 +22033,8 @@
     "ownership": "public",
     "tags": [
       "tennis"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://www.espn.com/espn/rss/tennis/news",
@@ -21673,7 +22044,8 @@
     "nature": "media",
     "tags": [
       "tennis"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://www.ubitennis.com/feed/",
@@ -21693,7 +22065,8 @@
     "nature": "media",
     "tags": [
       "motorsport"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://www.as-web.jp/feed",
@@ -21713,7 +22086,8 @@
     "nature": "media",
     "tags": [
       "motorsport"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://fr.motorsport.com/rss/f1/news/",
@@ -21723,7 +22097,8 @@
     "nature": "media",
     "tags": [
       "motorsport"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://de.motorsport.com/rss/f1/news/",
@@ -21733,7 +22108,8 @@
     "nature": "media",
     "tags": [
       "motorsport"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://it.motorsport.com/rss/f1/news/",
@@ -21743,7 +22119,8 @@
     "nature": "media",
     "tags": [
       "motorsport"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://motorsport.uol.com.br/rss/f1/news/",
@@ -21753,7 +22130,8 @@
     "nature": "media",
     "tags": [
       "motorsport"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://www.mmafighting.com/rss/index.xml",
@@ -21763,7 +22141,8 @@
     "nature": "media",
     "tags": [
       "combat-sports"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://www.badlefthook.com/rss/index.xml",
@@ -21773,7 +22152,8 @@
     "nature": "media",
     "tags": [
       "combat-sports"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://www.boxingscene.com/rss",
@@ -21783,7 +22163,8 @@
     "nature": "media",
     "tags": [
       "combat-sports"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://www.espn.com/espn/rss/boxing/news",
@@ -21793,7 +22174,8 @@
     "nature": "media",
     "tags": [
       "combat-sports"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://boxingnews.jp/feed",
@@ -21825,7 +22207,8 @@
     "tags": [
       "travel-regional",
       "outdoors"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://www.climbing.com/feed/",
@@ -21837,7 +22220,8 @@
       "travel-regional",
       "outdoors",
       "climbing"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://explorersweb.com/feed/",
@@ -22134,7 +22518,8 @@
     "nature": "media",
     "tags": [
       "music"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://www.billboard.com/c/music/pop/feed/",
@@ -22145,7 +22530,8 @@
     "tags": [
       "music",
       "pop-music"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://jenesaispop.com/feed/",
@@ -22202,7 +22588,8 @@
     "tags": [
       "music",
       "indie-alternative"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://blabbermouth.net/feed",
@@ -22224,7 +22611,8 @@
     "tags": [
       "music",
       "metal-punk"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://loudwire.com/feed/",
@@ -22334,7 +22722,8 @@
     "tags": [
       "music",
       "japanese-music"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://indiegrab.jp/feed",
@@ -22411,7 +22800,8 @@
     "tags": [
       "music",
       "electronic-music"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://mixmag.net/rss.xml",
@@ -22787,7 +23177,8 @@
     "tags": [
       "design-art",
       "fine-art"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://www.beauxarts.com/feed/",
@@ -22832,7 +23223,8 @@
       "design-art",
       "fine-art",
       "contemporary-art"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://www.contemporaryartdaily.com/feed/",
@@ -22940,7 +23332,8 @@
       "design-art",
       "fine-art",
       "painting-sculpture"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://sculpturemagazine.art/feed/",
@@ -22976,7 +23369,8 @@
       "design-art",
       "fine-art",
       "illustration"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://theaoi.com/feed/",
@@ -22988,7 +23382,8 @@
       "design-art",
       "fine-art",
       "illustration"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://illustration-mag.jp/feed",
@@ -23168,7 +23563,8 @@
     "tags": [
       "music",
       "reggae"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://reggaefestivalguide.com/feed/",
@@ -23214,7 +23610,8 @@
       "music",
       "dancehall",
       "reggae"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://www.billboard.com/c/music/latin/feed/",
@@ -23226,7 +23623,8 @@
       "music",
       "reggaeton",
       "latin-music"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://www.rollingstone.com/music/music-latin/feed/",
@@ -23238,7 +23636,8 @@
       "music",
       "reggaeton",
       "latin-music"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULFAruFBYLugQOEkhy-Kh6ZiQ",
@@ -23350,7 +23749,8 @@
     "tags": [
       "music",
       "soca"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://www.lehwego.com/feed/",
@@ -23653,7 +24053,8 @@
     "tags": [
       "music",
       "gospel"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULFyBggvUMg-gM1XCSKT1wbQQ",
@@ -23710,7 +24111,8 @@
     "tags": [
       "entertainment",
       "dance"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://dance-teacher.com/feed/",
@@ -23754,7 +24156,8 @@
     "tags": [
       "entertainment",
       "dance"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://pointemagazine.com/feed/",
@@ -23953,7 +24356,8 @@
     "tags": [
       "sports",
       "volleyball"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://vbm.link/feed/",
@@ -23975,7 +24379,8 @@
     "tags": [
       "sports",
       "volleyball"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://athleticsweekly.com/feed/",
@@ -24085,7 +24490,8 @@
     "tags": [
       "sports",
       "cycling"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://www.cyclingweekly.com/feeds.xml",
@@ -24119,7 +24525,8 @@
     "tags": [
       "sports",
       "cycling"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://www.cyclowired.jp/rss.xml",
@@ -24130,7 +24537,8 @@
     "tags": [
       "sports",
       "cycling"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://funq.jp/bicycle-club/feed/",
@@ -24262,7 +24670,8 @@
     "tags": [
       "sports",
       "skiing"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://www.powder.com/feed",
@@ -24273,7 +24682,8 @@
     "tags": [
       "sports",
       "skiing"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://fasterskier.com/feed/",
@@ -24284,7 +24694,8 @@
     "tags": [
       "sports",
       "skiing"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://snowbrains.com/feed/",
@@ -24328,7 +24739,8 @@
     "tags": [
       "sports",
       "snowboarding"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://dmksnowboard.com/feed/",
@@ -24383,7 +24795,8 @@
     "tags": [
       "sports",
       "ice-hockey"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://thehockeywriters.com/feed/",
@@ -24394,7 +24807,8 @@
     "tags": [
       "sports",
       "ice-hockey"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://www.prohockeyrumors.com/feed",
@@ -24427,7 +24841,8 @@
     "tags": [
       "sports",
       "surfing"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://www.theinertia.com/feed/",
@@ -24438,7 +24853,8 @@
     "tags": [
       "sports",
       "surfing"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://www.surfnews.jp/feed/",
@@ -24471,7 +24887,8 @@
     "tags": [
       "sports",
       "skateboarding"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://gripped.com/feed/",
@@ -24504,7 +24921,8 @@
     "tags": [
       "sports",
       "kabaddi"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://bike-news.jp/feed",
@@ -24614,7 +25032,8 @@
     "tags": [
       "lifestyle",
       "motorcycles"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://www.webbikeworld.com/feed/",
@@ -24691,7 +25110,8 @@
     "tags": [
       "lifestyle",
       "watches"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://www.hodinkee.jp/articles/rss.xml",
@@ -24702,7 +25122,8 @@
     "tags": [
       "lifestyle",
       "watches"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://www.powerwatch.jp/feed/",
@@ -24735,7 +25156,8 @@
     "tags": [
       "lifestyle",
       "watches"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://monochrome-watches.com/feed/",
@@ -24812,7 +25234,8 @@
     "tags": [
       "lifestyle",
       "beauty"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://www.beautyindependent.com/feed/",
@@ -24823,7 +25246,8 @@
     "tags": [
       "lifestyle",
       "beauty"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://www.vogue.com/feed/beauty/rss",
@@ -24834,7 +25258,8 @@
     "tags": [
       "lifestyle",
       "beauty"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://www.wwdjapan.com/category/beauty/feed",
@@ -24845,7 +25270,8 @@
     "tags": [
       "lifestyle",
       "beauty"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://www.premiumbeautynews.com/spip.php?page=backend",
@@ -24878,7 +25304,8 @@
     "tags": [
       "lifestyle",
       "fashion-beauty"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://www.wwdjapan.com/feed",
@@ -24889,7 +25316,8 @@
     "tags": [
       "lifestyle",
       "fashion-beauty"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://www.vogue.com/feed/fashion/rss",
@@ -24900,7 +25328,8 @@
     "tags": [
       "lifestyle",
       "fashion-beauty"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://www.elle.com/rss/fashion.xml/",
@@ -24911,7 +25340,8 @@
     "tags": [
       "lifestyle",
       "fashion-beauty"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://hypebeast.com/fashion/feed",
@@ -24922,7 +25352,8 @@
     "tags": [
       "lifestyle",
       "fashion-beauty"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://www.whowhatwear.com/rss",
@@ -24944,7 +25375,8 @@
     "tags": [
       "lifestyle",
       "fashion-beauty"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://www.highsnobiety.com/feeds/rss",
@@ -24955,7 +25387,8 @@
     "tags": [
       "lifestyle",
       "fashion-beauty"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://afrocritik.com/feed/",
@@ -24999,7 +25432,8 @@
     "tags": [
       "sports",
       "american-football"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://www.espn.com/espn/rss/nfl/news",
@@ -25010,7 +25444,8 @@
     "tags": [
       "sports",
       "american-football"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://www.windycitygridiron.com/rss/index.xml",
@@ -25021,7 +25456,8 @@
     "tags": [
       "sports",
       "american-football"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://animecorner.me/feed/",
@@ -25043,7 +25479,8 @@
     "tags": [
       "entertainment",
       "anime-manga"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://www.siliconera.com/category/anime/feed/",
@@ -25076,7 +25513,8 @@
     "tags": [
       "design-art",
       "architecture"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://www.archpaper.com/feed/",
@@ -25098,7 +25536,8 @@
     "tags": [
       "design-art",
       "architecture"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://indianexpress.com/section/sports/badminton/feed/",
@@ -25109,7 +25548,8 @@
     "tags": [
       "sports",
       "badminton"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://sportstar.thehindu.com/badminton/feeder/default.rss",
@@ -25164,7 +25604,8 @@
     "tags": [
       "sports",
       "baseball"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://blogs.fangraphs.com/feed/",
@@ -25197,7 +25638,8 @@
     "tags": [
       "sports",
       "baseball"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://www.espn.com/espn/rss/nba/news",
@@ -25208,7 +25650,8 @@
     "tags": [
       "sports",
       "basketball"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://www.hoopsrumors.com/feed",
@@ -25230,7 +25673,8 @@
     "tags": [
       "sports",
       "basketball"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://www.genengnews.com/feed/",
@@ -25274,7 +25718,8 @@
     "tags": [
       "science",
       "biology"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://whyevolutionistrue.com/feed/",
@@ -25351,7 +25796,8 @@
     "tags": [
       "games",
       "board-games"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://www.meeplemountain.com/feed/",
@@ -25406,7 +25852,8 @@
     "tags": [
       "business",
       "careers"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://workplaceinsight.net/feed/",
@@ -25494,7 +25941,8 @@
     "tags": [
       "environment",
       "climate"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://yaleclimateconnections.org/feed/",
@@ -25549,7 +25997,8 @@
     "tags": [
       "sports",
       "climbing"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://craftgossip.com/feed/",
@@ -25582,7 +26031,8 @@
     "tags": [
       "hobbies-making",
       "crafts"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://www.moderndailyknitting.com/feed/",
@@ -25604,7 +26054,8 @@
     "tags": [
       "hobbies-making",
       "crafts"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://blog.lostartpress.com/feed/",
@@ -25615,7 +26066,8 @@
     "tags": [
       "hobbies-making",
       "crafts"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://feeds.bbci.co.uk/sport/cricket/rss.xml",
@@ -25626,7 +26078,8 @@
     "tags": [
       "sports",
       "cricket"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://www.wisden.com/feed",
@@ -25637,7 +26090,8 @@
     "tags": [
       "sports",
       "cricket"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://www.kingcricket.co.uk/feed/",
@@ -25670,7 +26124,8 @@
     "tags": [
       "finance",
       "crypto"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://decrypt.co/feed",
@@ -25681,7 +26136,8 @@
     "tags": [
       "finance",
       "crypto"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://www.theblock.co/rss.xml",
@@ -25716,7 +26172,8 @@
       "electronic-music",
       "drum-and-bass",
       "dubstep"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://www.edmtunes.com/feed/",
@@ -25727,7 +26184,8 @@
     "tags": [
       "music",
       "electronic-music"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://crackmagazine.net/feed/",
@@ -25771,7 +26229,8 @@
     "tags": [
       "music",
       "electronic-music"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://ditchthattextbook.com/feed/",
@@ -25881,7 +26340,8 @@
     "tags": [
       "music",
       "folk"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://americanahighways.org/feed/",
@@ -25903,7 +26363,8 @@
     "tags": [
       "music",
       "folk-country"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://musicrow.com/feed/",
@@ -25914,7 +26375,8 @@
     "tags": [
       "music",
       "folk-country"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://www.whiskeyriff.com/feed/",
@@ -25947,7 +26409,8 @@
     "tags": [
       "sports",
       "football"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://feeds.bbci.co.uk/sport/football/rss.xml",
@@ -25958,7 +26421,8 @@
     "tags": [
       "sports",
       "football"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://football-italia.net/feed/",
@@ -25969,7 +26433,8 @@
     "tags": [
       "sports",
       "football"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://www.fourfourtwo.com/feeds/all",
@@ -26024,7 +26489,8 @@
     "tags": [
       "hobbies-making",
       "gardening"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://www.gardenersworld.com/feed/",
@@ -26068,7 +26534,8 @@
     "tags": [
       "hobbies-making",
       "gardening"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://www.espn.com/espn/rss/golf/news",
@@ -26079,7 +26546,8 @@
     "tags": [
       "sports",
       "golf"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://geoffshackelford.com/homepage?format=rss",
@@ -26101,7 +26569,8 @@
     "tags": [
       "sports",
       "golf"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://www.ihf.info/rss.xml",
@@ -26145,7 +26614,8 @@
     "tags": [
       "lifestyle",
       "home"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://www.familyhandyman.com/feed/",
@@ -26189,7 +26659,8 @@
     "tags": [
       "lifestyle",
       "home"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://www.thehindu.com/entertainment/music/feeder/default.rss",
@@ -26222,7 +26693,8 @@
     "tags": [
       "music",
       "indian-music"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://www.diymag.com/feed",
@@ -26277,7 +26749,8 @@
     "tags": [
       "music",
       "indie-alternative"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://acousticguitar.com/feed/",
@@ -26365,7 +26838,8 @@
     "tags": [
       "music",
       "instruments"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://jrocknews.com/feed",
@@ -26387,7 +26861,8 @@
     "tags": [
       "music",
       "jazz"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://jazzjournal.co.uk/feed/",
@@ -26464,7 +26939,8 @@
     "tags": [
       "business",
       "management"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://sloanreview.mit.edu/feed/",
@@ -26486,7 +26962,8 @@
     "tags": [
       "business",
       "marketing"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://blog.hubspot.com/marketing/rss.xml",
@@ -26519,7 +26996,8 @@
     "tags": [
       "business",
       "marketing"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://www.marketingweek.com/feed/",
@@ -26530,7 +27008,8 @@
     "tags": [
       "business",
       "marketing"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://martech.org/feed/",
@@ -26541,7 +27020,8 @@
     "tags": [
       "business",
       "marketing"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://www.socialmediatoday.com/feeds/news/",
@@ -26553,7 +27033,8 @@
       "technology",
       "web",
       "marketing"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://www.angrymetalguy.com/feed/",
@@ -26575,7 +27056,8 @@
     "tags": [
       "music",
       "metal-punk"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://lambgoat.com/rss/news",
@@ -26586,7 +27068,8 @@
     "tags": [
       "music",
       "metal-punk"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://www.metalsucks.net/feed/",
@@ -26597,7 +27080,8 @@
     "tags": [
       "music",
       "metal-punk"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://www.nocleansinging.com/feed/",
@@ -26663,7 +27147,8 @@
     "tags": [
       "health",
       "nutrition"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://nutritionfacts.org/feed/",
@@ -26685,7 +27170,8 @@
     "tags": [
       "health",
       "nutrition"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://fossforce.com/feed/",
@@ -26740,7 +27226,8 @@
     "tags": [
       "software-dev",
       "open-source"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://www.jacksonsart.com/blog/feed/",
@@ -26752,7 +27239,8 @@
       "design-art",
       "fine-art",
       "painting-sculpture"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://makingamark.blogspot.com/feeds/posts/default",
@@ -26822,7 +27310,8 @@
     "tags": [
       "lifestyle",
       "parenting"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://www.mother.ly/feed/",
@@ -26833,7 +27322,8 @@
     "tags": [
       "lifestyle",
       "parenting"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://www.scarymommy.com/rss",
@@ -26844,7 +27334,8 @@
     "tags": [
       "lifestyle",
       "parenting"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://atwoodmagazine.com/feed/",
@@ -26921,7 +27412,8 @@
     "tags": [
       "health",
       "public-health"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://consequence.net/feed/",
@@ -27009,7 +27501,8 @@
     "tags": [
       "education",
       "schools"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://www.k12dive.com/feeds/news/",
@@ -27020,7 +27513,8 @@
     "tags": [
       "education",
       "schools"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://www.weareteachers.com/feed/",
@@ -27031,7 +27525,8 @@
     "tags": [
       "education",
       "schools"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://www.freeskatemag.com/feed/",
@@ -27053,7 +27548,8 @@
     "tags": [
       "sports",
       "snowboarding"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://www.snowboardmag.com/feed",
@@ -27075,7 +27571,8 @@
     "tags": [
       "politics-society",
       "social-issues"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://globalvoices.org/feed/",
@@ -27108,7 +27605,8 @@
     "tags": [
       "politics-society",
       "social-issues"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://blipblop.net/feed",
@@ -27163,7 +27661,8 @@
     "tags": [
       "entertainment",
       "tv"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://www.hollywoodreporter.com/c/tv/feed/",
@@ -27174,7 +27673,8 @@
     "tags": [
       "entertainment",
       "tv"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://tvline.com/feed/",
@@ -27306,7 +27806,8 @@
     "tags": [
       "design-art",
       "architecture"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://www.commercialinteriordesign.com/feed",
@@ -27317,7 +27818,8 @@
     "tags": [
       "design-art",
       "architecture"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://www.agbi.com/feed/",
@@ -27327,7 +27829,8 @@
     "nature": "media",
     "tags": [
       "business"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://economymiddleeast.com/feed/",
@@ -27347,7 +27850,8 @@
     "nature": "media",
     "tags": [
       "business"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://www.arabianbusiness.com/feed",
@@ -27357,7 +27861,8 @@
     "nature": "media",
     "tags": [
       "business"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://www.canvasonline.com/feed",
@@ -27392,7 +27897,8 @@
     "tags": [
       "entertainment",
       "film"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://www.thenationalnews.com/arc/outboundfeeds/rss/category/arts-culture/?outputType=xml",
@@ -27423,7 +27929,8 @@
     "nature": "media",
     "tags": [
       "lifestyle"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://whatson.ae/feed/",
@@ -27433,7 +27940,8 @@
     "nature": "media",
     "tags": [
       "lifestyle"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://emirateswoman.com/feed/",
@@ -27443,7 +27951,8 @@
     "nature": "media",
     "tags": [
       "lifestyle"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://www.harpersbazaararabia.com/feed",
@@ -27529,7 +28038,8 @@
     "nature": "media",
     "tags": [
       "technology"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://www.tahawultech.com/feed/",
@@ -27570,7 +28080,8 @@
     "tags": [
       "travel-regional",
       "travel"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://architectureau.com/rss.xml",
@@ -27581,7 +28092,8 @@
     "tags": [
       "design-art",
       "architecture"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://www.teachermagazine.com/rss",
@@ -27603,7 +28115,8 @@
     "tags": [
       "education",
       "schools"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://tvtonight.com.au/feed",
@@ -27656,7 +28169,8 @@
     "nature": "media",
     "tags": [
       "lifestyle"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://www.smh.com.au/rss/lifestyle.xml",
@@ -27676,7 +28190,8 @@
     "nature": "media",
     "tags": [
       "music"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://themusicnetwork.com/feed/",
@@ -27686,7 +28201,8 @@
     "nature": "media",
     "tags": [
       "music"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://tonedeaf.thebrag.com/feed/",
@@ -27696,7 +28212,8 @@
     "nature": "media",
     "tags": [
       "music"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://happymag.tv/feed/",
@@ -27748,7 +28265,8 @@
     "nature": "media",
     "tags": [
       "sports"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://tracksmag.com.au/feed",
@@ -27791,7 +28309,8 @@
     "tags": [
       "lifestyle",
       "cars"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://theconversation.com/ca/education/articles.atom",
@@ -27833,7 +28352,8 @@
     "nature": "media",
     "tags": [
       "environment"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://www.cbc.ca/webfeed/rss/rss-health",
@@ -27895,7 +28415,8 @@
     "tags": [
       "sports",
       "american-football"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://www.theglobeandmail.com/arc/outboundfeeds/rss/category/sports/",
@@ -27936,7 +28457,8 @@
     "tags": [
       "sports",
       "football"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://www.scmp.com/rss/92/feed",
@@ -27946,7 +28468,8 @@
     "nature": "media",
     "tags": [
       "business"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://www.cityonfire.com/feed/",
@@ -27977,7 +28500,8 @@
     "nature": "media",
     "tags": [
       "lifestyle"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://hongkongfp.com/feed/",
@@ -27999,7 +28523,8 @@
     "tags": [
       "politics-society",
       "general-news"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://www.news.gov.hk/en/common/html/topstories.rss.xml",
@@ -28041,7 +28566,8 @@
     "nature": "media",
     "tags": [
       "technology"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://www.filmireland.net/feed/",
@@ -28084,7 +28610,8 @@
     "tags": [
       "health",
       "medicine"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://www.joe.ie/feed",
@@ -28094,7 +28621,8 @@
     "nature": "media",
     "tags": [
       "lifestyle"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://www.hotpress.com/feed",
@@ -28114,7 +28642,8 @@
     "nature": "media",
     "tags": [
       "music"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://journalofmusic.com/rss.xml",
@@ -28125,7 +28654,8 @@
     "tags": [
       "music",
       "folk"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://www.irishexaminer.com/feed/35-top_news.xml",
@@ -28136,7 +28666,8 @@
     "tags": [
       "politics-society",
       "general-news"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://www.balls.ie/feed",
@@ -28176,7 +28707,8 @@
     "nature": "media",
     "tags": [
       "sports"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://www.techcentral.ie/feed/",
@@ -28197,7 +28729,8 @@
     "tags": [
       "travel-regional",
       "travel"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://www.theirishroadtrip.com/feed/",
@@ -28230,7 +28763,8 @@
     "tags": [
       "sports",
       "cricket"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://sportstar.thehindu.com/cricket/feeder/default.rss",
@@ -28262,7 +28796,8 @@
     "nature": "media",
     "tags": [
       "education"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://indianexpress.com/section/education/feed/",
@@ -28272,7 +28807,8 @@
     "nature": "media",
     "tags": [
       "education"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://www.bollywoodhungama.com/rss/news.xml",
@@ -28314,7 +28850,8 @@
     "tags": [
       "entertainment",
       "film"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://www.vegrecipesofindia.com/feed/",
@@ -28335,7 +28872,8 @@
     "nature": "media",
     "tags": [
       "health"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://www.thehindu.com/sci-tech/health/feeder/default.rss",
@@ -28355,7 +28893,8 @@
     "nature": "media",
     "tags": [
       "lifestyle"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://www.vogue.in/feed/rss",
@@ -28366,7 +28905,8 @@
     "tags": [
       "lifestyle",
       "fashion-beauty"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://www.motorbeam.com/feed/",
@@ -28399,7 +28939,8 @@
     "nature": "media",
     "tags": [
       "sports"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://indianexpress.com/section/sports/feed/",
@@ -28409,7 +28950,8 @@
     "nature": "media",
     "tags": [
       "sports"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://entrackr.com/rss",
@@ -28420,7 +28962,8 @@
     "tags": [
       "business",
       "startups"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://feeds.feedburner.com/gadgets360-latest",
@@ -28431,7 +28974,8 @@
     "tags": [
       "technology",
       "gadgets"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://indianexpress.com/section/lifestyle/destination-of-the-week/feed/",
@@ -28442,7 +28986,8 @@
     "tags": [
       "travel-regional",
       "travel"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://jamaica-gleaner.com/feed/news.xml",
@@ -28463,7 +29008,8 @@
     "nature": "media",
     "tags": [
       "business"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://www.capitalfm.co.ke/lifestyle/feed/",
@@ -28473,7 +29019,8 @@
     "nature": "media",
     "tags": [
       "lifestyle"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://www.capitalfm.co.ke/news/feed/",
@@ -28484,7 +29031,8 @@
     "tags": [
       "politics-society",
       "general-news"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://www.kenyans.co.ke/feeds/news",
@@ -28506,7 +29054,8 @@
     "tags": [
       "politics-society",
       "general-news"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://www.capitalfm.co.ke/sports/feed/",
@@ -28516,7 +29065,8 @@
     "nature": "media",
     "tags": [
       "sports"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://tech-ish.com/feed/",
@@ -28537,7 +29087,8 @@
     "tags": [
       "politics-society",
       "general-news"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://www.malaymail.com/feed/rss/life",
@@ -28547,7 +29098,8 @@
     "nature": "media",
     "tags": [
       "lifestyle"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://rasamalaysia.com/feed/",
@@ -28569,7 +29121,8 @@
     "tags": [
       "politics-society",
       "general-news"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://www.malaymail.com/feed/rss/sports",
@@ -28579,7 +29132,8 @@
     "nature": "media",
     "tags": [
       "sports"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://www.lowyat.net/feed/",
@@ -28589,7 +29143,8 @@
     "nature": "media",
     "tags": [
       "technology"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://soyacincau.com/feed/",
@@ -28599,7 +29154,8 @@
     "nature": "media",
     "tags": [
       "technology"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://www.bellanaija.com/feed/",
@@ -28721,7 +29277,8 @@
     "nature": "media",
     "tags": [
       "sports"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://www.sportsfreak.co.nz/feed",
@@ -28816,7 +29373,8 @@
     "tags": [
       "travel-regional",
       "outdoors"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://fmc.org.nz/feed/",
@@ -28837,7 +29395,8 @@
     "nature": "media",
     "tags": [
       "technology"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://www.reseller.co.nz/feed",
@@ -28847,7 +29406,8 @@
     "nature": "media",
     "tags": [
       "technology"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://entertainment.inquirer.net/feed",
@@ -28857,7 +29417,8 @@
     "nature": "media",
     "tags": [
       "entertainment"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://data.gmanetwork.com/gno/rss/showbiz/feed.xml",
@@ -28899,7 +29460,8 @@
     "nature": "media",
     "tags": [
       "lifestyle"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://sports.inquirer.net/feed",
@@ -28909,7 +29471,8 @@
     "nature": "media",
     "tags": [
       "sports"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://tiebreakertimes.com.ph/feed",
@@ -28939,7 +29502,8 @@
     "nature": "media",
     "tags": [
       "technology"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://www.brecorder.com/feeds/latest-news",
@@ -28949,7 +29513,8 @@
     "nature": "media",
     "tags": [
       "business"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://www.pakwheels.com/blog/feed/",
@@ -28960,7 +29525,8 @@
     "tags": [
       "lifestyle",
       "cars"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://www.somethinghaute.com/feed/",
@@ -28991,7 +29557,8 @@
     "tags": [
       "politics-society",
       "general-news"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://www.geo.tv/rss/1/1",
@@ -29023,7 +29590,8 @@
     "nature": "media",
     "tags": [
       "sports"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://tribune.com.pk/feed/sports",
@@ -29053,7 +29621,8 @@
     "nature": "media",
     "tags": [
       "technology"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://www.techjuice.pk/feed/",
@@ -29074,7 +29643,8 @@
     "tags": [
       "politics-society",
       "general-news"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://geekculture.co/feed/",
@@ -29094,7 +29664,8 @@
     "nature": "media",
     "tags": [
       "entertainment"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://danielfooddiary.com/feed/",
@@ -29127,7 +29698,8 @@
     "tags": [
       "lifestyle",
       "food-cooking"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://thesmartlocal.com/feed/",
@@ -29159,7 +29731,8 @@
     "tags": [
       "lifestyle",
       "parenting"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://dollarsandsense.sg/feed/",
@@ -29170,7 +29743,8 @@
     "tags": [
       "finance",
       "personal-finance"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://investmentmoats.com/feed/",
@@ -29202,7 +29776,8 @@
     "nature": "media",
     "tags": [
       "sports"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://www.hardwarezone.com.sg/feed",
@@ -29212,7 +29787,8 @@
     "nature": "media",
     "tags": [
       "technology"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://vulcanpost.com/feed/",
@@ -29276,7 +29852,8 @@
     "tags": [
       "travel-regional",
       "travel"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://www.thesouthafrican.com/lifestyle/feed/",
@@ -29286,7 +29863,8 @@
     "nature": "media",
     "tags": [
       "lifestyle"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://www.kickoff.com/rss",
@@ -29318,7 +29896,8 @@
     "nature": "media",
     "tags": [
       "sports"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://memeburn.com/feed/",
@@ -29350,7 +29929,8 @@
     "tags": [
       "culture-humanities",
       "literature"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://www.nzherald.co.nz/arc/outboundfeeds/rss/section/nz/education/?outputType=xml",
@@ -29371,7 +29951,8 @@
     "nature": "media",
     "tags": [
       "environment"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://blog.doc.govt.nz/feed/",
@@ -29513,7 +30094,8 @@
     "tags": [
       "lifestyle",
       "food-cooking"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://www.tbsnews.net/economy/rss.xml",
@@ -29618,7 +30200,8 @@
     "tags": [
       "politics-society",
       "general-news"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://www.greaterbelize.com/feed/",
@@ -29704,7 +30287,8 @@
     "tags": [
       "environment",
       "nature"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://www.fbcnews.com.fj/feed/",
@@ -29726,7 +30310,8 @@
     "tags": [
       "politics-society",
       "general-news"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://www.postcourier.com.pg/feed/",
@@ -29902,7 +30487,8 @@
     "nature": "media",
     "tags": [
       "entertainment"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://www.sinemafocus.com/feed",
@@ -30017,7 +30603,8 @@
     "tags": [
       "politics-society",
       "general-news"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://lovinmalta.com/feed/",
@@ -30050,7 +30637,8 @@
     "tags": [
       "politics-society",
       "general-news"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://mwnation.com/feed/",
@@ -30072,7 +30660,8 @@
     "tags": [
       "politics-society",
       "general-news"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://neweralive.na/feed/",
@@ -30114,7 +30703,8 @@
     "tags": [
       "lifestyle",
       "fashion-beauty"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://www.bellanaijastyle.com/feed/",
@@ -30147,7 +30737,8 @@
     "tags": [
       "health",
       "public-health"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://www.zikoko.com/feed/",
@@ -30287,7 +30878,8 @@
     "tags": [
       "politics-society",
       "general-news"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://www.thecitizen.co.tz/tanzania/rss.xml",
@@ -30390,7 +30982,8 @@
     "tags": [
       "lifestyle",
       "cars"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://www.crushmag-online.com/feed/",
@@ -30412,7 +31005,8 @@
     "tags": [
       "lifestyle",
       "food-cooking"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://taste.co.za/feed/",
@@ -30434,7 +31028,8 @@
     "tags": [
       "health",
       "public-health"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://health-e.org.za/feed/",
@@ -30544,7 +31139,8 @@
     "tags": [
       "politics-society",
       "general-news"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://nehandaradio.com/feed/",
@@ -30555,7 +31151,8 @@
     "tags": [
       "politics-society",
       "general-news"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://www.newzimbabwe.com/feed/",
@@ -30566,7 +31163,8 @@
     "tags": [
       "politics-society",
       "general-news"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://www.techzim.co.zw/feed/",
@@ -30857,7 +31455,8 @@
     "tags": [
       "politics-society",
       "general-news"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://psmnews.mv/en/feed",
@@ -30911,7 +31510,8 @@
     "nature": "media",
     "tags": [
       "business"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://www.businesstoday.com.my/feed/",
@@ -30921,7 +31521,8 @@
     "nature": "media",
     "tags": [
       "business"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://paultan.org/feed/",
@@ -30932,7 +31533,8 @@
     "tags": [
       "lifestyle",
       "cars"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://hype.my/feed/",
@@ -30952,7 +31554,8 @@
     "nature": "media",
     "tags": [
       "entertainment"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://eatdrinkkl.blogspot.com/feeds/posts/default",
@@ -30995,7 +31598,8 @@
     "nature": "media",
     "tags": [
       "lifestyle"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://firstclasse.com.my/feed/",
@@ -31015,7 +31619,8 @@
     "nature": "media",
     "tags": [
       "lifestyle"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://www.eksentrika.com/feed/",
@@ -31036,7 +31641,8 @@
     "tags": [
       "travel-regional",
       "travel"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://www.malaysiakini.com/rss/en/news.rss",
@@ -31156,7 +31762,8 @@
     "tags": [
       "finance",
       "personal-finance"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://www.freemalaysiatoday.com/category/category/sports/feed/",
@@ -31206,7 +31813,8 @@
     "nature": "media",
     "tags": [
       "technology"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://kakuchopurei.com/feed/",
@@ -31291,7 +31899,8 @@
     "nature": "media",
     "tags": [
       "entertainment"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://murai.my/feed",
@@ -31405,7 +32014,8 @@
     "tags": [
       "lifestyle",
       "cars"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://www.funtasticko.net/feed/",
@@ -31468,7 +32078,8 @@
     "nature": "media",
     "tags": [
       "technology"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://www.sukanz.com/feed",
@@ -31511,7 +32122,8 @@
     "tags": [
       "lifestyle",
       "cars"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://www.automachi.com/feed/",
@@ -31562,7 +32174,8 @@
     "nature": "media",
     "tags": [
       "lifestyle"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://contemporary-review.com.my/feed/",
@@ -31658,7 +32271,8 @@
     "tags": [
       "culture-humanities",
       "literature"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://www.sinocism.com/feed",
@@ -31668,7 +32282,8 @@
     "nature": "personal",
     "tags": [
       "world-news"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://www.chinatalk.media/feed",
@@ -31678,7 +32293,8 @@
     "nature": "media",
     "tags": [
       "world-news"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://www.whatsonweibo.com/feed/",
@@ -31796,7 +32412,8 @@
     "tags": [
       "politics-society",
       "general-news"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://www.akhbarona.com/feed/index.rss",
@@ -31840,7 +32457,8 @@
     "tags": [
       "politics-society",
       "general-news"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://www.al-jazirah.com/rss/ln.xml",
@@ -31957,7 +32575,8 @@
     "tags": [
       "business",
       "startups"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://moment.at/feed/",
@@ -32001,7 +32620,8 @@
     "tags": [
       "politics-society",
       "general-news"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://www.baunetz.de/meldungen/rss.xml",
@@ -32164,7 +32784,8 @@
     "tags": [
       "politics-society",
       "general-news"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://www.berliner-zeitung.de/feed.xml",
@@ -32461,7 +33082,8 @@
     "tags": [
       "politics-society",
       "general-news"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://chequeado.com/feed/?post_type=nota",
@@ -32548,7 +33170,8 @@
     "tags": [
       "politics-society",
       "general-news"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://www.diariolibre.com/rss/portada.xml",
@@ -32645,7 +33268,8 @@
     "tags": [
       "lifestyle",
       "cars"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://www.highmotor.com/feed/",
@@ -32689,7 +33313,8 @@
     "tags": [
       "lifestyle",
       "fashion-beauty"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://www.elle.com/es/rss/all.xml/",
@@ -32700,7 +33325,8 @@
     "tags": [
       "lifestyle",
       "fashion-beauty"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://www.trendencias.com/index.xml",
@@ -32788,7 +33414,8 @@
     "tags": [
       "politics-society",
       "general-news"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://www.lavozdegalicia.es/index.xml",
@@ -32852,7 +33479,8 @@
     "nature": "media",
     "tags": [
       "lifestyle"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://www.motociclismo.es/rss.xml",
@@ -32934,7 +33562,8 @@
     "nature": "media",
     "tags": [
       "technology"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://www.adslzone.net/feed/",
@@ -32987,7 +33616,8 @@
     "tags": [
       "games",
       "video-games"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://es.ign.com/feed.xml",
@@ -33271,7 +33901,8 @@
     "nature": "media",
     "tags": [
       "business"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://caradisiac.com/rss.xml",
@@ -33282,7 +33913,8 @@
     "tags": [
       "lifestyle",
       "cars"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://www.largus.fr/RSS",
@@ -33381,7 +34013,8 @@
     "tags": [
       "sports",
       "football"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://basta.media/spip.php?page=backend",
@@ -33403,7 +34036,8 @@
     "tags": [
       "politics-society",
       "general-news"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://www.huffingtonpost.fr/rss/all_headline.xml",
@@ -33414,7 +34048,8 @@
     "tags": [
       "politics-society",
       "general-news"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://www.streetpress.com/rss.xml",
@@ -33436,7 +34071,8 @@
     "tags": [
       "politics-society",
       "general-news"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://api.arretsurimages.net/api/public/rss/all-content",
@@ -33479,7 +34115,8 @@
     "nature": "media",
     "tags": [
       "lifestyle"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://feed.prismamediadigital.com/v1/fac/rss?limit=20",
@@ -33489,7 +34126,8 @@
     "nature": "media",
     "tags": [
       "lifestyle"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://www.konbini.com/feed/",
@@ -33521,7 +34159,8 @@
     "tags": [
       "sports",
       "rugby"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://rmcsport.bfmtv.com/rss/fil-sport/",
@@ -33575,7 +34214,8 @@
     "tags": [
       "games",
       "video-games"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://fr.hespress.com/feed/",
@@ -33684,7 +34324,8 @@
     "nature": "media",
     "tags": [
       "business"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://hindi.drivespark.com/rss/feeds/drivespark-hindi-fb.xml",
@@ -33695,7 +34336,8 @@
     "tags": [
       "lifestyle",
       "cars"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://hindi.cricketnmore.com/rss.xml",
@@ -33716,7 +34358,8 @@
     "nature": "media",
     "tags": [
       "education"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://hindi.filmibeat.com/rss/feeds/filmibeat-hindi-fb.xml",
@@ -33727,7 +34370,8 @@
     "tags": [
       "entertainment",
       "film"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://khabarlahariya.org/feed/",
@@ -33781,7 +34425,8 @@
     "nature": "media",
     "tags": [
       "health"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://samalochan.com/feed/",
@@ -33911,7 +34556,8 @@
     "tags": [
       "politics-society",
       "general-news"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://voi.id/rss",
@@ -33922,7 +34568,8 @@
     "tags": [
       "politics-society",
       "general-news"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://mediaindonesia.com/feed",
@@ -33933,7 +34580,8 @@
     "tags": [
       "politics-society",
       "general-news"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://casaindonesia.com/rss",
@@ -34038,7 +34686,8 @@
     "nature": "media",
     "tags": [
       "business"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://www.automoto.it/rss/news.xml",
@@ -34104,7 +34753,8 @@
     "tags": [
       "lifestyle",
       "fashion-beauty"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://www.cinematografo.it/sitemaps/rss",
@@ -34126,7 +34776,8 @@
     "tags": [
       "lifestyle",
       "food-cooking"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://www.lacucinaitaliana.it/feed/rss",
@@ -34159,7 +34810,8 @@
     "tags": [
       "sports",
       "football"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://ultimouomo.com/feed/",
@@ -34280,7 +34932,8 @@
     "tags": [
       "politics-society",
       "general-news"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://www.irpimedia.eu/feed/",
@@ -34425,7 +35078,8 @@
     "nature": "media",
     "tags": [
       "technology"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://www.spaziogames.it/feed",
@@ -34499,7 +35153,8 @@
     "nature": "media",
     "tags": [
       "business"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "http://rss.edaily.co.kr/economy_news.xml",
@@ -34529,7 +35184,8 @@
     "nature": "media",
     "tags": [
       "business"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://biz.chosun.com/arc/outboundfeeds/rss/?outputType=xml",
@@ -34594,7 +35250,8 @@
     "tags": [
       "politics-society",
       "domestic-politics"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://www.mbn.co.kr/rss/",
@@ -34605,7 +35262,8 @@
     "tags": [
       "politics-society",
       "general-news"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://news-ex.jtbc.co.kr/v1/get/rss/issue",
@@ -34678,7 +35336,8 @@
     "nature": "media",
     "tags": [
       "sports"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://platum.kr/feed",
@@ -34711,7 +35370,8 @@
     "tags": [
       "business",
       "startups"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://besuccess.com/feed/",
@@ -34742,7 +35402,8 @@
     "nature": "media",
     "tags": [
       "software-dev"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://it.donga.com/feeds/rss/",
@@ -34815,7 +35476,8 @@
     "tags": [
       "lifestyle",
       "cars"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://motor1.uol.com.br/rss/news/all/",
@@ -34826,7 +35488,8 @@
     "tags": [
       "lifestyle",
       "cars"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://autopapo.com.br/feed/",
@@ -34869,7 +35532,8 @@
     "tags": [
       "sports",
       "football"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://placar.com.br/rss.xml",
@@ -34880,7 +35544,8 @@
     "tags": [
       "sports",
       "football"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://rss.uol.com.br/feed/esporte.xml",
@@ -34900,7 +35565,8 @@
     "nature": "media",
     "tags": [
       "technology"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://www.gazetadopovo.com.br/feed/rss/republica.xml",
@@ -34911,7 +35577,8 @@
     "tags": [
       "politics-society",
       "general-news"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://rss.uol.com.br/feed/noticias.xml",
@@ -34933,7 +35600,8 @@
     "tags": [
       "politics-society",
       "general-news"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://feeds.folha.uol.com.br/emcimadahora/rss091.xml",
@@ -34966,7 +35634,8 @@
     "tags": [
       "politics-society",
       "general-news"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://www.brasil247.com/feed/",
@@ -34998,7 +35667,8 @@
     "nature": "media",
     "tags": [
       "health"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://saude.abril.com.br/feed/",
@@ -35084,7 +35754,8 @@
     "tags": [
       "music",
       "rock"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://revistacrescer.globo.com/rss/crescer",
@@ -35148,7 +35819,8 @@
     "tags": [
       "sports",
       "football"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://maisfutebol.iol.pt/rss",
@@ -35159,7 +35831,8 @@
     "tags": [
       "sports",
       "football"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://cnnportugal.iol.pt/rss.xml",
@@ -35192,7 +35865,8 @@
     "tags": [
       "politics-society",
       "general-news"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://lenouvelliste.com/rss.xml",
@@ -35203,7 +35877,8 @@
     "tags": [
       "politics-society",
       "general-news"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://clubofmozambique.com/feed/",
@@ -35291,7 +35966,8 @@
     "tags": [
       "technology",
       "robotics"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://www.tctmagazine.com/rss/",
@@ -35335,7 +36011,8 @@
     "tags": [
       "technology",
       "additive-manufacturing"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://www.plantengineering.com/feed/",
@@ -35358,7 +36035,8 @@
     "tags": [
       "technology",
       "automation"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://www.processingmagazine.com/__rss/website-scheduled-content.xml?input=%7B%22sectionAlias%22%3A%22home%22%7D",
@@ -35380,7 +36058,8 @@
     "tags": [
       "technology",
       "automation"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://www.automatedbuildings.com/feed/",
@@ -35457,7 +36136,8 @@
     "tags": [
       "software-dev",
       "embedded"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://zephyrproject.org/feed/",
@@ -35512,7 +36192,8 @@
     "tags": [
       "software-dev",
       "embedded"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://blog.golioth.io/feed/",
@@ -35622,7 +36303,8 @@
     "tags": [
       "science",
       "materials-science"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://compositesworld.com/rss/news",
@@ -35677,7 +36359,8 @@
     "tags": [
       "technology",
       "manufacturing"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://nzmanufacturer.co.nz/feed/",
@@ -35699,7 +36382,8 @@
     "tags": [
       "technology",
       "manufacturing"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://manufacturingleadershipcouncil.com/feed/",
@@ -35710,7 +36394,8 @@
     "tags": [
       "technology",
       "manufacturing"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://roadtovr.com/feed/",
@@ -36042,7 +36727,8 @@
     "tags": [
       "technology",
       "additive-manufacturing"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://konstruktion-entwicklung.de/rss.xml",
@@ -36274,7 +36960,8 @@
     "tags": [
       "technology",
       "robotics"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://www.voxelmatters.com/feed/",
@@ -36318,7 +37005,8 @@
     "tags": [
       "technology",
       "additive-manufacturing"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://www.mhlnews.com/__rss/website-scheduled-content.xml?input=%7B%22sectionAlias%22%3A%22home%22%7D",
@@ -36340,7 +37028,8 @@
     "tags": [
       "technology",
       "automation"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://www.automationmagazine.co.uk/feed/",
@@ -36351,7 +37040,8 @@
     "tags": [
       "technology",
       "automation"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://profinews.com/feed/",
@@ -36505,7 +37195,8 @@
     "tags": [
       "software-dev",
       "embedded"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://www.wolfssl.com/feed/",
@@ -36637,7 +37328,8 @@
     "tags": [
       "science",
       "materials-science"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://thermofisher.com/blog/materials/feed",
@@ -36659,7 +37351,8 @@
     "tags": [
       "technology",
       "manufacturing"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://www.plantservices.com/__rss/website-scheduled-content.xml?input=%7B%22sectionAlias%22%3A%22home%22%7D",
@@ -36681,7 +37374,8 @@
     "tags": [
       "technology",
       "manufacturing"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://fabricatingandmetalworking.com/feed/",
@@ -36747,7 +37441,8 @@
     "tags": [
       "technology",
       "xr"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://virtualrealitytimes.com/feed/",
@@ -36791,7 +37486,8 @@
     "tags": [
       "technology",
       "xr"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://fishros.org.cn/forum/recent.rss",
@@ -36824,7 +37520,8 @@
     "tags": [
       "software-dev",
       "embedded"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://technews.tw/category/cutting-edge/drone/feed/",
@@ -36857,7 +37554,8 @@
     "tags": [
       "software-dev",
       "embedded"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://blog.jmaker.com.tw/rss/",
@@ -37232,7 +37930,8 @@
     "tags": [
       "technology",
       "robotics"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://newatlas.com/robotics/index.rss",
@@ -37276,7 +37975,8 @@
     "tags": [
       "technology",
       "robotics"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://rodneybrooks.com/feed/",
@@ -37309,7 +38009,8 @@
     "tags": [
       "technology",
       "additive-manufacturing"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://tomshardware.com/feeds/tag/3d-printing",
@@ -37464,7 +38165,8 @@
     "tags": [
       "software-dev",
       "embedded"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://www.electronicdesign.com/__rss/website-scheduled-content.xml?input=%7B%22sectionAlias%22%3A%22home%22%7D",
@@ -37486,7 +38188,8 @@
     "tags": [
       "software-dev",
       "embedded"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://linuxgizmos.com/feed/",
@@ -37596,7 +38299,8 @@
     "tags": [
       "software-dev",
       "control-software"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://nature.com/nmat.rss",
@@ -37794,7 +38498,8 @@
     "tags": [
       "technology",
       "robotics"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://cnx-software.cn/feed/",
@@ -37850,7 +38555,8 @@
     "tags": [
       "software-dev",
       "embedded"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://www.sumken.com/rss.xml",
@@ -38226,7 +38932,8 @@
     "tags": [
       "technology",
       "robotics"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://foxglove.dev/rss.xml",
@@ -38259,7 +38966,8 @@
     "tags": [
       "technology",
       "robotics"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://3dprintingindustry.com/feed/",
@@ -38369,7 +39077,8 @@
     "tags": [
       "technology",
       "mechanical-engineering"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://www.turbomachinerymag.com/rss.xml",
@@ -38403,7 +39112,8 @@
       "technology",
       "mechanical-engineering",
       "manufacturing"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://newatlas.com/engineering/index.rss",
@@ -38557,7 +39267,8 @@
     "tags": [
       "software-dev",
       "control-software"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://blogs.mathworks.com/simulink/feed/",
@@ -38623,7 +39334,8 @@
     "tags": [
       "science",
       "materials-science"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://www.plasticsengineering.org/feed/",
@@ -38744,7 +39456,8 @@
     "tags": [
       "technology",
       "xr"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://skarredghost.com/feed/",
@@ -38788,7 +39501,8 @@
     "tags": [
       "technology",
       "xr"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://amreference.com/feed/",
@@ -38832,7 +39546,8 @@
     "tags": [
       "technology",
       "robotics"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://www.2cm.com.tw/feed/",
@@ -39230,7 +39945,8 @@
       "music",
       "house",
       "tech-house"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://www.magneticmag.com/tag/tech-house/feed/",
@@ -39254,7 +39970,8 @@
       "music",
       "house",
       "tech-house"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://wololosound.com/tag/tech-house/feed/",
@@ -39397,7 +40114,8 @@
       "politics-society",
       "general-news"
     ],
-    "title": "The Hankyoreh (English)"
+    "title": "The Hankyoreh (English)",
+    "fulltext": "none"
   },
   {
     "url": "https://www.taipeitimes.com/xml/index.rss",
@@ -39409,7 +40127,8 @@
       "politics-society",
       "general-news"
     ],
-    "title": "Taipei Times"
+    "title": "Taipei Times",
+    "fulltext": "none"
   },
   {
     "url": "https://feeds.feedburner.com/rsscna/engnews",
@@ -39615,7 +40334,8 @@
     "tags": [
       "health"
     ],
-    "title": "Everyday Health"
+    "title": "Everyday Health",
+    "fulltext": "none"
   },
   {
     "url": "https://www.figma.com/blog/feed/atom.xml",
@@ -39952,7 +40672,8 @@
     "tags": [
       "illustration",
       "design-art"
-    ]
+    ],
+    "fulltext": "none"
   },
   {
     "url": "https://www.bfi.org.uk/rss-feed",

@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.45.1 — 2026-12-20
+
+- **Feedian no longer reads the pages of about 610 more sites** in the catalog (729 feeds), because their terms forbid or restrict automated reading, or they refused our check. Headlines and summaries still arrive through the feeds as before; open the original to read the rest. Pictures appear when the feed includes them.
+- This now also applies to feeds you already follow, and to articles from those sites that reach you through another feed, such as a news search. Full text saved earlier stays in your notes.
+
 ## 0.45.0 — 2026-12-20
 
 - **71 more feeds in English**, among them Esquire, Harper's Bazaar, Good Housekeeping, Delish, MotorTrend, Bon Appétit, Architectural Digest, Popular Mechanics, Sound On Sound, Chess.com, BFI, Nobel Prize, Google DeepMind and Xbox Wire.

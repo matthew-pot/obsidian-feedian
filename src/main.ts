@@ -14,7 +14,7 @@ import { originalNote } from "./original-note";
 import { parseXSource, xReady, xSourceUrl, isXUrl, fetchXPosts, xMe, xUserByName, xListName, compareIds, type XSource, type XFetcher } from "./feeds/x";
 import { parseFeed, discoverFeeds, discoverIcons, youtubeFeedUrl, youtubeNoShorts, htmlToText, type ParsedFeed, type ParsedItem } from "./feeds/parse";
 import { clampLead, leadFromWeights } from "./catalog/priority";
-import { currentCatalog, isCatalog, languageOrder, resolveTag, tagQuotas, searchCatalog, searchOnlyCatalog, suggestFeeds, type Catalog, type CatalogFeed, type SearchHit, type Suggestion } from "./catalog/catalog";
+import { ClosedPages, currentCatalog, isCatalog, languageOrder, resolveTag, tagQuotas, searchCatalog, searchOnlyCatalog, suggestFeeds, type Catalog, type CatalogFeed, type SearchHit, type Suggestion } from "./catalog/catalog";
 import { mainTopic, topField, normalizeTerm } from "./catalog/vocab";
 import { moveToNewFields, renameMergedTopics } from "./catalog/migrate";
 import { askAI, localReady, type AskEngineId } from "./ai";
@@ -588,7 +588,7 @@ export default class FeedianPlugin extends Plugin {
       try {
         const page = sub.siteUrl || `https://${host}/`;
         // 「全文は取らない」購読のサイトは、トップページも読まない
-        const res = sub.fulltext === "none" ? null : await requestUrl({ url: page, throw: false });
+        const res = sub.fulltext === "none" || this.closedPages().has(sub.url, page) ? null : await requestUrl({ url: page, throw: false });
         if (res?.status === 200) url = discoverIcons(responseText(res), page)[0] ?? "";
       } catch {
         url = "";
@@ -1036,6 +1036,16 @@ export default class FeedianPlugin extends Plugin {
     if (this.tagsByUrl?.catalog !== catalog || this.tagsByUrl.searchOnly !== searchOnly)
       this.tagsByUrl = { catalog, searchOnly, map: new Map([...searchOnly.feeds, ...catalog.feeds].map((f) => [f.url, f.tags])) };
     return this.tagsByUrl.map;
+  }
+
+  private closedOf: { catalog: Catalog; searchOnly: Catalog; pages: ClosedPages } | null = null;
+  /** カタログで「ページを読まない」としたフィードとサイト */
+  private closedPages(): ClosedPages {
+    const catalog = this.catalog();
+    const searchOnly = this.searchOnly();
+    if (this.closedOf?.catalog !== catalog || this.closedOf.searchOnly !== searchOnly)
+      this.closedOf = { catalog, searchOnly, pages: new ClosedPages([...catalog.feeds, ...searchOnly.feeds]) };
+    return this.closedOf.pages;
   }
 
   private subscribedUrls(): Set<string> {
@@ -2276,10 +2286,11 @@ export default class FeedianPlugin extends Plugin {
 
   /**
    * 記事のページを読みに行ってよいか。「全文は取らない」購読（自動の読み込みを断るサイトや、規約で禁じるサイト）の記事は、
-   * フィードが届けた分だけを見せ、全文・画像・ロゴを探しにページを読まない
+   * フィードが届けた分だけを見せ、全文・画像・ロゴを探しにページを読まない。前からの購読にも効くように、カタログの今の印も見る
    */
   private mayReadPage(a: ArticleMeta): boolean {
-    return a.fulltext !== "none" && this.settings.subscriptions.find((s) => s.id === a.subId)?.fulltext !== "none";
+    const sub = this.settings.subscriptions.find((s) => s.id === a.subId);
+    return a.fulltext !== "none" && sub?.fulltext !== "none" && !this.closedPages().has(sub?.url, a.url);
   }
 
   /** 記事を開いたとき、ページから全文を取るか：要約しか無いか、以前の版で文字化けしたまま保存した記事 */

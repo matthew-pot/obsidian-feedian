@@ -1,5 +1,5 @@
 {
-  "version": "2026-12-20T06:04:58.964Z",
+  "version": "2026-12-20T06:52:41.000Z",
   "feeds": [
     {
       "id": "aljazeera-net-aljazeerarss-a7c186be-1baa-4bd4-9d80-a84db769f",
@@ -14,7 +14,7 @@
       "tags": [
         "world-news"
       ],
-      "fulltext": "page",
+      "fulltext": "none",
       "perDay": 24,
       "status": "trial",
       "addedAt": "2026-12-13",
@@ -35,7 +35,7 @@
         "politics-society",
         "general-news"
       ],
-      "fulltext": "page",
+      "fulltext": "none",
       "perDay": 24,
       "status": "trial",
       "addedAt": "2026-12-13",
@@ -176,7 +176,7 @@
       "tags": [
         "world-news"
       ],
-      "fulltext": "page",
+      "fulltext": "none",
       "perDay": 24,
       "status": "trial",
       "addedAt": "2026-12-13",
@@ -1071,7 +1071,7 @@
         "politics-society",
         "general-news"
       ],
-      "fulltext": "page",
+      "fulltext": "none",
       "perDay": 3.9,
       "status": "trial",
       "addedAt": "2026-12-20",
@@ -1091,7 +1091,7 @@
         "politics-society",
         "domestic-politics"
       ],
-      "fulltext": "feed",
+      "fulltext": "none",
       "perDay": 17,
       "status": "trial",
       "addedAt": "2026-12-20",
@@ -1111,7 +1111,7 @@
         "politics-society",
         "general-news"
       ],
-      "fulltext": "feed",
+      "fulltext": "none",
       "perDay": 17.7,
       "status": "trial",
       "addedAt": "2026-12-20",
@@ -1131,7 +1131,7 @@
         "politics-society",
         "world-news"
       ],
-      "fulltext": "feed",
+      "fulltext": "none",
       "perDay": 7,
       "status": "trial",
       "addedAt": "2026-12-20",
@@ -1273,7 +1273,7 @@
         "politics-society",
         "general-news"
       ],
-      "fulltext": "page",
+      "fulltext": "none",
       "perDay": 23,
       "status": "trial",
       "addedAt": "2026-12-20",
