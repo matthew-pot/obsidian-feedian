@@ -111,7 +111,24 @@ export async function oauthHeader(
 
 // ---- 取得 ----
 
-export type XFetcher = (req: { url: string; headers: Record<string, string> }) => Promise<{ status: number; json: unknown }>;
+export type XFetcher = (req: { url: string; headers: Record<string, string> }) => Promise<{ status: number; json: unknown; headers?: Record<string, string> }>;
+
+/** X が断った（200 以外を返した）。retryAt は、X が示した次に取りに行ってよい時刻（ミリ秒） */
+export class XError extends Error {
+  constructor(
+    message: string,
+    readonly retryAt?: number,
+  ) {
+    super(message);
+  }
+}
+
+/** 429（回数の制限）の応答から、次に取りに行ってよい時刻を読む。x-rate-limit-reset は秒の時刻 */
+function retryTime(res: { status: number; headers?: Record<string, string> }): number | undefined {
+  if (res.status !== 429) return undefined;
+  const reset = Number(Object.entries(res.headers ?? {}).find(([k]) => k.toLowerCase() === "x-rate-limit-reset")?.[1]);
+  return Number.isFinite(reset) && reset > 0 ? reset * 1000 : undefined;
+}
 
 const API = "https://api.x.com/2";
 
@@ -154,7 +171,7 @@ async function call<T>(path: string, query: Record<string, string>, c: XCreds, f
   const body = (res.json ?? {}) as XPage;
   if (res.status !== 200) {
     const why = body.detail ?? body.title ?? body.errors?.[0]?.detail ?? "";
-    throw new Error(`X ${res.status}${why ? `: ${why}` : ""}`);
+    throw new XError(`X ${res.status}${why ? `: ${why}` : ""}`, retryTime(res));
   }
   return body as T;
 }

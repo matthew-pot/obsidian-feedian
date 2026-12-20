@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.46.2 — 2026-12-21
+
+- **Feedian now checks X every minute by default** (it was 2). X bills per post read, not per check, so this should add little or no cost. If you already use Feedian, your saved interval stays as it is; change it in Settings → **X**.
+- **The interval is now the one you set.** Feedian counted it from the end of the last check, so every check came about a minute late: 2 minutes was really 3. This also applies to the interval for ordinary feeds.
+- When X has no new posts, Feedian no longer saves its data file, so checking often does not mean writing often.
+- When X refuses a request, Feedian waits before trying again: until the time X gives, or 2 minutes, then 4, and so on up to an hour. Refreshing by hand or changing your keys tries again at once.
+
 ## 0.46.1 — 2026-12-20
 
 - **Feedian no longer reads the pages of 72 more sites** in the catalog (93 feeds). Their terms forbid or restrict automated reading, they refused our check or asked for proof of being human, or their robots.txt closes the whole site to automated readers. Headlines and summaries still arrive through the feeds as before; open the original to read the rest. This also applies to feeds you already follow.

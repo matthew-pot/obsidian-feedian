@@ -11,7 +11,8 @@ import { defaultSettings, FeedianSettingTab } from "./settings";
 import { I18n, contentLangFor } from "./i18n";
 import { ArticleStore, safeName } from "./store";
 import { originalNote } from "./original-note";
-import { parseXSource, xReady, xSourceUrl, isXUrl, fetchXPosts, xMe, xUserByName, xListName, compareIds, type XSource, type XFetcher } from "./feeds/x";
+import { parseXSource, xReady, xSourceUrl, isXUrl, fetchXPosts, xMe, xUserByName, xListName, compareIds, XError, type XSource, type XFetcher } from "./feeds/x";
+import { isDue, waitUntil, TICK_MS } from "./refresh";
 import { parseFeed, discoverFeeds, discoverIcons, youtubeFeedUrl, youtubeNoShorts, htmlToText, type ParsedFeed, type ParsedItem } from "./feeds/parse";
 import { clampLead, leadFromWeights } from "./catalog/priority";
 import { ClosedPages, currentCatalog, isCatalog, languageOrder, resolveTag, tagQuotas, searchCatalog, searchOnlyCatalog, suggestFeeds, type Catalog, type CatalogFeed, type SearchHit, type Suggestion } from "./catalog/catalog";
@@ -334,7 +335,7 @@ export default class FeedianPlugin extends Plugin {
       this.store.rebuild();
       this.scheduleRank();
       window.setTimeout(() => void this.startup(), 3000);
-      this.registerInterval(window.setInterval(() => void this.refreshAll(false), 60_000));
+      this.registerInterval(window.setInterval(() => void this.refreshAll(false), TICK_MS));
     });
   }
 
@@ -466,8 +467,16 @@ export default class FeedianPlugin extends Plugin {
     } catch {
       json = null;
     }
-    return { status: res.status, json };
+    return { status: res.status, json, headers: res.headers };
   };
+
+  /** X に断られた購読（id ごと）：続けて断られた回数と、次に自動で取りに行ってよい時刻 */
+  private xRefusals = new Map<string, { count: number; until: number }>();
+
+  /** 鍵を替えたら、待たずに取りに行く */
+  forgetXRefusals(): void {
+    this.xRefusals.clear();
+  }
 
   xReady(): boolean {
     return xReady(this.settings.x);
@@ -1956,17 +1965,21 @@ export default class FeedianPlugin extends Plugin {
     const now = Date.now();
     // X はリアルタイム性が大事なので、ふつうのフィードとは別の（短い）間隔にする。読むのは新しい投稿だけなので、短くしても費用はほぼ増えない
     const every = (s: Subscription) => (manual ? 0 : isXUrl(s.url) ? this.settings.x.refreshMinutes : this.settings.refreshMinutes);
-    const due = this.settings.subscriptions.filter((s) => !s.lastFetched || now - s.lastFetched >= every(s) * 60_000);
+    const waiting = (s: Subscription) => !manual && now < (this.xRefusals.get(s.id)?.until ?? 0);
+    const due = this.settings.subscriptions.filter((s) => isDue(s.lastFetched, every(s), now) && !waiting(s));
     if (!due.length) return;
     await this.updateCatalog();
-    await this.refreshSubs(due, manual);
+    await this.refreshSubs(due, manual, now);
   }
 
-  private async refreshSubs(subs: Subscription[], manual: boolean): Promise<void> {
+  /** started：取得を始めた時刻。次の取得までの間隔はここから数える（終わった時刻から数えると、通信の時間のぶん次の見回りに間に合わず、1回飛ぶ） */
+  private async refreshSubs(subs: Subscription[], manual: boolean, started = Date.now()): Promise<void> {
     if (this.refreshing) return;
     this.refreshing = true;
     let total = 0;
-    // X は2分ごとに届くので、自動の取得で X の分だけなら通知を出さない
+    // X は短い間隔で確かめるので、新しい投稿が無ければ data.json（大きい）を書かない。lastFetched は次に保存するときに一緒に残る
+    let changed = manual;
+    // X は1分ごとに届くので、自動の取得で X の分だけなら通知を出さない
     let xTotal = 0;
     try {
       const queue = [...subs];
@@ -1977,23 +1990,27 @@ export default class FeedianPlugin extends Plugin {
             if (!sub) break;
             try {
               if (isXUrl(sub.url)) {
+                const before = sub.sinceId;
                 const parsed = await this.fetchX(sub);
-                sub.lastFetched = Date.now();
+                sub.lastFetched = started;
+                this.xRefusals.delete(sub.id);
+                if (parsed.items.length || sub.sinceId !== before || sub.lastError) changed = true;
                 const n = await this.ingest(sub, parsed);
                 total += n;
                 xTotal += n;
                 sub.lastError = undefined;
                 continue;
               }
+              changed = true;
               if (sub.watch) {
                 const parsed = await this.fetchWatched(sub);
-                sub.lastFetched = Date.now();
+                sub.lastFetched = started;
                 total += await this.ingest(sub, parsed);
                 sub.lastError = undefined;
                 continue;
               }
               const res = await this.fetchText(sub.url, sub);
-              sub.lastFetched = Date.now();
+              sub.lastFetched = started;
               if (res.status === 304) continue;
               if (res.status >= 400) throw new Error(`HTTP ${res.status}`);
               sub.etag = res.etag;
@@ -2003,15 +2020,23 @@ export default class FeedianPlugin extends Plugin {
               total += await this.ingest(sub, parsed);
               sub.lastError = undefined;
             } catch (e) {
-              sub.lastError = e instanceof Error ? e.message : String(e);
+              const error = e instanceof Error ? e.message : String(e);
+              if (sub.lastError !== error) changed = true;
+              sub.lastError = error;
+              if (e instanceof XError) {
+                const count = (this.xRefusals.get(sub.id)?.count ?? 0) + 1;
+                this.xRefusals.set(sub.id, { count, until: waitUntil(count, Date.now(), e.retryAt) });
+              }
               console.warn(`Feedian: ${sub.url}`, e);
             }
           }
         }),
       );
-      await this.store.prune(this.settings.maxArticles);
-      this.trimSeen();
-      await this.saveAll();
+      if (changed) {
+        await this.store.prune(this.settings.maxArticles);
+        this.trimSeen();
+        await this.saveAll();
+      }
     } finally {
       this.refreshing = false;
     }

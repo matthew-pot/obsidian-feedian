@@ -47,7 +47,7 @@ export function defaultSettings(contentLang: string): FeedianSettings {
     localeConfirmed: false,
     dismissedFeeds: [],
     catalogAutoUpdate: true,
-    x: { apiKey: "", apiSecret: "", accessToken: "", accessSecret: "", refreshMinutes: 2, maxPosts: 100, meId: "" },
+    x: { apiKey: "", apiSecret: "", accessToken: "", accessSecret: "", refreshMinutes: 1, maxPosts: 100, meId: "" },
     // 端末に Claude Code があれば、それで訳す（キーが要らないので最初から使える）
     translation: {
       provider: aiAvailable() && findClaude("") ? "claude" : "none",
@@ -800,6 +800,7 @@ export class FeedianSettingTab extends PluginSettingTab {
             set(v.trim());
             // 鍵を替えたら、自分のアカウントの id を調べ直す
             xs.meId = "";
+            this.plugin.forgetXRefusals();
             save();
           });
         }),

@@ -109,7 +109,7 @@ export interface FeedianSettings {
     apiSecret: string;
     accessToken: string;
     accessSecret: string;
-    /** X を取りに行く間隔（分）。X の API は読んだ投稿の数で課金されるので、ふつうのフィードとは別に長めにする */
+    /** X を取りに行く間隔（分）。速報性が大事で、費用は読んだ投稿の数で決まるので、ふつうのフィードとは別に短くする */
     refreshMinutes: number;
     /** 1回に取る投稿の数の上限 */
     maxPosts: number;

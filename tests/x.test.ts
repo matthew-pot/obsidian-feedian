@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 import { describe, expect, it } from "vitest";
-import { parseXSource, signatureBase, oauthHeader, fetchXPosts, compareIds, toItem, type XFetcher } from "../src/feeds/x";
+import { parseXSource, signatureBase, oauthHeader, fetchXPosts, compareIds, toItem, XError, type XFetcher } from "../src/feeds/x";
 
 describe("parseXSource", () => {
   it("reads home, lists, accounts and saved forms", () => {
@@ -93,6 +93,15 @@ describe("fetchXPosts", () => {
   it("reports X's error", async () => {
     const f: XFetcher = () => Promise.resolve({ status: 402, json: { title: "CreditsDepleted" } });
     await expect(fetchXPosts({ kind: "user", id: "1" }, { max: 20, title: "", siteUrl: "" }, creds, f)).rejects.toThrow(/402: CreditsDepleted/);
+  });
+  it("passes on the time X gives when the rate limit is reached", async () => {
+    const get = (status: number, headers?: Record<string, string>) =>
+      fetchXPosts({ kind: "user", id: "1" }, { max: 20, title: "", siteUrl: "" }, creds, () => Promise.resolve({ status, json: {}, headers })).catch((e: unknown) => e);
+    const limited = await get(429, { "X-Rate-Limit-Reset": "1800000000" });
+    expect(limited).toBeInstanceOf(XError);
+    expect((limited as XError).retryAt).toBe(1_800_000_000_000);
+    expect(((await get(429)) as XError).retryAt).toBeUndefined();
+    expect(((await get(503, { "x-rate-limit-reset": "1800000000" })) as XError).retryAt).toBeUndefined();
   });
 });
 
