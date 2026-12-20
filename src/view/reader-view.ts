@@ -22,6 +22,8 @@ import { clampOffset, columnsFor, offsetToShow, placeColumn } from "./window";
 
 export const VIEW_TYPE = "feedian-reader";
 const PER_COLUMN = 80;
+/** スライダーを押し続けて、表示をずらす操作から列の並べ替えに変わるまでの時間（ミリ秒） */
+const SLIDER_HOLD = 600;
 /** フィードのバーの「»」のドロップダウンの key */
 const MORE_KEY = "\u0000more";
 /** フィードのバーのドロップダウンの1行（"sep" は区切り線） */
@@ -1834,8 +1836,8 @@ export class ReaderView extends ItemView {
     this.focusSelected();
   }
 
-  /** スライダーを押した：そのまま離せば押した列へ、横に引けば引いた分だけ表示をずらす。
-   *  列の名前を上か下に引き出すと並べ替えになり、横に動かして離したところ（列の名前の前か後ろ）へ移す */
+  /** スライダーを押した：そのまま離せば押した列へ、軽く横に引けば引いた分だけ表示をずらす。
+   *  SLIDER_HOLD を過ぎても押し続けるか、列の名前を上か下に引き出すと、その列の並べ替えになり、離したところ（列の名前の前か後ろ）へ移す */
   private onSliderDown(e: PointerEvent, bar: HTMLElement): void {
     if (e.button !== 0) return;
     const target = e.target as HTMLElement | null;
@@ -1854,16 +1856,22 @@ export class ReaderView extends ItemView {
     const doc = bar.ownerDocument;
     const segs = () => Array.from(this.sliderEl()?.querySelectorAll<HTMLElement>(".feedian-slider-seg") ?? []);
     const clearMarks = () => segs().forEach((el) => el.removeClasses(["is-drop-before", "is-drop-after"]));
+    let last = e;
     const startLift = (ev: PointerEvent) => {
+      window.clearTimeout(hold);
       const c = Number(seg?.dataset.col);
       const col = this.columns[c];
-      if (!seg || !col) return;
+      if (lift || !seg || !col) return;
+      // ここまでに横へ引いた分は戻す（並べ替えるだけで、見ている場所は変えない）
+      if (this.off !== from) this.slide(from - this.off);
       const ghost = doc.body.createDiv({ cls: "feedian-slider-ghost", text: col.label });
       lift = { key: col.key, ghost, drop: null };
-      seg.addClass("is-lifted");
-      bar.addClass("is-reordering");
+      // 表示をずらすとスライダーは描き直されるので、いまの要素を探し直す
+      segs()[c]?.addClass("is-lifted");
+      this.sliderEl()?.addClass("is-reordering");
       moveLift(ev);
     };
+    const hold = window.setTimeout(() => startLift(last), SLIDER_HOLD);
     const moveLift = (ev: PointerEvent) => {
       if (!lift) return;
       lift.ghost.setCssProps({ "--feedian-ghost-x": `${ev.clientX}px`, "--feedian-ghost-y": `${ev.clientY}px` });
@@ -1895,6 +1903,7 @@ export class ReaderView extends ItemView {
     };
     const move = (ev: PointerEvent) => {
       if (ev.pointerId !== e.pointerId) return;
+      last = ev;
       if (lift) return moveLift(ev);
       const dx = ev.clientX - x;
       const dy = ev.clientY - y;
@@ -1905,6 +1914,7 @@ export class ReaderView extends ItemView {
       if (dragged) this.slide(from + d - this.off);
     };
     const stop = () => {
+      window.clearTimeout(hold);
       doc.removeEventListener("pointermove", move);
       doc.removeEventListener("pointerup", up);
       doc.removeEventListener("pointercancel", cancel);

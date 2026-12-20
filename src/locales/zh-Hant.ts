@@ -11,7 +11,7 @@ const messages: Partial<Record<MessageKey, string>> = {
   "view.range": "第 {from}–{to} 欄，共 {total} 欄",
   "view.otherGroup": "其他",
   "view.sliderLabel": "顯示的欄",
-  "view.sliderTip": "橫向拖曳可捲動各欄。把欄名向上或向下拖出，即可移動該欄。",
+  "view.sliderTip": "橫向拖曳可捲動各欄。按住欄名不放即可拿起該欄，拖到想要的位置後放開。",
   "view.nextColumn": "移至下一欄",
   "view.prevColumn": "移至上一欄",
   "view.sortPersonal": "為你推薦",

@@ -12,7 +12,7 @@ const messages: Partial<Record<MessageKey, string>> = {
   "view.range": "Colonnes {from}–{to} sur {total}",
   "view.otherGroup": "Autres",
   "view.sliderLabel": "Colonnes visibles",
-  "view.sliderTip": "Faites glisser sur le côté pour faire défiler les colonnes. Tirez le nom d’une colonne vers le haut ou le bas pour la déplacer.",
+  "view.sliderTip": "Faites glisser sur le côté pour faire défiler les colonnes. Maintenez le nom d’une colonne enfoncé pour la saisir, puis déposez-la où vous voulez.",
   "view.nextColumn": "Aller à la colonne suivante",
   "view.prevColumn": "Aller à la colonne précédente",
   "view.sortPersonal": "Pour vous",

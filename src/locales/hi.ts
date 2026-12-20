@@ -11,7 +11,7 @@ const messages: Partial<Record<MessageKey, string>> = {
   "view.range": "कॉलम {from}–{to} / {total}",
   "view.otherGroup": "अन्य",
   "view.sliderLabel": "दिखने वाले कॉलम",
-  "view.sliderTip": "कॉलम खिसकाने के लिए बगल में खींचें। किसी कॉलम को खिसकाने के लिए उसका नाम ऊपर या नीचे खींचें।",
+  "view.sliderTip": "कॉलम खिसकाने के लिए बगल में खींचें। किसी कॉलम को उठाने के लिए उसका नाम दबाए रखें, फिर उसे मनचाही जगह छोड़ें।",
   "view.nextColumn": "अगले कॉलम पर जाएँ",
   "view.prevColumn": "पिछले कॉलम पर जाएँ",
   "view.sortPersonal": "आपके लिए",

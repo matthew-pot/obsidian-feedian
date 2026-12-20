@@ -11,7 +11,7 @@ const messages: Partial<Record<MessageKey, string>> = {
   "view.range": "الأعمدة {from}–{to} من {total}",
   "view.otherGroup": "أخرى",
   "view.sliderLabel": "الأعمدة المعروضة",
-  "view.sliderTip": "اسحب جانبيًا لتمرير الأعمدة. اسحب اسم عمود لأعلى أو لأسفل لنقل ذلك العمود.",
+  "view.sliderTip": "اسحب جانبيًا لتمرير الأعمدة. استمر في الضغط على اسم عمود لالتقاطه، ثم أفلته حيث تريد.",
   "view.nextColumn": "الانتقال إلى العمود التالي",
   "view.prevColumn": "الانتقال إلى العمود السابق",
   "view.sortPersonal": "مقترح لك",

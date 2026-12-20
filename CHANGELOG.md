@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.43.0 — 2026-12-20
+
+- **Reorder columns by holding.** On the bar above the columns, a short sideways drag still scrolls them. Keep holding for over half a second and the column you grabbed lifts off, so you can drop it somewhere else. Pulling a name up or down still works too, and Esc cancels.
+
 ## 0.42.0 — 2026-12-20
 
 - **New users no longer start with an empty reader.** After the language and region question, Feedian sets up four columns: News, Technology, Science, and Business & economy. Next to them is an empty column where you choose one of your own. Nothing changes if you already have tags, feeds or columns.

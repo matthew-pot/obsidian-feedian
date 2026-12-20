@@ -11,7 +11,7 @@ const messages: Partial<Record<MessageKey, string>> = {
   "view.range": "Kolom {from}–{to} dari {total}",
   "view.otherGroup": "Lainnya",
   "view.sliderLabel": "Kolom yang terlihat",
-  "view.sliderTip": "Seret ke samping untuk menggeser kolom. Tarik nama kolom ke atas atau ke bawah untuk memindahkannya.",
+  "view.sliderTip": "Seret ke samping untuk menggeser kolom. Tahan nama kolom untuk mengangkatnya, lalu lepaskan di tempat yang diinginkan.",
   "view.nextColumn": "Ke kolom berikutnya",
   "view.prevColumn": "Ke kolom sebelumnya",
   "view.sortPersonal": "Untuk Anda",
