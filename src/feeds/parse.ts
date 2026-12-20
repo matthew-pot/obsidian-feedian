@@ -50,6 +50,15 @@ export function htmlToText(html: string): string {
 
 export { firstImage };
 
+/**
+ * 記事の題を、ふつうの文字にする。題に HTML を入れるフィード（<i><em>作品名</em></i>、&amp; や &#8217; の二重の変換）がある。
+ * 外すのは文字の飾りのタグだけ（「List<T>」のような、題そのものの記号は残す）
+ */
+export function titleText(raw: string): string {
+  const s = raw.replace(/<\/?(?:i|em|b|strong|u|s|span|sup|sub|small|mark|cite|q|code|br|wbr|font)(?:\s[^<>]*)?\/?>/gi, "");
+  return (/&(?:#\d+|#x[\da-f]+|[a-z][a-z\d]*);/i.test(s) ? htmlToText(s.replace(/</g, "&lt;")) : s).replace(/\s+/g, " ").trim();
+}
+
 export function absolutize(url: string, base: string): string | null {
   try {
     const u = new URL(url, base);
@@ -130,7 +139,7 @@ export function parseFeed(xml: string, feedUrl: string): ParsedFeed {
       const base = link || feedUrl;
       return {
         guid: childText(e, "id") || link,
-        title: childText(e, "title"),
+        title: titleText(childText(e, "title")),
         link: absolutize(link, feedUrl) ?? link,
         published: toIso(childText(e, "published") || childText(e, "updated")),
         html,
@@ -157,7 +166,7 @@ export function parseFeed(xml: string, feedUrl: string): ParsedFeed {
     const base = link || feedUrl;
     return {
       guid: childText(e, "guid") || link || childText(e, "title"),
-      title: childText(e, "title"),
+      title: titleText(childText(e, "title")),
       link: absolutize(link, feedUrl) ?? link,
       published: toIso(childText(e, "pubDate") || childText(e, "date") || childText(e, "published") || childText(e, "updated")),
       html,

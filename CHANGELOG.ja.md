@@ -1,5 +1,13 @@
 # 変更履歴
 
+## 0.45.0 — 2026-12-20
+
+- **英語のフィードを71件加えました。** Esquire、Harper's Bazaar、Good Housekeeping、Delish、MotorTrend、Bon Appétit、Architectural Digest、Popular Mechanics、Sound On Sound、Chess.com、BFI、ノーベル賞、Google DeepMind、Xbox Wireなどです。
+- **フィードの無い大手のサイトを、Bingニュース経由で購読できるようにしました。** National Geographic、Harvard Business Review、Healthline、Psychology Today、NBA、NFL、MLBなど45サイトです。検索して、いつもどおり購読できます。「ニュースの検索経由」と表示します。サイトそのものではなくBingの検索結果を読むので、届くのは新しい記事の見出し、要約、画像です。すべての記事は届かず、全文も表示できません。検索したときだけ出し、Feedianからはすすめません。
+- 自動の読み込みを断るサイトや、規約で禁じているためカタログで印を付けたフィードでは、全文、画像、ロゴを探しにサイトのページを読まないようにしました。フィードが届けた分だけを表示します。続きは元の記事を開いて読んでください。
+- サイトのアドレスを貼ったとき、/rss/all.xml にあるフィードも見つけるようにしました。
+- 記事の題に `<em>` や `&amp;` などのHTMLが残らないようにしました。これから届く記事が対象です。
+
 ## 0.44.0 — 2026-12-20
 
 - **一部の媒体を、検索したときだけ出すようにしました。** 国営の媒体、Fox News、産経新聞、JAPAN Forward、nippon.com（日本語版）は、フィードを検索すれば見つかりますが、Feedianがすすめたり、自動で購読したりすることはなくなりました。購読中のフィードは変わりません。公共放送などの公共メディアは対象外です。

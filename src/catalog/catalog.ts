@@ -2,6 +2,7 @@
 // タグと概念・フィードをつないだネットワーク上のパーソナライズド PageRank で順位を付け、
 // 言語ごとの比重に合わせて枠を割り当てる。
 
+import { isNewsFeedUrl } from "../feeds/news";
 import { Graph, personalizedPageRank } from "../graph/graph";
 import { CONCEPTS, TERM_INDEX, VAGUE_TERMS, VOCAB, currentTags, mainTopic, normalizeTerm, topField } from "./vocab";
 import { REGIONAL_FIELDS, regionFactor } from "./regions";
@@ -440,7 +441,7 @@ export function searchCatalog(catalog: Catalog, query: string, opts: SearchOptio
     const place = Math.min(1.3, Math.max(0.5, regionFactor(feed.region, opts.regions ?? [], regional)));
     const trial = feed.status === "trial" ? 0.9 : 1;
     // 同じくらい合うなら、フィードのあるものを上に（軽く、早く届く）
-    const site = feed.watch ? 0.9 : 1;
+    const site = feed.watch || isNewsFeedUrl(feed.url) ? 0.9 : 1;
     hits.push({ feed, score: match * lang * place * trial * site, concept: concept || mainTopic(feed.tags), loose: looseTopic && !(text && named) });
   }
   return hits.sort((a, b) => b.score - a.score || a.feed.title.localeCompare(b.feed.title)).slice(0, opts.limit ?? 40);

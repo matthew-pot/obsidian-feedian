@@ -380,5 +380,610 @@
       "world-news"
     ],
     "ownership": "state"
+  },
+  {
+    "url": "https://www.bing.com/news/search?q=site%3Ahbr.org&format=rss&mkt=en-US&qft=sortbydate%3D%221%22",
+    "siteUrl": "https://www.hbr.org/",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "media",
+    "title": "Harvard Business Review",
+    "fulltext": "none",
+    "tags": [
+      "management"
+    ]
+  },
+  {
+    "url": "https://www.bing.com/news/search?q=site%3Anationalgeographic.com&format=rss&mkt=en-US&qft=sortbydate%3D%221%22",
+    "siteUrl": "https://www.nationalgeographic.com/",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "media",
+    "title": "National Geographic",
+    "fulltext": "none",
+    "tags": [
+      "science",
+      "nature"
+    ]
+  },
+  {
+    "url": "https://www.bing.com/news/search?q=site%3Amedicalnewstoday.com&format=rss&mkt=en-US&qft=sortbydate%3D%221%22",
+    "siteUrl": "https://www.medicalnewstoday.com/",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "media",
+    "title": "Medical News Today",
+    "fulltext": "none",
+    "tags": [
+      "health"
+    ]
+  },
+  {
+    "url": "https://www.bing.com/news/search?q=site%3Ahealthline.com&format=rss&mkt=en-US&qft=sortbydate%3D%221%22",
+    "siteUrl": "https://www.healthline.com/",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "media",
+    "title": "Healthline",
+    "fulltext": "none",
+    "tags": [
+      "health"
+    ]
+  },
+  {
+    "url": "https://www.bing.com/news/search?q=site%3Apsychologytoday.com&format=rss&mkt=en-US&qft=sortbydate%3D%221%22",
+    "siteUrl": "https://www.psychologytoday.com/",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "media",
+    "title": "Psychology Today",
+    "fulltext": "none",
+    "tags": [
+      "psychology"
+    ]
+  },
+  {
+    "url": "https://www.bing.com/news/search?q=site%3Anhl.com&format=rss&mkt=en-US&qft=sortbydate%3D%221%22",
+    "siteUrl": "https://www.nhl.com/",
+    "lang": "en",
+    "region": "US",
+    "kind": "article",
+    "nature": "official",
+    "title": "NHL",
+    "fulltext": "none",
+    "tags": [
+      "sports",
+      "ice-hockey"
+    ]
+  },
+  {
+    "url": "https://www.bing.com/news/search?q=site%3Anba.com&format=rss&mkt=en-US&qft=sortbydate%3D%221%22",
+    "siteUrl": "https://www.nba.com/",
+    "lang": "en",
+    "region": "US",
+    "kind": "article",
+    "nature": "official",
+    "title": "NBA",
+    "fulltext": "none",
+    "tags": [
+      "basketball"
+    ]
+  },
+  {
+    "url": "https://www.bing.com/news/search?q=site%3Amlb.com&format=rss&mkt=en-US&qft=sortbydate%3D%221%22",
+    "siteUrl": "https://www.mlb.com/",
+    "lang": "en",
+    "region": "US",
+    "kind": "article",
+    "nature": "official",
+    "title": "MLB",
+    "fulltext": "none",
+    "tags": [
+      "baseball"
+    ]
+  },
+  {
+    "url": "https://www.bing.com/news/search?q=site%3Anfl.com&format=rss&mkt=en-US&qft=sortbydate%3D%221%22",
+    "siteUrl": "https://www.nfl.com/",
+    "lang": "en",
+    "region": "US",
+    "kind": "article",
+    "nature": "official",
+    "title": "NFL",
+    "fulltext": "none",
+    "tags": [
+      "sports",
+      "american-football"
+    ]
+  },
+  {
+    "url": "https://www.bing.com/news/search?q=site%3Amlssoccer.com&format=rss&mkt=en-US&qft=sortbydate%3D%221%22",
+    "siteUrl": "https://www.mlssoccer.com/",
+    "lang": "en",
+    "region": "US",
+    "kind": "article",
+    "nature": "official",
+    "title": "MLSsoccer.com",
+    "fulltext": "none",
+    "tags": [
+      "football"
+    ]
+  },
+  {
+    "url": "https://www.bing.com/news/search?q=site%3Apremierleague.com&format=rss&mkt=en-US&qft=sortbydate%3D%221%22",
+    "siteUrl": "https://www.premierleague.com/",
+    "lang": "en",
+    "region": "GB",
+    "kind": "article",
+    "nature": "official",
+    "title": "Premier League",
+    "fulltext": "none",
+    "tags": [
+      "football"
+    ]
+  },
+  {
+    "url": "https://www.bing.com/news/search?q=site%3Auefa.com&format=rss&mkt=en-US&qft=sortbydate%3D%221%22",
+    "siteUrl": "https://www.uefa.com/",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "official",
+    "title": "UEFA",
+    "fulltext": "none",
+    "tags": [
+      "football"
+    ]
+  },
+  {
+    "url": "https://www.bing.com/news/search?q=site%3Afifa.com&format=rss&mkt=en-US&qft=sortbydate%3D%221%22",
+    "siteUrl": "https://www.fifa.com/",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "official",
+    "title": "FIFA",
+    "fulltext": "none",
+    "tags": [
+      "football"
+    ]
+  },
+  {
+    "url": "https://www.bing.com/news/search?q=site%3Awtatennis.com&format=rss&mkt=en-US&qft=sortbydate%3D%221%22",
+    "siteUrl": "https://www.wtatennis.com/",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "official",
+    "title": "WTA Tennis",
+    "fulltext": "none",
+    "tags": [
+      "tennis"
+    ]
+  },
+  {
+    "url": "https://www.bing.com/news/search?q=site%3Apgatour.com&format=rss&mkt=en-US&qft=sortbydate%3D%221%22",
+    "siteUrl": "https://www.pgatour.com/",
+    "lang": "en",
+    "region": "US",
+    "kind": "article",
+    "nature": "official",
+    "title": "PGA TOUR",
+    "fulltext": "none",
+    "tags": [
+      "sports",
+      "golf"
+    ]
+  },
+  {
+    "url": "https://www.bing.com/news/search?q=site%3Alpga.com&format=rss&mkt=en-US&qft=sortbydate%3D%221%22",
+    "siteUrl": "https://www.lpga.com/",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "official",
+    "title": "LPGA",
+    "fulltext": "none",
+    "tags": [
+      "sports",
+      "golf"
+    ]
+  },
+  {
+    "url": "https://www.bing.com/news/search?q=site%3Agolfdigest.com&format=rss&mkt=en-US&qft=sortbydate%3D%221%22",
+    "siteUrl": "https://www.golfdigest.com/",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "media",
+    "title": "Golf Digest",
+    "fulltext": "none",
+    "tags": [
+      "sports",
+      "golf"
+    ]
+  },
+  {
+    "url": "https://www.bing.com/news/search?q=site%3Aindycar.com&format=rss&mkt=en-US&qft=sortbydate%3D%221%22",
+    "siteUrl": "https://www.indycar.com/",
+    "lang": "en",
+    "region": "US",
+    "kind": "article",
+    "nature": "official",
+    "title": "IndyCar",
+    "fulltext": "none",
+    "tags": [
+      "motorsport"
+    ]
+  },
+  {
+    "url": "https://www.bing.com/news/search?q=site%3Anascar.com&format=rss&mkt=en-US&qft=sortbydate%3D%221%22",
+    "siteUrl": "https://www.nascar.com/",
+    "lang": "en",
+    "region": "US",
+    "kind": "article",
+    "nature": "official",
+    "title": "NASCAR",
+    "fulltext": "none",
+    "tags": [
+      "motorsport"
+    ]
+  },
+  {
+    "url": "https://www.bing.com/news/search?q=site%3Amotogp.com&format=rss&mkt=en-US&qft=sortbydate%3D%221%22",
+    "siteUrl": "https://www.motogp.com/",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "official",
+    "title": "MotoGP",
+    "fulltext": "none",
+    "tags": [
+      "motorsport"
+    ]
+  },
+  {
+    "url": "https://www.bing.com/news/search?q=site%3Abwfbadminton.com&format=rss&mkt=en-US&qft=sortbydate%3D%221%22",
+    "siteUrl": "https://www.bwfbadminton.com/",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "official",
+    "title": "BWF Badminton",
+    "fulltext": "none",
+    "tags": [
+      "sports",
+      "badminton"
+    ]
+  },
+  {
+    "url": "https://www.bing.com/news/search?q=site%3Acricket.com.au&format=rss&mkt=en-US&qft=sortbydate%3D%221%22",
+    "siteUrl": "https://www.cricket.com.au/",
+    "lang": "en",
+    "region": "AU",
+    "kind": "article",
+    "nature": "official",
+    "title": "cricket.com.au",
+    "fulltext": "none",
+    "tags": [
+      "cricket"
+    ]
+  },
+  {
+    "url": "https://www.bing.com/news/search?q=site%3Ainvestopedia.com&format=rss&mkt=en-US&qft=sortbydate%3D%221%22",
+    "siteUrl": "https://www.investopedia.com/",
+    "lang": "en",
+    "region": "US",
+    "kind": "article",
+    "nature": "media",
+    "title": "Investopedia",
+    "fulltext": "none",
+    "tags": [
+      "investing",
+      "personal-finance"
+    ]
+  },
+  {
+    "url": "https://www.bing.com/news/search?q=site%3Ainc.com&format=rss&mkt=en-US&qft=sortbydate%3D%221%22",
+    "siteUrl": "https://www.inc.com/",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "media",
+    "title": "Inc.",
+    "fulltext": "none",
+    "tags": [
+      "startups",
+      "management"
+    ]
+  },
+  {
+    "url": "https://www.bing.com/news/search?q=site%3Aentrepreneur.com&format=rss&mkt=en-US&qft=sortbydate%3D%221%22",
+    "siteUrl": "https://www.entrepreneur.com/",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "media",
+    "title": "Entrepreneur",
+    "fulltext": "none",
+    "tags": [
+      "startups"
+    ]
+  },
+  {
+    "url": "https://www.bing.com/news/search?q=site%3Acoindesk.com&format=rss&mkt=en-US&qft=sortbydate%3D%221%22",
+    "siteUrl": "https://www.coindesk.com/",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "media",
+    "title": "CoinDesk",
+    "fulltext": "none",
+    "tags": [
+      "crypto"
+    ]
+  },
+  {
+    "url": "https://www.bing.com/news/search?q=site%3Achronicle.com&format=rss&mkt=en-US&qft=sortbydate%3D%221%22",
+    "siteUrl": "https://www.chronicle.com/",
+    "lang": "en",
+    "region": "US",
+    "kind": "article",
+    "nature": "media",
+    "title": "The Chronicle of Higher Education",
+    "fulltext": "none",
+    "tags": [
+      "higher-ed"
+    ]
+  },
+  {
+    "url": "https://www.bing.com/news/search?q=site%3Atimeshighereducation.com&format=rss&mkt=en-US&qft=sortbydate%3D%221%22",
+    "siteUrl": "https://www.timeshighereducation.com/",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "media",
+    "title": "Times Higher Education",
+    "fulltext": "none",
+    "tags": [
+      "higher-ed"
+    ]
+  },
+  {
+    "url": "https://www.bing.com/news/search?q=site%3Aimf.org&format=rss&mkt=en-US&qft=sortbydate%3D%221%22",
+    "siteUrl": "https://www.imf.org/",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "official",
+    "title": "International Monetary Fund",
+    "fulltext": "none",
+    "tags": [
+      "economics"
+    ]
+  },
+  {
+    "url": "https://www.bing.com/news/search?q=site%3Aoecd.org&format=rss&mkt=en-US&qft=sortbydate%3D%221%22",
+    "siteUrl": "https://www.oecd.org/",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "official",
+    "title": "OECD",
+    "fulltext": "none",
+    "tags": [
+      "economics"
+    ]
+  },
+  {
+    "url": "https://www.bing.com/news/search?q=site%3Afrieze.com&format=rss&mkt=en-US&qft=sortbydate%3D%221%22",
+    "siteUrl": "https://www.frieze.com/",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "media",
+    "title": "Frieze",
+    "fulltext": "none",
+    "tags": [
+      "design-art",
+      "contemporary-art"
+    ]
+  },
+  {
+    "url": "https://www.bing.com/news/search?q=site%3Akerrang.com&format=rss&mkt=en-US&qft=sortbydate%3D%221%22",
+    "siteUrl": "https://www.kerrang.com/",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "media",
+    "title": "Kerrang!",
+    "fulltext": "none",
+    "tags": [
+      "music",
+      "metal-punk"
+    ]
+  },
+  {
+    "url": "https://www.bing.com/news/search?q=site%3Agramophone.co.uk&format=rss&mkt=en-US&qft=sortbydate%3D%221%22",
+    "siteUrl": "https://www.gramophone.co.uk/",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "media",
+    "title": "Gramophone",
+    "fulltext": "none",
+    "tags": [
+      "music",
+      "classical-music"
+    ]
+  },
+  {
+    "url": "https://www.bing.com/news/search?q=site%3Adaily.bandcamp.com&format=rss&mkt=en-US&qft=sortbydate%3D%221%22",
+    "siteUrl": "https://daily.bandcamp.com/",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "media",
+    "title": "Bandcamp Daily",
+    "fulltext": "none",
+    "tags": [
+      "music"
+    ]
+  },
+  {
+    "url": "https://www.bing.com/news/search?q=site%3Adownbeat.com&format=rss&mkt=en-US&qft=sortbydate%3D%221%22",
+    "siteUrl": "https://www.downbeat.com/",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "media",
+    "title": "DownBeat",
+    "fulltext": "none",
+    "tags": [
+      "music",
+      "jazz"
+    ]
+  },
+  {
+    "url": "https://www.bing.com/news/search?q=site%3Ajazzwise.com&format=rss&mkt=en-US&qft=sortbydate%3D%221%22",
+    "siteUrl": "https://www.jazzwise.com/",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "media",
+    "title": "Jazzwise",
+    "fulltext": "none",
+    "tags": [
+      "music",
+      "jazz"
+    ]
+  },
+  {
+    "url": "https://www.bing.com/news/search?q=site%3Aallkpop.com&format=rss&mkt=en-US&qft=sortbydate%3D%221%22",
+    "siteUrl": "https://www.allkpop.com/",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "media",
+    "title": "allkpop",
+    "fulltext": "none",
+    "tags": [
+      "music",
+      "k-pop"
+    ]
+  },
+  {
+    "url": "https://www.bing.com/news/search?q=site%3Atravelandleisure.com&format=rss&mkt=en-US&qft=sortbydate%3D%221%22",
+    "siteUrl": "https://www.travelandleisure.com/",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "media",
+    "title": "Travel + Leisure",
+    "fulltext": "none",
+    "tags": [
+      "travel"
+    ]
+  },
+  {
+    "url": "https://www.bing.com/news/search?q=site%3Ainstyle.com&format=rss&mkt=en-US&qft=sortbydate%3D%221%22",
+    "siteUrl": "https://www.instyle.com/",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "media",
+    "title": "InStyle",
+    "fulltext": "none",
+    "tags": [
+      "fashion-beauty",
+      "beauty"
+    ]
+  },
+  {
+    "url": "https://www.bing.com/news/search?q=site%3Adpreview.com&format=rss&mkt=en-US&qft=sortbydate%3D%221%22",
+    "siteUrl": "https://www.dpreview.com/",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "media",
+    "title": "DPReview",
+    "fulltext": "none",
+    "tags": [
+      "photography"
+    ]
+  },
+  {
+    "url": "https://www.bing.com/news/search?q=site%3Ahltv.org&format=rss&mkt=en-US&qft=sortbydate%3D%221%22",
+    "siteUrl": "https://www.hltv.org/",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "media",
+    "title": "HLTV",
+    "fulltext": "none",
+    "tags": [
+      "esports"
+    ]
+  },
+  {
+    "url": "https://www.bing.com/news/search?q=site%3Amotorcyclenews.com&format=rss&mkt=en-US&qft=sortbydate%3D%221%22",
+    "siteUrl": "https://www.motorcyclenews.com/",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "media",
+    "title": "Motorcycle News (MCN)",
+    "fulltext": "none",
+    "tags": [
+      "lifestyle",
+      "motorcycles"
+    ]
+  },
+  {
+    "url": "https://www.bing.com/news/search?q=site%3Abikeradar.com&format=rss&mkt=en-US&qft=sortbydate%3D%221%22",
+    "siteUrl": "https://www.bikeradar.com/",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "media",
+    "title": "BikeRadar",
+    "fulltext": "none",
+    "tags": [
+      "lifestyle",
+      "bicycles"
+    ]
+  },
+  {
+    "url": "https://www.bing.com/news/search?q=site%3Achemistryworld.com&format=rss&mkt=en-US&qft=sortbydate%3D%221%22",
+    "siteUrl": "https://www.chemistryworld.com/",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "media",
+    "title": "Chemistry World",
+    "fulltext": "none",
+    "tags": [
+      "science",
+      "chemistry"
+    ]
+  },
+  {
+    "url": "https://www.bing.com/news/search?q=site%3Aworldwildlife.org&format=rss&mkt=en-US&qft=sortbydate%3D%221%22",
+    "siteUrl": "https://www.worldwildlife.org/",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "official",
+    "title": "World Wildlife Fund",
+    "fulltext": "none",
+    "tags": [
+      "environment",
+      "nature"
+    ]
   }
 ]

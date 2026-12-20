@@ -1,3 +1,4 @@
+import { isNewsFeedUrl } from "../feeds/news";
 import { pastedFeedAddress } from "../feeds/paste";
 import { parseXSource } from "../feeds/x";
 import { App, Modal, Notice, Setting, debounce } from "obsidian";
@@ -364,6 +365,7 @@ export class AddFeedModal extends Modal {
     if (feed.kind === "video") parts.push(t("card.video"));
     // フィードの無いサイトは、更新の受け取り方を示す
     if (feed.watch) parts.push(t(feed.watch === "sitemap" ? "settings.watchSitemap" : "settings.watchPage"));
+    else if (isNewsFeedUrl(feed.url)) parts.push(t("settings.watchNews"));
     // 国営か公共メディアかを示す（読む人が情報源の性格を知るため）
     if (feed.ownership === "state") parts.push(t("search.state"));
     else if (feed.ownership === "public") parts.push(t("search.public"));

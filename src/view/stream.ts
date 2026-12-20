@@ -4,8 +4,6 @@
 import { Component, MarkdownRenderer, setIcon } from "obsidian";
 import type FeedianPlugin from "../main";
 import type { ArticleMeta } from "../types";
-import { looksPartial } from "../fulltext";
-import { looksGarbled } from "../charset";
 import { formatDateTime, timeAgo } from "./time";
 import { mergeStream } from "./stream-list";
 
@@ -241,9 +239,7 @@ export class ArticleStream {
     const meta = this.plugin.store.get(path);
     if (!meta) return;
     const stored = (await this.plugin.store.readBody(path)).body;
-    const partial = meta.fulltext === "feed" && !meta.video && looksPartial(stored);
-    const garbled = !meta.video && looksGarbled(stored);
-    if ((meta.fulltext === "page" || partial || garbled) && meta.url) {
+    if (this.plugin.needsFullText(meta, stored)) {
       notice.setText(t("popup.loadingFull"));
       const ok = await this.plugin.loadFullText(path);
       if (!this.el.isConnected && !this.observer) return;

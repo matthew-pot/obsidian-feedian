@@ -39423,5 +39423,823 @@
     ],
     "title": "Focus Taiwan (CNA English News)",
     "ownership": "public"
+  },
+  {
+    "url": "https://ixdf.org/rss/site_news.xml",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "official",
+    "tags": [
+      "ui-ux"
+    ],
+    "title": "Interaction Design Foundation: UX Daily",
+    "fulltext": "none"
+  },
+  {
+    "url": "https://www.epicurious.com/feed/rss",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "food-cooking"
+    ],
+    "fulltext": "none"
+  },
+  {
+    "url": "https://www.soundonsound.com/rss.xml",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "music",
+      "music-production"
+    ],
+    "fulltext": "none"
+  },
+  {
+    "url": "https://www.thrashermagazine.com/tag/junk-drawer/?format=feed",
+    "lang": "en",
+    "region": "US",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "sports",
+      "skateboarding"
+    ],
+    "title": "Thrasher Magazine"
+  },
+  {
+    "url": "https://www.architecturaldigest.com/feed/rss",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "home",
+      "architecture"
+    ],
+    "fulltext": "none"
+  },
+  {
+    "url": "https://www.ableton.com/en/blog/feeds/latest/",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "official",
+    "tags": [
+      "music",
+      "music-production"
+    ],
+    "title": "Ableton Blog"
+  },
+  {
+    "url": "https://www.bonappetit.com/feed/rss",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "food-cooking"
+    ],
+    "fulltext": "none"
+  },
+  {
+    "url": "https://www.simplypsychology.org/feed",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "psychology"
+    ]
+  },
+  {
+    "url": "https://fontsinuse.com/main.rss",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "typography"
+    ],
+    "fulltext": "none"
+  },
+  {
+    "url": "https://usagym.org/feed",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "official",
+    "tags": [
+      "sports",
+      "gymnastics"
+    ],
+    "fulltext": "none"
+  },
+  {
+    "url": "https://deepmind.google/blog/rss.xml",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "official",
+    "tags": [
+      "generative-ai",
+      "machine-learning"
+    ]
+  },
+  {
+    "url": "https://www.intlgymnast.com/feed/",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "sports",
+      "gymnastics"
+    ]
+  },
+  {
+    "url": "https://aperture.org/feed/",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "photography"
+    ]
+  },
+  {
+    "url": "https://www.koreaboo.com/feed/",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "music",
+      "k-pop"
+    ]
+  },
+  {
+    "url": "https://www.artic.edu/feed",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "official",
+    "tags": [
+      "design-art",
+      "museums",
+      "art-history"
+    ]
+  },
+  {
+    "url": "https://www.thefader.com/feed",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "music",
+      "hip-hop-rnb"
+    ],
+    "fulltext": "none"
+  },
+  {
+    "url": "https://feeds.everydayhealth.com/google-discover.xml",
+    "lang": "en",
+    "region": "US",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "health"
+    ],
+    "title": "Everyday Health"
+  },
+  {
+    "url": "https://www.figma.com/blog/feed/atom.xml",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "official",
+    "tags": [
+      "ui-ux",
+      "design-art"
+    ],
+    "title": "Figma Blog"
+  },
+  {
+    "url": "https://www.rollingstone.co.uk/feed",
+    "lang": "en",
+    "region": "GB",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "music"
+    ]
+  },
+  {
+    "url": "https://usfigureskating.org/rss",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "official",
+    "tags": [
+      "sports",
+      "figure-skating"
+    ]
+  },
+  {
+    "url": "https://sequoiacap.com/feed",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "official",
+    "tags": [
+      "startups"
+    ],
+    "title": "Sequoia Capital"
+  },
+  {
+    "url": "https://www.cosmopolitan.com/rss",
+    "lang": "en",
+    "region": "US",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "lifestyle",
+      "beauty"
+    ],
+    "title": "Cosmopolitan",
+    "fulltext": "none"
+  },
+  {
+    "url": "https://www.popularmechanics.com/rss",
+    "lang": "en",
+    "region": "US",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "technology",
+      "science"
+    ],
+    "title": "Popular Mechanics",
+    "fulltext": "none"
+  },
+  {
+    "url": "https://www.biography.com/rss/default.xml",
+    "lang": "en",
+    "region": "US",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "history"
+    ],
+    "title": "Biography",
+    "fulltext": "none"
+  },
+  {
+    "url": "https://www.menshealth.com/feed",
+    "lang": "en",
+    "region": "US",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "fitness"
+    ],
+    "title": "Men's Health",
+    "fulltext": "none"
+  },
+  {
+    "url": "https://www.chainalysis.com/feed",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "official",
+    "tags": [
+      "crypto"
+    ]
+  },
+  {
+    "url": "https://rss.onebauer.media/api/feed-aggregator?hostname=https://www.empireonline.com",
+    "lang": "en",
+    "region": "GB",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "film"
+    ],
+    "title": "Empire"
+  },
+  {
+    "url": "https://www.onefc.com/feed",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "official",
+    "tags": [
+      "combat-sports"
+    ],
+    "title": "ONE Championship"
+  },
+  {
+    "url": "https://www.iamhiphopmagazine.com/feed/",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "music",
+      "hip-hop-rnb"
+    ]
+  },
+  {
+    "url": "https://www.teenvogue.com/feed/rss",
+    "lang": "en",
+    "region": "US",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "fashion-beauty",
+      "entertainment"
+    ],
+    "fulltext": "none"
+  },
+  {
+    "url": "https://bikepacking.com/feed",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "lifestyle",
+      "bicycles"
+    ],
+    "fulltext": "none"
+  },
+  {
+    "url": "https://www.historyextra.com/feed",
+    "lang": "en",
+    "region": "GB",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "history"
+    ]
+  },
+  {
+    "url": "https://www.nobelprize.org/feed",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "official",
+    "tags": [
+      "science"
+    ],
+    "title": "NobelPrize.org"
+  },
+  {
+    "url": "https://worldcurling.org/feed",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "official",
+    "tags": [
+      "sports"
+    ]
+  },
+  {
+    "url": "https://www.fide.com/feed/",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "official",
+    "tags": [
+      "board-games"
+    ]
+  },
+  {
+    "url": "https://www.bgs.ac.uk/feed/",
+    "lang": "en",
+    "region": "GB",
+    "kind": "article",
+    "nature": "official",
+    "tags": [
+      "science",
+      "earth-science"
+    ]
+  },
+  {
+    "url": "https://www.wallpaper.com/feeds.xml",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "design-art"
+    ],
+    "title": "Wallpaper*"
+  },
+  {
+    "url": "https://www.tokyoweekender.com/feed/",
+    "lang": "en",
+    "region": "JP",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "lifestyle",
+      "travel"
+    ]
+  },
+  {
+    "url": "https://elevenlabs.io/blog/rss.xml",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "official",
+    "tags": [
+      "generative-ai"
+    ],
+    "title": "ElevenLabs Blog"
+  },
+  {
+    "url": "https://www.cosmeticsbusiness.com/rss",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "lifestyle",
+      "beauty"
+    ]
+  },
+  {
+    "url": "https://www.ettu.org/feed/",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "official",
+    "tags": [
+      "sports",
+      "table-tennis"
+    ],
+    "fulltext": "none"
+  },
+  {
+    "url": "https://www.chess.com/rss/news",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "board-games"
+    ],
+    "fulltext": "none"
+  },
+  {
+    "url": "https://www.todaysdietitian.com/feed/",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "nutrition"
+    ],
+    "fulltext": "none"
+  },
+  {
+    "url": "https://www.complex.com/index.xml",
+    "lang": "en",
+    "region": "US",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "entertainment",
+      "hip-hop-rnb"
+    ],
+    "title": "Complex",
+    "fulltext": "none"
+  },
+  {
+    "url": "https://www.glossy.co/feed",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "fashion-beauty",
+      "beauty"
+    ]
+  },
+  {
+    "url": "https://static.punknews.org/feeds/punknews.rdf",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "music",
+      "punk"
+    ]
+  },
+  {
+    "url": "https://www.creativeboom.com/feed/",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "illustration",
+      "design-art"
+    ]
+  },
+  {
+    "url": "https://www.bfi.org.uk/rss-feed",
+    "lang": "en",
+    "region": "GB",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "film"
+    ],
+    "title": "BFI: Features and reviews"
+  },
+  {
+    "url": "https://artreview.com/rss.xml",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "design-art",
+      "contemporary-art"
+    ],
+    "title": "ArtReview"
+  },
+  {
+    "url": "https://feeds2.feedburner.com/itsnicethat/SlXC",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "illustration",
+      "design-art"
+    ]
+  },
+  {
+    "url": "https://news.xbox.com/en-us/feed/",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "official",
+    "tags": [
+      "video-games"
+    ],
+    "title": "Xbox Wire"
+  },
+  {
+    "url": "https://www.ycombinator.com/blog/feed",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "official",
+    "tags": [
+      "startups"
+    ],
+    "fulltext": "none"
+  },
+  {
+    "url": "https://www.magnumphotos.com/feed",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "official",
+    "tags": [
+      "photography"
+    ],
+    "fulltext": "none"
+  },
+  {
+    "url": "https://www.kpopstarz.com/rss/archives/archives.xml",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "music",
+      "k-pop"
+    ],
+    "title": "KpopStarz"
+  },
+  {
+    "url": "https://www.countryliving.com/rss/default.xml",
+    "lang": "en",
+    "region": "US",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "home"
+    ],
+    "title": "Country Living",
+    "fulltext": "none"
+  },
+  {
+    "url": "https://baymard.com/blog/feed.xml",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "official",
+    "tags": [
+      "ui-ux"
+    ],
+    "fulltext": "none"
+  },
+  {
+    "url": "https://www.bicycling.com/rss/default.xml",
+    "lang": "en",
+    "region": "US",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "lifestyle",
+      "bicycles",
+      "cycling"
+    ],
+    "title": "Bicycling",
+    "fulltext": "none"
+  },
+  {
+    "url": "https://www.databricks.com/feed",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "official",
+    "tags": [
+      "data-science",
+      "machine-learning"
+    ],
+    "fulltext": "none"
+  },
+  {
+    "url": "https://mistral.ai/news/rss",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "official",
+    "tags": [
+      "generative-ai"
+    ],
+    "title": "Mistral AI"
+  },
+  {
+    "url": "https://www.mckinsey.com/rss",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "official",
+    "tags": [
+      "management"
+    ],
+    "title": "McKinsey Insights",
+    "fulltext": "none"
+  },
+  {
+    "url": "https://www.esquire.com/rss/all.xml/",
+    "lang": "en",
+    "region": "US",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "fashion-beauty",
+      "entertainment"
+    ],
+    "title": "Esquire",
+    "fulltext": "none"
+  },
+  {
+    "url": "https://www.delish.com/rss/all.xml/",
+    "lang": "en",
+    "region": "US",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "food-cooking"
+    ],
+    "title": "Delish",
+    "fulltext": "none"
+  },
+  {
+    "url": "https://www.elledecor.com/rss/all.xml/",
+    "lang": "en",
+    "region": "US",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "home",
+      "design-art"
+    ],
+    "title": "ELLE Decor",
+    "fulltext": "none"
+  },
+  {
+    "url": "https://www.goodhousekeeping.com/rss/all.xml/",
+    "lang": "en",
+    "region": "US",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "home",
+      "lifestyle"
+    ],
+    "title": "Good Housekeeping",
+    "fulltext": "none"
+  },
+  {
+    "url": "https://www.harpersbazaar.com/rss/all.xml/",
+    "lang": "en",
+    "region": "US",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "fashion-beauty",
+      "beauty"
+    ],
+    "title": "Harper's BAZAAR",
+    "fulltext": "none"
+  },
+  {
+    "url": "https://www.housebeautiful.com/rss/all.xml/",
+    "lang": "en",
+    "region": "US",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "home"
+    ],
+    "title": "House Beautiful",
+    "fulltext": "none"
+  },
+  {
+    "url": "https://www.motortrend.com/rss/all.xml/",
+    "lang": "en",
+    "region": "US",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "cars"
+    ],
+    "title": "MotorTrend",
+    "fulltext": "none"
+  },
+  {
+    "url": "https://www.prevention.com/rss/all.xml/",
+    "lang": "en",
+    "region": "US",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "health"
+    ],
+    "title": "Prevention",
+    "fulltext": "none"
+  },
+  {
+    "url": "https://www.roadandtrack.com/rss/all.xml/",
+    "lang": "en",
+    "region": "US",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "cars"
+    ],
+    "title": "Road & Track",
+    "fulltext": "none"
+  },
+  {
+    "url": "https://www.townandcountrymag.com/rss/all.xml/",
+    "lang": "en",
+    "region": "US",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "lifestyle"
+    ],
+    "title": "Town & Country",
+    "fulltext": "none"
+  },
+  {
+    "url": "https://www.womenshealthmag.com/rss/all.xml/",
+    "lang": "en",
+    "region": "US",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "fitness",
+      "health"
+    ],
+    "title": "Women's Health",
+    "fulltext": "none"
   }
 ]

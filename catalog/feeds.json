@@ -1,5 +1,5 @@
 {
-  "version": "2026-12-20T05:13:43.000Z",
+  "version": "2026-12-20T06:05:02.755Z",
   "feeds": [
     {
       "id": "3arrafni-com-feed-xml",
@@ -6198,6 +6198,26 @@
       "failures": 0
     },
     {
+      "id": "ableton-com-en-blog-feeds-latest",
+      "url": "https://www.ableton.com/en/blog/feeds/latest/",
+      "title": "Ableton Blog",
+      "siteUrl": "https://www.ableton.com/en/blog/",
+      "lang": "en",
+      "region": "",
+      "kind": "article",
+      "nature": "official",
+      "tags": [
+        "music",
+        "music-production"
+      ],
+      "fulltext": "page",
+      "perDay": 0.2,
+      "status": "trial",
+      "addedAt": "2026-12-20",
+      "lastPublished": "2026-12-03",
+      "failures": 0
+    },
+    {
       "id": "ablogtowatch-com-feed",
       "url": "https://www.ablogtowatch.com/feed/",
       "title": "aBlogtoWatch",
@@ -7176,6 +7196,25 @@
       "failures": 0
     },
     {
+      "id": "aperture-org-feed",
+      "url": "https://aperture.org/feed/",
+      "title": "Aperture",
+      "siteUrl": "https://aperture.org/",
+      "lang": "en",
+      "region": "",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "photography"
+      ],
+      "fulltext": "feed",
+      "perDay": 0.4,
+      "status": "trial",
+      "addedAt": "2026-12-20",
+      "lastPublished": "2026-12-18",
+      "failures": 0
+    },
+    {
       "id": "api-io-canada-ca-io-server-gc-news-en-v2",
       "url": "https://api.io.canada.ca/io-server/gc/news/en/v2?dept=departmentfinance&sort=publishedDate&orderBy=desc&pick=50&format=atom&atomtitle=Canada.ca",
       "title": "Department of Finance Canada",
@@ -7327,6 +7366,26 @@
       "failures": 0
     },
     {
+      "id": "architecturaldigest-com-feed-rss",
+      "url": "https://www.architecturaldigest.com/feed/rss",
+      "title": "Architectural Digest",
+      "siteUrl": "https://www.architecturaldigest.com",
+      "lang": "en",
+      "region": "",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "home",
+        "architecture"
+      ],
+      "fulltext": "none",
+      "perDay": 8.9,
+      "status": "trial",
+      "addedAt": "2026-12-20",
+      "lastPublished": "2026-12-18",
+      "failures": 0
+    },
+    {
       "id": "architectureau-com-rss-xml",
       "url": "https://architectureau.com/rss.xml",
       "title": "ArchitectureAu Latest",
@@ -7468,6 +7527,26 @@
       "failures": 0
     },
     {
+      "id": "artic-edu-feed",
+      "url": "https://www.artic.edu/feed",
+      "title": "Art Institute of Chicago",
+      "lang": "en",
+      "region": "",
+      "kind": "article",
+      "nature": "official",
+      "tags": [
+        "design-art",
+        "museums",
+        "art-history"
+      ],
+      "fulltext": "page",
+      "perDay": 0.1,
+      "status": "trial",
+      "addedAt": "2026-12-20",
+      "lastPublished": "2026-12-15",
+      "failures": 0
+    },
+    {
       "id": "artistsnetwork-com-feed",
       "url": "https://www.artistsnetwork.com/feed/",
       "title": "Artists Network",
@@ -7506,6 +7585,26 @@
       "status": "trial",
       "addedAt": "2026-12-13",
       "lastPublished": "2026-12-11",
+      "failures": 0
+    },
+    {
+      "id": "artreview-com-rss-xml",
+      "url": "https://artreview.com/rss.xml",
+      "title": "ArtReview",
+      "siteUrl": "https://artreview.com",
+      "lang": "en",
+      "region": "",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "design-art",
+        "contemporary-art"
+      ],
+      "fulltext": "feed",
+      "perDay": 2.6,
+      "status": "trial",
+      "addedAt": "2026-12-20",
+      "lastPublished": "2026-12-18",
       "failures": 0
     },
     {
@@ -8313,6 +8412,25 @@
       "failures": 0
     },
     {
+      "id": "baymard-com-blog-feed-xml",
+      "url": "https://baymard.com/blog/feed.xml",
+      "title": "Baymard Institute Blog",
+      "siteUrl": "https://baymard.com/blog",
+      "lang": "en",
+      "region": "",
+      "kind": "article",
+      "nature": "official",
+      "tags": [
+        "ui-ux"
+      ],
+      "fulltext": "none",
+      "perDay": 0.1,
+      "status": "trial",
+      "addedAt": "2026-12-20",
+      "lastPublished": "2026-12-17",
+      "failures": 0
+    },
+    {
       "id": "bbcgoodfood-com-feed",
       "url": "https://www.bbcgoodfood.com/feed",
       "title": "Good Food",
@@ -8748,6 +8866,45 @@
       "failures": 0
     },
     {
+      "id": "bfi-org-uk-rss-feed",
+      "url": "https://www.bfi.org.uk/rss-feed",
+      "title": "BFI: Features and reviews",
+      "siteUrl": "https://www.bfi.org.uk/articles",
+      "lang": "en",
+      "region": "GB",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "film"
+      ],
+      "fulltext": "page",
+      "perDay": 0,
+      "status": "trial",
+      "addedAt": "2026-12-20",
+      "lastPublished": "2026-12-18",
+      "failures": 0
+    },
+    {
+      "id": "bgs-ac-uk-feed",
+      "url": "https://www.bgs.ac.uk/feed/",
+      "title": "British Geological Survey",
+      "siteUrl": "https://www.bgs.ac.uk/",
+      "lang": "en",
+      "region": "GB",
+      "kind": "article",
+      "nature": "official",
+      "tags": [
+        "science",
+        "earth-science"
+      ],
+      "fulltext": "feed",
+      "perDay": 0.3,
+      "status": "trial",
+      "addedAt": "2026-12-20",
+      "lastPublished": "2026-12-03",
+      "failures": 0
+    },
+    {
       "id": "bhekisisa-org-feed",
       "url": "https://bhekisisa.org/feed/",
       "title": "Bhekisisa",
@@ -8765,6 +8922,27 @@
       "status": "trial",
       "addedAt": "2026-12-19",
       "lastPublished": "2026-12-11",
+      "failures": 0
+    },
+    {
+      "id": "bicycling-com-rss-default-xml",
+      "url": "https://www.bicycling.com/rss/default.xml",
+      "title": "Bicycling",
+      "siteUrl": "https://www.bicycling.com/",
+      "lang": "en",
+      "region": "US",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "lifestyle",
+        "bicycles",
+        "cycling"
+      ],
+      "fulltext": "none",
+      "perDay": 2.1,
+      "status": "trial",
+      "addedAt": "2026-12-20",
+      "lastPublished": "2026-12-19",
       "failures": 0
     },
     {
@@ -8804,6 +8982,26 @@
       "status": "trial",
       "addedAt": "2026-12-19",
       "lastPublished": "2026-12-17",
+      "failures": 0
+    },
+    {
+      "id": "bikepacking-com-feed",
+      "url": "https://bikepacking.com/feed",
+      "title": "BIKEPACKING.com",
+      "siteUrl": "https://bikepacking.com/",
+      "lang": "en",
+      "region": "",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "lifestyle",
+        "bicycles"
+      ],
+      "fulltext": "none",
+      "perDay": 3.8,
+      "status": "trial",
+      "addedAt": "2026-12-20",
+      "lastPublished": "2026-12-18",
       "failures": 0
     },
     {
@@ -8864,6 +9062,25 @@
       "status": "trial",
       "addedAt": "2026-12-19",
       "lastPublished": "2026-12-19",
+      "failures": 0
+    },
+    {
+      "id": "biography-com-rss-default-xml",
+      "url": "https://www.biography.com/rss/default.xml",
+      "title": "Biography",
+      "siteUrl": "https://www.biography.com/",
+      "lang": "en",
+      "region": "US",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "history"
+      ],
+      "fulltext": "none",
+      "perDay": 1.3,
+      "status": "trial",
+      "addedAt": "2026-12-20",
+      "lastPublished": "2026-12-18",
       "failures": 0
     },
     {
@@ -9654,6 +9871,25 @@
       "perDay": 7,
       "status": "trial",
       "addedAt": "2026-12-19",
+      "lastPublished": "2026-12-19",
+      "failures": 0
+    },
+    {
+      "id": "bonappetit-com-feed-rss",
+      "url": "https://www.bonappetit.com/feed/rss",
+      "title": "Bon Appétit",
+      "siteUrl": "https://www.bonappetit.com",
+      "lang": "en",
+      "region": "",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "food-cooking"
+      ],
+      "fulltext": "none",
+      "perDay": 6.8,
+      "status": "trial",
+      "addedAt": "2026-12-20",
       "lastPublished": "2026-12-19",
       "failures": 0
     },
@@ -10815,6 +11051,25 @@
       "failures": 0
     },
     {
+      "id": "chainalysis-com-feed",
+      "url": "https://www.chainalysis.com/feed",
+      "title": "Chainalysis",
+      "siteUrl": "https://www.chainalysis.com/",
+      "lang": "en",
+      "region": "",
+      "kind": "article",
+      "nature": "official",
+      "tags": [
+        "crypto"
+      ],
+      "fulltext": "page",
+      "perDay": 0.3,
+      "status": "trial",
+      "addedAt": "2026-12-20",
+      "lastPublished": "2026-12-17",
+      "failures": 0
+    },
+    {
       "id": "chalkbeat-org-arc-outboundfeeds-rss",
       "url": "https://www.chalkbeat.org/arc/outboundfeeds/rss/",
       "title": "Chalkbeat",
@@ -10991,6 +11246,25 @@
       "status": "trial",
       "addedAt": "2026-12-20",
       "lastPublished": "2026-12-18",
+      "failures": 0
+    },
+    {
+      "id": "chess-com-rss-news",
+      "url": "https://www.chess.com/rss/news",
+      "title": "Chess.com News",
+      "siteUrl": "https://www.chess.com/",
+      "lang": "en",
+      "region": "",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "board-games"
+      ],
+      "fulltext": "none",
+      "perDay": 2.6,
+      "status": "trial",
+      "addedAt": "2026-12-20",
+      "lastPublished": "2026-12-20",
       "failures": 0
     },
     {
@@ -11487,6 +11761,26 @@
       "failures": 0
     },
     {
+      "id": "complex-com-index-xml",
+      "url": "https://www.complex.com/index.xml",
+      "title": "Complex",
+      "siteUrl": "https://www.complex.com/index",
+      "lang": "en",
+      "region": "US",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "entertainment",
+        "hip-hop-rnb"
+      ],
+      "fulltext": "none",
+      "perDay": 27.3,
+      "status": "trial",
+      "addedAt": "2026-12-20",
+      "lastPublished": "2026-12-20",
+      "failures": 0
+    },
+    {
       "id": "compositesuk-co-uk-feed",
       "url": "https://compositesuk.co.uk/feed/",
       "title": "Composites UK",
@@ -11803,6 +12097,65 @@
       "failures": 0
     },
     {
+      "id": "cosmeticsbusiness-com-rss",
+      "url": "https://www.cosmeticsbusiness.com/rss",
+      "title": "Cosmetics Business",
+      "siteUrl": "https://www.cosmeticsbusiness.com/",
+      "lang": "en",
+      "region": "",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "lifestyle",
+        "beauty"
+      ],
+      "fulltext": "page",
+      "perDay": 9.6,
+      "status": "trial",
+      "addedAt": "2026-12-20",
+      "lastPublished": "2026-12-17",
+      "failures": 0
+    },
+    {
+      "id": "cosmopolitan-com-rss",
+      "url": "https://www.cosmopolitan.com/rss",
+      "title": "Cosmopolitan",
+      "siteUrl": "https://www.cosmopolitan.com/",
+      "lang": "en",
+      "region": "US",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "lifestyle",
+        "beauty"
+      ],
+      "fulltext": "none",
+      "perDay": 24.2,
+      "status": "trial",
+      "addedAt": "2026-12-20",
+      "lastPublished": "2026-12-19",
+      "failures": 0
+    },
+    {
+      "id": "countryliving-com-rss-default-xml",
+      "url": "https://www.countryliving.com/rss/default.xml",
+      "title": "Country Living",
+      "siteUrl": "https://www.countryliving.com/",
+      "lang": "en",
+      "region": "US",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "home"
+      ],
+      "fulltext": "none",
+      "perDay": 4.6,
+      "status": "trial",
+      "addedAt": "2026-12-20",
+      "lastPublished": "2026-12-19",
+      "failures": 0
+    },
+    {
       "id": "countrynow-com-feed",
       "url": "https://countrynow.com/feed/",
       "title": "Country Now",
@@ -11972,6 +12325,26 @@
       "status": "trial",
       "addedAt": "2026-12-13",
       "lastPublished": "2026-12-13",
+      "failures": 0
+    },
+    {
+      "id": "creativeboom-com-feed",
+      "url": "https://www.creativeboom.com/feed/",
+      "title": "Creative Boom",
+      "siteUrl": "https://www.creativeboom.com/",
+      "lang": "en",
+      "region": "",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "illustration",
+        "design-art"
+      ],
+      "fulltext": "feed",
+      "perDay": 2.7,
+      "status": "trial",
+      "addedAt": "2026-12-20",
+      "lastPublished": "2026-12-17",
       "failures": 0
     },
     {
@@ -12549,6 +12922,26 @@
       "failures": 0
     },
     {
+      "id": "databricks-com-feed",
+      "url": "https://www.databricks.com/feed",
+      "title": "Databricks",
+      "siteUrl": "https://www.databricks.com",
+      "lang": "en",
+      "region": "",
+      "kind": "article",
+      "nature": "official",
+      "tags": [
+        "data-science",
+        "machine-learning"
+      ],
+      "fulltext": "none",
+      "perDay": 9,
+      "status": "trial",
+      "addedAt": "2026-12-20",
+      "lastPublished": "2026-12-18",
+      "failures": 0
+    },
+    {
       "id": "dawn-com-feeds-home",
       "url": "https://www.dawn.com/feeds/home",
       "title": "Dawn - Home",
@@ -12709,6 +13102,26 @@
       "failures": 0
     },
     {
+      "id": "deepmind-google-blog-rss-xml",
+      "url": "https://deepmind.google/blog/rss.xml",
+      "title": "Google DeepMind News",
+      "siteUrl": "https://deepmind.google/blog/",
+      "lang": "en",
+      "region": "",
+      "kind": "article",
+      "nature": "official",
+      "tags": [
+        "generative-ai",
+        "machine-learning"
+      ],
+      "fulltext": "page",
+      "perDay": 0.4,
+      "status": "trial",
+      "addedAt": "2026-12-20",
+      "lastPublished": "2026-12-16",
+      "failures": 0
+    },
+    {
       "id": "defense-gov-desktopmodules-articlecs-rss-ashx",
       "url": "https://www.defense.gov/DesktopModules/ArticleCS/RSS.ashx?ContentType=1&Site=945&max=10",
       "title": "U.S. Department of Defense（Department of War）News",
@@ -12744,6 +13157,25 @@
       "status": "trial",
       "addedAt": "2026-12-14",
       "lastPublished": "2026-12-14",
+      "failures": 0
+    },
+    {
+      "id": "delish-com-rss-all-xml",
+      "url": "https://www.delish.com/rss/all.xml/",
+      "title": "Delish",
+      "siteUrl": "https://www.delish.com/",
+      "lang": "en",
+      "region": "US",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "food-cooking"
+      ],
+      "fulltext": "none",
+      "perDay": 11.8,
+      "status": "trial",
+      "addedAt": "2026-12-20",
+      "lastPublished": "2026-12-19",
       "failures": 0
     },
     {
@@ -14131,6 +14563,25 @@
       "failures": 0
     },
     {
+      "id": "elevenlabs-io-blog-rss-xml",
+      "url": "https://elevenlabs.io/blog/rss.xml",
+      "title": "ElevenLabs Blog",
+      "siteUrl": "https://elevenlabs.io/blog",
+      "lang": "en",
+      "region": "",
+      "kind": "article",
+      "nature": "official",
+      "tags": [
+        "generative-ai"
+      ],
+      "fulltext": "page",
+      "perDay": 3.5,
+      "status": "trial",
+      "addedAt": "2026-12-20",
+      "lastPublished": "2026-12-18",
+      "failures": 0
+    },
+    {
       "id": "elle-com-rss-fashion-xml",
       "url": "https://www.elle.com/rss/fashion.xml/",
       "title": "Fashion - ELLE",
@@ -14147,6 +14598,26 @@
       "perDay": 5.3,
       "status": "trial",
       "addedAt": "2026-12-19",
+      "lastPublished": "2026-12-19",
+      "failures": 0
+    },
+    {
+      "id": "elledecor-com-rss-all-xml",
+      "url": "https://www.elledecor.com/rss/all.xml/",
+      "title": "ELLE Decor",
+      "siteUrl": "https://www.elledecor.com/",
+      "lang": "en",
+      "region": "US",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "home",
+        "design-art"
+      ],
+      "fulltext": "none",
+      "perDay": 2.7,
+      "status": "trial",
+      "addedAt": "2026-12-20",
       "lastPublished": "2026-12-19",
       "failures": 0
     },
@@ -14401,6 +14872,25 @@
       "status": "trial",
       "addedAt": "2026-12-19",
       "lastPublished": "2026-12-18",
+      "failures": 0
+    },
+    {
+      "id": "epicurious-com-feed-rss",
+      "url": "https://www.epicurious.com/feed/rss",
+      "title": "Epicurious",
+      "siteUrl": "https://www.epicurious.com",
+      "lang": "en",
+      "region": "",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "food-cooking"
+      ],
+      "fulltext": "none",
+      "perDay": 1.3,
+      "status": "trial",
+      "addedAt": "2026-12-20",
+      "lastPublished": "2026-12-08",
       "failures": 0
     },
     {
@@ -14717,6 +15207,26 @@
       "failures": 0
     },
     {
+      "id": "esquire-com-rss-all-xml",
+      "url": "https://www.esquire.com/rss/all.xml/",
+      "title": "Esquire",
+      "siteUrl": "https://www.esquire.com/",
+      "lang": "en",
+      "region": "US",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "fashion-beauty",
+        "entertainment"
+      ],
+      "fulltext": "none",
+      "perDay": 10.2,
+      "status": "trial",
+      "addedAt": "2026-12-20",
+      "lastPublished": "2026-12-19",
+      "failures": 0
+    },
+    {
       "id": "esquireme-com-feed",
       "url": "https://www.esquireme.com/feed",
       "title": "Esquire Middle East",
@@ -14734,6 +15244,26 @@
       "status": "trial",
       "addedAt": "2026-12-19",
       "lastPublished": "2026-12-18",
+      "failures": 0
+    },
+    {
+      "id": "ettu-org-feed",
+      "url": "https://www.ettu.org/feed/",
+      "title": "European table tennis union",
+      "siteUrl": "https://www.ettu.org",
+      "lang": "en",
+      "region": "",
+      "kind": "article",
+      "nature": "official",
+      "tags": [
+        "sports",
+        "table-tennis"
+      ],
+      "fulltext": "none",
+      "perDay": 0.6,
+      "status": "trial",
+      "addedAt": "2026-12-20",
+      "lastPublished": "2026-12-19",
       "failures": 0
     },
     {
@@ -14812,6 +15342,25 @@
       "perDay": 0.5,
       "status": "trial",
       "addedAt": "2026-12-19",
+      "lastPublished": "2026-12-19",
+      "failures": 0
+    },
+    {
+      "id": "everydayhealth-com-google-discover-xml",
+      "url": "https://feeds.everydayhealth.com/google-discover.xml",
+      "title": "Everyday Health",
+      "siteUrl": "http://feeds.everydayhealth.com/google-discover.xml",
+      "lang": "en",
+      "region": "US",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "health"
+      ],
+      "fulltext": "feed",
+      "perDay": 7.9,
+      "status": "trial",
+      "addedAt": "2026-12-20",
       "lastPublished": "2026-12-19",
       "failures": 0
     },
@@ -15114,6 +15663,25 @@
       "failures": 0
     },
     {
+      "id": "feeds2-feedburner-com-itsnicethat-slxc",
+      "url": "https://feeds2.feedburner.com/itsnicethat/SlXC",
+      "title": "It's Nice That",
+      "lang": "en",
+      "region": "",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "illustration",
+        "design-art"
+      ],
+      "fulltext": "page",
+      "perDay": 2.7,
+      "status": "trial",
+      "addedAt": "2026-12-20",
+      "lastPublished": "2026-12-14",
+      "failures": 0
+    },
+    {
       "id": "ferrous-systems-com-blog-feed-xml",
       "url": "https://ferrous-systems.com/blog/feed.xml",
       "title": "Ferrous Systems Blog",
@@ -15134,6 +15702,25 @@
       "failures": 0
     },
     {
+      "id": "fide-com-feed",
+      "url": "https://www.fide.com/feed/",
+      "title": "International Chess Federation",
+      "siteUrl": "https://www.fide.com",
+      "lang": "en",
+      "region": "",
+      "kind": "article",
+      "nature": "official",
+      "tags": [
+        "board-games"
+      ],
+      "fulltext": "feed",
+      "perDay": 1.5,
+      "status": "trial",
+      "addedAt": "2026-12-20",
+      "lastPublished": "2026-12-18",
+      "failures": 0
+    },
+    {
       "id": "fidelisfea-com-feed",
       "url": "https://www.fidelisfea.com/feed",
       "title": "Fidelis Engineering Associates",
@@ -15151,6 +15738,26 @@
       "status": "trial",
       "addedAt": "2026-12-20",
       "lastPublished": "2026-11-30",
+      "failures": 0
+    },
+    {
+      "id": "figma-com-blog-feed-atom-xml",
+      "url": "https://www.figma.com/blog/feed/atom.xml",
+      "title": "Figma Blog",
+      "siteUrl": "https://www.figma.com/blog/",
+      "lang": "en",
+      "region": "",
+      "kind": "article",
+      "nature": "official",
+      "tags": [
+        "ui-ux",
+        "design-art"
+      ],
+      "fulltext": "page",
+      "perDay": 0.2,
+      "status": "trial",
+      "addedAt": "2026-12-20",
+      "lastPublished": "2026-12-18",
       "failures": 0
     },
     {
@@ -15386,6 +15993,25 @@
       "perDay": 0.5,
       "status": "trial",
       "addedAt": "2026-12-19",
+      "lastPublished": "2026-12-19",
+      "failures": 0
+    },
+    {
+      "id": "fontsinuse-com-main-rss",
+      "url": "https://fontsinuse.com/main.rss",
+      "title": "Fonts In Use – Type at work in the real world",
+      "siteUrl": "https://fontsinuse.com",
+      "lang": "en",
+      "region": "",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "typography"
+      ],
+      "fulltext": "none",
+      "perDay": 7.2,
+      "status": "trial",
+      "addedAt": "2026-12-20",
       "lastPublished": "2026-12-19",
       "failures": 0
     },
@@ -16191,6 +16817,26 @@
       "failures": 0
     },
     {
+      "id": "glossy-co-feed",
+      "url": "https://www.glossy.co/feed",
+      "title": "Glossy",
+      "siteUrl": "https://www.glossy.co/",
+      "lang": "en",
+      "region": "",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "fashion-beauty",
+        "beauty"
+      ],
+      "fulltext": "page",
+      "perDay": 2,
+      "status": "trial",
+      "addedAt": "2026-12-20",
+      "lastPublished": "2026-12-18",
+      "failures": 0
+    },
+    {
       "id": "go-dev-blog-feed-atom",
       "url": "https://go.dev/blog/feed.atom",
       "title": "The Go Blog",
@@ -16306,6 +16952,26 @@
       "perDay": 5,
       "status": "trial",
       "addedAt": "2026-12-19",
+      "lastPublished": "2026-12-19",
+      "failures": 0
+    },
+    {
+      "id": "goodhousekeeping-com-rss-all-xml",
+      "url": "https://www.goodhousekeeping.com/rss/all.xml/",
+      "title": "Good Housekeeping",
+      "siteUrl": "https://www.goodhousekeeping.com/",
+      "lang": "en",
+      "region": "US",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "home",
+        "lifestyle"
+      ],
+      "fulltext": "none",
+      "perDay": 37.2,
+      "status": "trial",
+      "addedAt": "2026-12-20",
       "lastPublished": "2026-12-19",
       "failures": 0
     },
@@ -16857,6 +17523,26 @@
       "failures": 0
     },
     {
+      "id": "harpersbazaar-com-rss-all-xml",
+      "url": "https://www.harpersbazaar.com/rss/all.xml/",
+      "title": "Harper's BAZAAR",
+      "siteUrl": "https://www.harpersbazaar.com/",
+      "lang": "en",
+      "region": "US",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "fashion-beauty",
+        "beauty"
+      ],
+      "fulltext": "none",
+      "perDay": 12.1,
+      "status": "trial",
+      "addedAt": "2026-12-20",
+      "lastPublished": "2026-12-19",
+      "failures": 0
+    },
+    {
       "id": "harpersbazaararabia-com-feed",
       "url": "https://www.harpersbazaararabia.com/feed",
       "title": "Harper's Bazaar Arabia",
@@ -17050,6 +17736,25 @@
       "status": "trial",
       "addedAt": "2026-12-13",
       "lastPublished": "2026-12-11",
+      "failures": 0
+    },
+    {
+      "id": "historyextra-com-feed",
+      "url": "https://www.historyextra.com/feed",
+      "title": "HistoryExtra",
+      "siteUrl": "https://www.historyextra.com",
+      "lang": "en",
+      "region": "GB",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "history"
+      ],
+      "fulltext": "feed",
+      "perDay": 4.8,
+      "status": "trial",
+      "addedAt": "2026-12-20",
+      "lastPublished": "2026-12-19",
       "failures": 0
     },
     {
@@ -17270,6 +17975,25 @@
       "failures": 0
     },
     {
+      "id": "housebeautiful-com-rss-all-xml",
+      "url": "https://www.housebeautiful.com/rss/all.xml/",
+      "title": "House Beautiful",
+      "siteUrl": "https://www.housebeautiful.com/",
+      "lang": "en",
+      "region": "US",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "home"
+      ],
+      "fulltext": "none",
+      "perDay": 5.5,
+      "status": "trial",
+      "addedAt": "2026-12-20",
+      "lastPublished": "2026-12-19",
+      "failures": 0
+    },
+    {
       "id": "hrdive-com-feeds-news",
       "url": "https://www.hrdive.com/feeds/news/",
       "title": "HR Dive - Latest News",
@@ -17465,6 +18189,26 @@
       "status": "trial",
       "addedAt": "2026-12-14",
       "lastPublished": null,
+      "failures": 0
+    },
+    {
+      "id": "iamhiphopmagazine-com-feed",
+      "url": "https://www.iamhiphopmagazine.com/feed/",
+      "title": "I Am Hip-Hop Magazine",
+      "siteUrl": "https://www.iamhiphopmagazine.com",
+      "lang": "en",
+      "region": "",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "music",
+        "hip-hop-rnb"
+      ],
+      "fulltext": "feed",
+      "perDay": 0.4,
+      "status": "trial",
+      "addedAt": "2026-12-20",
+      "lastPublished": "2026-12-18",
       "failures": 0
     },
     {
@@ -18427,6 +19171,26 @@
       "failures": 0
     },
     {
+      "id": "intlgymnast-com-feed",
+      "url": "https://www.intlgymnast.com/feed/",
+      "title": "International Gymnast Magazine Online",
+      "siteUrl": "https://www.intlgymnast.com",
+      "lang": "en",
+      "region": "",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "sports",
+        "gymnastics"
+      ],
+      "fulltext": "page",
+      "perDay": 0.4,
+      "status": "trial",
+      "addedAt": "2026-12-20",
+      "lastPublished": "2026-12-16",
+      "failures": 0
+    },
+    {
       "id": "inverted-audio-com-feed",
       "url": "https://inverted-audio.com/feed/",
       "title": "Inverted Audio",
@@ -18816,6 +19580,25 @@
       "status": "trial",
       "addedAt": "2026-12-19",
       "lastPublished": "2026-12-19",
+      "failures": 0
+    },
+    {
+      "id": "ixdf-org-rss-site-news-xml",
+      "url": "https://ixdf.org/rss/site_news.xml",
+      "title": "Interaction Design Foundation: UX Daily",
+      "siteUrl": "https://ixdf.org/blog",
+      "lang": "en",
+      "region": "",
+      "kind": "article",
+      "nature": "official",
+      "tags": [
+        "ui-ux"
+      ],
+      "fulltext": "none",
+      "perDay": 1.3,
+      "status": "trial",
+      "addedAt": "2026-12-20",
+      "lastPublished": "2026-12-17",
       "failures": 0
     },
     {
@@ -19900,6 +20683,26 @@
       "failures": 0
     },
     {
+      "id": "koreaboo-com-feed",
+      "url": "https://www.koreaboo.com/feed/",
+      "title": "Koreaboo",
+      "siteUrl": "https://www.koreaboo.com",
+      "lang": "en",
+      "region": "",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "music",
+        "k-pop"
+      ],
+      "fulltext": "page",
+      "perDay": 9,
+      "status": "trial",
+      "addedAt": "2026-12-20",
+      "lastPublished": "2026-12-20",
+      "failures": 0
+    },
+    {
       "id": "koreaherald-com-rss-newsall",
       "url": "https://www.koreaherald.com/rss/newsAll",
       "title": "The Korea Herald",
@@ -19956,6 +20759,26 @@
       "status": "trial",
       "addedAt": "2026-12-13",
       "lastPublished": "2026-12-13",
+      "failures": 0
+    },
+    {
+      "id": "kpopstarz-com-rss-archives-archives-xml",
+      "url": "https://www.kpopstarz.com/rss/archives/archives.xml",
+      "title": "KpopStarz",
+      "siteUrl": "https://feeds.kpopstarz.com/feeds/1emid.rss",
+      "lang": "en",
+      "region": "",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "music",
+        "k-pop"
+      ],
+      "fulltext": "page",
+      "perDay": 9.9,
+      "status": "trial",
+      "addedAt": "2026-12-20",
+      "lastPublished": "2026-12-19",
       "failures": 0
     },
     {
@@ -20995,6 +21818,25 @@
       "failures": 0
     },
     {
+      "id": "magnumphotos-com-feed",
+      "url": "https://www.magnumphotos.com/feed",
+      "title": "Magnum Photos",
+      "siteUrl": "https://www.magnumphotos.com",
+      "lang": "en",
+      "region": "",
+      "kind": "article",
+      "nature": "official",
+      "tags": [
+        "photography"
+      ],
+      "fulltext": "none",
+      "perDay": 0.2,
+      "status": "trial",
+      "addedAt": "2026-12-20",
+      "lastPublished": "2026-12-15",
+      "failures": 0
+    },
+    {
       "id": "mainichi-jp-rss-etc-english-latest-rss",
       "url": "https://mainichi.jp/rss/etc/english_latest.rss",
       "title": "The Mainichi (English)",
@@ -21605,6 +22447,25 @@
       "failures": 0
     },
     {
+      "id": "mckinsey-com-rss",
+      "url": "https://www.mckinsey.com/rss",
+      "title": "McKinsey Insights",
+      "siteUrl": "https://www.mckinsey.com/",
+      "lang": "en",
+      "region": "",
+      "kind": "article",
+      "nature": "official",
+      "tags": [
+        "management"
+      ],
+      "fulltext": "none",
+      "perDay": 3.5,
+      "status": "trial",
+      "addedAt": "2026-12-20",
+      "lastPublished": "2026-12-17",
+      "failures": 0
+    },
+    {
       "id": "mcuoneclipse-com-feed",
       "url": "https://mcuoneclipse.com/feed/",
       "title": "MCU on Eclipse",
@@ -21779,6 +22640,25 @@
       "status": "trial",
       "addedAt": "2026-12-20",
       "lastPublished": "2026-12-17",
+      "failures": 0
+    },
+    {
+      "id": "menshealth-com-feed",
+      "url": "https://www.menshealth.com/feed",
+      "title": "Men's Health",
+      "siteUrl": "https://www.menshealth.com/",
+      "lang": "en",
+      "region": "US",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "fitness"
+      ],
+      "fulltext": "none",
+      "perDay": 13.2,
+      "status": "trial",
+      "addedAt": "2026-12-20",
+      "lastPublished": "2026-12-19",
       "failures": 0
     },
     {
@@ -21995,6 +22875,25 @@
       "status": "trial",
       "addedAt": "2026-12-19",
       "lastPublished": "2026-11-29",
+      "failures": 0
+    },
+    {
+      "id": "mistral-ai-news-rss",
+      "url": "https://mistral.ai/news/rss",
+      "title": "Mistral AI",
+      "siteUrl": "https://mistral.ai/",
+      "lang": "en",
+      "region": "",
+      "kind": "article",
+      "nature": "official",
+      "tags": [
+        "generative-ai"
+      ],
+      "fulltext": "page",
+      "perDay": 0.1,
+      "status": "trial",
+      "addedAt": "2026-12-20",
+      "lastPublished": "2026-12-17",
       "failures": 0
     },
     {
@@ -22412,6 +23311,25 @@
       "status": "trial",
       "addedAt": "2026-12-13",
       "lastPublished": "2026-12-19",
+      "failures": 0
+    },
+    {
+      "id": "motortrend-com-rss-all-xml",
+      "url": "https://www.motortrend.com/rss/all.xml/",
+      "title": "MotorTrend",
+      "siteUrl": "https://www.motortrend.com/",
+      "lang": "en",
+      "region": "US",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "cars"
+      ],
+      "fulltext": "none",
+      "perDay": 5.9,
+      "status": "trial",
+      "addedAt": "2026-12-20",
+      "lastPublished": "2026-12-18",
       "failures": 0
     },
     {
@@ -23360,6 +24278,25 @@
       "failures": 0
     },
     {
+      "id": "news-xbox-com-en-us-feed",
+      "url": "https://news.xbox.com/en-us/feed/",
+      "title": "Xbox Wire",
+      "siteUrl": "https://news.xbox.com/en-us/",
+      "lang": "en",
+      "region": "",
+      "kind": "article",
+      "nature": "official",
+      "tags": [
+        "video-games"
+      ],
+      "fulltext": "feed",
+      "perDay": 6.6,
+      "status": "trial",
+      "addedAt": "2026-12-20",
+      "lastPublished": "2026-12-19",
+      "failures": 0
+    },
+    {
       "id": "newsinfo-inquirer-net-feed",
       "url": "https://newsinfo.inquirer.net/feed",
       "title": "Inquirer News",
@@ -23726,6 +24663,25 @@
       "status": "trial",
       "addedAt": "2026-12-13",
       "lastPublished": "2026-12-13",
+      "failures": 0
+    },
+    {
+      "id": "nobelprize-org-feed",
+      "url": "https://www.nobelprize.org/feed",
+      "title": "NobelPrize.org",
+      "siteUrl": "https://www.nobelprize.org/",
+      "lang": "en",
+      "region": "",
+      "kind": "article",
+      "nature": "official",
+      "tags": [
+        "science"
+      ],
+      "fulltext": "feed",
+      "perDay": 0.3,
+      "status": "trial",
+      "addedAt": "2026-12-20",
+      "lastPublished": "2026-12-17",
       "failures": 0
     },
     {
@@ -24317,6 +25273,25 @@
       "status": "trial",
       "addedAt": "2026-12-19",
       "lastPublished": "2026-12-18",
+      "failures": 0
+    },
+    {
+      "id": "onefc-com-feed",
+      "url": "https://www.onefc.com/feed",
+      "title": "ONE Championship",
+      "siteUrl": "https://www.onefc.com",
+      "lang": "en",
+      "region": "",
+      "kind": "article",
+      "nature": "official",
+      "tags": [
+        "combat-sports"
+      ],
+      "fulltext": "feed",
+      "perDay": 5.9,
+      "status": "trial",
+      "addedAt": "2026-12-20",
+      "lastPublished": "2026-12-20",
       "failures": 0
     },
     {
@@ -25558,6 +26533,26 @@
       "failures": 0
     },
     {
+      "id": "popularmechanics-com-rss",
+      "url": "https://www.popularmechanics.com/rss",
+      "title": "Popular Mechanics",
+      "siteUrl": "https://www.popularmechanics.com/",
+      "lang": "en",
+      "region": "US",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "technology",
+        "science"
+      ],
+      "fulltext": "none",
+      "perDay": 12.8,
+      "status": "trial",
+      "addedAt": "2026-12-20",
+      "lastPublished": "2026-12-19",
+      "failures": 0
+    },
+    {
       "id": "popularwoodworking-com-feed",
       "url": "https://www.popularwoodworking.com/feed/",
       "title": "Popular Woodworking",
@@ -25771,6 +26766,25 @@
       "status": "trial",
       "addedAt": "2026-12-14",
       "lastPublished": "2026-12-14",
+      "failures": 0
+    },
+    {
+      "id": "prevention-com-rss-all-xml",
+      "url": "https://www.prevention.com/rss/all.xml/",
+      "title": "Prevention",
+      "siteUrl": "https://www.prevention.com/",
+      "lang": "en",
+      "region": "US",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "health"
+      ],
+      "fulltext": "none",
+      "perDay": 8.1,
+      "status": "trial",
+      "addedAt": "2026-12-20",
+      "lastPublished": "2026-12-19",
       "failures": 0
     },
     {
@@ -26969,6 +27983,25 @@
       "failures": 0
     },
     {
+      "id": "roadandtrack-com-rss-all-xml",
+      "url": "https://www.roadandtrack.com/rss/all.xml/",
+      "title": "Road & Track",
+      "siteUrl": "https://www.roadandtrack.com/",
+      "lang": "en",
+      "region": "US",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "cars"
+      ],
+      "fulltext": "none",
+      "perDay": 6.1,
+      "status": "trial",
+      "addedAt": "2026-12-20",
+      "lastPublished": "2026-12-19",
+      "failures": 0
+    },
+    {
       "id": "roadtovr-com-feed",
       "url": "https://roadtovr.com/feed/",
       "title": "Road to VR",
@@ -27168,6 +28201,25 @@
       "failures": 0
     },
     {
+      "id": "rollingstone-co-uk-feed",
+      "url": "https://www.rollingstone.co.uk/feed",
+      "title": "Rolling Stone UK",
+      "siteUrl": "https://www.rollingstone.co.uk/",
+      "lang": "en",
+      "region": "GB",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "music"
+      ],
+      "fulltext": "feed",
+      "perDay": 3.8,
+      "status": "trial",
+      "addedAt": "2026-12-20",
+      "lastPublished": "2026-12-18",
+      "failures": 0
+    },
+    {
       "id": "rollingstone-com-music-feed",
       "url": "https://www.rollingstone.com/music/feed/",
       "title": "Music – Rolling Stone",
@@ -27322,6 +28374,25 @@
       "status": "trial",
       "addedAt": "2026-12-13",
       "lastPublished": "2026-12-13",
+      "failures": 0
+    },
+    {
+      "id": "rss-onebauer-media-api-feed-aggregator",
+      "url": "https://rss.onebauer.media/api/feed-aggregator?hostname=https://www.empireonline.com",
+      "title": "Empire",
+      "siteUrl": "https://www.empireonline.com",
+      "lang": "en",
+      "region": "GB",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "film"
+      ],
+      "fulltext": "feed",
+      "perDay": 0.1,
+      "status": "trial",
+      "addedAt": "2026-12-20",
+      "lastPublished": "2026-12-18",
       "failures": 0
     },
     {
@@ -28540,6 +29611,25 @@
       "failures": 0
     },
     {
+      "id": "sequoiacap-com-feed",
+      "url": "https://sequoiacap.com/feed",
+      "title": "Sequoia Capital",
+      "siteUrl": "https://www.sequoiacap.com",
+      "lang": "en",
+      "region": "",
+      "kind": "article",
+      "nature": "official",
+      "tags": [
+        "startups"
+      ],
+      "fulltext": "page",
+      "perDay": 0.1,
+      "status": "trial",
+      "addedAt": "2026-12-20",
+      "lastPublished": "2026-12-16",
+      "failures": 0
+    },
+    {
       "id": "serenademagazine-com-feed",
       "url": "https://serenademagazine.com/feed/",
       "title": "Serenade Magazine",
@@ -28771,6 +29861,25 @@
       "status": "trial",
       "addedAt": "2026-12-13",
       "lastPublished": "2026-12-13",
+      "failures": 0
+    },
+    {
+      "id": "simplypsychology-org-feed",
+      "url": "https://www.simplypsychology.org/feed",
+      "title": "Simply Psychology",
+      "siteUrl": "https://www.simplypsychology.org",
+      "lang": "en",
+      "region": "",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "psychology"
+      ],
+      "fulltext": "page",
+      "perDay": 1,
+      "status": "trial",
+      "addedAt": "2026-12-20",
+      "lastPublished": "2026-12-17",
       "failures": 0
     },
     {
@@ -29484,6 +30593,26 @@
       "failures": 0
     },
     {
+      "id": "soundonsound-com-rss-xml",
+      "url": "https://www.soundonsound.com/rss.xml",
+      "title": "Sound On Sound",
+      "siteUrl": "https://www.soundonsound.com",
+      "lang": "en",
+      "region": "",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "music",
+        "music-production"
+      ],
+      "fulltext": "none",
+      "perDay": 2.9,
+      "status": "trial",
+      "addedAt": "2026-12-20",
+      "lastPublished": "2026-12-18",
+      "failures": 0
+    },
+    {
       "id": "soundsandcolours-com-feed",
       "url": "https://soundsandcolours.com/feed/",
       "title": "Sounds and Colours",
@@ -29892,6 +31021,26 @@
       "status": "trial",
       "addedAt": "2026-12-20",
       "lastPublished": "2026-12-09",
+      "failures": 0
+    },
+    {
+      "id": "static-punknews-org-feeds-punknews-rdf",
+      "url": "https://static.punknews.org/feeds/punknews.rdf",
+      "title": "Punknews.org",
+      "siteUrl": "https://www.punknews.org",
+      "lang": "en",
+      "region": "",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "music",
+        "punk"
+      ],
+      "fulltext": "page",
+      "perDay": 11.4,
+      "status": "trial",
+      "addedAt": "2026-12-20",
+      "lastPublished": "2026-12-18",
       "failures": 0
     },
     {
@@ -31030,6 +32179,26 @@
       "failures": 0
     },
     {
+      "id": "teenvogue-com-feed-rss",
+      "url": "https://www.teenvogue.com/feed/rss",
+      "title": "Teen Vogue",
+      "siteUrl": "https://www.teenvogue.com",
+      "lang": "en",
+      "region": "US",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "fashion-beauty",
+        "entertainment"
+      ],
+      "fulltext": "none",
+      "perDay": 2.9,
+      "status": "trial",
+      "addedAt": "2026-12-20",
+      "lastPublished": "2026-12-18",
+      "failures": 0
+    },
+    {
       "id": "teeveetee-blogspot-com-feeds-posts-default",
       "url": "https://teeveetee.blogspot.com/feeds/posts/default",
       "title": "TV with Thinus",
@@ -31750,6 +32919,26 @@
       "status": "trial",
       "addedAt": "2026-12-20",
       "lastPublished": "2026-12-19",
+      "failures": 0
+    },
+    {
+      "id": "thefader-com-feed",
+      "url": "https://www.thefader.com/feed",
+      "title": "The FADER",
+      "siteUrl": "https://www.thefader.com/",
+      "lang": "en",
+      "region": "",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "music",
+        "hip-hop-rnb"
+      ],
+      "fulltext": "none",
+      "perDay": 2.3,
+      "status": "trial",
+      "addedAt": "2026-12-20",
+      "lastPublished": "2026-12-18",
       "failures": 0
     },
     {
@@ -33094,6 +34283,26 @@
       "failures": 0
     },
     {
+      "id": "thrashermagazine-com-tag-junk-drawer",
+      "url": "https://www.thrashermagazine.com/tag/junk-drawer/?format=feed",
+      "title": "Thrasher Magazine",
+      "siteUrl": "https://www.thrashermagazine.com",
+      "lang": "en",
+      "region": "US",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "sports",
+        "skateboarding"
+      ],
+      "fulltext": "page",
+      "perDay": 1.5,
+      "status": "trial",
+      "addedAt": "2026-12-20",
+      "lastPublished": "2026-12-13",
+      "failures": 0
+    },
+    {
       "id": "tiebreakertimes-com-ph-feed",
       "url": "https://tiebreakertimes.com.ph/feed",
       "title": "Tiebreaker Times",
@@ -33192,6 +34401,45 @@
       "failures": 0
     },
     {
+      "id": "todaysdietitian-com-feed",
+      "url": "https://www.todaysdietitian.com/feed/",
+      "title": "Today's Dietitian Magazine",
+      "siteUrl": "https://www.todaysdietitian.com/",
+      "lang": "en",
+      "region": "",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "nutrition"
+      ],
+      "fulltext": "none",
+      "perDay": 1.3,
+      "status": "trial",
+      "addedAt": "2026-12-20",
+      "lastPublished": "2026-12-15",
+      "failures": 0
+    },
+    {
+      "id": "tokyoweekender-com-feed",
+      "url": "https://www.tokyoweekender.com/feed/",
+      "title": "Tokyo Weekender",
+      "siteUrl": "https://www.tokyoweekender.com/",
+      "lang": "en",
+      "region": "JP",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "lifestyle",
+        "travel"
+      ],
+      "fulltext": "page",
+      "perDay": 2.7,
+      "status": "trial",
+      "addedAt": "2026-12-20",
+      "lastPublished": "2026-12-19",
+      "failures": 0
+    },
+    {
       "id": "tomsguide-com-feeds-all",
       "url": "https://www.tomsguide.com/feeds/all",
       "title": "Latest from Tom's Guide",
@@ -33286,6 +34534,25 @@
       "status": "trial",
       "addedAt": "2026-12-19",
       "lastPublished": "2026-12-16",
+      "failures": 0
+    },
+    {
+      "id": "townandcountrymag-com-rss-all-xml",
+      "url": "https://www.townandcountrymag.com/rss/all.xml/",
+      "title": "Town & Country",
+      "siteUrl": "https://www.townandcountrymag.com/",
+      "lang": "en",
+      "region": "US",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "lifestyle"
+      ],
+      "fulltext": "none",
+      "perDay": 9.3,
+      "status": "trial",
+      "addedAt": "2026-12-20",
+      "lastPublished": "2026-12-20",
       "failures": 0
     },
     {
@@ -33902,6 +35169,46 @@
       "failures": 0
     },
     {
+      "id": "usagym-org-feed",
+      "url": "https://usagym.org/feed",
+      "title": "USA Gymnastics",
+      "siteUrl": "https://usagym.org/",
+      "lang": "en",
+      "region": "",
+      "kind": "article",
+      "nature": "official",
+      "tags": [
+        "sports",
+        "gymnastics"
+      ],
+      "fulltext": "none",
+      "perDay": 0.2,
+      "status": "trial",
+      "addedAt": "2026-12-20",
+      "lastPublished": "2026-12-18",
+      "failures": 0
+    },
+    {
+      "id": "usfigureskating-org-rss",
+      "url": "https://usfigureskating.org/rss",
+      "title": "U.S. Figure Skating",
+      "siteUrl": "https://usfigureskating.org/rss.aspx",
+      "lang": "en",
+      "region": "",
+      "kind": "article",
+      "nature": "official",
+      "tags": [
+        "sports",
+        "figure-skating"
+      ],
+      "fulltext": "page",
+      "perDay": 0.7,
+      "status": "trial",
+      "addedAt": "2026-12-20",
+      "lastPublished": "2026-12-15",
+      "failures": 0
+    },
+    {
       "id": "uxdesign-cc-feed",
       "url": "https://uxdesign.cc/feed",
       "title": "UX Collective - Medium",
@@ -34337,6 +35644,25 @@
       "status": "trial",
       "addedAt": "2026-12-19",
       "lastPublished": "2026-12-16",
+      "failures": 0
+    },
+    {
+      "id": "wallpaper-com-feeds-xml",
+      "url": "https://www.wallpaper.com/feeds.xml",
+      "title": "Wallpaper*",
+      "siteUrl": "https://www.wallpaper.com/feeds.xml",
+      "lang": "en",
+      "region": "",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "design-art"
+      ],
+      "fulltext": "page",
+      "perDay": 8.5,
+      "status": "trial",
+      "addedAt": "2026-12-20",
+      "lastPublished": "2026-12-20",
       "failures": 0
     },
     {
@@ -34896,6 +36222,26 @@
       "failures": 0
     },
     {
+      "id": "womenshealthmag-com-rss-all-xml",
+      "url": "https://www.womenshealthmag.com/rss/all.xml/",
+      "title": "Women's Health",
+      "siteUrl": "https://www.womenshealthmag.com/",
+      "lang": "en",
+      "region": "US",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "fitness",
+        "health"
+      ],
+      "fulltext": "none",
+      "perDay": 6.2,
+      "status": "trial",
+      "addedAt": "2026-12-20",
+      "lastPublished": "2026-12-19",
+      "failures": 0
+    },
+    {
       "id": "wonkhe-com-feed",
       "url": "https://wonkhe.com/feed/",
       "title": "Wonkhe",
@@ -34990,6 +36336,25 @@
       "status": "trial",
       "addedAt": "2026-12-19",
       "lastPublished": "2026-12-13",
+      "failures": 0
+    },
+    {
+      "id": "worldcurling-org-feed",
+      "url": "https://worldcurling.org/feed",
+      "title": "World Curling",
+      "siteUrl": "https://worldcurling.org/",
+      "lang": "en",
+      "region": "",
+      "kind": "article",
+      "nature": "official",
+      "tags": [
+        "sports"
+      ],
+      "fulltext": "feed",
+      "perDay": 0.5,
+      "status": "trial",
+      "addedAt": "2026-12-20",
+      "lastPublished": "2026-12-18",
       "failures": 0
     },
     {
@@ -35244,6 +36609,25 @@
       "status": "trial",
       "addedAt": "2026-12-19",
       "lastPublished": "2026-12-19",
+      "failures": 0
+    },
+    {
+      "id": "ycombinator-com-blog-feed",
+      "url": "https://www.ycombinator.com/blog/feed",
+      "title": "Y Combinator Blog",
+      "siteUrl": "https://www.ycombinator.com/blog/",
+      "lang": "en",
+      "region": "",
+      "kind": "article",
+      "nature": "official",
+      "tags": [
+        "startups"
+      ],
+      "fulltext": "none",
+      "perDay": 0.2,
+      "status": "trial",
+      "addedAt": "2026-12-20",
+      "lastPublished": "2026-12-16",
       "failures": 0
     },
     {

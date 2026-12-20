@@ -1,8 +1,6 @@
 // 記事のポップアップ：全文をこの中で読む。外側のクリックと Esc・O で閉じる。J・K で前後の記事、X で隠して次へ、方向キーと周りの三角のボタンで上下左右の記事へ移る。
 // 右側に、Vault の関連ノート・意外なつながり・似ている記事を、理由つきで出す。
 
-import { looksPartial } from "../fulltext";
-import { looksGarbled } from "../charset";
 import { Component, MarkdownRenderer, Modal, setIcon } from "obsidian";
 import type FeedianPlugin from "../main";
 import type { GridDir, ReaderView } from "./reader-view";
@@ -216,10 +214,7 @@ export class ArticleModal extends Modal {
 
     // 要約しかない記事は、先にページから全文を取得する（訳すのは全文）
     const stored = (await this.plugin.store.readBody(path)).body;
-    const partial = meta.fulltext === "feed" && !meta.video && looksPartial(stored);
-    // 以前の版で文字化けしたまま保存した全文は、取り直す
-    const garbled = !meta.video && looksGarbled(stored);
-    if ((meta.fulltext === "page" || partial || garbled) && meta.url) {
+    if (this.plugin.needsFullText(meta, stored)) {
       notice.setText(t("popup.loadingFull"));
       const ok = await this.plugin.loadFullText(path);
       if (token !== this.renderToken) return;

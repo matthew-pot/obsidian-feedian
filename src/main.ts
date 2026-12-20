@@ -51,7 +51,7 @@ import { LocaleModal } from "./view/locale-modal";
 import { REGIONAL_FIELDS } from "./catalog/regions";
 import { offerStarter } from "./starter";
 import { AddFeedModal, ColumnModal, ConfirmModal, RenameModal, SuggestModal, WebTranslateModal } from "./view/modals";
-import { extractFullText } from "./fulltext";
+import { extractFullText, looksPartial } from "./fulltext";
 import { pageImageCandidates, siteLogos } from "./thumbnail";
 import { feedGuesses, pastedFeedAddress } from "./feeds/paste";
 import { autoTranslationReady, serviceName, translateMarkdown, translateTexts, translationReady } from "./translate";
@@ -587,8 +587,9 @@ export default class FeedianPlugin extends Plugin {
       let url = "";
       try {
         const page = sub.siteUrl || `https://${host}/`;
-        const res = await requestUrl({ url: page, throw: false });
-        if (res.status === 200) url = discoverIcons(responseText(res), page)[0] ?? "";
+        // 「全文は取らない」購読のサイトは、トップページも読まない
+        const res = sub.fulltext === "none" ? null : await requestUrl({ url: page, throw: false });
+        if (res?.status === 200) url = discoverIcons(responseText(res), page)[0] ?? "";
       } catch {
         url = "";
       }
@@ -2090,7 +2091,7 @@ export default class FeedianPlugin extends Plugin {
     this.thumbTried.add(a.path);
     const bad = new Set(failed ? [failed] : []);
     // Google ニュースを経由するリンクは、ページとしては読めない（転送の画面）
-    const html = isGoogleNewsLink(a.url) ? "" : await this.fetchPage(a.url);
+    const html = isGoogleNewsLink(a.url) || !this.mayReadPage(a) ? "" : await this.fetchPage(a.url);
     // ロゴが表示できなかったときは、写真はもう探してある
     if (a.thumbPage !== "logo") {
       for (const u of pageImageCandidates(html, a.url).filter((u) => !bad.has(u)).slice(0, 6)) {
@@ -2273,9 +2274,23 @@ export default class FeedianPlugin extends Plugin {
 
   // ---- 全文と翻訳 ----
 
+  /**
+   * 記事のページを読みに行ってよいか。「全文は取らない」購読（自動の読み込みを断るサイトや、規約で禁じるサイト）の記事は、
+   * フィードが届けた分だけを見せ、全文・画像・ロゴを探しにページを読まない
+   */
+  private mayReadPage(a: ArticleMeta): boolean {
+    return a.fulltext !== "none" && this.settings.subscriptions.find((s) => s.id === a.subId)?.fulltext !== "none";
+  }
+
+  /** 記事を開いたとき、ページから全文を取るか：要約しか無いか、以前の版で文字化けしたまま保存した記事 */
+  needsFullText(a: ArticleMeta, body: string): boolean {
+    if (!a.url || !this.mayReadPage(a)) return false;
+    return a.fulltext === "page" || (!a.video && ((a.fulltext === "feed" && looksPartial(body)) || looksGarbled(body)));
+  }
+
   async loadFullText(path: string): Promise<boolean> {
     const meta = this.store.get(path);
-    if (!meta?.url) return false;
+    if (!meta?.url || !this.mayReadPage(meta)) return false;
     try {
       const md = await extractFullText(meta.url);
       const { body } = await this.store.readBody(path);

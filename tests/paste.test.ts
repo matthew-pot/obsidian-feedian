@@ -29,6 +29,7 @@ describe("feed guesses", () => {
     expect(g[0]).toBe("https://example.com/");
     expect(g).toContain("https://example.com/feed");
     expect(g).toContain("https://example.com/rss.xml");
+    expect(g).toContain("https://example.com/rss/all.xml");
     expect(feedGuesses("https://example.com/")).not.toContain("https://example.com/");
   });
 });

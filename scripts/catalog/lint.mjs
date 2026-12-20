@@ -28,6 +28,12 @@ list.forEach((c, i) => {
   seen.add(c.url);
   // 国営の媒体は自動で購読させない：検索のみの一覧（search-only-candidates.json）に入れる
   if (c.ownership === "state" && !/search-only/.test(path)) err("state-run media belong in search-only-candidates.json");
+  // ニュースの検索で追うサイト（RSS が無く、規約でページの自動の読み込みを禁じている媒体）：探した人にだけ見せ、ページは読まない
+  if (/(^|\.)bing\.com$/.test(url.hostname)) {
+    if (!/search-only/.test(path)) err("news search feeds belong in search-only-candidates.json");
+    if (!c.title || !c.siteUrl || c.fulltext !== "none") err('news search feeds need title, siteUrl and fulltext "none"');
+  }
+  if (c.fulltext !== undefined && c.fulltext !== "none") err('fulltext may only be "none" (leave it out otherwise)');
   if (!LANGS.includes(c.lang)) err(`lang must be one of ${LANGS.join(", ")}`);
   if (typeof c.region !== "string") err('region is required ("" for international)');
   else if (c.region && !REGIONS.includes(c.region)) err(`region ${c.region} is not in REGIONS (src/catalog/regions.ts)`);

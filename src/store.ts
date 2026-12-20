@@ -135,7 +135,7 @@ export class ArticleStore extends Events {
       summary: item.summary,
       read: false,
       saved: false,
-      fulltext: sub.fulltext === "page" ? "page" : "feed",
+      fulltext: sub.fulltext ?? "feed",
     };
     if (item.author) fm.author = item.author;
     if (item.videoId) fm.video = item.videoId;

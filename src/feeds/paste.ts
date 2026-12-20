@@ -28,6 +28,6 @@ export function feedGuesses(pageUrl: string): string[] {
   } catch {
     return [];
   }
-  const out = [`${origin}/`, ...["/feed", "/rss", "/feed.xml", "/rss.xml", "/atom.xml", "/index.xml", "/feed/atom", "/index.rdf"].map((p) => origin + p)];
+  const out = [`${origin}/`, ...["/feed", "/rss", "/feed.xml", "/rss.xml", "/atom.xml", "/index.xml", "/feed/atom", "/index.rdf", "/rss/all.xml"].map((p) => origin + p)];
   return out.filter((u) => u !== pageUrl);
 }

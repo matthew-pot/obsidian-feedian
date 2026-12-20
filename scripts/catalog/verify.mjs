@@ -60,6 +60,8 @@ async function check(entry) {
       kind === "atom"
         ? (/<link[^>]*rel=["']alternate["'][^>]*href=["']([^"']+)/i.exec(head) ?? /<link[^>]*href=["']([^"']+)["'](?![^>]*rel=["']self)/i.exec(head) ?? [])[1] ?? ""
         : first(/<link>([\s\S]*?)<\/link>/i, head);
+    // ニュースの検索のフィードは、検索先のサイトを候補に書く（フィード自身は検索の画面を指す）
+    if (entry.siteUrl) res.siteUrl = entry.siteUrl;
     res.items = items.length;
     // 本文の長さ: content:encoded / atom content があれば、その平均の文字数
     const lens = items.map((it) => {
@@ -75,6 +77,8 @@ async function check(entry) {
     // 動画はページから本文を取り出さない（説明文と動画そのものを見せる）
     const video = entry.kind === "video" || /youtube\.com\/feeds/.test(entry.url);
     res.fulltext = video || avg >= 1200 ? "feed" : "page";
+    // 規約でページの自動の読み込みを禁じているサイトは、候補に "none" と書く（フィードが届けた分だけを見せる）
+    if (entry.fulltext) res.fulltext = entry.fulltext;
     const dates = items
       .map((it) => first(/<(?:pubDate|updated|published|dc:date)>([\s\S]*?)<\/(?:pubDate|updated|published|dc:date)>/i, it))
       .map((d) => parseFeedDate(d))

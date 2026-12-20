@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { readFileSync } from "fs";
 import { isCatalog, searchCatalog, searchOnlyCatalog, suggestFeeds, type Catalog, type CatalogFeed } from "../src/catalog/catalog";
+import { isNewsFeedUrl, newsFeedUrl } from "../src/feeds/news";
 import { CONCEPTS } from "../src/catalog/vocab";
 
 const read = (p: string) => JSON.parse(readFileSync(new URL(p, import.meta.url), "utf8")) as Catalog;
@@ -34,6 +35,22 @@ describe("search-only outlets", () => {
       const got = suggestFeeds(main, ["News"], { languages: [lang], regions: [region], limit: 40 });
       expect(got.length, lang).toBeGreaterThan(2);
       expect(got.some((s) => only.has(s.feed.url)), lang).toBe(false);
+    }
+  });
+
+  it("follows sites that forbid automated reading through Bing News, without reading their pages", () => {
+    const news = list.feeds.filter((f) => isNewsFeedUrl(f.url));
+    expect(news.length).toBeGreaterThan(30);
+    for (const f of news) {
+      const host = new URL(f.siteUrl ?? "").hostname.replace(/^www\./, "");
+      // 利用者が自分で同じ検索を購読したときと、同じアドレスになる（二重に購読しない）
+      expect(f.url).toBe(newsFeedUrl(`site:${host}`, "en-US"));
+      expect(f.fulltext, f.title).toBe("none");
+    }
+    expect(main.feeds.some((f) => isNewsFeedUrl(f.url))).toBe(false);
+    const all = { ...main, feeds: [...main.feeds, ...list.feeds] };
+    for (const q of ["Harvard Business Review", "nationalgeographic.com"]) {
+      expect(searchCatalog(all, q, { languages: ["en"], regions: ["US"] }).slice(0, 3).some((h) => isNewsFeedUrl(h.feed.url)), q).toBe(true);
     }
   });
 

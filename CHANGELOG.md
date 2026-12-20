@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.45.0 — 2026-12-20
+
+- **71 more feeds in English**, among them Esquire, Harper's Bazaar, Good Housekeeping, Delish, MotorTrend, Bon Appétit, Architectural Digest, Popular Mechanics, Sound On Sound, Chess.com, BFI, Nobel Prize, Google DeepMind and Xbox Wire.
+- **Big sites that have no feed can be followed through Bing News.** Search for National Geographic, Harvard Business Review, Healthline, Psychology Today, the NBA, NFL or MLB, or 38 others, and subscribe as usual. They are marked "Via news search". Feedian reads Bing's results, not the sites themselves, so you get headlines, summaries and pictures of the newest articles, but not every article and not the full text. These sites appear only when you search; Feedian does not suggest them.
+- Feedian no longer opens a site's pages to look for full text, pictures or a logo when the site refuses automated reading, or when a feed in the catalog is marked that way because the site's terms forbid it. You see what the feed delivers; open the original to read the rest.
+- Pasting a site's address now also finds feeds at /rss/all.xml.
+- Article titles no longer show HTML tags and codes such as `<em>` and `&amp;`. This applies to articles that arrive from now on.
+
 ## 0.44.0 — 2026-12-20
 
 - **Some outlets are now found only by searching.** State-run media, Fox News, Sankei Shimbun, JAPAN Forward and nippon.com (Japanese) appear when you search for a feed, but Feedian no longer suggests them or subscribes to them on its own. Feeds you already follow stay as they are. Public broadcasters are not affected.
