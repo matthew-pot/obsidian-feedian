@@ -4,7 +4,7 @@
 
 <p align="center"><a href="README.md">English</a> · <a href="README.ja.md">日本語</a> · <a href="README.zh-CN.md">简体中文</a> · <a href="README.zh-TW.md">繁體中文</a> · 한국어 · <a href="README.es-419.md">Español (Latinoamérica)</a> · <a href="README.pt-BR.md">Português (Brasil)</a> · <a href="README.de.md">Deutsch</a> · <a href="README.fr.md">Français</a></p>
 
-<p align="center"><img src="assets/feedian-demo.gif" alt="Feedian: 카드에 마우스를 올리면 요약이 보이고, 클릭하면 전문과 보관소의 관련 노트가 열립니다" width="960"></p>
+<p align="center"><img src="assets/feedian-demo.gif" alt="Feedian: 카드에 마우스를 올리면 전체 제목과 요약이 보이고, 클릭하면 전문과 보관소의 관련 노트가 열립니다" width="960"></p>
 
 ## 주요 기능
 

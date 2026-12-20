@@ -4,7 +4,7 @@
 
 <p align="center"><a href="README.md">English</a> · <a href="README.ja.md">日本語</a> · 简体中文 · <a href="README.zh-TW.md">繁體中文</a> · <a href="README.ko.md">한국어</a> · <a href="README.es-419.md">Español (Latinoamérica)</a> · <a href="README.pt-BR.md">Português (Brasil)</a> · <a href="README.de.md">Deutsch</a> · <a href="README.fr.md">Français</a></p>
 
-<p align="center"><img src="assets/feedian-demo.gif" alt="Feedian：将鼠标悬停在卡片上查看摘要，点击即可阅读全文并查看仓库中的相关笔记" width="960"></p>
+<p align="center"><img src="assets/feedian-demo.gif" alt="Feedian：将鼠标悬停在卡片上查看完整标题和摘要，点击即可阅读全文并查看仓库中的相关笔记" width="960"></p>
 
 ## 功能
 

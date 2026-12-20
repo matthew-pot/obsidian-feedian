@@ -4,7 +4,7 @@
 
 <p align="center"><a href="README.md">English</a> · <a href="README.ja.md">日本語</a> · <a href="README.zh-CN.md">简体中文</a> · 繁體中文 · <a href="README.ko.md">한국어</a> · <a href="README.es-419.md">Español (Latinoamérica)</a> · <a href="README.pt-BR.md">Português (Brasil)</a> · <a href="README.de.md">Deutsch</a> · <a href="README.fr.md">Français</a></p>
 
-<p align="center"><img src="assets/feedian-demo.gif" alt="Feedian：將滑鼠移到卡片上可檢視摘要，點一下即可閱讀全文，並顯示儲存庫中的相關筆記" width="960"></p>
+<p align="center"><img src="assets/feedian-demo.gif" alt="Feedian：將滑鼠移到卡片上可檢視完整標題和摘要，點一下即可閱讀全文，並顯示儲存庫中的相關筆記" width="960"></p>
 
 ## 功能
 

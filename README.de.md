@@ -4,7 +4,7 @@
 
 <p align="center"><a href="README.md">English</a> · <a href="README.ja.md">日本語</a> · <a href="README.zh-CN.md">简体中文</a> · <a href="README.zh-TW.md">繁體中文</a> · <a href="README.ko.md">한국어</a> · <a href="README.es-419.md">Español (Latinoamérica)</a> · <a href="README.pt-BR.md">Português (Brasil)</a> · Deutsch · <a href="README.fr.md">Français</a></p>
 
-<p align="center"><img src="assets/feedian-demo.gif" alt="Feedian: Mit der Maus über eine Karte fahren zeigt die Zusammenfassung, ein Klick öffnet den Volltext mit verwandten Notizen aus deinem Vault" width="960"></p>
+<p align="center"><img src="assets/feedian-demo.gif" alt="Feedian: Mit der Maus über eine Karte fahren zeigt den vollen Titel und die Zusammenfassung, ein Klick öffnet den Volltext mit verwandten Notizen aus deinem Vault" width="960"></p>
 
 ## Was Feedian kann
 
