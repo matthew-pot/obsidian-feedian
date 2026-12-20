@@ -40962,5 +40962,622 @@
     ],
     "title": "Women's Health",
     "fulltext": "none"
+  },
+  {
+    "url": "https://tech.meituan.com/feed/",
+    "lang": "zh-Hans",
+    "region": "CN",
+    "kind": "article",
+    "nature": "official",
+    "tags": [
+      "software-dev",
+      "devops-cloud"
+    ]
+  },
+  {
+    "url": "https://www.chuapp.com/feed",
+    "lang": "zh-Hans",
+    "region": "CN",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "video-games",
+      "games"
+    ]
+  },
+  {
+    "url": "https://www.woshipm.com/feed",
+    "lang": "zh-Hans",
+    "region": "CN",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "management",
+      "ui-ux"
+    ]
+  },
+  {
+    "url": "https://www.jiemodui.com/rss",
+    "lang": "zh-Hans",
+    "region": "CN",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "education",
+      "edtech"
+    ]
+  },
+  {
+    "url": "https://api.anquanke.com/data/v1/rss",
+    "lang": "zh-Hans",
+    "region": "CN",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "security"
+    ],
+    "title": "安全客"
+  },
+  {
+    "url": "https://www.4hou.com/feed",
+    "lang": "zh-Hans",
+    "region": "CN",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "security"
+    ],
+    "title": "嘶吼 RoarTalk"
+  },
+  {
+    "url": "https://blog.codingnow.com/atom.xml",
+    "lang": "zh-Hans",
+    "region": "CN",
+    "kind": "article",
+    "nature": "personal",
+    "tags": [
+      "software-dev",
+      "programming-languages"
+    ],
+    "title": "云风的 BLOG"
+  },
+  {
+    "url": "https://www.youxituoluo.com/feed",
+    "lang": "zh-Hans",
+    "region": "CN",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "video-games",
+      "business"
+    ]
+  },
+  {
+    "url": "https://www.youxichaguan.com/feed",
+    "lang": "zh-Hans",
+    "region": "CN",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "video-games",
+      "business"
+    ]
+  },
+  {
+    "url": "https://www.expreview.com/rss.php",
+    "lang": "zh-Hans",
+    "region": "CN",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "technology",
+      "gadgets"
+    ]
+  },
+  {
+    "url": "https://ruby-china.org/topics/feed",
+    "lang": "zh-Hans",
+    "region": "CN",
+    "kind": "article",
+    "nature": "aggregator",
+    "tags": [
+      "web-dev",
+      "programming-languages"
+    ]
+  },
+  {
+    "url": "https://rustcc.cn/rss",
+    "lang": "zh-Hans",
+    "region": "CN",
+    "kind": "article",
+    "nature": "aggregator",
+    "tags": [
+      "programming-languages"
+    ]
+  },
+  {
+    "url": "https://www.archcollege.com/feed",
+    "lang": "zh-Hans",
+    "region": "CN",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "architecture"
+    ],
+    "title": "建筑学院"
+  },
+  {
+    "url": "https://www.sciencenet.cn/xml/paper.aspx?di=0",
+    "lang": "zh-Hans",
+    "region": "CN",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "science"
+    ],
+    "title": "科学网 · 论文"
+  },
+  {
+    "url": "https://www.sciencenet.cn/xml/blog.aspx?di=30",
+    "lang": "zh-Hans",
+    "region": "CN",
+    "kind": "article",
+    "nature": "aggregator",
+    "tags": [
+      "higher-ed",
+      "science"
+    ],
+    "title": "科学网 · 博客精选"
+  },
+  {
+    "url": "https://www.leikeji.com/rss",
+    "lang": "zh-Hans",
+    "region": "CN",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "gadgets",
+      "technology"
+    ]
+  },
+  {
+    "url": "https://www.waerfa.com/feed",
+    "lang": "zh-Hans",
+    "region": "CN",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "technology",
+      "os-platforms",
+      "productivity"
+    ],
+    "title": "Mac玩儿法"
+  },
+  {
+    "url": "https://tonybai.com/feed/",
+    "lang": "zh-Hans",
+    "region": "CN",
+    "kind": "article",
+    "nature": "personal",
+    "tags": [
+      "programming-languages",
+      "software-dev"
+    ]
+  },
+  {
+    "url": "https://www.aiera.com.cn/feed",
+    "lang": "zh-Hans",
+    "region": "CN",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "ai-data",
+      "generative-ai"
+    ]
+  },
+  {
+    "url": "https://blog.skk.moe/atom.xml",
+    "lang": "zh-Hans",
+    "region": "CN",
+    "kind": "article",
+    "nature": "personal",
+    "tags": [
+      "web-dev"
+    ],
+    "fulltext": "none"
+  },
+  {
+    "url": "https://onevcat.com/feed.xml",
+    "lang": "zh-Hans",
+    "region": "CN",
+    "kind": "article",
+    "nature": "personal",
+    "tags": [
+      "software-dev",
+      "mobile"
+    ]
+  },
+  {
+    "url": "https://www.cinephilia.net/feed",
+    "lang": "zh-Hans",
+    "region": "CN",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "film"
+    ]
+  },
+  {
+    "url": "https://www.cnmo.com/rss/doc.xml",
+    "lang": "zh-Hans",
+    "region": "CN",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "mobile",
+      "gadgets"
+    ],
+    "title": "CNMO科技"
+  },
+  {
+    "url": "https://www.leapleapleap.com/feed",
+    "lang": "zh-Hans",
+    "region": "CN",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "design-art",
+      "fine-art",
+      "contemporary-art"
+    ]
+  },
+  {
+    "url": "https://www.lixueduan.com/index.xml",
+    "lang": "zh-Hans",
+    "region": "CN",
+    "kind": "article",
+    "nature": "personal",
+    "tags": [
+      "devops-cloud"
+    ]
+  },
+  {
+    "url": "https://www.newseed.cn/rss/rss.xml",
+    "lang": "zh-Hans",
+    "region": "CN",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "startups"
+    ],
+    "title": "新芽"
+  },
+  {
+    "url": "https://www.phodal.com/blog/feeds/atom/",
+    "lang": "zh-Hans",
+    "region": "CN",
+    "kind": "article",
+    "nature": "personal",
+    "tags": [
+      "software-dev",
+      "generative-ai"
+    ],
+    "title": "Phodal 的博客"
+  },
+  {
+    "url": "https://www.thetype.com/feed",
+    "lang": "zh-Hans",
+    "region": "CN",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "typography"
+    ]
+  },
+  {
+    "url": "https://www.weiyangx.com/feed",
+    "lang": "zh-Hans",
+    "region": "CN",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "finance"
+    ],
+    "title": "未央网"
+  },
+  {
+    "url": "https://www.xinli001.com/feed",
+    "lang": "zh-Hans",
+    "region": "CN",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "psychology",
+      "mental-health"
+    ],
+    "title": "壹心理"
+  },
+  {
+    "url": "https://news.un.org/feed/subscribe/zh/news/topic/health/feed/rss.xml",
+    "lang": "zh-Hans",
+    "region": "",
+    "kind": "article",
+    "nature": "official",
+    "tags": [
+      "health",
+      "public-health"
+    ],
+    "title": "联合国新闻 · 健康"
+  },
+  {
+    "url": "https://news.un.org/feed/subscribe/zh/news/topic/climate-change/feed/rss.xml",
+    "lang": "zh-Hans",
+    "region": "",
+    "kind": "article",
+    "nature": "official",
+    "tags": [
+      "climate"
+    ],
+    "title": "联合国新闻 · 气候变化"
+  },
+  {
+    "url": "https://news.un.org/feed/subscribe/zh/news/topic/law-and-crime-prevention/feed/rss.xml",
+    "lang": "zh-Hans",
+    "region": "",
+    "kind": "article",
+    "nature": "official",
+    "tags": [
+      "law"
+    ],
+    "title": "联合国新闻 · 法律与预防犯罪"
+  },
+  {
+    "url": "https://news.un.org/feed/subscribe/zh/news/topic/human-rights/feed/rss.xml",
+    "lang": "zh-Hans",
+    "region": "",
+    "kind": "article",
+    "nature": "official",
+    "tags": [
+      "politics-society",
+      "social-issues"
+    ],
+    "title": "联合国新闻 · 人权"
+  },
+  {
+    "url": "https://news.un.org/feed/subscribe/zh/news/topic/culture-and-education/feed/rss.xml",
+    "lang": "zh-Hans",
+    "region": "",
+    "kind": "article",
+    "nature": "official",
+    "tags": [
+      "culture-humanities",
+      "education"
+    ],
+    "title": "联合国新闻 · 文化与教育"
+  },
+  {
+    "url": "https://news.un.org/feed/subscribe/zh/news/topic/economic-development/feed/rss.xml",
+    "lang": "zh-Hans",
+    "region": "",
+    "kind": "article",
+    "nature": "official",
+    "tags": [
+      "economics"
+    ],
+    "title": "联合国新闻 · 经济发展"
+  },
+  {
+    "url": "https://www.who.int/rss-feeds/news-chinese.xml",
+    "lang": "zh-Hans",
+    "region": "",
+    "kind": "article",
+    "nature": "official",
+    "tags": [
+      "health",
+      "public-health"
+    ],
+    "title": "世界卫生组织 · 新闻"
+  },
+  {
+    "url": "https://aws.amazon.com/cn/blogs/china/feed/",
+    "lang": "zh-Hans",
+    "region": "CN",
+    "kind": "article",
+    "nature": "official",
+    "tags": [
+      "devops-cloud"
+    ],
+    "fulltext": "none"
+  },
+  {
+    "url": "https://www.douban.com/feed/review/music",
+    "lang": "zh-Hans",
+    "region": "CN",
+    "kind": "article",
+    "nature": "aggregator",
+    "tags": [
+      "music"
+    ],
+    "fulltext": "none"
+  },
+  {
+    "url": "https://baoyu.io/feed.xml",
+    "lang": "zh-Hans",
+    "region": "CN",
+    "kind": "article",
+    "nature": "personal",
+    "tags": [
+      "generative-ai"
+    ]
+  },
+  {
+    "url": "https://jimmysong.io/zh/index.xml",
+    "lang": "zh-Hans",
+    "region": "CN",
+    "kind": "article",
+    "nature": "personal",
+    "tags": [
+      "devops-cloud"
+    ],
+    "title": "Jimmy Song 的博客"
+  },
+  {
+    "url": "https://paper.seebug.org/rss/",
+    "lang": "zh-Hans",
+    "region": "CN",
+    "kind": "article",
+    "nature": "official",
+    "tags": [
+      "security"
+    ],
+    "title": "Paper - 知道创宇404实验室",
+    "fulltext": "none"
+  },
+  {
+    "url": "https://kubernetes.io/zh-cn/feed.xml",
+    "lang": "zh-Hans",
+    "region": "",
+    "kind": "article",
+    "nature": "official",
+    "tags": [
+      "devops-cloud",
+      "open-source"
+    ],
+    "title": "Kubernetes 博客（中文）"
+  },
+  {
+    "url": "https://juejin.cn/rss",
+    "lang": "zh-Hans",
+    "region": "CN",
+    "kind": "article",
+    "nature": "aggregator",
+    "tags": [
+      "software-dev",
+      "web-dev"
+    ],
+    "fulltext": "none"
+  },
+  {
+    "url": "https://www.greenpeace.org.cn/feed/",
+    "lang": "zh-Hans",
+    "region": "CN",
+    "kind": "article",
+    "nature": "official",
+    "tags": [
+      "environment",
+      "nature"
+    ]
+  },
+  {
+    "url": "https://www.qbitai.com/category/auto/feed",
+    "lang": "zh-Hans",
+    "region": "CN",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "cars",
+      "ai-data"
+    ],
+    "title": "智能车参考"
+  },
+  {
+    "url": "https://hypebeast.cn/feed",
+    "lang": "zh-Hans",
+    "region": "CN",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "fashion-beauty"
+    ],
+    "fulltext": "none"
+  },
+  {
+    "url": "https://nowre.com/feed",
+    "lang": "zh-Hans",
+    "region": "CN",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "fashion-beauty"
+    ]
+  },
+  {
+    "url": "https://www.baijing.cn/feed",
+    "lang": "zh-Hans",
+    "region": "CN",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "business",
+      "startups"
+    ]
+  },
+  {
+    "url": "https://www.kawabangga.com/feed",
+    "lang": "zh-Hans",
+    "region": "CN",
+    "kind": "article",
+    "nature": "personal",
+    "tags": [
+      "devops-cloud"
+    ]
+  },
+  {
+    "url": "https://china.kyodonews.net/rss/news.xml",
+    "lang": "zh-Hans",
+    "region": "",
+    "kind": "article",
+    "nature": "news",
+    "title": "共同网",
+    "tags": [
+      "world-news"
+    ],
+    "fulltext": "none"
+  },
+  {
+    "url": "https://cn.yna.co.kr/RSS/news.xml",
+    "lang": "zh-Hans",
+    "region": "",
+    "kind": "article",
+    "nature": "news",
+    "title": "韩联社",
+    "tags": [
+      "world-news"
+    ],
+    "fulltext": "none"
+  },
+  {
+    "url": "https://news.un.org/feed/subscribe/zh/news/topic/peace-and-security/feed/rss.xml",
+    "lang": "zh-Hans",
+    "region": "",
+    "kind": "article",
+    "nature": "official",
+    "title": "联合国新闻 · 和平与安全",
+    "tags": [
+      "world-news"
+    ]
+  },
+  {
+    "url": "https://news.un.org/feed/subscribe/zh/news/topic/humanitarian-aid/feed/rss.xml",
+    "lang": "zh-Hans",
+    "region": "",
+    "kind": "article",
+    "nature": "official",
+    "title": "联合国新闻 · 人道援助",
+    "tags": [
+      "world-news",
+      "social-issues"
+    ]
+  },
+  {
+    "url": "https://news.un.org/feed/subscribe/zh/news/region/asia-pacific/feed/rss.xml",
+    "lang": "zh-Hans",
+    "region": "",
+    "kind": "article",
+    "nature": "official",
+    "title": "联合国新闻 · 亚太",
+    "tags": [
+      "world-news"
+    ]
   }
 ]

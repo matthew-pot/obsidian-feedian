@@ -27,6 +27,8 @@ export interface CatalogFeed {
   lastPublished?: string | null;
   /** 運営の主体：state＝政府が運営・管理（編集の独立が法で保障されない）、public＝法で編集の独立が保障された公共メディア。どちらでもなければ無し */
   ownership?: "state" | "public";
+  /** 通信の遮断で読めない見込みの国（ISO 3166-1）。住んでいる国に当たれば、自動の購読とおすすめから外す（検索には出す） */
+  blockedIn?: string[];
   /** 1日あたりの記事の数（確認のときの推定）。多すぎるフィードは一つで列を埋め尽くす */
   perDay?: number;
   /** フィードの無いサイト：更新の見つけ方。url はサイトマップか、記事の並ぶページ */
@@ -242,7 +244,9 @@ export function fieldFit(f: CatalogFeed, field: string): number {
 export function suggestFeeds(catalog: Catalog, tags: string[], opts: SuggestOptions): Suggestion[] {
   const langs = rankedLanguages(opts.languages, opts.languageLead);
   const langSet = new Set(langs.map((l) => l.lang));
-  const usable = catalog.feeds.filter((f) => f.status !== "stopped" && langSet.has(f.lang) && !opts.exclude?.has(f.url));
+  // 国の一覧の先頭を、住んでいる国とみなす。そこで読めない見込みのものは候補にしない
+  const home = opts.regions?.[0];
+  const usable = catalog.feeds.filter((f) => f.status !== "stopped" && langSet.has(f.lang) && !opts.exclude?.has(f.url) && !(home && f.blockedIn?.includes(home)));
   if (usable.length === 0 || tags.length === 0) return [];
   const g = buildGraph(usable);
 

@@ -58,6 +58,14 @@ for (const r of results) {
 // 今回の確認に含まれなかった既存のものは、--prune でなければそのまま残す
 if (prune) console.log(`removed ${byUrl.size} feeds no longer in the list`);
 else out.push(...byUrl.values());
+// 読めない見込みの国の印（blocked.json のホスト名。www. は除いて照らす）。フィードかサイトのどちらかが当たれば付ける
+const blocked = Object.entries(JSON.parse(readFileSync(new URL("./blocked.json", import.meta.url), "utf8"))).map(([c, hosts]) => [c, new Set(hosts)]);
+const hostOf = (url) => (url && URL.canParse(url) ? new URL(url).hostname.replace(/^www\./, "") : "");
+for (const f of out) {
+  const at = blocked.filter(([, hosts]) => hosts.has(hostOf(f.url)) || hosts.has(hostOf(f.siteUrl))).map(([c]) => c);
+  if (at.length) f.blockedIn = at;
+  else delete f.blockedIn;
+}
 out.sort((a, b) => a.lang.localeCompare(b.lang) || a.id.localeCompare(b.id));
 // 版は確認の日時（ISO 8601）。日付だけだと、同じ日に作り直したカタログが新しいと判断されない
 writeFileSync(currentPath, JSON.stringify({ version: checkedAt, feeds: out }, null, 2) + "\n");

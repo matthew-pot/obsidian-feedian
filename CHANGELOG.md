@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.46.0 — 2026-12-20
+
+- **Better suggestions in mainland China.** If China is first in your list of countries and regions, Feedian no longer suggests or automatically subscribes to feeds that probably cannot be reached there without a VPN: YouTube, the BBC, The New York Times and others, 997 in all. You can still find them by searching. Feeds you already follow stay as they are, and nothing changes if another country is first.
+- **55 more feeds in Simplified Chinese**, most of them from mainland sites: technology and programming, security, AI, games, design, architecture, film, art and education, plus Kyodo News, Yonhap, UN News by topic and the World Health Organization.
+- Which feeds can be reached is an estimate, based on public connection tests from inside China (OONI) and a public list of blocked sites (GFWList). Many small sites have not been tested.
+
 ## 0.45.1 — 2026-12-20
 
 - **Feedian no longer reads the pages of about 610 more sites** in the catalog (729 feeds), because their terms forbid or restrict automated reading, or they refused our check. Headlines and summaries still arrive through the feeds as before; open the original to read the rest. Pictures appear when the feed includes them.
