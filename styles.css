@@ -369,6 +369,28 @@
   overflow: hidden;
   text-overflow: ellipsis;
 }
+/* 元の記事を開くアイコン：行の右端。押せる範囲を広げても、行の高さは変えない */
+.feedian-card-original {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 20px;
+  margin-block: -2px;
+  margin-inline: auto -5px;
+  border-radius: var(--radius-s);
+  color: var(--text-muted);
+  cursor: pointer;
+}
+.feedian-card-original:hover {
+  color: var(--text-normal);
+  background: var(--background-modifier-hover);
+}
+.feedian-card-original svg {
+  width: 14px;
+  height: 14px;
+}
 .feedian-lang {
   padding: 0 4px;
   border: 1px solid var(--background-modifier-border);
@@ -858,7 +880,8 @@
   gap: 2px;
 }
 .feedian-compact .feedian-card-meta {
-  padding: 0;
+  padding: 2px 5px 2px 0;
+  margin-block: -2px;
   font-size: var(--font-ui-smallest, 0.75em);
 }
 .feedian-compact .feedian-badge {
@@ -891,7 +914,7 @@
   gap: 8px;
 }
 
-/* 細長いカードの概要文の吹き出し */
+/* カードの吹き出し：題の全文。細長いカードでは概要文もまとめて出す */
 .feedian-tip {
   position: fixed;
   z-index: var(--layer-tooltip);
@@ -908,14 +931,22 @@
   font-size: var(--font-ui-small);
   line-height: 1.55;
   pointer-events: none;
-  display: -webkit-box;
-  -webkit-line-clamp: 8;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
+  overflow-wrap: anywhere;
   visibility: hidden;
 }
 .feedian-tip.is-shown {
   visibility: visible;
+}
+/* 題は省略しない */
+.feedian-tip-title {
+  font-weight: 600;
+}
+.feedian-tip-summary {
+  margin-top: 6px;
+  display: -webkit-box;
+  -webkit-line-clamp: 8;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
 }
 
 /* 並べ方の切り替え（見出しの左） */

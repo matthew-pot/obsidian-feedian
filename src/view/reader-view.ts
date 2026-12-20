@@ -847,7 +847,6 @@ export class ReaderView extends ItemView {
       const text = card.createDiv("feedian-card-text");
       const shownTitle = this.plugin.displayTitle(a);
       const title = text.createDiv({ cls: "feedian-card-title", text: shownTitle });
-      if (shownTitle !== a.title) title.setAttr("title", a.title);
       const meta = text.createDiv("feedian-card-meta");
       meta.createSpan({ text: this.plugin.feedNameOf(a) });
       meta.createSpan({ text: "·" });
@@ -856,12 +855,28 @@ export class ReaderView extends ItemView {
       // 正確な日時（時刻まで）は大きいカードだけ。細長いカードは経過時間か日付で十分
       if (this.plugin.settings.cardStyle !== "compact") age.setAttr("title", formatDateTime(a.published, locale, dateStyle));
       if (a.lang) meta.createSpan({ cls: "feedian-lang", text: a.lang.toUpperCase() });
+      const compact = this.plugin.settings.cardStyle === "compact";
+      const tip = () => this.showTip(card, { title: shownTitle, summary: compact ? summary : "" });
+      // 元の記事を開くアイコン：行の右端に、いつも見えるように置く（画像の上は、印と概要文が使う）。カード自体がボタンなので、中にはボタンを入れない
+      if (a.url) {
+        const original = meta.createSpan({ cls: "feedian-card-original", attr: { role: "button", "aria-label": t("popup.original") } });
+        setIcon(original, "external-link");
+        original.addEventListener("mouseenter", () => this.hideTip());
+        // アイコンから同じカードの中に戻ったとき（カードの外に出たときは、続くカードの mouseleave が消す）
+        if (compact) original.addEventListener("mouseleave", tip);
+        original.addEventListener("click", (e) => {
+          // カードのクリック（記事を開く）にはしない
+          e.stopPropagation();
+          this.hideTip();
+          this.plugin.openOriginal(a);
+        });
+      }
       const hit = hits?.get(a.path);
       if (hit) text.createDiv({ cls: "feedian-card-why", text: t("columns.noteWhy", { tag: hit.tag, topic: conceptLabel(hit.concept, this.plugin.uiContentLang) }) });
-      if (summary && this.plugin.settings.cardStyle === "compact") {
-        card.addEventListener("mouseenter", () => this.showTip(card, summary));
-        card.addEventListener("mouseleave", () => this.hideTip());
-      }
+      card.addEventListener("mouseleave", () => this.hideTip());
+      // 小さいカードはどこに重ねても、題の全文と概要文をまとめて出す。大きいカードは概要文を画像に重ねて出すので、題の上で題だけを出す
+      (compact ? card : title).addEventListener("mouseenter", tip);
+      if (!compact) title.addEventListener("mouseleave", () => this.hideTip());
       card.addEventListener("click", () => {
         this.hideTip();
         this.sel = { c, i };
@@ -877,14 +892,16 @@ export class ReaderView extends ItemView {
     });
   }
 
-  /** 概要文の吹き出しを、カードの下（入らなければ上）に少し遅れて出す */
-  private showTip(card: HTMLElement, text: string): void {
+  /** 題の全文や概要文の吹き出しを、カードの下（入らなければ上）に少し遅れて出す */
+  private showTip(card: HTMLElement, { title, summary }: { title: string; summary: string }): void {
     this.hideTip();
     const win = card.win;
     this.tipWin = win;
     this.tipTimer = win.setTimeout(() => {
       if (!card.isConnected) return;
-      const tip = card.doc.body.createDiv({ cls: "feedian-tip", text });
+      const tip = card.doc.body.createDiv("feedian-tip");
+      tip.createDiv({ cls: "feedian-tip-title", text: title });
+      if (summary) tip.createDiv({ cls: "feedian-tip-summary", text: summary });
       const r = card.getBoundingClientRect();
       const width = Math.max(r.width, 280);
       const left = Math.min(Math.max(8, r.left), win.innerWidth - width - 8);

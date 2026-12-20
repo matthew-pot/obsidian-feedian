@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.47.0 — 2026-12-21
+
+- **An icon on every card opens the original article.** It is at the right end of the line with the feed's name and the time, in both card styles. It does the same as the V key: the article opens in the browser chosen in the settings. Clicking anywhere else on the card still opens the article in Feedian.
+- **Pointing at a card's title shows the full title** in a popup. It replaces the original title that appeared over a translated one; open the article to see that. In the compact card style, pointing anywhere on the card shows the full title and the summary together.
+
 ## 0.46.3 — 2026-12-21
 
 - **A monthly spending limit for X, on by default at $50.** Feedian estimates the cost from what X returns, shows it in Settings → **X**, and stops reading X until the next month (UTC) when it reaches the limit. You can change the limit, or set 0 for none. The estimate may differ from your bill, so set a limit in the X Developer Console too.
