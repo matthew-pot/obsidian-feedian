@@ -142,7 +142,8 @@ function buildGraph(feeds: CatalogFeed[]): Graph {
     if (c.broader) g.addEdge(`c:${c.id}`, `c:${c.broader}`, 1);
     for (const r of c.related ?? []) g.addEdge(`c:${c.id}`, `c:${r}`, 0.5);
   }
-  for (const f of feeds) for (const t of f.tags) if (CONCEPTS.has(t)) g.addEdge(`f:${f.id}`, `c:${t}`, 1);
+  // id は YouTube のフィードでは全部同じになる（URL のクエリを含まない）ので、重ならない URL を点の名前にする
+  for (const f of feeds) for (const t of f.tags) if (CONCEPTS.has(t)) g.addEdge(`f:${f.url}`, `c:${t}`, 1);
   return g;
 }
 
@@ -181,7 +182,7 @@ export function suggestFeeds(catalog: Catalog, tags: string[], opts: SuggestOpti
     } else {
       // 語彙にないタグは、フィードの名前に含まれるかで直接つなぐ
       const n = normalizeTerm(tag);
-      seeds = new Map(usable.filter((f) => normalizeTerm(f.title).includes(n)).map((f) => [`f:${f.id}`, 1]));
+      seeds = new Map(usable.filter((f) => normalizeTerm(f.title).includes(n)).map((f) => [`f:${f.url}`, 1]));
       if (seeds.size === 0) continue;
     }
     const pr = personalizedPageRank(g, seeds, {
@@ -197,7 +198,7 @@ export function suggestFeeds(catalog: Catalog, tags: string[], opts: SuggestOpti
     }
   }
 
-  const byId = new Map(usable.map((f) => [`f:${f.id}`, f]));
+  const byId = new Map(usable.map((f) => [`f:${f.url}`, f]));
   // 選んだ話題（かその下位の話題）を直接持つフィードを、関連の話題を経て届いただけのフィードより先にする。
   // グラフを歩くだけでは、フィードの少ない話題（神経科学など）の1件に点が集まり、
   // フィードの多い話題（政治など）の1件あたりの点は薄まるので、「政治」を選んだ人に神経科学のフィードが先に出ることがある

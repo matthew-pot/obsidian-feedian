@@ -28,7 +28,7 @@ describe("fields and topics", () => {
     for (const f of (real as Catalog).feeds) for (const t of f.tags) expect(CONCEPTS.has(t), `${f.url} ${t}`).toBe(true);
   });
   it("lists an older topic first in the catalog, for plugin versions that do not know the new ones", () => {
-    const added = ["news", "general-news", "os-platforms", "chemistry", "earth-science", "public-health", "nature", "defense", "social-issues", "fine-art", "american-football", "golf", "pets", "outdoors", "gardening",
+    const added = ["news", "robotics", "additive-manufacturing", "automation", "mechanical-engineering", "manufacturing", "xr", "embedded", "control-software", "materials-science", "general-news", "os-platforms", "chemistry", "earth-science", "public-health", "nature", "defense", "social-issues", "fine-art", "american-football", "golf", "pets", "outdoors", "gardening",
       "painting-sculpture", "contemporary-art", "art-history", "museums", "pop-music", "rock", "indie-alternative", "metal-punk", "k-pop", "japanese-music", "bicycles", "motorcycles", "beauty", "watches", "volleyball", "athletics", "swimming", "cycling", "badminton", "table-tennis", "handball", "gymnastics", "skiing", "snowboarding", "figure-skating", "ice-hockey", "surfing", "skateboarding", "climbing", "kabaddi", "hard-rock", "punk", "funk", "disco", "gospel", "house", "techno", "drum-and-bass", "dubstep", "ambient", "blues", "folk", "instruments", "sculpture", "bachata", "cumbia", "reggaeton", "dembow", "salsa", "mexican-music", "brazilian-music", "baile-funk", "reggae", "dancehall", "soca", "afrobeats", "amapiano", "afro-house", "indian-music", "arabic-music", "turkish-music", "chinese-music", "dance", "hip-hop-rnb", "electronic-music", "jazz", "classical-music", "folk-country", "latin-music", "world-music", "soundtracks", "music-production"];
     for (const id of added) expect(CONCEPTS.has(id), id).toBe(true);
     for (const f of (real as Catalog).feeds) expect(added, f.url).not.toContain(f.tags[0]);
@@ -74,6 +74,18 @@ describe("fields and topics", () => {
     expect(fields(art("科学の未来"), src)).toBeNull();
     expect(m(art("New album"), { tags: ["music", "rock"], kind: "article" })).toBe("rock");
   });
+  it("finds the engineering topics, and does not read AR or automation into other headlines", () => {
+    const names: Record<string, string> = { ロボット: "robotics", "3Dプリンター": "additive-manufacturing", "3D printer": "additive-manufacturing", 自動化: "automation", CAD: "mechanical-engineering", 組み込み: "embedded", "embedded systems": "embedded", PLC: "control-software", 材料科学: "materials-science", manufacturing: "manufacturing", VR: "xr", AR: "xr", MR: "xr", 化学: "chemistry" };
+    for (const [name, id] of Object.entries(names)) expect(resolveTag(name), name).toBe(id);
+    const art = (title: string) => ({ title, titleTr: "", summary: "", summaryTr: "" }) as ArticleMeta;
+    const m = makeColumnMatcher(["robotics", "additive-manufacturing", "automation", "mechanical-engineering", "manufacturing", "xr", "embedded", "control-software", "materials-science"]);
+    const src = { tags: ["business"], kind: "article" as const };
+    for (const t of ["Mr Smith resigns", "Little Rock, AR votes today", "Test automation in CI", "The CAD falls against the dollar", "経費精算を自動化"]) expect(m(art(t), src), t).toBeNull();
+    expect(m(art("New humanoid robot walks"), src)).toBe("robotics");
+    expect(m(art("新しいVRヘッドセット"), src)).toBe("xr");
+    expect(m(art("金属3Dプリンターを導入"), src)).toBe("additive-manufacturing");
+    expect(m(art("New product"), { tags: ["technology", "manufacturing"], kind: "article" })).toBe("manufacturing");
+  });
   it("reads art feeds as art, not design, and gives back the same catalog each time", () => {
     const c = currentCatalog(real as Catalog);
     expect(currentCatalog(real as Catalog)).toBe(c);
@@ -81,6 +93,12 @@ describe("fields and topics", () => {
     expect(art.length).toBeGreaterThan(0);
     for (const f of art) expect(f.tags).not.toContain("design-art");
     expect(searchCatalog(c, "美術", { languages: ["ja"] }).length).toBeGreaterThan(0);
+  });
+  it("suggests every video channel, although their catalog ids are the same", () => {
+    const base = { lang: "en", region: "", kind: "video", nature: "media", tags: ["science"], fulltext: "feed", perDay: 1, status: "active", addedAt: "2026-01-01", failures: 0 };
+    const feeds = ["a", "b", "c"].map((x) => ({ ...base, id: "same", title: x, url: `https://example.com/feed?list=${x}` }));
+    const out = suggestFeeds({ ...(real as Catalog), feeds } as Catalog, ["science"], { languages: ["en"], limit: 5, regions: ["US"] });
+    expect(out.map((s) => s.feed.title).sort()).toEqual(["a", "b", "c"]);
   });
   it("suggests news for a news tag", () => {
     const top = suggestFeeds(real as Catalog, ["ニュース"], { languages: ["ja"], limit: 4, regions: ["JP"] });

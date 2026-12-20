@@ -3814,7 +3814,8 @@
     "kind": "article",
     "nature": "media",
     "tags": [
-      "diy-electronics"
+      "diy-electronics",
+      "embedded"
     ]
   },
   {
@@ -5441,7 +5442,8 @@
     "kind": "article",
     "nature": "media",
     "tags": [
-      "diy-electronics"
+      "diy-electronics",
+      "embedded"
     ]
   },
   {
@@ -10046,7 +10048,8 @@
     "kind": "article",
     "nature": "media",
     "tags": [
-      "diy-electronics"
+      "diy-electronics",
+      "embedded"
     ]
   },
   {
@@ -32006,6 +32009,7504 @@
     "nature": "media",
     "tags": [
       "technology"
+    ]
+  },
+  {
+    "url": "https://arabgt.com/feed/",
+    "lang": "ar",
+    "region": "",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "lifestyle",
+      "cars"
+    ]
+  },
+  {
+    "url": "https://www.ennaharonline.com/feed/",
+    "lang": "ar",
+    "region": "DZ",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "politics-society",
+      "general-news"
+    ]
+  },
+  {
+    "url": "https://www.shorouknews.com/egypt/rss",
+    "lang": "ar",
+    "region": "EG",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "politics-society",
+      "general-news"
+    ]
+  },
+  {
+    "url": "https://www.cairo24.com/rss.aspx",
+    "lang": "ar",
+    "region": "EG",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "politics-society",
+      "general-news"
+    ]
+  },
+  {
+    "url": "https://www.vetogate.com/rss.aspx",
+    "lang": "ar",
+    "region": "EG",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "politics-society",
+      "general-news"
+    ]
+  },
+  {
+    "url": "https://almadapaper.net/feed/",
+    "lang": "ar",
+    "region": "IQ",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "politics-society",
+      "general-news"
+    ]
+  },
+  {
+    "url": "https://www.alsumaria.tv/Rss/iraq-latest-news/ar",
+    "lang": "ar",
+    "region": "IQ",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "politics-society",
+      "general-news"
+    ]
+  },
+  {
+    "url": "https://www.alanba.com.kw/rss/kuwait-news/",
+    "lang": "ar",
+    "region": "KW",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "politics-society",
+      "general-news"
+    ]
+  },
+  {
+    "url": "https://www.akhbarona.com/feed/index.rss",
+    "lang": "ar",
+    "region": "MA",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "politics-society",
+      "general-news"
+    ]
+  },
+  {
+    "url": "https://ultrapal.ultrasawt.com/rss.xml",
+    "lang": "ar",
+    "region": "PS",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "politics-society",
+      "general-news"
+    ]
+  },
+  {
+    "url": "https://www.okaz.com.sa/rssFeed/0",
+    "lang": "ar",
+    "region": "SA",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "politics-society",
+      "general-news"
+    ]
+  },
+  {
+    "url": "https://www.alyaum.com/rssFeed/0",
+    "lang": "ar",
+    "region": "SA",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "politics-society",
+      "general-news"
+    ]
+  },
+  {
+    "url": "https://www.al-jazirah.com/rss/ln.xml",
+    "lang": "ar",
+    "region": "SA",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "politics-society",
+      "general-news"
+    ]
+  },
+  {
+    "url": "https://arabicpost.net/feed/",
+    "lang": "ar",
+    "region": "",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "world-news"
+    ]
+  },
+  {
+    "url": "https://sudantribune.net/feed/",
+    "lang": "ar",
+    "region": "SD",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "politics-society",
+      "general-news"
+    ]
+  },
+  {
+    "url": "https://www.altaghyeer.info/ar/feed/",
+    "lang": "ar",
+    "region": "SD",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "politics-society",
+      "general-news"
+    ]
+  },
+  {
+    "url": "https://www.dabangasudan.org/ar/feed",
+    "lang": "ar",
+    "region": "SD",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "politics-society",
+      "general-news"
+    ]
+  },
+  {
+    "url": "https://www.mosaiquefm.net/ar/rss",
+    "lang": "ar",
+    "region": "TN",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "politics-society",
+      "general-news"
+    ]
+  },
+  {
+    "url": "https://www.babnet.net/rss.php",
+    "lang": "ar",
+    "region": "TN",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "politics-society",
+      "general-news"
+    ]
+  },
+  {
+    "url": "https://arabi21.com/feed",
+    "lang": "ar",
+    "region": "",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "world-news"
+    ]
+  },
+  {
+    "url": "https://asharq.com/rss.xml",
+    "lang": "ar",
+    "region": "",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "world-news"
+    ]
+  },
+  {
+    "url": "https://www.noonpost.com/feed/",
+    "lang": "ar",
+    "region": "",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "world-news"
+    ]
+  },
+  {
+    "url": "https://brutkasten.com/feed/",
+    "lang": "de",
+    "region": "AT",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "business",
+      "startups"
+    ]
+  },
+  {
+    "url": "https://moment.at/feed/",
+    "lang": "de",
+    "region": "AT",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "politics-society",
+      "general-news"
+    ]
+  },
+  {
+    "url": "https://www.sn.at/xml/rss",
+    "lang": "de",
+    "region": "AT",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "politics-society",
+      "general-news"
+    ]
+  },
+  {
+    "url": "https://www.krone.at/nachrichten/rss.html",
+    "lang": "de",
+    "region": "AT",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "politics-society",
+      "general-news"
+    ]
+  },
+  {
+    "url": "https://partner-feeds.20min.ch/rss/20minuten",
+    "lang": "de",
+    "region": "CH",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "politics-society",
+      "general-news"
+    ]
+  },
+  {
+    "url": "https://www.baunetz.de/meldungen/rss.xml",
+    "lang": "de",
+    "region": "DE",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "design-art",
+      "architecture"
+    ]
+  },
+  {
+    "url": "https://www.businessinsider.de/rss",
+    "lang": "de",
+    "region": "DE",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "business"
+    ]
+  },
+  {
+    "url": "https://www.impulse.de/feed",
+    "lang": "de",
+    "region": "DE",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "business"
+    ]
+  },
+  {
+    "url": "https://www.businessinsider.de/gruenderszene/feed/",
+    "lang": "de",
+    "region": "DE",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "business",
+      "startups"
+    ]
+  },
+  {
+    "url": "https://www.autobild.de/rss/22590661.xml",
+    "lang": "de",
+    "region": "DE",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "lifestyle",
+      "cars"
+    ]
+  },
+  {
+    "url": "https://www.radsport-news.com/rss.xml",
+    "lang": "de",
+    "region": "DE",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "sports",
+      "cycling"
+    ]
+  },
+  {
+    "url": "https://www.filmstarts.de/rss/nachrichten.xml",
+    "lang": "de",
+    "region": "DE",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "entertainment",
+      "film"
+    ]
+  },
+  {
+    "url": "https://www.epd-film.de/rss.xml",
+    "lang": "de",
+    "region": "DE",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "entertainment",
+      "film"
+    ]
+  },
+  {
+    "url": "https://www.moviepilot.de/files/feeds/moviepilot-articles-standard.rss",
+    "lang": "de",
+    "region": "DE",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "entertainment",
+      "film"
+    ]
+  },
+  {
+    "url": "https://www.abendblatt.de/rss",
+    "lang": "de",
+    "region": "DE",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "politics-society",
+      "general-news"
+    ]
+  },
+  {
+    "url": "https://rp-online.de/feed.rss",
+    "lang": "de",
+    "region": "DE",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "politics-society",
+      "general-news"
+    ]
+  },
+  {
+    "url": "https://www.augsburger-allgemeine.de/rss",
+    "lang": "de",
+    "region": "DE",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "politics-society",
+      "general-news"
+    ]
+  },
+  {
+    "url": "https://www.swr.de/~rss/swraktuell/index.xml",
+    "lang": "de",
+    "region": "DE",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "politics-society",
+      "general-news"
+    ]
+  },
+  {
+    "url": "https://nachrichtenfeeds.br.de/rdf/boards/QXAPkQJ",
+    "lang": "de",
+    "region": "DE",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "politics-society",
+      "general-news"
+    ]
+  },
+  {
+    "url": "https://www.rnd.de/arc/outboundfeeds/rss/?outputType=xml",
+    "lang": "de",
+    "region": "DE",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "politics-society",
+      "general-news"
+    ]
+  },
+  {
+    "url": "https://www.berliner-zeitung.de/feed.xml",
+    "lang": "de",
+    "region": "DE",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "politics-society",
+      "general-news"
+    ]
+  },
+  {
+    "url": "https://feed.ksta.de/feed/rss/region/index.rss",
+    "lang": "de",
+    "region": "DE",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "politics-society",
+      "general-news"
+    ]
+  },
+  {
+    "url": "https://www.merkur.de/rssfeed.rdf",
+    "lang": "de",
+    "region": "DE",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "politics-society",
+      "general-news"
+    ]
+  },
+  {
+    "url": "https://www.n-tv.de/rss",
+    "lang": "de",
+    "region": "DE",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "politics-society",
+      "general-news"
+    ]
+  },
+  {
+    "url": "https://www.metal-hammer.de/feed/",
+    "lang": "de",
+    "region": "DE",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "music",
+      "metal-punk"
+    ]
+  },
+  {
+    "url": "https://www.gala.de/feed/standard-rss/",
+    "lang": "de",
+    "region": "DE",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "lifestyle"
+    ]
+  },
+  {
+    "url": "https://www.vogue.de/feed/rss",
+    "lang": "de",
+    "region": "DE",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "lifestyle",
+      "fashion-beauty"
+    ]
+  },
+  {
+    "url": "https://www.elle.de/rss.xml",
+    "lang": "de",
+    "region": "DE",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "lifestyle",
+      "fashion-beauty"
+    ]
+  },
+  {
+    "url": "https://horizont.net/feed/",
+    "lang": "de",
+    "region": "DE",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "business",
+      "marketing"
+    ]
+  },
+  {
+    "url": "https://www.wuv.de/feed/rss",
+    "lang": "de",
+    "region": "DE",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "business",
+      "marketing"
+    ]
+  },
+  {
+    "url": "https://laut.de/_feeds/news/rss",
+    "lang": "de",
+    "region": "DE",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "music"
+    ]
+  },
+  {
+    "url": "http://www.rollingstone.de/rss",
+    "lang": "de",
+    "region": "DE",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "music"
+    ]
+  },
+  {
+    "url": "https://eltern.de/rss.xml",
+    "lang": "de",
+    "region": "DE",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "lifestyle",
+      "parenting"
+    ]
+  },
+  {
+    "url": "https://www.wissenschaft.de/feed/",
+    "lang": "de",
+    "region": "DE",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "science"
+    ]
+  },
+  {
+    "url": "https://www.quarks.de/rss",
+    "lang": "de",
+    "region": "DE",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "science"
+    ]
+  },
+  {
+    "url": "https://www.max-wissen.de/feed/",
+    "lang": "de",
+    "region": "DE",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "science"
+    ]
+  },
+  {
+    "url": "https://riff.media/de/rss",
+    "lang": "de",
+    "region": "DE",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "science"
+    ]
+  },
+  {
+    "url": "https://newsfeed.kicker.de/news/aktuell",
+    "lang": "de",
+    "region": "DE",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "sports",
+      "football"
+    ]
+  },
+  {
+    "url": "https://feeds.footballco.com/spox/feed/in9xv2rmbt7qjzpk",
+    "lang": "de",
+    "region": "DE",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "sports"
+    ]
+  },
+  {
+    "url": "https://www.transfermarkt.de/rss/news",
+    "lang": "de",
+    "region": "DE",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "sports",
+      "football"
+    ]
+  },
+  {
+    "url": "https://www.netzwelt.de/feed",
+    "lang": "de",
+    "region": "DE",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "technology"
+    ]
+  },
+  {
+    "url": "https://www.inside-digital.de/feed/",
+    "lang": "de",
+    "region": "DE",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "technology"
+    ]
+  },
+  {
+    "url": "https://static.winfuture.de/feeds/WinFuture-News-rss2.0.xml",
+    "lang": "de",
+    "region": "DE",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "technology"
+    ]
+  },
+  {
+    "url": "https://de.ign.com/feed.xml",
+    "lang": "de",
+    "region": "DE",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "games",
+      "video-games"
+    ]
+  },
+  {
+    "url": "https://www.4p.de/feed/",
+    "lang": "de",
+    "region": "DE",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "games",
+      "video-games"
+    ]
+  },
+  {
+    "url": "https://www.pagina12.com.ar/arc/outboundfeeds/rss/portada/",
+    "lang": "es",
+    "region": "AR",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "politics-society",
+      "general-news"
+    ]
+  },
+  {
+    "url": "https://perfil.com/feed/",
+    "lang": "es",
+    "region": "AR",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "politics-society",
+      "general-news"
+    ]
+  },
+  {
+    "url": "https://tn.com.ar/feed/",
+    "lang": "es",
+    "region": "AR",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "politics-society",
+      "general-news"
+    ]
+  },
+  {
+    "url": "https://chequeado.com/feed/?post_type=nota",
+    "lang": "es",
+    "region": "AR",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "politics-society",
+      "general-news"
+    ]
+  },
+  {
+    "url": "https://eldeber.com.bo/feed/",
+    "lang": "es",
+    "region": "BO",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "politics-society",
+      "general-news"
+    ]
+  },
+  {
+    "url": "https://www.df.cl/noticias/site/list/port/rss.xml",
+    "lang": "es",
+    "region": "CL",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "business"
+    ]
+  },
+  {
+    "url": "https://www.elcolombiano.com/rss/portada.xml",
+    "lang": "es",
+    "region": "CO",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "politics-society",
+      "general-news"
+    ]
+  },
+  {
+    "url": "https://www.elespectador.com/arc/outboundfeeds/discover/",
+    "lang": "es",
+    "region": "CO",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "politics-society",
+      "general-news"
+    ]
+  },
+  {
+    "url": "https://www.nacion.com/rss",
+    "lang": "es",
+    "region": "CR",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "politics-society",
+      "general-news"
+    ]
+  },
+  {
+    "url": "https://semanariouniversidad.com/feed/",
+    "lang": "es",
+    "region": "CR",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "politics-society",
+      "general-news"
+    ]
+  },
+  {
+    "url": "https://eltoque.com/feed",
+    "lang": "es",
+    "region": "CU",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "politics-society",
+      "general-news"
+    ]
+  },
+  {
+    "url": "https://www.diariolibre.com/rss/portada.xml",
+    "lang": "es",
+    "region": "DO",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "politics-society",
+      "general-news"
+    ]
+  },
+  {
+    "url": "https://www.elcomercio.com/feed/",
+    "lang": "es",
+    "region": "EC",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "politics-society",
+      "general-news"
+    ]
+  },
+  {
+    "url": "https://www.eluniverso.com/arc/outboundfeeds/rss/?outputType=xml",
+    "lang": "es",
+    "region": "EC",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "politics-society",
+      "general-news"
+    ]
+  },
+  {
+    "url": "https://www.gigantes.com/feed/",
+    "lang": "es",
+    "region": "ES",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "sports",
+      "basketball"
+    ]
+  },
+  {
+    "url": "https://solobasket.com/feed/",
+    "lang": "es",
+    "region": "ES",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "sports",
+      "basketball"
+    ]
+  },
+  {
+    "url": "https://www.elespanol.com/rss/invertia/",
+    "lang": "es",
+    "region": "ES",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "business"
+    ]
+  },
+  {
+    "url": "https://www.bolsamania.com/rss/generarRss2.php",
+    "lang": "es",
+    "region": "ES",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "finance",
+      "investing"
+    ]
+  },
+  {
+    "url": "https://forbes.es/feed/",
+    "lang": "es",
+    "region": "ES",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "business"
+    ]
+  },
+  {
+    "url": "https://www.autobild.es/rss/",
+    "lang": "es",
+    "region": "ES",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "lifestyle",
+      "cars"
+    ]
+  },
+  {
+    "url": "https://www.highmotor.com/feed/",
+    "lang": "es",
+    "region": "ES",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "lifestyle",
+      "cars"
+    ]
+  },
+  {
+    "url": "https://www.motor.es/feed/",
+    "lang": "es",
+    "region": "ES",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "lifestyle",
+      "cars"
+    ]
+  },
+  {
+    "url": "https://ciclo21.com/rss",
+    "lang": "es",
+    "region": "ES",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "sports",
+      "cycling"
+    ]
+  },
+  {
+    "url": "https://www.vogue.es/feed/rss",
+    "lang": "es",
+    "region": "ES",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "lifestyle",
+      "fashion-beauty"
+    ]
+  },
+  {
+    "url": "https://www.elle.com/es/rss/all.xml/",
+    "lang": "es",
+    "region": "ES",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "lifestyle",
+      "fashion-beauty"
+    ]
+  },
+  {
+    "url": "https://www.trendencias.com/index.xml",
+    "lang": "es",
+    "region": "ES",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "lifestyle",
+      "fashion-beauty"
+    ]
+  },
+  {
+    "url": "https://www.fotogramas.es/rss/all.xml/",
+    "lang": "es",
+    "region": "ES",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "entertainment",
+      "film"
+    ]
+  },
+  {
+    "url": "https://www.sensacine.com/rss/noticias.xml",
+    "lang": "es",
+    "region": "ES",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "entertainment",
+      "film"
+    ]
+  },
+  {
+    "url": "https://www.larazon.es/?outputType=xml",
+    "lang": "es",
+    "region": "ES",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "politics-society",
+      "general-news"
+    ]
+  },
+  {
+    "url": "https://www.lavanguardia.com/rss/home.xml",
+    "lang": "es",
+    "region": "ES",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "politics-society",
+      "general-news"
+    ]
+  },
+  {
+    "url": "https://www.europapress.es/rss/rss.aspx",
+    "lang": "es",
+    "region": "ES",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "politics-society",
+      "general-news"
+    ]
+  },
+  {
+    "url": "https://www.heraldo.es/rss/",
+    "lang": "es",
+    "region": "ES",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "politics-society",
+      "general-news"
+    ]
+  },
+  {
+    "url": "https://www.elcorreo.com/rss/2.0/portada",
+    "lang": "es",
+    "region": "ES",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "politics-society",
+      "general-news"
+    ]
+  },
+  {
+    "url": "https://www.lavozdegalicia.es/index.xml",
+    "lang": "es",
+    "region": "ES",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "politics-society",
+      "general-news"
+    ]
+  },
+  {
+    "url": "https://www.eldebate.com/rss/home.xml",
+    "lang": "es",
+    "region": "ES",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "politics-society",
+      "general-news"
+    ]
+  },
+  {
+    "url": "https://ctxt.es/es/?tpl=87",
+    "lang": "es",
+    "region": "ES",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "politics-society",
+      "general-news"
+    ]
+  },
+  {
+    "url": "https://www.elsaltodiario.com/general/feed",
+    "lang": "es",
+    "region": "ES",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "politics-society",
+      "general-news"
+    ]
+  },
+  {
+    "url": "https://www.hola.com/feeds/rss/es/any/any/50.xml",
+    "lang": "es",
+    "region": "ES",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "lifestyle"
+    ]
+  },
+  {
+    "url": "https://www.mujerhoy.com/rss/2.0/?section=/ultima-hora",
+    "lang": "es",
+    "region": "ES",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "lifestyle"
+    ]
+  },
+  {
+    "url": "https://www.motociclismo.es/rss.xml",
+    "lang": "es",
+    "region": "ES",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "lifestyle",
+      "motorcycles"
+    ]
+  },
+  {
+    "url": "https://soymotero.net/feed/",
+    "lang": "es",
+    "region": "ES",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "lifestyle",
+      "motorcycles"
+    ]
+  },
+  {
+    "url": "https://www.mondosonoro.com/rss",
+    "lang": "es",
+    "region": "ES",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "music"
+    ]
+  },
+  {
+    "url": "https://www.rockdelux.com/feed/",
+    "lang": "es",
+    "region": "ES",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "music"
+    ]
+  },
+  {
+    "url": "https://muyinteresante.okdiario.com/feed",
+    "lang": "es",
+    "region": "ES",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "science"
+    ]
+  },
+  {
+    "url": "https://www.relevo.com/feed/",
+    "lang": "es",
+    "region": "ES",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "sports"
+    ]
+  },
+  {
+    "url": "https://feeds.as.com/mrss-s/pages/as/site/as.com/portada",
+    "lang": "es",
+    "region": "ES",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "sports"
+    ]
+  },
+  {
+    "url": "https://computerhoy.20minutos.es/rss/",
+    "lang": "es",
+    "region": "ES",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "technology"
+    ]
+  },
+  {
+    "url": "https://www.adslzone.net/feed/",
+    "lang": "es",
+    "region": "ES",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "technology"
+    ]
+  },
+  {
+    "url": "https://www.redeszone.net/feed/",
+    "lang": "es",
+    "region": "ES",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "technology"
+    ]
+  },
+  {
+    "url": "https://vandal.elespanol.com/xml.cgi",
+    "lang": "es",
+    "region": "ES",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "games",
+      "video-games"
+    ]
+  },
+  {
+    "url": "https://www.eurogamer.es/feed",
+    "lang": "es",
+    "region": "ES",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "games",
+      "video-games"
+    ]
+  },
+  {
+    "url": "https://www.hobbyconsolas.com/rss",
+    "lang": "es",
+    "region": "ES",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "games",
+      "video-games"
+    ]
+  },
+  {
+    "url": "https://es.ign.com/feed.xml",
+    "lang": "es",
+    "region": "ES",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "games",
+      "video-games"
+    ]
+  },
+  {
+    "url": "https://nintenderos.com/feed/",
+    "lang": "es",
+    "region": "ES",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "games",
+      "video-games"
+    ]
+  },
+  {
+    "url": "https://plazapublica.com.gt/feed/",
+    "lang": "es",
+    "region": "GT",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "politics-society",
+      "general-news"
+    ]
+  },
+  {
+    "url": "https://contracorriente.red/feed/",
+    "lang": "es",
+    "region": "HN",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "politics-society",
+      "general-news"
+    ]
+  },
+  {
+    "url": "https://editorial.aristeguinoticias.com/feed/",
+    "lang": "es",
+    "region": "MX",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "politics-society",
+      "general-news"
+    ]
+  },
+  {
+    "url": "https://www.excelsior.com.mx/rss",
+    "lang": "es",
+    "region": "MX",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "politics-society",
+      "general-news"
+    ]
+  },
+  {
+    "url": "https://www.reforma.com/rss/portada.xml",
+    "lang": "es",
+    "region": "MX",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "politics-society",
+      "general-news"
+    ]
+  },
+  {
+    "url": "https://www.tvn-2.com/rss/",
+    "lang": "es",
+    "region": "PA",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "politics-society",
+      "general-news"
+    ]
+  },
+  {
+    "url": "https://gestion.pe/arc/outboundfeeds/rss/?outputType=xml",
+    "lang": "es",
+    "region": "PE",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "business"
+    ]
+  },
+  {
+    "url": "https://www.idl-reporteros.pe/feed/",
+    "lang": "es",
+    "region": "PE",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "politics-society",
+      "general-news"
+    ]
+  },
+  {
+    "url": "https://www.primerahora.com/arc/outboundfeeds/rss/?outputType=xml",
+    "lang": "es",
+    "region": "PR",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "politics-society",
+      "general-news"
+    ]
+  },
+  {
+    "url": "https://www.abc.com.py/arc/outboundfeeds/rss/?outputType=xml",
+    "lang": "es",
+    "region": "PY",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "politics-society",
+      "general-news"
+    ]
+  },
+  {
+    "url": "https://www.elsalvador.com/rss",
+    "lang": "es",
+    "region": "SV",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "politics-society",
+      "general-news"
+    ]
+  },
+  {
+    "url": "https://eldiariony.com/rss",
+    "lang": "es",
+    "region": "US",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "politics-society",
+      "general-news"
+    ]
+  },
+  {
+    "url": "https://ladiaria.com.uy/feeds/articulos/",
+    "lang": "es",
+    "region": "UY",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "politics-society",
+      "general-news"
+    ]
+  },
+  {
+    "url": "https://www.elnacional.com/feed/",
+    "lang": "es",
+    "region": "VE",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "politics-society",
+      "general-news"
+    ]
+  },
+  {
+    "url": "https://talcualdigital.com/feed/",
+    "lang": "es",
+    "region": "VE",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "politics-society",
+      "general-news"
+    ]
+  },
+  {
+    "url": "https://elpitazo.net/feed/",
+    "lang": "es",
+    "region": "VE",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "politics-society",
+      "general-news"
+    ]
+  },
+  {
+    "url": "https://www.rtl.be/rss.xml",
+    "lang": "fr",
+    "region": "BE",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "politics-society",
+      "general-news"
+    ]
+  },
+  {
+    "url": "https://actualite.cd/feed/",
+    "lang": "fr",
+    "region": "CD",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "politics-society",
+      "general-news"
+    ]
+  },
+  {
+    "url": "https://www.radiookapi.net/feed/",
+    "lang": "fr",
+    "region": "CD",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "politics-society",
+      "general-news"
+    ]
+  },
+  {
+    "url": "https://www.tsa-algerie.com/feed/",
+    "lang": "fr",
+    "region": "DZ",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "politics-society",
+      "general-news"
+    ]
+  },
+  {
+    "url": "https://www.algerie360.com/feed/",
+    "lang": "fr",
+    "region": "DZ",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "politics-society",
+      "general-news"
+    ]
+  },
+  {
+    "url": "https://www.basketusa.com/feed/",
+    "lang": "fr",
+    "region": "FR",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "sports",
+      "basketball"
+    ]
+  },
+  {
+    "url": "https://www.alternatives-economiques.fr/rss.xml",
+    "lang": "fr",
+    "region": "FR",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "business",
+      "economics"
+    ]
+  },
+  {
+    "url": "https://feed.prismamediadigital.com/v1/cap/rss",
+    "lang": "fr",
+    "region": "FR",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "business"
+    ]
+  },
+  {
+    "url": "https://caradisiac.com/rss.xml",
+    "lang": "fr",
+    "region": "FR",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "lifestyle",
+      "cars"
+    ]
+  },
+  {
+    "url": "https://www.largus.fr/RSS",
+    "lang": "fr",
+    "region": "FR",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "lifestyle",
+      "cars"
+    ]
+  },
+  {
+    "url": "https://www.autoplus.fr/feed/",
+    "lang": "fr",
+    "region": "FR",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "lifestyle",
+      "cars"
+    ]
+  },
+  {
+    "url": "https://www.forumopera.com/feed/",
+    "lang": "fr",
+    "region": "FR",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "music",
+      "classical-music"
+    ]
+  },
+  {
+    "url": "https://www.diapasonmag.fr/feed",
+    "lang": "fr",
+    "region": "FR",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "music",
+      "classical-music"
+    ]
+  },
+  {
+    "url": "https://www.allocine.fr/rss/news.xml",
+    "lang": "fr",
+    "region": "FR",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "entertainment",
+      "film"
+    ]
+  },
+  {
+    "url": "https://www.troiscouleurs.fr/feed/",
+    "lang": "fr",
+    "region": "FR",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "entertainment",
+      "film"
+    ]
+  },
+  {
+    "url": "https://www.marmiton.org/feed/",
+    "lang": "fr",
+    "region": "FR",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "lifestyle",
+      "food-cooking"
+    ]
+  },
+  {
+    "url": "https://www.footmercato.net/flux-rss",
+    "lang": "fr",
+    "region": "FR",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "sports",
+      "football"
+    ]
+  },
+  {
+    "url": "https://www.sofoot.com/rss",
+    "lang": "fr",
+    "region": "FR",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "sports",
+      "football"
+    ]
+  },
+  {
+    "url": "https://basta.media/spip.php?page=backend",
+    "lang": "fr",
+    "region": "FR",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "politics-society",
+      "general-news"
+    ]
+  },
+  {
+    "url": "https://www.ladepeche.fr/rss.xml",
+    "lang": "fr",
+    "region": "FR",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "politics-society",
+      "general-news"
+    ]
+  },
+  {
+    "url": "https://www.huffingtonpost.fr/rss/all_headline.xml",
+    "lang": "fr",
+    "region": "FR",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "politics-society",
+      "general-news"
+    ]
+  },
+  {
+    "url": "https://www.streetpress.com/rss.xml",
+    "lang": "fr",
+    "region": "FR",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "politics-society",
+      "general-news"
+    ]
+  },
+  {
+    "url": "https://feeds.leparisien.fr/leparisien/rss",
+    "lang": "fr",
+    "region": "FR",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "politics-society",
+      "general-news"
+    ]
+  },
+  {
+    "url": "https://api.arretsurimages.net/api/public/rss/all-content",
+    "lang": "fr",
+    "region": "FR",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "politics-society",
+      "general-news"
+    ]
+  },
+  {
+    "url": "https://www.jazzmagazine.com/feed/",
+    "lang": "fr",
+    "region": "FR",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "music",
+      "jazz"
+    ]
+  },
+  {
+    "url": "https://www.citizenjazz.com/spip.php?page=backend",
+    "lang": "fr",
+    "region": "FR",
+    "kind": "article",
+    "nature": "personal",
+    "tags": [
+      "music",
+      "jazz"
+    ]
+  },
+  {
+    "url": "https://cdn-elle.ladmedia.fr/var/plain_site/storage/flux_rss/fluxToutELLEfr.xml",
+    "lang": "fr",
+    "region": "FR",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "lifestyle"
+    ]
+  },
+  {
+    "url": "https://feed.prismamediadigital.com/v1/fac/rss?limit=20",
+    "lang": "fr",
+    "region": "FR",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "lifestyle"
+    ]
+  },
+  {
+    "url": "https://www.konbini.com/feed/",
+    "lang": "fr",
+    "region": "FR",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "lifestyle"
+    ]
+  },
+  {
+    "url": "https://www.e-marketing.fr/feed/",
+    "lang": "fr",
+    "region": "FR",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "business",
+      "marketing"
+    ]
+  },
+  {
+    "url": "https://www.rugbyrama.fr/rss.xml",
+    "lang": "fr",
+    "region": "FR",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "sports",
+      "rugby"
+    ]
+  },
+  {
+    "url": "https://rmcsport.bfmtv.com/rss/fil-sport/",
+    "lang": "fr",
+    "region": "FR",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "sports"
+    ]
+  },
+  {
+    "url": "https://www.telerama.fr/rss/television.xml",
+    "lang": "fr",
+    "region": "FR",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "entertainment",
+      "tv"
+    ]
+  },
+  {
+    "url": "https://www.actugaming.net/feed/",
+    "lang": "fr",
+    "region": "FR",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "games",
+      "video-games"
+    ]
+  },
+  {
+    "url": "https://nofrag.com/feed/",
+    "lang": "fr",
+    "region": "FR",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "games",
+      "video-games"
+    ]
+  },
+  {
+    "url": "https://www.jeuxvideo.com/rss/rss-news.xml",
+    "lang": "fr",
+    "region": "FR",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "games",
+      "video-games"
+    ]
+  },
+  {
+    "url": "https://fr.hespress.com/feed/",
+    "lang": "fr",
+    "region": "MA",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "politics-society",
+      "general-news"
+    ]
+  },
+  {
+    "url": "https://www.lexpress.mg/feeds/posts/default",
+    "lang": "fr",
+    "region": "MG",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "politics-society",
+      "general-news"
+    ]
+  },
+  {
+    "url": "https://midi-madagasikara.mg/feed/",
+    "lang": "fr",
+    "region": "MG",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "politics-society",
+      "general-news"
+    ]
+  },
+  {
+    "url": "https://www.seneweb.com/feed",
+    "lang": "fr",
+    "region": "SN",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "politics-society",
+      "general-news"
+    ]
+  },
+  {
+    "url": "https://aps.sn/feed/",
+    "lang": "fr",
+    "region": "SN",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "politics-society",
+      "general-news"
+    ]
+  },
+  {
+    "url": "https://kapitalis.com/tunisie/feed/",
+    "lang": "fr",
+    "region": "TN",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "politics-society",
+      "general-news"
+    ]
+  },
+  {
+    "url": "https://businessnews.com.tn/feed/",
+    "lang": "fr",
+    "region": "TN",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "politics-society",
+      "general-news"
+    ]
+  },
+  {
+    "url": "https://lapresse.tn/feed/",
+    "lang": "fr",
+    "region": "TN",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "politics-society",
+      "general-news"
+    ]
+  },
+  {
+    "url": "https://inkyfada.com/fr/feed/",
+    "lang": "fr",
+    "region": "TN",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "politics-society",
+      "general-news"
+    ]
+  },
+  {
+    "url": "https://hindi.goodreturns.in/rss/feeds/goodreturns-hindi-fb.xml",
+    "lang": "hi",
+    "region": "IN",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "business"
+    ]
+  },
+  {
+    "url": "https://hindi.drivespark.com/rss/feeds/drivespark-hindi-fb.xml",
+    "lang": "hi",
+    "region": "IN",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "lifestyle",
+      "cars"
+    ]
+  },
+  {
+    "url": "https://hindi.cricketnmore.com/rss.xml",
+    "lang": "hi",
+    "region": "IN",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "sports",
+      "cricket"
+    ]
+  },
+  {
+    "url": "https://hindi.careerindia.com/rss/feeds/careerindia-hindi-fb.xml",
+    "lang": "hi",
+    "region": "IN",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "education"
+    ]
+  },
+  {
+    "url": "https://hindi.filmibeat.com/rss/feeds/filmibeat-hindi-fb.xml",
+    "lang": "hi",
+    "region": "IN",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "entertainment",
+      "film"
+    ]
+  },
+  {
+    "url": "https://khabarlahariya.org/feed/",
+    "lang": "hi",
+    "region": "IN",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "politics-society",
+      "general-news"
+    ]
+  },
+  {
+    "url": "https://rss.jagran.com/rss/news/national.xml",
+    "lang": "hi",
+    "region": "IN",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "politics-society",
+      "general-news"
+    ]
+  },
+  {
+    "url": "https://hindi.webdunia.com/rss/hindi-news-101.rss",
+    "lang": "hi",
+    "region": "IN",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "politics-society",
+      "general-news"
+    ]
+  },
+  {
+    "url": "https://hindi.theprint.in/feed/",
+    "lang": "hi",
+    "region": "IN",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "politics-society",
+      "general-news"
+    ]
+  },
+  {
+    "url": "https://hindi.boldsky.com/rss/feeds/boldsky-hindi-fb.xml",
+    "lang": "hi",
+    "region": "IN",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "health"
+    ]
+  },
+  {
+    "url": "https://samalochan.com/feed/",
+    "lang": "hi",
+    "region": "IN",
+    "kind": "article",
+    "nature": "personal",
+    "tags": [
+      "culture-humanities",
+      "literature"
+    ]
+  },
+  {
+    "url": "https://jankipul.com/feed",
+    "lang": "hi",
+    "region": "IN",
+    "kind": "article",
+    "nature": "personal",
+    "tags": [
+      "culture-humanities",
+      "literature"
+    ]
+  },
+  {
+    "url": "https://autonetmagz.com/feed/",
+    "lang": "id",
+    "region": "ID",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "lifestyle",
+      "cars"
+    ]
+  },
+  {
+    "url": "https://feed.fimela.com/rss/beauty",
+    "lang": "id",
+    "region": "ID",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "lifestyle",
+      "beauty"
+    ]
+  },
+  {
+    "url": "https://www.betahita.id/rss.xml",
+    "lang": "id",
+    "region": "ID",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "environment"
+    ]
+  },
+  {
+    "url": "https://www.greeners.co/feed/",
+    "lang": "id",
+    "region": "ID",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "environment"
+    ]
+  },
+  {
+    "url": "https://cinemags.org/feed/",
+    "lang": "id",
+    "region": "ID",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "entertainment",
+      "film"
+    ]
+  },
+  {
+    "url": "https://www.layar.id/feed/",
+    "lang": "id",
+    "region": "ID",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "entertainment",
+      "film"
+    ]
+  },
+  {
+    "url": "https://feed.bola.com/rss/indonesia",
+    "lang": "id",
+    "region": "ID",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "sports",
+      "football"
+    ]
+  },
+  {
+    "url": "https://jawapos.com/rss.xml",
+    "lang": "id",
+    "region": "ID",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "politics-society",
+      "general-news"
+    ]
+  },
+  {
+    "url": "https://www.tribunnews.com/rss",
+    "lang": "id",
+    "region": "ID",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "politics-society",
+      "general-news"
+    ]
+  },
+  {
+    "url": "https://www.inews.id/feed/news",
+    "lang": "id",
+    "region": "ID",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "politics-society",
+      "general-news"
+    ]
+  },
+  {
+    "url": "https://voi.id/rss",
+    "lang": "id",
+    "region": "ID",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "politics-society",
+      "general-news"
+    ]
+  },
+  {
+    "url": "https://mediaindonesia.com/feed",
+    "lang": "id",
+    "region": "ID",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "politics-society",
+      "general-news"
+    ]
+  },
+  {
+    "url": "https://casaindonesia.com/rss",
+    "lang": "id",
+    "region": "ID",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "lifestyle",
+      "home"
+    ]
+  },
+  {
+    "url": "https://wolipop.detik.com/rss",
+    "lang": "id",
+    "region": "ID",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "lifestyle"
+    ]
+  },
+  {
+    "url": "https://iwanbanaran.com/feed.xml",
+    "lang": "id",
+    "region": "ID",
+    "kind": "article",
+    "nature": "personal",
+    "tags": [
+      "lifestyle",
+      "motorcycles"
+    ]
+  },
+  {
+    "url": "https://creativedisc.com/feed/",
+    "lang": "id",
+    "region": "ID",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "music"
+    ]
+  },
+  {
+    "url": "https://langitselatan.com/feed/",
+    "lang": "id",
+    "region": "ID",
+    "kind": "article",
+    "nature": "personal",
+    "tags": [
+      "science"
+    ]
+  },
+  {
+    "url": "https://www.konde.co/feed/",
+    "lang": "id",
+    "region": "ID",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "politics-society",
+      "social-issues"
+    ]
+  },
+  {
+    "url": "https://telset.id/feed/",
+    "lang": "id",
+    "region": "ID",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "technology"
+    ]
+  },
+  {
+    "url": "https://media.tio.ch/files/domains/tio.ch/rss/rss_home.xml",
+    "lang": "it",
+    "region": "CH",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "politics-society",
+      "general-news"
+    ]
+  },
+  {
+    "url": "https://www.abitare.it/it/feed/",
+    "lang": "it",
+    "region": "IT",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "design-art",
+      "architecture"
+    ]
+  },
+  {
+    "url": "https://forbes.it/feed/",
+    "lang": "it",
+    "region": "IT",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "business"
+    ]
+  },
+  {
+    "url": "https://www.automoto.it/rss/news.xml",
+    "lang": "it",
+    "region": "IT",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "lifestyle",
+      "cars"
+    ]
+  },
+  {
+    "url": "https://www.alvolante.it/rss.xml",
+    "lang": "it",
+    "region": "IT",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "lifestyle",
+      "cars"
+    ]
+  },
+  {
+    "url": "https://www.connessiallopera.it/feed/",
+    "lang": "it",
+    "region": "IT",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "music",
+      "classical-music"
+    ]
+  },
+  {
+    "url": "https://www.tuttobiciweb.it/rss.xml",
+    "lang": "it",
+    "region": "IT",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "sports",
+      "cycling"
+    ]
+  },
+  {
+    "url": "https://www.vogue.it/feed/rss",
+    "lang": "it",
+    "region": "IT",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "lifestyle",
+      "fashion-beauty"
+    ]
+  },
+  {
+    "url": "https://www.grazia.it/rss",
+    "lang": "it",
+    "region": "IT",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "lifestyle",
+      "fashion-beauty"
+    ]
+  },
+  {
+    "url": "https://www.cinematografo.it/sitemaps/rss",
+    "lang": "it",
+    "region": "IT",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "entertainment",
+      "film"
+    ]
+  },
+  {
+    "url": "https://www.gamberorosso.it/feed/",
+    "lang": "it",
+    "region": "IT",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "lifestyle",
+      "food-cooking"
+    ]
+  },
+  {
+    "url": "https://www.lacucinaitaliana.it/feed/rss",
+    "lang": "it",
+    "region": "IT",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "lifestyle",
+      "food-cooking"
+    ]
+  },
+  {
+    "url": "https://www.giallozafferano.it/feed",
+    "lang": "it",
+    "region": "IT",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "lifestyle",
+      "food-cooking"
+    ]
+  },
+  {
+    "url": "https://feeds.footballco.com/calcio/feed/g8r5n1czq4mw7v2k",
+    "lang": "it",
+    "region": "IT",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "sports",
+      "football"
+    ]
+  },
+  {
+    "url": "https://ultimouomo.com/feed/",
+    "lang": "it",
+    "region": "IT",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "sports",
+      "football"
+    ]
+  },
+  {
+    "url": "https://www.gazzetta.it/dynamic-feed/rss/section/last.xml",
+    "lang": "it",
+    "region": "IT",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "sports",
+      "football"
+    ]
+  },
+  {
+    "url": "https://www.tuttomercatoweb.com/rss/",
+    "lang": "it",
+    "region": "IT",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "sports",
+      "football"
+    ]
+  },
+  {
+    "url": "https://www.corriere.it/feed-hp/homepage.xml",
+    "lang": "it",
+    "region": "IT",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "politics-society",
+      "general-news"
+    ]
+  },
+  {
+    "url": "https://www.ilmessaggero.it/rss/home.xml",
+    "lang": "it",
+    "region": "IT",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "politics-society",
+      "general-news"
+    ]
+  },
+  {
+    "url": "https://www.ilmattino.it/rss/home.xml",
+    "lang": "it",
+    "region": "IT",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "politics-society",
+      "general-news"
+    ]
+  },
+  {
+    "url": "https://ilmanifesto.it/rss",
+    "lang": "it",
+    "region": "IT",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "politics-society",
+      "general-news"
+    ]
+  },
+  {
+    "url": "https://www.valigiablu.it/feed/",
+    "lang": "it",
+    "region": "IT",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "politics-society",
+      "general-news"
+    ]
+  },
+  {
+    "url": "https://www.huffingtonpost.it/rss",
+    "lang": "it",
+    "region": "IT",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "politics-society",
+      "general-news"
+    ]
+  },
+  {
+    "url": "https://altreconomia.it/feed/",
+    "lang": "it",
+    "region": "IT",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "politics-society",
+      "general-news"
+    ]
+  },
+  {
+    "url": "https://tg24.sky.it/rss/tg24.xml",
+    "lang": "it",
+    "region": "IT",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "politics-society",
+      "general-news"
+    ]
+  },
+  {
+    "url": "https://www.irpimedia.eu/feed/",
+    "lang": "it",
+    "region": "IT",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "politics-society",
+      "general-news"
+    ]
+  },
+  {
+    "url": "https://www.ilriformista.it/feed/",
+    "lang": "it",
+    "region": "IT",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "politics-society",
+      "general-news"
+    ]
+  },
+  {
+    "url": "https://www.vanityfair.it/feed/rss",
+    "lang": "it",
+    "region": "IT",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "lifestyle"
+    ]
+  },
+  {
+    "url": "https://www.rollingstone.it/feed/",
+    "lang": "it",
+    "region": "IT",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "music"
+    ]
+  },
+  {
+    "url": "https://www.ondarock.it/feed.php",
+    "lang": "it",
+    "region": "IT",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "music"
+    ]
+  },
+  {
+    "url": "https://rumoremag.com/feed/",
+    "lang": "it",
+    "region": "IT",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "music"
+    ]
+  },
+  {
+    "url": "https://www.uppa.it/feed/",
+    "lang": "it",
+    "region": "IT",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "lifestyle",
+      "parenting"
+    ]
+  },
+  {
+    "url": "https://www.tecnicadellascuola.it/feed/",
+    "lang": "it",
+    "region": "IT",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "education",
+      "schools"
+    ]
+  },
+  {
+    "url": "https://www.geopop.it/feed/",
+    "lang": "it",
+    "region": "IT",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "science"
+    ]
+  },
+  {
+    "url": "https://www.cybersecurity360.it/feed/",
+    "lang": "it",
+    "region": "IT",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "technology",
+      "security"
+    ]
+  },
+  {
+    "url": "https://www.oasport.it/feed/",
+    "lang": "it",
+    "region": "IT",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "sports"
+    ]
+  },
+  {
+    "url": "https://www.agendadigitale.eu/feed/",
+    "lang": "it",
+    "region": "IT",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "technology"
+    ]
+  },
+  {
+    "url": "https://www.dday.it/rss",
+    "lang": "it",
+    "region": "IT",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "technology"
+    ]
+  },
+  {
+    "url": "https://feeds.hwupgrade.it/rss_news.xml",
+    "lang": "it",
+    "region": "IT",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "technology"
+    ]
+  },
+  {
+    "url": "https://www.spaziogames.it/feed",
+    "lang": "it",
+    "region": "IT",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "games",
+      "video-games"
+    ]
+  },
+  {
+    "url": "https://it.ign.com/feed.xml",
+    "lang": "it",
+    "region": "IT",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "games",
+      "video-games"
+    ]
+  },
+  {
+    "url": "https://multiplayer.it/feed/rss/homepage/",
+    "lang": "it",
+    "region": "IT",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "games",
+      "video-games"
+    ]
+  },
+  {
+    "url": "https://meteoweb.eu/feed/",
+    "lang": "it",
+    "region": "IT",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "environment",
+      "disaster-weather"
+    ]
+  },
+  {
+    "url": "http://rss.newspim.com/news/category/103",
+    "lang": "ko",
+    "region": "KR",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "business"
+    ]
+  },
+  {
+    "url": "https://biz.heraldcorp.com/rss/google/economy",
+    "lang": "ko",
+    "region": "KR",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "business"
+    ]
+  },
+  {
+    "url": "https://www.businesspost.co.kr/rss/Article.xml",
+    "lang": "ko",
+    "region": "KR",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "business"
+    ]
+  },
+  {
+    "url": "http://rss.edaily.co.kr/economy_news.xml",
+    "lang": "ko",
+    "region": "KR",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "business"
+    ]
+  },
+  {
+    "url": "http://www.fnnews.com/rss/r20/fn_realnews_all.xml",
+    "lang": "ko",
+    "region": "KR",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "business"
+    ]
+  },
+  {
+    "url": "https://www.sedaily.com/rss/economy",
+    "lang": "ko",
+    "region": "KR",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "business"
+    ]
+  },
+  {
+    "url": "https://biz.chosun.com/arc/outboundfeeds/rss/?outputType=xml",
+    "lang": "ko",
+    "region": "KR",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "business"
+    ]
+  },
+  {
+    "url": "https://www.autodaily.co.kr/rss/allArticle.xml",
+    "lang": "ko",
+    "region": "KR",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "lifestyle",
+      "cars"
+    ]
+  },
+  {
+    "url": "https://www.footballist.co.kr/rss/allArticle.xml",
+    "lang": "ko",
+    "region": "KR",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "sports",
+      "football"
+    ]
+  },
+  {
+    "url": "https://www.kmib.co.kr/rss/data/kmibRssAll.xml",
+    "lang": "ko",
+    "region": "KR",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "politics-society",
+      "general-news"
+    ]
+  },
+  {
+    "url": "https://www.seoul.co.kr/xml/rss/rss_top.xml",
+    "lang": "ko",
+    "region": "KR",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "politics-society",
+      "general-news"
+    ]
+  },
+  {
+    "url": "https://www.mbn.co.kr/rss/politics/",
+    "lang": "ko",
+    "region": "KR",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "politics-society",
+      "domestic-politics"
+    ]
+  },
+  {
+    "url": "https://www.mbn.co.kr/rss/",
+    "lang": "ko",
+    "region": "KR",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "politics-society",
+      "general-news"
+    ]
+  },
+  {
+    "url": "https://news-ex.jtbc.co.kr/v1/get/rss/issue",
+    "lang": "ko",
+    "region": "KR",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "politics-society",
+      "general-news"
+    ]
+  },
+  {
+    "url": "http://health.chosun.com/site/data/rss/rss.xml",
+    "lang": "ko",
+    "region": "KR",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "health"
+    ]
+  },
+  {
+    "url": "https://weiv.co.kr/rss.xml",
+    "lang": "ko",
+    "region": "KR",
+    "kind": "article",
+    "nature": "personal",
+    "tags": [
+      "music"
+    ]
+  },
+  {
+    "url": "https://tonplein.com/rss",
+    "lang": "ko",
+    "region": "KR",
+    "kind": "article",
+    "nature": "personal",
+    "tags": [
+      "music"
+    ]
+  },
+  {
+    "url": "https://www.womennews.co.kr/rss/allArticle.xml",
+    "lang": "ko",
+    "region": "KR",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "politics-society",
+      "social-issues"
+    ]
+  },
+  {
+    "url": "https://www.beminor.com/rss/allArticle.xml",
+    "lang": "ko",
+    "region": "KR",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "politics-society",
+      "social-issues"
+    ]
+  },
+  {
+    "url": "https://rss.donga.com/sports.xml",
+    "lang": "ko",
+    "region": "KR",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "sports"
+    ]
+  },
+  {
+    "url": "https://platum.kr/feed",
+    "lang": "ko",
+    "region": "KR",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "business",
+      "startups"
+    ]
+  },
+  {
+    "url": "https://www.venturesquare.net/feed/",
+    "lang": "ko",
+    "region": "KR",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "business",
+      "startups"
+    ]
+  },
+  {
+    "url": "https://outstanding.kr/feed/",
+    "lang": "ko",
+    "region": "KR",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "business",
+      "startups"
+    ]
+  },
+  {
+    "url": "https://besuccess.com/feed/",
+    "lang": "ko",
+    "region": "KR",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "business",
+      "startups"
+    ]
+  },
+  {
+    "url": "https://it.chosun.com/rss/allArticle.xml",
+    "lang": "ko",
+    "region": "KR",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "technology"
+    ]
+  },
+  {
+    "url": "https://feeds.feedburner.com/geeknews-feed",
+    "lang": "ko",
+    "region": "KR",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "software-dev"
+    ]
+  },
+  {
+    "url": "https://it.donga.com/feeds/rss/",
+    "lang": "ko",
+    "region": "KR",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "technology"
+    ]
+  },
+  {
+    "url": "https://www.techm.kr/rss/allArticle.xml",
+    "lang": "ko",
+    "region": "KR",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "technology"
+    ]
+  },
+  {
+    "url": "https://www.gamemeca.com/rss.php",
+    "lang": "ko",
+    "region": "KR",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "games",
+      "video-games"
+    ]
+  },
+  {
+    "url": "https://bbs.ruliweb.com/news/rss",
+    "lang": "ko",
+    "region": "KR",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "games",
+      "video-games"
+    ]
+  },
+  {
+    "url": "https://epocanegocios.globo.com/rss/epocanegocios",
+    "lang": "pt-BR",
+    "region": "BR",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "business"
+    ]
+  },
+  {
+    "url": "https://www.canalrural.com.br/feed/",
+    "lang": "pt-BR",
+    "region": "BR",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "business"
+    ]
+  },
+  {
+    "url": "https://pox.globo.com/rss/autoesporte",
+    "lang": "pt-BR",
+    "region": "BR",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "lifestyle",
+      "cars"
+    ]
+  },
+  {
+    "url": "https://motor1.uol.com.br/rss/news/all/",
+    "lang": "pt-BR",
+    "region": "BR",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "lifestyle",
+      "cars"
+    ]
+  },
+  {
+    "url": "https://autopapo.com.br/feed/",
+    "lang": "pt-BR",
+    "region": "BR",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "lifestyle",
+      "cars"
+    ]
+  },
+  {
+    "url": "https://hugogloss.uol.com.br/feed/",
+    "lang": "pt-BR",
+    "region": "BR",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "entertainment"
+    ]
+  },
+  {
+    "url": "https://cinemacomrapadura.com.br/feed/",
+    "lang": "pt-BR",
+    "region": "BR",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "entertainment",
+      "film"
+    ]
+  },
+  {
+    "url": "https://www.espn.com.br/rss/",
+    "lang": "pt-BR",
+    "region": "BR",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "sports",
+      "football"
+    ]
+  },
+  {
+    "url": "https://placar.com.br/rss.xml",
+    "lang": "pt-BR",
+    "region": "BR",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "sports",
+      "football"
+    ]
+  },
+  {
+    "url": "https://rss.uol.com.br/feed/esporte.xml",
+    "lang": "pt-BR",
+    "region": "BR",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "sports"
+    ]
+  },
+  {
+    "url": "https://pox.globo.com/rss/techtudo",
+    "lang": "pt-BR",
+    "region": "BR",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "technology"
+    ]
+  },
+  {
+    "url": "https://www.gazetadopovo.com.br/feed/rss/republica.xml",
+    "lang": "pt-BR",
+    "region": "BR",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "politics-society",
+      "general-news"
+    ]
+  },
+  {
+    "url": "https://rss.uol.com.br/feed/noticias.xml",
+    "lang": "pt-BR",
+    "region": "BR",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "politics-society",
+      "general-news"
+    ]
+  },
+  {
+    "url": "https://oglobo.globo.com/rss/oglobo",
+    "lang": "pt-BR",
+    "region": "BR",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "politics-society",
+      "general-news"
+    ]
+  },
+  {
+    "url": "https://feeds.folha.uol.com.br/emcimadahora/rss091.xml",
+    "lang": "pt-BR",
+    "region": "BR",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "politics-society",
+      "general-news"
+    ]
+  },
+  {
+    "url": "https://revistaoeste.com/feed/",
+    "lang": "pt-BR",
+    "region": "BR",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "politics-society",
+      "general-news"
+    ]
+  },
+  {
+    "url": "https://revistaforum.com.br/feed/",
+    "lang": "pt-BR",
+    "region": "BR",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "politics-society",
+      "general-news"
+    ]
+  },
+  {
+    "url": "https://www.brasil247.com/feed/",
+    "lang": "pt-BR",
+    "region": "BR",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "politics-society",
+      "general-news"
+    ]
+  },
+  {
+    "url": "https://www.congressoemfoco.com.br/feed/",
+    "lang": "pt-BR",
+    "region": "BR",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "politics-society",
+      "domestic-politics"
+    ]
+  },
+  {
+    "url": "https://www.tuasaude.com/feed/",
+    "lang": "pt-BR",
+    "region": "BR",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "health"
+    ]
+  },
+  {
+    "url": "https://saude.abril.com.br/feed/",
+    "lang": "pt-BR",
+    "region": "BR",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "health"
+    ]
+  },
+  {
+    "url": "https://vogue.globo.com/rss/vogue",
+    "lang": "pt-BR",
+    "region": "BR",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "lifestyle",
+      "fashion-beauty"
+    ]
+  },
+  {
+    "url": "https://pox.globo.com/rss/receitas",
+    "lang": "pt-BR",
+    "region": "BR",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "lifestyle",
+      "food-cooking"
+    ]
+  },
+  {
+    "url": "https://elle.com.br/feed",
+    "lang": "pt-BR",
+    "region": "BR",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "lifestyle",
+      "fashion-beauty"
+    ]
+  },
+  {
+    "url": "https://revistamarieclaire.globo.com/rss/marieclaire",
+    "lang": "pt-BR",
+    "region": "BR",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "lifestyle"
+    ]
+  },
+  {
+    "url": "https://pox.globo.com/rss/casaejardim",
+    "lang": "pt-BR",
+    "region": "BR",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "lifestyle",
+      "home"
+    ]
+  },
+  {
+    "url": "https://motociclismoonline.com.br/feed/",
+    "lang": "pt-BR",
+    "region": "BR",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "lifestyle",
+      "motorcycles"
+    ]
+  },
+  {
+    "url": "https://whiplash.net/feeds/news.xml",
+    "lang": "pt-BR",
+    "region": "BR",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "music",
+      "rock"
+    ]
+  },
+  {
+    "url": "https://revistacrescer.globo.com/rss/crescer",
+    "lang": "pt-BR",
+    "region": "BR",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "lifestyle",
+      "parenting"
+    ]
+  },
+  {
+    "url": "https://revistagalileu.globo.com/rss/galileu",
+    "lang": "pt-BR",
+    "region": "BR",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "science"
+    ]
+  },
+  {
+    "url": "https://meiobit.com/feed/",
+    "lang": "pt-BR",
+    "region": "BR",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "technology"
+    ]
+  },
+  {
+    "url": "https://www.nintendoblast.com.br/rss.xml",
+    "lang": "pt-BR",
+    "region": "BR",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "games",
+      "video-games"
+    ]
+  },
+  {
+    "url": "https://opais.co.mz/feed/",
+    "lang": "pt-BR",
+    "region": "MZ",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "politics-society",
+      "general-news"
+    ]
+  },
+  {
+    "url": "https://www.zerozero.pt/rss/noticias.php",
+    "lang": "pt-BR",
+    "region": "PT",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "sports",
+      "football"
+    ]
+  },
+  {
+    "url": "https://maisfutebol.iol.pt/rss",
+    "lang": "pt-BR",
+    "region": "PT",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "sports",
+      "football"
+    ]
+  },
+  {
+    "url": "https://cnnportugal.iol.pt/rss.xml",
+    "lang": "pt-BR",
+    "region": "PT",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "politics-society",
+      "general-news"
+    ]
+  },
+  {
+    "url": "https://visao.pt/feed/",
+    "lang": "pt-BR",
+    "region": "PT",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "politics-society",
+      "general-news"
+    ]
+  },
+  {
+    "url": "https://sol.sapo.pt/rss",
+    "lang": "pt-BR",
+    "region": "PT",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "politics-society",
+      "general-news"
+    ]
+  },
+  {
+    "url": "https://lenouvelliste.com/rss.xml",
+    "lang": "en",
+    "region": "HT",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "politics-society",
+      "general-news"
+    ]
+  },
+  {
+    "url": "https://clubofmozambique.com/feed/",
+    "lang": "en",
+    "region": "MZ",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "politics-society",
+      "general-news"
+    ]
+  },
+  {
+    "url": "https://robohub.org/feed",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "technology",
+      "robotics"
+    ]
+  },
+  {
+    "url": "https://sciencedaily.com/rss/computers_math/robotics.xml",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "technology",
+      "robotics"
+    ]
+  },
+  {
+    "url": "https://www.suasnews.com/feed/",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "technology",
+      "robotics"
+    ]
+  },
+  {
+    "url": "https://mikekalil.com/feed/",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "personal",
+    "tags": [
+      "technology",
+      "robotics"
+    ]
+  },
+  {
+    "url": "https://hackaday.com/category/robots-hacks/feed",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "technology",
+      "robotics"
+    ]
+  },
+  {
+    "url": "https://clearpathrobotics.com/feed/",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "official",
+    "tags": [
+      "technology",
+      "robotics"
+    ]
+  },
+  {
+    "url": "https://science.org/action/showFeed?type=etoc&feed=rss&jc=scirobotics",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "technology",
+      "robotics"
+    ]
+  },
+  {
+    "url": "https://www.tctmagazine.com/rss/",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "technology",
+      "additive-manufacturing"
+    ]
+  },
+  {
+    "url": "https://3dadept.com/en/feed/",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "technology",
+      "additive-manufacturing"
+    ]
+  },
+  {
+    "url": "https://blog.bambulab.com/rss/",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "official",
+    "tags": [
+      "technology",
+      "additive-manufacturing"
+    ]
+  },
+  {
+    "url": "https://klipper.discourse.group/latest.rss",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "technology",
+      "additive-manufacturing"
+    ]
+  },
+  {
+    "url": "https://www.plantengineering.com/feed/",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "technology",
+      "automation",
+      "manufacturing"
+    ]
+  },
+  {
+    "url": "https://www.iiot-world.com/feed/",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "technology",
+      "automation"
+    ]
+  },
+  {
+    "url": "https://www.processingmagazine.com/__rss/website-scheduled-content.xml?input=%7B%22sectionAlias%22%3A%22home%22%7D",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "technology",
+      "automation"
+    ]
+  },
+  {
+    "url": "https://www.processonline.com.au/feed",
+    "lang": "en",
+    "region": "AU",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "technology",
+      "automation"
+    ]
+  },
+  {
+    "url": "https://www.automatedbuildings.com/feed/",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "technology",
+      "automation"
+    ]
+  },
+  {
+    "url": "https://www.linearmotiontips.com/feed/",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "technology",
+      "mechanical-engineering"
+    ]
+  },
+  {
+    "url": "https://www.techbriefs.com/index.php?option=com_topia&view=topic&topic_cluster=0&topic_tag=0&nav_cluster=61&nav_tag=0&format=feed&type=rss&limit=20",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "technology",
+      "mechanical-engineering"
+    ]
+  },
+  {
+    "url": "https://blogs.solidworks.com/feed.xml",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "official",
+    "tags": [
+      "technology",
+      "mechanical-engineering"
+    ]
+  },
+  {
+    "url": "https://www.simscale.com/blog/feed/",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "official",
+    "tags": [
+      "technology",
+      "mechanical-engineering"
+    ]
+  },
+  {
+    "url": "https://www.gdandtbasics.com/feed/",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "technology",
+      "mechanical-engineering"
+    ]
+  },
+  {
+    "url": "https://www.embedded.com/feed/",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "software-dev",
+      "embedded"
+    ]
+  },
+  {
+    "url": "https://zephyrproject.org/feed/",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "official",
+    "tags": [
+      "software-dev",
+      "embedded"
+    ]
+  },
+  {
+    "url": "https://www.eejournal.com/feed/",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "software-dev",
+      "embedded"
+    ]
+  },
+  {
+    "url": "https://developer.espressif.com/blog/index.xml",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "official",
+    "tags": [
+      "software-dev",
+      "embedded"
+    ]
+  },
+  {
+    "url": "http://makingembeddedsystems.libsyn.com/rss",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "software-dev",
+      "embedded"
+    ]
+  },
+  {
+    "url": "https://www.eetimes.com/feed/",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "software-dev",
+      "embedded"
+    ]
+  },
+  {
+    "url": "https://blog.golioth.io/feed/",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "official",
+    "tags": [
+      "software-dev",
+      "embedded"
+    ]
+  },
+  {
+    "url": "https://circuitcellar.com/feed/",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "software-dev",
+      "embedded"
+    ]
+  },
+  {
+    "url": "https://www.bunniestudios.com/blog/feed/",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "personal",
+    "tags": [
+      "software-dev",
+      "embedded"
+    ]
+  },
+  {
+    "url": "https://hackaday.com/category/microcontrollers/feed",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "software-dev",
+      "embedded"
+    ]
+  },
+  {
+    "url": "https://randomnerdtutorials.com/feed/",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "software-dev",
+      "embedded"
+    ]
+  },
+  {
+    "url": "https://inductiveautomation.com/blog/rss.xml",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "official",
+    "tags": [
+      "software-dev",
+      "control-software"
+    ]
+  },
+  {
+    "url": "https://industrialcyber.co/feed/",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "software-dev",
+      "control-software"
+    ]
+  },
+  {
+    "url": "https://automationforum.co/feed/",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "software-dev",
+      "control-software"
+    ]
+  },
+  {
+    "url": "https://soup01.com/en/feed/",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "personal",
+    "tags": [
+      "software-dev",
+      "control-software"
+    ]
+  },
+  {
+    "url": "https://www.advancedsciencenews.com/feed/",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "science",
+      "materials-science"
+    ]
+  },
+  {
+    "url": "https://compositesworld.com/rss/news",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "science",
+      "materials-science"
+    ]
+  },
+  {
+    "url": "https://www.lightmetalage.com/feed/",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "science",
+      "materials-science"
+    ]
+  },
+  {
+    "url": "https://www.industryweek.com/__rss/website-scheduled-content.xml?input=%7B%22sectionAlias%22%3A%22home%22%7D",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "technology",
+      "manufacturing"
+    ]
+  },
+  {
+    "url": "https://qualitydigest.com/rss.xml",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "technology",
+      "manufacturing"
+    ]
+  },
+  {
+    "url": "https://manufacturing-today.com/feed/",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "technology",
+      "manufacturing"
+    ]
+  },
+  {
+    "url": "https://nzmanufacturer.co.nz/feed/",
+    "lang": "en",
+    "region": "NZ",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "technology",
+      "manufacturing"
+    ]
+  },
+  {
+    "url": "https://manufacturing.net/feed/",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "technology",
+      "manufacturing"
+    ]
+  },
+  {
+    "url": "https://manufacturingleadershipcouncil.com/feed/",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "official",
+    "tags": [
+      "technology",
+      "manufacturing"
+    ]
+  },
+  {
+    "url": "https://roadtovr.com/feed/",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "technology",
+      "xr"
+    ]
+  },
+  {
+    "url": "https://www.auganix.org/feed/",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "technology",
+      "xr"
+    ]
+  },
+  {
+    "url": "https://androidcentral.com/feeds/tag/virtual-reality",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "technology",
+      "xr"
+    ]
+  },
+  {
+    "url": "https://techradar.com/feeds/tag/virtual-reality",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "technology",
+      "xr"
+    ]
+  },
+  {
+    "url": "https://9to5google.com/guides/android-xr/feed/",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "technology",
+      "xr"
+    ]
+  },
+  {
+    "url": "https://varjo.com/blog/rss.xml",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "official",
+    "tags": [
+      "technology",
+      "xr"
+    ]
+  },
+  {
+    "url": "https://zhidx.com/rss",
+    "lang": "zh-Hans",
+    "region": "CN",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "technology",
+      "robotics"
+    ]
+  },
+  {
+    "url": "https://www.iot101.com/rss.xml",
+    "lang": "zh-Hans",
+    "region": "CN",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "technology",
+      "automation"
+    ]
+  },
+  {
+    "url": "https://technews.tw/category/cutting-edge/%E6%A9%9F%E5%99%A8%E4%BA%BA/feed/",
+    "lang": "zh-Hant",
+    "region": "TW",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "technology",
+      "robotics"
+    ]
+  },
+  {
+    "url": "https://www.caemolding.org/feed/",
+    "lang": "zh-Hant",
+    "region": "TW",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "technology",
+      "science",
+      "mechanical-engineering",
+      "materials-science"
+    ]
+  },
+  {
+    "url": "https://swf.com.tw/?feed=rss2",
+    "lang": "zh-Hant",
+    "region": "TW",
+    "kind": "article",
+    "nature": "personal",
+    "tags": [
+      "software-dev",
+      "embedded"
+    ]
+  },
+  {
+    "url": "https://technews.tw/category/cutting-edge/%E5%A5%88%E7%B1%B3/feed/",
+    "lang": "zh-Hant",
+    "region": "TW",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "science",
+      "materials-science"
+    ]
+  },
+  {
+    "url": "https://researchmfg.com/feed/",
+    "lang": "zh-Hant",
+    "region": "TW",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "technology",
+      "manufacturing"
+    ]
+  },
+  {
+    "url": "https://technews.tw/tag/%E8%A3%BD%E9%80%A0%E6%A5%AD/feed/",
+    "lang": "zh-Hant",
+    "region": "TW",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "technology",
+      "manufacturing"
+    ]
+  },
+  {
+    "url": "https://technews.tw/tag/%E8%99%9B%E6%93%AC%E5%AF%A6%E5%A2%83/feed/",
+    "lang": "zh-Hant",
+    "region": "TW",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "technology",
+      "xr"
+    ]
+  },
+  {
+    "url": "https://robotstart.info/rss20/index.rdf",
+    "lang": "ja",
+    "region": "JP",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "technology",
+      "robotics"
+    ]
+  },
+  {
+    "url": "https://zenn.dev/topics/robotics/feed",
+    "lang": "ja",
+    "region": "JP",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "technology",
+      "robotics"
+    ]
+  },
+  {
+    "url": "https://news.sharelab.jp/feed/",
+    "lang": "ja",
+    "region": "JP",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "technology",
+      "additive-manufacturing"
+    ]
+  },
+  {
+    "url": "https://www.automation-news.jp/feed/",
+    "lang": "ja",
+    "region": "JP",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "technology",
+      "automation"
+    ]
+  },
+  {
+    "url": "https://engineer-education.com/feed/",
+    "lang": "ja",
+    "region": "JP",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "technology",
+      "mechanical-engineering"
+    ]
+  },
+  {
+    "url": "https://zenn.dev/topics/cae/feed",
+    "lang": "ja",
+    "region": "JP",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "technology",
+      "mechanical-engineering"
+    ]
+  },
+  {
+    "url": "https://rss.itmedia.co.jp/rss/2.0/eetimes.xml",
+    "lang": "ja",
+    "region": "JP",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "software-dev",
+      "embedded"
+    ]
+  },
+  {
+    "url": "https://qiita.com/tags/%E7%B5%84%E3%81%BF%E8%BE%BC%E3%81%BF/feed",
+    "lang": "ja",
+    "region": "JP",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "software-dev",
+      "embedded"
+    ]
+  },
+  {
+    "url": "https://lipoyang.hatenablog.com/feed",
+    "lang": "ja",
+    "region": "JP",
+    "kind": "article",
+    "nature": "personal",
+    "tags": [
+      "software-dev",
+      "embedded"
+    ]
+  },
+  {
+    "url": "https://zenn.dev/topics/%E5%88%B6%E5%BE%A1%E5%B7%A5%E5%AD%A6/feed",
+    "lang": "ja",
+    "region": "JP",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "software-dev",
+      "control-software"
+    ]
+  },
+  {
+    "url": "https://optronics-media.com/feed",
+    "lang": "ja",
+    "region": "JP",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "science",
+      "materials-science"
+    ]
+  },
+  {
+    "url": "https://takuminotie.com/feed/",
+    "lang": "ja",
+    "region": "JP",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "technology",
+      "manufacturing"
+    ]
+  },
+  {
+    "url": "https://qiita.com/tags/vr/feed",
+    "lang": "ja",
+    "region": "JP",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "technology",
+      "xr"
+    ]
+  },
+  {
+    "url": "https://zenn.dev/topics/visionos/feed",
+    "lang": "ja",
+    "region": "JP",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "technology",
+      "xr"
+    ]
+  },
+  {
+    "url": "https://3druck.com/feed/",
+    "lang": "de",
+    "region": "",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "technology",
+      "additive-manufacturing"
+    ]
+  },
+  {
+    "url": "https://konstruktion-entwicklung.de/rss.xml",
+    "lang": "de",
+    "region": "",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "technology",
+      "mechanical-engineering"
+    ]
+  },
+  {
+    "url": "https://www.embedded-software-engineering.de/rss/news.xml",
+    "lang": "de",
+    "region": "",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "software-dev",
+      "embedded"
+    ]
+  },
+  {
+    "url": "https://k-zeitung.de/rss.xml",
+    "lang": "de",
+    "region": "",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "science",
+      "materials-science"
+    ]
+  },
+  {
+    "url": "https://industrieanzeiger.industrie.de/feed/",
+    "lang": "de",
+    "region": "",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "technology",
+      "manufacturing"
+    ]
+  },
+  {
+    "url": "https://www.3dnatives.com/feed/",
+    "lang": "fr",
+    "region": "",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "technology",
+      "additive-manufacturing"
+    ]
+  },
+  {
+    "url": "https://revistaderobots.com/feed/",
+    "lang": "es",
+    "region": "",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "technology",
+      "robotics"
+    ]
+  },
+  {
+    "url": "https://programarfacil.com/feed/",
+    "lang": "es",
+    "region": "",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "software-dev",
+      "embedded"
+    ]
+  },
+  {
+    "url": "https://www.metalmecanica.com/rss",
+    "lang": "es",
+    "region": "",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "technology",
+      "manufacturing"
+    ]
+  },
+  {
+    "url": "https://www.innovationpost.it/feed/",
+    "lang": "it",
+    "region": "IT",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "technology",
+      "automation"
+    ]
+  },
+  {
+    "url": "https://elettronica-plus.it/feed/",
+    "lang": "it",
+    "region": "IT",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "software-dev",
+      "embedded"
+    ]
+  },
+  {
+    "url": "https://www.automacaoindustrial.info/feed/",
+    "lang": "pt-BR",
+    "region": "BR",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "technology",
+      "automation"
+    ]
+  },
+  {
+    "url": "https://cimm.com.br/portal/noticia/rss",
+    "lang": "pt-BR",
+    "region": "BR",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "technology",
+      "manufacturing"
+    ]
+  },
+  {
+    "url": "https://hellot.net/data/rss/news.xml",
+    "lang": "ko",
+    "region": "KR",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "technology",
+      "automation"
+    ]
+  },
+  {
+    "url": "https://spectrum.ieee.org/feeds/topic/robotics.rss",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "technology",
+      "robotics"
+    ]
+  },
+  {
+    "url": "https://www.uasvision.com/feed/",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "technology",
+      "robotics"
+    ]
+  },
+  {
+    "url": "https://blog.robotiq.com/rss.xml",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "official",
+    "tags": [
+      "technology",
+      "robotics",
+      "automation"
+    ]
+  },
+  {
+    "url": "https://www.thedronegirl.com/feed/",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "personal",
+    "tags": [
+      "technology",
+      "robotics"
+    ]
+  },
+  {
+    "url": "https://news.mit.edu/topic/mitrobotics-rss.xml",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "official",
+    "tags": [
+      "technology",
+      "robotics"
+    ]
+  },
+  {
+    "url": "https://humanoid.guide/feed/",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "technology",
+      "robotics"
+    ]
+  },
+  {
+    "url": "https://dronexl.co/feed.xml",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "technology",
+      "robotics"
+    ]
+  },
+  {
+    "url": "https://robotsandstartups.substack.com/feed",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "personal",
+    "tags": [
+      "technology",
+      "robotics"
+    ]
+  },
+  {
+    "url": "https://www.voxelmatters.com/feed/",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "technology",
+      "additive-manufacturing"
+    ]
+  },
+  {
+    "url": "https://3dwithus.com/feed",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "technology",
+      "additive-manufacturing"
+    ]
+  },
+  {
+    "url": "https://www.obico.io/blog/rss.xml",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "official",
+    "tags": [
+      "technology",
+      "additive-manufacturing"
+    ]
+  },
+  {
+    "url": "https://siraya.tech/blogs/news.atom",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "official",
+    "tags": [
+      "technology",
+      "additive-manufacturing"
+    ]
+  },
+  {
+    "url": "https://www.mhlnews.com/__rss/website-scheduled-content.xml?input=%7B%22sectionAlias%22%3A%22home%22%7D",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "technology",
+      "automation"
+    ]
+  },
+  {
+    "url": "https://iot-now.com/feed/",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "technology",
+      "automation"
+    ]
+  },
+  {
+    "url": "https://www.automationmagazine.co.uk/feed/",
+    "lang": "en",
+    "region": "GB",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "technology",
+      "automation"
+    ]
+  },
+  {
+    "url": "https://profinews.com/feed/",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "official",
+    "tags": [
+      "technology",
+      "automation"
+    ]
+  },
+  {
+    "url": "https://www.machinedesign.com/__rss/website-scheduled-content.xml?input=%7B%22sectionAlias%22%3A%22home%22%7D",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "technology",
+      "mechanical-engineering"
+    ]
+  },
+  {
+    "url": "https://www.motioncontroltips.com/feed/",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "technology",
+      "mechanical-engineering"
+    ]
+  },
+  {
+    "url": "https://www.fluidpowerworld.com/feed/",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "technology",
+      "mechanical-engineering"
+    ]
+  },
+  {
+    "url": "https://news.mit.edu/rss/topic/mechanical-engineering",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "official",
+    "tags": [
+      "technology",
+      "mechanical-engineering"
+    ]
+  },
+  {
+    "url": "https://develop3d.com/feed/",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "technology",
+      "mechanical-engineering"
+    ]
+  },
+  {
+    "url": "https://comsol.com/blogs/feed",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "official",
+    "tags": [
+      "technology",
+      "mechanical-engineering"
+    ]
+  },
+  {
+    "url": "https://www.mobilityengineeringtech.com/index.php?option=com_topia&view=topic&topic_cluster=0&topic_tag=0&nav_cluster=62,125,140,143&nav_tag=0&format=feed&type=rss&limit=20",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "technology",
+      "mechanical-engineering"
+    ]
+  },
+  {
+    "url": "https://embeddedartistry.com/feed/",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "personal",
+    "tags": [
+      "software-dev",
+      "embedded"
+    ]
+  },
+  {
+    "url": "https://mcuoneclipse.com/feed/",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "personal",
+    "tags": [
+      "software-dev",
+      "embedded"
+    ]
+  },
+  {
+    "url": "https://state-machine.com/feed/",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "personal",
+    "tags": [
+      "software-dev",
+      "embedded"
+    ]
+  },
+  {
+    "url": "https://bootlin.com/feed/",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "official",
+    "tags": [
+      "software-dev",
+      "embedded"
+    ]
+  },
+  {
+    "url": "https://tweedegolf.nl/feed.xml",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "official",
+    "tags": [
+      "software-dev",
+      "embedded"
+    ]
+  },
+  {
+    "url": "https://www.edn.com/feed/",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "software-dev",
+      "embedded"
+    ]
+  },
+  {
+    "url": "https://www.wolfssl.com/feed/",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "official",
+    "tags": [
+      "software-dev",
+      "embedded"
+    ]
+  },
+  {
+    "url": "https://percepio.com/feed/",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "official",
+    "tags": [
+      "software-dev",
+      "embedded"
+    ]
+  },
+  {
+    "url": "https://witekio.com/feed/",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "official",
+    "tags": [
+      "software-dev",
+      "embedded"
+    ]
+  },
+  {
+    "url": "https://mender.io/blog/rss.xml",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "official",
+    "tags": [
+      "software-dev",
+      "embedded"
+    ]
+  },
+  {
+    "url": "https://www.dmcinfo.com/feed/",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "official",
+    "tags": [
+      "software-dev",
+      "control-software"
+    ]
+  },
+  {
+    "url": "https://instrumentationtools.com/feed",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "software-dev",
+      "control-software"
+    ]
+  },
+  {
+    "url": "https://theautomationschool.com/feed/",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "software-dev",
+      "control-software"
+    ]
+  },
+  {
+    "url": "https://www.azom.com/syndication.axd?format=rss",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "science",
+      "materials-science"
+    ]
+  },
+  {
+    "url": "https://nature.com/commsmat.rss",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "science",
+      "materials-science"
+    ]
+  },
+  {
+    "url": "https://sciencedaily.com/rss/matter_energy/nanotechnology.xml",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "science",
+      "materials-science"
+    ]
+  },
+  {
+    "url": "https://www.chemeurope.com/en/news/rss/",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "science",
+      "materials-science"
+    ]
+  },
+  {
+    "url": "https://tandfonline.com/feed/rss/tsta20",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "science",
+      "materials-science"
+    ]
+  },
+  {
+    "url": "https://thermofisher.com/blog/materials/feed",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "official",
+    "tags": [
+      "science",
+      "materials-science"
+    ]
+  },
+  {
+    "url": "https://manufacturingdive.com/feeds/news/",
+    "lang": "en",
+    "region": "US",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "technology",
+      "manufacturing"
+    ]
+  },
+  {
+    "url": "https://www.plantservices.com/__rss/website-scheduled-content.xml?input=%7B%22sectionAlias%22%3A%22home%22%7D",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "technology",
+      "manufacturing"
+    ]
+  },
+  {
+    "url": "https://www.manmonthly.com.au/feed/",
+    "lang": "en",
+    "region": "AU",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "technology",
+      "manufacturing"
+    ]
+  },
+  {
+    "url": "https://fabricatingandmetalworking.com/feed/",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "technology",
+      "manufacturing"
+    ]
+  },
+  {
+    "url": "https://industrialmachinerydigest.com/rss.xml",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "technology",
+      "manufacturing"
+    ]
+  },
+  {
+    "url": "https://mmsonline.com/rss/news",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "technology",
+      "manufacturing"
+    ]
+  },
+  {
+    "url": "https://machinemetrics.com/blog/rss.xml",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "official",
+    "tags": [
+      "technology",
+      "manufacturing"
+    ]
+  },
+  {
+    "url": "https://www.uploadvr.com/rss/",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "technology",
+      "xr"
+    ]
+  },
+  {
+    "url": "https://rss.beehiiv.com/feeds/7CIsY61ym3.xml",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "technology",
+      "xr"
+    ]
+  },
+  {
+    "url": "https://virtualrealitytimes.com/feed/",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "technology",
+      "xr"
+    ]
+  },
+  {
+    "url": "https://xrmust.com/feed/",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "technology",
+      "xr"
+    ]
+  },
+  {
+    "url": "https://9to5mac.com/guides/apple-vision-pro/feed/",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "technology",
+      "xr"
+    ]
+  },
+  {
+    "url": "https://virtualspeech.com/feed",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "official",
+    "tags": [
+      "technology",
+      "xr"
+    ]
+  },
+  {
+    "url": "https://fishros.org.cn/forum/recent.rss",
+    "lang": "zh-Hans",
+    "region": "CN",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "technology",
+      "robotics"
+    ]
+  },
+  {
+    "url": "https://cn.comsol.com/blogs/feed/",
+    "lang": "zh-Hans",
+    "region": "CN",
+    "kind": "article",
+    "nature": "official",
+    "tags": [
+      "technology",
+      "mechanical-engineering"
+    ]
+  },
+  {
+    "url": "https://ruyisdk.cn/latest.rss",
+    "lang": "zh-Hans",
+    "region": "CN",
+    "kind": "article",
+    "nature": "official",
+    "tags": [
+      "software-dev",
+      "embedded"
+    ]
+  },
+  {
+    "url": "https://technews.tw/category/cutting-edge/drone/feed/",
+    "lang": "zh-Hant",
+    "region": "TW",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "technology",
+      "robotics"
+    ]
+  },
+  {
+    "url": "https://technews.tw/tag/%E8%87%AA%E5%8B%95%E5%8C%96/feed",
+    "lang": "zh-Hant",
+    "region": "TW",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "technology",
+      "automation"
+    ]
+  },
+  {
+    "url": "https://www.eettaiwan.com/feed/",
+    "lang": "zh-Hant",
+    "region": "TW",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "software-dev",
+      "embedded"
+    ]
+  },
+  {
+    "url": "https://blog.jmaker.com.tw/rss/",
+    "lang": "zh-Hant",
+    "region": "TW",
+    "kind": "article",
+    "nature": "official",
+    "tags": [
+      "software-dev",
+      "embedded"
+    ]
+  },
+  {
+    "url": "https://technews.tw/tag/%E5%8D%8A%E5%B0%8E%E9%AB%94%E6%9D%90%E6%96%99/feed/",
+    "lang": "zh-Hant",
+    "region": "TW",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "science",
+      "materials-science"
+    ]
+  },
+  {
+    "url": "https://chimes.ai/feed/",
+    "lang": "zh-Hant",
+    "region": "TW",
+    "kind": "article",
+    "nature": "official",
+    "tags": [
+      "technology",
+      "manufacturing"
+    ]
+  },
+  {
+    "url": "https://technews.tw/tag/%E6%99%B6%E5%9C%93%E4%BB%A3%E5%B7%A5/feed/",
+    "lang": "zh-Hant",
+    "region": "TW",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "technology",
+      "manufacturing"
+    ]
+  },
+  {
+    "url": "https://rss.itmedia.co.jp/rss/2.0/mn_robot.xml",
+    "lang": "ja",
+    "region": "JP",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "technology",
+      "robotics"
+    ]
+  },
+  {
+    "url": "https://qiita.com/tags/ros/feed",
+    "lang": "ja",
+    "region": "JP",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "technology",
+      "robotics"
+    ]
+  },
+  {
+    "url": "https://drone-journal.impress.co.jp/data/rss/1.0/drone/feed.xml",
+    "lang": "ja",
+    "region": "JP",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "technology",
+      "robotics"
+    ]
+  },
+  {
+    "url": "https://skhonpo.com/blogs/blog.atom",
+    "lang": "ja",
+    "region": "JP",
+    "kind": "article",
+    "nature": "official",
+    "tags": [
+      "technology",
+      "additive-manufacturing"
+    ]
+  },
+  {
+    "url": "https://fa-products.jp/feed/",
+    "lang": "ja",
+    "region": "JP",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "technology",
+      "automation"
+    ]
+  },
+  {
+    "url": "https://mecha-basic.com/feed/",
+    "lang": "ja",
+    "region": "JP",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "technology",
+      "mechanical-engineering"
+    ]
+  },
+  {
+    "url": "https://zenn.dev/topics/cad/feed",
+    "lang": "ja",
+    "region": "JP",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "technology",
+      "mechanical-engineering"
+    ]
+  },
+  {
+    "url": "https://interface.cqpub.co.jp/feed/",
+    "lang": "ja",
+    "region": "JP",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "software-dev",
+      "embedded"
+    ]
+  },
+  {
+    "url": "https://zenn.dev/topics/%E7%B5%84%E3%81%BF%E8%BE%BC%E3%81%BF/feed",
+    "lang": "ja",
+    "region": "JP",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "software-dev",
+      "embedded"
+    ]
+  },
+  {
+    "url": "https://qiita.com/tags/plc/feed",
+    "lang": "ja",
+    "region": "JP",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "software-dev",
+      "control-software"
+    ]
+  },
+  {
+    "url": "https://blog.control-theory.com/feed",
+    "lang": "ja",
+    "region": "JP",
+    "kind": "article",
+    "nature": "personal",
+    "tags": [
+      "software-dev",
+      "control-software"
+    ]
+  },
+  {
+    "url": "https://rss.itmedia.co.jp/rss/2.0/monoist.xml",
+    "lang": "ja",
+    "region": "JP",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "technology",
+      "manufacturing"
+    ]
+  },
+  {
+    "url": "https://rss.itmedia.co.jp/rss/2.0/mn_smm.xml",
+    "lang": "ja",
+    "region": "JP",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "technology",
+      "manufacturing"
+    ]
+  },
+  {
+    "url": "https://qiita.com/tags/xr/feed",
+    "lang": "ja",
+    "region": "JP",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "technology",
+      "xr"
+    ]
+  },
+  {
+    "url": "https://metacul-frontier.com/?feed=rss2",
+    "lang": "ja",
+    "region": "JP",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "technology",
+      "xr"
+    ]
+  },
+  {
+    "url": "https://www.elektrotechnik.vogel.de/rss/news.xml",
+    "lang": "de",
+    "region": "",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "technology",
+      "automation"
+    ]
+  },
+  {
+    "url": "https://www.ingenieur.de/feed/",
+    "lang": "de",
+    "region": "",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "technology",
+      "mechanical-engineering"
+    ]
+  },
+  {
+    "url": "https://www.elektronikpraxis.de/rss/news.xml",
+    "lang": "de",
+    "region": "",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "software-dev",
+      "embedded"
+    ]
+  },
+  {
+    "url": "https://www.plastxnow.de/rss/news.xml",
+    "lang": "de",
+    "region": "",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "science",
+      "materials-science"
+    ]
+  },
+  {
+    "url": "https://www.blechnet.com/rss/news.xml",
+    "lang": "de",
+    "region": "",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "technology",
+      "manufacturing"
+    ]
+  },
+  {
+    "url": "https://www.mesures.com/feed/",
+    "lang": "fr",
+    "region": "",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "technology",
+      "automation"
+    ]
+  },
+  {
+    "url": "https://www.imprimalia3d.com/feed/",
+    "lang": "es",
+    "region": "",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "technology",
+      "additive-manufacturing"
+    ]
+  },
+  {
+    "url": "https://www.meccanica-automazione.com/feed/",
+    "lang": "it",
+    "region": "IT",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "technology",
+      "automation"
+    ]
+  },
+  {
+    "url": "https://www.tecnelab.it/rss.asp",
+    "lang": "it",
+    "region": "IT",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "technology",
+      "manufacturing"
+    ]
+  },
+  {
+    "url": "https://engenharia360.com/feed/",
+    "lang": "pt-BR",
+    "region": "BR",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "technology",
+      "mechanical-engineering"
+    ]
+  },
+  {
+    "url": "https://industria40.ind.br/rss",
+    "lang": "pt-BR",
+    "region": "BR",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "technology",
+      "manufacturing"
+    ]
+  },
+  {
+    "url": "https://cdn.mfgkr.com/rss/gn_rss_allArticle.xml",
+    "lang": "ko",
+    "region": "KR",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "technology",
+      "manufacturing"
+    ]
+  },
+  {
+    "url": "https://holographica.space/feed/",
+    "lang": "ru",
+    "region": "RU",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "technology",
+      "xr"
+    ]
+  },
+  {
+    "url": "https://roboticsandautomationnews.com/feed/",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "technology",
+      "robotics",
+      "automation"
+    ]
+  },
+  {
+    "url": "https://dronelife.com/feed/",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "technology",
+      "robotics"
+    ]
+  },
+  {
+    "url": "https://newatlas.com/robotics/index.rss",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "technology",
+      "robotics"
+    ]
+  },
+  {
+    "url": "https://robotsguide.com/feed/",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "technology",
+      "robotics"
+    ]
+  },
+  {
+    "url": "https://discourse.openrobotics.org/latest.rss",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "technology",
+      "robotics"
+    ]
+  },
+  {
+    "url": "https://arstechnica.com/tag/robots/feed",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "technology",
+      "robotics"
+    ]
+  },
+  {
+    "url": "https://rodneybrooks.com/feed/",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "personal",
+    "tags": [
+      "technology",
+      "robotics"
+    ]
+  },
+  {
+    "url": "https://eu-robotics.net/feed/",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "official",
+    "tags": [
+      "technology",
+      "robotics"
+    ]
+  },
+  {
+    "url": "https://blog.prusa3d.com/feed/",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "official",
+    "tags": [
+      "technology",
+      "additive-manufacturing"
+    ]
+  },
+  {
+    "url": "https://tomshardware.com/feeds/tag/3d-printing",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "technology",
+      "additive-manufacturing"
+    ]
+  },
+  {
+    "url": "https://cnckitchen.com/rss.xml",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "personal",
+    "tags": [
+      "technology",
+      "additive-manufacturing"
+    ]
+  },
+  {
+    "url": "https://www.automationworld.com/__rss/website-scheduled-content.xml?input=%7B%22sectionAlias%22%3A%22home%22%7D",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "technology",
+      "automation"
+    ]
+  },
+  {
+    "url": "https://feeds.feedburner.com/mmh/latest",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "technology",
+      "automation"
+    ]
+  },
+  {
+    "url": "https://drivesncontrols.com/feed",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "technology",
+      "automation",
+      "mechanical-engineering"
+    ]
+  },
+  {
+    "url": "https://www.automation-mag.com/news/feed",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "technology",
+      "automation"
+    ]
+  },
+  {
+    "url": "https://www.vision-systems.com/__rss/website-scheduled-content.xml?input=%7B%22sectionAlias%22%3A%22home%22%7D",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "technology",
+      "automation"
+    ]
+  },
+  {
+    "url": "https://www.newequipment.com/__rss/website-scheduled-content.xml?input=%7B%22sectionAlias%22%3A%22home%22%7D",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "technology",
+      "mechanical-engineering"
+    ]
+  },
+  {
+    "url": "https://www.designworldonline.com/feed/",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "technology",
+      "mechanical-engineering"
+    ]
+  },
+  {
+    "url": "https://www.theengineeringchoice.org/feed/",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "technology",
+      "mechanical-engineering"
+    ]
+  },
+  {
+    "url": "https://www.powermotiontech.com/__rss/website-scheduled-content.xml?input=%7B%22sectionAlias%22%3A%22home%22%7D",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "technology",
+      "mechanical-engineering"
+    ]
+  },
+  {
+    "url": "https://blogs.sw.siemens.com/solidedge/feed/",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "official",
+    "tags": [
+      "technology",
+      "mechanical-engineering"
+    ]
+  },
+  {
+    "url": "https://engineering.stackexchange.com/feeds",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "technology",
+      "mechanical-engineering"
+    ]
+  },
+  {
+    "url": "https://interrupt.memfault.com/feed.xml",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "official",
+    "tags": [
+      "software-dev",
+      "embedded"
+    ]
+  },
+  {
+    "url": "https://www.electronicdesign.com/__rss/website-scheduled-content.xml?input=%7B%22sectionAlias%22%3A%22home%22%7D",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "software-dev",
+      "embedded"
+    ]
+  },
+  {
+    "url": "https://blog.st.com/feed/",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "official",
+    "tags": [
+      "software-dev",
+      "embedded"
+    ]
+  },
+  {
+    "url": "https://linuxgizmos.com/feed/",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "software-dev",
+      "embedded"
+    ]
+  },
+  {
+    "url": "https://ferrous-systems.com/blog/feed.xml",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "official",
+    "tags": [
+      "software-dev",
+      "embedded"
+    ]
+  },
+  {
+    "url": "https://blog.segger.com/feed/",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "official",
+    "tags": [
+      "software-dev",
+      "embedded"
+    ]
+  },
+  {
+    "url": "https://www.iar.com/blog/rss.xml",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "official",
+    "tags": [
+      "software-dev",
+      "embedded"
+    ]
+  },
+  {
+    "url": "https://www.linaro.org/rss/news.xml",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "official",
+    "tags": [
+      "software-dev",
+      "embedded"
+    ]
+  },
+  {
+    "url": "https://deepbluembedded.com/feed/",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "software-dev",
+      "embedded"
+    ]
+  },
+  {
+    "url": "https://www.controlglobal.com/__rss/website-scheduled-content.xml?input=%7B%22sectionAlias%22%3A%22home%22%7D",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "software-dev",
+      "control-software"
+    ]
+  },
+  {
+    "url": "https://accautomation.ca/feed/",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "personal",
+    "tags": [
+      "software-dev",
+      "control-software"
+    ]
+  },
+  {
+    "url": "https://controlstation.com/feed/",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "official",
+    "tags": [
+      "software-dev",
+      "control-software"
+    ]
+  },
+  {
+    "url": "https://www.dragos.com/blog.rss",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "official",
+    "tags": [
+      "software-dev",
+      "control-software"
+    ]
+  },
+  {
+    "url": "https://nature.com/nmat.rss",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "science",
+      "materials-science"
+    ]
+  },
+  {
+    "url": "https://phys.org/rss-feed/chemistry-news/materials-science/",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "science",
+      "materials-science"
+    ]
+  },
+  {
+    "url": "https://news.mit.edu/rss/topic/materials-science-and-engineering",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "official",
+    "tags": [
+      "science",
+      "materials-science"
+    ]
+  },
+  {
+    "url": "https://www.azonano.com/syndication.axd?format=rss",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "science",
+      "materials-science"
+    ]
+  },
+  {
+    "url": "https://www.plasticsmachinerymanufacturing.com/__rss/website-scheduled-content.xml?input=%7B%22sectionAlias%22%3A%22home%22%7D",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "science",
+      "materials-science"
+    ]
+  },
+  {
+    "url": "https://compositesuk.co.uk/feed/",
+    "lang": "en",
+    "region": "GB",
+    "kind": "article",
+    "nature": "official",
+    "tags": [
+      "science",
+      "materials-science"
+    ]
+  },
+  {
+    "url": "https://ctemag.com/feed/",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "technology",
+      "manufacturing"
+    ]
+  },
+  {
+    "url": "https://www.leanblog.org/feed/",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "personal",
+    "tags": [
+      "technology",
+      "manufacturing"
+    ]
+  },
+  {
+    "url": "https://www.canadianmanufacturing.com/feed/",
+    "lang": "en",
+    "region": "CA",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "technology",
+      "manufacturing"
+    ]
+  },
+  {
+    "url": "https://industrytoday.com/feed/",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "technology",
+      "manufacturing"
+    ]
+  },
+  {
+    "url": "https://manufacturinghappyhour.com/feed/",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "technology",
+      "manufacturing"
+    ]
+  },
+  {
+    "url": "https://mixed-news.com/en/feed/",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "technology",
+      "xr"
+    ]
+  },
+  {
+    "url": "https://arinsider.co/feed/",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "technology",
+      "xr"
+    ]
+  },
+  {
+    "url": "https://www.khronos.org/feeds/news_feed",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "official",
+    "tags": [
+      "technology",
+      "xr"
+    ]
+  },
+  {
+    "url": "https://vr.org/feed.xml",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "technology",
+      "xr"
+    ]
+  },
+  {
+    "url": "https://xra.org/feed",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "official",
+    "tags": [
+      "technology",
+      "xr"
+    ]
+  },
+  {
+    "url": "https://www.xrom.in/blog-feed.xml",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "technology",
+      "xr"
+    ]
+  },
+  {
+    "url": "https://blogs.nvidia.cn/feed/",
+    "lang": "zh-Hans",
+    "region": "CN",
+    "kind": "article",
+    "nature": "official",
+    "tags": [
+      "technology",
+      "robotics"
+    ]
+  },
+  {
+    "url": "https://cnx-software.cn/feed/",
+    "lang": "zh-Hans",
+    "region": "CN",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "software-dev",
+      "embedded"
+    ]
+  },
+  {
+    "url": "https://news.nweon.com/feed",
+    "lang": "zh-Hans",
+    "region": "CN",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "technology",
+      "xr"
+    ]
+  },
+  {
+    "url": "https://blog.cavedu.com/feed/",
+    "lang": "zh-Hant",
+    "region": "TW",
+    "kind": "article",
+    "nature": "official",
+    "tags": [
+      "technology",
+      "robotics"
+    ]
+  },
+  {
+    "url": "https://technews.tw/tag/%E6%99%BA%E6%85%A7%E8%A3%BD%E9%80%A0/feed",
+    "lang": "zh-Hant",
+    "region": "TW",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "technology",
+      "automation",
+      "manufacturing"
+    ]
+  },
+  {
+    "url": "https://www.edntaiwan.com/feed/",
+    "lang": "zh-Hant",
+    "region": "TW",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "software-dev",
+      "embedded"
+    ]
+  },
+  {
+    "url": "https://www.sumken.com/rss.xml",
+    "lang": "zh-Hant",
+    "region": "TW",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "science",
+      "materials-science"
+    ]
+  },
+  {
+    "url": "https://profetai.com/feed/",
+    "lang": "zh-Hant",
+    "region": "TW",
+    "kind": "article",
+    "nature": "official",
+    "tags": [
+      "technology",
+      "manufacturing"
+    ]
+  },
+  {
+    "url": "https://technews.tw/tag/%E5%85%88%E9%80%B2%E5%B0%81%E8%A3%9D/feed/",
+    "lang": "zh-Hant",
+    "region": "TW",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "technology",
+      "manufacturing"
+    ]
+  },
+  {
+    "url": "https://technews.tw/tag/%E6%99%BA%E6%85%A7%E7%9C%BC%E9%8F%A1/feed/",
+    "lang": "zh-Hant",
+    "region": "TW",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "technology",
+      "xr"
+    ]
+  },
+  {
+    "url": "https://drone.jp/feed",
+    "lang": "ja",
+    "region": "JP",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "technology",
+      "robotics"
+    ]
+  },
+  {
+    "url": "https://qiita.com/tags/ros2/feed",
+    "lang": "ja",
+    "region": "JP",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "technology",
+      "robotics"
+    ]
+  },
+  {
+    "url": "https://deviceplus.jp/feed",
+    "lang": "ja",
+    "region": "JP",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "technology",
+      "robotics"
+    ]
+  },
+  {
+    "url": "https://zenn.dev/topics/3dprinter/feed",
+    "lang": "ja",
+    "region": "JP",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "technology",
+      "additive-manufacturing"
+    ]
+  },
+  {
+    "url": "https://rss.itmedia.co.jp/rss/2.0/mn_fa.xml",
+    "lang": "ja",
+    "region": "JP",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "technology",
+      "automation",
+      "manufacturing"
+    ]
+  },
+  {
+    "url": "https://rss.itmedia.co.jp/rss/2.0/mn_mecha.xml",
+    "lang": "ja",
+    "region": "JP",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "technology",
+      "mechanical-engineering"
+    ]
+  },
+  {
+    "url": "https://www.kousakukikai.tech/feed/",
+    "lang": "ja",
+    "region": "JP",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "technology",
+      "mechanical-engineering",
+      "manufacturing"
+    ]
+  },
+  {
+    "url": "https://toragi.cqpub.co.jp/feed/",
+    "lang": "ja",
+    "region": "JP",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "software-dev",
+      "embedded"
+    ]
+  },
+  {
+    "url": "https://rss.itmedia.co.jp/rss/2.0/mn_embedded.xml",
+    "lang": "ja",
+    "region": "JP",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "software-dev",
+      "embedded"
+    ]
+  },
+  {
+    "url": "https://qiita.com/tags/%E5%88%B6%E5%BE%A1%E5%B7%A5%E5%AD%A6/feed",
+    "lang": "ja",
+    "region": "JP",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "software-dev",
+      "control-software"
+    ]
+  },
+  {
+    "url": "https://qiita.com/tags/matlab/feed",
+    "lang": "ja",
+    "region": "JP",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "software-dev",
+      "control-software"
+    ]
+  },
+  {
+    "url": "https://www.moguravr.com/feed/",
+    "lang": "ja",
+    "region": "JP",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "technology",
+      "xr"
+    ]
+  },
+  {
+    "url": "https://zenn.dev/topics/xr/feed",
+    "lang": "ja",
+    "region": "JP",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "technology",
+      "xr"
+    ]
+  },
+  {
+    "url": "https://www.roboterwelt.de/feed.xml",
+    "lang": "de",
+    "region": "",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "technology",
+      "robotics"
+    ]
+  },
+  {
+    "url": "https://automationspraxis.industrie.de/feed",
+    "lang": "de",
+    "region": "",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "technology",
+      "automation"
+    ]
+  },
+  {
+    "url": "https://kem.industrie.de/feed/",
+    "lang": "de",
+    "region": "",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "technology",
+      "mechanical-engineering"
+    ]
+  },
+  {
+    "url": "https://www.chemie.de/news/rss/",
+    "lang": "de",
+    "region": "",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "science",
+      "materials-science"
+    ]
+  },
+  {
+    "url": "https://www.maschinenmarkt.vogel.de/rss/news.xml",
+    "lang": "de",
+    "region": "",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "technology",
+      "manufacturing"
+    ]
+  },
+  {
+    "url": "https://www.industrial-explorer.de/rss/news.xml",
+    "lang": "de",
+    "region": "",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "technology",
+      "manufacturing"
+    ]
+  },
+  {
+    "url": "https://www.automaticaeinstrumentacion.com/feed/all",
+    "lang": "es",
+    "region": "",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "technology",
+      "automation"
+    ]
+  },
+  {
+    "url": "https://www.plastico.com/rss",
+    "lang": "es",
+    "region": "",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "science",
+      "materials-science"
+    ]
+  },
+  {
+    "url": "https://automazione-plus.it/feed/",
+    "lang": "it",
+    "region": "IT",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "technology",
+      "automation"
+    ]
+  },
+  {
+    "url": "https://www.ilprogettistaindustriale.it/feed/",
+    "lang": "it",
+    "region": "IT",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "technology",
+      "mechanical-engineering"
+    ]
+  },
+  {
+    "url": "https://www.techmec.it/feed/",
+    "lang": "it",
+    "region": "IT",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "technology",
+      "manufacturing"
+    ]
+  },
+  {
+    "url": "https://blogdaengenharia.com/feed/",
+    "lang": "pt-BR",
+    "region": "BR",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "technology",
+      "mechanical-engineering"
+    ]
+  },
+  {
+    "url": "https://www.usinagem-brasil.com.br/feed/",
+    "lang": "pt-BR",
+    "region": "BR",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "technology",
+      "manufacturing"
+    ]
+  },
+  {
+    "url": "https://automationindo.com/feed/",
+    "lang": "id",
+    "region": "ID",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "technology",
+      "automation"
+    ]
+  },
+  {
+    "url": "https://www.therobotreport.com/feed/",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "technology",
+      "robotics"
+    ]
+  },
+  {
+    "url": "https://dronedj.com/feed/",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "technology",
+      "robotics"
+    ]
+  },
+  {
+    "url": "https://www.humanoidsdaily.com/feed.xml",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "technology",
+      "robotics"
+    ]
+  },
+  {
+    "url": "https://foxglove.dev/rss.xml",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "official",
+    "tags": [
+      "technology",
+      "robotics"
+    ]
+  },
+  {
+    "url": "https://www.weeklyrobotics.com/atom.xml",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "technology",
+      "robotics"
+    ]
+  },
+  {
+    "url": "https://techcrunch.com/category/robotics/feed/",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "technology",
+      "robotics"
+    ]
+  },
+  {
+    "url": "https://3dprintingindustry.com/feed/",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "technology",
+      "additive-manufacturing"
+    ]
+  },
+  {
+    "url": "https://www.makerbot.com/feed/",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "official",
+    "tags": [
+      "technology",
+      "additive-manufacturing"
+    ]
+  },
+  {
+    "url": "https://manufactur3dmag.com/rss/",
+    "lang": "en",
+    "region": "IN",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "technology",
+      "additive-manufacturing"
+    ]
+  },
+  {
+    "url": "https://hackaday.com/category/3d-printer-hacks/feed",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "technology",
+      "additive-manufacturing"
+    ]
+  },
+  {
+    "url": "https://www.automationmag.com/feed/",
+    "lang": "en",
+    "region": "CA",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "technology",
+      "automation"
+    ]
+  },
+  {
+    "url": "https://www.dcvelocity.com/feeds/feed.rss",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "technology",
+      "automation"
+    ]
+  },
+  {
+    "url": "https://www.rtinsights.com/feed/",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "technology",
+      "automation"
+    ]
+  },
+  {
+    "url": "https://logisticsviewpoints.com/feed/",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "technology",
+      "automation"
+    ]
+  },
+  {
+    "url": "https://www.imveurope.com/rss.xml",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "technology",
+      "automation"
+    ]
+  },
+  {
+    "url": "https://mechanical-engineering.com/rss/",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "technology",
+      "mechanical-engineering"
+    ]
+  },
+  {
+    "url": "https://www.turbomachinerymag.com/rss.xml",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "technology",
+      "mechanical-engineering"
+    ]
+  },
+  {
+    "url": "https://sciencedaily.com/rss/matter_energy/engineering.xml",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "technology",
+      "mechanical-engineering"
+    ]
+  },
+  {
+    "url": "https://fractory.com/feed/",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "official",
+    "tags": [
+      "technology",
+      "mechanical-engineering",
+      "manufacturing"
+    ]
+  },
+  {
+    "url": "https://newatlas.com/engineering/index.rss",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "technology",
+      "mechanical-engineering"
+    ]
+  },
+  {
+    "url": "https://blogs.sw.siemens.com/simcenter/feed/",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "official",
+    "tags": [
+      "technology",
+      "mechanical-engineering"
+    ]
+  },
+  {
+    "url": "https://www.fidelisfea.com/feed",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "official",
+    "tags": [
+      "technology",
+      "mechanical-engineering"
+    ]
+  },
+  {
+    "url": "https://www.beningo.com/feed/",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "personal",
+    "tags": [
+      "software-dev",
+      "embedded"
+    ]
+  },
+  {
+    "url": "https://www.allaboutcircuits.com/rss/",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "software-dev",
+      "embedded"
+    ]
+  },
+  {
+    "url": "https://developer.arm.com/community/rss",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "official",
+    "tags": [
+      "software-dev",
+      "embedded"
+    ]
+  },
+  {
+    "url": "https://www.yoctoproject.org/feed/",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "official",
+    "tags": [
+      "software-dev",
+      "embedded"
+    ]
+  },
+  {
+    "url": "https://www.electronicsweekly.com/feed/",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "software-dev",
+      "embedded"
+    ]
+  },
+  {
+    "url": "https://www.collabora.com/newsroom-rss-feed.rss",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "official",
+    "tags": [
+      "software-dev",
+      "embedded"
+    ]
+  },
+  {
+    "url": "https://embeddedinn.com/feed.xml",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "personal",
+    "tags": [
+      "software-dev",
+      "embedded"
+    ]
+  },
+  {
+    "url": "https://www.qt.io/blog/rss.xml",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "official",
+    "tags": [
+      "software-dev",
+      "embedded"
+    ]
+  },
+  {
+    "url": "https://circuitdigest.com/rss.xml",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "software-dev",
+      "embedded"
+    ]
+  },
+  {
+    "url": "https://controllerstech.com/feed/",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "software-dev",
+      "embedded"
+    ]
+  },
+  {
+    "url": "https://www.realpars.com/blog/rss.xml",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "software-dev",
+      "control-software"
+    ]
+  },
+  {
+    "url": "https://blogs.mathworks.com/simulink/feed/",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "official",
+    "tags": [
+      "software-dev",
+      "control-software"
+    ]
+  },
+  {
+    "url": "https://blog.opto22.com/optoblog/rss.xml",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "official",
+    "tags": [
+      "software-dev",
+      "control-software"
+    ]
+  },
+  {
+    "url": "https://waterfall-security.com/feed/",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "official",
+    "tags": [
+      "software-dev",
+      "control-software"
+    ]
+  },
+  {
+    "url": "https://nature.com/natrevmats.rss",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "science",
+      "materials-science"
+    ]
+  },
+  {
+    "url": "https://sciencedaily.com/rss/matter_energy/materials_science.xml",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "science",
+      "materials-science"
+    ]
+  },
+  {
+    "url": "https://nanowerk.com/nwfeedcomplete.xml",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "science",
+      "materials-science"
+    ]
+  },
+  {
+    "url": "https://www.plasticsengineering.org/feed/",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "science",
+      "materials-science"
+    ]
+  },
+  {
+    "url": "https://rubberworld.com/feed/",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "science",
+      "materials-science"
+    ]
+  },
+  {
+    "url": "https://acmanet.org/feed/",
+    "lang": "en",
+    "region": "US",
+    "kind": "article",
+    "nature": "official",
+    "tags": [
+      "science",
+      "materials-science"
+    ]
+  },
+  {
+    "url": "https://www.americanmachinist.com/__rss/website-scheduled-content.xml?input=%7B%22sectionAlias%22%3A%22home%22%7D",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "technology",
+      "manufacturing"
+    ]
+  },
+  {
+    "url": "https://blog.gembaacademy.com/feed/podcast/",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "technology",
+      "manufacturing"
+    ]
+  },
+  {
+    "url": "https://www.themachinist.in/feed/rss",
+    "lang": "en",
+    "region": "IN",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "technology",
+      "manufacturing"
+    ]
+  },
+  {
+    "url": "https://www.nist.gov/blogs/manufacturing-innovation-blog/rss.xml",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "official",
+    "tags": [
+      "technology",
+      "manufacturing"
+    ]
+  },
+  {
+    "url": "https://semiengineering.com/feed/",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "technology",
+      "manufacturing"
+    ]
+  },
+  {
+    "url": "https://industryeurope.com/api/rss/content.rss",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "technology",
+      "manufacturing"
+    ]
+  },
+  {
+    "url": "https://www.semiconductor-digest.com/feed/",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "technology",
+      "manufacturing"
+    ]
+  },
+  {
+    "url": "https://arvrtips.com/feed/",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "technology",
+      "xr"
+    ]
+  },
+  {
+    "url": "https://skarredghost.com/feed/",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "personal",
+    "tags": [
+      "technology",
+      "xr"
+    ]
+  },
+  {
+    "url": "https://developers.meta.com/vr/blog/rss",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "official",
+    "tags": [
+      "technology",
+      "xr"
+    ]
+  },
+  {
+    "url": "https://kguttag.com/feed/",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "personal",
+    "tags": [
+      "technology",
+      "xr"
+    ]
+  },
+  {
+    "url": "https://techcrunch.com/tag/ar/feed/",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "technology",
+      "xr"
+    ]
+  },
+  {
+    "url": "https://amreference.com/feed/",
+    "lang": "zh-Hans",
+    "region": "CN",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "technology",
+      "additive-manufacturing"
+    ]
+  },
+  {
+    "url": "https://whycan.com/extern.php?action=feed&fid=4&type=atom",
+    "lang": "zh-Hans",
+    "region": "CN",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "software-dev",
+      "embedded"
+    ]
+  },
+  {
+    "url": "https://vrtuoluo.cn/rss",
+    "lang": "zh-Hans",
+    "region": "CN",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "technology",
+      "xr"
+    ]
+  },
+  {
+    "url": "https://blogs.nvidia.com.tw/feed/",
+    "lang": "zh-Hant",
+    "region": "TW",
+    "kind": "article",
+    "nature": "official",
+    "tags": [
+      "technology",
+      "robotics"
+    ]
+  },
+  {
+    "url": "https://www.2cm.com.tw/feed/",
+    "lang": "zh-Hant",
+    "region": "TW",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "software-dev",
+      "embedded"
+    ]
+  },
+  {
+    "url": "https://technews.tw/category/cutting-edge/%E6%9D%90%E6%96%99/feed/",
+    "lang": "zh-Hant",
+    "region": "TW",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "science",
+      "materials-science"
+    ]
+  },
+  {
+    "url": "https://technews.tw/tag/%E7%9F%B3%E5%A2%A8%E7%83%AF/feed/",
+    "lang": "zh-Hant",
+    "region": "TW",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "science",
+      "materials-science"
+    ]
+  },
+  {
+    "url": "https://technews.tw/tag/vision-pro/feed/",
+    "lang": "zh-Hant",
+    "region": "TW",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "technology",
+      "xr"
+    ]
+  },
+  {
+    "url": "https://dronetribune.jp/feed/",
+    "lang": "ja",
+    "region": "JP",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "technology",
+      "robotics"
+    ]
+  },
+  {
+    "url": "https://zenn.dev/topics/ros2/feed",
+    "lang": "ja",
+    "region": "JP",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "technology",
+      "robotics"
+    ]
+  },
+  {
+    "url": "https://i-maker.jp/blog/feed/",
+    "lang": "ja",
+    "region": "JP",
+    "kind": "article",
+    "nature": "official",
+    "tags": [
+      "technology",
+      "additive-manufacturing"
+    ]
+  },
+  {
+    "url": "https://qiita.com/tags/3d%E3%83%97%E3%83%AA%E3%83%B3%E3%82%BF%E3%83%BC/feed",
+    "lang": "ja",
+    "region": "JP",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "technology",
+      "additive-manufacturing"
+    ]
+  },
+  {
+    "url": "https://iotnews.jp/feed",
+    "lang": "ja",
+    "region": "JP",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "technology",
+      "automation"
+    ]
+  },
+  {
+    "url": "https://qiita.com/tags/cae/feed",
+    "lang": "ja",
+    "region": "JP",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "technology",
+      "mechanical-engineering"
+    ]
+  },
+  {
+    "url": "https://rss.itmedia.co.jp/rss/2.0/edn.xml",
+    "lang": "ja",
+    "region": "JP",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "software-dev",
+      "embedded"
+    ]
+  },
+  {
+    "url": "https://lab.seeed.co.jp/feed",
+    "lang": "ja",
+    "region": "JP",
+    "kind": "article",
+    "nature": "official",
+    "tags": [
+      "software-dev",
+      "embedded"
+    ]
+  },
+  {
+    "url": "https://zenn.dev/topics/esp32/feed",
+    "lang": "ja",
+    "region": "JP",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "software-dev",
+      "embedded"
+    ]
+  },
+  {
+    "url": "https://zenn.dev/topics/plc/feed",
+    "lang": "ja",
+    "region": "JP",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "software-dev",
+      "control-software"
+    ]
+  },
+  {
+    "url": "https://plastics-japan.com/feed",
+    "lang": "ja",
+    "region": "JP",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "science",
+      "materials-science"
+    ]
+  },
+  {
+    "url": "https://vrinside.jp/feed/",
+    "lang": "ja",
+    "region": "JP",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "technology",
+      "xr"
+    ]
+  },
+  {
+    "url": "https://bibinbaleo.hatenablog.com/feed",
+    "lang": "ja",
+    "region": "JP",
+    "kind": "article",
+    "nature": "personal",
+    "tags": [
+      "technology",
+      "xr"
+    ]
+  },
+  {
+    "url": "https://www.3d-grenzenlos.de/feed/",
+    "lang": "de",
+    "region": "",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "technology",
+      "additive-manufacturing"
+    ]
+  },
+  {
+    "url": "https://www.konstruktionspraxis.vogel.de/rss/news.xml",
+    "lang": "de",
+    "region": "",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "technology",
+      "mechanical-engineering"
+    ]
+  },
+  {
+    "url": "https://www.vdi-nachrichten.com/feed/",
+    "lang": "de",
+    "region": "",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "technology",
+      "mechanical-engineering"
+    ]
+  },
+  {
+    "url": "https://werkstoffzeitschrift.de/feed/",
+    "lang": "de",
+    "region": "",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "science",
+      "materials-science"
+    ]
+  },
+  {
+    "url": "https://mav.industrie.de/feed",
+    "lang": "de",
+    "region": "",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "technology",
+      "manufacturing"
+    ]
+  },
+  {
+    "url": "https://www.augmented-reality.fr/feed/",
+    "lang": "fr",
+    "region": "",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "technology",
+      "xr"
+    ]
+  },
+  {
+    "url": "https://www.ingenierosindustriales.com/feed/",
+    "lang": "es",
+    "region": "",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "technology",
+      "mechanical-engineering"
+    ]
+  },
+  {
+    "url": "https://mundoplast.com/feed/",
+    "lang": "es",
+    "region": "",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "science",
+      "materials-science"
+    ]
+  },
+  {
+    "url": "https://www.automazionenews.it/feed/",
+    "lang": "it",
+    "region": "IT",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "technology",
+      "automation"
+    ]
+  },
+  {
+    "url": "https://it.emcelettronica.com/feed",
+    "lang": "it",
+    "region": "IT",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "software-dev",
+      "embedded"
+    ]
+  },
+  {
+    "url": "https://www.vr-italia.org/feed/",
+    "lang": "it",
+    "region": "IT",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "technology",
+      "xr"
+    ]
+  },
+  {
+    "url": "https://plasticovirtual.com.br/feed/",
+    "lang": "pt-BR",
+    "region": "BR",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "science",
+      "materials-science"
+    ]
+  },
+  {
+    "url": "https://cdn.irobotnews.com/rss/gn_rss_allArticle.xml",
+    "lang": "ko",
+    "region": "KR",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "technology",
+      "robotics"
+    ]
+  },
+  {
+    "url": "https://www.stendustri.com.tr/rss",
+    "lang": "tr",
+    "region": "TR",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "technology",
+      "manufacturing"
+    ]
+  },
+  {
+    "url": "https://3dmart.com.tw/blogs/news.atom",
+    "lang": "zh-Hant",
+    "region": "TW",
+    "kind": "article",
+    "nature": "official",
+    "tags": [
+      "technology",
+      "additive-manufacturing"
+    ]
+  },
+  {
+    "url": "https://www.3dpbase.com/feed/",
+    "lang": "zh-Hant",
+    "region": "TW",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "technology",
+      "additive-manufacturing"
+    ]
+  },
+  {
+    "url": "https://mingshiuan.blogspot.com/feeds/posts/default",
+    "lang": "zh-Hant",
+    "region": "TW",
+    "kind": "article",
+    "nature": "personal",
+    "tags": [
+      "technology",
+      "additive-manufacturing"
     ]
   }
 ]

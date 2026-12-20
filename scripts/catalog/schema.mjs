@@ -38,6 +38,8 @@ const EXTRA_REGION_LANGS = {
   LB: ["ar"], SY: ["ar"], IL: ["ar"], SN: ["fr"], CM: ["fr", "en"], BF: ["fr"], ML: ["fr"], BJ: ["fr"], EE: ["ru"], LV: ["ru"], LT: ["ru"], KE: ["sw", "en"], TZ: ["sw", "en"], PK: ["ur", "en"], BD: ["bn", "en"],
   AE: ["en"], MY: ["en"], GH: ["en"], LK: ["en"], JM: ["en"], UG: ["en"], RW: ["en"], ZM: ["en"], ZW: ["en"], NA: ["en"], MW: ["en"], BZ: ["en"],
   TT: ["en"], BB: ["en"], BS: ["en"], GY: ["en"], LC: ["en"], FJ: ["en"], PG: ["en"], MT: ["en"], MV: ["en"],
+  EC: ["es"], UY: ["es"], VE: ["es"], BO: ["es"], PY: ["es"], CR: ["es"], PA: ["es"], GT: ["es"], SV: ["es"], HN: ["es"], DO: ["es"], CU: ["es"], PR: ["es"],
+  DZ: ["ar", "fr"], TN: ["ar", "fr"], KW: ["ar"], IQ: ["ar"], PS: ["ar"], SD: ["ar"], CD: ["fr"], MG: ["fr"], MZ: ["pt-BR", "en"], HT: ["fr"],
 };
 /** 国 → その国で読まれる言語（MAIN_REGIONS の逆と、上の補い） */
 export function langsOfRegion(region) {

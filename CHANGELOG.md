@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.41.0 — 2026-12-20
+
+- **Nine engineering topics to add as columns:** Robotics, 3D printing, Automation, Mechanical engineering, Manufacturing engineering, XR (VR, AR and MR), Embedded software, Control software and Materials science. They come with over 360 feeds, mostly in English, then Japanese and Chinese.
+- Over 300 more feeds from well-known media in Spanish, Portuguese, German, French, Arabic, Hindi, Indonesian, Korean and Italian, such as La Vanguardia, Folha de S.Paulo, Kicker, Le Parisien, Okaz, Dainik Jagran, Tribunnews, Chosun Biz and Corriere della Sera.
+- 23 more countries and regions can be chosen in the language and region settings, mostly in Latin America, the Middle East and Africa.
+- Fixed: suggested feeds included at most one video channel, often one that did not fit the topic. All video channels in the catalog can now be suggested.
+
 ## 0.40.0 — 2026-12-20
 
 - Many more English feeds, above all for the topics added in 0.37–0.39 (instruments, marketing, crypto, badminton, jazz, gardening, baseball and more).
