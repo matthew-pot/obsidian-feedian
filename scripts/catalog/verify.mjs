@@ -54,6 +54,8 @@ async function check(entry) {
     res.title = first(/<title[^>]*>([\s\S]*?)<\/title>/i, head);
     // YouTube の再生リスト（UULF…）の題は "Videos" などなので、チャンネルの名前を使う
     if (/youtube\.com\/feeds/.test(entry.url)) res.title = first(/<author>\s*<name>([\s\S]*?)<\/name>/i, head) || res.title;
+    // 候補に題が書いてあれば、それを使う（フィードの題が別の言語だったり、どの媒体か分からなかったりするとき）
+    if (entry.title) res.title = entry.title;
     res.siteUrl =
       kind === "atom"
         ? (/<link[^>]*rel=["']alternate["'][^>]*href=["']([^"']+)/i.exec(head) ?? /<link[^>]*href=["']([^"']+)["'](?![^>]*rel=["']self)/i.exec(head) ?? [])[1] ?? ""

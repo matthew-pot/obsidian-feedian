@@ -1,5 +1,5 @@
 {
-  "version": "2026-12-20T03:20:16.483Z",
+  "version": "2026-12-20T05:05:22.000Z",
   "feeds": [
     {
       "id": "3arrafni-com-feed-xml",
@@ -14486,6 +14486,25 @@
       "failures": 0
     },
     {
+      "id": "english-hani-co-kr-rss-english-edition",
+      "url": "https://english.hani.co.kr/rss/english_edition/",
+      "title": "The Hankyoreh (English)",
+      "siteUrl": "https://www.hani.co.kr/arti/english_edition",
+      "lang": "en",
+      "region": "KR",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "politics-society",
+        "general-news"
+      ],
+      "fulltext": "page",
+      "status": "trial",
+      "addedAt": "2026-12-20",
+      "lastPublished": null,
+      "failures": 0
+    },
+    {
       "id": "entertainment-inquirer-net-feed",
       "url": "https://entertainment.inquirer.net/feed",
       "title": "Inquirer Entertainment",
@@ -15211,6 +15230,27 @@
       "status": "trial",
       "addedAt": "2026-12-13",
       "lastPublished": "2026-12-14",
+      "failures": 0
+    },
+    {
+      "id": "feedburner-com-rsscna-engnews",
+      "url": "https://feeds.feedburner.com/rsscna/engnews",
+      "title": "Focus Taiwan (CNA English News)",
+      "siteUrl": "https://focustaiwan.tw/news",
+      "lang": "en",
+      "region": "TW",
+      "kind": "article",
+      "nature": "media",
+      "ownership": "public",
+      "tags": [
+        "politics-society",
+        "general-news"
+      ],
+      "fulltext": "page",
+      "perDay": 19,
+      "status": "trial",
+      "addedAt": "2026-12-20",
+      "lastPublished": "2026-12-19",
       "failures": 0
     },
     {
@@ -19174,6 +19214,26 @@
       "failures": 0
     },
     {
+      "id": "japannews-yomiuri-co-jp-feed",
+      "url": "https://japannews.yomiuri.co.jp/feed/",
+      "title": "The Japan News (Yomiuri Shimbun)",
+      "siteUrl": "https://japannews.yomiuri.co.jp",
+      "lang": "en",
+      "region": "JP",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "politics-society",
+        "general-news"
+      ],
+      "fulltext": "page",
+      "perDay": 18.4,
+      "status": "trial",
+      "addedAt": "2026-12-20",
+      "lastPublished": "2026-12-20",
+      "failures": 0
+    },
+    {
       "id": "japantimes-co-jp-feed",
       "url": "https://www.japantimes.co.jp/feed/",
       "title": "Latest articles - The Japan Times",
@@ -20016,6 +20076,46 @@
       "status": "trial",
       "addedAt": "2026-12-13",
       "lastPublished": "2026-12-09",
+      "failures": 0
+    },
+    {
+      "id": "koreaherald-com-rss-newsall",
+      "url": "https://www.koreaherald.com/rss/newsAll",
+      "title": "The Korea Herald",
+      "siteUrl": "https://www.koreaherald.com/",
+      "lang": "en",
+      "region": "KR",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "politics-society",
+        "general-news"
+      ],
+      "fulltext": "page",
+      "perDay": 25.1,
+      "status": "trial",
+      "addedAt": "2026-12-20",
+      "lastPublished": "2026-12-20",
+      "failures": 0
+    },
+    {
+      "id": "koreatimes-co-kr-k-allnews-xml",
+      "url": "https://feed.koreatimes.co.kr/k/allnews.xml",
+      "title": "The Korea Times",
+      "siteUrl": "https://feed.koreatimes.co.kr/k/allnews.xml",
+      "lang": "en",
+      "region": "KR",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "politics-society",
+        "general-news"
+      ],
+      "fulltext": "page",
+      "perDay": 22,
+      "status": "trial",
+      "addedAt": "2026-12-20",
+      "lastPublished": "2026-12-20",
       "failures": 0
     },
     {
@@ -21071,6 +21171,26 @@
       "status": "trial",
       "addedAt": "2026-12-20",
       "lastPublished": "2026-12-15",
+      "failures": 0
+    },
+    {
+      "id": "mainichi-jp-rss-etc-english-latest-rss",
+      "url": "https://mainichi.jp/rss/etc/english_latest.rss",
+      "title": "The Mainichi (English)",
+      "siteUrl": "https://mainichi.jp/english/",
+      "lang": "en",
+      "region": "JP",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "politics-society",
+        "general-news"
+      ],
+      "fulltext": "page",
+      "perDay": 19,
+      "status": "trial",
+      "addedAt": "2026-12-20",
+      "lastPublished": "2026-12-20",
       "failures": 0
     },
     {
@@ -30519,6 +30639,26 @@
       "status": "trial",
       "addedAt": "2026-12-19",
       "lastPublished": "2026-12-18",
+      "failures": 0
+    },
+    {
+      "id": "taipeitimes-com-xml-index-rss",
+      "url": "https://www.taipeitimes.com/xml/index.rss",
+      "title": "Taipei Times",
+      "siteUrl": "https://www.taipeitimes.com/",
+      "lang": "en",
+      "region": "TW",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "politics-society",
+        "general-news"
+      ],
+      "fulltext": "page",
+      "perDay": 44,
+      "status": "trial",
+      "addedAt": "2026-12-20",
+      "lastPublished": "2026-12-20",
       "failures": 0
     },
     {
@@ -58497,25 +58637,6 @@
       "failures": 0
     },
     {
-      "id": "nippon-com-ja-feed",
-      "url": "https://www.nippon.com/ja/feed/",
-      "title": "nippon.com",
-      "siteUrl": "https://www.nippon.com/ja/",
-      "lang": "ja",
-      "region": "JP",
-      "kind": "article",
-      "nature": "media",
-      "tags": [
-        "politics-society",
-        "culture-humanities"
-      ],
-      "fulltext": "page",
-      "status": "trial",
-      "addedAt": "2026-12-14",
-      "lastPublished": "2026-12-14",
-      "failures": 0
-    },
-    {
       "id": "nli-research-co-jp-rss",
       "url": "https://www.nli-research.co.jp/rss/",
       "title": "ニッセイ基礎研究所",
@@ -60023,6 +60144,26 @@
       "perDay": 1.1,
       "status": "trial",
       "addedAt": "2026-12-19",
+      "lastPublished": "2026-12-18",
+      "failures": 0
+    },
+    {
+      "id": "youtube-com-feeds-videos-xml",
+      "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULFdcEhhmXDVrKTukbKqnC5bw",
+      "title": "読売新聞オンライン動画",
+      "siteUrl": "http://www.youtube.com/feeds/videos.xml?playlist_id=UULFdcEhhmXDVrKTukbKqnC5bw",
+      "lang": "ja",
+      "region": "JP",
+      "kind": "video",
+      "nature": "media",
+      "tags": [
+        "politics-society",
+        "general-news"
+      ],
+      "fulltext": "feed",
+      "perDay": 3.6,
+      "status": "trial",
+      "addedAt": "2026-12-20",
       "lastPublished": "2026-12-18",
       "failures": 0
     },

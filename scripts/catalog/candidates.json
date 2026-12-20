@@ -19592,17 +19592,6 @@
     ]
   },
   {
-    "url": "https://www.nippon.com/ja/feed/",
-    "lang": "ja",
-    "region": "JP",
-    "kind": "article",
-    "nature": "media",
-    "tags": [
-      "politics-society",
-      "culture-humanities"
-    ]
-  },
-  {
     "url": "https://gihyo.jp/feed/rss2",
     "lang": "ja",
     "region": "",
@@ -39628,5 +39617,101 @@
       "house",
       "tech-house"
     ]
+  },
+  {
+    "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULFdcEhhmXDVrKTukbKqnC5bw",
+    "lang": "ja",
+    "region": "JP",
+    "kind": "video",
+    "nature": "media",
+    "tags": [
+      "politics-society",
+      "general-news"
+    ]
+  },
+  {
+    "url": "https://japannews.yomiuri.co.jp/feed/",
+    "lang": "en",
+    "region": "JP",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "politics-society",
+      "general-news"
+    ],
+    "title": "The Japan News (Yomiuri Shimbun)"
+  },
+  {
+    "url": "https://mainichi.jp/rss/etc/english_latest.rss",
+    "lang": "en",
+    "region": "JP",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "politics-society",
+      "general-news"
+    ],
+    "title": "The Mainichi (English)"
+  },
+  {
+    "url": "https://feed.koreatimes.co.kr/k/allnews.xml",
+    "lang": "en",
+    "region": "KR",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "politics-society",
+      "general-news"
+    ],
+    "title": "The Korea Times"
+  },
+  {
+    "url": "https://www.koreaherald.com/rss/newsAll",
+    "lang": "en",
+    "region": "KR",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "politics-society",
+      "general-news"
+    ],
+    "title": "The Korea Herald"
+  },
+  {
+    "url": "https://english.hani.co.kr/rss/english_edition/",
+    "lang": "en",
+    "region": "KR",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "politics-society",
+      "general-news"
+    ],
+    "title": "The Hankyoreh (English)"
+  },
+  {
+    "url": "https://www.taipeitimes.com/xml/index.rss",
+    "lang": "en",
+    "region": "TW",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "politics-society",
+      "general-news"
+    ],
+    "title": "Taipei Times"
+  },
+  {
+    "url": "https://feeds.feedburner.com/rsscna/engnews",
+    "lang": "en",
+    "region": "TW",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "politics-society",
+      "general-news"
+    ],
+    "title": "Focus Taiwan (CNA English News)",
+    "ownership": "public"
   }
 ]
