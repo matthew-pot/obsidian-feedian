@@ -292,25 +292,6 @@
   font-weight: 700;
   color: var(--text-faint);
 }
-.feedian-overlay {
-  position: absolute;
-  inset: 0;
-  padding: 10px 12px;
-  background: rgba(0, 0, 0, 0.72);
-  color: #fff;
-  font-size: var(--font-ui-smaller);
-  line-height: 1.5;
-  overflow: hidden;
-  display: -webkit-box;
-  -webkit-line-clamp: 7;
-  -webkit-box-orient: vertical;
-  opacity: 0;
-  transition: opacity 0.15s ease;
-}
-.feedian-card:hover .feedian-overlay,
-.feedian-card:focus-visible .feedian-overlay {
-  opacity: 1;
-}
 .feedian-badge {
   position: absolute;
   display: flex;
@@ -698,7 +679,6 @@
 
 /* アラビア語など右から左に書く言語 */
 .feedian-card-title,
-.feedian-overlay,
 .feedian-article-title,
 .feedian-article-body {
   unicode-bidi: plaintext;
@@ -869,9 +849,6 @@
 .feedian-compact .feedian-thumb-placeholder {
   font-size: 1.1em;
 }
-.feedian-compact .feedian-overlay {
-  display: none;
-}
 .feedian-compact .feedian-card-text {
   flex: 1 1 auto;
   min-width: 0;
@@ -914,7 +891,7 @@
   gap: 8px;
 }
 
-/* カードの吹き出し：題の全文。細長いカードでは概要文もまとめて出す */
+/* カードの吹き出し：題の全文と概要文 */
 .feedian-tip {
   position: fixed;
   z-index: var(--layer-tooltip);
@@ -924,7 +901,9 @@
   max-width: calc(100vw - 16px);
   padding: 10px 12px;
   border-radius: var(--radius-m);
-  background: var(--background-primary);
+  /* 後ろが透けて見える。文字は薄くせず、後ろをぼかして読みやすくする */
+  background: color-mix(in srgb, var(--background-primary) 68%, transparent);
+  backdrop-filter: blur(8px);
   border: 1px solid var(--background-modifier-border);
   box-shadow: var(--shadow-s);
   color: var(--text-normal);
@@ -936,6 +915,18 @@
 }
 .feedian-tip.is-shown {
   visibility: visible;
+}
+/* 暗い表示：後ろが白い画像でも文字が読めるよう、透ける分の明るさを抑える */
+.theme-dark .feedian-tip {
+  backdrop-filter: blur(8px) brightness(0.6);
+}
+/* OS で「透明度を下げる」を選んでいるときは、透けさせない */
+@media (prefers-reduced-transparency: reduce) {
+  .feedian-tip,
+  .theme-dark .feedian-tip {
+    background: var(--background-primary);
+    backdrop-filter: none;
+  }
 }
 /* 題は省略しない */
 .feedian-tip-title {

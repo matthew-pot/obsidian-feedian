@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.47.1 — 2026-12-21
+
+- **Large cards now show the summary in a popup too.** It used to cover the image. As with compact cards, pointing anywhere on the card shows the full title and the summary together.
+- **The popup laps over just one side of the card**, so it hides little of the other cards in the column, and the line with the feed's name and the icon stays visible. Its background is translucent, unless your system is set to reduce transparency. If there is no room on either side, for example with a single column, it appears below or above the card.
+- **Selecting a card with the keys shows the same popup**, in both card styles. Compact cards used to show nothing.
+- **Long titles are no longer cut.** Feedian read the title from the note's file name, which ends at 80 characters. For longer titles it now keeps the whole title in the note's `full_title` property. Articles you already have get it at the next refresh if they are still in the feed.
+
 ## 0.47.0 — 2026-12-21
 
 - **An icon on every card opens the original article.** It is at the right end of the line with the feed's name and the time, in both card styles. It does the same as the V key: the article opens in the browser chosen in the settings. Clicking anywhere else on the card still opens the article in Feedian.

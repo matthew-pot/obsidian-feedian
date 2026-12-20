@@ -9,7 +9,8 @@ import bundledSearchOnly from "../catalog/search-only.json";
 import type { ArticleMeta, FeedianData, FeedianSettings, Rating, Subscription } from "./types";
 import { defaultSettings, FeedianSettingTab } from "./settings";
 import { I18n, contentLangFor } from "./i18n";
-import { ArticleStore, safeName } from "./store";
+import { ArticleStore } from "./store";
+import { articleTitle, safeName, titleIsCut } from "./names";
 import { originalNote } from "./original-note";
 import { parseXSource, xReady, xSourceUrl, isXUrl, fetchXPosts, xMe, xUserByName, xListName, compareIds, rememberNames, XError, xMinutes, type XSource, type XFetcher } from "./feeds/x";
 import { XMeter } from "./feeds/x-spend";
@@ -2302,7 +2303,13 @@ export default class FeedianPlugin extends Plugin {
     const first = !Object.keys(this.data.seen).some((k) => k.startsWith(sub.id + "|"));
     let items = parsed.items.filter((it) => !this.data.seen[`${sub.id}|${it.guid}`]);
     // 別のフィード（キーワードのニュースと、その記事を出したサイトのフィードなど）で取り込み済みの記事は、取り込まない
-    const have = new Set(this.store.all().map((a) => a.url).filter(Boolean));
+    const byUrl = new Map(this.store.all().flatMap((a) => (a.url ? [[a.url, a] as const] : [])));
+    const have = new Set(byUrl.keys());
+    // 0.47.0 までに取り込んだ記事：題がファイル名の長さで切れていれば、フィードにまだあるうちに全文を補う
+    for (const it of parsed.items) {
+      const a = it.link ? byUrl.get(it.link) : undefined;
+      if (a?.subId === sub.id && titleIsCut(it.title) && a.title !== it.title.trim() && articleTitle(a.title, it.title) !== a.title) await this.store.setFields(a.path, { full_title: it.title.trim() });
+    }
     for (const it of items) if (it.link && have.has(it.link)) this.data.seen[`${sub.id}|${it.guid}`] = Date.now();
     items = items.filter((it) => !it.link || !have.has(it.link));
     if (first) {

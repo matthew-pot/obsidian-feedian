@@ -1,6 +1,7 @@
 // 記事のノートの保存と索引。すべての記事を1件ずつノートにし、上限を超えたら古いものから削除する。
 // 削除しないもの: 保存した記事（saved: true）、記事フォルダの外のノートからリンクされた記事。
 
+import { articleTitle, safeName, titleIsCut } from "./names";
 import { looksPartial } from "./fulltext";
 import { App, TFile, normalizePath, stringifyYaml, htmlToMarkdown, getFrontMatterInfo, Events } from "obsidian";
 import type { ArticleMeta, Rating, Subscription } from "./types";
@@ -12,15 +13,6 @@ export type Flag = "read" | "saved" | "hidden";
 
 export const TR_START = "%% feedian:translation %%";
 export const TR_END = "%% feedian:translation-end %%";
-
-export function safeName(s: string, max = 80): string {
-  const cleaned = s
-    .replace(/[\\/:*?"<>|#^[\]]/g, " ")
-    .replace(/\s+/g, " ")
-    .trim()
-    .replace(/^\.+/, "");
-  return (cleaned || "Untitled").slice(0, max).trim();
-}
 
 /** 取り込む前の HTML の掃除：危ない要素を除き、相対 URL を絶対にする。 */
 export function cleanHtml(html: string, base: string): HTMLElement {
@@ -91,7 +83,7 @@ export class ArticleStore extends Events {
     const published = Date.parse(str(fm.published));
     this.index.set(file.path, {
       path: file.path,
-      title: file.basename,
+      title: articleTitle(file.basename, str(fm.full_title)),
       subId: str(fm.feed_id),
       feedTitle: str(fm.feed),
       url: str(fm.url),
@@ -137,6 +129,7 @@ export class ArticleStore extends Events {
       saved: false,
       fulltext: sub.fulltext ?? "feed",
     };
+    if (titleIsCut(item.title)) fm.full_title = item.title.trim();
     if (item.author) fm.author = item.author;
     if (item.videoId) fm.video = item.videoId;
     if (extra.titleTr) fm.title_tr = extra.titleTr;
