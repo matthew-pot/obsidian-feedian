@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.46.3 — 2026-12-21
+
+- **A monthly spending limit for X, on by default at $50.** Feedian estimates the cost from what X returns, shows it in Settings → **X**, and stops reading X until the next month (UTC) when it reaches the limit. You can change the limit, or set 0 for none. The estimate may differ from your bill, so set a limit in the X Developer Console too.
+- **X lists are checked every 5 minutes at most**, even if your interval for X is shorter. X cannot return only the newer posts of a list, so every check reads posts again. X says it does not charge twice for the same post on the same day, but calls that a soft guarantee. Your home timeline and accounts keep the interval you set, and refreshing by hand still checks at once.
+- Each check of a list now starts with the latest post alone, without its author and images, and reads on only if that post is new. It used to read the latest 10 every time.
+- **Feedian remembers the names of X authors** for 30 days and asks X only about the ones it does not know. Since November 22, 2026, X also charges for the authors (about $0.01 each) and the images and videos (about $0.005 each) that come with posts.
+- The settings and the README now give these prices and advise setting a spending limit in the X Developer Console. The old text mentioned only the price of a post.
+
 ## 0.46.2 — 2026-12-21
 
 - **Feedian now checks X every minute by default** (it was 2). X bills per post read, not per check, so this should add little or no cost. If you already use Feedian, your saved interval stays as it is; change it in Settings → **X**.

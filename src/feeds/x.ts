@@ -1,8 +1,10 @@
 // X（旧 Twitter）：利用者自身の X の API（v2）で、ホームのタイムライン・リスト・アカウントの投稿を取りに行く。
 // 認証は OAuth 1.0a のユーザーの認証（開発者ポータルの「Keys and tokens」で発行する4つの鍵）。署名は Web Crypto で作るので、モバイルでも動く。
-// X の API は、呼んだ回数ではなく読んだ投稿の数で課金される（2026 年の時点で、投稿1件あたり約 0.005 ドル）。
+// X の API は、呼んだ回数ではなく読んだものの数で課金される（2026 年 11 月からは、投稿1件・画像や動画1件あたり約 0.005 ドル、投稿者1人あたり約 0.01 ドル）。
+// 投稿者は投稿と一緒に頼むと毎日課金されるので、名前を覚えておき（XNames）、知らない人だけを問い合わせる。
 // そこで、ホームとアカウントは前回の続き（since_id）だけを読み、新しい投稿がなければ費用はかからない。だから短い間隔で取りに行ける。
-// リストは API が since_id に対応しないので、最新の数件だけを読み、すべて新しかったときだけ次のページを読む。
+// リストは API が since_id に対応しないので、確かめるたびに同じ投稿を読み直すことになる（同じ日の読み直しに課金しないのは、X の「緩い保証」でしかない）。
+// そこで、間隔を LIST_MINUTES 分より短くせず、まず最新の1件だけを確かめ、それが新しいときだけ続きを読む。
 
 import type { ParsedFeed, ParsedItem } from "./parse";
 
@@ -142,7 +144,7 @@ interface XTweet {
   attachments?: { media_keys?: string[] };
   entities?: { urls?: { url: string; expanded_url?: string; display_url?: string; media_key?: string }[] };
 }
-interface XUser {
+export interface XUser {
   id: string;
   name: string;
   username: string;
@@ -155,7 +157,7 @@ interface XMedia {
 }
 interface XPage {
   data?: XTweet[];
-  includes?: { users?: XUser[]; media?: XMedia[] };
+  includes?: { media?: XMedia[] };
   meta?: { newest_id?: string; next_token?: string };
   errors?: { detail?: string; title?: string }[];
   detail?: string;
@@ -194,12 +196,48 @@ export async function xListName(id: string, c: XCreds, fetcher: XFetcher): Promi
   return r.data?.name ?? "";
 }
 
+/** 覚えている投稿者の名前。値の at は覚えた時刻 */
+export type XNames = Record<string, { name: string; username: string; at: number }>;
+
+/** 覚えた名前を使う期間。名前を変える人がいるので、過ぎたら問い合わせ直す */
+const NAME_DAYS = 30;
+/** 覚えておく人数の上限 */
+const NAME_LIMIT = 5000;
+
+export function rememberNames(names: XNames, users: XUser[], now: number): void {
+  for (const u of users) names[u.id] = { name: u.name, username: u.username, at: now };
+  const ids = Object.keys(names);
+  if (ids.length <= NAME_LIMIT) return;
+  ids.sort((a, b) => (names[a]?.at ?? 0) - (names[b]?.at ?? 0));
+  for (const id of ids.slice(0, ids.length - NAME_LIMIT)) delete names[id];
+}
+
+/** 投稿者の名前を調べる。覚えていない人と、覚えてから NAME_DAYS 日たった人だけを X に問い合わせる */
+async function authors(ids: string[], names: XNames, now: number, c: XCreds, fetcher: XFetcher): Promise<Map<string, XUser>> {
+  const ask = ids.filter((id) => now - (names[id]?.at ?? 0) > NAME_DAYS * 86400_000);
+  try {
+    for (let i = 0; i < ask.length; i += 100) {
+      const r = await call<{ data?: XUser[] }>("/users", { ids: ask.slice(i, i + 100).join(","), "user.fields": "name,username" }, c, fetcher);
+      rememberNames(names, r.data ?? [], now);
+    }
+  } catch (e) {
+    // 投稿はもう読んだ（課金された）ので、名前が分からなくても捨てない
+    console.warn("Feedian: X authors", e);
+  }
+  const out = new Map<string, XUser>();
+  for (const id of ids) {
+    const n = names[id];
+    if (n) out.set(id, { id, name: n.name, username: n.username });
+  }
+  return out;
+}
+
 /** 投稿を取りに行き、フィードと同じ形にする。
  *  ホームとアカウント：sinceId より新しいものだけ（最大 max 件）。
- *  リスト：最新の LIST_PROBE 件を読み、すべて知らない投稿なら次のページへ（合わせて max 件まで）。isKnown で取り込み済みかを判定する */
+ *  リスト：最新の1件を確かめ、知っている投稿ならそこで終える。新しければ最新の LIST_PROBE 件を読み、すべて知らない投稿なら次のページへ（合わせて max 件まで）。isKnown で取り込み済みかを判定する */
 export async function fetchXPosts(
   src: { kind: "home"; me: string } | { kind: "list"; id: string } | { kind: "user"; id: string },
-  opts: { max: number; sinceId?: string; isKnown?: (id: string) => boolean; title: string; siteUrl: string },
+  opts: { max: number; sinceId?: string; isKnown?: (id: string) => boolean; title: string; siteUrl: string; names?: XNames },
   c: XCreds,
   fetcher: XFetcher,
 ): Promise<{ feed: ParsedFeed; newestId?: string }> {
@@ -207,25 +245,27 @@ export async function fetchXPosts(
   const max = Math.min(800, Math.max(5, Math.round(opts.max)));
   const base: Record<string, string> = {
     "tweet.fields": "created_at,author_id,lang,note_tweet,attachments,entities",
-    expansions: "author_id,attachments.media_keys",
-    "user.fields": "name,username",
+    expansions: "attachments.media_keys",
     "media.fields": "type,url,preview_image_url",
   };
   if (src.kind !== "list" && opts.sinceId) base.since_id = opts.sinceId;
   if (src.kind === "user") base.exclude = "replies";
-  const users = new Map<string, XUser>();
   const media = new Map<string, XMedia>();
   const tweets: XTweet[] = [];
   let token: string | undefined;
   let newestId: string | undefined;
   // 初めて読むリストは、最初から max 件ぶんを読む（知っている投稿がまだ無いので、少しずつ読んでも同じ）
   const firstList = src.kind === "list" && !opts.isKnown;
+  if (src.kind === "list" && !firstList) {
+    // 投稿者や画像の情報も課金されるので、確かめるだけのときは頼まない
+    const top = (await call<XPage>(path, { max_results: "1" }, c, fetcher)).data?.[0];
+    if (!top || opts.isKnown?.(top.id)) return { feed: { title: opts.title, siteUrl: opts.siteUrl, language: null, items: [] }, newestId: top?.id };
+  }
   for (let page = 0; page < 8 && tweets.length < max; page++) {
     const size = src.kind === "list" && !firstList && page === 0 ? LIST_PROBE : Math.min(100, Math.max(5, max - tweets.length));
     const query: Record<string, string> = { ...base, max_results: String(size) };
     if (token) query.pagination_token = token;
     const r = await call<XPage>(path, query, c, fetcher);
-    (r.includes?.users ?? []).forEach((u) => users.set(u.id, u));
     (r.includes?.media ?? []).forEach((m) => media.set(m.media_key, m));
     const data = r.data ?? [];
     newestId ??= r.meta?.newest_id ?? data.map((t) => t.id).sort(compareIds).pop();
@@ -235,12 +275,22 @@ export async function fetchXPosts(
     // 知っている投稿に届いた（ここから先は読んだことがある）か、続きがない
     if (!token || fresh.length < data.length || !data.length) break;
   }
+  const ids = [...new Set(tweets.map((t) => t.author_id).filter((id): id is string => !!id))];
+  const users = await authors(ids, opts.names ?? {}, Date.now(), c, fetcher);
   const items = tweets.map((t) => toItem(t, users, media, src.kind !== "user"));
   return { feed: { title: opts.title, siteUrl: opts.siteUrl, language: null, items }, newestId };
 }
 
-/** リストで最初に読む件数（新しい投稿がこれより少なければ、読むのはこれだけ） */
+/** リストに新しい投稿があるとき、最初に読む件数（新しい投稿がこれより少なければ、読むのはこれだけ） */
 export const LIST_PROBE = 10;
+
+/** リストを自動で確かめる間隔の下限（分） */
+export const LIST_MINUTES = 5;
+
+/** 購読の URL ごとの、X を自動で確かめる間隔（分）。リストだけは、設定が短くても LIST_MINUTES 分おきにする */
+export function xMinutes(url: string, setting: number): number {
+  return parseXSource(url)?.kind === "list" ? Math.max(LIST_MINUTES, setting) : setting;
+}
 
 /** 投稿の id は数字の文字列。桁数を揃えて比べる */
 export function compareIds(a: string, b: string): number {

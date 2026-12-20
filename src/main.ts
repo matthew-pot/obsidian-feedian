@@ -11,7 +11,8 @@ import { defaultSettings, FeedianSettingTab } from "./settings";
 import { I18n, contentLangFor } from "./i18n";
 import { ArticleStore, safeName } from "./store";
 import { originalNote } from "./original-note";
-import { parseXSource, xReady, xSourceUrl, isXUrl, fetchXPosts, xMe, xUserByName, xListName, compareIds, XError, type XSource, type XFetcher } from "./feeds/x";
+import { parseXSource, xReady, xSourceUrl, isXUrl, fetchXPosts, xMe, xUserByName, xListName, compareIds, rememberNames, XError, xMinutes, type XSource, type XFetcher } from "./feeds/x";
+import { XMeter } from "./feeds/x-spend";
 import { isDue, waitUntil, TICK_MS } from "./refresh";
 import { parseFeed, discoverFeeds, discoverIcons, youtubeFeedUrl, youtubeNoShorts, htmlToText, type ParsedFeed, type ParsedItem } from "./feeds/parse";
 import { clampLead, leadFromWeights } from "./catalog/priority";
@@ -467,8 +468,27 @@ export default class FeedianPlugin extends Plugin {
     } catch {
       json = null;
     }
+    if (res.status === 200) this.xMeter().add(r.url, json, Date.now());
     return { status: res.status, json, headers: res.headers };
   };
+
+  private meter: XMeter | null = null;
+  private xMeter(): XMeter {
+    return (this.meter ??= new XMeter(this.data));
+  }
+
+  /** X の今月の費用の見積もり（ドル） */
+  xSpent(): number {
+    return this.xMeter().usd(Date.now());
+  }
+
+  private xOverLimit(): boolean {
+    return this.xMeter().reached(this.settings.x.monthlyLimit, Date.now());
+  }
+
+  private xLimitText(): string {
+    return this.i18n.t("notice.xLimit", { usd: this.settings.x.monthlyLimit });
+  }
 
   /** X に断られた購読（id ごと）：続けて断られた回数と、次に自動で取りに行ってよい時刻 */
   private xRefusals = new Map<string, { count: number; until: number }>();
@@ -486,6 +506,7 @@ export default class FeedianPlugin extends Plugin {
   private async fetchX(sub: Subscription): Promise<ParsedFeed> {
     const x = this.settings.x;
     if (!xReady(x)) throw new Error("X: set your API keys in the settings");
+    if (this.xOverLimit()) throw new Error(this.xLimitText());
     const src = parseXSource(sub.url);
     if (!src) throw new Error("X: unknown source");
     let target: Parameters<typeof fetchXPosts>[0];
@@ -508,6 +529,7 @@ export default class FeedianPlugin extends Plugin {
         isKnown: known ? (id) => !!this.data.seen[`${sub.id}|${id}`] : undefined,
         title: sub.title,
         siteUrl: sub.siteUrl ?? "https://x.com/",
+        names: (this.data.xNames ??= {}),
       },
       x,
       this.xFetcher,
@@ -525,6 +547,10 @@ export default class FeedianPlugin extends Plugin {
       this.openSettings();
       return false;
     }
+    if (this.xOverLimit()) {
+      new Notice(this.xLimitText(), 15_000);
+      return false;
+    }
     try {
       let title: string;
       let siteUrl: string;
@@ -537,6 +563,7 @@ export default class FeedianPlugin extends Plugin {
         siteUrl = `https://x.com/i/lists/${src.id}`;
       } else {
         const u = src.username ? await xUserByName(src.username, x, this.xFetcher) : null;
+        if (u) rememberNames((this.data.xNames ??= {}), [u], Date.now());
         resolved = { kind: "user", id: u?.id ?? src.id };
         title = u ? `${u.name} (@${u.username})` : `X ${src.id ?? ""}`;
         siteUrl = u ? `https://x.com/${u.username}` : "https://x.com/";
@@ -1963,9 +1990,12 @@ export default class FeedianPlugin extends Plugin {
 
   async refreshAll(manual: boolean): Promise<void> {
     const now = Date.now();
-    // X はリアルタイム性が大事なので、ふつうのフィードとは別の（短い）間隔にする。読むのは新しい投稿だけなので、短くしても費用はほぼ増えない
-    const every = (s: Subscription) => (manual ? 0 : isXUrl(s.url) ? this.settings.x.refreshMinutes : this.settings.refreshMinutes);
-    const waiting = (s: Subscription) => !manual && now < (this.xRefusals.get(s.id)?.until ?? 0);
+    // X はリアルタイム性が大事なので、ふつうのフィードとは別の（短い）間隔にする。ホームとアカウントは新しい投稿だけを読むので、短くしても費用はほぼ増えない。リストは読み直すので、下限がある
+    const every = (s: Subscription) => (manual ? 0 : isXUrl(s.url) ? xMinutes(s.url, this.settings.x.refreshMinutes) : this.settings.refreshMinutes);
+    // 月の費用の上限に達したら、手動の更新でも X は読まない
+    const over = this.xOverLimit();
+    if (over && manual && this.settings.subscriptions.some((s) => isXUrl(s.url))) new Notice(this.xLimitText(), 15_000);
+    const waiting = (s: Subscription) => isXUrl(s.url) && (over || (!manual && now < (this.xRefusals.get(s.id)?.until ?? 0)));
     const due = this.settings.subscriptions.filter((s) => isDue(s.lastFetched, every(s), now) && !waiting(s));
     if (!due.length) return;
     await this.updateCatalog();
@@ -2032,6 +2062,10 @@ export default class FeedianPlugin extends Plugin {
           }
         }),
       );
+      if (this.xMeter().shouldTell(this.settings.x.monthlyLimit, Date.now())) {
+        changed = true;
+        new Notice(this.xLimitText(), 15_000);
+      }
       if (changed) {
         await this.store.prune(this.settings.maxArticles);
         this.trimSeen();

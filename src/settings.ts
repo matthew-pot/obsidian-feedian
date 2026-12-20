@@ -47,7 +47,7 @@ export function defaultSettings(contentLang: string): FeedianSettings {
     localeConfirmed: false,
     dismissedFeeds: [],
     catalogAutoUpdate: true,
-    x: { apiKey: "", apiSecret: "", accessToken: "", accessSecret: "", refreshMinutes: 1, maxPosts: 100, meId: "" },
+    x: { apiKey: "", apiSecret: "", accessToken: "", accessSecret: "", refreshMinutes: 1, maxPosts: 100, monthlyLimit: 50, meId: "" },
     // 端末に Claude Code があれば、それで訳す（キーが要らないので最初から使える）
     translation: {
       provider: aiAvailable() && findClaude("") ? "claude" : "none",
@@ -814,6 +814,23 @@ export class FeedianSettingTab extends PluginSettingTab {
         secret(t("settings.xApiSecret"), () => xs.apiSecret, (v) => (xs.apiSecret = v)),
         secret(t("settings.xAccessToken"), () => xs.accessToken, (v) => (xs.accessToken = v)),
         secret(t("settings.xAccessSecret"), () => xs.accessSecret, (v) => (xs.accessSecret = v)),
+        {
+          name: t("settings.xLimit"),
+          desc: t("settings.xLimitDesc", { usd: this.plugin.xSpent().toFixed(2) }),
+          build: (st: Setting) =>
+            // 行の定義は使い回されるので、今月の額は描くたびに書き直す
+            st.setDesc(t("settings.xLimitDesc", { usd: this.plugin.xSpent().toFixed(2) })).addText((tx) => {
+              tx.inputEl.type = "number";
+              tx.inputEl.min = "0";
+              tx.setValue(String(xs.monthlyLimit)).onChange((v) => {
+                // 書き直すために空にしただけのときは、上限なし（0）にしない
+                const n = Number(v);
+                if (!v.trim() || !Number.isFinite(n) || n < 0) return;
+                xs.monthlyLimit = n;
+                save();
+              });
+            }),
+        },
         { name: t("settings.xRefresh"), desc: t("settings.xRefreshDesc"), build: num(() => xs.refreshMinutes, (n) => (xs.refreshMinutes = n), 1) },
         { name: t("settings.xMax"), desc: t("settings.xMaxDesc"), build: num(() => xs.maxPosts, (n) => (xs.maxPosts = Math.min(800, n)), 5) },
         {

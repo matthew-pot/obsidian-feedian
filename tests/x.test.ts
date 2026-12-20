@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 import { describe, expect, it } from "vitest";
-import { parseXSource, signatureBase, oauthHeader, fetchXPosts, compareIds, toItem, XError, type XFetcher } from "../src/feeds/x";
+import { parseXSource, signatureBase, oauthHeader, fetchXPosts, compareIds, toItem, XError, xMinutes, rememberNames, type XFetcher, type XNames } from "../src/feeds/x";
 
 describe("parseXSource", () => {
   it("reads home, lists, accounts and saved forms", () => {
@@ -58,13 +58,62 @@ const creds = { apiKey: "k", apiSecret: "s", accessToken: "t", accessSecret: "u"
 const tw = (id: string, text = `post ${id}`) => ({ id, text, author_id: "1", created_at: "2026-12-13T10:00:00.000Z" });
 const page = (ids: string[], next?: string) => ({
   status: 200,
-  json: { data: ids.map((i) => tw(i)), includes: { users: [{ id: "1", name: "NASA", username: "NASA" }] }, meta: { newest_id: ids[0], next_token: next } },
+  json: { data: ids.map((i) => tw(i)), meta: { newest_id: ids[0], next_token: next } },
+});
+
+/** 投稿者の問い合わせ（/users）には名前を返し、それ以外は f に渡す。calls に投稿の取得だけを数える */
+const withUsers =
+  (f: XFetcher, asked: string[] = []): XFetcher =>
+  (r) => {
+    const u = new URL(r.url);
+    if (u.pathname !== "/2/users") return f(r);
+    const ids = (u.searchParams.get("ids") ?? "").split(",");
+    asked.push(...ids);
+    return Promise.resolve({ status: 200, json: { data: ids.map((id) => ({ id, name: `N${id}`, username: `u${id}` })) } });
+  };
+
+describe("authors", () => {
+  const now = Date.now();
+  const get = (names: XNames, asked: string[], f: XFetcher = () => Promise.resolve(page(["5", "4"]))) =>
+    fetchXPosts({ kind: "home", me: "9" }, { max: 100, title: "", siteUrl: "", names }, creds, withUsers(f, asked));
+  it("asks about an author once and then remembers the name", async () => {
+    const names: XNames = {};
+    const asked: string[] = [];
+    const first = await get(names, asked);
+    await get(names, asked);
+    expect(asked).toEqual(["1"]);
+    expect(first.feed.items[0]?.author).toBe("N1 (@u1)");
+    expect(first.feed.items[0]?.link).toBe("https://x.com/u1/status/5");
+  });
+  it("does not ask for authors together with the posts", async () => {
+    const urls: string[] = [];
+    await get({}, [], (r) => (urls.push(decodeURIComponent(r.url)), Promise.resolve(page(["5"]))));
+    expect(urls[0]).toContain("expansions=attachments.media_keys");
+    expect(urls[0]).not.toContain("user.fields");
+  });
+  it("asks again after 30 days", async () => {
+    const asked: string[] = [];
+    const names: XNames = { "1": { name: "Old", username: "old", at: now - 31 * 86400_000 } };
+    expect((await get(names, asked)).feed.items[0]?.author).toBe("N1 (@u1)");
+    expect(asked).toEqual(["1"]);
+  });
+  it("keeps the posts when the authors cannot be read", async () => {
+    const f: XFetcher = (r) => Promise.resolve(r.url.includes("/2/users?") ? { status: 429, json: {} } : page(["5"]));
+    const r = await fetchXPosts({ kind: "home", me: "9" }, { max: 100, title: "", siteUrl: "" }, creds, f);
+    expect(r.feed.items.map((i) => [i.title, i.author, i.link])).toEqual([["post 5", null, "https://x.com/i/web/status/5"]]);
+  });
+  it("forgets the oldest names beyond the limit", () => {
+    const names: XNames = { old: { name: "", username: "", at: 1 } };
+    rememberNames(names, Array.from({ length: 5000 }, (_, i) => ({ id: String(i), name: "", username: "" })), now);
+    expect(Object.keys(names)).toHaveLength(5000);
+    expect(names.old).toBeUndefined();
+  });
 });
 
 describe("fetchXPosts", () => {
   it("asks home and accounts only for posts after since_id", async () => {
     const urls: string[] = [];
-    const f: XFetcher = (r) => (urls.push(r.url), Promise.resolve(page(["105", "104"])));
+    const f = withUsers((r) => (urls.push(r.url), Promise.resolve(page(["105", "104"]))));
     const r = await fetchXPosts({ kind: "home", me: "9" }, { max: 100, sinceId: "103", title: "Home", siteUrl: "https://x.com/home" }, creds, f);
     expect(urls[0]).toContain("/users/9/timelines/reverse_chronological?");
     expect(urls[0]).toContain("since_id=103");
@@ -74,21 +123,37 @@ describe("fetchXPosts", () => {
   });
   it("reads a list a little at a time and stops at a known post", async () => {
     const urls: string[] = [];
-    const pages = [page(["30", "29", "28", "27", "26", "25", "24", "23", "22", "21"], "p2"), page(["20", "19", "18"], "p3")];
-    const f: XFetcher = (r) => (urls.push(r.url), Promise.resolve(pages.shift() ?? page([])));
+    const pages = [page(["30"], "p1"), page(["30", "29", "28", "27", "26", "25", "24", "23", "22", "21"], "p2"), page(["20", "19", "18"], "p3")];
+    const f = withUsers((r) => (urls.push(r.url), Promise.resolve(pages.shift() ?? page([]))));
     const known = new Set(["19", "18"]);
     const r = await fetchXPosts({ kind: "list", id: "7" }, { max: 100, isKnown: (id) => known.has(id), title: "L", siteUrl: "" }, creds, f);
-    expect(urls[0]).toContain("max_results=10");
-    expect(urls[1]).toContain("pagination_token=p2");
-    expect(urls).toHaveLength(2);
+    expect(urls[0]).toMatch(/max_results=1$/);
+    expect(urls[1]).toContain("max_results=10");
+    expect(urls[2]).toContain("pagination_token=p2");
+    expect(urls).toHaveLength(3);
     expect(r.feed.items.map((i) => i.guid)).toEqual(["30", "29", "28", "27", "26", "25", "24", "23", "22", "21", "20"]);
   });
   it("stops after one small page when a list has few new posts", async () => {
     const urls: string[] = [];
-    const f: XFetcher = (r) => (urls.push(r.url), Promise.resolve(page(["12", "11", "10"], "p2")));
+    const f = withUsers((r) => (urls.push(r.url), Promise.resolve(page(["12", "11", "10"], "p2"))));
     const r = await fetchXPosts({ kind: "list", id: "7" }, { max: 100, isKnown: (id) => id !== "12", title: "L", siteUrl: "" }, creds, f);
-    expect(urls).toHaveLength(1);
+    expect(urls).toHaveLength(2);
     expect(r.feed.items.map((i) => i.guid)).toEqual(["12"]);
+  });
+  it("reads one post, without its author or media, when a list has nothing new", async () => {
+    const urls: string[] = [];
+    const f = withUsers((r) => (urls.push(r.url), Promise.resolve(page(["12"], "p2"))));
+    const r = await fetchXPosts({ kind: "list", id: "7" }, { max: 100, isKnown: () => true, title: "L", siteUrl: "" }, creds, f);
+    expect(urls).toHaveLength(1);
+    expect(urls[0]).toMatch(/\/lists\/7\/tweets\?max_results=1$/);
+    expect(r.feed.items).toEqual([]);
+    expect(r.newestId).toBe("12");
+  });
+  it("checks lists every 5 minutes at most, and the rest as often as chosen", () => {
+    expect(xMinutes("x:list:7", 1)).toBe(5);
+    expect(xMinutes("x:list:7", 30)).toBe(30);
+    expect(xMinutes("x:home", 1)).toBe(1);
+    expect(xMinutes("x:user:7", 2)).toBe(2);
   });
   it("reports X's error", async () => {
     const f: XFetcher = () => Promise.resolve({ status: 402, json: { title: "CreditsDepleted" } });

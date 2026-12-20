@@ -1,4 +1,6 @@
 import type { Interaction } from "./rank/rank";
+import type { XNames } from "./feeds/x";
+import type { XSpend } from "./feeds/x-spend";
 import type { StoredFeedStat } from "./rank/service";
 
 export interface Subscription {
@@ -113,6 +115,8 @@ export interface FeedianSettings {
     refreshMinutes: number;
     /** 1回に取る投稿の数の上限 */
     maxPosts: number;
+    /** X の月の費用の上限（ドル）。見積もりがこれに達したら、翌月まで X を読まない。0 なら上限なし */
+    monthlyLimit: number;
     /** 自分のアカウントの id（ホームのタイムラインに要る。一度調べたら覚えておく） */
     meId: string;
   };
@@ -185,6 +189,10 @@ export interface FeedianData {
   feedStats?: Record<string, StoredFeedStat>;
   /** サイト（ホスト名）ごとのファビコンの URL。"" は見つからなかったもの */
   favicons?: Record<string, string>;
+  /** X の投稿者の名前（id ごと）。問い合わせるたびに課金されるので覚えておく */
+  xNames?: XNames;
+  /** X の今月の費用の見積もり */
+  xSpend?: XSpend;
   /** 評価（Good・Bad）の説明の通知を出したか（最初の1回だけ出す） */
   ratingHintShown?: boolean;
   /** 元の記事の自動翻訳を、最初の1回の確認で許した（以後は確認しない） */
