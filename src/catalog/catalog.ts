@@ -163,6 +163,31 @@ export interface SuggestOptions {
 /** 選んだ話題を直接持たず、関連の話題を経て届いたフィードの点の割合 */
 const INDIRECT = 0.5;
 
+/**
+ * 分野そのもの（「ニュース」「テクノロジー」など）を選んだ人に、そのフィードがどれだけ合うか（0〜1）。
+ * グラフを歩いた点は話題ごとのフィードの数で割られるので、分野の中では、フィードの少ない狭い話題（機械工学など）ほど高くなる。
+ * 広い分野を選んだ人が期待するのはその逆なので、分野を全体として扱う、ほどよく更新される媒体を高くする
+ */
+export function fieldFit(f: CatalogFeed, field: string): number {
+  const own = f.tags.filter((t) => isUnder(t, field));
+  if (!own.length) return 0;
+  let fit: number;
+  if (field === "news") fit = own.includes("general-news") ? 1 : own.includes("world-news") ? 0.8 : 0.5;
+  else {
+    fit = own.includes(field) ? (own.length > 1 ? 0.75 : 1) : 0.5;
+    // 主にほかの分野を扱うフィード（["law", "technology"] など）
+    if (!isUnder(f.tags[0] ?? "", field)) fit *= 0.7;
+    // 政治も扱うもの（省庁など）は、国ごとの重みが大きく付いて総合的な媒体より前に出てしまう
+    else if (field !== "politics-society" && f.tags.some((t) => topField(t) === "politics-society")) fit *= 0.8;
+  }
+  if (f.nature === "official") fit *= 0.8;
+  else if (f.nature === "personal") fit *= 0.75;
+  if (f.kind === "video") fit *= 0.8;
+  // めったに更新されないものと、一つで列を埋め尽くすもの
+  if (f.perDay !== undefined && (f.perDay < 0.5 || f.perDay > 40)) fit *= 0.7;
+  return fit;
+}
+
 export function suggestFeeds(catalog: Catalog, tags: string[], opts: SuggestOptions): Suggestion[] {
   const langs = rankedLanguages(opts.languages, opts.languageLead);
   const langSet = new Set(langs.map((l) => l.lang));
@@ -190,6 +215,12 @@ export function suggestFeeds(catalog: Catalog, tags: string[], opts: SuggestOpti
       iterations: 30,
       stepWeight: (v) => (v.startsWith("c:") ? 1 / Math.max(1, g.degree(v)) : 1),
     });
+    if (concept && !CONCEPTS.get(concept)?.broader) {
+      // 分野のタグ：歩いて得た点のいちばん高いものを上限に、分野への合い方で付け直す（ほかのタグの点との釣り合いは保つ）
+      const inField = usable.filter((f) => f.tags.some((t) => isUnder(t, concept)));
+      const top = Math.max(0, ...inField.map((f) => pr.get(`f:${f.url}`) ?? 0));
+      for (const f of inField) pr.set(`f:${f.url}`, top * fieldFit(f, concept));
+    }
     for (const [node, s] of pr) {
       if (!node.startsWith("f:")) continue;
       total.set(node, (total.get(node) ?? 0) + s * w);

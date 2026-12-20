@@ -28,7 +28,7 @@ describe("fields and topics", () => {
     for (const f of (real as Catalog).feeds) for (const t of f.tags) expect(CONCEPTS.has(t), `${f.url} ${t}`).toBe(true);
   });
   it("lists an older topic first in the catalog, for plugin versions that do not know the new ones", () => {
-    const added = ["news", "robotics", "additive-manufacturing", "automation", "mechanical-engineering", "manufacturing", "xr", "embedded", "control-software", "materials-science", "general-news", "os-platforms", "chemistry", "earth-science", "public-health", "nature", "defense", "social-issues", "fine-art", "american-football", "golf", "pets", "outdoors", "gardening",
+    const added = ["news", "tech-house", "robotics", "additive-manufacturing", "automation", "mechanical-engineering", "manufacturing", "xr", "embedded", "control-software", "materials-science", "general-news", "os-platforms", "chemistry", "earth-science", "public-health", "nature", "defense", "social-issues", "fine-art", "american-football", "golf", "pets", "outdoors", "gardening",
       "painting-sculpture", "contemporary-art", "art-history", "museums", "pop-music", "rock", "indie-alternative", "metal-punk", "k-pop", "japanese-music", "bicycles", "motorcycles", "beauty", "watches", "volleyball", "athletics", "swimming", "cycling", "badminton", "table-tennis", "handball", "gymnastics", "skiing", "snowboarding", "figure-skating", "ice-hockey", "surfing", "skateboarding", "climbing", "kabaddi", "hard-rock", "punk", "funk", "disco", "gospel", "house", "techno", "drum-and-bass", "dubstep", "ambient", "blues", "folk", "instruments", "sculpture", "bachata", "cumbia", "reggaeton", "dembow", "salsa", "mexican-music", "brazilian-music", "baile-funk", "reggae", "dancehall", "soca", "afrobeats", "amapiano", "afro-house", "indian-music", "arabic-music", "turkish-music", "chinese-music", "dance", "hip-hop-rnb", "electronic-music", "jazz", "classical-music", "folk-country", "latin-music", "world-music", "soundtracks", "music-production"];
     for (const id of added) expect(CONCEPTS.has(id), id).toBe(true);
     for (const f of (real as Catalog).feeds) expect(added, f.url).not.toContain(f.tags[0]);
@@ -73,6 +73,19 @@ describe("fields and topics", () => {
     expect(fields(art("State of the art chips"), src)).toBeNull();
     expect(fields(art("科学の未来"), src)).toBeNull();
     expect(m(art("New album"), { tags: ["music", "rock"], kind: "article" })).toBe("rock");
+  });
+  it("tells tech house from house, techno and technology", () => {
+    const names: Record<string, string> = { "tech house": "tech-house", "Tech-House": "tech-house", テックハウス: "tech-house", "テック・ハウス": "tech-house", house: "house", techno: "techno", テクノ: "techno", テック: "technology", tech: "technology" };
+    for (const [name, id] of Object.entries(names)) expect(resolveTag(name), name).toBe(id);
+    const top = suggestFeeds(real as Catalog, ["tech house"], { languages: ["en"], limit: 5 });
+    expect(top).toHaveLength(5);
+    for (const s of top) expect(s.feed.tags, s.feed.title).toContain("tech-house");
+    const m = makeColumnMatcher(["tech-house", "techno", "house"]);
+    const art = (title: string) => ({ title, titleTr: "", summary: "", summaryTr: "" }) as ArticleMeta;
+    const src = { tags: ["music", "electronic-music"], kind: "article" as const };
+    expect(m(art("The best tech house tracks of the month"), src)).toBe("tech-house");
+    expect(m(art("今月のテックハウス"), src)).toBe("tech-house");
+    expect(m(art("New tech for the house"), src)).toBeNull();
   });
   it("finds the engineering topics, and does not read AR or automation into other headlines", () => {
     const names: Record<string, string> = { ロボット: "robotics", "3Dプリンター": "additive-manufacturing", "3D printer": "additive-manufacturing", 自動化: "automation", CAD: "mechanical-engineering", 組み込み: "embedded", "embedded systems": "embedded", PLC: "control-software", 材料科学: "materials-science", manufacturing: "manufacturing", VR: "xr", AR: "xr", MR: "xr", 化学: "chemistry" };

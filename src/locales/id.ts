@@ -212,6 +212,7 @@ const messages: Partial<Record<MessageKey, string>> = {
   "search.state": "Milik negara",
   "search.public": "Media publik",
   "view.addColumn": "Tambah kolom",
+  "view.freeColumn": "Kolom ini milik Anda: pilih topik, kata, catatan, atau tag apa pun.",
   "view.feedBar": "Feed langganan per genre",
   "view.feedBarClear": "Kembali ke semua kolom",
   "view.feedBarMore": "Folder lainnya",

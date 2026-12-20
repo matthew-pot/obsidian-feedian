@@ -35,6 +35,8 @@ export function defaultSettings(contentLang: string): FeedianSettings {
     columnOrder: [],
     columnNames: {},
     customColumns: [],
+    starterOffered: false,
+    freeColumn: false,
     subscriptions: [],
     interestTags: [],
     autoRegister: true,

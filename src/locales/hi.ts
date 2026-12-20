@@ -212,6 +212,7 @@ const messages: Partial<Record<MessageKey, string>> = {
   "search.state": "सरकारी",
   "search.public": "सार्वजनिक मीडिया",
   "view.addColumn": "कॉलम जोड़ें",
+  "view.freeColumn": "यह कॉलम आपका है: कोई भी विषय, शब्द, नोट या टैग चुनें।",
   "view.feedBar": "शैली के अनुसार सदस्य फ़ीड",
   "view.feedBarClear": "सभी कॉलम पर लौटें",
   "view.feedBarMore": "और फ़ोल्डर",

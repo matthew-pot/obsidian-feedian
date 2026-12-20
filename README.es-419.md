@@ -45,7 +45,7 @@ Copia `main.js`, `manifest.json` y `styles.css` en `<your vault>/.obsidian/plugi
 
 1. Instala Feedian y actívalo.
 2. Abre el lector desde el ícono de RSS de la barra lateral o con el comando **Feedian: Abrir lector**.
-3. La primera vez, Feedian te pregunta qué idiomas lees y qué países y regiones sigues. Puedes cambiarlo cuando quieras con el botón del globo en la parte superior del lector. Después, escribe algunas etiquetas de interés en el campo que está a su lado (con <kbd>#</kbd> vas directo a él) y Feedian se suscribirá a las fuentes del catálogo que coincidan. Para encontrar más fuentes, usa el botón **+** del lector y busca por tema, nombre del sitio o dirección; te suscribes directamente desde los resultados. Un sitio que no está en el catálogo se agrega pegando su dirección, la de su fuente o la de su canal de YouTube. El botón del engranaje abre la configuración de Feedian.
+3. La primera vez, Feedian te pregunta qué idiomas lees y qué países y regiones sigues. Puedes cambiarlo cuando quieras con el botón del globo en la parte superior del lector. Empiezas con cuatro columnas (Noticias, Tecnología, Ciencia, y Negocios y economía) y una vacía al lado: presiónala para elegir una columna propia. Para leer sobre más temas, escribe etiquetas de interés en el campo que está junto al globo (con <kbd>#</kbd> vas directo a él) y Feedian se suscribirá a las fuentes del catálogo que coincidan. Para encontrar más fuentes, usa el botón **+** del lector y busca por tema, nombre del sitio o dirección; te suscribes directamente desde los resultados. Un sitio que no está en el catálogo se agrega pegando su dirección, la de su fuente o la de su canal de YouTube. El botón del engranaje abre la configuración de Feedian.
 
 ## Traducción
 

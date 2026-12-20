@@ -212,6 +212,7 @@ const messages: Partial<Record<MessageKey, string>> = {
   "search.state": "官方媒体",
   "search.public": "公共媒体",
   "view.addColumn": "添加列",
+  "view.freeColumn": "这一列由你决定：可以选择任意话题、词语、笔记或标签。",
   "view.feedBar": "按类别显示的订阅源",
   "view.feedBarClear": "返回所有栏",
   "view.feedBarMore": "更多文件夹",

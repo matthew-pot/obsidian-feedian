@@ -212,6 +212,7 @@ const messages: Partial<Record<MessageKey, string>> = {
   "search.state": "حكومية",
   "search.public": "إعلام عام",
   "view.addColumn": "إضافة عمود",
+  "view.freeColumn": "هذا العمود لك: اختر أي موضوع أو كلمة أو ملاحظة أو وسم.",
   "view.feedBar": "الخلاصات المشترك بها حسب النوع",
   "view.feedBarClear": "العودة إلى كل الأعمدة",
   "view.feedBarMore": "مجلدات أخرى",

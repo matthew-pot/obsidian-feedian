@@ -39508,5 +39508,125 @@
       "technology",
       "additive-manufacturing"
     ]
+  },
+  {
+    "url": "https://www.whenwedip.com/genres/tech-house/feed/",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "music",
+      "house",
+      "tech-house"
+    ]
+  },
+  {
+    "url": "https://www.edmtunes.com/tag/tech-house/feed/",
+    "lang": "en",
+    "region": "US",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "music",
+      "house",
+      "tech-house"
+    ]
+  },
+  {
+    "url": "https://www.magneticmag.com/tag/tech-house/feed/",
+    "lang": "en",
+    "region": "US",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "music",
+      "house",
+      "tech-house"
+    ]
+  },
+  {
+    "url": "https://weraveyou.com/tag/tech-house/feed/",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "music",
+      "house",
+      "tech-house"
+    ]
+  },
+  {
+    "url": "https://wololosound.com/tag/tech-house/feed/",
+    "lang": "es",
+    "region": "ES",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "music",
+      "house",
+      "tech-house"
+    ]
+  },
+  {
+    "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULFpiZh3AGeTygzfmUgioOFFg",
+    "lang": "en",
+    "region": "GB",
+    "kind": "video",
+    "nature": "official",
+    "tags": [
+      "music",
+      "house",
+      "tech-house"
+    ]
+  },
+  {
+    "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULFpzmYkWtnL1RhiW_3-kWznQ",
+    "lang": "en",
+    "region": "GB",
+    "kind": "video",
+    "nature": "official",
+    "tags": [
+      "music",
+      "house",
+      "tech-house"
+    ]
+  },
+  {
+    "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULFD7UAd18FFkcJ22wxNNwq7A",
+    "lang": "en",
+    "region": "US",
+    "kind": "video",
+    "nature": "official",
+    "tags": [
+      "music",
+      "house",
+      "tech-house"
+    ]
+  },
+  {
+    "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULFYt3m8rbcXjmWbEei8xGBNA",
+    "lang": "en",
+    "region": "US",
+    "kind": "video",
+    "nature": "official",
+    "tags": [
+      "music",
+      "house",
+      "tech-house"
+    ]
+  },
+  {
+    "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULF4Aq55Hb9GFTZ2HLz9U8oIA",
+    "lang": "en",
+    "region": "US",
+    "kind": "video",
+    "nature": "official",
+    "tags": [
+      "music",
+      "house",
+      "tech-house"
+    ]
   }
 ]

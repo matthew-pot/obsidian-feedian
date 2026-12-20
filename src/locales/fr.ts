@@ -213,6 +213,7 @@ const messages: Partial<Record<MessageKey, string>> = {
   "search.state": "Média d’État",
   "search.public": "Média public",
   "view.addColumn": "Ajouter une colonne",
+  "view.freeColumn": "Cette colonne est à vous : choisissez un thème, un mot, une note ou un tag.",
   "view.feedBar": "Flux abonnés par genre",
   "view.feedBarClear": "Revenir à toutes les colonnes",
   "view.feedBarMore": "Autres dossiers",

@@ -1417,6 +1417,27 @@
   color: var(--text-normal);
   background: var(--background-modifier-hover);
 }
+.feedian-column-spare {
+  position: relative;
+}
+.feedian-column-spare-btn {
+  max-width: 100%;
+  white-space: normal;
+}
+.feedian-column-spare-title {
+  font-weight: var(--font-semibold);
+}
+.feedian-column-spare-text {
+  max-width: 22em;
+  font-size: var(--font-ui-smaller);
+  line-height: var(--line-height-tight);
+  text-align: center;
+}
+.feedian-column-spare-close {
+  position: absolute;
+  top: 6px;
+  inset-inline-end: 6px;
+}
 .feedian-column-spare-icon .svg-icon {
   width: 24px;
   height: 24px;

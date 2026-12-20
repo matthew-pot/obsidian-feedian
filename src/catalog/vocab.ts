@@ -183,6 +183,7 @@ const SUBS: Sub[] = [
   ["gospel", "music", "Gospel", "ゴスペル", ["gospel music", "Christian music", "worship music"]],
   ["electronic-music", "music", "Electronic music", "電子音楽", ["EDM", "クラブミュージック", "club music"]],
   ["house", "music", "House music", "ハウスミュージック", ["deep house", "ディープハウス"], ["electronic-music", "techno"]],
+  ["tech-house", "music", "Tech house", "テックハウス", ["tech-house", "techhouse", "テック・ハウス", "テック ハウス"], ["house", "techno", "electronic-music"]],
   ["techno", "music", "Techno", "テクノ", ["テクノミュージック", "techno music"], ["electronic-music", "house"]],
   ["drum-and-bass", "music", "Drum and bass", "ドラムンベース", ["drum & bass", "drum n bass", "jungle music"], ["electronic-music", "dubstep"]],
   ["dubstep", "music", "Dubstep", "ダブステップ", [], ["electronic-music", "drum-and-bass"]],

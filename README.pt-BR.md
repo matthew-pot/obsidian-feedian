@@ -45,7 +45,7 @@ Copie `main.js`, `manifest.json` e `styles.css` para `<your vault>/.obsidian/plu
 
 1. Instale o Feedian e ative-o.
 2. Abra o leitor pelo ícone de RSS na faixa lateral ou com o comando **Feedian: Abrir leitor**.
-3. Na primeira vez, o Feedian pergunta quais idiomas você lê e quais países e regiões acompanha. Você pode mudar isso a qualquer momento pelo botão do globo no topo do leitor. Depois, digite algumas tags de interesse no campo ao lado (a tecla <kbd>#</kbd> leva direto a ele), e o Feedian assina os feeds correspondentes do catálogo. Para encontrar mais feeds, use o botão **+** no leitor e busque por tema, nome do site ou endereço; assine direto nos resultados. Um site que não está no catálogo pode ser adicionado colando o endereço dele, do feed ou do canal do YouTube. O botão de engrenagem abre as configurações do Feedian.
+3. Na primeira vez, o Feedian pergunta quais idiomas você lê e quais países e regiões acompanha. Você pode mudar isso a qualquer momento pelo botão do globo no topo do leitor. Você começa com quatro colunas (Notícias, Tecnologia, Ciência, e Negócios e economia) e uma vazia ao lado: clique nela para escolher uma coluna sua. Para ler sobre mais temas, digite tags de interesse no campo ao lado do globo (a tecla <kbd>#</kbd> leva direto a ele), e o Feedian assina os feeds correspondentes do catálogo. Para encontrar mais feeds, use o botão **+** no leitor e busque por tema, nome do site ou endereço; assine direto nos resultados. Um site que não está no catálogo pode ser adicionado colando o endereço dele, do feed ou do canal do YouTube. O botão de engrenagem abre as configurações do Feedian.
 
 ## Tradução
 

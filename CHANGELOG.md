@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.42.0 — 2026-12-20
+
+- **New users no longer start with an empty reader.** After the language and region question, Feedian sets up four columns: News, Technology, Science, and Business & economy. Next to them is an empty column where you choose one of your own. Nothing changes if you already have tags, feeds or columns.
+- Fixed: a broad tag such as “News” or “Technology” mostly suggested feeds on its narrowest topics (factory equipment, 3D printing, city planning). It now starts with general outlets. Feeds you already follow stay as they are.
+- **Tech house** is now a topic you can add as a column, next to House music and Techno. It comes with ten feeds.
+
 ## 0.41.0 — 2026-12-20
 
 - **Nine engineering topics to add as columns:** Robotics, 3D printing, Automation, Mechanical engineering, Manufacturing engineering, XR (VR, AR and MR), Embedded software, Control software and Materials science. They come with over 360 feeds, mostly in English, then Japanese and Chinese.

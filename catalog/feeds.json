@@ -1,5 +1,5 @@
 {
-  "version": "2026-12-20T01:28:11.763Z",
+  "version": "2026-12-20T03:20:16.483Z",
   "feeds": [
     {
       "id": "3arrafni-com-feed-xml",
@@ -13954,6 +13954,27 @@
       "failures": 0
     },
     {
+      "id": "edmtunes-com-tag-tech-house-feed",
+      "url": "https://www.edmtunes.com/tag/tech-house/feed/",
+      "title": "EDMTunes: Tech house",
+      "siteUrl": "https://www.edmtunes.com/tag/tech-house/",
+      "lang": "en",
+      "region": "US",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "music",
+        "house",
+        "tech-house"
+      ],
+      "fulltext": "feed",
+      "perDay": 0.3,
+      "status": "trial",
+      "addedAt": "2026-12-20",
+      "lastPublished": "2026-12-18",
+      "failures": 0
+    },
+    {
       "id": "edn-com-feed",
       "url": "https://www.edn.com/feed/",
       "title": "EDN",
@@ -21029,6 +21050,27 @@
       "status": "trial",
       "addedAt": "2026-12-19",
       "lastPublished": "2026-12-19",
+      "failures": 0
+    },
+    {
+      "id": "magneticmag-com-tag-tech-house-feed",
+      "url": "https://www.magneticmag.com/tag/tech-house/feed/",
+      "title": "Magnetic Magazine: Tech house",
+      "siteUrl": "https://magneticmag.com",
+      "lang": "en",
+      "region": "US",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "music",
+        "house",
+        "tech-house"
+      ],
+      "fulltext": "feed",
+      "perDay": 0,
+      "status": "trial",
+      "addedAt": "2026-12-20",
+      "lastPublished": "2026-12-15",
       "failures": 0
     },
     {
@@ -34574,6 +34616,27 @@
       "failures": 0
     },
     {
+      "id": "weraveyou-com-tag-tech-house-feed",
+      "url": "https://weraveyou.com/tag/tech-house/feed/",
+      "title": "We Rave You: Tech house",
+      "siteUrl": "https://weraveyou.com/tag/tech-house/",
+      "lang": "en",
+      "region": "",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "music",
+        "house",
+        "tech-house"
+      ],
+      "fulltext": "page",
+      "perDay": 0.1,
+      "status": "trial",
+      "addedAt": "2026-12-20",
+      "lastPublished": "2026-12-07",
+      "failures": 0
+    },
+    {
       "id": "whats-on-netflix-com-feed",
       "url": "https://www.whats-on-netflix.com/feed/",
       "title": "What's on Netflix",
@@ -34648,6 +34711,27 @@
       "perDay": 0.4,
       "status": "trial",
       "addedAt": "2026-12-19",
+      "lastPublished": "2026-12-18",
+      "failures": 0
+    },
+    {
+      "id": "whenwedip-com-genres-tech-house-feed",
+      "url": "https://www.whenwedip.com/genres/tech-house/feed/",
+      "title": "When We Dip: Tech house",
+      "siteUrl": "https://new.whenwedip.com/genres/tech-house/",
+      "lang": "en",
+      "region": "",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "music",
+        "house",
+        "tech-house"
+      ],
+      "fulltext": "feed",
+      "perDay": 0.4,
+      "status": "trial",
+      "addedAt": "2026-12-20",
       "lastPublished": "2026-12-18",
       "failures": 0
     },
@@ -35356,6 +35440,111 @@
       "status": "trial",
       "addedAt": "2026-12-13",
       "lastPublished": "2026-12-14",
+      "failures": 0
+    },
+    {
+      "id": "youtube-com-feeds-videos-xml",
+      "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULFpiZh3AGeTygzfmUgioOFFg",
+      "title": "Toolroom Records",
+      "siteUrl": "http://www.youtube.com/feeds/videos.xml?playlist_id=UULFpiZh3AGeTygzfmUgioOFFg",
+      "lang": "en",
+      "region": "GB",
+      "kind": "video",
+      "nature": "official",
+      "tags": [
+        "music",
+        "house",
+        "tech-house"
+      ],
+      "fulltext": "feed",
+      "perDay": 0.7,
+      "status": "trial",
+      "addedAt": "2026-12-20",
+      "lastPublished": "2026-12-18",
+      "failures": 0
+    },
+    {
+      "id": "youtube-com-feeds-videos-xml",
+      "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULFpzmYkWtnL1RhiW_3-kWznQ",
+      "title": "Solid Grooves Records",
+      "siteUrl": "http://www.youtube.com/feeds/videos.xml?playlist_id=UULFpzmYkWtnL1RhiW_3-kWznQ",
+      "lang": "en",
+      "region": "GB",
+      "kind": "video",
+      "nature": "official",
+      "tags": [
+        "music",
+        "house",
+        "tech-house"
+      ],
+      "fulltext": "feed",
+      "perDay": 0.1,
+      "status": "trial",
+      "addedAt": "2026-12-20",
+      "lastPublished": "2026-12-18",
+      "failures": 0
+    },
+    {
+      "id": "youtube-com-feeds-videos-xml",
+      "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULFD7UAd18FFkcJ22wxNNwq7A",
+      "title": "DIRTYBIRD",
+      "siteUrl": "http://www.youtube.com/feeds/videos.xml?playlist_id=UULFD7UAd18FFkcJ22wxNNwq7A",
+      "lang": "en",
+      "region": "US",
+      "kind": "video",
+      "nature": "official",
+      "tags": [
+        "music",
+        "house",
+        "tech-house"
+      ],
+      "fulltext": "feed",
+      "perDay": 0.2,
+      "status": "trial",
+      "addedAt": "2026-12-20",
+      "lastPublished": "2026-12-12",
+      "failures": 0
+    },
+    {
+      "id": "youtube-com-feeds-videos-xml",
+      "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULFYt3m8rbcXjmWbEei8xGBNA",
+      "title": "Repopulate Mars",
+      "siteUrl": "http://www.youtube.com/feeds/videos.xml?playlist_id=UULFYt3m8rbcXjmWbEei8xGBNA",
+      "lang": "en",
+      "region": "US",
+      "kind": "video",
+      "nature": "official",
+      "tags": [
+        "music",
+        "house",
+        "tech-house"
+      ],
+      "fulltext": "feed",
+      "perDay": 0.5,
+      "status": "trial",
+      "addedAt": "2026-12-20",
+      "lastPublished": "2026-12-18",
+      "failures": 0
+    },
+    {
+      "id": "youtube-com-feeds-videos-xml",
+      "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULF4Aq55Hb9GFTZ2HLz9U8oIA",
+      "title": "Catch & Release",
+      "siteUrl": "http://www.youtube.com/feeds/videos.xml?playlist_id=UULF4Aq55Hb9GFTZ2HLz9U8oIA",
+      "lang": "en",
+      "region": "US",
+      "kind": "video",
+      "nature": "official",
+      "tags": [
+        "music",
+        "house",
+        "tech-house"
+      ],
+      "fulltext": "feed",
+      "perDay": 0.1,
+      "status": "trial",
+      "addedAt": "2026-12-20",
+      "lastPublished": "2026-12-11",
       "failures": 0
     },
     {
@@ -44652,6 +44841,27 @@
       "status": "trial",
       "addedAt": "2026-12-19",
       "lastPublished": "2026-12-19",
+      "failures": 0
+    },
+    {
+      "id": "wololosound-com-tag-tech-house-feed",
+      "url": "https://wololosound.com/tag/tech-house/feed/",
+      "title": "Wololo Sound: Tech house",
+      "siteUrl": "https://wololosound.com",
+      "lang": "es",
+      "region": "ES",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "music",
+        "house",
+        "tech-house"
+      ],
+      "fulltext": "feed",
+      "perDay": 0.1,
+      "status": "trial",
+      "addedAt": "2026-12-20",
+      "lastPublished": "2026-12-17",
       "failures": 0
     },
     {

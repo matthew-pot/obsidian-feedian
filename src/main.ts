@@ -48,6 +48,7 @@ import { ReaderView, VIEW_TYPE } from "./view/reader-view";
 import { columnsOf, copyFeedTo, groupLabel, moveFeedTo, NOTE_PREFIX, removeFeedFrom, returnFeedsFrom } from "./view/columns";
 import { LocaleModal } from "./view/locale-modal";
 import { REGIONAL_FIELDS } from "./catalog/regions";
+import { offerStarter } from "./starter";
 import { AddFeedModal, ColumnModal, ConfirmModal, RenameModal, SuggestModal, WebTranslateModal } from "./view/modals";
 import { extractFullText } from "./fulltext";
 import { pageImageCandidates, siteLogos } from "./thumbnail";
@@ -902,6 +903,21 @@ export default class FeedianPlugin extends Plugin {
   async addColumn(key: string): Promise<void> {
     if (!key || this.settings.customColumns.includes(key)) return;
     this.settings.customColumns.push(key);
+    this.settings.freeColumn = false;
+    await this.saveAll();
+    this.rerender();
+  }
+
+  /** 初めての人に、最初の列を用意する（言語と国・地域の最初の画面を閉じたとき。保存せずに閉じても、推定した言語で始める） */
+  async startWithColumns(): Promise<void> {
+    if (!offerStarter(this.settings, this.uiContentLang)) return;
+    await this.saveAll();
+    await this.autoRegister(true);
+  }
+
+  /** 右端の空の列を外す */
+  async closeFreeColumn(): Promise<void> {
+    this.settings.freeColumn = false;
     await this.saveAll();
     this.rerender();
   }

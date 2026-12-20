@@ -47,6 +47,7 @@ export class LocaleModal extends Modal {
 
   onClose(): void {
     this.contentEl.empty();
+    if (this.first) void this.plugin.startWithColumns();
   }
 
   private render(): void {

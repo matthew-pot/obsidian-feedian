@@ -371,11 +371,21 @@ export class ReaderView extends ItemView {
   }
 
   private visible(): number {
-    return Math.min(this.slots(), this.columns.length || 1);
+    return Math.min(this.slots(), this.places() || 1);
   }
 
   private maxOff(): number {
-    return Math.max(0, this.columns.length - this.visible());
+    return Math.max(0, this.places() - this.visible());
+  }
+
+  /** 自分で選ぶための空の列を、右端に置いているか（初めての人に。幅が余っていなくても出す） */
+  private hasFree(): boolean {
+    return this.plugin.settings.freeColumn && this.columns.length > 0 && this.expanded === null && !this.isStream();
+  }
+
+  /** 横に並ぶ場所の数。空の列も1つに数える */
+  private places(): number {
+    return this.columns.length + (this.hasFree() ? 1 : 0);
   }
 
   // ---- 描画 ----
@@ -447,8 +457,9 @@ export class ReaderView extends ItemView {
     localeBtn.onclick = () => this.plugin.openLocale();
     const tagInput = this.renderTags(left);
     const right = head.createDiv("feedian-head-right");
-    if (ex < 0 && this.columns.length > v) {
-      right.createSpan({ cls: "feedian-status", text: t("view.range", { from: this.off + 1, to: this.off + v, total: this.columns.length }) });
+    const total = this.places();
+    if (ex < 0 && total > v) {
+      right.createSpan({ cls: "feedian-status", text: t("view.range", { from: this.off + 1, to: this.off + v, total }) });
     }
     // ふだんはフィードのバーの右端に置く。バーを出さないときだけ、ここに置く
     const withBar = this.plugin.settings.showFeedBar && this.plugin.settings.subscriptions.length > 0;
@@ -534,7 +545,7 @@ export class ReaderView extends ItemView {
       });
     }
     // スライダー：全列の地図と、見えている範囲の窓
-    else if (this.columns.length > v) {
+    else if (total > v) {
       const bar = root.createDiv({
         cls: "feedian-slider is-window",
         attr: {
@@ -545,7 +556,7 @@ export class ReaderView extends ItemView {
           "aria-valuemin": "1",
           "aria-valuemax": String(this.maxOff() + 1),
           "aria-valuenow": String(this.off + 1),
-          "aria-valuetext": t("view.range", { from: this.off + 1, to: this.off + v, total: this.columns.length }),
+          "aria-valuetext": t("view.range", { from: this.off + 1, to: this.off + v, total }),
         },
       });
       const map = bar.createDiv("feedian-slider-map");
@@ -554,10 +565,15 @@ export class ReaderView extends ItemView {
         if (c >= this.off && c < this.off + v) seg.addClass("is-visible");
         this.acceptFeed(seg, col.key, col.label);
       });
+      if (total > this.columns.length) {
+        const c = this.columns.length;
+        const seg = map.createDiv({ cls: "feedian-slider-seg", text: `+ ${t("view.addColumn")}`, attr: { "data-col": String(c) } });
+        if (c < this.off + v) seg.addClass("is-visible");
+      }
       const win = bar.createDiv("feedian-slider-window");
-      win.setCssProps({ "--feedian-win-left": `${(this.off / this.columns.length) * 100}%`, "--feedian-win-width": `${(v / this.columns.length) * 100}%` });
+      win.setCssProps({ "--feedian-win-left": `${(this.off / total) * 100}%`, "--feedian-win-width": `${(v / total) * 100}%` });
       // 窓の両端の矢印：押すと1列ずらす。その先に列が無い側には出さない。窓が細ければ、名前を隠さないよう外側に置く
-      win.toggleClass("is-tight", (this.width * v) / this.columns.length < 110);
+      win.toggleClass("is-tight", (this.width * v) / total < 110);
       const arrow = (d: 1 | -1) => {
         const el = win.createSpan({
           cls: `feedian-slider-arrow ${d < 0 ? "is-prev" : "is-next"}`,
@@ -587,15 +603,30 @@ export class ReaderView extends ItemView {
     } else {
       // 列が表示できる数より少なければ、右端に「列を追加」の空き枠を置く（自分で列を足せることが分かるように）
       const slots = this.slots();
-      const spare = this.columns.length > 0 && this.columns.length < slots;
-      this.trackEl.setCssProps({ "--feedian-visible": String(spare ? this.columns.length + 1 : v), "--feedian-offset": String(this.off) });
+      const room = this.columns.length > 0 && this.columns.length < slots;
+      const spare = room || this.hasFree();
+      this.trackEl.setCssProps({ "--feedian-visible": String(room ? this.columns.length + 1 : v), "--feedian-offset": String(this.off) });
       this.columns.forEach((col, c) => this.renderColumn(col, c, v));
       if (spare) {
         const slot = this.trackEl.createEl("section", { cls: "feedian-column feedian-column-spare" });
         const add = slot.createEl("button", { cls: "feedian-column-spare-btn", attr: { "aria-label": t("view.addColumn") } });
         setIcon(add.createSpan({ cls: "feedian-column-spare-icon" }), "plus");
-        add.createSpan({ text: t("view.addColumn") });
+        add.createSpan({ cls: "feedian-column-spare-title", text: t("view.addColumn") });
+        add.createSpan({ cls: "feedian-column-spare-text", text: t("view.freeColumn") });
         add.addEventListener("click", () => this.plugin.openColumns());
+        // 隠れているあいだは、Tab キーで移れないようにする
+        const hidden = this.columns.length >= this.off + v && !room;
+        if (hidden) {
+          slot.setAttr("aria-hidden", "true");
+          add.tabIndex = -1;
+        }
+        // 幅が余って出ている枠は外せない（場所が空いているだけなので）
+        if (!room) {
+          const close = slot.createEl("button", { cls: "clickable-icon feedian-column-spare-close", attr: { "aria-label": t("view.removeColumn") } });
+          if (hidden) close.tabIndex = -1;
+          setIcon(close, "x");
+          close.addEventListener("click", () => void this.plugin.closeFreeColumn());
+        }
       }
       // 画面の左右の余白の矢印（カードには重ねない）：その先に隠れた列がある側にだけ出す。位置が変わらないので、続けて押せる
       const side = (d: 1 | -1) => {
@@ -629,7 +660,7 @@ export class ReaderView extends ItemView {
     } else if (ex >= 0) {
       if (this.columns.length > 1) hint(["[", "]"], t("view.hint.switchGenre"));
       hint(["Esc"], t("view.hint.collapse"));
-    } else if (this.columns.length > v) hint(["[", "]"], t("view.hint.slide"));
+    } else if (total > v) hint(["[", "]"], t("view.hint.slide"));
 
     hint(["/"], t("view.hint.ask"));
     hint(["#"], t("view.hint.tags"));
@@ -1059,6 +1090,11 @@ export class ReaderView extends ItemView {
     }
     this.contentEl.querySelectorAll(".feedian-card.is-selected").forEach((e) => e.removeClass("is-selected"));
     el.addClass("is-selected");
+    // 空の列だけが見えているとき（1列しか入らない幅）：隠れた列のカードへ画面を引き戻さない
+    if (this.expanded === null && (this.sel.c < this.off || this.sel.c >= this.off + this.visible())) {
+      if (force) this.contentEl.focus();
+      return;
+    }
     if (force) el.focus({ preventScroll: true });
     el.scrollIntoView({ block: "nearest" });
   }
@@ -1733,7 +1769,7 @@ export class ReaderView extends ItemView {
     if (this.expanded === null || this.expanded === ALL_KEY) return;
     this.expanded = null;
     const v = this.visible();
-    if (this.sel.c < this.off || this.sel.c >= this.off + v) this.off = clampOffset(this.sel.c - Math.floor(v / 2), v, this.columns.length);
+    if (this.sel.c < this.off || this.sel.c >= this.off + v) this.off = clampOffset(this.sel.c - Math.floor(v / 2), v, this.places());
     this.render();
     this.focusSelected();
   }
@@ -1761,7 +1797,7 @@ export class ReaderView extends ItemView {
       return;
     }
     const before = this.off;
-    this.off = offsetToShow(this.sel.c, this.off, this.visible(), this.columns.length);
+    this.off = offsetToShow(this.sel.c, this.off, this.visible(), this.places());
     if (this.off !== before) this.render();
     else this.focusSelected();
   }
@@ -1788,7 +1824,11 @@ export class ReaderView extends ItemView {
 
   /** 押した列を選ぶ。隠れている列なら、見えるところまで表示をずらす */
   private showColumn(c: number): void {
-    if (!this.columns[c]) return;
+    if (!this.columns[c]) {
+      // 右端の空の列
+      if (c === this.columns.length && this.hasFree()) this.slide(this.places());
+      return;
+    }
     if (this.sel.c !== c) this.sel = { c, i: 0 };
     this.follow();
     this.focusSelected();
@@ -1804,7 +1844,7 @@ export class ReaderView extends ItemView {
     const x = e.clientX;
     const y = e.clientY;
     const from = this.off;
-    const width = bar.clientWidth / this.columns.length;
+    const width = bar.clientWidth / this.places();
     let dragged = false;
     // 並べ替え中：持ち上げた列と、ポインタについて動く名前
     let lift: { key: string; ghost: HTMLElement; drop: { key: string; after: boolean } | null } | null = null;
@@ -1899,8 +1939,8 @@ export class ReaderView extends ItemView {
   private onSliderKey(key: string): boolean {
     if (key === "ArrowLeft" || key === "[") this.slide(-1);
     else if (key === "ArrowRight" || key === "]") this.slide(1);
-    else if (key === "Home") this.slide(-this.columns.length);
-    else if (key === "End") this.slide(this.columns.length);
+    else if (key === "Home") this.slide(-this.places());
+    else if (key === "End") this.slide(this.places());
     else if (key === "ArrowDown" || key === "n" || key === "Enter" || key === "Escape") this.focusSelected();
     else if (key === "#") this.focusTags();
     else if (key === "/") this.openSelected(false, true);
@@ -1919,7 +1959,7 @@ export class ReaderView extends ItemView {
     }
     const v = this.visible();
     const before = this.off;
-    this.off = clampOffset(this.off + d, v, this.columns.length);
+    this.off = clampOffset(this.off + d, v, this.places());
     if (this.off === before) return;
     if (this.sel.c < this.off) this.sel = { c: this.off, i: 0 };
     if (this.sel.c >= this.off + v) this.sel = { c: this.off + v - 1, i: 0 };
@@ -2107,7 +2147,7 @@ export class ReaderView extends ItemView {
     }
     if (this.expanded !== null) return this.expand(key);
     this.sel = { c, i: 0 };
-    this.off = offsetToShow(c, this.off, this.visible(), this.columns.length);
+    this.off = offsetToShow(c, this.off, this.visible(), this.places());
     this.render();
     this.focusSelected();
   }

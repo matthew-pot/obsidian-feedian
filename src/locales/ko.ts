@@ -212,6 +212,7 @@ const messages: Partial<Record<MessageKey, string>> = {
   "search.state": "국영",
   "search.public": "공영 미디어",
   "view.addColumn": "열 추가",
+  "view.freeColumn": "이 열은 직접 정할 수 있습니다. 주제, 단어, 노트, 태그 중에서 골라 보세요.",
   "view.feedBar": "장르별 구독 피드",
   "view.feedBarClear": "모든 열로 돌아가기",
   "view.feedBarMore": "다른 폴더",

@@ -83,6 +83,10 @@ export interface FeedianSettings {
   columnNames: Record<string, string>;
   /** 利用者が足した列（概念の id、"video"、"word:言葉"）。記事は最初に当てはまる列に入る（src/view/columns.ts） */
   customColumns: string[];
+  /** 最初の列を一度用意したか（src/starter.ts）。全部外した人に、もう一度入れないため */
+  starterOffered: boolean;
+  /** 列の右端に、自分で選ぶための空の列を出す（画面の幅が足りなくても）。列を足すか、空の列を外すと消える */
+  freeColumn: boolean;
   subscriptions: Subscription[];
   /** 自動登録のもとになるタグ */
   interestTags: string[];

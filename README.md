@@ -45,7 +45,7 @@ Copy `main.js`, `manifest.json` and `styles.css` into `<your vault>/.obsidian/pl
 
 1. Install Feedian and enable it.
 2. Open the reader from the RSS icon in the ribbon, or with the command **Feedian: Open reader**.
-3. The first time, Feedian asks which languages you read and which countries and regions you follow. Change them at any time from the globe button at the top of the reader. Then type a few interest tags in the box next to it (press <kbd>#</kbd> to jump there). Feedian subscribes to matching feeds from the catalog. To find more feeds, press the **+** button in the reader and search by topic, site name or address; subscribe right from the results. A site that is not in the catalog can be added by pasting its address, or that of its feed or YouTube channel. The gear button opens Feedian's settings.
+3. The first time, Feedian asks which languages you read and which countries and regions you follow. Change them at any time from the globe button at the top of the reader. You start with four columns (News, Technology, Science, and Business & economy) and an empty one next to them: press it to choose a column of your own. To read about more, type interest tags in the box next to it (press <kbd>#</kbd> to jump there). Feedian subscribes to matching feeds from the catalog. To find more feeds, press the **+** button in the reader and search by topic, site name or address; subscribe right from the results. A site that is not in the catalog can be added by pasting its address, or that of its feed or YouTube channel. The gear button opens Feedian's settings.
 
 ## Translation
 

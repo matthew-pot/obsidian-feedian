@@ -212,6 +212,7 @@ const messages: Partial<Record<MessageKey, string>> = {
   "search.state": "Estatal",
   "search.public": "Mídia pública",
   "view.addColumn": "Adicionar coluna",
+  "view.freeColumn": "Esta coluna é sua: escolha qualquer tema, palavra, nota ou tag.",
   "view.feedBar": "Feeds assinados por gênero",
   "view.feedBarClear": "Voltar a todas as colunas",
   "view.feedBarMore": "Mais pastas",
