@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.47.2 — 2026-12-21
+
+- **Suggestions for Religion & spirituality no longer lean towards one faith.** Most of the feeds came from Christian, mostly Catholic, outlets, and a column often got two of them. Feedian now starts with news about all religions, then takes one feed per religion, and one per branch before a second of the same.
+- **14 more religion feeds**, covering faiths and branches the catalog lacked: Hinduism, Sikhism, Orthodox, mainline Protestant, Baptist, Paganism and humanist views, plus news about all religions and French Protestant and Muslim outlets. Outlets for Shia Islam, the Anglican Communion, the Latter-day Saints, the Bahá'í Faith and ISKCON can be found by search.
+- **The official outlets of churches and religious bodies are now found by search only**, and are no longer suggested or subscribed to on their own, like state-run media. This includes Vatican News.
+- A few very busy feeds, with dozens of articles a day, can now be found by search instead of being left out.
+- La Croix now counts as general news, not religion.
+
 ## 0.47.1 — 2026-12-21
 
 - **Large cards now show the summary in a popup too.** It used to cover the image. As with compact cards, pointing anywhere on the card shows the full title and the summary together.

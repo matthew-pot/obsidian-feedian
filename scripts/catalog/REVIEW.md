@@ -30,7 +30,7 @@
    node scripts/catalog/build.mjs catalog/.cand-check.json catalog/feeds.json --prune
    ```
    接続できなかったものは自動で載らない。`candidates.json` からも消す。
-   確認の出力の `/day` が 40 を超える新しい候補は、分野を絞ったフィード（カテゴリ別のフィードなど）に替えるか、載せない。
+   確認の出力の `/day` が 40 を超える新しい候補は、分野を絞ったフィード（カテゴリ別のフィードなど）に替える。替えられなければ、捨てずに「検索のみ」の一覧（`search-only-candidates.json`）に置く（探せば見つかるが、列の既定にはしない）。
    「replace with a narrower feed」の穴を埋めたときは、絞ったフィードを足したうえで、元のフィードを `candidates.json` から消す（`--prune` でカタログからも外れる）。
    YouTube などで 5xx が続いて確認できなかった候補は、`candidates.json` から消さずに残してよい（次の確認で載る）。
 6. 語彙に足りない話題があれば、`src/catalog/vocab.ts` の SUBS と `src/catalog/sub-labels.ts` に追加してよい（13言語の表記と別名をそろえる）。既存の id は変えない。
@@ -49,6 +49,7 @@
 - `nature`：`"media"`（報道・雑誌）・`"news"`（通信社・速報）・`"official"`（公式・公的機関）・`"personal"`（個人のブログ・ニュースレター）・`"aggregator"`（まとめ）のどれか。
 - `title`（必要なときだけ）：フィード自身の題が別の言語だったり、どの媒体か分からなかったりするときに、代わりに出す題。
 - `ownership`（該当するときだけ）：`"state"`＝政府が運営する、または政府の管理下にあり編集の独立が法で保障されていない。`"public"`＝法で編集の独立が保障された公共メディア（公共放送など）。私企業・非営利・判断が分かれるものは書かない。収載を否定するためではなく、読む人に情報源の性格を示すため。
+- `tradition`（宗教の話題 `religion` のフィードは必須）：扱う宗教と宗派を `"christianity/catholic"`・`"judaism"`・`"islam/shia"` のように書く（小文字の英語、宗派は `/` の後）。特定の宗教に寄らない宗教の報道は `"interfaith"`、無宗教・ヒューマニズムは `"nonreligious"`。候補で一つの宗教・宗派に偏らないよう、アプリが使う（`spreadTraditions`）。
 - `tags`：`src/catalog/vocab.ts` の id だけ（下位の話題があればそれを、なければ分野の id）。
 
 ## 動画（YouTube）
@@ -64,6 +65,7 @@
 - 公式に公開されているフィードだけを使う。サイトの利用規約でフィードの利用を禁じているものは使わない。
 - 次の媒体は `candidates.json` に入れない。探した人にだけ見せる「検索のみ」の一覧（`scripts/catalog/search-only-candidates.json` と `catalog/search-only.json`）に置き、自動では購読しない。
   - 国営の媒体（`ownership: "state"`）。公共メディア（`"public"`）は普通に載せる。
+  - 宗教・宗派そのものの公式の媒体（教会・教団・宗教団体の広報やニュースルーム。Vatican News は国営としても）。宗教を名に掲げる人権団体などの市民団体と、修道会などが出していても雑誌として編集されている媒体は、普通に載せる。
   - 利用者が検索のみと決めた媒体：Fox News、産経新聞、JAPAN Forward（産経系）、nippon.com（日本語版だけ。ほかの言語は載せない）。
 - RSS が無く、規約でページの自動の読み込みを禁じている大手は、Bing ニュースの `site:` 検索のフィードで「検索のみ」の一覧に載せる（`title`・`siteUrl`・`fulltext: "none"` が必須。`lint.mjs` が確かめる）。先に公式の RSS を探す（`/rss/all.xml` なども）。記事でないページ（天気の地点、作品の情報など）が並ぶサイトは載せない。
 - RSS が無く、規約も robots.txt も自動の読み込みを禁じていないサイトは、`watch: "page"`（ニュースの並ぶページ）か `watch: "sitemap"` で「検索のみ」の一覧に載せられる（`title`・`siteUrl` が必須）。サイト全体のサイトマップは、記事でないページが並びやすいので、アプリで実際に届くものを見てから決める。

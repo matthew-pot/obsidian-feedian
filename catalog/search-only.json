@@ -1,5 +1,5 @@
 {
-  "version": "2026-12-20T09:27:39.714Z",
+  "version": "2026-12-21T02:16:14.915Z",
   "feeds": [
     {
       "id": "aljazeera-net-aljazeerarss-a7c186be-1baa-4bd4-9d80-a84db769f",
@@ -193,6 +193,26 @@
       "status": "trial",
       "addedAt": "2026-12-13",
       "lastPublished": "2026-12-20",
+      "failures": 0
+    },
+    {
+      "id": "anglicannews-org-rss",
+      "url": "https://www.anglicannews.org/rss",
+      "title": "Anglican Communion News Service Feed - ACNS (en-gb)",
+      "siteUrl": "https://www.anglicannews.org/rss",
+      "lang": "en",
+      "region": "",
+      "kind": "article",
+      "nature": "official",
+      "tags": [
+        "religion"
+      ],
+      "fulltext": "none",
+      "perDay": 0.6,
+      "tradition": "christianity/anglican",
+      "status": "trial",
+      "addedAt": "2026-12-21",
+      "lastPublished": "2026-12-17",
       "failures": 0
     },
     {
@@ -1190,6 +1210,26 @@
       "failures": 0
     },
     {
+      "id": "en-shafaqna-com-feed",
+      "url": "https://en.shafaqna.com/feed/",
+      "title": "Shafaqna English | International Shia News & Fatwas",
+      "siteUrl": "https://en.shafaqna.com/",
+      "lang": "en",
+      "region": "",
+      "kind": "article",
+      "nature": "news",
+      "tags": [
+        "religion"
+      ],
+      "fulltext": "page",
+      "perDay": 41,
+      "tradition": "islam/shia",
+      "status": "trial",
+      "addedAt": "2026-12-21",
+      "lastPublished": "2026-12-20",
+      "failures": 0
+    },
+    {
       "id": "europeantour-com-dpworld-tour-news",
       "url": "https://www.europeantour.com/dpworld-tour/news",
       "title": "DP World Tour",
@@ -1247,6 +1287,46 @@
       "status": "trial",
       "addedAt": "2026-12-20",
       "lastPublished": null,
+      "failures": 0
+    },
+    {
+      "id": "imam-us-org-feed",
+      "url": "https://www.imam-us.org/feed",
+      "title": "IMAM-US.org",
+      "siteUrl": "https://imam-us.org/",
+      "lang": "en",
+      "region": "US",
+      "kind": "article",
+      "nature": "official",
+      "tags": [
+        "religion"
+      ],
+      "fulltext": "feed",
+      "perDay": 0.5,
+      "tradition": "islam/shia",
+      "status": "trial",
+      "addedAt": "2026-12-21",
+      "lastPublished": "2026-12-19",
+      "failures": 0
+    },
+    {
+      "id": "iskconnews-org-feed",
+      "url": "https://iskconnews.org/feed/",
+      "title": "ISKCON News",
+      "siteUrl": "https://iskconnews.org/",
+      "lang": "en",
+      "region": "",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "religion"
+      ],
+      "fulltext": "none",
+      "perDay": 1.6,
+      "tradition": "hinduism/vaishnava",
+      "status": "trial",
+      "addedAt": "2026-12-21",
+      "lastPublished": "2026-12-20",
       "failures": 0
     },
     {
@@ -1351,6 +1431,46 @@
       "failures": 0
     },
     {
+      "id": "news-bahai-org-rss",
+      "url": "https://news.bahai.org/rss/",
+      "title": "Bahá’í World News Service (BWNS) RSS",
+      "siteUrl": "https://news.bahai.org",
+      "lang": "en",
+      "region": "",
+      "kind": "article",
+      "nature": "official",
+      "tags": [
+        "religion"
+      ],
+      "fulltext": "page",
+      "perDay": 0.2,
+      "tradition": "bahai",
+      "status": "trial",
+      "addedAt": "2026-12-21",
+      "lastPublished": "2026-12-18",
+      "failures": 0
+    },
+    {
+      "id": "newsroom-churchofjesuschrist-org-rss",
+      "url": "https://newsroom.churchofjesuschrist.org/rss",
+      "title": "Newsroom RSS Feed",
+      "siteUrl": "newsroom.churchofjesuschrist.org",
+      "lang": "en",
+      "region": "",
+      "kind": "article",
+      "nature": "official",
+      "tags": [
+        "religion"
+      ],
+      "fulltext": "none",
+      "perDay": 1.3,
+      "tradition": "christianity/latter-day-saints",
+      "status": "trial",
+      "addedAt": "2026-12-21",
+      "lastPublished": "2026-12-20",
+      "failures": 0
+    },
+    {
       "id": "rthk-hk-rthk-news-rss-e-expressnews-elocal-xml",
       "url": "https://rthk.hk/rthk/news/rss/e_expressnews_elocal.xml",
       "title": "rthk.hk - Express News: Local",
@@ -1410,6 +1530,30 @@
       "lastPublished": "2026-12-17",
       "failures": 0,
       "ownership": "state"
+    },
+    {
+      "id": "vaticannews-va-en-rss-xml",
+      "url": "https://www.vaticannews.va/en.rss.xml",
+      "title": "Vatican News - English",
+      "siteUrl": "https://www.vaticannews.va/en.html",
+      "lang": "en",
+      "region": "",
+      "kind": "article",
+      "nature": "news",
+      "ownership": "state",
+      "tags": [
+        "religion"
+      ],
+      "fulltext": "page",
+      "perDay": 6.1,
+      "tradition": "christianity/catholic",
+      "status": "trial",
+      "addedAt": "2026-12-21",
+      "lastPublished": "2026-12-20",
+      "failures": 0,
+      "blockedIn": [
+        "CN"
+      ]
     },
     {
       "id": "youtube-com-feeds-videos-xml",
@@ -1533,6 +1677,30 @@
       "status": "trial",
       "addedAt": "2026-12-20",
       "lastPublished": "2026-12-19",
+      "failures": 0,
+      "blockedIn": [
+        "CN"
+      ]
+    },
+    {
+      "id": "vaticannews-va-pt-rss-xml",
+      "url": "https://www.vaticannews.va/pt.rss.xml",
+      "title": "Vatican News - Português",
+      "siteUrl": "https://www.vaticannews.va/pt.html",
+      "lang": "pt-BR",
+      "region": "",
+      "kind": "article",
+      "nature": "news",
+      "ownership": "state",
+      "tags": [
+        "religion"
+      ],
+      "fulltext": "page",
+      "perDay": 14.9,
+      "tradition": "christianity/catholic",
+      "status": "trial",
+      "addedAt": "2026-12-21",
+      "lastPublished": "2026-12-20",
       "failures": 0,
       "blockedIn": [
         "CN"

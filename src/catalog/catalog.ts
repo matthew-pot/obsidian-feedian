@@ -33,6 +33,8 @@ export interface CatalogFeed {
   perDay?: number;
   /** フィードの無いサイト：更新の見つけ方。url はサイトマップか、記事の並ぶページ */
   watch?: "sitemap" | "page";
+  /** 宗教の媒体の、宗教と宗派（"christianity/catholic"、"judaism"、"interfaith" など）。候補で一つの宗教に偏らないように使う */
+  tradition?: string;
 }
 
 export interface Catalog {
@@ -308,10 +310,12 @@ export function suggestFeeds(catalog: Catalog, tags: string[], opts: SuggestOpti
   if (ranked.length === 0) return [];
   // 弱すぎる候補は出さない（最上位の5%未満）
   const floor = (ranked[0]?.score ?? 0) * 0.05;
-  const strong = spreadRegions(
-    ranked.filter((r) => r.score >= floor),
-    opts.regions ?? [],
-    (f) => regionalFeeds.has(f),
+  const strong = spreadTraditions(
+    spreadRegions(
+      ranked.filter((r) => r.score >= floor),
+      opts.regions ?? [],
+      (f) => regionalFeeds.has(f),
+    ),
   );
 
   // 言語ごとの枠：比重に比例して割り当て、各言語の上位から交互に取る
@@ -381,6 +385,41 @@ export function spreadRegions(list: Suggestion[], regions: readonly string[], re
     if (!counted(s)) return s;
     const next = nextRegional()!;
     return next === s ? s : { ...next, score: s.score };
+  });
+}
+
+/**
+ * 宗教の媒体（tradition の付いたもの）を、一つの宗教・宗派に偏らないように並べ直す。
+ * 点が同じくらいだと、カタログの並び順や国の重みで、同じ宗教のものばかりが先に来る。そこで spreadRegions と同じく
+ * ① その候補たちが占めていた位置（点）はそのままにし、② 入れる候補を、まだ出ていない宗教（"/" の前）から、
+ * 同じ宗教の中ではまだ出ていない宗派から選ぶ。どちらも同じなら点の高い順。宗派を問わないもの（"interfaith"）を最初に置く。
+ * tradition の無いフィードは動かさない。
+ */
+export function spreadTraditions(list: Suggestion[]): Suggestion[] {
+  const pool = list.filter((s) => s.feed.tradition);
+  if (pool.length < 2) return list;
+  const religionOf = (t: string) => t.split("/")[0] ?? t;
+  // 宗派を問わない宗教の報道（"interfaith"）は、どの宗教にも寄らないので、最初の枠を先に譲る
+  const religions = new Map<string, number>([["interfaith", -1]]);
+  const traditions = new Map<string, number>();
+  const next = (): Suggestion => {
+    let best = 0;
+    for (let i = 1; i < pool.length; i++) {
+      const a = pool[i]!.feed.tradition!;
+      const b = pool[best]!.feed.tradition!;
+      const byReligion = (religions.get(religionOf(a)) ?? 0) - (religions.get(religionOf(b)) ?? 0);
+      if (byReligion < 0 || (byReligion === 0 && (traditions.get(a) ?? 0) < (traditions.get(b) ?? 0))) best = i;
+    }
+    const s = pool.splice(best, 1)[0]!;
+    const t = s.feed.tradition!;
+    religions.set(religionOf(t), (religions.get(religionOf(t)) ?? 0) + 1);
+    traditions.set(t, (traditions.get(t) ?? 0) + 1);
+    return s;
+  };
+  return list.map((s) => {
+    if (!s.feed.tradition) return s;
+    const n = next();
+    return n === s ? s : { ...n, score: s.score };
   });
 }
 

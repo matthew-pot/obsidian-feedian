@@ -51,6 +51,8 @@ for (const r of results) {
     ...(r.perDay !== undefined ? { perDay: r.perDay } : prev?.perDay !== undefined ? { perDay: prev.perDay } : {}),
     // フィードの無いサイトの、更新の見つけ方（検索のみの一覧だけ）
     ...(r.watch ? { watch: r.watch } : {}),
+    // 宗教の媒体の宗教と宗派（候補で一つの宗教に偏らないように、アプリが使う）
+    ...(r.tradition ? { tradition: r.tradition } : {}),
     status: stale ? "stopped" : !prev || (prev.status === "trial" && !trialOver(prev.addedAt)) ? "trial" : "active",
     addedAt: prev?.addedAt ?? checkedAt.slice(0, 10),
     lastPublished: r.lastPublished?.slice(0, 10) ?? null,

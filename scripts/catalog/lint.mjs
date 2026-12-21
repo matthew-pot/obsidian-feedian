@@ -46,6 +46,9 @@ list.forEach((c, i) => {
   if (!KINDS.includes(c.kind)) err(`kind is required: ${KINDS.join(" or ")}`);
   if (!NATURES.includes(c.nature)) err(`nature must be one of ${NATURES.join(", ")}`);
   if (c.ownership !== undefined && !OWNERSHIPS.includes(c.ownership)) err(`ownership must be ${OWNERSHIPS.join(" or ")}, or left out`);
+  // 宗教の媒体：宗教（と宗派）を "christianity/catholic" のように書く。候補で一つの宗教に偏らないように使う
+  if (c.tradition !== undefined && !/^[a-z]+(-[a-z]+)*(\/[a-z]+(-[a-z]+)*)?$/.test(c.tradition)) err('tradition must look like "judaism" or "christianity/catholic"');
+  if (Array.isArray(c.tags) && c.tags.includes("religion") && !c.tradition) warn('religion feeds need tradition (e.g. "interfaith", "islam/sunni")');
   if (!Array.isArray(c.tags) || !c.tags.length) err("tags must be a non-empty array");
   else for (const t of c.tags) if (!CONCEPT_IDS.has(t)) err(`tag ${t} is not in src/catalog/vocab.ts`);
   // YouTube：ショートとライブを除いた再生リストの形だけ（youtube.mjs で作る）

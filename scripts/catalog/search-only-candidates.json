@@ -1133,5 +1133,98 @@
       "environment",
       "energy"
     ]
+  },
+  {
+    "url": "https://www.vaticannews.va/pt.rss.xml",
+    "lang": "pt-BR",
+    "region": "",
+    "kind": "article",
+    "nature": "news",
+    "ownership": "state",
+    "tags": [
+      "religion"
+    ],
+    "tradition": "christianity/catholic"
+  },
+  {
+    "url": "https://www.vaticannews.va/en.rss.xml",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "news",
+    "ownership": "state",
+    "tags": [
+      "religion"
+    ],
+    "tradition": "christianity/catholic"
+  },
+  {
+    "url": "https://en.shafaqna.com/feed/",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "news",
+    "tags": [
+      "religion"
+    ],
+    "tradition": "islam/shia"
+  },
+  {
+    "url": "https://iskconnews.org/feed/",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "religion"
+    ],
+    "tradition": "hinduism/vaishnava",
+    "fulltext": "none"
+  },
+  {
+    "url": "https://www.anglicannews.org/rss",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "official",
+    "tags": [
+      "religion"
+    ],
+    "tradition": "christianity/anglican",
+    "fulltext": "none"
+  },
+  {
+    "url": "https://newsroom.churchofjesuschrist.org/rss",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "official",
+    "tags": [
+      "religion"
+    ],
+    "tradition": "christianity/latter-day-saints",
+    "fulltext": "none"
+  },
+  {
+    "url": "https://www.imam-us.org/feed",
+    "lang": "en",
+    "region": "US",
+    "kind": "article",
+    "nature": "official",
+    "tags": [
+      "religion"
+    ],
+    "tradition": "islam/shia"
+  },
+  {
+    "url": "https://news.bahai.org/rss/",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "official",
+    "tags": [
+      "religion"
+    ],
+    "tradition": "bahai"
   }
 ]

@@ -7290,7 +7290,8 @@
     "nature": "media",
     "tags": [
       "religion"
-    ]
+    ],
+    "tradition": "christianity/catholic"
   },
   {
     "url": "https://www.motorpasion.com/index.xml",
@@ -7581,16 +7582,6 @@
     "nature": "media",
     "tags": [
       "literature"
-    ]
-  },
-  {
-    "url": "https://www.vaticannews.va/pt.rss.xml",
-    "lang": "pt-BR",
-    "region": "",
-    "kind": "article",
-    "nature": "news",
-    "tags": [
-      "religion"
     ]
   },
   {
@@ -8711,7 +8702,8 @@
     "kind": "article",
     "nature": "media",
     "tags": [
-      "religion"
+      "politics-society",
+      "general-news"
     ]
   },
   {
@@ -10710,7 +10702,8 @@
     "nature": "media",
     "tags": [
       "religion"
-    ]
+    ],
+    "tradition": "christianity/catholic"
   },
   {
     "url": "https://www.christianitytoday.com/feed/",
@@ -10720,7 +10713,8 @@
     "nature": "media",
     "tags": [
       "religion"
-    ]
+    ],
+    "tradition": "christianity/evangelical"
   },
   {
     "url": "https://www.jta.org/feed",
@@ -10730,7 +10724,8 @@
     "nature": "news",
     "tags": [
       "religion"
-    ]
+    ],
+    "tradition": "judaism"
   },
   {
     "url": "https://www.lionsroar.com/feed/",
@@ -10740,7 +10735,8 @@
     "nature": "media",
     "tags": [
       "religion"
-    ]
+    ],
+    "tradition": "buddhism"
   },
   {
     "url": "https://muslimmatters.org/feed/",
@@ -10750,7 +10746,8 @@
     "nature": "personal",
     "tags": [
       "religion"
-    ]
+    ],
+    "tradition": "islam/sunni"
   },
   {
     "url": "https://www.ncronline.org/rss.xml",
@@ -10761,7 +10758,8 @@
     "tags": [
       "religion"
     ],
-    "fulltext": "none"
+    "fulltext": "none",
+    "tradition": "christianity/catholic"
   },
   {
     "url": "https://religiondispatches.org/feed",
@@ -10772,7 +10770,8 @@
     "tags": [
       "religion"
     ],
-    "fulltext": "none"
+    "fulltext": "none",
+    "tradition": "interfaith"
   },
   {
     "url": "https://forward.com/feed/",
@@ -10783,7 +10782,8 @@
     "tags": [
       "religion"
     ],
-    "fulltext": "none"
+    "fulltext": "none",
+    "tradition": "judaism"
   },
   {
     "url": "https://tricycle.org/feed/",
@@ -10794,17 +10794,8 @@
     "tags": [
       "religion"
     ],
-    "fulltext": "none"
-  },
-  {
-    "url": "https://www.vaticannews.va/en.rss.xml",
-    "lang": "en",
-    "region": "",
-    "kind": "article",
-    "nature": "news",
-    "tags": [
-      "religion"
-    ]
+    "fulltext": "none",
+    "tradition": "buddhism"
   },
   {
     "url": "https://www.carexpert.com.au/feed",
@@ -41729,5 +41720,163 @@
       "science",
       "neuroscience"
     ]
+  },
+  {
+    "url": "https://religionnews.com/feed/",
+    "lang": "en",
+    "region": "US",
+    "kind": "article",
+    "nature": "news",
+    "tags": [
+      "religion"
+    ],
+    "tradition": "interfaith",
+    "fulltext": "none"
+  },
+  {
+    "url": "https://religionunplugged.com/news?format=rss",
+    "lang": "en",
+    "region": "US",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "religion"
+    ],
+    "tradition": "interfaith"
+  },
+  {
+    "url": "https://therevealer.org/feed/",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "religion"
+    ],
+    "tradition": "interfaith"
+  },
+  {
+    "url": "https://www.hinduismtoday.com/hpi/feed/",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "aggregator",
+    "tags": [
+      "religion"
+    ],
+    "tradition": "hinduism"
+  },
+  {
+    "url": "https://www.asiasamachar.com/feed/",
+    "lang": "en",
+    "region": "MY",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "religion"
+    ],
+    "tradition": "sikhism"
+  },
+  {
+    "url": "https://www.sikhcoalition.org/feed/",
+    "lang": "en",
+    "region": "US",
+    "kind": "article",
+    "nature": "official",
+    "tags": [
+      "religion"
+    ],
+    "tradition": "sikhism"
+  },
+  {
+    "url": "https://orthodoxtimes.com/feed/",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "religion"
+    ],
+    "tradition": "christianity/orthodox"
+  },
+  {
+    "url": "https://www.christiancentury.org/rss.xml",
+    "lang": "en",
+    "region": "US",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "religion"
+    ],
+    "tradition": "christianity/mainline",
+    "fulltext": "none"
+  },
+  {
+    "url": "https://baptistnews.com/feed/",
+    "lang": "en",
+    "region": "US",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "religion"
+    ],
+    "tradition": "christianity/baptist"
+  },
+  {
+    "url": "https://wildhunt.org/feed",
+    "lang": "en",
+    "region": "",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "religion"
+    ],
+    "tradition": "paganism"
+  },
+  {
+    "url": "https://friendlyatheist.substack.com/feed",
+    "lang": "en",
+    "region": "US",
+    "kind": "article",
+    "nature": "personal",
+    "tags": [
+      "religion"
+    ],
+    "tradition": "nonreligious",
+    "fulltext": "none"
+  },
+  {
+    "url": "https://humanists.uk/feed/",
+    "lang": "en",
+    "region": "GB",
+    "kind": "article",
+    "nature": "official",
+    "tags": [
+      "religion"
+    ],
+    "tradition": "nonreligious",
+    "fulltext": "none"
+  },
+  {
+    "url": "https://www.reforme.net/feed/",
+    "lang": "fr",
+    "region": "FR",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "religion"
+    ],
+    "tradition": "christianity/protestant"
+  },
+  {
+    "url": "https://oumma.com/feed/",
+    "lang": "fr",
+    "region": "FR",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "religion"
+    ],
+    "tradition": "islam"
   }
 ]
