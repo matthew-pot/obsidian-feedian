@@ -677,6 +677,45 @@ export class ConfirmModal extends Modal {
   }
 }
 
+/** 読み込むファイルのフォルダを、そのまま列にするか、話題の列に振り分けるか。null：答えずに閉じた（読み込まない） */
+export class FoldersModal extends Modal {
+  private answer: "keep" | "sort" | null = null;
+
+  constructor(
+    app: App,
+    private plugin: FeedianPlugin,
+    private folders: number,
+    /** 新しくできる列の名前 */
+    private added: string[],
+    private onAnswer: (answer: "keep" | "sort" | null) => void,
+  ) {
+    super(app);
+  }
+
+  onOpen(): void {
+    const { t } = this.plugin.i18n;
+    const reply = (v: "keep" | "sort") => () => {
+      this.answer = v;
+      this.close();
+    };
+    this.setTitle(t("folders.title"));
+    this.contentEl.createEl("p", { text: t("folders.count", { folders: this.folders, columns: this.added.length }) });
+    new Setting(this.contentEl)
+      .setName(t("folders.keep"))
+      .setDesc(this.added.length ? t("folders.keepNew", { names: this.added.join(", ") }) : t("folders.keepNone"))
+      .addButton((b) => b.setButtonText(t("folders.keepButton")).setCta().onClick(reply("keep")));
+    new Setting(this.contentEl)
+      .setName(t("folders.sort"))
+      .setDesc(t("folders.sortDesc"))
+      .addButton((b) => b.setButtonText(t("folders.sortButton")).onClick(reply("sort")));
+  }
+
+  onClose(): void {
+    this.contentEl.empty();
+    this.onAnswer(this.answer);
+  }
+}
+
 /** 元の記事を初めて自動で訳す前の確認。true：訳す、false：自動では訳さない、null：答えずに閉じた */
 export class WebTranslateModal extends Modal {
   private answer: boolean | null = null;

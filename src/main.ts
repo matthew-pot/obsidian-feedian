@@ -45,15 +45,16 @@ import {
   type SitemapEntry,
   type WatchMode,
 } from "./feeds/site";
-import { exportCsv, exportJson, exportOpml, parseImport } from "./feeds/subs-io";
+import { planFolders, type ColumnName } from "./feeds/folders";
+import { exportCsv, exportJson, exportOpml, parseImportFile, type ImportedSub } from "./feeds/subs-io";
 import { RelatedService } from "./related/service";
 import { RankService } from "./rank/service";
 import { ReaderView, VIEW_TYPE } from "./view/reader-view";
-import { columnsOf, copyFeedTo, groupLabel, moveFeedTo, NOTE_PREFIX, removeFeedFrom, returnFeedsFrom } from "./view/columns";
+import { canHoldFeeds, columnsOf, copyFeedTo, groupLabel, moveFeedTo, NOTE_PREFIX, removeFeedFrom, returnFeedsFrom } from "./view/columns";
 import { LocaleModal } from "./view/locale-modal";
 import { REGIONAL_FIELDS } from "./catalog/regions";
 import { offerStarter } from "./starter";
-import { AddFeedModal, ColumnModal, ConfirmModal, RenameModal, SuggestModal, WebTranslateModal } from "./view/modals";
+import { AddFeedModal, ColumnModal, ConfirmModal, FoldersModal, RenameModal, SuggestModal, WebTranslateModal } from "./view/modals";
 import { extractFullText, looksPartial } from "./fulltext";
 import { pageImageCandidates, siteLogos } from "./thumbnail";
 import { feedGuesses, pastedFeedAddress } from "./feeds/paste";
@@ -1765,18 +1766,72 @@ export default class FeedianPlugin extends Plugin {
     return path;
   }
 
-  /** 購読を JSON か CSV から読み込む。購読済みの URL は飛ばす。追加した分は、すぐに取得する */
+  /** いまある列（画面に出る順。ノートとタグの列も含む）。並べ替えていなければ、記事の多い順 */
+  private currentColumns(): ColumnName[] {
+    const { t } = this.i18n;
+    const s = this.settings;
+    const ui = this.uiContentLang;
+    const groups = new Map(s.subscriptions.map((x) => [x.id, x.group]));
+    const count = new Map<string, number>();
+    for (const k of [...s.customColumns, ...s.subscriptions.flatMap(columnsOf)]) count.set(k, 0);
+    for (const a of this.store.all()) {
+      const g = groups.get(a.subId);
+      if (g !== undefined && !a.hidden) count.set(g, (count.get(g) ?? 0) + 1);
+    }
+    const at = (list: string[], k: string) => (list.includes(k) ? list.indexOf(k) : list.length);
+    return [...count.keys()]
+      .sort((a, b) => at(s.columnOrder, a) - at(s.columnOrder, b) || at(s.customColumns, a) - at(s.customColumns, b) || Number(!a) - Number(!b) || count.get(b)! - count.get(a)!)
+      .map((key) => ({ key, label: this.columnName(key, groupLabel(key, ui, { other: t("view.otherGroup"), video: t("columns.video") })) }));
+  }
+
+  /**
+   * ほかのリーダーのフォルダを列にするか、話題の列に振り分けるかを尋ね、列にするなら list に書き込む。
+   * どちらでも同じ結果になるときは尋ねない。答えずに閉じたら false
+   */
+  private async placeFolders(list: ImportedSub[], order: string[], topicOf: (it: ImportedSub) => string): Promise<boolean> {
+    const used = new Set(list.flatMap((it) => it.folders ?? []));
+    const folders = order.filter((f) => used.has(f));
+    if (!folders.length) return true;
+    const columns = this.currentColumns();
+    const plan = planFolders(folders, columns.filter((c) => canHoldFeeds(c.key)));
+    const keysOf = (it: ImportedSub) => [...new Set((it.folders ?? []).map((f) => plan.keys.get(f) ?? f))];
+    const same = (it: ImportedSub) => !it.folders?.length || keysOf(it).join("\n") === [it.group, ...(it.also ?? [])].join("\n");
+    if (list.every(same)) return true;
+    const answer = await new Promise<"keep" | "sort" | null>((done) => new FoldersModal(this.app, this, folders.length, plan.added.map((c) => c.label), done).open());
+    if (!answer) return false;
+    if (answer === "sort") return true;
+    for (const it of list) {
+      const [first, ...rest] = keysOf(it);
+      if (first === undefined) continue;
+      // 利用者の分け方なので、足した話題の列に記事を取らせない
+      it.movedFrom = topicOf(it);
+      it.group = first;
+      if (rest.length) it.also = rest;
+      else delete it.also;
+    }
+    // 新しい列は、今ある列の後ろに、フォルダの順で並べる
+    const now = columns.map((c) => c.key);
+    this.settings.columnOrder = [...new Set([...this.settings.columnOrder, ...now.filter((k) => k), ...plan.added.map((c) => c.key)])];
+    return true;
+  }
+
+  /** 購読を JSON・CSV・OPML から読み込む。購読済みの URL は飛ばす。追加した分は、すぐに取得する */
   async importSubscriptions(text: string): Promise<{ added: number; skipped: number }> {
     const { t } = this.i18n;
-    let list;
+    let list: ImportedSub[];
+    let folders: string[];
     try {
-      list = parseImport(text);
+      ({ subs: list, folders } = parseImportFile(text));
     } catch (e) {
       new Notice(t("io.failed", { error: e instanceof Error ? e.message : String(e) }));
       return { added: 0, skipped: 0 };
     }
     const have = this.subscribedUrls();
     const added: Subscription[] = [];
+    // 列が分からなければ、カタログにあるフィードはその分野の列にする
+    const topicOf = (it: ImportedSub) => it.group || topField(mainTopic(this.catalogTagsByUrl().get(it.url) ?? []));
+    // 購読済みのフィードは、今ある列から動かさない
+    if (!(await this.placeFolders(list.filter((it) => !have.has(it.url)), folders, topicOf))) return { added: 0, skipped: 0 };
     for (const it of list) {
       if (have.has(it.url)) continue;
       const lang = normalizeLang(it.lang);
@@ -1787,8 +1842,8 @@ export default class FeedianPlugin extends Plugin {
         ...(it.siteUrl ? { siteUrl: it.siteUrl } : {}),
         ...(lang ? { lang } : {}),
         kind: it.kind,
-        // 列が分からなければ、カタログにあるフィードはその分野の列にする
-        group: it.group || topField(mainTopic(this.catalogTagsByUrl().get(it.url) ?? [])),
+        group: topicOf(it),
+        ...(it.movedFrom !== undefined ? { movedFrom: it.movedFrom } : {}),
         ...(it.fulltext ? { fulltext: it.fulltext } : {}),
         ...(it.watch ? { watch: it.watch } : {}),
         ...(it.also ? { also: it.also } : {}),

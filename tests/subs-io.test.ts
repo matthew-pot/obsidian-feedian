@@ -46,7 +46,7 @@ describe("subscriptions export and import", () => {
 
   it("reads other shapes: a plain list of objects, other column names, and CSV without a header", () => {
     expect(parseImport(JSON.stringify([{ xmlUrl: "https://a.example/rss", text: "A", htmlUrl: "https://a.example/", category: "Tech" }]))).toEqual([
-      { url: "https://a.example/rss", title: "A", siteUrl: "https://a.example/", kind: "article", group: "technology" },
+      { url: "https://a.example/rss", title: "A", siteUrl: "https://a.example/", kind: "article", group: "technology", folders: ["Tech"] },
     ]);
     expect(parseImport("Feed URL,Name\nhttps://b.example/feed,B\n")).toMatchObject([{ url: "https://b.example/feed", title: "B" }]);
     expect(parseImport("https://c.example/feed,C\nhttps://d.example/atom.xml\n").map((s) => s.url)).toEqual(["https://c.example/feed", "https://d.example/atom.xml"]);

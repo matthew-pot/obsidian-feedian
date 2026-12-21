@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.49.0 — 2026-12-21
+
+- **Folders from another feed reader can stay as they are.** When you import a file from Feedly, Inoreader or another reader, Feedian now asks whether to keep its folders as columns, with their names and order, or to sort the feeds into Feedian's topics as before. Until now, names such as “Must Read” or “Work” were lost.
+  - A folder named after a whole field, such as “Tech”, or like a column you already have, goes into that column. New columns come after the ones you have.
+  - A feed in several folders goes into all of their columns.
+  - Feeds you already follow stay where they are.
+
 ## 0.48.1 — 2026-12-21
 
 - **Dragging the bar above the columns sideways no longer turns into reordering**, however slowly you drag. To reorder, hold a column name still for 1 second (it was 0.6), or pull it up or down.

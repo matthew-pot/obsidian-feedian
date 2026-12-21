@@ -61,6 +61,8 @@ describe("OPML export and import", () => {
       ["https://d.example/feed", "D", groupFor("Sports")],
     ]);
     expect(list[0]?.siteUrl).toBe("https://a.example/");
+    // 元のフォルダの名前も残す（category 属性はフォルダではない）
+    expect(list.map((s) => s.folders)).toEqual([["Gadgets"], ["Tech"], ["Misc stuff"], undefined]);
   });
 
   it("reports a file that is not OPML", () => {

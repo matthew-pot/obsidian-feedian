@@ -25,6 +25,10 @@ export interface ImportedSub {
   fulltext?: "feed" | "page" | "none";
   /** ほかにも入れる列（同じフィードが、複数の列やフォルダに書いてあったとき） */
   also?: string[];
+  /** ほかのリーダーのファイルにあった、フォルダの名前（Feedian が書き出したものには付けない） */
+  folders?: string[];
+  /** フォルダを列にしたとき、フォルダが無ければ入っていた話題の列（Subscription の movedFrom） */
+  movedFrom?: string;
   /** フィードの無いサイトの、更新の見つけ方 */
   watch?: "sitemap" | "page" | "news";
 }
@@ -273,6 +277,7 @@ function fromOpml(text: string): ImportedSub[] {
     if (!sub) continue;
     // Feedian が書いた列はそのまま、ほかのリーダーのフォルダ名（と category 属性）は列に読み替える
     sub.group = own !== null ? own : groupFor(folder) || groupFor(el.getAttribute("category")?.split(/[,/]/).pop()?.trim() ?? "");
+    if (own === null && folder.trim()) sub.folders = [folder.trim()];
     out.push(sub);
   }
   return out;
@@ -283,6 +288,11 @@ function fromOpml(text: string): ImportedSub[] {
  * 中身から判断する（拡張子は当てにしない）。同じ URL は1件にまとめる
  */
 export function parseImport(text: string): ImportedSub[] {
+  return parseImportFile(text).subs;
+}
+
+/** parseImport と同じ。folders は、ほかのリーダーのフォルダの名前（ファイルに出てくる順。購読は1件にまとめるので、購読からは順が分からない） */
+export function parseImportFile(text: string): { subs: ImportedSub[]; folders: string[] } {
   const t = text.replace(/^\uFEFF/, "").trim();
   let list: ImportedSub[] = [];
   // Feedian が書き出したものは、列をそのまま使う
@@ -307,15 +317,19 @@ export function parseImport(text: string): ImportedSub[] {
     native = t.split(/\r?\n/, 1)[0]?.trim() === FIELDS.join(",");
   }
   const byUrl = new Map<string, ImportedSub>();
+  const order = new Set<string>();
   for (const it of list) {
     const group = native ? it.group : groupFor(it.group);
+    const folders = it.folders ?? (!native && it.group ? [it.group] : []);
+    for (const f of folders) order.add(f);
     const first = byUrl.get(it.url);
-    if (!first) byUrl.set(it.url, { ...it, group });
+    if (first && folders.length) first.folders = [...new Set([...(first.folders ?? []), ...folders])];
+    if (!first) byUrl.set(it.url, { ...it, group, ...(folders.length ? { folders } : {}) });
     // 同じフィードが別の列にもあれば、その列にも入れる（分からないフォルダは足さない）
     else if (group && !first.group) first.group = group;
     else if (group && group !== first.group && !first.also?.includes(group)) first.also = [...(first.also ?? []), group];
   }
-  return [...byUrl.values()];
+  return { subs: [...byUrl.values()], folders: [...order] };
 }
 
 /**
