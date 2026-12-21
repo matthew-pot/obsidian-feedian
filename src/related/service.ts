@@ -1,7 +1,11 @@
 // Vault のノートと記事を RelatedEngine に読み込む。初回は開いたときにまとめて読み、以後は変更のたびに差し替える。
 
 import { App, TFile, getAllTags, getFrontMatterInfo } from "obsidian";
+import { splitAskSection } from "../ask";
+import { articleTitle } from "../names";
+import { splitTranslation } from "../store";
 import { RelatedEngine, type RelatedResult } from "./engine";
+import { SimilarIndex, type SimilarHit } from "./similar";
 import { tagKey, tagMeanings, type TagSense } from "./tag-meaning";
 
 /** ノートの列の条件：タグとその意味（概念）と重み */
@@ -17,6 +21,10 @@ export interface NoteSpec {
   linked: boolean;
 }
 
+export type Related = RelatedResult & { articles: SimilarHit[] };
+
+const str = (v: unknown): string => (typeof v === "string" ? v : "");
+
 const MAX_NOTE_SENSES = 8;
 /** 条件に使う意味の重みの下限。リンク先のタグなら、リンク先のノートの3割以上に付いているもの */
 const MIN_NOTE_SENSE = 0.3;
@@ -25,6 +33,7 @@ const MAX_BYTES = 200_000;
 
 export class RelatedService {
   readonly engine = new RelatedEngine();
+  private similar = new SimilarIndex();
   private ready = false;
   private building: Promise<void> | null = null;
   private dirty = new Set<string>();
@@ -40,11 +49,14 @@ export class RelatedService {
 
   remove(path: string): void {
     this.engine.remove(path);
+    this.similar.remove(path);
     this.dirty.delete(path);
   }
 
   rename(oldPath: string, newPath: string): void {
     this.engine.rename(oldPath, newPath);
+    // 新しい名前では、読み直したときに入る
+    this.similar.remove(oldPath);
     this.markDirty(newPath);
   }
 
@@ -66,6 +78,24 @@ export class RelatedService {
       tags: cache ? (getAllTags(cache) ?? []).map((t) => t.replace(/^#/, "")) : [],
       links,
       version: file.stat.mtime,
+    });
+    // 利用者が隠した記事は、似ている記事に出さない
+    if (!article || !fm || fm.hidden === true) {
+      this.similar.remove(file.path);
+      return;
+    }
+    const { body: original, translation } = splitTranslation(splitAskSection(body).rest);
+    const published = Date.parse(str(fm.published));
+    this.similar.upsert({
+      id: file.path,
+      title: articleTitle(file.basename, str(fm.full_title)),
+      summary: str(fm.summary),
+      body: original,
+      lang: str(fm.lang),
+      translated: { title: str(fm.title_tr), summary: str(fm.summary_tr), body: translation ?? "", lang: str(fm.tr_lang) },
+      feed: str(fm.feed_id),
+      url: str(fm.url),
+      published: Number.isNaN(published) ? undefined : published,
     });
   }
 
@@ -174,10 +204,10 @@ export class RelatedService {
     return this.ready;
   }
 
-  async related(path: string): Promise<RelatedResult> {
+  async related(path: string): Promise<Related> {
     await this.ensure();
     const f = this.app.vault.getFileByPath(path);
     if (f) await this.load(f);
-    return this.engine.query(path);
+    return { ...this.engine.query(path), articles: this.similar.query(path) };
   }
 }

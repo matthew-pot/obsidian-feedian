@@ -14,6 +14,17 @@ export type Flag = "read" | "saved" | "hidden";
 export const TR_START = "%% feedian:translation %%";
 export const TR_END = "%% feedian:translation-end %%";
 
+/** frontmatter と「AI に聞いたこと」を除いた記事のノートを、本文と訳文に分ける */
+export function splitTranslation(rest: string): { body: string; translation: string | null } {
+  const s = rest.indexOf(TR_START);
+  if (s < 0) return { body: rest.trim(), translation: null };
+  const e = rest.indexOf(TR_END, s);
+  return {
+    body: (rest.slice(0, s) + (e >= 0 ? rest.slice(e + TR_END.length) : "")).trim(),
+    translation: rest.slice(s + TR_START.length, e >= 0 ? e : undefined).trim(),
+  };
+}
+
 /** 取り込む前の HTML の掃除：危ない要素を除き、相対 URL を絶対にする。 */
 export function cleanHtml(html: string, base: string): HTMLElement {
   const doc = new DOMParser().parseFromString(html, "text/html");
@@ -203,14 +214,7 @@ export class ArticleStore extends Events {
     // 「AI に聞いたこと」の欄は本文でも訳文でもない
     const text = splitAskSection(await this.app.vault.cachedRead(f)).rest;
     const info = getFrontMatterInfo(text);
-    const rest = text.slice(info.contentStart);
-    const s = rest.indexOf(TR_START);
-    if (s < 0) return { body: rest.trim(), translation: null };
-    const e = rest.indexOf(TR_END, s);
-    return {
-      body: (rest.slice(0, s) + (e >= 0 ? rest.slice(e + TR_END.length) : "")).trim(),
-      translation: rest.slice(s + TR_START.length, e >= 0 ? e : undefined).trim(),
-    };
+    return splitTranslation(text.slice(info.contentStart));
   }
 
   /** 本文を置き換える。前の本文の訳文は合わなくなるので捨てる（次に訳すときに全文を訳し直す） */

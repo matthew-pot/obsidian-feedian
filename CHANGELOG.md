@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.54.0 — 2026-12-22
+
+- **Better similar articles.** They are now chosen by comparing the articles directly, instead of by a walk over the network that also finds your related notes. That network suits unexpected connections, but one rare word in common was enough to bring in an unrelated article.
+  - Rare words and words in titles count more, repeated words count less and less, and words found in only one of the two articles count against them. Web addresses, pictures and lines that a feed repeats in every article no longer count.
+  - **Fewer, closer suggestions.** When nothing is close enough, nothing is shown.
+  - **Across languages.** An article that Feedian has translated is compared by its translation too, so an English article can bring up a Japanese one on the same subject.
+  - **Reports of the same event share one entry**, with the other feeds listed under it as links. The same article from another feed, and articles you have hidden, are left out.
+- Related notes, unexpected connections and the order of articles are unchanged.
+
 ## 0.53.0 — 2026-12-22
 
 - **Ask AI and related notes beside the text in one-column reading.** They stay fixed on the right, as in the article popup, and change with the article you are reading, whether you scroll, jump with <kbd>J</kbd>/<kbd>K</kbd> or move to another column.

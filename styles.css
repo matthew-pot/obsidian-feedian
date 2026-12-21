@@ -659,6 +659,36 @@
   text-overflow: ellipsis;
   white-space: nowrap;
 }
+.feedian-related-also {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 8px;
+  margin: -2px 0 8px;
+  padding-inline-start: 10px;
+  color: var(--text-muted);
+  font-size: var(--font-ui-smaller);
+}
+
+.feedian-related-also button {
+  /* 長いフィード名は、欄の幅で「…」にする */
+  display: block;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  height: auto;
+  padding: 0;
+  border: none;
+  background: none;
+  box-shadow: none;
+  color: var(--text-accent);
+  font-size: inherit;
+}
+
+.feedian-related-also button:hover {
+  text-decoration: underline;
+}
+
 .feedian-related-why {
   margin-top: 4px;
   font-size: var(--font-ui-smaller);

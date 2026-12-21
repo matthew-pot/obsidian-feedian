@@ -71,14 +71,43 @@ export function tokenize(text: string, lang = "und"): string[] {
   const out: string[] = [];
   for (const segment of joinKatakana(segmenter(lang).segment(text))) {
     const w = normalizeTerm(segment);
-    if (!w || STOP.has(w)) continue;
-    if (/^[\d.,]+$/.test(w)) continue;
-    // ひらがなだけの語は機能語が多いので除く
-    if (/^[぀-ゟ]+$/.test(w)) continue;
-    if (CJK.test(w) ? w.length < 2 : w.length < 3) continue;
-    out.push(w);
+    if (isTerm(w) && (CJK.test(w) ? w.length >= 2 : w.length >= 3)) out.push(w);
   }
   return out;
+}
+
+/** 話題の手がかりになりうる語か（長さは見ない）。機能語、数だけのもの、ひらがなだけの語（機能語が多い）は除く */
+function isTerm(w: string): boolean {
+  return !!w && !STOP.has(w) && !/^[\d.,]+$/.test(w) && !/^[぀-ゟ]+$/.test(w);
+}
+
+export interface Word {
+  key: string;
+  /** 文章に出てきたままの形（理由の表示に使う） */
+  surface: string;
+}
+
+/**
+ * 語を、文章に出てきたままの形とともに返す。
+ * tokenize と違い、「AI」「EU」のような大文字2字の略語も拾い、英語の複数形は単数形にそろえる。
+ */
+export function wordsOf(text: string, lang = "und"): Word[] {
+  const out: Word[] = [];
+  for (const surface of joinKatakana(segmenter(lang).segment(text))) {
+    const w = normalizeTerm(surface);
+    const long = CJK.test(w) ? w.length >= 2 : w.length >= 3 || /^[A-Z][A-Z0-9]$/.test(surface);
+    if (long && isTerm(w)) out.push({ key: lang.startsWith("en") ? singular(w) : w, surface });
+  }
+  return out;
+}
+
+/** 英語の複数形を単数形にする（Harman の S-stemmer：語尾の s だけを扱い、別の語と混ざりにくい） */
+function singular(w: string): string {
+  if (w.length < 4 || !/^[a-z]+$/.test(w)) return w;
+  if (/[^ea]ies$/.test(w)) return `${w.slice(0, -3)}y`;
+  if (/[^aeo]es$/.test(w)) return w.slice(0, -1);
+  if (/[^us]s$/.test(w)) return w.slice(0, -1);
+  return w;
 }
 
 /**

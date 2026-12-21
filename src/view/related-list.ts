@@ -3,7 +3,8 @@
 
 import { setIcon, type TFile } from "obsidian";
 import type FeedianPlugin from "../main";
-import type { RelatedHit, RelatedResult } from "../related/engine";
+import type { RelatedHit } from "../related/engine";
+import type { Related } from "../related/service";
 import { formatWhy } from "./why";
 
 export interface RelatedListOptions {
@@ -48,7 +49,7 @@ export class RelatedList {
     this.el.empty();
     this.el.createEl("h3", { text: t("popup.relatedNotes") });
     const loading = this.el.createDiv({ cls: "feedian-muted", text: this.plugin.related.isReady ? "" : t("popup.indexing") });
-    let result: RelatedResult;
+    let result: Related;
     try {
       result = await this.plugin.related.related(path);
     } catch (e) {
@@ -67,10 +68,26 @@ export class RelatedList {
     }
     if (result.articles.length) {
       this.el.createEl("h3", { text: t("popup.similar") });
-      for (const hit of result.articles) this.item(hit, false);
+      for (const { id, score, shared, also } of result.articles) {
+        this.item({ id, kind: "article", score, why: { kind: "shared", items: shared.slice(0, 3).map((value) => ({ type: "term", value })) } }, false);
+        this.also(also);
+      }
     }
     this.el.createDiv({ cls: "feedian-footnote", text: t("popup.footnote") });
     this.el.scrollTop = 0;
+  }
+
+  /** 同じ出来事を伝えるほかの記事：フィードの名前だけを1行に並べる */
+  private also(paths: string[]): void {
+    const metas = paths.flatMap((p) => this.plugin.store.get(p) ?? []);
+    if (!metas.length) return;
+    const row = this.el.createDiv({ cls: "feedian-related-also" });
+    row.createSpan({ text: this.plugin.i18n.t("popup.alsoIn") });
+    for (const m of metas) {
+      const title = this.plugin.displayTitle(m);
+      const b = row.createEl("button", { text: this.plugin.feedNameOf(m), attr: { title, "aria-label": `${this.plugin.feedNameOf(m)}: ${title}` } });
+      b.onclick = () => this.opts.openArticle(m.path);
+    }
   }
 
   private item(hit: RelatedHit, bridge: boolean): void {

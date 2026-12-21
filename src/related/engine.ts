@@ -1,6 +1,7 @@
 // 関連度の計算（設計ドキュメント「関連度の計算」）。
 // 記事・ノート・語・概念・タグをノードにしたネットワークで、開いた記事から
 // パーソナライズド PageRank を回す。語・概念・タグへ進む重みは 1/次数（資源配分指数の考え方）。
+// 似ている記事は、直接比べて選ぶ（similar.ts）。
 // 「意外なつながり」は、ノートのリンクからラベル伝播法で求めたまとまりのうち、上位と別のものから選ぶ。
 // Obsidian に依存しない。
 
@@ -43,7 +44,6 @@ export interface RelatedHit {
 
 export interface RelatedResult {
   notes: RelatedHit[];
-  articles: RelatedHit[];
   bridge: RelatedHit | null;
 }
 
@@ -227,8 +227,8 @@ export class RelatedEngine {
     return out;
   }
 
-  query(sourceId: string, limits = { notes: 3, articles: 3 }): RelatedResult {
-    const empty: RelatedResult = { notes: [], articles: [], bridge: null };
+  query(sourceId: string, limit = 3): RelatedResult {
+    const empty: RelatedResult = { notes: [], bridge: null };
     const src = this.docs.get(sourceId);
     if (!src) return empty;
     const g = this.build();
@@ -286,10 +286,9 @@ export class RelatedEngine {
       return { kind: "path", items: path.map(toItem) };
     };
 
-    const rank = (kind: "article" | "note") =>
-      [...pr]
-        .filter(([u]) => u.startsWith("d:") && u !== srcNode && this.docs.get(u.slice(2))?.input.kind === kind)
-        .sort((x, y) => y[1] - x[1]);
+    const noteList = [...pr]
+      .filter(([u]) => u.startsWith("d:") && u !== srcNode && this.docs.get(u.slice(2))?.input.kind === "note")
+      .sort((x, y) => y[1] - x[1]);
 
     const pick = (list: [string, number][], limit: number, ratio: number): [string, number][] => {
       if (!list.length) return [];
@@ -297,9 +296,7 @@ export class RelatedEngine {
       return list.filter(([, s]) => s >= best * ratio && s > 1e-6).slice(0, limit);
     };
 
-    const noteList = rank("note");
-    const topNotes = pick(noteList, limits.notes, 0.3);
-    const topArticles = pick(rank("article"), limits.articles, 0.3);
+    const topNotes = pick(noteList, limit, 0.3);
 
     // 遠回りの経路（中継が3つ以上）でしか届かないものは、関連とは言いにくいので出さない
     const close = (why: Why) => why.kind !== "path" || why.items.length <= 2;
@@ -311,9 +308,8 @@ export class RelatedEngine {
       if (cand) bridge = { id: cand[0].slice(2), kind: "note", score: cand[1], why: explain(cand[0]) };
     }
 
-    const hits = (list: [string, number][], kind: "article" | "note"): RelatedHit[] =>
-      list.map(([u, s]) => ({ id: u.slice(2), kind, score: s, why: explain(u) })).filter((h) => close(h.why));
-    const result = { notes: hits(topNotes, "note"), articles: hits(topArticles, "article"), bridge };
+    const notes = topNotes.map(([u, s]): RelatedHit => ({ id: u.slice(2), kind: "note", score: s, why: explain(u) })).filter((h) => close(h.why));
+    const result = { notes, bridge };
 
     for (const m of added) {
       g.neighbors(srcNode).delete(m);
