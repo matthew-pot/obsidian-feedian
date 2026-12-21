@@ -45,7 +45,11 @@ export interface PprOptions {
   stepWeight?: (v: string) => number;
 }
 
-/** 再出発つきランダムウォーク。seeds の重みは合計1に正規化する。 */
+/**
+ * 再出発つきランダムウォーク。seeds の重みは合計1に正規化する。
+ * ノードに番号を振り、隣と重みを初めて通るときに一度だけ配列に写す（反復のたびに文字列で表を引くと、文書が数千あるとき遅い）。
+ * 足し合わせる順番は、ノードに届いた順のまま変えない
+ */
 export function personalizedPageRank(g: Graph, seeds: Map<string, number>, opts: PprOptions = {}): Map<string, number> {
   const alpha = opts.alpha ?? 0.25;
   const iterations = opts.iterations ?? 40;
@@ -53,50 +57,77 @@ export function personalizedPageRank(g: Graph, seeds: Map<string, number>, opts:
   let seedTotal = 0;
   for (const w of seeds.values()) seedTotal += w;
   if (seedTotal <= 0) return new Map();
-  const restart = new Map<string, number>();
-  for (const [k, w] of seeds) if (g.adj.has(k)) restart.set(k, w / seedTotal);
 
-  // 各ノードの遷移確率の分母は反復のあいだ変わらないので先に計算する
-  const totals = new Map<string, number>();
-  const sw = new Map<string, number>();
-  const weightOf = (v: string): number => {
-    let x = sw.get(v);
-    if (x === undefined) {
-      x = stepWeight(v);
-      sw.set(v, x);
+  const ids = new Map<string, number>();
+  const names: string[] = [];
+  const steps: number[] = [];
+  /** ノードから出る辺。total は遷移確率の分母（反復のあいだ変わらない）。0 なら行き止まり */
+  const edges: ({ to: Int32Array; w: Float64Array; total: number } | undefined)[] = [];
+  const idOf = (v: string): number => {
+    let i = ids.get(v);
+    if (i === undefined) {
+      i = names.length;
+      ids.set(v, i);
+      names.push(v);
+      steps.push(stepWeight(v));
     }
-    return x;
+    return i;
+  };
+  const edgesOf = (u: number) => {
+    const nb = g.neighbors(names[u]!);
+    const to = new Int32Array(nb.size);
+    const w = new Float64Array(nb.size);
+    let total = 0;
+    let k = 0;
+    for (const [v, x] of nb) {
+      const i = idOf(v);
+      to[k] = i;
+      w[k++] = x;
+      total += x * steps[i]!;
+    }
+    return (edges[u] = { to, w, total });
   };
 
-  let p = new Map(restart);
-  for (let it = 0; it < iterations; it++) {
-    const next = new Map<string, number>();
-    for (const [k, w] of restart) next.set(k, alpha * w);
+  const restart: [number, number][] = [];
+  for (const [k, w] of seeds) if (g.adj.has(k)) restart.push([idOf(k), w / seedTotal]);
+
+  // 量と、届いた順のノードの番号。next の量は、stamp が今の回のものだけが有効
+  let mass: number[] = [];
+  let order: number[] = [];
+  for (const [i, w] of restart) {
+    mass[i] = w;
+    order.push(i);
+  }
+  let next: number[] = [];
+  const stamp: number[] = [];
+  for (let it = 1; it <= iterations; it++) {
+    const reached: number[] = [];
+    const add = (i: number, x: number) => {
+      if (stamp[i] === it) next[i]! += x;
+      else {
+        stamp[i] = it;
+        next[i] = x;
+        reached.push(i);
+      }
+    };
+    for (const [i, w] of restart) add(i, alpha * w);
     let dangling = 0;
-    for (const [u, mass] of p) {
-      const nb = g.adj.get(u);
-      if (!nb || nb.size === 0) {
-        dangling += mass;
-        continue;
-      }
-      let total = totals.get(u);
-      if (total === undefined) {
-        total = 0;
-        for (const [v, w] of nb) total += w * weightOf(v);
-        totals.set(u, total);
-      }
+    for (const u of order) {
+      const m = mass[u]!;
+      const { to, w, total } = edges[u] ?? edgesOf(u);
       if (total <= 0) {
-        dangling += mass;
+        dangling += m;
         continue;
       }
-      const flow = (1 - alpha) * mass;
-      for (const [v, w] of nb) next.set(v, (next.get(v) ?? 0) + (flow * w * weightOf(v)) / total);
+      const flow = (1 - alpha) * m;
+      for (let k = 0; k < to.length; k++) add(to[k]!, (flow * w[k]! * steps[to[k]!]!) / total);
     }
     // 行き止まりの分は出発点に戻す
-    if (dangling > 0) for (const [k, w] of restart) next.set(k, (next.get(k) ?? 0) + (1 - alpha) * dangling * w);
-    p = next;
+    if (dangling > 0) for (const [i, w] of restart) add(i, (1 - alpha) * dangling * w);
+    [mass, next] = [next, mass];
+    order = reached;
   }
-  return p;
+  return new Map(order.map((i) => [names[i]!, mass[i]!]));
 }
 
 /** ラベル伝播法によるコミュニティ検出。nodes に含まれるノードだけで行う。決定的（同点は小さいラベル）。 */

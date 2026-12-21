@@ -600,6 +600,11 @@
 .feedian-article-aside h3:first-child {
   margin-top: 0;
 }
+.feedian-related-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
 .feedian-related {
   display: block;
   flex-shrink: 0;
@@ -1953,6 +1958,58 @@ button.feedian-side-arrow.is-next {
   overflow-y: auto;
   overflow-x: hidden;
   outline: none;
+}
+/* 右の欄：読んでいる記事についての「AI に聞く」と関連ノート。記事を送っても動かず、2つともいつも見えるよう、別々にスクロールする */
+.feedian-stream {
+  container: feedian-stream / inline-size;
+}
+.feedian-article-aside.feedian-stream-aside {
+  flex: 0 0 300px;
+  min-height: 0;
+  max-height: none;
+  overflow: hidden;
+  border-top: none;
+  border-left: none;
+  border-inline-start: 1px solid var(--background-modifier-border);
+}
+.feedian-stream-aside-title {
+  flex-shrink: 0;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+  color: var(--text-muted);
+  font-size: var(--font-ui-smaller);
+  line-height: 1.4;
+}
+.feedian-stream-aside .feedian-ask {
+  flex: 0 1 auto;
+  min-height: 0;
+  max-height: 60%;
+}
+.feedian-stream-aside .feedian-ask > * {
+  flex-shrink: 0;
+}
+.feedian-stream-aside .feedian-ask > .feedian-ask-list {
+  flex: 0 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+}
+.feedian-stream-aside .feedian-related-list {
+  flex: 1 1 0;
+  min-height: 0;
+  overflow-y: auto;
+}
+/* 記事の幅が足りなくなるときと、スマートフォンでは出さない（/ キーではポップアップの欄が開く） */
+@container feedian-stream (max-width: 759px) {
+  .feedian-article-aside.feedian-stream-aside {
+    display: none;
+  }
+}
+.is-phone .feedian-article-aside.feedian-stream-aside {
+  display: none;
 }
 .feedian-hints.is-stream {
   order: 11;

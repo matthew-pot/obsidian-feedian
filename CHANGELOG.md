@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.53.0 — 2026-12-22
+
+- **Ask AI and related notes beside the text in one-column reading.** They stay fixed on the right, as in the article popup, and change with the article you are reading, whether you scroll, jump with <kbd>J</kbd>/<kbd>K</kbd> or move to another column.
+  - The article's title is shown at the top, so you can see which one your question is about. A question you are still typing is kept when you move on.
+  - <kbd>/</kbd> goes to the question box and <kbd>Esc</kbd> back to the article.
+  - When there is not enough room (under 760 pixels) and on phones, the panel is hidden and <kbd>/</kbd> opens the popup as before.
+- **The arrow buttons at the sides go around too.** In one-column reading, they now lead past the first and last column to All feeds and on, like the arrow keys.
+- Finding related notes is several times faster in large vaults, with the same results.
+- Fixed: in one-column reading, **Open in the article window** on an article other than the one being read opened the wrong article.
+
 ## 0.52.0 — 2026-12-22
 
 - **Arrow keys move between All feeds and the columns in one-column reading.** In All feeds, <kbd>→</kbd> goes to the first column and <kbd>←</kbd> to the last. Going past the first or last column leads back to All feeds, so you can go around in either direction. Before, the arrow keys did nothing in All feeds. The commands for the next and previous column (<kbd>Shift</kbd>+<kbd>J</kbd>/<kbd>K</kbd>) work the same way.

@@ -6,6 +6,7 @@ import type FeedianPlugin from "../main";
 import type { ArticleMeta } from "../types";
 import { formatDateTime, timeAgo } from "./time";
 import { mergeStream } from "./stream-list";
+import type { StreamAside } from "./stream-aside";
 import { attachTextMenu, selectContents } from "./text-menu";
 
 /** 一度に足す記事の数 */
@@ -30,6 +31,8 @@ export interface StreamOptions {
   open: (path: string, translate: boolean) => void;
   /** 終わりまで読んだとき、新しい記事も含めて並べ直す */
   reload: () => void;
+  /** 右の欄（読んでいる記事についての「AI に聞く」と関連ノート） */
+  aside: StreamAside;
 }
 
 export class ArticleStream {
@@ -65,6 +68,7 @@ export class ArticleStream {
       },
     });
     this.sentinel = this.scroller.createDiv("feedian-stream-more");
+    this.el.appendChild(this.opts.aside.el);
     this.component.load();
     this.scroller.addEventListener("scroll", () => {
       this.scrollTop = this.scroller.scrollTop;
@@ -86,9 +90,15 @@ export class ArticleStream {
     }
     if (!this.shown) this.more();
     this.scroller.scrollTop = this.scrollTop;
+    this.syncAside();
   }
 
-  /** 左右の余白の三角のボタン（列ごとに読むとき、隣の列へ移る）。無い側は null */
+  /** 右の欄を、読んでいる記事に合わせる（幅が変わって欄が出たときにも呼ぶ） */
+  syncAside(): void {
+    this.opts.aside.show(this.currentArticle());
+  }
+
+  /** 左右の余白の三角のボタン（隣の列か「全フィード」へ移る）。無い側は null */
   setArrows(prev: { label: string; go: () => void } | null, next: { label: string; go: () => void } | null): void {
     this.el.querySelectorAll(":scope > .feedian-side-arrow").forEach((b) => b.remove());
     const side = (spec: { label: string; go: () => void } | null, d: 1 | -1) => {
@@ -334,6 +344,7 @@ export class ArticleStream {
     const path = item.meta.path;
     this.plugin.rank.opening(path, k);
     this.plugin.rank.expect(path, item.expected);
+    this.syncAside();
     const meta = this.plugin.store.get(path);
     if (meta && !meta.read) void this.plugin.store.setFlag(path, "read", true);
     // 他の言語の記事は、読む位置に来たところで訳す（並べただけの記事まで訳さない）

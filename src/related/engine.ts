@@ -83,6 +83,12 @@ export class RelatedEngine {
     const key = `${doc.version ?? ""}|${doc.title}|${(doc.links ?? []).join("\n")}|${(doc.tags ?? []).join(",")}`;
     const prev = this.docs.get(doc.id);
     if (prev && doc.version !== undefined && prev.key === key) return;
+    // 既読の印などでノートが書き換わっただけなら、ネットワークはそのまま使える
+    if (prev && doc.version !== undefined && sameContent(prev.input, doc)) {
+      prev.input = doc;
+      prev.key = key;
+      return;
+    }
     const text = `${doc.title}\n${doc.title}\n${doc.text.slice(0, TEXT_LIMIT)}`;
     const tokens = tokenize(text, doc.lang);
     const counts = conceptCounts(text, tokens);
@@ -315,6 +321,12 @@ export class RelatedEngine {
     }
     return result;
   }
+}
+
+/** 版（更新の時刻）のほかは同じか */
+function sameContent(a: DocInput, b: DocInput): boolean {
+  const same = (x: string[] = [], y: string[] = []) => x.length === y.length && x.every((v, i) => v === y[i]);
+  return a.kind === b.kind && a.title === b.title && a.text === b.text && a.lang === b.lang && same(a.tags, b.tags) && same(a.links, b.links);
 }
 
 function toItem(node: string): WhyItem {

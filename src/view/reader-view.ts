@@ -20,6 +20,7 @@ import { moveItem } from "./ranked-list";
 import { runBusy } from "./busy";
 import { ArticleStream } from "./stream";
 import { streamNeighbor } from "./stream-list";
+import { StreamAside } from "./stream-aside";
 import { clampOffset, columnsFor, offsetToShow, placeColumn } from "./window";
 
 export const VIEW_TYPE = "feedian-reader";
@@ -118,6 +119,8 @@ export class ReaderView extends ItemView {
   private seenTimers = new Map<Element, number>();
   /** 1列モードの記事の流れ（描き直しても、同じ並びのあいだは作り直さない） */
   private stream: ArticleStream | null = null;
+  /** 1列モードの右の欄（列を移っても使い続ける） */
+  private streamAside: StreamAside | null = null;
   /** 1列モードの「列ごと」で読んでいる列 */
   private streamCol: string | null = null;
   /** 分野ごとの列の数（「全フィード」の格子にしていても、ふだんの列の数を見出しに出す） */
@@ -172,6 +175,7 @@ export class ReaderView extends ItemView {
     this.resizeObserver?.disconnect();
     this.modal?.close();
     this.dropStream();
+    this.dropAside();
   }
 
   private scheduleRender = debounce(() => this.render(), 250, true);
@@ -432,6 +436,7 @@ export class ReaderView extends ItemView {
     // 1列モードの記事の流れは残す（読んでいる位置と、描いた本文を保つ）。ほかは作り直す
     const keep = this.isStream() && this.columns.length ? this.stream : null;
     if (!keep) this.dropStream();
+    if (!this.isStream()) this.dropAside();
     if (keep) {
       for (const ch of Array.from(root.children)) if (ch !== keep.el) ch.remove();
     } else root.empty();
@@ -537,7 +542,8 @@ export class ReaderView extends ItemView {
         tagInput.focus();
         tagInput.setSelectionRange(caret?.[0] ?? null, caret?.[1] ?? null);
         // 押したボタン（「列ごと」など）が描き直しで消えても、キーが届くように1列の部分に戻す
-      } else if (hadFocus || (!keep && !this.modal)) this.stream?.focus();
+        // 右の欄（質問の入力など）にいるときは、そのまま
+      } else if (!this.streamAside?.hasFocus() && (hadFocus || (!keep && !this.modal))) this.stream?.focus();
       return;
     }
 
@@ -1471,6 +1477,11 @@ export class ReaderView extends ItemView {
     this.stream = null;
   }
 
+  private dropAside(): void {
+    this.streamAside?.destroy();
+    this.streamAside = null;
+  }
+
   /** 1列モード：「全フィード」と「列ごと」の切り替え、列ごとなら列のタブ、そして記事の流れ */
   private renderStream(root: HTMLElement, keep: ArticleStream | null): void {
     const { t } = this.plugin.i18n;
@@ -1510,10 +1521,11 @@ export class ReaderView extends ItemView {
     const key = [scope, scope === "column" ? col.key : "", s.mediaFilter, s.sortOrder, this.feedOnly ?? ""].join("|");
     // 並べる記事がまだ無かった（ノートの列の読み込み中など）なら、届いたところで作り直す
     const arrows = (st: ArticleStream) => {
-      const c = this.columns.findIndex((x) => x.key === col.key);
       const near = (d: 1 | -1) => {
-        const n = this.columns[c + d];
-        return scope === "column" && n ? { label: `${t(d < 0 ? "view.prevColumn" : "view.nextColumn")}: ${n.label}`, go: () => this.streamColumn(n.key) } : null;
+        const to = this.sidewaysTarget(d);
+        if (to === null) return null;
+        const label = to === "all" ? t("stream.all") : `${t(d < 0 ? "view.prevColumn" : "view.nextColumn")}: ${this.columns[to]!.label}`;
+        return { label, go: () => this.streamSideways(d) };
       };
       st.setArrows(near(-1), near(1));
     };
@@ -1521,11 +1533,17 @@ export class ReaderView extends ItemView {
       this.stream = keep;
       keep.update(list);
       keep.refreshActions();
+      keep.syncAside();
       arrows(keep);
       return;
     }
     keep?.destroy();
+    this.streamAside ??= new StreamAside(this.plugin, {
+      openArticle: (path) => this.openPath(path, false),
+      openNote: (file) => void this.app.workspace.getLeaf("tab").openFile(file),
+    });
     this.stream = new ArticleStream(this.plugin, key, list, {
+      aside: this.streamAside,
       open: (path, translate) => this.openPath(path, translate),
       reload: () => {
         this.dropStream();
@@ -1573,7 +1591,7 @@ export class ReaderView extends ItemView {
   private openPath(path: string, translate: boolean): void {
     const at = this.locate(path);
     if (at) this.sel = at;
-    this.openSelected(translate);
+    this.openArticle(path, translate, false);
   }
 
   /** 見せる記事の種類の切り替え（すべて・テキスト・動画）。選んでいるものは、色に加えて背景・枠・太字で示す */
@@ -2057,11 +2075,16 @@ export class ReaderView extends ItemView {
   /** 選んだ記事を開く。ask なら「AI に聞く」の欄に移る（/ キー）。開いていれば、その記事のまま欄に移る */
   openSelected(translate = false, ask = false): void {
     if (ask && this.modal) return this.modal.focusAsk();
+    // 1列モードで右の欄が出ていれば、ポップアップを開かずにその欄へ
+    if (ask && this.isStream() && this.streamAside?.focusAsk()) return;
     const a = this.selected();
-    if (!a) return;
+    if (a) this.openArticle(a.path, translate, ask);
+  }
+
+  private openArticle(path: string, translate: boolean, ask: boolean): void {
     this.hideTip();
     if (this.modal) this.modal.close();
-    this.modal = new ArticleModal(this.plugin, this, a.path, translate);
+    this.modal = new ArticleModal(this.plugin, this, path, translate);
     this.modal.askOnOpen = ask;
     this.rowMemo.clear();
     this.modal.onClosed = () => {
@@ -2321,16 +2344,19 @@ export class ReaderView extends ItemView {
     return true;
   }
 
-  /** 隣の列へ。両端の列の外側は「全フィード」（streamNeighbor） */
+  /** 方向キーと左右の三角のボタンで移る先。両端の列の外側は「全フィード」（streamNeighbor） */
+  private sidewaysTarget(d: 1 | -1): number | "all" | null {
+    if (this.feedOnly) return null;
+    const at = this.plugin.settings.streamScope === "all" ? null : Math.max(0, this.columns.findIndex((col) => col.key === this.streamCol));
+    return streamNeighbor(at, this.columns.length, d);
+  }
+
   private streamSideways(d: 1 | -1): void {
-    if (this.feedOnly) return;
-    const all = this.plugin.settings.streamScope === "all";
-    const at = all ? null : Math.max(0, this.columns.findIndex((col) => col.key === this.streamCol));
-    const to = streamNeighbor(at, this.columns.length, d);
+    const to = this.sidewaysTarget(d);
     if (to === null) return;
     if (to === "all") return void this.plugin.setStreamScope("all");
     const key = this.columns[to]!.key;
-    if (!all) return this.streamColumn(key);
+    if (this.plugin.settings.streamScope === "column") return this.streamColumn(key);
     this.streamCol = key;
     this.sel = { c: to, i: 0 };
     void this.plugin.setStreamScope("column");
@@ -2374,6 +2400,14 @@ export class ReaderView extends ItemView {
     if (e.key === "Escape" && this.cancelLift) {
       this.cancelLift();
       return true;
+    }
+    if (this.streamAside && target && this.streamAside.el.contains(target)) {
+      // 1列モードの右の欄：Esc で記事に戻る。ボタンの上の Enter とスペースは、そのボタンを押す
+      if (e.key === "Escape") {
+        this.stream?.focus();
+        return true;
+      }
+      if ((e.key === "Enter" || e.key === " ") && target.closest("button, a")) return false;
     }
     if (target && (target.tagName === "INPUT" || target.tagName === "TEXTAREA" || target.tagName === "SELECT" || target.isContentEditable)) return false;
     // Ctrl/Cmd+K：移動先を選ぶ（Feedly の Go To）

@@ -1,4 +1,4 @@
-// 記事のポップアップの右側の「AI に聞く」の欄（Feedly の Ask AI に当たる。/ キーで開く）。
+// 記事のポップアップと1列モードの右側の「AI に聞く」の欄（Feedly の Ask AI に当たる。/ キーで開く）。
 // 使う AI・モデル・思考量はここでも選べ、選んだものは設定にも残る（設定の「AI に聞く」と同じ値）。
 // やりとりは記事ごとに、Obsidian を閉じるまで覚えておく。答えは「ノートに保存」で記事のノートに書き足せる。
 
@@ -20,6 +20,9 @@ interface Turn {
 
 /** 記事ごとのやりとり（path → 質問と答え）。Obsidian を閉じるまで覚えておく */
 const threads = new Map<string, Turn[]>();
+
+/** 出ている欄。答えは、聞いた欄と違う欄（ポップアップと1列モード）で待っていることもあるので、みな描き直す */
+const panels = new Set<AskPanel>();
 
 /** AI ごとの思考量の選択肢（"" はその AI の既定。ローカルには無い） */
 const EFFORTS: Record<Exclude<AskEngineId, "local">, string[]> = {
@@ -43,7 +46,9 @@ export class AskPanel {
   private listEl!: HTMLElement;
   private input!: HTMLTextAreaElement;
   private sendBtn!: HTMLButtonElement;
-  /** このポップアップを開いているあいだだけのウェブ検索の許可（既定はオフ） */
+  /** 描いたときの AI の設定（変わっていなければ、記事を替えても入力欄は作り直さない） */
+  private drawn = "";
+  /** この欄を出しているあいだだけのウェブ検索の許可（既定はオフ） */
   private webSearch = false;
 
   constructor(
@@ -51,12 +56,28 @@ export class AskPanel {
     private component: Component,
   ) {
     this.el = createDiv("feedian-ask");
+    panels.add(this);
+    component.register(() => panels.delete(this));
   }
 
-  /** 記事を替えたとき（ポップアップで次の記事へ移ったときも） */
+  /** 記事を替えたとき。入力欄は残し（打っている途中でも途切れないように）、やりとりだけを替える */
   setArticle(path: string): void {
     this.path = path;
-    this.render();
+    if (this.drawn !== this.state()) return this.render();
+    this.refresh(path);
+  }
+
+  /** 欄の形を決める、AI の設定 */
+  private state(): string {
+    const engine = this.plugin.askEngine();
+    const { models, efforts } = this.plugin.settings.ask;
+    return JSON.stringify([engine, this.plugin.askEngines(), engine && models[engine], engine && efforts[engine]]);
+  }
+
+  /** この欄で選んだものを設定に残す。欄はもうその形なので、描き直しの対象にしない */
+  private async save(change: Parameters<FeedianPlugin["setAsk"]>[0]): Promise<void> {
+    await this.plugin.setAsk(change);
+    this.drawn = this.state();
   }
 
   /** 質問欄にカーソルを移す（/ キー） */
@@ -73,6 +94,8 @@ export class AskPanel {
   private render(): void {
     const { t } = this.plugin.i18n;
     const draft = this.input?.value ?? "";
+    const typing = !!this.input && this.input === this.el.doc.activeElement;
+    this.drawn = this.state();
     this.el.empty();
     const head = this.el.createDiv("feedian-ask-head");
     setIcon(head.createSpan({ cls: "feedian-ask-icon" }), "sparkles");
@@ -105,6 +128,7 @@ export class AskPanel {
       if (running) running.ctrl?.abort();
       else void this.send(this.input.value);
     };
+    if (typing) this.input.focus();
   }
 
   /** 使う AI・モデル・思考量・ウェブ検索。変えたら設定にも残す */
@@ -115,7 +139,7 @@ export class AskPanel {
     const eng = bar.createEl("select", { cls: "dropdown", attr: { "aria-label": t("ask.engine") } });
     for (const e of engines) eng.createEl("option", { value: e, text: this.plugin.askEngineName(e) });
     eng.value = engine;
-    eng.onchange = () => void this.plugin.setAsk({ engine: eng.value as AskEngineId }).then(() => this.render());
+    eng.onchange = () => void this.save({ engine: eng.value as AskEngineId }).then(() => this.render());
 
     // モデル：Claude Code は名前で選ぶ。ローカルはサーバーにあるモデルから。ほかは書き込む（空ならその AI の既定）
     const model = this.plugin.settings.ask.models[engine] ?? "";
@@ -129,12 +153,12 @@ export class AskPanel {
       ] as const)
         sel.createEl("option", { value: v, text: label });
       sel.value = model;
-      sel.onchange = () => void this.plugin.setAsk({ model: sel.value });
+      sel.onchange = () => void this.save({ model: sel.value });
     } else {
       const fallback = this.plugin.askModel(engine);
       const inp = bar.createEl("input", { cls: "feedian-ask-model", attr: { type: "text", "aria-label": t("ask.model"), placeholder: fallback || t("ask.modelDefault"), spellcheck: "false" } });
       inp.value = model;
-      inp.onchange = () => void this.plugin.setAsk({ model: inp.value.trim() });
+      inp.onchange = () => void this.save({ model: inp.value.trim() });
       if (engine === "local") {
         // サーバーにあるモデルを候補に出す
         const list = bar.createEl("datalist", { attr: { id: `feedian-ask-models-${Date.now()}` } });
@@ -152,7 +176,7 @@ export class AskPanel {
       for (const v of efforts) sel.createEl("option", { value: v, text: t(EFFORT_LABEL[v]!) });
       const cur = this.plugin.settings.ask.efforts[engine] ?? "";
       sel.value = efforts.includes(cur) ? cur : (efforts[0] ?? "");
-      sel.onchange = () => void this.plugin.setAsk({ effort: sel.value });
+      sel.onchange = () => void this.save({ effort: sel.value });
       // ウェブ検索：アイコンだけでは何のボタンか分かりにくいので「検索」と書く。
       // 押してある状態は、送信のボタンと紛れないよう塗りつぶさず、チェックの印・枠・aria-pressed で示す
       const web = bar.createEl("button", { cls: "feedian-ask-web" + (this.webSearch ? " is-active" : ""), attr: { "aria-label": t(this.webSearch ? "ask.webOn" : "ask.webOff"), "aria-pressed": String(this.webSearch) } });
@@ -205,7 +229,7 @@ export class AskPanel {
         void this.plugin.saveAsk(path, { q: turn.q, a: turn.a ?? "" }, turn.label ?? "").then((ok) => {
           if (!ok) return;
           turn.saved = true;
-          if (this.path === path) this.renderTurns();
+          this.refreshAll(path);
         });
       };
     }
@@ -229,7 +253,7 @@ export class AskPanel {
     const turn: Turn = { q, ctrl: new AbortController() };
     turns.push(turn);
     if (this.input) this.input.value = "";
-    this.refresh(path);
+    this.refreshAll(path);
     try {
       const { answer, label } = await this.plugin.askArticle(path, history, q, this.webSearch, turn.ctrl!.signal);
       turn.a = answer;
@@ -242,8 +266,12 @@ export class AskPanel {
       } else turn.error = e instanceof Error ? e.message : String(e);
     } finally {
       delete turn.ctrl;
-      this.refresh(path);
+      this.refreshAll(path);
     }
+  }
+
+  private refreshAll(path: string): void {
+    for (const p of panels) p.refresh(path);
   }
 
   /** その記事を見ているときだけ描き直す（ほかの記事へ移っていたら、戻ったときに描く） */

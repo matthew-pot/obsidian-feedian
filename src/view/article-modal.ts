@@ -5,10 +5,9 @@ import { Component, MarkdownRenderer, Modal, setIcon } from "obsidian";
 import type FeedianPlugin from "../main";
 import type { GridDir, ReaderView } from "./reader-view";
 import { formatDateTime, timeAgo } from "./time";
-import type { RelatedHit } from "../related/engine";
-import { formatWhy } from "./why";
 import { addTargetOptions } from "./target-options";
 import { AskPanel } from "./ask-panel";
+import { RelatedList } from "./related-list";
 import { attachTextMenu, selectContents } from "./text-menu";
 
 export class ArticleModal extends Modal {
@@ -22,6 +21,8 @@ export class ArticleModal extends Modal {
   private navButtons = new Map<GridDir, HTMLButtonElement>();
   /** 右側の「AI に聞く」の欄（記事を替えても作り直さず、やりとりだけ替える） */
   private ask: AskPanel;
+  /** その下の、関連ノートと似ている記事 */
+  private related: RelatedList;
   /** 開いたら「AI に聞く」の欄に移る（/ キーで開いたとき） */
   askOnOpen = false;
 
@@ -86,6 +87,13 @@ export class ArticleModal extends Modal {
     s.register([], "ArrowRight", nav("right"));
     this.makeNavButtons();
     this.ask = new AskPanel(plugin, this.component);
+    this.related = new RelatedList(plugin, {
+      openArticle: (p) => void this.show(p),
+      openNote: (file) => {
+        this.close();
+        void this.app.workspace.getLeaf("tab").openFile(file);
+      },
+    });
   }
 
   /** 「AI に聞く」の欄に移る（/ キーとコマンド） */
@@ -153,6 +161,7 @@ export class ArticleModal extends Modal {
 
   onClose(): void {
     this.plugin.rank.closing();
+    this.related.stop();
     this.component.unload();
     this.contentEl.empty();
     this.onClosed?.();
@@ -191,7 +200,7 @@ export class ArticleModal extends Modal {
       // 開いた直後は Obsidian がポップアップ自体にフォーカスを移すので、描き終えてから欄に移る
       this.containerEl.win.setTimeout(() => this.ask.focus(), 50);
     }
-    const related = aside.createDiv("feedian-related-list");
+    aside.appendChild(this.related.el);
     this.renderTop();
 
     // サイトのロゴは記事の画像ではないので、大きくは出さない
@@ -214,7 +223,7 @@ export class ArticleModal extends Modal {
       this.plugin.openOriginal(this.plugin.store.get(path));
     });
     if (!aside.contains(activeDocument.activeElement)) scroller.focus({ preventScroll: true });
-    void this.renderRelated(related, path, token);
+    this.related.setArticle(path);
 
     // 他の言語の記事は、本文を訳文に置き換えて見せる。訳しているあいだ原文は出さない
     const translate = this.translateOnOpen || this.plugin.shouldAutoTranslate(path);
@@ -353,58 +362,4 @@ export class ArticleModal extends Modal {
     await this.renderBody(body, this.path);
     return this.showTranslation;
   }
-
-  // ---- 関連 ----
-
-  private async renderRelated(aside: HTMLElement, path: string, token: number): Promise<void> {
-    const { t } = this.plugin.i18n;
-    aside.empty();
-    aside.createEl("h3", { text: t("popup.relatedNotes") });
-    const loading = aside.createDiv({ cls: "feedian-muted", text: this.plugin.related.isReady ? "" : t("popup.indexing") });
-    let result;
-    try {
-      result = await this.plugin.related.related(path);
-    } catch (e) {
-      console.error("Feedian: related", e);
-      loading.setText("");
-      return;
-    }
-    if (token !== this.renderToken) return;
-    loading.remove();
-    if (!result.notes.length) aside.createDiv({ cls: "feedian-muted", text: t("popup.noRelated") });
-    for (const hit of result.notes) this.relatedItem(aside, hit, false);
-    if (result.bridge) {
-      aside.createEl("h3", { text: t("popup.bridge") });
-      aside.createDiv({ cls: "feedian-muted", text: t("popup.bridgeHint") });
-      this.relatedItem(aside, result.bridge, true);
-    }
-    if (result.articles.length) {
-      aside.createEl("h3", { text: t("popup.similar") });
-      for (const hit of result.articles) this.relatedItem(aside, hit, false);
-    }
-    aside.createDiv({ cls: "feedian-footnote", text: t("popup.footnote") });
-  }
-
-  private relatedItem(parent: HTMLElement, hit: RelatedHit, bridge: boolean): void {
-    const file = this.app.vault.getFileByPath(hit.id);
-    if (!file) return;
-    const meta = hit.kind === "article" ? this.plugin.store.get(hit.id) : undefined;
-    const b = parent.createEl("button", { cls: "feedian-related" + (bridge ? " is-bridge" : "") });
-    const row = b.createDiv("feedian-related-title");
-    setIcon(row.createSpan(), hit.kind === "article" ? "newspaper" : "file-text");
-    const title = meta ? this.plugin.displayTitle(meta) : file.basename;
-    // 2行に収まらないときのために、全文は指したときに出す
-    row.createSpan({ text: title, attr: { title } });
-    b.createDiv({ cls: "feedian-related-path", text: meta ? this.plugin.feedNameOf(meta) : (file.parent?.path ?? "") });
-    b.createDiv({ cls: "feedian-related-why", text: formatWhy(hit.why, this.app, this.plugin.i18n, this.plugin.uiContentLang) });
-    b.onclick = () => {
-      if (hit.kind === "article" && meta) {
-        void this.show(hit.id);
-      } else {
-        this.close();
-        void this.app.workspace.getLeaf("tab").openFile(file);
-      }
-    };
-  }
-
 }
