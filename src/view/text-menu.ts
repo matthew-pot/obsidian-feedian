@@ -84,7 +84,7 @@ async function copyText(text: string): Promise<void> {
 }
 
 /** 選んだ部分の訳を出す小さな窓。訳文もコピーできる */
-class SelectionTranslation extends Modal {
+export class SelectionTranslation extends Modal {
   constructor(
     private plugin: FeedianPlugin,
     private text: string,

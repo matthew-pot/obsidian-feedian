@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.50.0 — 2026-12-21
+
+- **Right-click in Web viewer to translate.** When an original article is open in Obsidian's core plugin Web viewer, the right-click menu now has **Translate page (Feedian)**, or **Show original page** once it is translated. With text selected, **Translate selection** shows the translation in a small window; this also works in Web viewer's reader view. Obsidian's own menu items stay as they are.
+
 ## 0.49.1 — 2026-12-21
 
 - **More JSON and CSV files can be imported.** CSV files separated by semicolons (as Excel saves them in much of Europe) or tabs are now read; before, nothing was found in them, or a whole line was taken for a feed address.

@@ -10,8 +10,10 @@ import { detectLanguage } from "../langdetect";
 import { isGoogleNewsLink } from "../feeds/site";
 import { sameLanguage } from "../languages";
 import { autoTranslationReady, translateTexts } from "../translate";
+import { selectedText, SelectionTranslation } from "../view/text-menu";
 import { translateAligned } from "./align";
 import { BLOCKED_AFTER, BLOCKED_AFTER_MS, CHALLENGE_PROBE, mayBeChallenge, siteOf } from "./blocked";
+import { withMenuEntries, type ElectronHost, type MenuEntry } from "./menu";
 import { applyPage, collectPage, pageCall, restorePage, type PageItem } from "./page";
 
 export const WEB_VIEW = "webviewer";
@@ -20,11 +22,25 @@ interface WebviewEl extends HTMLElement {
   executeJavaScript: (code: string) => Promise<unknown>;
   getURL?: () => string;
 }
-type WebView = ItemView & { webview?: WebviewEl; url?: string };
+type WebView = ItemView & {
+  webview?: WebviewEl;
+  url?: string;
+  /** Web ビューアの閲覧ビュー（Obsidian の中に描く） */
+  readerView?: HTMLElement;
+  /** 右クリックのメニューを出す、Obsidian の処理 */
+  displayContextMenu?: (e: Event) => void;
+  onReaderModeContextMenu?: (e: Event) => void;
+};
+/** webview の context-menu イベントに入っている値 */
+interface MenuParams {
+  selectionText?: string;
+  isEditable?: boolean;
+}
 
 interface Tab {
   button: HTMLElement;
   webview: WebviewEl | null;
+  reader: HTMLElement | null;
   /** 訳しているか（訳文を見せているか） */
   on: boolean;
   /** 読み込めたら自動で訳す（Feedian から開いた元の記事） */
@@ -164,13 +180,15 @@ export class WebTranslator {
         if (!(view instanceof ItemView)) continue;
         const button = view.addAction("languages", this.plugin.i18n.t("web.translate"), () => void this.toggle(view));
         button.addClass("feedian-web-translate");
-        tab = { button, webview: null, on: false, auto: false, run: 0, kept: [], page: "", article: "", refused: 0, notice: null };
+        tab = { button, webview: null, reader: null, on: false, auto: false, run: 0, kept: [], page: "", article: "", refused: 0, notice: null };
         this.tabs.set(view, tab);
       }
       const t = tab;
       const wv = view.webview;
       if (wv && wv !== t.webview && typeof wv.executeJavaScript === "function") {
         t.webview = wv;
+        // Obsidian の処理より先に受け取り、項目を足してから任せる
+        wv.addEventListener("context-menu", (e) => this.pageMenu(view, t, e), true);
         wv.addEventListener("did-navigate", (e) => {
           this.reset(view, t);
           void this.watch(view, t, (e as Event & { httpResponseCode?: number }).httpResponseCode);
@@ -180,6 +198,11 @@ export class WebTranslator {
         });
         for (const ev of ["dom-ready", "did-finish-load", "did-stop-loading"]) wv.addEventListener(ev, () => void this.tryAuto(view, t));
       }
+      const reader = view.readerView;
+      if (reader && reader !== t.reader) {
+        t.reader = reader;
+        reader.addEventListener("contextmenu", (e) => this.readerMenu(view, t, e), true);
+      }
       const ex = this.expected;
       if (ex && Date.now() > ex.until) this.expected = null;
       else if (ex && this.url(view) === ex.url) {
@@ -187,6 +210,37 @@ export class WebTranslator {
         this.follow(view, t, ex.url);
       }
     }
+  }
+
+  /** ページの右クリック：選んだ部分の翻訳と、ページの翻訳を足す */
+  private pageMenu(view: WebView, tab: Tab, e: Event): void {
+    // プラグインを止めた後は、Obsidian に任せる
+    if (this.tabs.get(view) !== tab || typeof view.displayContextMenu !== "function") return;
+    const { t } = this.plugin.i18n;
+    const params = (e as Event & { params?: MenuParams }).params;
+    const entries: MenuEntry[] = [];
+    const text = params?.selectionText?.trim();
+    // 入力欄の中身は翻訳サービスに送らない
+    if (text && !params?.isEditable) entries.push({ label: t("menu.translateSelection"), click: () => void this.translateSelection(view, text) });
+    entries.push({ label: t(tab.on ? "web.original" : "web.translate"), click: () => void this.toggle(view) });
+    e.stopImmediatePropagation();
+    withMenuEntries((window as { electron?: ElectronHost }).electron, entries, () => view.displayContextMenu?.(e));
+  }
+
+  /** 閲覧ビューの右クリック：選んだ部分の翻訳を足す（ページの翻訳は、閲覧ビューには効かない） */
+  private readerMenu(view: WebView, tab: Tab, e: Event): void {
+    if (this.tabs.get(view) !== tab || !tab.reader || typeof view.onReaderModeContextMenu !== "function") return;
+    const text = selectedText(tab.reader);
+    if (!text) return;
+    e.stopImmediatePropagation();
+    const entry = { label: this.plugin.i18n.t("menu.translateSelection"), click: () => new SelectionTranslation(this.plugin, text).open() };
+    withMenuEntries((window as { electron?: ElectronHost }).electron, [entry], () => view.onReaderModeContextMenu?.(e));
+  }
+
+  /** メニューに渡される文字は改行が落ちることがあるので、ページから読み直す（枠の中の文字は読めないので、渡されたものを使う） */
+  private async translateSelection(view: WebView, given: string): Promise<void> {
+    const read = await view.webview?.executeJavaScript("String(window.getSelection())").catch(() => "");
+    new SelectionTranslation(this.plugin, (typeof read === "string" && read.trim()) || given).open();
   }
 
   private url(view: WebView): string {
