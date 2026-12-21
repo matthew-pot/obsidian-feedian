@@ -73,8 +73,8 @@ export function exportCsv(subs: Subscription[]): string {
   return "\uFEFF" + lines.join("\r\n") + "\r\n";
 }
 
-/** CSV を行と列に分ける（引用符の中の , と改行に対応） */
-export function parseCsv(text: string): string[][] {
+/** CSV を行と列に分ける（引用符の中の区切りと改行に対応）。区切りは sep（, のほか ; とタブ） */
+export function parseCsv(text: string, sep = ","): string[][] {
   const rows: string[][] = [];
   let cur: string[] = [];
   let cell = "";
@@ -90,7 +90,7 @@ export function parseCsv(text: string): string[][] {
         } else quoted = false;
       } else cell += ch;
     } else if (ch === '"') quoted = true;
-    else if (ch === ",") {
+    else if (ch === sep) {
       cur.push(cell);
       cell = "";
     } else if (ch === "\n" || ch === "\r") {
@@ -128,10 +128,33 @@ function toSub(get: (keys: string[]) => string): ImportedSub | null {
     ...(/^https?:\/\//i.test(siteUrl) ? { siteUrl } : {}),
     ...(lang ? { lang } : {}),
     kind: kind === "video" || /youtube\.com\/feeds\//i.test(url) ? "video" : "article",
-    group: get(["group", "category", "folder"]),
+    group: "",
     ...(fulltext === "feed" || fulltext === "page" || fulltext === "none" ? { fulltext } : {}),
     ...(watch === "sitemap" || watch === "page" || watch === "news" ? { watch } : {}),
   };
+}
+
+/** フォルダの欄の名前。複数形の欄には、いくつかの名前が入ることがある */
+const FOLDER_KEYS = ["group", "category", "folder"];
+const FOLDERS_KEYS = ["folders", "categories"];
+
+/** フォルダの欄の値を名前の一覧にする。文字列・{ label } や { title } の形・それらの配列を読む */
+function names(v: unknown, several: boolean): string[] {
+  if (Array.isArray(v)) return v.flatMap((x) => names(x, false));
+  if (v && typeof v === "object") {
+    const o = v as Record<string, unknown>;
+    return [str(o.label) || str(o.title) || str(o.name) || str(o.text)].filter(Boolean);
+  }
+  return (several ? str(v).split(/[,;|]/) : [str(v)]).map((x) => x.trim()).filter(Boolean);
+}
+
+/** いくつものフォルダに入っているフィードは、フォルダごとに1件にする（perColumn と同じ形。あとで1件にまとめる） */
+function perFolder(s: ImportedSub, value: (key: string) => unknown): ImportedSub[] {
+  for (const k of [...FOLDER_KEYS, ...FOLDERS_KEYS]) {
+    const list = names(value(k), FOLDERS_KEYS.includes(k));
+    if (list.length) return list.map((group) => ({ ...s, group }));
+  }
+  return [s];
 }
 
 function fromObjects(list: unknown[]): ImportedSub[] {
@@ -148,15 +171,32 @@ function fromObjects(list: unknown[]): ImportedSub[] {
       return "";
     };
     const s = toSub(get);
-    if (s) out.push(s);
+    if (s) out.push(...perFolder(s, (k) => m.get(k)));
   }
   return out;
 }
 
-function fromCsv(text: string): ImportedSub[] {
-  const rows = parseCsv(text);
-  const head = (rows[0] ?? []).map((h) => h.trim().toLowerCase().replace(/[-\s]/g, "_"));
-  const hasHeader = head.some((h) => ["url", "xmlurl", "feed", "feed_url", "feedurl", "rss"].includes(h));
+const csvHead = (rows: string[][]) => (rows[0] ?? []).map((h) => h.trim().toLowerCase().replace(/[-\s]/g, "_"));
+const hasUrlColumn = (head: string[]) => head.some((h) => ["url", "xmlurl", "feed", "feed_url", "feedurl", "rss"].includes(h));
+
+/** 区切りを見分けて行と列に分ける。見出しがあれば url の列が見つかる区切り、なければ1列目がアドレスだけになる行の多い区切り */
+function csvRows(text: string): string[][] {
+  // Excel が区切りを伝えるために書く1行目（sep=;）は読み飛ばす
+  const body = text.replace(/^\uFEFF/, "").replace(/^"?sep=.?"?\r?\n/i, "");
+  const tries = [",", ";", "\t"].map((sep) => parseCsv(body, sep));
+  const headed = tries.find((rows) => hasUrlColumn(csvHead(rows)));
+  if (headed) return headed;
+  const clean = (rows: string[][]) => rows.filter((r) => /^https?:\/\/[^\s,;]+$/i.test(str(r[0]))).length;
+  return tries.reduce((best, rows) => (clean(rows) > clean(best) ? rows : best));
+}
+
+/** native：Feedian が書き出した CSV か。表計算ソフトで保存し直すと、区切り・引用符・列の順が変わるので、列の名前だけで見分ける */
+function fromCsv(text: string): { subs: ImportedSub[]; native: boolean } {
+  const rows = csvRows(text);
+  const head = csvHead(rows);
+  const hasHeader = hasUrlColumn(head);
+  // watch の列は、古い版の書き出しには無い
+  const native = FIELDS.every((f) => f === "watch" || head.includes(f));
   const body = hasHeader ? rows.slice(1) : rows;
   const out: ImportedSub[] = [];
   for (const r of body) {
@@ -172,9 +212,11 @@ function fromCsv(text: string): ImportedSub[] {
         }
       : (keys: string[]) => (keys.includes("url") ? cell(0) : keys.includes("title") ? cell(1) : "");
     const s = toSub(get);
-    if (s) out.push(s);
+    if (!s) continue;
+    if (native) out.push({ ...s, group: get(["group"]) });
+    else out.push(...perFolder(s, (k) => get([k])));
   }
-  return out;
+  return { subs: out, native };
 }
 
 /** OPML の中で Feedian だけが使う属性の名前空間（ほかのリーダーは無視する） */
@@ -313,8 +355,7 @@ export function parseImportFile(text: string): { subs: ImportedSub[]; folders: s
     list = fromOpml(t);
     native = true;
   } else {
-    list = fromCsv(t);
-    native = t.split(/\r?\n/, 1)[0]?.trim() === FIELDS.join(",");
+    ({ subs: list, native } = fromCsv(t));
   }
   const byUrl = new Map<string, ImportedSub>();
   const order = new Set<string>();

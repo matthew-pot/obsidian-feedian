@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.49.1 — 2026-12-21
+
+- **More JSON and CSV files can be imported.** CSV files separated by semicolons (as Excel saves them in much of Europe) or tabs are now read; before, nothing was found in them, or a whole line was taken for a feed address.
+- Folders given as a list, such as `"categories": ["Work", "Fun"]`, or in a column named `folders` or `categories`, are now read.
+- A CSV exported from Feedian keeps its columns even after a spreadsheet app has changed its separators, quotes or column order.
+
 ## 0.49.0 — 2026-12-21
 
 - **Folders from another feed reader can stay as they are.** When you import a file from Feedly, Inoreader or another reader, Feedian now asks whether to keep its folders as columns, with their names and order, or to sort the feeds into Feedian's topics as before. Until now, names such as “Must Read” or “Work” were lost.
