@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.52.0 — 2026-12-22
+
+- **Arrow keys move between All feeds and the columns in one-column reading.** In All feeds, <kbd>→</kbd> goes to the first column and <kbd>←</kbd> to the last. Going past the first or last column leads back to All feeds, so you can go around in either direction. Before, the arrow keys did nothing in All feeds. The commands for the next and previous column (<kbd>Shift</kbd>+<kbd>J</kbd>/<kbd>K</kbd>) work the same way.
+- Holding an arrow key down stops at All feeds.
+
 ## 0.51.0 — 2026-12-21
 
 - **Two new fields: VTuber and Streamer.** Add them as columns, or type them as interest tags. There are now 23 fields.

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { mergeStream } from "../src/view/stream-list";
+import { mergeStream, streamNeighbor } from "../src/view/stream-list";
 import type { ArticleMeta } from "../src/types";
 
 const a = (name: string) => ({ path: `Feeds/${name}.md` }) as ArticleMeta;
@@ -23,5 +23,27 @@ describe("updating the one-column list", () => {
     const old = [a("a"), a("b"), a("c")];
     expect(mergeStream(old, 2, [a("a"), a("b"), a("c")])).toBeNull();
     expect(mergeStream(old, 3, [a("c")])).toBeNull();
+  });
+});
+
+describe("moving sideways in one-column reading", () => {
+  it("goes from all feeds to the first column with → and the last with ←", () => {
+    expect(streamNeighbor(null, 5, 1)).toBe(0);
+    expect(streamNeighbor(null, 5, -1)).toBe(4);
+  });
+  it("goes back to all feeds from the first column with ←", () => {
+    expect(streamNeighbor(0, 5, -1)).toBe("all");
+    expect(streamNeighbor(0, 1, -1)).toBe("all");
+  });
+  it("goes back to all feeds from the last column with →", () => {
+    expect(streamNeighbor(4, 5, 1)).toBe("all");
+    expect(streamNeighbor(0, 1, 1)).toBe("all");
+  });
+  it("moves between columns", () => {
+    expect(streamNeighbor(1, 5, 1)).toBe(2);
+    expect(streamNeighbor(1, 5, -1)).toBe(0);
+  });
+  it("stays put without columns", () => {
+    expect(streamNeighbor(null, 0, 1)).toBeNull();
   });
 });

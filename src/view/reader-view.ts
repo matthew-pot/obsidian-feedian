@@ -19,6 +19,7 @@ import type { NoteSpec } from "../related/service";
 import { moveItem } from "./ranked-list";
 import { runBusy } from "./busy";
 import { ArticleStream } from "./stream";
+import { streamNeighbor } from "./stream-list";
 import { clampOffset, columnsFor, offsetToShow, placeColumn } from "./window";
 
 export const VIEW_TYPE = "feedian-reader";
@@ -524,7 +525,7 @@ export class ReaderView extends ItemView {
       };
       hint(["↑", "↓"], t("stream.hint.scroll"));
       hint(["J", "K"], t("stream.hint.move"));
-      if (this.plugin.settings.streamScope === "column" && this.columns.length > 1) hint(["←", "→"], t("stream.hint.column"));
+      if (!this.feedOnly) hint(["←", "→"], t(this.plugin.settings.streamScope === "column" ? "stream.hint.column" : "stream.byColumn"));
       hint(["O"], t("stream.hint.popup"));
       hint(["V"], t("view.hint.original"));
       hint(["S"], t("view.hint.save"));
@@ -2304,25 +2305,35 @@ export class ReaderView extends ItemView {
 
   // ---- キー操作 ----
 
-  /** 1列モードのキー：J/K（N/P）で前後の記事の頭へ、列ごとなら ←→ で列を変える。ほかのキー（保存など）は、読んでいる記事に効く。
+  /** 1列モードのキー：J/K（N/P）で前後の記事の頭へ、←→ で列を変える（「全フィード」との行き来も）。ほかのキー（保存など）は、読んでいる記事に効く。
    *  ↑↓ は受け取らず、ふつうのスクロールにする（onKey が素通しする） */
-  private onStreamKey(key: string): boolean {
+  private onStreamKey(key: string, repeat: boolean): boolean {
     const st = this.stream;
     if (!st) return false;
     if (key === "n" || key === "j") st.step(1);
     else if (key === "p" || key === "k") st.step(-1);
     else if (key === "Home" || key === "End") st.edge(key === "End");
-    else if (key === "ArrowLeft" || key === "ArrowRight") this.streamSideways(key === "ArrowRight" ? 1 : -1);
-    else if (key === "t") st.translateCurrent();
+    else if (key === "ArrowLeft" || key === "ArrowRight") {
+      // 押し続けたときは「全フィード」で止める（通り過ぎて反対側の列へ回らない）
+      if (!repeat || this.plugin.settings.streamScope !== "all") this.streamSideways(key === "ArrowRight" ? 1 : -1);
+    } else if (key === "t") st.translateCurrent();
     else return false;
     return true;
   }
 
+  /** 隣の列へ。両端の列の外側は「全フィード」（streamNeighbor） */
   private streamSideways(d: 1 | -1): void {
-    if (this.plugin.settings.streamScope !== "column" || this.feedOnly) return;
-    const c = this.columns.findIndex((col) => col.key === this.streamCol);
-    const next = this.columns[c + d];
-    if (next) this.streamColumn(next.key);
+    if (this.feedOnly) return;
+    const all = this.plugin.settings.streamScope === "all";
+    const at = all ? null : Math.max(0, this.columns.findIndex((col) => col.key === this.streamCol));
+    const to = streamNeighbor(at, this.columns.length, d);
+    if (to === null) return;
+    if (to === "all") return void this.plugin.setStreamScope("all");
+    const key = this.columns[to]!.key;
+    if (!all) return this.streamColumn(key);
+    this.streamCol = key;
+    this.sel = { c: to, i: 0 };
+    void this.plugin.setStreamScope("column");
   }
 
   /**
@@ -2390,7 +2401,7 @@ export class ReaderView extends ItemView {
     else if (this.isOnSlider()) handled = this.onSliderKey(key);
     // 1列モードの ↑↓ は、ブラウザのふつうのスクロールに任せる
     else if (this.stream && this.isStream() && (key === "ArrowUp" || key === "ArrowDown")) return false;
-    else if (this.stream && this.isStream() && this.onStreamKey(k)) handled = true;
+    else if (this.stream && this.isStream() && this.onStreamKey(k, e.repeat)) handled = true;
     else if (key === "Escape" && this.expanded !== null) this.collapse();
     else if (key === "[" || (e.shiftKey && key === "ArrowLeft")) this.slide(-1);
     else if (key === "]" || (e.shiftKey && key === "ArrowRight")) this.slide(1);

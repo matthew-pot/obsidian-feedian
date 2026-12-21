@@ -13,3 +13,15 @@ export function mergeStream(old: ArticleMeta[], shown: number, list: ArticleMeta
   if (rest.length === before.length && rest.every((m, i) => m.path === before[i]!.path)) return null;
   return [...done, ...rest];
 }
+
+/**
+ * 1列モードで ←→ を押したときの行き先。「全フィード」は最初の列の左、最後の列の右にあるとみなす（一周する）。
+ * at はいま読んでいる列の番号（「全フィード」なら null）、count は列の数。
+ * 返すのは列の番号か "all"。列が無ければ null。「全フィード」からは、→ で最初の列、← で最後の列へ
+ */
+export function streamNeighbor(at: number | null, count: number, d: 1 | -1): number | "all" | null {
+  if (!count) return null;
+  if (at === null) return d > 0 ? 0 : count - 1;
+  const to = at + d;
+  return to < 0 || to >= count ? "all" : to;
+}
