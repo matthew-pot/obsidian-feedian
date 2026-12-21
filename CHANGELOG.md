@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.48.1 — 2026-12-21
+
+- **Dragging the bar above the columns sideways no longer turns into reordering**, however slowly you drag. To reorder, hold a column name still for 1 second (it was 0.6), or pull it up or down.
+- Esc now cancels reordering a column. It did nothing while the reader had the focus.
+
 ## 0.48.0 — 2026-12-21
 
 - **You can now select and copy text in articles**, in the full-text view and in one-column reading. Obsidian kept the text from being selected, so neither ⌘C/Ctrl+C nor the right-click worked.

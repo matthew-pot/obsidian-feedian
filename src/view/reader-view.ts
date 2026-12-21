@@ -23,8 +23,10 @@ import { clampOffset, columnsFor, offsetToShow, placeColumn } from "./window";
 
 export const VIEW_TYPE = "feedian-reader";
 const PER_COLUMN = 80;
-/** スライダーを押し続けて、表示をずらす操作から列の並べ替えに変わるまでの時間（ミリ秒） */
-const SLIDER_HOLD = 600;
+/** スライダーを動かさずに押し続けて、列の並べ替えに変わるまでの時間（ミリ秒） */
+const SLIDER_HOLD = 1000;
+/** スライダーを押したあと、これだけ動いたら引いたとみなす（px）。これより小さい動きは手ぶれ */
+const SLIDER_SLOP = 8;
 /** フィードのバーの「»」のドロップダウンの key */
 const MORE_KEY = "\u0000more";
 /** フィードのバーのドロップダウンの1行（"sep" は区切り線） */
@@ -1888,8 +1890,12 @@ export class ReaderView extends ItemView {
     this.focusSelected();
   }
 
+  /** 列の並べ替えの途中なら、やめる関数 */
+  private cancelLift: (() => void) | null = null;
+
   /** スライダーを押した：そのまま離せば押した列へ、軽く横に引けば引いた分だけ表示をずらす。
-   *  SLIDER_HOLD を過ぎても押し続けるか、列の名前を上か下に引き出すと、その列の並べ替えになり、離したところ（列の名前の前か後ろ）へ移す */
+   *  動かさずに SLIDER_HOLD のあいだ押し続けるか、列の名前を上か下に引き出すと、その列の並べ替えになり、離したところ（列の名前の前か後ろ）へ移す。
+   *  横に引き始めたら、離すまで並べ替えにはしない */
   private onSliderDown(e: PointerEvent, bar: HTMLElement): void {
     if (e.button !== 0) return;
     const target = e.target as HTMLElement | null;
@@ -1900,6 +1906,8 @@ export class ReaderView extends ItemView {
     const from = this.off;
     const width = bar.clientWidth / this.places();
     let dragged = false;
+    // 横に引き始めたか（列1つ分に届かなくても）
+    let panning = false;
     // 並べ替え中：持ち上げた列と、ポインタについて動く名前
     let lift: { key: string; ghost: HTMLElement; drop: { key: string; after: boolean } | null } | null = null;
     e.preventDefault();
@@ -1918,6 +1926,10 @@ export class ReaderView extends ItemView {
       if (this.off !== from) this.slide(from - this.off);
       const ghost = doc.body.createDiv({ cls: "feedian-slider-ghost", text: col.label });
       lift = { key: col.key, ghost, drop: null };
+      this.cancelLift = () => {
+        stop();
+        endLift(false);
+      };
       // 表示をずらすとスライダーは描き直されるので、いまの要素を探し直す
       segs()[c]?.addClass("is-lifted");
       this.sliderEl()?.addClass("is-reordering");
@@ -1947,6 +1959,7 @@ export class ReaderView extends ItemView {
       if (!lift) return;
       const { key, ghost, drop } = lift;
       lift = null;
+      this.cancelLift = null;
       ghost.remove();
       clearMarks();
       segs().forEach((el) => el.removeClass("is-lifted"));
@@ -1960,7 +1973,11 @@ export class ReaderView extends ItemView {
       const dx = ev.clientX - x;
       const dy = ev.clientY - y;
       // 横にずらし始める前に、縦に引いたら並べ替え
-      if (!dragged && seg && Math.abs(dy) >= 8 && Math.abs(dy) > Math.abs(dx)) return startLift(ev);
+      if (!panning && seg && Math.abs(dy) >= SLIDER_SLOP && Math.abs(dy) > Math.abs(dx)) return startLift(ev);
+      if (!panning && Math.abs(dx) >= SLIDER_SLOP) {
+        panning = true;
+        window.clearTimeout(hold);
+      }
       const d = Math.round(dx / width);
       if (d) dragged = true;
       if (dragged) this.slide(from + d - this.off);
@@ -1977,8 +1994,7 @@ export class ReaderView extends ItemView {
       if (ev.key !== "Escape" || !lift) return;
       ev.preventDefault();
       ev.stopPropagation();
-      stop();
-      endLift(false);
+      this.cancelLift?.();
     };
     const up = (ev: PointerEvent) => {
       if (ev.pointerId !== e.pointerId) return;
@@ -2343,6 +2359,11 @@ export class ReaderView extends ItemView {
   private onKey(e: KeyboardEvent): boolean {
     const target = e.target as HTMLElement | null;
     if (e.isComposing) return false;
+    // 列の並べ替えの途中の Esc：リーダーが前面だと、キーは文書より先にここへ来る
+    if (e.key === "Escape" && this.cancelLift) {
+      this.cancelLift();
+      return true;
+    }
     if (target && (target.tagName === "INPUT" || target.tagName === "TEXTAREA" || target.tagName === "SELECT" || target.isContentEditable)) return false;
     // Ctrl/Cmd+K：移動先を選ぶ（Feedly の Go To）
     if ((e.metaKey || e.ctrlKey) && !e.altKey && !e.shiftKey && e.key.toLowerCase() === "k") {
