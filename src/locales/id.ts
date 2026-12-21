@@ -503,6 +503,7 @@ const messages: Partial<Record<MessageKey, string>> = {
   "ask.retry": "Coba lagi",
   "ask.save": "Simpan ke catatan",
   "ask.saved": "Disimpan ke catatan",
+  "ask.web": "Cari",
   "ask.webOn": "Pencarian web aktif. Klik untuk mematikan.",
   "ask.webOff": "Pencarian web mati. Klik untuk mengizinkannya sampai artikel ditutup.",
   "ask.suggestSummary": "Ringkas artikel ini",

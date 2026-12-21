@@ -503,6 +503,7 @@ const messages: Partial<Record<MessageKey, string>> = {
   "ask.retry": "重试",
   "ask.save": "保存到笔记",
   "ask.saved": "已保存到笔记",
+  "ask.web": "搜索",
   "ask.webOn": "网络搜索已开启。点击关闭。",
   "ask.webOff": "网络搜索已关闭。点击后在关闭文章前允许使用。",
   "ask.suggestSummary": "总结这篇文章",

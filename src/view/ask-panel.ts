@@ -153,9 +153,11 @@ export class AskPanel {
       const cur = this.plugin.settings.ask.efforts[engine] ?? "";
       sel.value = efforts.includes(cur) ? cur : (efforts[0] ?? "");
       sel.onchange = () => void this.plugin.setAsk({ effort: sel.value });
-      // ウェブ検索：押してある状態は、色に加えて枠と aria-pressed でも示す
-      const web = bar.createEl("button", { cls: "clickable-icon feedian-ask-web" + (this.webSearch ? " is-active" : ""), attr: { "aria-label": t(this.webSearch ? "ask.webOn" : "ask.webOff"), "aria-pressed": String(this.webSearch) } });
-      setIcon(web, "globe");
+      // ウェブ検索：アイコンだけでは何のボタンか分かりにくいので「検索」と書く。
+      // 押してある状態は、送信のボタンと紛れないよう塗りつぶさず、チェックの印・枠・aria-pressed で示す
+      const web = bar.createEl("button", { cls: "feedian-ask-web" + (this.webSearch ? " is-active" : ""), attr: { "aria-label": t(this.webSearch ? "ask.webOn" : "ask.webOff"), "aria-pressed": String(this.webSearch) } });
+      if (this.webSearch) setIcon(web.createSpan({ cls: "feedian-ask-web-check" }), "check");
+      web.createSpan({ text: t("ask.web") });
       web.onclick = () => {
         this.webSearch = !this.webSearch;
         this.render();

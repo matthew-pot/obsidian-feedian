@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.47.3 — 2026-12-21
+
+- **Ask AI: the web search switch is now a button labelled "Search"** instead of a globe icon. When it is on, it shows a check mark and an outline, so it no longer looks like the **Ask** button.
+
 ## 0.47.2 — 2026-12-21
 
 - **Suggestions for Religion & spirituality no longer lean towards one faith.** Most of the feeds came from Christian, mostly Catholic, outlets, and a column often got two of them. Feedian now starts with news about all religions, then takes one feed per religion, and one per branch before a second of the same.

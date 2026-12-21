@@ -2179,10 +2179,25 @@ button.feedian-side-arrow.is-next {
 .feedian-ask-model {
   flex: 1 1 90px;
 }
-/* ウェブ検索：押してあるときは色に加えて枠でも示す */
-.feedian-ask-web.is-active {
-  color: var(--interactive-accent);
+/* ウェブ検索のボタン：ほかの選択肢と同じ大きさの文字。押してあるときは、送信のボタンと紛れないよう塗りつぶさず、印と枠で示す */
+.feedian-ask-controls button.feedian-ask-web {
+  font-size: var(--font-ui-smaller);
+  height: auto;
+  align-self: stretch;
+  padding: 0 10px;
+  gap: 4px;
+}
+.feedian-ask-controls button.feedian-ask-web.is-active {
+  color: var(--text-accent);
+  background-color: hsla(var(--interactive-accent-hsl), 0.12);
   box-shadow: inset 0 0 0 1px var(--interactive-accent);
+}
+.feedian-ask-web-check {
+  display: flex;
+}
+.feedian-ask-web-check svg {
+  width: var(--icon-xs);
+  height: var(--icon-xs);
 }
 .feedian-ask-list {
   display: flex;
