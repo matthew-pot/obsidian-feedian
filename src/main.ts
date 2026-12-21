@@ -2395,6 +2395,30 @@ export default class FeedianPlugin extends Plugin {
     return !!lang && !sameLanguage(lang, this.translateTarget());
   }
 
+  /** 1件の記事のタイトルと概要を訳す（カードの右クリックから）。訳せたかを返す */
+  async translateTitle(path: string): Promise<boolean> {
+    const { t } = this.i18n;
+    const problem = this.translateProblem();
+    if (problem) {
+      new Notice(problem);
+      return false;
+    }
+    const meta = this.store.get(path);
+    if (!meta) return false;
+    try {
+      const target = this.translateTarget();
+      const [title, summary] = await translateTexts([meta.title || " ", meta.summary || " "], target, this.settings.translation, true);
+      if (!this.store.get(path)) return false;
+      await this.store.setFields(path, { title_tr: title?.trim() ?? "", summary_tr: summary?.trim() ?? "", tr_lang: target });
+      this.rank.log(path, "translate");
+      this.rerender();
+      return true;
+    } catch (e) {
+      new Notice(t("notice.translateFailed", { error: e instanceof Error ? e.message : String(e) }));
+      return false;
+    }
+  }
+
   async ensureTranslation(path: string): Promise<boolean> {
     const { t } = this.i18n;
     const tr = this.settings.translation;

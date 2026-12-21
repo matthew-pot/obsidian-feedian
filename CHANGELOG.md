@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.48.0 — 2026-12-21
+
+- **You can now select and copy text in articles**, in the full-text view and in one-column reading. Obsidian kept the text from being selected, so neither ⌘C/Ctrl+C nor the right-click worked.
+- **⌘A (Ctrl+A on Windows and Linux) selects the whole article**: its title and text, without the panels beside it. In one-column reading it selects the article you are reading. Then ⌘C/Ctrl+C copies it.
+- **Right-click in an article** to copy the selected text, translate it in a small window, copy a link, or translate the whole article (or show the original).
+- **Right-click a card** to open the article translated, or to translate its title and summary on the card.
+- On phones and tablets, press and hold to select text and copy it from the system menu.
+
 ## 0.47.3 — 2026-12-21
 
 - **Ask AI: the web search switch is now a button labelled "Search"** instead of a globe icon. When it is on, it shows a check mark and an outline, so it no longer looks like the **Ask** button.

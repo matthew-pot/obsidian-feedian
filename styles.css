@@ -2229,6 +2229,7 @@ button.feedian-side-arrow.is-next {
 .feedian-ask-a {
   font-size: var(--font-ui-small);
   overflow-wrap: anywhere;
+  -webkit-user-select: text;
   user-select: text;
 }
 .feedian-ask-a > :first-child {
@@ -2277,4 +2278,46 @@ button.feedian-side-arrow.is-next {
 }
 .feedian-ask-send.is-running {
   background: var(--background-modifier-error);
+}
+
+/* 選んだ部分の翻訳（本文の右クリックから）：訳文を上に大きく、原文を下に小さく。どちらも選んでコピーできる */
+.feedian-selection-translation {
+  width: min(560px, 90vw);
+}
+.feedian-selection-out,
+.feedian-selection-src {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  -webkit-user-select: text;
+  user-select: text;
+}
+.feedian-selection-out.is-waiting {
+  color: var(--text-muted);
+}
+.feedian-selection-src {
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid var(--background-modifier-border);
+  color: var(--text-muted);
+  font-size: var(--font-ui-small);
+  max-height: 30vh;
+  overflow-y: auto;
+}
+.feedian-selection-foot {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 12px;
+}
+
+/* 記事の題と本文は、選んでコピーできるようにする（Obsidian は画面全体を選べないようにしている） */
+.feedian-article-title,
+.feedian-article-body {
+  -webkit-user-select: text;
+  user-select: text;
+  cursor: auto;
+}
+/* モバイル：長押しで選んだ文字を、OS のメニューからコピーできるように */
+.is-mobile .feedian-article-title,
+.is-mobile .feedian-article-body {
+  -webkit-touch-callout: default;
 }

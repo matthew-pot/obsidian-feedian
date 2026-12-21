@@ -6,6 +6,7 @@ import type FeedianPlugin from "../main";
 import type { ArticleMeta } from "../types";
 import { formatDateTime, timeAgo } from "./time";
 import { mergeStream } from "./stream-list";
+import { attachTextMenu, selectContents } from "./text-menu";
 
 /** 一度に足す記事の数 */
 const BATCH = 4;
@@ -56,6 +57,13 @@ export class ArticleStream {
     this.el = createDiv({ cls: "feedian-stream" });
     this.scroller = this.el.createDiv({ cls: "feedian-stream-scroll", attr: { tabindex: "0" } });
     this.inner = this.scroller.createDiv("feedian-stream-inner");
+    // 右クリック：選んだ文字のコピーと翻訳、右クリックした記事の翻訳
+    attachTextMenu(this.plugin, this.inner, {
+      article: (target) => {
+        const item = this.items.find((it) => it.el.contains(target));
+        return item ? { translated: item.translated, toggle: () => void this.translate(item, true) } : null;
+      },
+    });
     this.sentinel = this.scroller.createDiv("feedian-stream-more");
     this.component.load();
     this.scroller.addEventListener("scroll", () => {
@@ -166,6 +174,13 @@ export class ArticleStream {
   /** 評価・保存などが変わったかもしれないので、ボタンを描き直す */
   refreshActions(): void {
     for (const item of this.items) this.renderActions(item);
+  }
+
+  /** 読んでいる記事の題と本文を選ぶ（Ctrl/Cmd+A）。選べたら true */
+  selectCurrent(): boolean {
+    const item = this.items[this.current];
+    if (!item) return false;
+    return selectContents(item.el, item.el.querySelector(".feedian-stream-title"), item.el.querySelector(".feedian-article-body"));
   }
 
   /** 読んでいる記事の訳文と原文を切り替える（T キー） */

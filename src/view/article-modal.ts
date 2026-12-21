@@ -9,6 +9,7 @@ import type { RelatedHit } from "../related/engine";
 import { formatWhy } from "./why";
 import { addTargetOptions } from "./target-options";
 import { AskPanel } from "./ask-panel";
+import { attachTextMenu, selectContents } from "./text-menu";
 
 export class ArticleModal extends Modal {
   onClosed: (() => void) | null = null;
@@ -32,6 +33,8 @@ export class ArticleModal extends Modal {
   ) {
     super(plugin.app);
     this.modalEl.addClass("feedian-modal");
+    // 右クリック：選んだ文字のコピーと翻訳、記事の翻訳（contentEl は記事を替えても作り直さないので、ここで一度だけ付ける）
+    attachTextMenu(plugin, this.contentEl, { article: () => ({ translated: this.showTranslation, toggle: () => void this.toggleTranslation() }) });
     const s = this.scope;
     const close = () => {
       this.close();
@@ -58,6 +61,12 @@ export class ArticleModal extends Modal {
     s.register([], "=", rate("good"));
     s.register([], "-", rate("bad"));
     s.register([], "t", () => (void this.toggleTranslation(), false));
+    // Ctrl/Cmd+A：記事の題と本文だけを選ぶ（画面全体ではなく。そのまま Ctrl/Cmd+C でコピーできる）。入力欄ではふつうの全選択
+    s.register(["Mod"], "a", (evt) => {
+      const el = evt.target as HTMLElement | null;
+      if (el && (/^(INPUT|TEXTAREA|SELECT)$/.test(el.tagName) || el.isContentEditable)) return true;
+      return !selectContents(this.contentEl, this.contentEl.querySelector(".feedian-article-title"), this.contentEl.querySelector(".feedian-article-body"));
+    });
     // X：既読にして隠し、次の記事へ（次が無ければ閉じる）。? はキーの一覧
     s.register([], "x", () => (this.hideNow(), false));
     s.register([], "?", () => (this.view.showShortcuts(), false));

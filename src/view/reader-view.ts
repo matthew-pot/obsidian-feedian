@@ -901,6 +901,21 @@ export class ReaderView extends ItemView {
         this.sel = { c, i };
         this.openSelected();
       });
+      // 右クリック：訳して開く。タイトルと概要がまだ訳されていなければ、カードのまま訳す
+      card.addEventListener("contextmenu", (e) => {
+        e.preventDefault();
+        this.hideTip();
+        const menu = new Menu();
+        menu.addItem((it) =>
+          it.setTitle(t("menu.translateOpen")).setIcon("languages").onClick(() => {
+            this.sel = { c, i };
+            this.openSelected(true);
+          }),
+        );
+        if (!(a.titleTr && this.plugin.translationCurrent(a)))
+          menu.addItem((it) => it.setTitle(t("menu.translateCard")).setIcon("languages").onClick(() => void this.plugin.translateTitle(a.path)));
+        menu.showAtMouseEvent(e);
+      });
       card.addEventListener("focus", () => {
         if (this.sel.c !== c || this.sel.i !== i) {
           this.contentEl.querySelectorAll(".feedian-card.is-selected").forEach((e) => e.removeClass("is-selected"));
@@ -2334,6 +2349,8 @@ export class ReaderView extends ItemView {
       this.openGoTo();
       return true;
     }
+    // Ctrl/Cmd+A：1列表示では、読んでいる記事だけを選ぶ（そのまま Ctrl/Cmd+C でコピーできる）
+    if ((e.metaKey || e.ctrlKey) && !e.altKey && !e.shiftKey && e.key.toLowerCase() === "a" && this.stream && this.isStream()) return this.stream.selectCurrent();
     if (e.metaKey || e.ctrlKey || e.altKey) return false;
     const key = e.key;
     // 文字のキーは小文字にそろえる（Caps Lock が入っていても同じに働く）。Shift との組み合わせは shift で見分ける
