@@ -9,11 +9,11 @@ import type { ArticleMeta } from "../src/types";
 const settings = (over: Partial<TopicSettings> = {}): TopicSettings => ({ subscriptions: [], customColumns: [], columnOrder: [], columnNames: {}, ...over });
 
 describe("fields and topics", () => {
-  it("has 21 fields, news first, each with topics of its own", () => {
+  it("has 23 fields, news first, each but the two for channels with topics of its own", () => {
     const fields = VOCAB.filter((c) => !c.broader);
-    expect(fields).toHaveLength(21);
+    expect(fields).toHaveLength(23);
     expect(fields[0]?.id).toBe("news");
-    for (const f of fields) expect(VOCAB.some((c) => c.broader === f.id)).toBe(true);
+    for (const f of fields) expect(VOCAB.some((c) => c.broader === f.id), f.id).toBe(!["vtuber", "streamer"].includes(f.id));
     expect(new Set(VOCAB.map((c) => c.id)).size).toBe(VOCAB.length);
   });
   it("names every topic in the 13 languages of the interface", () => {
@@ -43,6 +43,30 @@ describe("fields and topics", () => {
     expect(topField(mainTopic(["world-news", "defense"]))).toBe("politics-society");
     expect(mainTopic(["science", "health"])).toBe("science");
     expect(mainTopic([])).toBe("");
+  });
+  it("reads the names of VTubers and streamers, and nothing else, as those fields", () => {
+    const names: Record<string, string> = { VTuber: "vtuber", vtubers: "vtuber", ホロライブ: "vtuber", にじさんじ: "vtuber", 버튜버: "vtuber", 虚拟主播: "vtuber", Витуберы: "vtuber", Streamer: "streamer", streamers: "streamer", 配信者: "streamer", ゲーム実況: "streamer", "配信者・ゲーム実況": "streamer", 스트리머: "streamer", 實況主: "streamer" };
+    for (const [name, id] of Object.entries(names)) expect(resolveTag(name), name).toBe(id);
+    for (const name of ["YouTube", "YouTuber", "virtual", "streaming", "配信", "ゲーム", "video game", "ライブ", "live", "バーチャル"]) expect(["vtuber", "streamer"], name).not.toContain(resolveTag(name));
+    const art = (title: string) => ({ title, titleTr: "", summary: "", summaryTr: "" }) as ArticleMeta;
+    const m = makeColumnMatcher(["vtuber", "streamer"]);
+    const src = { tags: ["games"], kind: "article" as const };
+    expect(m(art("人気VTuberが新曲を発表"), src)).toBe("vtuber");
+    expect(m(art("Two VTubers announce a tour"), src)).toBe("vtuber");
+    expect(m(art("A streamer finished the game in an hour"), src)).toBeNull();
+    expect(m(art("Any title"), { tags: ["streamer"], kind: "video" })).toBe("streamer");
+  });
+  it("offers channels for VTubers and streamers, without mixing them into games", () => {
+    const c = currentCatalog(real as Catalog);
+    const pick = (tag: string, lang: string) => suggestFeeds(c, [tag], { languages: [lang], regions: [], limit: 6 }).map((s) => s.feed);
+    for (const lang of ["en", "ja", "es", "id"]) {
+      const v = pick("VTuber", lang);
+      expect(v.length, lang).toBeGreaterThan(3);
+      for (const f of v) expect(f.tags, f.title).toContain("vtuber");
+      expect(v.some((f) => f.kind === "video"), lang).toBe(true);
+    }
+    for (const lang of ["en", "ja", "es", "pt-BR", "ar", "hi", "ru", "id", "fr", "th", "tr", "de", "vi", "it", "ko"]) for (const f of pick("Streamer", lang)) expect([f.tags, f.lang], f.title).toEqual([["streamer"], lang]);
+    for (const lang of ["en", "ja"]) for (const tag of ["Games", "Entertainment"]) for (const f of pick(tag, lang)) expect(f.tags.some((t) => t === "vtuber" || t === "streamer"), f.title).toBe(false);
   });
   it("tells the music genres apart", () => {
     const names: Record<string, string> = { ロック: "rock", rock: "rock", ポップス: "pop-music", "K-POP": "k-pop", ハードロック: "hard-rock", スキー: "skiing", バイク: "motorcycles", オートバイ: "motorcycles", 自転車: "bicycles", 自転車競技: "cycling", ファッション: "fashion-beauty", 美容: "beauty", コスメ: "beauty", 腕時計: "watches", バレーボール: "volleyball", 駅伝: "athletics", ヘビーメタル: "metal-punk", パンク: "punk", アフロビーツ: "afrobeats", レゲエ: "reggae", レゲトン: "reggaeton", ダンスホール: "dancehall", アマピアノ: "amapiano", バイリファンキ: "baile-funk", デンボウ: "dembow", 中国の音楽: "chinese-music", "C-pop": "chinese-music", ダンス: "dance", バレエ: "dance", "J-POP": "japanese-music", ボカロ: "japanese-music", 日本語ラップ: "japanese-music", "HIPHOP/R&B": "hip-hop-rnb", ヒップホップ: "hip-hop-rnb", "R&B": "hip-hop-rnb", クラシック: "classical-music", 音楽: "music", 美術: "fine-art", アート: "fine-art", デザイン: "design-art" };

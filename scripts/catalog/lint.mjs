@@ -2,7 +2,7 @@
 // 使い方: node scripts/catalog/lint.mjs [candidates.json]
 // 誤り（error）があれば終了コード 1。注意（warn）は直すことを勧めるもの。
 import { readFileSync } from "fs";
-import { LANGS, REGIONS, REGIONAL_FIELDS, CONCEPT_IDS, KINDS, NATURES, OWNERSHIPS, YT_UPLOADS, isYouTube, topField } from "./schema.mjs";
+import { LANGS, REGIONS, REGIONAL_FIELDS, CONCEPT_IDS, KINDS, NATURES, OWNERSHIPS, YT_UPLOADS, YT_LIVE, LIVE_FIELDS, isYouTube, topField } from "./schema.mjs";
 
 const path = process.argv[2] ?? "scripts/catalog/candidates.json";
 const list = JSON.parse(readFileSync(path, "utf8"));
@@ -54,7 +54,8 @@ list.forEach((c, i) => {
   // YouTube：ショートとライブを除いた再生リストの形だけ（youtube.mjs で作る）
   if (isYouTube(c.url)) {
     if (c.kind !== "video") err("YouTube feeds must have kind video");
-    if (!YT_UPLOADS.test(c.url)) err("use the UULF playlist feed (run: node scripts/catalog/youtube.mjs <@handle or channel URL>)");
+    const live = YT_LIVE.test(c.url) && c.tags?.every((t) => LIVE_FIELDS.includes(t));
+    if (!YT_UPLOADS.test(c.url) && !live) err("use the UULF playlist feed (run: node scripts/catalog/youtube.mjs <@handle or channel URL>)");
   }
   const tags = Array.isArray(c.tags) ? c.tags : [];
   if (!c.region && tags.some((t) => NEEDS_REGION.has(t))) warn("law, careers, cars and domestic politics depend on the country: set region");

@@ -173,7 +173,7 @@ export interface FeedianData {
   settingsVersion?: number;
   /** 取り込んだ記事の guid（削除した記事を再び取り込まないため）。値は取り込んだ時刻 */
   seen: Record<string, number>;
-  /** 取得した新しいカタログ（自動更新を有効にしたときだけ） */
+  /** 取得した新しいカタログ（自動更新を有効にしたときだけ）。圧縮して置く（catalog/pack.ts の PackedCatalog） */
   remoteCatalog?: unknown;
   /** 取得した新しい「検索のみ」の一覧 */
   remoteSearchOnly?: unknown;

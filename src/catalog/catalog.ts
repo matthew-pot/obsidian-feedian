@@ -4,14 +4,15 @@
 
 import { isNewsFeedUrl } from "../feeds/news";
 import { Graph, personalizedPageRank } from "../graph/graph";
-import { CONCEPTS, TERM_INDEX, VAGUE_TERMS, VOCAB, currentTags, mainTopic, normalizeTerm, topField } from "./vocab";
+import { CONCEPTS, NAME_TERMS, TERM_INDEX, VAGUE_TERMS, VOCAB, currentTags, mainTopic, normalizeTerm, topField } from "./vocab";
 import { REGIONAL_FIELDS, regionFactor } from "./regions";
 import { LANGUAGE_LEAD, PRIORITY_BETA, betaFromLead, rankWeight } from "./priority";
 
 export { PRIORITY_BETA, rankWeight };
 
 export interface CatalogFeed {
-  id: string;
+  /** 一意でない（YouTube は全部同じ）ので、見分けには url を使う。同梱の一覧には入れない（pack.ts） */
+  id?: string;
   url: string;
   title: string;
   siteUrl?: string;
@@ -23,8 +24,6 @@ export interface CatalogFeed {
   tags: string[];
   fulltext: "feed" | "page" | "none";
   status: "trial" | "active" | "stopped";
-  addedAt?: string;
-  lastPublished?: string | null;
   /** 運営の主体：state＝政府が運営・管理（編集の独立が法で保障されない）、public＝法で編集の独立が保障された公共メディア。どちらでもなければ無し */
   ownership?: "state" | "public";
   /** 通信の遮断で読めない見込みの国（ISO 3166-1）。住んでいる国に当たれば、自動の購読とおすすめから外す（検索には出す） */
@@ -180,7 +179,7 @@ export function resolveTag(tag: string): string | null {
   let bestLen = 0;
   for (const [term, id] of TERM_INDEX) {
     if (term.length < 2 || VAGUE_TERMS.has(term)) continue;
-    if ((n.includes(term) && term.length >= 2) || (term.includes(n) && n.length >= 3)) {
+    if ((n.includes(term) && term.length >= 2) || (term.includes(n) && n.length >= 3 && !NAME_TERMS.has(term))) {
       if (term.length > bestLen) {
         best = id;
         bestLen = term.length;
@@ -218,6 +217,9 @@ export interface SuggestOptions {
 /** 選んだ話題を直接持たず、関連の話題を経て届いたフィードの点の割合 */
 const INDIRECT = 0.5;
 
+/** 中身のほとんどがチャンネルの分野。動画であることや個人の発信であることを、点を下げる理由にしない */
+const CHANNEL_FIELDS = new Set(["vtuber", "streamer"]);
+
 /**
  * 分野そのもの（「ニュース」「テクノロジー」など）を選んだ人に、そのフィードがどれだけ合うか（0〜1）。
  * グラフを歩いた点は話題ごとのフィードの数で割られるので、分野の中では、フィードの少ない狭い話題（機械工学など）ほど高くなる。
@@ -235,11 +237,12 @@ export function fieldFit(f: CatalogFeed, field: string): number {
     // 政治も扱うもの（省庁など）は、国ごとの重みが大きく付いて総合的な媒体より前に出てしまう
     else if (field !== "politics-society" && f.tags.some((t) => topField(t) === "politics-society")) fit *= 0.8;
   }
+  const channels = CHANNEL_FIELDS.has(field);
   if (f.nature === "official") fit *= 0.8;
-  else if (f.nature === "personal") fit *= 0.75;
-  if (f.kind === "video") fit *= 0.8;
-  // めったに更新されないものと、一つで列を埋め尽くすもの
-  if (f.perDay !== undefined && (f.perDay < 0.5 || f.perDay > 40)) fit *= 0.7;
+  else if (f.nature === "personal" && !channels) fit *= 0.75;
+  if (f.kind === "video" && !channels) fit *= 0.8;
+  // めったに更新されないものと、一つで列を埋め尽くすもの。この分野のチャンネルは、10日に1本出ていればよい
+  if (f.perDay !== undefined && (f.perDay < (channels && f.kind === "video" ? 0.1 : 0.5) || f.perDay > 40)) fit *= 0.7;
   return fit;
 }
 

@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.51.0 — 2026-12-21
+
+- **Two new fields: VTuber and Streamer.** Add them as columns, or type them as interest tags. There are now 23 fields.
+  - **VTuber**: 266 YouTube channels with 500,000 subscribers or more, and 11 news sites and agency newsrooms. Articles from your other feeds with VTuber, hololive or NIJISANJI in the title go to this column too.
+  - **Streamer**: 1,417 channels of streamers and gaming creators with 1,000,000 subscribers or more, in 22 languages. Most are in English, Spanish, Portuguese, Arabic, Hindi and Russian.
+- Video feeds normally leave out recordings of live streams. In these two fields, channels that stream but rarely upload other videos are followed through their stream recordings instead.
+- Channels of game companies, leagues and news outlets, clip channels and channels centred on gambling are left out.
+- **The plugin is much smaller.** `main.js` is now 1.3 MB instead of 2.7 MB, even with the new channels: the list of feeds inside it is compressed and opened when needed. The copy of the list that Feedian downloads and keeps in `data.json` is compressed too (about 0.3 MB instead of 3 MB) and is no longer kept when the plugin already has the same or a newer one, so there is less to sync.
+
 ## 0.50.0 — 2026-12-21
 
 - **Right-click in Web viewer to translate.** When an original article is open in Obsidian's core plugin Web viewer, the right-click menu now has **Translate page (Feedian)**, or **Show original page** once it is translated. With text selected, **Translate selection** shows the translation in a small window; this also works in Web viewer's reader view. Obsidian's own menu items stay as they are.

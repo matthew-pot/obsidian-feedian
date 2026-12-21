@@ -1,5 +1,5 @@
 // タグの統制語彙（SKOS の考え方：代表の表記 prefLabel・別の表記 altLabel・上位 broader・関連 related）。
-// 最上位は21分野で、26言語の表記を持つ（あとから足した13言語は MORE_FIELD_LABELS）。下位の話題は当面、英語と日本語の表記と別名だけを持ち、
+// 最上位は23分野で、26言語の表記を持つ（あとから足した13言語は MORE_FIELD_LABELS）。下位の話題は当面、英語と日本語の表記と別名だけを持ち、
 // 他の言語では英語の表記を使う。
 
 import { SUB_LABELS } from "./sub-labels";
@@ -62,6 +62,9 @@ const FIELDS: Concept[] = [
   { id: "music", labels: l13(["Music", "音楽", "음악", "音乐", "音樂", "Música", "Música", "الموسيقى", "संगीत", "Musik", "Musique", "Musik", "Musica"]), alt: ["ミュージック", "songs", "가요", "الأغاني", "गाने", "म्यूज़िक", "lagu"], related: ["entertainment"] },
   { id: "entertainment", labels: l13(["Entertainment", "エンタメ", "엔터테인먼트", "娱乐", "娛樂", "Entretenimiento", "Entretenimento", "الترفيه", "मनोरंजन", "Hiburan", "Divertissement", "Unterhaltung", "Intrattenimento"]), alt: ["エンターテインメント", "芸能"] },
   { id: "games", labels: l13(["Games", "ゲーム", "게임", "游戏", "遊戲", "Videojuegos", "Games", "الألعاب", "गेम्स", "Gim", "Jeux vidéo", "Spiele", "Videogiochi"]), alt: ["gaming", "game"] },
+  // VTuber と配信者は、ゲームやエンタメの下に置かず、独立した分野にする（中身はチャンネルごとで、ゲームの記事とは読み方が違う）
+  { id: "vtuber", labels: l13(["VTuber", "VTuber", "버튜버", "虚拟主播", "VTuber", "VTuber", "VTuber", "VTuber", "VTuber", "VTuber", "VTuber", "VTuber", "VTuber"]), alt: ["VTubers", "Vチューバー", "ブイチューバー", "バーチャルYouTuber", "バーチャルユーチューバー", "Virtual YouTuber", "ホロライブ", "hololive", "にじさんじ", "NIJISANJI", "ぶいすぽ", "VSPO", "버추얼 유튜버", "버추얼 스트리머", "虚拟UP主", "虚拟偶像", "虛擬主播", "虛擬實況主", "虛擬YouTuber"] },
+  { id: "streamer", labels: l13(["Streamer", "配信者・ゲーム実況", "스트리머", "游戏主播", "實況主", "Streamers", "Streamers", "صنّاع بث الألعاب", "स्ट्रीमर", "Streamer", "Streamers", "Streamer", "Streamer"]), alt: ["streamers", "game streamer", "gaming YouTuber", "Let's Play", "配信者", "ゲーム実況", "ゲーム実況者", "ゲーム配信", "ストリーマー", "실황", "게임 스트리머", "게임 방송", "主播", "游戏直播", "遊戲實況", "直播主", "ستريمر", "गेम स्ट्रीमर", "Letsplayer"] },
   { id: "sports", labels: l13(["Sports", "スポーツ", "스포츠", "体育", "體育", "Deportes", "Esportes", "الرياضة", "खेल", "Olahraga", "Sport", "Sport", "Sport"]), alt: ["sport"] },
   { id: "lifestyle", labels: l13(["Lifestyle", "暮らし", "라이프스타일", "生活", "生活", "Estilo de vida", "Estilo de vida", "أسلوب الحياة", "जीवनशैली", "Gaya hidup", "Art de vivre", "Leben & Alltag", "Stile di vita"]), alt: ["ライフスタイル", "生活", "life"] },
   // id は、地域のニュースもここにあった頃のもの（利用者の設定に残っているので変えない）
@@ -89,6 +92,8 @@ const MORE_FIELD_LABELS: Record<string, string[]> = {
   music: ["Музыка", "Müzik", "موسیقی", "موسیقی", "সংগীত", "Âm nhạc", "ดนตรี", "Musika", "Muziki", "संगीत", "సంగీతం", "இசை", "Muzik"],
   entertainment: ["Развлечения", "Eğlence", "سرگرمی", "تفریح", "বিনোদন", "Giải trí", "บันเทิง", "Libangan", "Burudani", "मनोरंजन", "వినోదం", "பொழுதுபோக்கு", "Hiburan"],
   games: ["Игры", "Oyunlar", "بازی‌ها", "گیمز", "গেমস", "Trò chơi", "เกม", "Mga laro", "Michezo ya video", "गेम्स", "గేమ్స్", "கேம்கள்", "Permainan"],
+  vtuber: ["Витуберы", "VTuber", "وی‌تیوبر", "وی ٹیوبر", "ভিটিউবার", "VTuber", "VTuber", "VTuber", "VTuber", "व्हीट्यूबर", "వీట్యూబర్", "விடியூபர்", "VTuber"],
+  streamer: ["Стримеры", "Yayıncılar", "استریمرها", "اسٹریمر", "স্ট্রিমার", "Streamer", "สตรีมเมอร์", "Mga streamer", "Watiririshaji wa michezo", "स्ट्रीमर", "స్ట్రీమర్", "ஸ்ட்ரீமர்", "Penstrim"],
   sports: ["Спорт", "Spor", "ورزش", "کھیل", "খেলাধুলা", "Thể thao", "กีฬา", "Palakasan", "Michezo", "खेळ", "క్రీడలు", "விளையாட்டு", "Sukan"],
   lifestyle: ["Образ жизни", "Yaşam tarzı", "سبک زندگی", "طرز زندگی", "জীবনধারা", "Phong cách sống", "ไลฟ์สไตล์", "Pamumuhay", "Mtindo wa maisha", "जीवनशैली", "జీవనశైలి", "வாழ்க்கை முறை", "Gaya hidup"],
   "travel-regional": ["Путешествия и активный отдых", "Seyahat ve açık hava", "سفر و طبیعت‌گردی", "سفر اور آؤٹ ڈور", "ভ্রমণ ও আউটডোর", "Du lịch và dã ngoại", "ท่องเที่ยวและกิจกรรมกลางแจ้ง", "Paglalakbay at outdoor", "Safari na shughuli za nje", "प्रवास आणि आउटडोअर", "ప్రయాణం మరియు అవుట్‌డోర్", "பயணம் & வெளிப்புறச் செயல்பாடுகள்", "Pelancongan & aktiviti luar"],
@@ -322,11 +327,16 @@ export const VAGUE_TERMS: ReadonlySet<string> = new Set([
   // 「自動化」はソフトウェアの話にも、AR は州の略号に、MR は敬称に、composites は別の意味にも使う
   "automation", "オートメーション", "自動化", "自动化", "자동화", "AR", "MR", "CAD", "組込み", "組み込み", "composites", "automatización", "automação", "automatisation", "automazione", "Automatisierung", "otomasi", "الأتمتة", "स्वचालन", "manufacturing", "製造業",
   "バイク", "watches", "mode", "beauty", "belleza", "beleza", "beauté", "bellezza", "الجمال", "सौंदर्य", "surf", "skate", "PKL", "folk", "조각",
+  // 「youtuber」だけのタグや、ニュースの司会者（主播）を、配信者と読まないように
+  "gaming YouTuber", "主播",
   "クラシック", "DTM", "art", "アート", "arte", "Kunst", "कला", "Sanat", "Seni", "洋楽", "록", "팝", "힙합", "Pop", "Rock", "Clásica", "Klassik",
 ].map(normalizeTerm));
 
-/** 下位の話題だったものを分野に上げたもの。範囲がはっきりしているので、言葉から読み取る */
-const NARROW_FIELDS = new Set(["fine-art", "music"]);
+/** 名前の一部だけのタグ（「ライブ」「live」「バーチャル」「YouTuber」）を、その名前の話題とは読まない表記 */
+export const NAME_TERMS: ReadonlySet<string> = new Set(["ホロライブ", "hololive", "にじさんじ", "NIJISANJI", "ぶいすぽ", "VSPO", "バーチャルYouTuber", "バーチャルユーチューバー", "Virtual YouTuber", "虛擬YouTuber"].map(normalizeTerm));
+
+/** 分野のうち、範囲がはっきりしていて、言葉から読み取ってよいもの（streamer は「配信」など、ほかの意味の語と重なるので入れない） */
+const NARROW_FIELDS = new Set(["fine-art", "music", "vtuber"]);
 
 /** 記事の見出しやノートの言葉から読み取ってよい、範囲の狭い話題か。「科学」のような広い分野は、フィードの分類だけで決める */
 export function isNarrow(id: string): boolean {

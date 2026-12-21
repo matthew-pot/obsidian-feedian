@@ -53,4 +53,7 @@ export const OWNERSHIPS = ["state", "public"];
 
 /** YouTube：ショートとライブを除いた、チャンネルの通常の動画の再生リスト（UC… の UC を UULF に替えたもの） */
 export const YT_UPLOADS = /^https:\/\/www\.youtube\.com\/feeds\/videos\.xml\?playlist_id=UULF[\w-]{22}$/;
+/** 配信の録画の再生リスト（UULV…）。動画をほとんど出さず、配信が本体のチャンネルのために、この分野だけで使う */
+export const YT_LIVE = /^https:\/\/www\.youtube\.com\/feeds\/videos\.xml\?playlist_id=UULV[\w-]{22}$/;
+export const LIVE_FIELDS = ["vtuber", "streamer"];
 export const isYouTube = (url) => /(^|\.)youtube\.com$/.test(new URL(url).hostname);

@@ -103,8 +103,10 @@ export function returnFeedsFrom(subs: Placed[], key: string): void {
 
 const escape = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 
-/** 言葉の一覧から、記事の見出しを調べる正規表現を作る。ラテン文字の語は語の境目で（"AI" が "said" に当たらないように） */
-function termsRegex(terms: string[]): RegExp | null {
+/** 言葉の一覧から、記事の見出しを調べる正規表現を作る。ラテン文字の語は語の境目で（"AI" が "said" に当たらないように）。
+ * latinEdge なら、境目を見るのはラテン文字と数字だけにする（「人気VTuberが」のように、かなや漢字に挟まれていても当てる） */
+function termsRegex(terms: string[], latinEdge = false): RegExp | null {
+  const edge = latinEdge ? "\\p{Script=Latin}\\p{N}" : "\\p{L}\\p{N}";
   const parts = [
     ...new Set(
       terms
@@ -113,7 +115,7 @@ function termsRegex(terms: string[]): RegExp | null {
     ),
   ].map((t) =>
     /^[\p{Script=Latin}\d\s.+#'’-]+$/u.test(t)
-      ? `(?<![\\p{L}\\p{N}])${escape(t)}(?![\\p{L}\\p{N}])`
+      ? `(?<![${edge}])${escape(t)}(?![${edge}])`
       : // 漢字2文字の語は長い語の一部によく現れる（「特集中」の「集中」）ので、直前が漢字のときは当てない
         /^\p{Script=Han}{2}$/u.test(t)
         ? `(?<!\\p{Script=Han})${escape(t)}`
@@ -126,7 +128,7 @@ function termsRegex(terms: string[]): RegExp | null {
 function conceptRegex(id: string): RegExp | null {
   const c = CONCEPTS.get(id);
   if (!c || !isNarrow(id)) return null; // 最上位の分野は広すぎるので、フィードの分野だけで決める
-  return termsRegex([...Object.values(c.labels), ...(c.alt ?? [])].filter((x): x is string => !!x && !VAGUE_TERMS.has(normalizeTerm(x))));
+  return termsRegex([...Object.values(c.labels), ...(c.alt ?? [])].filter((x): x is string => !!x && !VAGUE_TERMS.has(normalizeTerm(x))), id === "vtuber");
 }
 
 export interface ColumnSource {

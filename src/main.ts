@@ -17,6 +17,7 @@ import { XMeter } from "./feeds/x-spend";
 import { isDue, waitUntil, TICK_MS } from "./refresh";
 import { parseFeed, discoverFeeds, discoverIcons, youtubeFeedUrl, youtubeNoShorts, htmlToText, type ParsedFeed, type ParsedItem } from "./feeds/parse";
 import { clampLead, leadFromWeights } from "./catalog/priority";
+import { CatalogSource, type PackedCatalog } from "./catalog/pack";
 import { ClosedPages, currentCatalog, isCatalog, languageOrder, resolveTag, tagQuotas, searchCatalog, searchOnlyCatalog, suggestFeeds, type Catalog, type CatalogFeed, type SearchHit, type Suggestion } from "./catalog/catalog";
 import { mainTopic, topField, normalizeTerm } from "./catalog/vocab";
 import { moveToNewFields, renameMergedTopics } from "./catalog/migrate";
@@ -393,12 +394,17 @@ export default class FeedianPlugin extends Plugin {
     // スペイン語を地域で分ける前に選んでいた設定
     if (this.settings.translation.target === "es") this.settings.translation.target = spanishFor(navigator.language);
     this.data = { ...raw, settings: this.settings, seen: raw.seen ?? {}, settingsVersion: SETTINGS_VERSION };
+    // 0.50 まで：取得した一覧を圧縮せずに置いていた。同梱の方が新しくなったものは捨てる
+    this.data.remoteCatalog = this.feedSource.keep(raw.remoteCatalog);
+    this.data.remoteSearchOnly = this.searchOnlySource.keep(raw.remoteSearchOnly);
     // 0.36 まで：「ニュース」の分野がなく、「睡眠」「本・読書」は独立した話題だった
     renameMergedTopics(this.settings);
     const tagsOf = (url: string) => this.catalogTagsByUrl().get(url);
     if (version < 5) moveToNewFields(this.settings, tagsOf, { news: ["politics-society", "travel-regional"] });
     // 0.37 まで：美術は「デザイン・アート」、音楽は「エンタメ」の中にあった
     if (version < 6) moveToNewFields(this.settings, tagsOf, { "fine-art": ["design-art"], music: ["entertainment"] });
+    // 小さくした一覧をすぐに書き出す（一度だけ。次からは圧縮した形で読むので、ここは通らない）
+    if (raw.remoteCatalog !== this.data.remoteCatalog || raw.remoteSearchOnly !== this.data.remoteSearchOnly) await this.saveAll();
   }
 
   async saveAll(): Promise<void> {
@@ -406,19 +412,18 @@ export default class FeedianPlugin extends Plugin {
     await this.saveData(this.data);
   }
 
+  // 同梱の一覧は、ビルドで圧縮したもの（esbuild.config.mjs）
+  private feedSource = new CatalogSource(bundledCatalog as Catalog | PackedCatalog);
+  private searchOnlySource = new CatalogSource(bundledSearchOnly as Catalog | PackedCatalog);
+
   catalog(): Catalog {
-    const bundled = bundledCatalog as Catalog;
-    const remote = this.data.remoteCatalog as Catalog | undefined;
-    if (remote && Array.isArray(remote.feeds) && remote.version > bundled.version) return currentCatalog(remote);
-    return currentCatalog(bundled);
+    return currentCatalog(this.feedSource.read(this.data.remoteCatalog));
   }
 
   private searchOnlyOf: { from: Catalog; catalog: Catalog } | null = null;
   /** 検索のみの媒体。利用者が自分で探したときだけ出し、自動の購読やおすすめには使わない */
   searchOnly(): Catalog {
-    const bundled = bundledSearchOnly as Catalog;
-    const remote = this.data.remoteSearchOnly;
-    const from = isCatalog(remote) && remote.version > bundled.version ? remote : bundled;
+    const from = this.searchOnlySource.read(this.data.remoteSearchOnly);
     if (this.searchOnlyOf?.from !== from) this.searchOnlyOf = { from, catalog: searchOnlyCatalog(from) };
     return this.searchOnlyOf.catalog;
   }
@@ -429,7 +434,7 @@ export default class FeedianPlugin extends Plugin {
       if (res.status !== 200) return;
       const c: unknown = res.json;
       if (!isCatalog(c) || c.version <= this.searchOnly().version) return;
-      this.data.remoteSearchOnly = c;
+      this.data.remoteSearchOnly = this.searchOnlySource.keep(c);
       await this.saveAll();
     } catch (e) {
       console.warn("Feedian: search-only list update failed", e);
@@ -444,10 +449,11 @@ export default class FeedianPlugin extends Plugin {
     try {
       const res = await requestUrl({ url: CATALOG_URL, throw: false });
       if (res.status !== 200) return;
-      const c = res.json as Catalog;
-      if (typeof c?.version === "string" && Array.isArray(c.feeds) && c.feeds.every((f) => typeof f.url === "string" && Array.isArray(f.tags))) {
-        const before = this.catalog().version;
-        this.data.remoteCatalog = c;
+      const c: unknown = res.json;
+      const before = this.catalog().version;
+      // 同じ版を保存し直さない（data.json は同期にも載る）
+      if (isCatalog(c) && c.version > before) {
+        this.data.remoteCatalog = this.feedSource.keep(c);
         await this.saveAll();
         // 起動の途中（startup）でなければ、新しいカタログのフィードを関心のタグに合わせて足し、画面を描き直す
         if (this.started && this.catalog().version !== before) {
