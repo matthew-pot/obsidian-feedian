@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.55.0 — 2026-12-22
+
+- **The personal order follows what you liked more closely.** Articles you rated Good, read or saved are now also compared directly with new articles, in the same way as similar articles, instead of only through the network of words and notes. Your interest tags and recent notes still count as before.
+  - **News you already know goes lower.** An article that reports the same event as one you have read in the last few days is placed lower, while other articles on the same subject are not.
+  - What you liked keeps counting after the article itself is deleted, as before.
+- **Scrolling past in one-column reading no longer counts against an article.** An article you passed without reading is counted as seen, not as opened and closed at once. Articles read there are not weighted by their place in the list, since every article in that view is seen in turn.
+- Web addresses, pictures and your Ask AI conversations are no longer read as words of an article when finding related notes and the personal order.
+
 ## 0.54.0 — 2026-12-22
 
 - **Better similar articles.** They are now chosen by comparing the articles directly, instead of by a walk over the network that also finds your related notes. That network suits unexpected connections, but one rare word in common was enough to bring in an unrelated article.

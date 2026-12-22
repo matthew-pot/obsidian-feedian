@@ -29,8 +29,9 @@ const NOTE_USES = 8;
 const NOTE_PATHS = 300;
 /** 同じノートをこの時間内に開き直しても、1回と数える */
 const NOTE_GAP = 10 * 60_000;
-/** 記事が消えたあとも関心を保つために、記事ごとに覚えておく特徴の数 */
+/** 記事が消えたあとも関心を保つために、記事ごとに覚えておく特徴の数と、語の重みの数 */
 const SNAPSHOT = 8;
+const SNAPSHOT_TERMS = 24;
 
 /** 保存する形：目にした数・開いた数・最後に更新した時刻 */
 export interface StoredFeedStat {
@@ -78,7 +79,7 @@ export class RankService extends Events {
   private again = false;
   /** 今回の計算以降に数えた表示（同じ記事を何度も数えない） */
   private counted = new Set<string>();
-  private opened: { path: string; t: number; pos?: number; expected: number } | null = null;
+  private opened: { path: string; t: number; pos?: number; expected: number; stream: boolean } | null = null;
 
   constructor(private plugin: FeedianPlugin) {
     super();
@@ -92,6 +93,9 @@ export class RankService extends Events {
   }
   private get snapshots(): Record<string, string[]> {
     return (this.plugin.data.eventFeatures ??= {});
+  }
+  private get termSnapshots(): Record<string, [string, number][]> {
+    return (this.plugin.data.eventTerms ??= {});
   }
   private get noteUses(): Record<string, number[]> {
     return (this.plugin.data.noteUses ??= {});
@@ -112,15 +116,20 @@ export class RankService extends Events {
 
   /** 記事の特徴を覚えておく（記事が上限で消えたあとも、関心の出発点に使う） */
   private snapshot(path: string): void {
-    if (this.snapshots[path] || !this.plugin.related.isReady) return;
+    if (!this.plugin.related.isReady) return;
+    if (!this.termSnapshots[path]) {
+      const v = this.plugin.related.vector(path, SNAPSHOT_TERMS);
+      if (v.length) this.termSnapshots[path] = v;
+    }
+    if (this.snapshots[path]) return;
     const engine = this.plugin.related.engine;
     if (!engine.hasDoc(path)) return;
     const f = engine.specificFeatures(path, SNAPSHOT);
     if (f.length) this.snapshots[path] = f;
   }
 
-  /** 行動を記録する。pos は開いたときの列の中での位置 */
-  log(path: string, kind: EventKind, pos?: number): void {
+  /** 行動を記録する。pos は開いたときの列の中での位置。stream は1列表示で読んだもの */
+  log(path: string, kind: EventKind, pos?: number, stream = false): void {
     const a = this.plugin.store.get(path);
     if (!a) return;
     if (kind === "open" || kind === "read" || kind === "bounce") {
@@ -131,6 +140,7 @@ export class RankService extends Events {
     }
     const e: Interaction = { p: path, f: a.subId, k: kind, t: Date.now() };
     if (pos !== undefined) e.r = pos;
+    if (stream) e.s = 1;
     this.interactions.push(e);
     if (this.interactions.length > MAX_EVENTS) this.interactions.splice(0, this.interactions.length - MAX_EVENTS);
     this.snapshot(path);
@@ -139,10 +149,13 @@ export class RankService extends Events {
     this.save();
   }
 
-  /** ポップアップで記事を開いた。前に開いていた記事の滞在時間を記録する */
-  opening(path: string, pos?: number): void {
+  /**
+   * ポップアップで記事を開いた（stream なら、1列表示で読む位置に来た）。前に開いていた記事の滞在時間を記録する。
+   * 1列表示では記事を上から順に目にするので、位置の補正はしない
+   */
+  opening(path: string, pos?: number, stream = false): void {
     this.closing();
-    if (this.plugin.store.get(path)) this.opened = { path, t: Date.now(), pos, expected: 60 };
+    if (this.plugin.store.get(path)) this.opened = { path, t: Date.now(), pos: stream ? undefined : pos, expected: 60, stream };
   }
 
   /** 開いている記事を読むのにかかる見込みの秒数（本文を描いたあとに分かる） */
@@ -155,7 +168,19 @@ export class RankService extends Events {
     const o = this.opened;
     this.opened = null;
     if (!o) return;
-    this.log(o.path, classifyDwell((Date.now() - o.t) / 1000, o.expected), o.pos);
+    const kind = classifyDwell((Date.now() - o.t) / 1000, o.expected);
+    // 1列表示で通り過ぎただけの記事は、見出しを目にして開かなかったのと同じに数える（関心がないしるしにはしない）
+    if (o.stream && kind === "bounce") this.passed(o.path);
+    else this.log(o.path, kind, o.pos, o.stream);
+  }
+
+  /** 1列表示で、読まずに通り過ぎた記事。フィードの「目にしたが開かなかった」に数える（記事ごとに1回） */
+  private passed(path: string): void {
+    const a = this.plugin.store.get(path);
+    if (!a || this.impressions[path] !== undefined || this.interactions.some((e) => e.p === path)) return;
+    this.impressions[path] = 1;
+    this.bump(a.subId, 1, 0);
+    this.save();
   }
 
   /** カードが画面に一定時間見えていた（開かなかった記事の「慣れ」と、フィードの観測に使う） */
@@ -240,6 +265,7 @@ export class RankService extends Events {
     const acted = new Set(this.interactions.map((e) => e.p));
     for (const p of acted) this.snapshot(p);
     for (const p of Object.keys(this.snapshots)) if (!acted.has(p)) delete this.snapshots[p];
+    for (const p of Object.keys(this.termSnapshots)) if (!acted.has(p)) delete this.termSnapshots[p];
     const subIds = new Set(plugin.settings.subscriptions.map((s) => s.id));
     for (const f of Object.keys(this.feedStats)) if (!subIds.has(f)) delete this.feedStats[f];
 
@@ -297,6 +323,11 @@ export class RankService extends Events {
       baseline: (p) => engine.baseline(p),
       features: (p) => engine.features(p),
       seedNodes: (p) => (engine.hasDoc(p) ? [`d:${p}`] : engine.existing(this.snapshots[p] ?? [])),
+      vector: (p) => {
+        const v = plugin.related.vector(p);
+        return v.length ? v : (this.termSnapshots[p] ?? []);
+      },
+      match: (v) => plugin.related.match(v),
       tagSeeds,
       noteUses,
       interactions: this.interactions,

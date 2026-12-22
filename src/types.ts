@@ -183,6 +183,8 @@ export interface FeedianData {
   impressions?: Record<string, number>;
   /** 行動のあった記事の特徴（記事が消えたあとも関心を保つため） */
   eventFeatures?: Record<string, string[]>;
+  /** 行動のあった記事の語の重み（記事が消えたあとも、おすすめ順の関心に使う） */
+  eventTerms?: Record<string, [string, number][]>;
   /** ノートを開いた時刻 */
   noteUses?: Record<string, number[]>;
   /** フィードごとの、目にした記事の数と開いた数 */

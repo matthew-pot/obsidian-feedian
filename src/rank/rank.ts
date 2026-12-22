@@ -70,6 +70,8 @@ export interface Interaction {
   t: number;
   /** 開いたときの、列の中での位置（0 が先頭） */
   r?: number;
+  /** 1列表示で読んだ（位置の補正をしない） */
+  s?: 1;
 }
 
 /**
@@ -139,6 +141,10 @@ export interface RankContext {
   features: (path: string) => Set<string>;
   /** 記事を出発点にするときのノード。記事が消えていれば、保存しておいた特徴のノード */
   seedNodes: (path: string) => string[];
+  /** 記事の語の重み（BM25 の重み、長さ 1）。消えた記事は保存しておいたもの。分からなければ空 */
+  vector?: (path: string) => [string, number][];
+  /** 語の重みと各記事の近さ（余弦） */
+  match?: (vec: [string, number][]) => Map<string, number>;
   /** 関心のタグから得た出発点 */
   tagSeeds: Map<string, number>;
   /** ノートを使った時刻：パス → 時刻の一覧 */
@@ -176,6 +182,17 @@ export interface RankParams {
   exploreEvery: number;
   /** 似た記事を比べる直前の件数 */
   window: number;
+  /**
+   * 記事への行動からの近さを、語の重みで直接比べて求める（「似ている記事」と同じ採点）。
+   * fuse：ネットワークの近さとの合わせ方。rrf は順位の逆数の和、mix は出発点の配分で重みづけた平均、none は使わない。
+   * agg：出発点の記事ごとの近さのまとめ方。sum は重みつきの和、max は最も近い記事（関心のまとまりごとに見る）。
+   */
+  content: { fuse: "none" | "rrf" | "mix"; agg: "sum" | "max"; seeds: number; rrfK: number };
+  /** 読んだ記事と同じ出来事を伝える記事（既知）に掛ける係数。1 で使わない */
+  known: number;
+  /** 同じ出来事とみなす近さと、読んだ時刻との差（日） */
+  knownSim: number;
+  knownDays: number;
 }
 
 export const DEFAULT_PARAMS: RankParams = {
@@ -192,6 +209,10 @@ export const DEFAULT_PARAMS: RankParams = {
   lambda: 0.72,
   exploreEvery: 6,
   window: 6,
+  content: { fuse: "mix", agg: "sum", seeds: 100, rrfK: 60 },
+  known: 0.5,
+  knownSim: 0.35,
+  knownDays: 3,
 };
 
 export interface Scored {
@@ -224,6 +245,10 @@ export interface Seeds {
   neg: Map<string, number>;
   /** 負の出発点から届いた量に掛ける係数（正の証拠に対する負の証拠の割合。上限 1） */
   negCoef: number;
+  /** 行動のあった記事：パス → 基底活性（負なら関心がないしるし）と、最初の行動の時刻 */
+  articles: Map<string, { a: number; t: number }>;
+  /** 出発点の配分のうち、記事への行動の分（0〜1） */
+  actionShare: number;
 }
 
 /** 関心の出発点を作る */
@@ -247,9 +272,11 @@ export function buildSeeds(ctx: RankContext, p: RankParams): Seeds {
   }
   const actions = new Map<string, number>();
   const neg = new Map<string, number>();
+  const articles = new Map<string, { a: number; t: number }>();
   for (const [path, evs] of byArticle) {
     const a = baseLevel(evs, ctx.now);
     if (a === 0) continue;
+    articles.set(path, { a, t: Math.min(...evs.map((e) => e.t)) });
     const nodes = ctx.seedNodes(path);
     const target = a > 0 ? actions : neg;
     for (const n of nodes) target.set(n, (target.get(n) ?? 0) + Math.abs(a) / nodes.length);
@@ -257,8 +284,13 @@ export function buildSeeds(ctx: RankContext, p: RankParams): Seeds {
 
   // 配分：証拠の量 E に応じて、上限 × E / (E + 定数) に縮める。タグは利用者が明示した関心なので縮めない
   const eNotes = total(notes);
-  const ePos = total(actions);
-  const eNeg = total(neg);
+  // 証拠の量は記事への行動そのものから数える（ネットワークにない記事も、語の重みでは比べられる）
+  let ePos = 0;
+  let eNeg = 0;
+  for (const { a } of articles.values()) {
+    if (a > 0) ePos += a;
+    else eNeg -= a;
+  }
   const wTags = ctx.tagSeeds.size ? p.mix.tags : 0;
   const wNotes = (p.mix.notes * eNotes) / (eNotes + p.shrink.notes);
   const wPos = (p.mix.actions * ePos) / (ePos + p.shrink.actions);
@@ -273,7 +305,7 @@ export function buildSeeds(ctx: RankContext, p: RankParams): Seeds {
     ];
     for (const [m, w] of parts) for (const [k, v] of m) pos.set(k, (pos.get(k) ?? 0) + (v * w) / sum);
   }
-  return { pos, neg: normalize(neg), negCoef: sum > 0 ? Math.min(1, wNeg / sum) : 0 };
+  return { pos, neg: normalize(neg), negCoef: sum > 0 ? Math.min(1, wNeg / sum) : 0, articles, actionShare: sum > 0 ? wPos / sum : 0 };
 }
 
 /**
@@ -317,7 +349,8 @@ export function feedAffinity(feeds: Iterable<string>, ctx: RankContext, p: RankP
 
 /** 記事ごとの点数 */
 export function scoreArticles(articles: RankArticle[], ctx: RankContext, p: RankParams = DEFAULT_PARAMS): Map<string, Scored> {
-  const { pos, neg, negCoef } = buildSeeds(ctx, p);
+  const seeds = buildSeeds(ctx, p);
+  const { pos, neg, negCoef } = seeds;
   const posMass = pos.size ? ctx.spread(pos) : new Map<string, number>();
   const negMass = neg.size && negCoef > 0 ? ctx.spread(neg) : new Map<string, number>();
   const affinity = feedAffinity(new Set(articles.map((a) => a.subId)), ctx, p);
@@ -334,23 +367,108 @@ export function scoreArticles(articles: RankArticle[], ctx: RankContext, p: Rank
     const b = Math.max(ctx.baseline(a.path), baseFloor);
     lift.set(a.path, v > 0 && b > 0 ? v / b : 0);
   }
-  // 上位 5% の値を 1 にそろえる（1本だけ飛び抜けた記事に全体が引きずられないようにする）
-  const sorted = [...lift.values()].filter((v) => v > 0).sort((x, y) => x - y);
-  const ref = sorted[Math.max(0, Math.ceil(sorted.length * 0.95) - 1)] ?? 0;
+  const interestOf = fuseInterest(unread, scaled(lift), seeds, ctx, p);
 
   const out = new Map<string, Scored>();
   for (const a of articles) {
-    // 拡散の値は少数の記事に偏るので、平方根で差をならす
-    const interest = ref > 0 ? Math.min(1, Math.sqrt((lift.get(a.path) ?? 0) / ref)) : 0;
+    const interest = interestOf.get(a.path) ?? 0;
     const ageH = Math.max(0, ctx.now - a.published) / HOUR;
     const gap = ctx.feedGapHours.get(a.subId) ?? 0;
     const scale = Math.min(p.freshMaxHours, Math.max(p.freshHours, 2 * gap));
     const fresh = Math.pow(1 + ageH / scale, -p.freshPower);
     const habit = Math.pow(p.habituation, ctx.impressions[a.path] ?? 0);
     const aff = affinity.get(a.subId) ?? 1;
-    const score = (p.floor + (1 - p.floor) * interest) * fresh * habit * aff;
+    const known = interestOf.known.has(a.path) ? p.known : 1;
+    const score = (p.floor + (1 - p.floor) * interest) * fresh * habit * aff * known;
     out.set(a.path, { path: a.path, score, interest, fresh });
   }
+  return out;
+}
+
+/**
+ * 0〜1 にそろえる。上位 5% の値を 1 にし（1本だけ飛び抜けた記事に全体が引きずられないようにする）、
+ * 値は少数の記事に偏るので、平方根で差をならす
+ */
+function scaled(m: Map<string, number>): Map<string, number> {
+  const sorted = [...m.values()].filter((v) => v > 0).sort((x, y) => x - y);
+  const ref = sorted[Math.max(0, Math.ceil(sorted.length * 0.95) - 1)] ?? 0;
+  const out = new Map<string, number>();
+  for (const [k, v] of m) out.set(k, ref > 0 && v > 0 ? Math.min(1, Math.sqrt(v / ref)) : 0);
+  return out;
+}
+
+/**
+ * 記事への行動からの近さを、語の重みで直接比べて求める。
+ * 正の出発点の記事との近さの和（または最大）から、負の出発点の分を引く。
+ * あわせて、読んだ記事と同じ出来事を伝える記事（既知）を見つける。
+ * 関連性と冗長性（既知）は別のものとして扱う（Zhang, Callan & Minka 2002）。
+ */
+export function contentInterest(
+  unread: RankArticle[],
+  seeds: Seeds,
+  ctx: RankContext,
+  p: RankParams,
+): { scores: Map<string, number>; known: Set<string> } {
+  const scores = new Map<string, number>();
+  const known = new Set<string>();
+  if (!ctx.vector || !ctx.match || !seeds.articles.size) return { scores, known };
+  const want = new Map(unread.map((a) => [a.path, a]));
+  const sides = [...seeds.articles].sort((x, y) => Math.abs(y[1].a) - Math.abs(x[1].a)).slice(0, p.content.seeds);
+  const posSum = sides.reduce((s, [, v]) => s + Math.max(0, v.a), 0);
+  const negSum = sides.reduce((s, [, v]) => s + Math.max(0, -v.a), 0);
+  const posMax = Math.max(0, ...sides.map(([, v]) => v.a));
+  const negMax = Math.max(0, ...sides.map(([, v]) => -v.a));
+  const pos = new Map<string, number>();
+  const neg = new Map<string, number>();
+  const day = 86400_000;
+  for (const [path, { a, t }] of sides) {
+    const vec = ctx.vector(path);
+    if (!vec.length) continue;
+    const target = a > 0 ? pos : neg;
+    // sum：重みの合計を 1 にした和。max：いちばん重い出発点を 1 とした重みを掛けた最大
+    const w = p.content.agg === "sum" ? Math.abs(a) / (a > 0 ? posSum : negSum) : Math.sqrt(Math.abs(a) / (a > 0 ? posMax : negMax));
+    for (const [id, sim] of ctx.match(vec)) {
+      const c = want.get(id);
+      if (!c || id === path) continue;
+      const v = w * sim;
+      target.set(id, p.content.agg === "sum" ? (target.get(id) ?? 0) + v : Math.max(target.get(id) ?? 0, v));
+      if (a > 0 && sim >= p.knownSim && Math.abs(c.published - t) <= p.knownDays * day) known.add(id);
+    }
+  }
+  for (const c of unread) {
+    const v = (pos.get(c.path) ?? 0) - seeds.negCoef * (neg.get(c.path) ?? 0);
+    if (v > 0) scores.set(c.path, v);
+  }
+  return { scores: scaled(scores), known };
+}
+
+/** ネットワークの近さと、語の重みで直接比べた近さを合わせる（0〜1） */
+function fuseInterest(
+  unread: RankArticle[],
+  graph: Map<string, number>,
+  seeds: Seeds,
+  ctx: RankContext,
+  p: RankParams,
+): Map<string, number> & { known: Set<string> } {
+  const { scores, known } = p.content.fuse === "none" && p.known === 1 ? { scores: new Map<string, number>(), known: new Set<string>() } : contentInterest(unread, seeds, ctx, p);
+  const out = Object.assign(new Map<string, number>(), { known });
+  if (p.content.fuse === "none" || !scores.size) {
+    for (const [k, v] of graph) out.set(k, v);
+    return out;
+  }
+  if (p.content.fuse === "mix") {
+    // 記事への行動の分だけを、直接比べた近さに置き換える（タグとノートの分はネットワークのまま）
+    const s = seeds.actionShare;
+    for (const a of unread) out.set(a.path, (1 - s) * (graph.get(a.path) ?? 0) + s * (scores.get(a.path) ?? 0));
+    return out;
+  }
+  // RRF（Cormack ほか 2009）：それぞれの順位 r について 1/(k + r) を足す。どちらでも 1 位なら 1
+  const k = p.content.rrfK;
+  const rrf = new Map<string, number>();
+  for (const m of [graph, scores]) {
+    [...m].filter(([, v]) => v > 0).sort((x, y) => y[1] - x[1]).forEach(([id], r) => rrf.set(id, (rrf.get(id) ?? 0) + 1 / (k + r + 1)));
+  }
+  for (const [id, v] of rrf) out.set(id, Math.min(1, (v * (k + 1)) / 2));
   return out;
 }
 

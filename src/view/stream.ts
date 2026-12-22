@@ -342,7 +342,7 @@ export class ArticleStream {
     const item = this.items[k]!;
     item.el.addClass("is-current");
     const path = item.meta.path;
-    this.plugin.rank.opening(path, k);
+    this.plugin.rank.opening(path, k, true);
     this.plugin.rank.expect(path, item.expected);
     this.syncAside();
     const meta = this.plugin.store.get(path);

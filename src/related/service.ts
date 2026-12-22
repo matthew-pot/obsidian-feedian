@@ -5,7 +5,7 @@ import { splitAskSection } from "../ask";
 import { articleTitle } from "../names";
 import { splitTranslation } from "../store";
 import { RelatedEngine, type RelatedResult } from "./engine";
-import { SimilarIndex, type SimilarHit } from "./similar";
+import { SimilarIndex, plainText, type SimilarHit } from "./similar";
 import { tagKey, tagMeanings, type TagSense } from "./tag-meaning";
 
 /** ノートの列の条件：タグとその意味（概念）と重み */
@@ -69,11 +69,13 @@ export class RelatedService {
     const fm = cache?.frontmatter;
     const article = this.isArticle(file.path) || fm?.feedian === "article";
     const links = Object.keys(this.app.metadataCache.resolvedLinks[file.path] ?? {});
+    // 読む文章だけを渡す（URL・画像・AIとのやりとりは語にしない）。訳文は言語の違う記事をつなぐので残す
+    const prose = plainText(article ? splitAskSection(body).rest : body);
     this.engine.upsert({
       id: file.path,
       kind: article ? "article" : "note",
       title: file.basename,
-      text: article && typeof fm?.summary === "string" ? `${fm.summary}\n${body}` : body,
+      text: article && typeof fm?.summary === "string" ? `${plainText(fm.summary)}\n${prose}` : prose,
       lang: typeof fm?.lang === "string" ? fm.lang : undefined,
       tags: cache ? (getAllTags(cache) ?? []).map((t) => t.replace(/^#/, "")) : [],
       links,
@@ -209,5 +211,15 @@ export class RelatedService {
     const f = this.app.vault.getFileByPath(path);
     if (f) await this.load(f);
     return { ...this.engine.query(path), articles: this.similar.query(path) };
+  }
+
+  /** 記事の語の重み（長さ 1）。おすすめ順で、記事どうしを直接比べるのに使う */
+  vector(path: string, limit?: number): [string, number][] {
+    return this.similar.vector(path, limit);
+  }
+
+  /** 語の重みと各記事の近さ */
+  match(vec: [string, number][]): Map<string, number> {
+    return this.similar.match(vec);
   }
 }

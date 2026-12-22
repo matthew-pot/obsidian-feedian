@@ -243,6 +243,44 @@ export class SimilarIndex {
     return a.titleKey.length >= 12 && a.titleKey === b.titleKey && near(a, b, 1);
   }
 
+  /**
+   * 記事の語の重み（長さ 1 にそろえた値）を、重いものから limit 語。原文と訳文の重い方を採る。
+   * 記事が消えたあとも関心の出発点に使えるよう、保存できる形で返す
+   */
+  vector(id: string, limit = 40): [string, number][] {
+    const doc = this.docs.get(id);
+    if (!doc) return [];
+    const w = new Map<string, number>();
+    for (const v of this.build().byDoc.get(doc)!)
+      for (const [k, x] of v.w) {
+        const y = x / v.norm;
+        if (y > (w.get(k) ?? 0)) w.set(k, y);
+      }
+    return [...w]
+      .sort((a, b) => b[1] - a[1])
+      .slice(0, limit)
+      .map(([k, x]): [string, number] => [k, Math.round(x * 1000) / 1000]);
+  }
+
+  /** 語の重み（vector の形）と各記事の近さ（余弦）。共通の語がない記事は入らない */
+  match(vec: [string, number][]): Map<string, number> {
+    const { postings } = this.build();
+    const dot = new Map<Vec, number>();
+    for (const [k, w] of vec) for (const v of postings.get(k) ?? []) dot.set(v, (dot.get(v) ?? 0) + w * v.w.get(k)!);
+    const out = new Map<string, number>();
+    for (const [v, x] of dot) {
+      const s = x / v.norm;
+      const id = v.doc.input.id;
+      if (s > (out.get(id) ?? 0)) out.set(id, s);
+    }
+    return out;
+  }
+
+  /** 公開日時（分からなければ undefined） */
+  published(id: string): number | undefined {
+    return this.docs.get(id)?.input.published;
+  }
+
   /** 基準に届いた記事を、近い順に返す */
   query(id: string, limit = 3): SimilarHit[] {
     const src = this.docs.get(id);
