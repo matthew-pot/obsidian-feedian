@@ -16,13 +16,13 @@
 //  - 証拠の少ない源は効きを弱める（縮小推定）。記事を1本読んだだけで並びが大きく変わらないようにする。
 //
 // 【行動の読み取り】
-//  - 滞在時間は記事の長さに対する割合で見る（Kim ほか 2014、Yi ほか 2014：満足を示す滞在時間は
-//    内容の長さや文脈で変わる）。
+//  - 数えるのは、利用者が選んだ操作だけ（一覧から開く・評価・保存・翻訳・元の記事）。滞在時間は使わない。
+//    読む速さは人によって違い、離席や、動画を別の場所で見たことも区別できない。
 //  - 上にある記事ほど開かれやすい（位置バイアス）。開いた位置が下であるほど重く数えて補正する
 //    （Joachims ほか 2017 の逆傾向重み付け。重みは上限つき）。
 //  - 目にしていない記事は「開かなかった」に数えない（検討仮説：Craswell ほか 2008）。
 //  - 利用者が付けた評価（Good・Bad）は、行動から推し量る評価よりはっきりした証拠なので、保存と同じ強さにする。
-//    とくに Bad は、すぐ閉じた（理由があいまい）では伝わらない「関心がない」をはっきり示す。
+//    とくに Bad は、開かなかったことでは伝わらない「関心がない」をはっきり示す。
 //    付け直し・取り消しができるので、記事ごとに最後の評価だけを数える。
 //    保存も Good と同じ強さの証拠として数える（保存と Good の両方なら足し合わせる）。ただし Bad を付けた記事では、
 //    保存の分を数えない（あとから付けたはっきりした評価のほうを信じる。保存は「あとで読む」のこともある）。
@@ -42,8 +42,11 @@
 //  一定の間隔で、今の関心の外側の記事を差しはさむ。目的は探索（関心の外の反応を観測しないと、
 //  見積もりが今の関心に閉じていく：Jiang ほか 2019 の退化的フィードバックループ）。
 
-/** 記事に対する利用者の行動 */
+/** 記事に対する利用者の行動。read と bounce は 0.57 までの記録にだけある（滞在時間で分けていた） */
 export type EventKind = "open" | "read" | "bounce" | "save" | "unsave" | "original" | "translate" | "good" | "bad" | "unrate";
+
+/** 記事を選んだと言える行動。フィードの「開いた」に、記事ごとに1回だけ数える */
+export const CHOSEN_KINDS = new Set<EventKind>(["open", "read", "save", "original", "translate", "good"]);
 
 /** 評価の行動（記事ごとに最後のものだけを数える） */
 const RATING_KINDS = new Set<EventKind>(["good", "bad", "unrate"]);
@@ -70,18 +73,19 @@ export interface Interaction {
   t: number;
   /** 開いたときの、列の中での位置（0 が先頭） */
   r?: number;
-  /** 1列表示で読んだ（位置の補正をしない） */
+  /** 1列表示で目にした（0.57 までの記録にだけある） */
   s?: 1;
 }
 
 /**
  * 行動ごとの関心の重み。負の値は「関心がない」しるし。
- * すぐ閉じた（bounce）は理由があいまい（タイトルで用が足りた場合もある）なので弱くする。
+ * 滞在時間は使わない。読む速さは人によって違い、離席や、動画を別の場所で見たことも区別できないため。
+ * 前の版の記録は、read を open と同じに数え、bounce は選んで開いたのか通り過ぎたのか分からないので数えない。
  */
 export const EVENT_WEIGHT: Record<EventKind, number> = {
   open: 1,
-  read: 2.5,
-  bounce: -0.5,
+  read: 1,
+  bounce: 0,
   save: 3,
   unsave: -1.5,
   original: 1.5,
@@ -93,17 +97,12 @@ export const EVENT_WEIGHT: Record<EventKind, number> = {
 
 /** 位置バイアスの補正つきの重み。下の方で開いたものほど重い（上限 2 倍） */
 export function eventWeight(e: Interaction): number {
+  const opened = e.k === "open" || e.k === "read";
+  // 1列表示で流れてきただけの記事（前の版の記録）は、選んで開いたことにならない
+  if (opened && e.s) return 0;
   const w = EVENT_WEIGHT[e.k];
-  if (w <= 0 || e.r === undefined || (e.k !== "open" && e.k !== "read")) return w;
+  if (w <= 0 || e.r === undefined || !opened) return w;
   return w * Math.min(2, Math.max(1, Math.log2(e.r + 2)));
-}
-
-/** 滞在時間から行動の種類を決める。expectedSec は、その記事を読むのにかかる見込みの秒数 */
-export function classifyDwell(dwellSec: number, expectedSec: number): "bounce" | "open" | "read" {
-  const exp = expectedSec > 0 ? expectedSec : 60;
-  if (dwellSec < Math.min(5, 0.25 * exp)) return "bounce";
-  if (dwellSec >= Math.min(60, Math.max(10, 0.4 * exp))) return "read";
-  return "open";
 }
 
 /** ACT-R の減衰率 */

@@ -134,7 +134,6 @@ const messages: Partial<Record<MessageKey, string>> = {
   "popup.loadingFull": "Chargement de l’article complet…",
   "popup.translating": "Traduction en cours…",
   "popup.fullFailed": "Impossible de charger l’article complet. Le texte du flux est affiché.",
-  "popup.minutes": "{n} min de lecture",
   "popup.relatedNotes": "Notes de votre coffre",
   "popup.bridge": "Lien inattendu",
   "popup.bridgeHint": "Une note issue d’un autre ensemble de vos notes",

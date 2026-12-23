@@ -133,7 +133,6 @@ const messages: Partial<Record<MessageKey, string>> = {
   "popup.loadingFull": "正在加载全文…",
   "popup.translating": "正在翻译…",
   "popup.fullFailed": "无法加载全文，正在显示订阅源中的内容。",
-  "popup.minutes": "阅读约需 {n} 分钟",
   "popup.relatedNotes": "仓库中的笔记",
   "popup.bridge": "意外的关联",
   "popup.bridgeHint": "来自另一组笔记、起到桥梁作用的笔记",

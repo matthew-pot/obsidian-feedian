@@ -1,6 +1,6 @@
 // 1列モード：記事を1列に並べて全文で読む（Reddit のように）。下に近づくと次の記事を足していくので、
 // 記事から記事へ途切れずに読み進められる（AutoPagerize のように）。↑↓ はスクロール、J/K で前後の記事の頭へ移る。
-// 読んでいる記事（画面の上のほうにある記事）を「開いた」として、既読と閲覧時間を記録する。
+// 読んでいる記事（画面の上のほうにある記事）は既読にする。
 import { Component, MarkdownRenderer, setIcon } from "obsidian";
 import type FeedianPlugin from "../main";
 import type { ArticleMeta } from "../types";
@@ -17,8 +17,6 @@ const READ_LINE = 96;
 interface Item {
   meta: ArticleMeta;
   el: HTMLElement;
-  /** 読むのにかかる見込みの秒数（本文を描いたあとに分かる） */
-  expected: number;
   translated: boolean;
   /** 自動で訳そうとしたか（原文に戻したあと、また勝手に訳さないため） */
   autoTried: boolean;
@@ -113,7 +111,6 @@ export class ArticleStream {
   }
 
   destroy(): void {
-    this.plugin.rank.closing();
     this.observer?.disconnect();
     this.observer = null;
     if (this.frame) this.el.win.cancelAnimationFrame(this.frame);
@@ -231,7 +228,7 @@ export class ArticleStream {
       sepText = sep.createSpan({ text: t("stream.position", { n: n + 1, total: this.list.length }) });
     }
     const el = this.inner.createEl("article", { cls: "feedian-stream-item" });
-    const item: Item = { meta, el, expected: 60, translated: false, autoTried: false, sep: sepText };
+    const item: Item = { meta, el, translated: false, autoTried: false, sep: sepText };
     this.items.push(item);
 
     const head = el.createDiv("feedian-stream-head");
@@ -279,11 +276,6 @@ export class ArticleStream {
     const md = item.translated && translation ? translation : body;
     el.empty();
     await MarkdownRenderer.render(this.plugin.app, md || (this.plugin.store.get(path)?.summary ?? ""), el, path, this.component);
-    const words = (md.match(/\S+/g) ?? []).length;
-    const cjk = (md.match(/[぀-ヿ㐀-鿿가-힯]/g) ?? []).length;
-    // 動画は説明文が短いので、数分見たかで決める（ポップアップと同じ）
-    item.expected = item.meta.video ? 300 : Math.max(10, (words / 230 + cjk / 500) * 60);
-    if (this.items[this.current] === item) this.plugin.rank.expect(path, item.expected);
   }
 
   /** 訳文と原文を切り替える */
@@ -324,7 +316,7 @@ export class ArticleStream {
     btn("external-link", t("popup.original"), () => this.plugin.openOriginal(meta));
   }
 
-  /** 画面の上のほうに頭がある記事を、読んでいる記事にする（既読にし、閲覧時間を測り始める） */
+  /** 画面の上のほうに頭がある記事を、読んでいる記事にする（既読にする） */
   private track(): void {
     if (!this.items.length) return;
     const line = this.scroller.scrollTop + READ_LINE;
@@ -342,8 +334,7 @@ export class ArticleStream {
     const item = this.items[k]!;
     item.el.addClass("is-current");
     const path = item.meta.path;
-    this.plugin.rank.opening(path, k, true);
-    this.plugin.rank.expect(path, item.expected);
+    this.plugin.rank.passed(path);
     this.syncAside();
     const meta = this.plugin.store.get(path);
     if (meta && !meta.read) void this.plugin.store.setFlag(path, "read", true);

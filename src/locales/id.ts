@@ -133,7 +133,6 @@ const messages: Partial<Record<MessageKey, string>> = {
   "popup.loadingFull": "Memuat artikel lengkap…",
   "popup.translating": "Menerjemahkan…",
   "popup.fullFailed": "Artikel lengkap tidak dapat dimuat. Menampilkan teks dari feed.",
-  "popup.minutes": "{n} menit baca",
   "popup.relatedNotes": "Catatan di vault Anda",
   "popup.bridge": "Hubungan tak terduga",
   "popup.bridgeHint": "Catatan dari kelompok catatan Anda yang lain",

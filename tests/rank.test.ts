@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { RelatedEngine } from "../src/related/engine";
-import { baseLevel, buildSeeds, classifyDwell, dppPick, eventWeight, feedAffinity, orderArticles, scoreArticles, DEFAULT_PARAMS, type RankArticle, type RankContext } from "../src/rank/rank";
+import { baseLevel, buildSeeds, dppPick, eventWeight, feedAffinity, orderArticles, scoreArticles, DEFAULT_PARAMS, type RankArticle, type RankContext } from "../src/rank/rank";
 
 const H = 3600_000;
 const NOW = Date.UTC(2026, 11, 13, 12);
@@ -55,17 +55,17 @@ describe("ranking", () => {
     expect(scores.get("a-sleep1")!.interest).toBeCloseTo(1);
   });
 
-  it("learns from reading and from bouncing", () => {
+  it("learns from opened and from disliked articles", () => {
     const base = setup({ noteUses: new Map() }).ctx;
     const liked = { ...base, interactions: [{ p: "a-car1", f: "f1", k: "read" as const, t: NOW - H }] };
     const s1 = scoreArticles([art("a-car2", 3), art("a-sleep2", 3)], liked);
     expect(s1.get("a-car2")!.score).toBeGreaterThan(s1.get("a-sleep2")!.score);
-    // すぐ閉じた記事に似たものは下がる
+    // Bad を付けた記事に似たものは下がる
     const mixed = {
       ...base,
       interactions: [
         { p: "a-sleep1", f: "f1", k: "read" as const, t: NOW - H },
-        { p: "a-car1", f: "f1", k: "bounce" as const, t: NOW - H },
+        { p: "a-car1", f: "f1", k: "bad" as const, t: NOW - H },
       ],
     };
     const s2 = scoreArticles([art("a-car2", 3), art("a-sleep2", 3)], mixed);
@@ -100,13 +100,13 @@ describe("ranking", () => {
     expect(seeds.neg.size).toBeGreaterThan(0);
   });
 
-  it("does not let one quick close outweigh much positive evidence", () => {
+  it("lets one Bad weigh less the more positive evidence there is", () => {
     const base = setup({ noteUses: new Map() }).ctx;
-    const reads = ["a-car1", "a-car2"].flatMap((p) => [1, 2, 3].map((h) => ({ p, f: "f1", k: "read" as const, t: NOW - h * H })));
-    const ctx = { ...base, interactions: [...reads, { p: "a-sleep1", f: "f1", k: "bounce" as const, t: NOW - H }] };
-    const seeds = buildSeeds(ctx, DEFAULT_PARAMS);
-    expect(seeds.negCoef).toBeGreaterThan(0);
-    expect(seeds.negCoef).toBeLessThan(0.4);
+    const bad = { p: "a-sleep1", f: "f1", k: "bad" as const, t: NOW - H };
+    const opens = (hours: number[]) => ["a-car1", "a-car2"].flatMap((p) => hours.map((h) => ({ p, f: "f1", k: "open" as const, t: NOW - h * H })));
+    const coef = (hours: number[]) => buildSeeds({ ...base, interactions: [...opens(hours), bad] }, DEFAULT_PARAMS).negCoef;
+    expect(coef([1, 2, 3])).toBeGreaterThan(0);
+    expect(coef([1, 2, 3])).toBeLessThan(coef([1]));
   });
 
   it("shrinks thin evidence: one read does not outweigh the interest tags", () => {
@@ -133,12 +133,13 @@ describe("ranking", () => {
     expect(s.get("a-car2")!.score).toBeGreaterThan(s.get("a-sleep2")!.score);
   });
 
-  it("judges dwell time against the length of the article", () => {
-    expect(classifyDwell(3, 120)).toBe("bounce");
-    expect(classifyDwell(3, 8)).toBe("open"); // とても短い記事は、3秒でも読めている
-    expect(classifyDwell(12, 20)).toBe("read");
-    expect(classifyDwell(12, 600)).toBe("open");
-    expect(classifyDwell(70, 600)).toBe("read");
+  it("does not use reading time, not even in records of earlier versions", () => {
+    const ev = (k: "open" | "read" | "bounce", s?: 1) => eventWeight({ p: "x", f: "f", k, t: 0, ...(s ? { s } : {}) });
+    expect(ev("read")).toBe(ev("open"));
+    expect(ev("bounce")).toBe(0);
+    // 1列表示で流れてきただけの記事
+    expect(ev("read", 1)).toBe(0);
+    expect(ev("open", 1)).toBe(0);
   });
 
   it("weights opens lower in the list more (position bias), up to a cap", () => {

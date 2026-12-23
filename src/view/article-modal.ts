@@ -88,7 +88,7 @@ export class ArticleModal extends Modal {
     this.makeNavButtons();
     this.ask = new AskPanel(plugin, this.component);
     this.related = new RelatedList(plugin, {
-      openArticle: (p) => void this.show(p),
+      openArticle: (p) => void this.show(p, true),
       openNote: (file) => {
         this.close();
         void this.app.workspace.getLeaf("tab").openFile(file);
@@ -156,11 +156,10 @@ export class ArticleModal extends Modal {
 
   onOpen(): void {
     this.component.load();
-    void this.show(this.path);
+    void this.show(this.path, true, this.view.selectedIndex());
   }
 
   onClose(): void {
-    this.plugin.rank.closing();
     this.related.stop();
     this.component.unload();
     this.contentEl.empty();
@@ -174,7 +173,7 @@ export class ArticleModal extends Modal {
   }
 
   /** 開くたびに作り直す */
-  async show(path: string): Promise<void> {
+  async show(path: string, chosen = false, pos?: number): Promise<void> {
     this.path = path;
     this.showTranslation = false;
     this.showOriginal = false;
@@ -183,7 +182,9 @@ export class ArticleModal extends Modal {
     if (!meta) return;
     this.updateNavButtons();
     if (!meta.read) void this.plugin.store.setFlag(path, "read", true);
-    this.plugin.rank.opening(path, this.view.selectedIndex());
+    // 並び順の手がかり：選んで開いた記事だけを関心に数え、キーやボタンで順に移った記事は目にしただけとする
+    if (chosen) this.plugin.rank.log(path, "open", pos);
+    else this.plugin.rank.passed(path);
 
     const { t } = this.plugin.i18n;
     this.contentEl.empty();
@@ -212,6 +213,14 @@ export class ArticleModal extends Modal {
     // 見出しは訳題に置き換える（原題は、重ねると出る）
     scroller.createEl("h1", { cls: "feedian-article-title" });
     this.renderTitle();
+    // 題のすぐ下に、媒体（フィード）の名前と日付
+    const info = scroller.createDiv("feedian-article-info feedian-article-byline");
+    info.createSpan({ cls: "feedian-article-feed", text: this.plugin.feedNameOf(meta) });
+    const { locale, dateStyle } = this.plugin.i18n;
+    info.createSpan({ text: timeAgo(meta.published, locale, dateStyle), attr: { title: formatDateTime(meta.published, locale, dateStyle) } });
+    // 正確な日時（24 時間制）
+    info.createSpan({ cls: "feedian-datetime", text: formatDateTime(meta.published, locale, dateStyle) });
+    if (meta.lang) info.createSpan({ cls: "feedian-lang", text: meta.lang.toUpperCase() });
     const notice = scroller.createDiv("feedian-article-notice");
     const bodyEl = scroller.createDiv("feedian-article-body markdown-rendered");
     const footer = scroller.createDiv("feedian-article-footer");
@@ -257,13 +266,6 @@ export class ArticleModal extends Modal {
     if (!meta || !top) return;
     const { t } = this.plugin.i18n;
     top.empty();
-    const info = top.createDiv("feedian-article-info");
-    info.createSpan({ cls: "feedian-article-feed", text: this.plugin.feedNameOf(meta) });
-    const { locale, dateStyle } = this.plugin.i18n;
-    info.createSpan({ text: timeAgo(meta.published, locale, dateStyle), attr: { title: formatDateTime(meta.published, locale, dateStyle) } });
-    // 正確な日時（24 時間制）
-    info.createSpan({ cls: "feedian-datetime", text: formatDateTime(meta.published, locale, dateStyle) });
-    if (meta.lang) info.createSpan({ cls: "feedian-lang", text: meta.lang.toUpperCase() });
     const actions = top.createDiv("feedian-article-actions");
     const btn = (icon: string, label: string, onClick: () => void, active = false) => {
       const b = actions.createEl("button", { cls: "feedian-action", attr: { "aria-label": label } });
@@ -305,16 +307,6 @@ export class ArticleModal extends Modal {
     el.empty();
     const md = this.showTranslation && translation ? translation : body;
     await MarkdownRenderer.render(this.app, md || (this.plugin.store.get(path)?.summary ?? ""), el, path, this.component);
-    const words = (md.match(/\S+/g) ?? []).length;
-    const cjk = (md.match(/[぀-ヿ㐀-鿿가-힯]/g) ?? []).length;
-    const minutes = Math.max(1, Math.round(words / 230 + cjk / 500));
-    // 滞在時間を「読んだ」と数えるかどうかは、記事の長さに対する割合で決める
-    // 動画は説明文が短く、文字数から見込むと少し見ただけで「読んだ」になる。動画は数分見たかで決める
-    const isVideo = !!this.plugin.store.get(path)?.video;
-    this.plugin.rank.expect(path, isVideo ? 300 : (words / 230 + cjk / 500) * 60);
-    const info = this.contentEl.querySelector(".feedian-article-info");
-    info?.querySelector(".feedian-minutes")?.remove();
-    info?.createSpan({ cls: "feedian-minutes", text: this.plugin.i18n.t("popup.minutes", { n: minutes }) });
   }
 
   /** 訳す先の言語を変える。訳文を表示中なら、その言語で訳し直す */

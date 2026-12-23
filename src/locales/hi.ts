@@ -133,7 +133,6 @@ const messages: Partial<Record<MessageKey, string>> = {
   "popup.loadingFull": "पूरा लेख लोड हो रहा है…",
   "popup.translating": "अनुवाद हो रहा है…",
   "popup.fullFailed": "पूरा लेख लोड नहीं हो सका। फ़ीड का टेक्स्ट दिखाया जा रहा है।",
-  "popup.minutes": "पढ़ने में {n} मिनट",
   "popup.relatedNotes": "आपके वॉल्ट के नोट्स",
   "popup.bridge": "अप्रत्याशित जुड़ाव",
   "popup.bridgeHint": "आपके नोट्स के किसी दूसरे समूह का नोट",

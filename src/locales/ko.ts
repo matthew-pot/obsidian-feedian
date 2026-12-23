@@ -133,7 +133,6 @@ const messages: Partial<Record<MessageKey, string>> = {
   "popup.loadingFull": "기사 전문을 불러오는 중…",
   "popup.translating": "번역하는 중…",
   "popup.fullFailed": "기사 전문을 불러오지 못했습니다. 피드의 본문을 표시합니다.",
-  "popup.minutes": "{n}분 분량",
   "popup.relatedNotes": "보관소의 노트",
   "popup.bridge": "뜻밖의 연결",
   "popup.bridgeHint": "평소와 다른 주제 묶음에 있는, 다리 역할을 하는 노트",

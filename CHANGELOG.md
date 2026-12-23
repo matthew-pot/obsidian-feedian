@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.58.0 — 2026-12-23
+
+- **The article popup shows the source below the title.** The name of the feed and the date are now on one line right below the title. They used to be in the bar at the top, where the buttons often squeezed the name out completely.
+- **The personal order no longer uses reading time.** How long an article stayed open says little: people read at different speeds, and a video may be watched elsewhere. Closing an article quickly used to count against it.
+  - What counts now is what you choose: opening an article from a list, Good and Bad, saving, translating and opening the original.
+  - Articles that merely come up in one-column reading, or as you move from one article to the next in the popup, are counted as seen, not as an interest.
+  - Records from earlier versions are read in the same way.
+- The estimated reading time is no longer shown.
+
 ## 0.57.0 — 2026-12-23
 
 - **Proton Translate as a translation service.** Choose it in **Settings → Translation service** and paste your own API key. It needs a Proton plan that includes the Lumo API, and credits. Its key is kept apart from the DeepL and Google key.

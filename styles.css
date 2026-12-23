@@ -450,6 +450,7 @@
   align-items: center;
   gap: 6px;
   flex-shrink: 0;
+  margin-inline-start: auto;
 }
 .feedian-action {
   display: inline-flex;
@@ -563,6 +564,15 @@
 .feedian-article-title {
   margin: 22px 0 4px;
   line-height: 1.35;
+}
+/* 題のすぐ下の、媒体の名前と日付。長い名前も切らずに折り返す */
+.feedian-article-byline {
+  flex-wrap: wrap;
+  gap: 2px 8px;
+  margin: 6px 0;
+}
+.feedian-article-byline .feedian-article-feed {
+  white-space: normal;
 }
 .feedian-article-notice {
   color: var(--text-muted);
