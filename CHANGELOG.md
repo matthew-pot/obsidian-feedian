@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.59.0 — 2026-12-23
+
+- **A button to open the page in your external browser.** In Obsidian's Web viewer it now sits beside the button that translates the page, so you no longer need the **…** menu.
+
 ## 0.58.0 — 2026-12-23
 
 - **The article popup shows the source below the title.** The name of the feed and the date are now on one line right below the title. They used to be in the bar at the top, where the buttons often squeezed the name out completely.

@@ -6,6 +6,7 @@
 
 import { ItemView, Notice, Platform, setIcon, type WorkspaceLeaf } from "obsidian";
 import type FeedianPlugin from "../main";
+import { openUrl } from "../browser";
 import { detectLanguage } from "../langdetect";
 import { isGoogleNewsLink } from "../feeds/site";
 import { sameLanguage } from "../languages";
@@ -39,6 +40,8 @@ interface MenuParams {
 
 interface Tab {
   button: HTMLElement;
+  /** 外部ブラウザで開くボタン */
+  external: HTMLElement;
   webview: WebviewEl | null;
   reader: HTMLElement | null;
   /** 訳しているか（訳文を見せているか） */
@@ -107,6 +110,7 @@ export class WebTranslator {
       tab.run++;
       if (tab.on) void this.call(view, restorePage).catch(() => undefined);
       tab.button.remove();
+      tab.external.remove();
       tab.notice?.hide();
     }
     this.tabs.clear();
@@ -178,9 +182,12 @@ export class WebTranslator {
       if (!tab) {
         // タブが裏にあるあいだは、まだ中身が無いことがある
         if (!(view instanceof ItemView)) continue;
+        // addAction は左に足していくので、「…」の隣に置くものを先に足す
+        const external = view.addAction("external-link", this.plugin.i18n.t("web.blockedOpen"), () => this.openExternal(view));
+        external.addClass("feedian-web-external");
         const button = view.addAction("languages", this.plugin.i18n.t("web.translate"), () => void this.toggle(view));
         button.addClass("feedian-web-translate");
-        tab = { button, webview: null, reader: null, on: false, auto: false, run: 0, kept: [], page: "", article: "", refused: 0, notice: null };
+        tab = { button, external, webview: null, reader: null, on: false, auto: false, run: 0, kept: [], page: "", article: "", refused: 0, notice: null };
         this.tabs.set(view, tab);
       }
       const t = tab;
@@ -241,6 +248,12 @@ export class WebTranslator {
   private async translateSelection(view: WebView, given: string): Promise<void> {
     const read = await view.webview?.executeJavaScript("String(window.getSelection())").catch(() => "");
     new SelectionTranslation(this.plugin, (typeof read === "string" && read.trim()) || given).open();
+  }
+
+  /** いま表示しているページを、外部ブラウザで開く（タブはそのまま残す） */
+  private openExternal(view: WebView): void {
+    const url = this.url(view);
+    if (/^https?:/i.test(url)) openUrl(this.plugin.app, url, "external");
   }
 
   private url(view: WebView): string {
