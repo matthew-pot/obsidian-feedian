@@ -59,6 +59,7 @@ import { AddFeedModal, ColumnModal, ConfirmModal, FoldersModal, RenameModal, Sug
 import { extractFullText, looksPartial } from "./fulltext";
 import { pageImageCandidates, siteLogos } from "./thumbnail";
 import { feedGuesses, pastedFeedAddress } from "./feeds/paste";
+import { ToolMissing, TranslateHealth, isBadReply } from "./translate-health";
 import { autoTranslationReady, serviceName, translateMarkdown, translateTexts, translationReady } from "./translate";
 import { detectLanguage } from "./langdetect";
 import { folderFilter, syncIgnore } from "./ignore";
@@ -69,6 +70,8 @@ const SETTINGS_VERSION = 6;
 const CATALOG_URL = "https://raw.githubusercontent.com/matthew-pot/obsidian-feedian/main/catalog/feeds.json";
 const SEARCH_ONLY_URL = "https://raw.githubusercontent.com/matthew-pot/obsidian-feedian/main/catalog/search-only.json";
 const FIRST_FETCH_LIMIT = 20;
+/** 返事の形が違う記事を、自動で試し直す回数 */
+const TRANSLATE_TRIES = 3;
 /** quiet：うまくいかなくても知らせない（次の候補を試すとき）。onAdded：購読した（または購読済みの）フィード */
 interface AddOptions {
   quiet?: boolean;
@@ -339,8 +342,14 @@ export default class FeedianPlugin extends Plugin {
       this.store.rebuild();
       this.scheduleRank();
       window.setTimeout(() => void this.startup(), 3000);
-      this.registerInterval(window.setInterval(() => void this.refreshAll(false), TICK_MS));
+      this.registerInterval(window.setInterval(() => void this.tick(), TICK_MS));
     });
+  }
+
+  /** 定期の見回り：フィードを取得し、訳せないまま残った記事があれば訳し直す */
+  private async tick(): Promise<void> {
+    await this.refreshAll(false);
+    if (this.started && this.translateHealth.mayTry(Date.now())) await this.translatePending();
   }
 
   private async startup(): Promise<void> {
@@ -2298,12 +2307,29 @@ export default class FeedianPlugin extends Plugin {
   /** 訳す先の言語を変える（"" で Obsidian の表示言語に戻す） */
   async setTranslateTarget(lang: string): Promise<void> {
     this.settings.translation.target = lang === this.uiTarget() ? "" : lang;
+    this.translateTries.clear();
     await this.saveAll();
     this.rerender();
     void this.translatePending();
   }
 
   private translatingPending = false;
+  private translateHealth = new TranslateHealth();
+  /** 返事の形が違って訳せなかった回数（記事ごと）。TRANSLATE_TRIES 回で、自動では試さなくなる */
+  private translateTries = new Map<string, number>();
+
+  /** 自動翻訳の失敗を記録し、動かなくなっていれば一度だけ知らせる */
+  private translateBroke(e: unknown): void {
+    if (isBadReply(e)) return;
+    // モバイルでは Claude Code も Codex も使えないので、知らせても直しようがない
+    if (this.translateHealth.failed(e, Date.now()) && !Platform.isMobile) new Notice(this.i18n.t("notice.translateStopped", { error: this.translateError(e) }), 20_000);
+  }
+
+  /** 翻訳の失敗の理由を、利用者に見せる文にする */
+  translateError(e: unknown): string {
+    if (e instanceof ToolMissing) return this.i18n.t("notice.toolMissing", { tool: e.tool });
+    return e instanceof Error ? e.message : String(e);
+  }
 
   /**
    * 取り込み済みで、まだ訳していない他の言語の記事のタイトルと要約を訳す（新しい記事から、最大 300 件）。
@@ -2317,25 +2343,42 @@ export default class FeedianPlugin extends Plugin {
       const target = this.translateTarget();
       const todo = this.store
         .all()
-        .filter((m) => !(m.titleTr && this.translationCurrent(m)))
+        .filter((m) => !(m.titleTr && this.translationCurrent(m)) && (this.translateTries.get(m.path) ?? 0) < TRANSLATE_TRIES)
         .filter((m) => {
           const lang = this.articleLang(m);
           return !!lang && !sameLanguage(lang, target);
         })
         .sort((a, b) => b.published - a.published)
         .slice(0, 300);
-      for (let i = 0; i < todo.length; i += 20) {
+      // 返事の形が違った記事は、少しずつ試し直す（1件のせいで、ほかの記事まで訳せないことがないように）
+      const batches: ArticleMeta[][] = [];
+      for (const [list, size] of [[todo.filter((m) => !this.translateTries.has(m.path)), 20], [todo.filter((m) => this.translateTries.has(m.path)), 5]] as const)
+        for (let i = 0; i < list.length; i += size) batches.push(list.slice(i, i + size));
+      for (const batch of batches) {
         // 途中で設定が変わったら、そこでやめる（変えたときに改めて呼ばれる）
         if (!autoTranslationReady(tr) || !tr.autoTitles || this.translateTarget() !== target) break;
-        const batch = todo.slice(i, i + 20);
-        const out = await translateTexts(batch.flatMap((m) => [m.title || " ", m.summary || " "]), target, tr);
+        let out: string[];
+        try {
+          out = await translateTexts(batch.flatMap((m) => [m.title || " ", m.summary || " "]), target, tr);
+        } catch (e) {
+          if (!isBadReply(e)) throw e;
+          console.warn("Feedian: translate pending titles", e);
+          for (const m of batch) this.translateTries.set(m.path, (this.translateTries.get(m.path) ?? 0) + 1);
+          continue;
+        }
+        this.translateHealth.ok();
         for (const [k, m] of batch.entries()) {
+          const title = out[k * 2]?.trim() ?? "";
+          // 訳が空なら、訳していない記事に見え続けるので、もう試さない
+          if (title) this.translateTries.delete(m.path);
+          else this.translateTries.set(m.path, TRANSLATE_TRIES);
           if (!this.store.get(m.path)) continue;
-          await this.store.setFields(m.path, { title_tr: out[k * 2]?.trim() ?? "", summary_tr: out[k * 2 + 1]?.trim() ?? "", tr_lang: target });
+          await this.store.setFields(m.path, { title_tr: title, summary_tr: out[k * 2 + 1]?.trim() ?? "", tr_lang: target });
         }
       }
     } catch (e) {
       console.warn("Feedian: translate pending titles", e);
+      this.translateBroke(e);
     } finally {
       this.translatingPending = false;
     }
@@ -2390,9 +2433,11 @@ export default class FeedianPlugin extends Plugin {
       const idx = items.flatMap((_, i) => (need[i] ? [i] : []));
       try {
         const out = await translateTexts(idx.flatMap((i) => [items[i]?.title || " ", items[i]?.summary || " "]), target, tr);
+        this.translateHealth.ok();
         idx.forEach((i, k) => translated.set(i, [out[k * 2]?.trim() ?? "", out[k * 2 + 1]?.trim() ?? ""]));
       } catch (e) {
         console.warn("Feedian: translate titles", e);
+        this.translateBroke(e);
       }
     }
     let n = 0;
@@ -2466,17 +2511,22 @@ export default class FeedianPlugin extends Plugin {
     }
     const meta = this.store.get(path);
     if (!meta) return false;
+    // AI の翻訳は数秒かかるので、始まったことを知らせる
+    const busy = new Notice(t("popup.translating"), 0);
     try {
       const target = this.translateTarget();
       const [title, summary] = await translateTexts([meta.title || " ", meta.summary || " "], target, this.settings.translation, true);
+      this.translateHealth.ok();
       if (!this.store.get(path)) return false;
       await this.store.setFields(path, { title_tr: title?.trim() ?? "", summary_tr: summary?.trim() ?? "", tr_lang: target });
       this.rank.log(path, "translate");
       this.rerender();
       return true;
     } catch (e) {
-      new Notice(t("notice.translateFailed", { error: e instanceof Error ? e.message : String(e) }));
+      new Notice(t("notice.translateFailed", { error: this.translateError(e) }));
       return false;
+    } finally {
+      busy.hide();
     }
   }
 
@@ -2494,6 +2544,7 @@ export default class FeedianPlugin extends Plugin {
     try {
       const target = this.translateTarget();
       const out = await translateMarkdown(body, target, tr, true);
+      this.translateHealth.ok();
       await this.store.writeTranslation(path, out);
       const meta = this.store.get(path);
       if (meta && (!meta.titleTr || !this.translationCurrent(meta))) {
@@ -2504,7 +2555,7 @@ export default class FeedianPlugin extends Plugin {
       }
       return true;
     } catch (e) {
-      new Notice(t("notice.translateFailed", { error: e instanceof Error ? e.message : String(e) }));
+      new Notice(t("notice.translateFailed", { error: this.translateError(e) }));
       return false;
     }
   }

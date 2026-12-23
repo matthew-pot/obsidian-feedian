@@ -8,6 +8,7 @@
 
 import { Platform, requestUrl } from "obsidian";
 import { englishName } from "./languages";
+import { ToolMissing } from "./translate-health";
 
 /**
  * 同時に動かす Claude Code の数。フィードをまとめて取得したときに一度に何十も起動しないよう、裏の翻訳は 2 つまで。
@@ -108,6 +109,9 @@ export function findClaude(custom: string): string | null {
   return candidates.find((p) => n.existsSync(p)) ?? null;
 }
 
+/** 失敗の理由（利用の上限など）は、標準エラーではなく標準出力に出ることもある */
+const lastLine = (s: string) => (s.trim().split("\n").pop() ?? "").slice(0, 200);
+
 /** signal で止められる（止めたら子プロセスを終わらせる）。timeout は待つ上限（ミリ秒） */
 function run(n: NodeLike, cmd: string, args: string[], input: string, cwd?: string, signal?: AbortSignal, timeout = TIMEOUT_MS): Promise<string> {
   return new Promise((resolve, reject) => {
@@ -136,7 +140,7 @@ function run(n: NodeLike, cmd: string, args: string[], input: string, cwd?: stri
     child.on("close", (code) => {
       window.clearTimeout(timer);
       if (code === 0) resolve(out);
-      else reject(new Error(`Claude Code: ${err.trim().split("\n").pop() || `exit ${String(code)}`}`));
+      else reject(new Error(`Claude Code: ${lastLine(err) || lastLine(out) || `exit ${String(code)}`}`));
     });
     child.stdin.write(input);
     child.stdin.end();
@@ -182,7 +186,7 @@ export async function claudeTranslate(texts: string[], target: string, opts: Cla
   const n = node();
   if (!n) throw new Error("Claude Code: desktop only");
   const cmd = findClaude(opts.path);
-  if (!cmd) throw new Error("Claude Code: not found");
+  if (!cmd) throw new ToolMissing("Claude Code");
   const args = ["-p", "--output-format", "text", "--tools", "", "--strict-mcp-config", "--no-session-persistence", ...PLAIN_OUTPUT, "--system-prompt", systemPrompt(target)];
   if (opts.model.trim()) args.push("--model", opts.model.trim());
   if (opts.effort) args.push("--effort", opts.effort);
@@ -241,7 +245,7 @@ export async function claudeFindSources(query: string, languages: string[], coun
   const n = node();
   if (!n) throw new Error("Claude Code: desktop only");
   const cmd = findClaude(opts.path);
-  if (!cmd) throw new Error("Claude Code: not found");
+  if (!cmd) throw new ToolMissing("Claude Code");
   const args = [
     "-p",
     "--output-format",
@@ -312,7 +316,7 @@ async function codexAsk(prompt: string, input: string, opts: CodexOptions, searc
   const n = node();
   if (!n) throw new Error("Codex: desktop only");
   const cmd = findCodex(opts.path);
-  if (!cmd) throw new Error("Codex: not found");
+  if (!cmd) throw new ToolMissing("Codex");
   const dir = n.mkdtempSync(n.join(n.tmpdir(), "feedian-codex-"));
   const out = n.join(dir, "reply.txt");
   const args = [
@@ -757,7 +761,7 @@ export async function askAI(engine: AskEngineId, req: AskRequest): Promise<strin
     if (!n) throw new Error("Claude Code: desktop only");
     const o = req.claude ?? { path: "", model: "" };
     const cmd = findClaude(o.path);
-    if (!cmd) throw new Error("Claude Code: not found");
+    if (!cmd) throw new ToolMissing("Claude Code");
     const tools = req.webSearch ? "WebSearch,WebFetch" : "";
     const args = ["-p", "--output-format", "text", "--tools", tools, ...(tools ? ["--allowedTools", tools] : []), "--strict-mcp-config", "--no-session-persistence", ...PLAIN_OUTPUT, "--system-prompt", req.system];
     if (o.model.trim()) args.push("--model", o.model.trim());

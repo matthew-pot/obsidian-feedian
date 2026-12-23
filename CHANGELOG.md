@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.56.1 — 2026-12-23
+
+- **Feedian now tells you when automatic translation stops working.** If the Claude Code or Codex command is missing, or translation keeps failing, a notice says why. Until now new articles were simply left untranslated without a word.
+- **Articles that could not be translated are translated later.** Feedian tries again after 5 minutes, then at longer intervals of up to an hour, instead of only when Obsidian restarts.
+- **Translate title and summary** in a card's right-click menu shows that it is working, and gives a clearer reason if it fails.
+
 ## 0.56.0 — 2026-12-23
 
 - **Columns that are not on screen can be reordered from the feed bar too.** Folders that do not fit and are gathered under **»** can now be dragged, within that menu or out onto the bar. Dragging a folder or a column heading over **»** opens the menu, so you can drop it between them.

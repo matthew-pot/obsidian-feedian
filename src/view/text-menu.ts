@@ -120,7 +120,7 @@ export class SelectionTranslation extends Modal {
       })
       .catch((e: unknown) => {
         out.removeClass("is-waiting");
-        out.setText(t("notice.translateFailed", { error: e instanceof Error ? e.message : String(e) }));
+        out.setText(t("notice.translateFailed", { error: this.plugin.translateError(e) }));
       });
   }
 

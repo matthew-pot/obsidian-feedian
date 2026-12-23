@@ -150,6 +150,8 @@ const messages: Partial<Record<MessageKey, string>> = {
   "notice.translateNoKey": "اختر أولًا خدمة ترجمة في إعدادات Feedian.",
   "notice.targetUnsupported": "لا يدعم {service} الترجمة إلى {lang}. اختر لغة أخرى أو خدمة ترجمة أخرى من إعدادات Feedian.",
   "notice.translateFailed": "فشلت الترجمة: {error}",
+  "notice.toolMissing": "لم يُعثر على {tool} على هذا الجهاز. أعد تثبيته أو اختر خدمة ترجمة أخرى في إعدادات Feedian.",
+  "notice.translateStopped": "توقفت الترجمة التلقائية. {error} ستُترجم المقالات المتبقية عندما تعمل من جديد.",
   "notice.refreshed": "Feedian: مقالات جديدة ({count})",
   "notice.autoRegistered": "Feedian: تم الاشتراك في خلاصات من الفهرس ({count})",
   "notice.feedAdded": "تم الاشتراك في {title}",
