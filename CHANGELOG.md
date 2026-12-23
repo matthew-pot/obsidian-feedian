@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.59.1 — 2026-12-23
+
+- The summary popup on cards is no longer see-through, so its text is easier to read over pictures.
+
 ## 0.59.0 — 2026-12-23
 
 - **A button to open the page in your external browser.** In Obsidian's Web viewer it now sits beside the button that translates the page, so you no longer need the **…** menu.
