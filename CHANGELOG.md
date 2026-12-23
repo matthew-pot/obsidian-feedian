@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.56.0 — 2026-12-23
+
+- **Columns that are not on screen can be reordered from the feed bar too.** Folders that do not fit and are gathered under **»** can now be dragged, within that menu or out onto the bar. Dragging a folder or a column heading over **»** opens the menu, so you can drop it between them.
+- With one column expanded, drag the tabs to reorder the columns.
+- On the column bar, a column is picked up after holding its name for half a second instead of one second. Dragging sideways still only scrolls.
+
 ## 0.55.0 — 2026-12-22
 
 - **The personal order follows what you liked more closely.** Articles you rated Good, read or saved are now also compared directly with new articles, in the same way as similar articles, instead of only through the network of words and notes. Your interest tags and recent notes still count as before.

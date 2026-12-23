@@ -1429,8 +1429,24 @@
 .feedian-column.is-dragging {
   opacity: 0.5;
 }
-.feedian-feedbar button.feedian-feedbar-folder.is-dragging {
+.feedian-feedbar button.feedian-feedbar-folder.is-dragging,
+.feedian-feedbar-pop button.feedian-feedbar-pop-item.is-dragging,
+.feedian-slider.is-tabs .feedian-slider-seg.is-dragging {
   opacity: 0.5;
+}
+/* 「»」のメニューは縦に並ぶので、離す先は上か下の線で示す */
+.feedian-feedbar-pop button.feedian-feedbar-pop-item.is-drop-before {
+  box-shadow: inset 0 3px 0 var(--interactive-accent);
+}
+.feedian-feedbar-pop button.feedian-feedbar-pop-item.is-drop-after {
+  box-shadow: inset 0 -3px 0 var(--interactive-accent);
+}
+/* 選んでいるタブは地がアクセント色なので、線は文字の色で引く */
+.feedian-slider.is-tabs .feedian-slider-seg.is-drop-before {
+  box-shadow: inset 3px 0 0 var(--text-normal);
+}
+.feedian-slider.is-tabs .feedian-slider-seg.is-drop-after {
+  box-shadow: inset -3px 0 0 var(--text-normal);
 }
 .feedian-feedbar button.feedian-feedbar-folder.is-drop-before {
   box-shadow: inset 3px 0 0 var(--interactive-accent);

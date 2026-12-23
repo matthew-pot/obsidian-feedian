@@ -26,13 +26,13 @@ import { clampOffset, columnsFor, offsetToShow, placeColumn } from "./window";
 export const VIEW_TYPE = "feedian-reader";
 const PER_COLUMN = 80;
 /** スライダーを動かさずに押し続けて、列の並べ替えに変わるまでの時間（ミリ秒） */
-const SLIDER_HOLD = 1000;
+const SLIDER_HOLD = 500;
 /** スライダーを押したあと、これだけ動いたら引いたとみなす（px）。これより小さい動きは手ぶれ */
 const SLIDER_SLOP = 8;
 /** フィードのバーの「»」のドロップダウンの key */
 const MORE_KEY = "\u0000more";
 /** フィードのバーのドロップダウンの1行（"sep" は区切り線） */
-type PopRow = { icon: (box: HTMLElement) => void; text: string; count?: number; checked?: boolean; pick: () => void; /** 右クリックのメニュー */ menu?: (e: MouseEvent) => void; /** フィードの項目なら、その購読と、開いているフォルダ（ドラッグで移せる） */ feed?: { sub: Subscription; folder: string } } | "sep";
+type PopRow = { icon: (box: HTMLElement) => void; text: string; count?: number; checked?: boolean; pick: () => void; /** 右クリックのメニュー */ menu?: (e: MouseEvent) => void; /** フィードの項目なら、その購読と、開いているフォルダ（ドラッグで移せる） */ feed?: { sub: Subscription; folder: string }; /** 列の項目なら、その列（ドラッグで並べ替えられる） */ column?: { key: string; label: string } } | "sep";
 /** フィードだけを見る列の key の頭 */
 const FEED_KEY = "feed:";
 /** 保存した記事だけを見るときの feedOnly（購読の id と重ならない） */
@@ -91,6 +91,8 @@ export class ReaderView extends ItemView {
   private columns: Column[] = [];
   /** ドラッグ中の列の鍵 */
   private dragKey: string | null = null;
+  /** 「»」のメニューの中で列を並べ替えたので、描き直したあとに開き直して結果を見せる */
+  private reopenMore = false;
   /** フィードのバーのメニューからドラッグしているフィード（購読の id）と、つかんだ列、すでに入っている列 */
   private dragFeed: { id: string; from: string; has: string[] } | null = null;
   /** コピーしたフィード（購読の id）。フォルダの右クリックで貼り付ける */
@@ -556,6 +558,7 @@ export class ReaderView extends ItemView {
         if (c === ex) tab.addClass("is-visible", "is-active");
         tab.addEventListener("click", () => this.expand(col.key));
         this.acceptFeed(tab, col.key, col.label);
+        this.dragFolder(tab, col.key, col.label);
       });
     }
     // スライダー：全列の地図と、見えている範囲の窓
@@ -1252,6 +1255,8 @@ export class ReaderView extends ItemView {
     setIcon(more, "chevrons-right");
     more.hide();
     const media = this.renderMediaSwitch(bar);
+    const reopen = this.reopenMore;
+    this.reopenMore = false;
     window.requestAnimationFrame(() => {
       if (!bar.isConnected) return;
       // 切り替えの分を右端に空けておく（フォルダが多いと、切り替えはバーの外に押し出されている）
@@ -1262,14 +1267,24 @@ export class ReaderView extends ItemView {
       more.show();
       // 「»」を右に寄せたので、切り替えはそのすぐ右に置く
       media.addClass("is-after-more");
-      more.onclick = () =>
-        this.pop?.key === MORE_KEY
-          ? this.closePop()
-          : this.openPop(
-              MORE_KEY,
-              more,
-              hidden.map(({ k }) => ({ icon: (box) => setIcon(box, "folder"), text: label(k), pick: () => openFolder(k, more), menu: (e) => this.folderMenu(e, k, label(k)) })),
-            );
+      const openMore = () =>
+        this.openPop(
+          MORE_KEY,
+          more,
+          hidden.map(({ k }) => ({
+            icon: (box) => setIcon(box, "folder"),
+            text: label(k),
+            pick: () => openFolder(k, more),
+            menu: (e) => this.folderMenu(e, k, label(k)),
+            column: { key: k, label: label(k) },
+          })),
+        );
+      more.onclick = () => (this.pop?.key === MORE_KEY ? this.closePop() : openMore());
+      // 列をドラッグしたまま「»」に重ねるとメニューが開き、隠れた列の間にも離せる
+      more.addEventListener("dragenter", () => {
+        if (this.dragKey !== null && this.pop?.key !== MORE_KEY) openMore();
+      });
+      if (reopen) openMore();
     });
   }
 
@@ -1297,6 +1312,7 @@ export class ReaderView extends ItemView {
       const item = el.createEl("button", { cls: "feedian-feedbar-pop-item", attr: { role: "menuitem", title: row.text } });
       if (row.checked) item.addClass("is-checked");
       if (row.feed) this.dragFrom(item, row.feed.sub, row.feed.folder, el);
+      if (row.column) this.dragFolder(item, row.column.key, row.column.label, true);
       const menu = row.menu;
       if (menu) item.addEventListener("contextmenu", menu);
       row.icon(item.createSpan({ cls: "feedian-feedbar-pop-icon" }));
@@ -1336,7 +1352,7 @@ export class ReaderView extends ItemView {
     };
     // ドラッグ中に閉じると、つかんでいる項目が消えてドラッグの終わりを受け取れない
     const onLeave = () => {
-      if (!this.dragFeed) this.closePop();
+      if (!this.dragFeed && this.dragKey === null) this.closePop();
     };
     doc.addEventListener("mousedown", onDown, true);
     el.addEventListener("keydown", onKey);
@@ -1616,13 +1632,15 @@ export class ReaderView extends ItemView {
     return group;
   }
 
-  /** フィードのバーのフォルダをドラッグして、列を並べ替える（列の見出しとも行き来できる） */
-  private dragFolder(btn: HTMLElement, key: string, label: string): void {
+  /** フィードのバーのフォルダや、拡大表示中のタブをドラッグして、列を並べ替える（列の見出しとも行き来できる）。
+   *  inMenu は「»」のメニューの項目：縦に並ぶので、上半分なら前、下半分なら後ろに入れる */
+  private dragFolder(btn: HTMLElement, key: string, label: string, inMenu = false): void {
     const { t } = this.plugin.i18n;
     btn.setAttr("title", `${label}\n${t("view.dragFolder")}`);
     btn.draggable = true;
     btn.addEventListener("dragstart", (e) => {
-      this.closePop();
+      // メニューの項目をつかんだときは閉じない（つかんだ要素が消えると、ドラッグの終わりを受け取れない）
+      if (!inMenu) this.closePop();
       this.dragKey = key;
       this.dragFeed = null;
       e.dataTransfer?.setData("text/plain", key);
@@ -1632,11 +1650,12 @@ export class ReaderView extends ItemView {
     btn.addEventListener("dragend", () => {
       this.dragKey = null;
       btn.removeClass("is-dragging");
+      this.closePop();
       this.contentEl.querySelectorAll(".is-drop-before, .is-drop-after").forEach((el) => el.removeClasses(["is-drop-before", "is-drop-after"]));
     });
     const after = (e: DragEvent) => {
       const r = btn.getBoundingClientRect();
-      return e.clientX >= r.left + r.width / 2;
+      return inMenu ? e.clientY >= r.top + r.height / 2 : e.clientX >= r.left + r.width / 2;
     };
     btn.addEventListener("dragover", (e) => {
       if (this.dragKey === null || this.dragKey === key) return;
@@ -1654,6 +1673,7 @@ export class ReaderView extends ItemView {
       e.preventDefault();
       e.stopPropagation();
       this.dragKey = null;
+      this.reopenMore = inMenu;
       void this.plugin.setColumnOrder(placeColumn(this.allKeys.length ? this.allKeys : this.normalOrder, from, key, after(e)));
     });
   }
