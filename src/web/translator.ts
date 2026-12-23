@@ -334,7 +334,7 @@ export class WebTranslator {
     this.paint(tab, true);
     const target = this.plugin.translateTarget();
     const tr = this.plugin.settings.translation;
-    const byModel = tr.provider !== "deepl" && tr.provider !== "google";
+    const byModel = tr.provider !== "deepl" && tr.provider !== "google" && tr.provider !== "proton";
     try {
       if (tab.kept.length) await this.call(view, applyPage, tab.kept);
       tab.kept = [];

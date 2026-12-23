@@ -52,6 +52,7 @@ export function defaultSettings(contentLang: string): FeedianSettings {
     translation: {
       provider: aiAvailable() && findClaude("") ? "claude" : "none",
       apiKey: "",
+      protonKey: "",
       target: "",
       autoTitles: true,
       autoFullText: true,
@@ -559,6 +560,7 @@ export class FeedianSettingTab extends PluginSettingTab {
                 .addOption("none", t("settings.providerNone"))
                 .addOption("deepl", "DeepL")
                 .addOption("google", "Google Cloud Translation")
+                .addOption("proton", "Proton Translate")
                 .then((dd) => {
                   if (aiAvailable()) dd.addOption("claude", t("settings.providerClaude")).addOption("codex", t("settings.providerCodex"));
                   dd.addOption("gateway", t("settings.providerGateway"));
@@ -567,6 +569,7 @@ export class FeedianSettingTab extends PluginSettingTab {
                 .setValue(s.translation.provider)
                 .onChange((v) => {
                   s.translation.provider = v as FeedianSettings["translation"]["provider"];
+                  this.plugin.resetTranslateHealth();
                   save();
                   this.redraw();
                   // ローカル LLM を選んだら、動いているサーバーとモデルを探す
@@ -582,7 +585,20 @@ export class FeedianSettingTab extends PluginSettingTab {
                 build: (st: Setting) =>
                   st.addText((tx) => {
                     tx.inputEl.type = "password";
-                    tx.setValue(s.translation.apiKey).onChange((v) => ((s.translation.apiKey = v.trim()), save()));
+                    tx.setValue(s.translation.apiKey).onChange((v) => ((s.translation.apiKey = v.trim()), this.plugin.resetTranslateHealth(), save()));
+                  }),
+              },
+            ]
+          : []),
+        ...(s.translation.provider === "proton"
+          ? [
+              {
+                name: t("settings.apiKey"),
+                desc: t("settings.protonKeyDesc"),
+                build: (st: Setting) =>
+                  st.addText((tx) => {
+                    tx.inputEl.type = "password";
+                    tx.setValue(s.translation.protonKey).onChange((v) => ((s.translation.protonKey = v.trim()), this.plugin.resetTranslateHealth(), save()));
                   }),
               },
             ]

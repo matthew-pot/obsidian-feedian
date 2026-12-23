@@ -2318,6 +2318,12 @@ export default class FeedianPlugin extends Plugin {
   /** 返事の形が違って訳せなかった回数（記事ごと）。TRANSLATE_TRIES 回で、自動では試さなくなる */
   private translateTries = new Map<string, number>();
 
+  /** 翻訳サービスやキーを変えたら、前の失敗による待ち時間を引き継がない */
+  resetTranslateHealth(): void {
+    this.translateHealth.ok();
+    this.translateTries.clear();
+  }
+
   /** 自動翻訳の失敗を記録し、動かなくなっていれば一度だけ知らせる */
   private translateBroke(e: unknown): void {
     if (isBadReply(e)) return;

@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.57.0 — 2026-12-23
+
+- **Proton Translate as a translation service.** Choose it in **Settings → Translation service** and paste your own API key. It needs a Proton plan that includes the Lumo API, and credits. Its key is kept apart from the DeepL and Google key.
+- After you change the translation service or its key, Feedian no longer waits out the pause left by an earlier failure.
+
 ## 0.56.1 — 2026-12-23
 
 - **Feedian now tells you when automatic translation stops working.** If the Claude Code or Codex command is missing, or translation keeps failing, a notice says why. Until now new articles were simply left untranslated without a word.

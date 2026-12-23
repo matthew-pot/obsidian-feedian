@@ -42,7 +42,7 @@ export interface Subscription {
 /** claude：利用者の端末の Claude Code（デスクトップ版だけ） */
 export type ClaudeEffort = "low" | "medium" | "high" | "xhigh" | "max";
 
-export type TranslationProvider = "none" | "deepl" | "google" | "claude" | "codex" | "gateway" | "local";
+export type TranslationProvider = "none" | "deepl" | "google" | "proton" | "claude" | "codex" | "gateway" | "local";
 /** ウェブでフィードを探すのに使う AI（auto：翻訳に使っている AI、なければ使えるもの） */
 export type SearchEngine = "auto" | "claude" | "codex" | "gateway";
 /** 記事について聞く AI（auto：使えるものを Claude Code・Codex・ゲートウェイ・ローカルの順に選ぶ） */
@@ -130,7 +130,10 @@ export interface FeedianSettings {
   };
   translation: {
     provider: TranslationProvider;
+    /** DeepL か Google のキー */
     apiKey: string;
+    /** Proton のキー。サービスを切り替えたとき、ほかの会社のキーを送らないように分けておく */
+    protonKey: string;
     /** 訳す先の言語（空なら Obsidian の表示言語） */
     target: string;
     autoTitles: boolean;
