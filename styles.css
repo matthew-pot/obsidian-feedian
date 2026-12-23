@@ -237,9 +237,13 @@
   padding: 8px 2px;
 }
 
-/* カード */
+/* カード：格子で高さがそろえられても、画像は上端、媒体名の行は下端に付ける（ボタンの既定では中身が上下の中央に来て、余りが行の下に空く） */
 .feedian-card {
-  display: block;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: flex-start;
+  gap: 0;
   flex-shrink: 0;
   width: 100%;
   height: auto;
@@ -261,8 +265,15 @@
   outline: none;
   box-shadow: 0 0 0 2px var(--interactive-accent);
 }
+.feedian-card-text {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
 .feedian-thumb {
   position: relative;
+  flex: 0 0 auto;
   aspect-ratio: 16 / 9;
   background: var(--background-modifier-hover);
   overflow: hidden;
@@ -339,8 +350,10 @@
 }
 .feedian-card-meta {
   display: flex;
+  flex: 0 0 auto;
   gap: 5px;
-  padding: 2px 10px 9px;
+  margin-top: auto;
+  padding: 2px 10px 5px;
   color: var(--text-muted);
   font-size: var(--font-ui-smaller);
   white-space: nowrap;
@@ -880,7 +893,7 @@
   gap: 6px;
 }
 .feedian-compact .feedian-card {
-  display: flex;
+  flex-direction: row;
   align-items: center;
   gap: 10px;
   padding: 6px;
@@ -895,10 +908,6 @@
   font-size: 1.1em;
 }
 .feedian-compact .feedian-card-text {
-  flex: 1 1 auto;
-  min-width: 0;
-  display: flex;
-  flex-direction: column;
   gap: 2px;
 }
 .feedian-compact .feedian-card-meta {
@@ -1695,11 +1704,19 @@
 }
 /* ノートの列：ノートとつながる理由 */
 .feedian-card-why {
+  flex: 0 0 auto;
+  margin-top: -4px;
+  padding: 0 10px 6px;
   font-size: var(--font-ui-smaller);
   color: var(--text-accent);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
+}
+
+.feedian-compact .feedian-card-why {
+  margin-top: 0;
+  padding: 0;
 }
 
 /* 設定：購読のエクスポートとインポート。説明、ボタン、注意書きの順に縦に並べる */

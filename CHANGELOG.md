@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.59.2 — 2026-12-23
+
+- **No more empty space at the bottom of cards.** When cards are shown in a grid (all feeds, or one column enlarged), cards with shorter titles had blank space below the source name and above the picture. The picture now sits at the top edge and the source line at the bottom edge, and the margin below that line is smaller on large cards.
+
 ## 0.59.1 — 2026-12-23
 
 - The summary popup on cards is no longer see-through, so its text is easier to read over pictures.
