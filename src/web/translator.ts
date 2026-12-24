@@ -48,6 +48,8 @@ interface Tab {
   on: boolean;
   /** 読み込めたら自動で訳す（Feedian から開いた元の記事） */
   auto: boolean;
+  /** 自動で訳せるかを確かめ始めるたびに変わる番号。古い確かめを止めるのに使う */
+  tries: number;
   /** 訳し始めるたびに変わる番号。古い処理を止めるのに使う */
   run: number;
   /** 原文に戻したときの訳文（もう一度押すと、訳し直さずに出す） */
@@ -62,6 +64,12 @@ interface Tab {
 
 /** 自動で訳すのは、これより長いページだけ（読み込み中や確認の画面を訳さない） */
 const MIN_AUTO_CHARS = 300;
+/** 元の記事のタブができるのを待つ時間 */
+const EXPECT_MS = 5000;
+/** 本文があとから出るページを、待って確かめ直す回数と間隔 */
+const AUTO_TRIES = 10;
+const AUTO_WAIT_MS = 1500;
+const ANSWER_MS = 5000;
 const BATCH_CHARS = 3000;
 const BATCH_ITEMS = 40;
 const CACHE_LIMIT = 4000;
@@ -89,7 +97,7 @@ export function batches(items: PageItem[]): PageItem[][] {
 export class WebTranslator {
   private tabs = new Map<WebView, Tab>();
   /** Obsidian に任せて開いた元の記事（どのタブに出るかは、出てから分かる） */
-  private expected: { url: string; until: number } | null = null;
+  private expected: { url: string; until: number; known: Set<unknown> } | null = null;
   /** この起動のあいだの訳文（同じページを開き直したときに使う） */
   private cache = new Map<string, string>();
 
@@ -118,7 +126,8 @@ export class WebTranslator {
 
   /** これから開く元の記事を見守る（自動で訳す・認証の画面の繰り返しに気づく） */
   expect(url: string): void {
-    this.expected = { url, until: Date.now() + 15_000 };
+    const known = new Set<unknown>(this.plugin.app.workspace.getLeavesOfType(WEB_VIEW).map((l) => l.view));
+    this.expected = { url, until: Date.now() + EXPECT_MS, known };
   }
 
   /** 元の記事を開いたタブ */
@@ -187,7 +196,7 @@ export class WebTranslator {
         external.addClass("feedian-web-external");
         const button = view.addAction("languages", this.plugin.i18n.t("web.translate"), () => void this.toggle(view));
         button.addClass("feedian-web-translate");
-        tab = { button, external, webview: null, reader: null, on: false, auto: false, run: 0, kept: [], page: "", article: "", refused: 0, notice: null };
+        tab = { button, external, webview: null, reader: null, on: false, auto: false, tries: 0, run: 0, kept: [], page: "", article: "", refused: 0, notice: null };
         this.tabs.set(view, tab);
       }
       const t = tab;
@@ -210,12 +219,18 @@ export class WebTranslator {
         t.reader = reader;
         reader.addEventListener("contextmenu", (e) => this.readerMenu(view, t, e), true);
       }
-      const ex = this.expected;
-      if (ex && Date.now() > ex.until) this.expected = null;
-      else if (ex && this.url(view) === ex.url) {
-        this.expected = null;
-        this.follow(view, t, ex.url);
-      }
+      this.claim(view, t);
+    }
+  }
+
+  /** 元の記事を開いた直後にできたタブなら見守る（できた時点では URL がまだ無く、転送で変わることもあるので、URL では見分けない） */
+  private claim(view: WebView, tab: Tab): void {
+    const ex = this.expected;
+    if (!ex) return;
+    if (Date.now() > ex.until) this.expected = null;
+    else if (!ex.known.has(view)) {
+      this.expected = null;
+      this.follow(view, tab, ex.url);
     }
   }
 
@@ -299,22 +314,39 @@ export class WebTranslator {
   }
 
   private async tryAuto(view: WebView, tab: Tab): Promise<void> {
-    if (!tab.auto || tab.on) return;
     const tr = this.plugin.settings.translation;
-    if (!tr.autoOriginal || !autoTranslationReady(tr)) return;
-    const run = tab.run;
-    try {
-      // Google ニュースの転送の画面は訳さず、転送先を待つ
-      if (isGoogleNewsLink(this.url(view))) return;
-      const text = await view.webview?.executeJavaScript(`document.body ? document.body.innerText.slice(0, 6000) : ""`);
-      if (typeof text !== "string" || text.length < MIN_AUTO_CHARS || run !== tab.run || !tab.auto || tab.on) return;
+    if (!tab.auto || tab.on || !tr.autoOriginal || !autoTranslationReady(tr)) return;
+    const mine = ++tab.tries;
+    for (let i = 0; i < AUTO_TRIES; i++) {
+      if (i) {
+        await wait(AUTO_WAIT_MS);
+        // 別のウィンドウに開いたときは、途中で webview が作り直されるので、新しいほうを見守り直す
+        this.scan();
+      }
+      if (tab.tries !== mine || !tab.auto || tab.on || this.tabs.get(view) !== tab) return;
+      const run = tab.run;
+      const lang = await this.pageLanguage(view);
+      if (tab.tries !== mine || !tab.auto || tab.on) return;
+      // 本文がまだ出ていない（あとから読み込むページ、Cookie の確認だけの画面など）か、別のページに移った
+      if (!lang || run !== tab.run) continue;
       tab.auto = false;
-      const lang = detectLanguage(text);
-      if (!lang || sameLanguage(lang, this.plugin.translateTarget())) return;
+      if (sameLanguage(lang, this.plugin.translateTarget())) return;
       // 初めてのときだけ確認する。確認しているあいだに、別のページに移ったり、ボタンで訳し始めたりしていたら何もしない
       if ((await this.plugin.confirmWebTranslate()) && run === tab.run && !tab.on) await this.show(view, tab);
+      return;
+    }
+  }
+
+  /** 表示しているページの言語。まだ読み込めていないか、本文が短くて分からなければ空文字 */
+  private async pageLanguage(view: WebView): Promise<string> {
+    // Google ニュースの転送の画面は訳さず、転送先を待つ
+    if (isGoogleNewsLink(this.url(view))) return "";
+    try {
+      // 作り直された webview からは返事が来ないので、待ち続けない
+      const text = await Promise.race([view.webview?.executeJavaScript(`document.body ? document.body.innerText.slice(0, 6000) : ""`), wait(ANSWER_MS)]);
+      return typeof text === "string" && text.length >= MIN_AUTO_CHARS ? detectLanguage(text) : "";
     } catch {
-      // まだ読み込めていない。次の読み込みの合図で試す
+      return "";
     }
   }
 

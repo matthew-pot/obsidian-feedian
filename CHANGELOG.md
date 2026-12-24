@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.60.1 — 2026-12-24
+
+- **Original articles are now translated automatically as intended.** With **Open originals in** on **Follow Obsidian's setting** (the default), Feedian lost track of the tab that opened, so translation started only when you pressed the button. It now starts by itself, also after redirects and on pages whose text appears late. The first time, Feedian asks once before it translates.
+
 ## 0.60.0 — 2026-12-24
 
 - **Choose an opaque or a translucent summary popup.** The popup that appears when you point at a card is opaque by default. To let the screen behind it show through, blurred, choose **Translucent** under **Summary popup** in the settings.
