@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.60.0 — 2026-12-24
+
+- **Choose an opaque or a translucent summary popup.** The popup that appears when you point at a card is opaque by default. To let the screen behind it show through, blurred, choose **Translucent** under **Summary popup** in the settings.
+
 ## 0.59.2 — 2026-12-23
 
 - **No more empty space at the bottom of cards.** When cards are shown in a grid (all feeds, or one column enlarged), cards with shorter titles had blank space below the source name and above the picture. The picture now sits at the top edge and the source line at the bottom edge, and the margin below that line is smaller on large cards.

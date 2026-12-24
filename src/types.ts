@@ -61,6 +61,8 @@ export interface FeedianSettings {
   minColumns: number;
   /** カードの見た目。large：サムネイルが大きいカード、compact：小さなサムネイルとタイトルだけの細長いカード */
   cardStyle: "large" | "compact";
+  /** カードの吹き出し（題の全文と概要文）の背景。opaque：不透明、translucent：後ろの画面がぼけて透ける */
+  tipStyle: "opaque" | "translucent";
   /** フィードに画像の無い記事は、記事のページの代表の画像（og:image など）をサムネイルにする */
   pageThumbnails: boolean;
   /** 元の記事を開く先。auto：Obsidian の設定に従う、internal：Web ビューア、external：既定のブラウザ（src/browser.ts） */

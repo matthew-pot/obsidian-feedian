@@ -21,6 +21,7 @@ export function defaultSettings(contentLang: string): FeedianSettings {
     refreshMinutes: 60,
     minColumns: 0,
     cardStyle: "large",
+    tipStyle: "opaque",
     pageThumbnails: true,
     openOriginalIn: "auto",
     externalSites: [],
@@ -352,6 +353,23 @@ export class FeedianSettingTab extends PluginSettingTab {
               s.cardStyle = v === "compact" ? "compact" : "large";
               save();
               this.plugin.rerender();
+            }),
+        ),
+    });
+
+    reading.rows.push({
+      name: t("settings.tipStyle"),
+      desc: t("settings.tipStyleDesc"),
+      build: (st) =>
+        st.addDropdown((d) =>
+          d
+            .addOption("opaque", t("settings.tipOpaque"))
+            .addOption("translucent", t("settings.tipTranslucent"))
+            .setValue(s.tipStyle)
+            .onChange((v) => {
+              // 吹き出しは出すたびに作るので、描き直さなくても次から変わる
+              s.tipStyle = v === "translucent" ? "translucent" : "opaque";
+              save();
             }),
         ),
     });

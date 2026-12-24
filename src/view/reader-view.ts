@@ -950,6 +950,7 @@ export class ReaderView extends ItemView {
       const at = card.getBoundingClientRect();
       if (box && (at.bottom <= box.top || at.top >= box.bottom)) return;
       const tip = card.doc.body.createDiv("feedian-tip");
+      tip.toggleClass("is-translucent", this.plugin.settings.tipStyle === "translucent");
       tip.createDiv({ cls: "feedian-tip-title", text: title });
       if (summary) tip.createDiv({ cls: "feedian-tip-summary", text: summary });
       const { left, top, width } = placeTip(at, card.querySelector(".feedian-card-meta")?.getBoundingClientRect().top ?? at.bottom, { width: win.innerWidth, height: win.innerHeight }, (w) => {

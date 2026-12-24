@@ -955,7 +955,7 @@
   max-width: calc(100vw - 16px);
   padding: 10px 12px;
   border-radius: var(--radius-m);
-  /* 文章を読む場所なので、後ろは透けさせない。浮いていることは枠線と影で示す */
+  /* 文章を読む場所なので、既定では後ろを透けさせない。浮いていることは枠線と影で示す */
   background: var(--background-primary);
   border: 1px solid var(--background-modifier-border);
   box-shadow: var(--shadow-l);
@@ -968,6 +968,24 @@
 }
 .feedian-tip.is-shown {
   visibility: visible;
+}
+/* 設定で半透明を選んだとき：文字は薄くせず、後ろをぼかして読みやすくする */
+.feedian-tip.is-translucent {
+  background: color-mix(in srgb, var(--background-primary) 68%, transparent);
+  backdrop-filter: blur(8px);
+  box-shadow: var(--shadow-s);
+}
+/* 暗い表示：後ろが白い画像でも文字が読めるよう、透ける分の明るさを抑える */
+.theme-dark .feedian-tip.is-translucent {
+  backdrop-filter: blur(8px) brightness(0.6);
+}
+/* OS で「透明度を下げる」を選んでいるときは、透けさせない */
+@media (prefers-reduced-transparency: reduce) {
+  .feedian-tip.is-translucent,
+  .theme-dark .feedian-tip.is-translucent {
+    background: var(--background-primary);
+    backdrop-filter: none;
+  }
 }
 /* 題は省略しない */
 .feedian-tip-title {
