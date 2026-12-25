@@ -143,7 +143,7 @@ export function parseFeed(xml: string, feedUrl: string): ParsedFeed {
         link: absolutize(link, feedUrl) ?? link,
         published: toIso(childText(e, "published") || childText(e, "updated")),
         html,
-        summary: clip(htmlToText(summaryRaw || mediaDesc || content), 300),
+        summary: clip(htmlToText(summaryRaw) || htmlToText(mediaDesc || content) || htmlToText(content), 300),
         thumbnail: mediaThumb(e, base) ?? firstImage(html, base),
         author: ((a) => (a ? childText(a, "name") || null : null))(childByLocal(e, "author")),
         videoId,
@@ -170,7 +170,8 @@ export function parseFeed(xml: string, feedUrl: string): ParsedFeed {
       link: absolutize(link, feedUrl) ?? link,
       published: toIso(childText(e, "pubDate") || childText(e, "date") || childText(e, "published") || childText(e, "updated")),
       html,
-      summary: clip(htmlToText(description || encoded), 300),
+      // 説明が画像だけのフィードもあるので、文字が無ければ本文から取る
+      summary: clip(htmlToText(description) || htmlToText(encoded), 300),
       // News:Image・News:Source は Bing ニュースの、記事の画像と配信元
       thumbnail: mediaThumb(e, base) ?? enclosureImage(e, base) ?? firstImage(html, base) ?? feedImage(childText(e, "Image").replace(/^http:\/\//, "https://"), base),
       author: childText(e, "creator") || childText(e, "author") || childText(e, "Source") || null,

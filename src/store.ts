@@ -55,6 +55,12 @@ function str(v: unknown): string {
   return typeof v === "string" ? v : typeof v === "number" || typeof v === "boolean" ? String(v) : "";
 }
 
+/** 変わったのが概要文とその訳だけか */
+export function onlySummaryChanged(a: ArticleMeta, b: ArticleMeta): boolean {
+  const rest = (m: ArticleMeta) => JSON.stringify({ ...m, summary: "", summaryTr: "", summaryPage: "" });
+  return (a.summary !== b.summary || a.summaryTr !== b.summaryTr || a.summaryPage !== b.summaryPage) && rest(a) === rest(b);
+}
+
 export class ArticleStore extends Events {
   private index = new Map<string, ArticleMeta>();
 
@@ -92,7 +98,8 @@ export class ArticleStore extends Events {
       return;
     }
     const published = Date.parse(str(fm.published));
-    this.index.set(file.path, {
+    const prev = this.index.get(file.path);
+    const next: ArticleMeta = {
       path: file.path,
       title: articleTitle(file.basename, str(fm.full_title)),
       subId: str(fm.feed_id),
@@ -103,6 +110,7 @@ export class ArticleStore extends Events {
       thumbnail: str(fm.thumbnail),
       thumbPage: str(fm.thumbnail_page),
       summary: str(fm.summary),
+      summaryPage: str(fm.summary_page),
       titleTr: str(fm.title_tr),
       summaryTr: str(fm.summary_tr),
       trLang: str(fm.tr_lang),
@@ -112,8 +120,12 @@ export class ArticleStore extends Events {
       ...(fm.rating === "good" || fm.rating === "bad" ? { rating: fm.rating as Rating } : {}),
       fulltext: str(fm.fulltext),
       video: str(fm.video),
-    });
-    if (notify) this.trigger("changed");
+    };
+    this.index.set(file.path, next);
+    if (!notify) return;
+    // 概要文だけが変わったときは、カードを描き直さない（開いている吹き出しが消えないように）。吹き出しだけに知らせる
+    if (prev && onlySummaryChanged(prev, next)) this.trigger("summary", file.path);
+    else this.trigger("changed");
   }
 
   forget(path: string): void {

@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.61.0 — 2026-12-26
+
+- **Articles without a summary now show how they begin.** When a feed gives only a title, the summary popup on the card shows the opening of the article's text instead. Feedian takes it from the note if the text is already there, and otherwise from the article's page. It is translated like any other summary.
+  - Each page is read once, the newest articles first; pointing at a card fetches its text right away. With **Thumbnails from article pages** off, pages are read only when you point at a card.
+  - Nothing is shown for sites whose pages Feedian does not read and for links that go through Google News.
+- A summary that arrives while the popup is open now appears in it, and the cards are no longer redrawn for it.
+
 ## 0.60.1 — 2026-12-24
 
 - **Original articles are now translated automatically as intended.** With **Open originals in** on **Follow Obsidian's setting** (the default), Feedian lost track of the tab that opened, so translation started only when you pressed the button. It now starts by itself, also after redirects and on pages whose text appears late. The first time, Feedian asks once before it translates.

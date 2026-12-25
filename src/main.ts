@@ -56,7 +56,8 @@ import { LocaleModal } from "./view/locale-modal";
 import { REGIONAL_FIELDS } from "./catalog/regions";
 import { offerStarter } from "./starter";
 import { AddFeedModal, ColumnModal, ConfirmModal, FoldersModal, RenameModal, SuggestModal, WebTranslateModal } from "./view/modals";
-import { extractFullText, looksPartial } from "./fulltext";
+import { excerptOf } from "./excerpt";
+import { extractFullText, fullTextOf, looksPartial } from "./fulltext";
 import { pageImageCandidates, siteLogos } from "./thumbnail";
 import { feedGuesses, pastedFeedAddress } from "./feeds/paste";
 import { ToolMissing, TranslateHealth, isBadReply } from "./translate-health";
@@ -72,6 +73,10 @@ const SEARCH_ONLY_URL = "https://raw.githubusercontent.com/matthew-pot/obsidian-
 const FIRST_FETCH_LIMIT = 20;
 /** 返事の形が違う記事を、自動で試し直す回数 */
 const TRANSLATE_TRIES = 3;
+/** つながらないか混んでいるサイトのページを、概要文のために読みに行かない時間 */
+const PAGE_REST_MS = 30 * 60_000;
+/** X の投稿のアドレスか（ページは読めない） */
+const isXPost = (url: string) => /^https?:\/\/(www\.)?(x|twitter)\.com\//i.test(url);
 /** quiet：うまくいかなくても知らせない（次の候補を試すとき）。onAdded：購読した（または購読済みの）フィード */
 interface AddOptions {
   quiet?: boolean;
@@ -357,8 +362,8 @@ export default class FeedianPlugin extends Plugin {
     await this.autoRegister(false);
     this.started = true;
     await this.refreshAll(false);
-    // 前からある、サムネイルの無い記事にも補う
-    void this.fillThumbnails();
+    // 前からある、サムネイルや概要文の無い記事にも補う
+    void this.fillFromPages();
     await this.translatePending();
   }
 
@@ -1522,10 +1527,10 @@ export default class FeedianPlugin extends Plugin {
       }
       // サイトマップが無ければ：貼ったページ（無ければトップページ）に並ぶ記事のリンク。3件のうち2件以上が記事のページなら使う
       for (const page of blocked || found ? [] : [...new Set([pageUrl, origin + "/"])]) {
-        const html = page === origin + "/" ? homeHtml : await this.fetchPage(page);
+        const html = page === origin + "/" ? homeHtml : await this.pageHtml(page);
         const links = html ? articleLinks(html, page) : [];
         if (links.length < 3) continue;
-        const checks = await Promise.all(links.slice(0, 3).map(async (l) => pageMeta(await this.fetchPage(l), l).isArticle));
+        const checks = await Promise.all(links.slice(0, 3).map(async (l) => pageMeta(await this.pageHtml(l), l).isArticle));
         if (checks.filter(Boolean).length >= 2) {
           found = { url: page, watch: "page", title: name };
           break;
@@ -1671,7 +1676,7 @@ export default class FeedianPlugin extends Plugin {
     await Promise.all(
       Array.from({ length: 3 }, async () => {
         for (let c = queue.shift(); c; c = queue.shift()) {
-          const html = await this.fetchPage(c.url);
+          const html = await this.pageHtml(c.url);
           const m = html ? pageMeta(html, c.url) : null;
           // ページのリンクは記事でないこともあるので、記事のページだけを取り込む
           if (sub.watch === "page" && (!m || !m.isArticle || !m.title)) {
@@ -2147,7 +2152,7 @@ export default class FeedianPlugin extends Plugin {
     }
     if (manual || total > xTotal) new Notice(this.i18n.t("notice.refreshed", { count: total }), 2500);
     if (manual || total > 0) this.scheduleRank();
-    if (total > 0) void this.fillThumbnails();
+    if (total > 0) void this.fillFromPages();
   }
 
   // ---- サムネイル ----
@@ -2178,21 +2183,25 @@ export default class FeedianPlugin extends Plugin {
     });
   }
 
-  /** 記事のページの HTML（取れなければ ""） */
-  private async fetchPage(url: string): Promise<string> {
+  private async pageHtml(url: string): Promise<string> {
+    return (await this.fetchPage(url)).html;
+  }
+
+  /** 記事のページの HTML（取れなければ ""）。later：つながらない、混んでいるなど、あとで試せば読めるかもしれない */
+  private async fetchPage(url: string): Promise<{ html: string; later: boolean }> {
     try {
       const res = await requestUrl({ url, throw: false });
       const type = res.headers["content-type"] ?? res.headers["Content-Type"] ?? "";
-      return res.status < 400 && (!type || /html/i.test(type)) ? responseText(res) : "";
+      return { html: res.status < 400 && (!type || /html/i.test(type)) ? responseText(res) : "", later: res.status === 429 || res.status >= 500 };
     } catch (e) {
-      console.warn(`Feedian: thumbnail ${url}`, e);
-      return "";
+      console.warn(`Feedian: article page ${url}`, e);
+      return { html: "", later: true };
     }
   }
 
   /** ページから画像を探せる記事か（動画と X の投稿は除く。動画はフィードの画像があり、X はページを読めない） */
   private canSearchPage(a: ArticleMeta): boolean {
-    return !!a.url && !a.video && !this.thumbTried.has(a.path) && !/^https?:\/\/(www\.)?(x|twitter)\.com\//i.test(a.url);
+    return !!a.url && !a.video && !this.thumbTried.has(a.path) && !isXPost(a.url);
   }
 
   /** サイトのロゴ：ページが示すロゴ・アイコン、フィードのファビコン、/favicon.ico の順に、表示できる最初のもの */
@@ -2231,7 +2240,12 @@ export default class FeedianPlugin extends Plugin {
     this.thumbTried.add(a.path);
     const bad = new Set(failed ? [failed] : []);
     // Google ニュースを経由するリンクは、ページとしては読めない（転送の画面）
-    const html = isGoogleNewsLink(a.url) || !this.mayReadPage(a) ? "" : await this.fetchPage(a.url);
+    const html = isGoogleNewsLink(a.url) || !this.mayReadPage(a) ? "" : await this.pageHtml(a.url);
+    // 読んだページは、概要文の無い記事の概要文にも使う（同じページを二度読まない）
+    if (html && this.lacksSummary(a)) {
+      this.summaryTried.add(a.path);
+      await this.saveExcerpt(a, fullTextOf(html, a.url) ?? "");
+    }
     // ロゴが表示できなかったときは、写真はもう探してある
     if (a.thumbPage !== "logo") {
       for (const u of pageImageCandidates(html, a.url).filter((u) => !bad.has(u)).slice(0, 6)) {
@@ -2264,6 +2278,103 @@ export default class FeedianPlugin extends Plugin {
     } finally {
       this.fillingThumbs = false;
     }
+  }
+
+  // ---- 概要文の無い記事 ----
+
+  private fillingSummaries = false;
+  /** この起動のあいだに、本文の冒頭を探した記事 */
+  private summaryTried = new Set<string>();
+  /** つながらないか混んでいて、しばらくページを読みに行かないサイト（ホスト名と、その期限） */
+  private pageRest = new Map<string, number>();
+
+  /** フィードに要約が無く、本文の冒頭もまだ探していない記事か */
+  private lacksSummary(a: ArticleMeta): boolean {
+    return !a.summary.trim() && !a.summaryPage && !this.summaryTried.has(a.path);
+  }
+
+  /** 本文の冒頭を、概要文として記録する。無ければ、無かったことを記録する（何度も読みに行かない） */
+  private async saveExcerpt(a: ArticleMeta, markdown: string): Promise<boolean> {
+    const text = excerptOf(markdown);
+    // 同じフィードの別の記事とまったく同じ文は、記事の本文ではなくサイトの決まり文句
+    const found = !!text && !this.store.all().some((x) => x.subId === a.subId && x.path !== a.path && x.summary === text);
+    await this.store.setFields(a.path, found ? { summary: text, summary_page: "found" } : { summary_page: "none" });
+    return found;
+  }
+
+  /** 概要文の無い記事に、本文の冒頭を補う。ノートに本文があればそこから、無ければ記事のページから。補えたかを返す */
+  private async findSummary(a: ArticleMeta): Promise<boolean> {
+    if (!this.lacksSummary(a)) return false;
+    let host = "";
+    try {
+      host = new URL(a.url).hostname;
+    } catch {
+      // URL の無い記事
+    }
+    if ((this.pageRest.get(host) ?? 0) > Date.now()) return false;
+    this.summaryTried.add(a.path);
+    const { body } = await this.store.readBody(a.path);
+    if (excerptOf(body)) return this.saveExcerpt(a, body);
+    // 動画と X の投稿、Google ニュースを経由するリンク、ページを読まないことにしているサイトは、これ以上探せない
+    if (!host || a.video || isXPost(a.url) || isGoogleNewsLink(a.url) || !this.mayReadPage(a)) return false;
+    const { html, later } = await this.fetchPage(a.url);
+    if (later) {
+      this.pageRest.set(host, Date.now() + PAGE_REST_MS);
+      this.summaryTried.delete(a.path);
+      return false;
+    }
+    return this.saveExcerpt(a, html ? (fullTextOf(html, a.url) ?? "") : "");
+  }
+
+  /** カードの吹き出しを出したとき：概要文が無ければ取りに行き、必要なら訳す */
+  async ensureSummary(path: string): Promise<void> {
+    const a = this.store.get(path);
+    if (!a) return;
+    try {
+      if (await this.findSummary(a)) this.translateSoon();
+    } catch (e) {
+      console.warn("Feedian: summary from the article", e);
+    }
+  }
+
+  /** 概要文の無い記事に、本文の冒頭を補う。新しい記事から、一度に 60 件まで */
+  private async fillSummaries(): Promise<void> {
+    if (this.fillingSummaries) return;
+    this.fillingSummaries = true;
+    let found = false;
+    try {
+      const queue = this.store
+        .all()
+        .filter((a) => this.lacksSummary(a))
+        .sort((x, y) => y.published - x.published)
+        .slice(0, 60);
+      await Promise.all(
+        Array.from({ length: 3 }, async () => {
+          for (let a = queue.shift(); a; a = queue.shift()) {
+            try {
+              if (await this.findSummary(a)) found = true;
+            } catch (e) {
+              console.warn("Feedian: summary from the article", e);
+            }
+          }
+        }),
+      );
+    } finally {
+      this.fillingSummaries = false;
+    }
+    if (found) this.translateSoon();
+  }
+
+  /** 補った概要文を訳す（ノートへの書き込みが索引に届くのを少し待つ） */
+  private translateSoon = debounce(() => {
+    if (this.translateHealth.mayTry(Date.now())) void this.translatePending();
+  }, 500);
+
+  /** 記事のページから、サムネイルと概要文を補う。ページのサムネイルを使わない設定なら、概要文はカードを指したときにだけ取る */
+  private async fillFromPages(): Promise<void> {
+    if (!this.settings.pageThumbnails) return;
+    await this.fillThumbnails();
+    await this.fillSummaries();
   }
 
   /** カードの画像が表示できなかったとき：記事のページの別の画像、無ければサイトのロゴに替える（1記事につき一度） */
@@ -2347,9 +2458,12 @@ export default class FeedianPlugin extends Plugin {
     this.translatingPending = true;
     try {
       const target = this.translateTarget();
+      const titled = (m: ArticleMeta) => !!m.titleTr && this.translationCurrent(m);
+      // 題は訳してあり、あとから本文の冒頭で補った概要文だけがまだの記事
+      const summaryOnly = (m: ArticleMeta) => titled(m) && m.summaryPage === "found" && !m.summaryTr;
       const todo = this.store
         .all()
-        .filter((m) => !(m.titleTr && this.translationCurrent(m)) && (this.translateTries.get(m.path) ?? 0) < TRANSLATE_TRIES)
+        .filter((m) => (!titled(m) || summaryOnly(m)) && (this.translateTries.get(m.path) ?? 0) < TRANSLATE_TRIES)
         .filter((m) => {
           const lang = this.articleLang(m);
           return !!lang && !sameLanguage(lang, target);
@@ -2365,7 +2479,7 @@ export default class FeedianPlugin extends Plugin {
         if (!autoTranslationReady(tr) || !tr.autoTitles || this.translateTarget() !== target) break;
         let out: string[];
         try {
-          out = await translateTexts(batch.flatMap((m) => [m.title || " ", m.summary || " "]), target, tr);
+          out = await translateTexts(batch.flatMap((m) => [summaryOnly(m) ? " " : m.title || " ", m.summary || " "]), target, tr);
         } catch (e) {
           if (!isBadReply(e)) throw e;
           console.warn("Feedian: translate pending titles", e);
@@ -2375,11 +2489,13 @@ export default class FeedianPlugin extends Plugin {
         this.translateHealth.ok();
         for (const [k, m] of batch.entries()) {
           const title = out[k * 2]?.trim() ?? "";
+          const summary = out[k * 2 + 1]?.trim() ?? "";
+          const only = summaryOnly(m);
           // 訳が空なら、訳していない記事に見え続けるので、もう試さない
-          if (title) this.translateTries.delete(m.path);
+          if (only ? summary : title) this.translateTries.delete(m.path);
           else this.translateTries.set(m.path, TRANSLATE_TRIES);
           if (!this.store.get(m.path)) continue;
-          await this.store.setFields(m.path, { title_tr: title, summary_tr: out[k * 2 + 1]?.trim() ?? "", tr_lang: target });
+          await this.store.setFields(m.path, only ? { summary_tr: summary } : { title_tr: title, summary_tr: summary, tr_lang: target });
         }
       }
     } catch (e) {

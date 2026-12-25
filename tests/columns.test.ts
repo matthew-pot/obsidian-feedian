@@ -3,7 +3,7 @@ import { canHoldFeeds, columnKeyFor, columnLabel, columnsOf, copyFeedTo, groupLa
 import type { ArticleMeta } from "../src/types";
 
 const art = (title: string, summary = ""): ArticleMeta =>
-  ({ path: title, title, subId: "s", feedTitle: "", url: "", published: 0, lang: "", thumbnail: "", thumbPage: "", summary, titleTr: "", summaryTr: "", trLang: "", read: false, saved: false, fulltext: "", video: "" });
+  ({ path: title, title, subId: "s", feedTitle: "", url: "", published: 0, lang: "", thumbnail: "", thumbPage: "", summary, summaryPage: "", titleTr: "", summaryTr: "", trLang: "", read: false, saved: false, fulltext: "", video: "" });
 
 describe("user columns", () => {
   it("turns input into a concept or a word", () => {

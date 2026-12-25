@@ -112,6 +112,9 @@ export class ReaderView extends ItemView {
   private bodyEl!: HTMLElement;
   /** 細長いカードにマウスを重ねたときに出す、概要文の吹き出し */
   private tipEl: HTMLElement | null = null;
+  /** 出ている（またはこれから出す）吹き出しの記事と、中身を差し替える処理 */
+  private tipPath = "";
+  private tipFill: (() => void) | null = null;
   /** キーで選んでいるカードの吹き出しを出す関数 */
   private focusTip: (() => void) | null = null;
   private tipTimer = 0;
@@ -157,6 +160,12 @@ export class ReaderView extends ItemView {
     this.scope.register(null, null, (e) => (this.onKey(e) ? false : undefined));
     this.registerDomEvent(this.contentEl, "paste", (e) => this.onPaste(e));
     this.registerEvent(this.plugin.store.on("changed", this.scheduleRender));
+    // 概要文（またはその訳）があとから届いたら、出ている吹き出しの中身だけを替える
+    this.registerEvent(
+      this.plugin.store.on("summary", (path) => {
+        if (path === this.tipPath) this.tipFill?.();
+      }),
+    );
     this.registerEvent(this.plugin.rank.on("ranked", () => this.onRanked()));
     this.resizeObserver = new ResizeObserver(() => {
       const w = this.contentEl.clientWidth;
@@ -865,7 +874,6 @@ export class ReaderView extends ItemView {
         const r = thumb.createDiv({ cls: `feedian-badge feedian-badge-rating is-${a.rating}`, attr: { "aria-label": t(a.rating === "good" ? "card.good" : "card.bad") } });
         setIcon(r, a.rating === "good" ? "thumbs-up" : "thumbs-down");
       }
-      const summary = this.plugin.displaySummary(a);
       const text = card.createDiv("feedian-card-text");
       const shownTitle = this.plugin.displayTitle(a);
       text.createDiv({ cls: "feedian-card-title", text: shownTitle });
@@ -877,7 +885,7 @@ export class ReaderView extends ItemView {
       // 正確な日時（時刻まで）は大きいカードだけ。細長いカードは経過時間か日付で十分
       if (this.plugin.settings.cardStyle !== "compact") age.setAttr("title", formatDateTime(a.published, locale, dateStyle));
       if (a.lang) meta.createSpan({ cls: "feedian-lang", text: a.lang.toUpperCase() });
-      const tip = () => this.showTip(card, { title: shownTitle, summary });
+      const tip = () => this.showTip(card, a);
       // 元の記事を開くアイコン：行の右端に、いつも見えるように置く（画像の上は、印が使う）。カード自体がボタンなので、中にはボタンを入れない
       if (a.url) {
         const original = meta.createSpan({ cls: "feedian-card-original", attr: { role: "button", "aria-label": t("popup.original") } });
@@ -939,8 +947,9 @@ export class ReaderView extends ItemView {
   }
 
   /** 題の全文と概要文の吹き出しを、カードの横の端に少し重ねて（入らなければカードの下か上に）、少し遅れて出す */
-  private showTip(card: HTMLElement, { title, summary }: { title: string; summary: string }): void {
+  private showTip(card: HTMLElement, a: ArticleMeta): void {
     this.hideTip();
+    this.tipPath = a.path;
     const win = card.win;
     this.tipWin = win;
     this.tipTimer = win.setTimeout(() => {
@@ -951,16 +960,28 @@ export class ReaderView extends ItemView {
       if (box && (at.bottom <= box.top || at.top >= box.bottom)) return;
       const tip = card.doc.body.createDiv("feedian-tip");
       tip.toggleClass("is-translucent", this.plugin.settings.tipStyle === "translucent");
-      tip.createDiv({ cls: "feedian-tip-title", text: title });
-      if (summary) tip.createDiv({ cls: "feedian-tip-summary", text: summary });
-      const { left, top, width } = placeTip(at, card.querySelector(".feedian-card-meta")?.getBoundingClientRect().top ?? at.bottom, { width: win.innerWidth, height: win.innerHeight }, (w) => {
-        tip.setCssProps({ "--feedian-tip-width": `${w}px` });
-        return tip.offsetHeight;
-      });
-      tip.setCssProps({ "--feedian-tip-left": `${left}px`, "--feedian-tip-top": `${top}px`, "--feedian-tip-width": `${width}px` });
-      tip.addClass("is-shown");
       this.tipEl = tip;
+      this.tipFill = () => this.fillTip(card, tip, this.plugin.store.get(a.path) ?? a);
+      this.tipFill();
+      tip.addClass("is-shown");
+      // 概要文の無い記事は、本文の冒頭を取りに行く（届いたら "summary" の知らせで差し替わる）
+      void this.plugin.ensureSummary(a.path);
     }, 250);
+  }
+
+  /** 吹き出しの中身を書き、位置を決める */
+  private fillTip(card: HTMLElement, tip: HTMLElement, a: ArticleMeta): void {
+    const win = card.win;
+    const at = card.getBoundingClientRect();
+    const summary = this.plugin.displaySummary(a);
+    tip.empty();
+    tip.createDiv({ cls: "feedian-tip-title", text: this.plugin.displayTitle(a) });
+    if (summary) tip.createDiv({ cls: "feedian-tip-summary", text: summary });
+    const { left, top, width } = placeTip(at, card.querySelector(".feedian-card-meta")?.getBoundingClientRect().top ?? at.bottom, { width: win.innerWidth, height: win.innerHeight }, (w) => {
+      tip.setCssProps({ "--feedian-tip-width": `${w}px` });
+      return tip.offsetHeight;
+    });
+    tip.setCssProps({ "--feedian-tip-left": `${left}px`, "--feedian-tip-top": `${top}px`, "--feedian-tip-width": `${width}px` });
   }
 
   private hideTip(): void {
@@ -968,6 +989,8 @@ export class ReaderView extends ItemView {
     this.tipTimer = 0;
     this.tipEl?.remove();
     this.tipEl = null;
+    this.tipPath = "";
+    this.tipFill = null;
   }
 
   /**

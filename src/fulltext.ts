@@ -8,8 +8,12 @@ import { responseText } from "./charset";
 
 export async function extractFullText(url: string): Promise<string | null> {
   const res = await requestUrl({ url, throw: false });
-  if (res.status >= 400) return null;
-  const doc = new DOMParser().parseFromString(responseText(res), "text/html");
+  return res.status >= 400 ? null : fullTextOf(responseText(res), url);
+}
+
+/** 記事のページの HTML から本文を抜き出す（Markdown）。本文らしいものが無ければ null */
+export function fullTextOf(html: string, url: string): string | null {
+  const doc = new DOMParser().parseFromString(html, "text/html");
   // 相対リンクを記事の URL から解決させる。ページ自身の <base> より先に置く
   doc.head.prepend(doc.head.createEl("base", { attr: { href: url } }));
   const article = new Readability(doc).parse();

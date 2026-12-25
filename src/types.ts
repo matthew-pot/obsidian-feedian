@@ -222,6 +222,8 @@ export interface ArticleMeta {
   /** 記事のページから画像を探したか（"found"・"none"。空ならまだ） */
   thumbPage: string;
   summary: string;
+  /** 要約の無い記事で、本文の冒頭を探したか（"found"：summary は本文の冒頭、"none"：見つからなかった。空ならまだか、フィードの要約がある） */
+  summaryPage: string;
   titleTr: string;
   summaryTr: string;
   /** 訳文（title_tr・summary_tr・本文の訳）の言語。空なら古い記事（言語は記録していない） */
