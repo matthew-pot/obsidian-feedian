@@ -1,5 +1,5 @@
 {
-  "version": "2026-12-21T02:16:14.915Z",
+  "version": "2026-12-28T07:41:14.577Z",
   "feeds": [
     {
       "id": "aljazeera-net-aljazeerarss-a7c186be-1baa-4bd4-9d80-a84db769f",
@@ -18,7 +18,7 @@
       "perDay": 24,
       "status": "trial",
       "addedAt": "2026-12-13",
-      "lastPublished": "2026-12-20",
+      "lastPublished": "2026-12-28",
       "failures": 0
     },
     {
@@ -39,7 +39,7 @@
       "perDay": 24,
       "status": "trial",
       "addedAt": "2026-12-13",
-      "lastPublished": "2026-12-20",
+      "lastPublished": "2026-12-28",
       "failures": 0
     },
     {
@@ -57,10 +57,10 @@
         "business"
       ],
       "fulltext": "page",
-      "perDay": 7.3,
+      "perDay": 4.5,
       "status": "trial",
       "addedAt": "2026-12-14",
-      "lastPublished": "2026-12-19",
+      "lastPublished": "2026-12-28",
       "failures": 0
     },
     {
@@ -77,10 +77,10 @@
         "domestic-politics"
       ],
       "fulltext": "page",
-      "perDay": 21.5,
+      "perDay": 7.5,
       "status": "trial",
       "addedAt": "2026-12-14",
-      "lastPublished": "2026-12-19",
+      "lastPublished": "2026-12-28",
       "failures": 0
     },
     {
@@ -101,7 +101,7 @@
       "status": "trial",
       "addedAt": "2026-12-13",
       "lastPublished": "2026-12-19",
-      "failures": 0,
+      "failures": 1,
       "blockedIn": [
         "CN"
       ]
@@ -124,7 +124,7 @@
       "status": "trial",
       "addedAt": "2026-12-13",
       "lastPublished": "2026-12-19",
-      "failures": 0,
+      "failures": 1,
       "blockedIn": [
         "CN"
       ]
@@ -147,7 +147,7 @@
       "status": "trial",
       "addedAt": "2026-12-13",
       "lastPublished": "2026-12-20",
-      "failures": 0,
+      "failures": 1,
       "blockedIn": [
         "CN"
       ]
@@ -192,7 +192,7 @@
       "perDay": 24,
       "status": "trial",
       "addedAt": "2026-12-13",
-      "lastPublished": "2026-12-20",
+      "lastPublished": "2026-12-28",
       "failures": 0
     },
     {
@@ -217,6 +217,881 @@
     },
     {
       "id": "bing-com-news-search",
+      "url": "https://www.bing.com/news/search?q=site%3Ahbr.org&format=rss&mkt=en-US&qft=sortbydate%3D%221%22",
+      "title": "Harvard Business Review",
+      "siteUrl": "https://www.hbr.org/",
+      "lang": "en",
+      "region": "",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "management"
+      ],
+      "fulltext": "none",
+      "perDay": 1.4,
+      "status": "trial",
+      "addedAt": "2026-12-20",
+      "lastPublished": "2026-12-24",
+      "failures": 0
+    },
+    {
+      "id": "bing-com-news-search",
+      "url": "https://www.bing.com/news/search?q=site%3Anationalgeographic.com&format=rss&mkt=en-US&qft=sortbydate%3D%221%22",
+      "title": "National Geographic",
+      "siteUrl": "https://www.nationalgeographic.com/",
+      "lang": "en",
+      "region": "",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "science",
+        "nature"
+      ],
+      "fulltext": "none",
+      "perDay": 5.2,
+      "status": "trial",
+      "addedAt": "2026-12-20",
+      "lastPublished": "2026-12-27",
+      "failures": 0
+    },
+    {
+      "id": "bing-com-news-search",
+      "url": "https://www.bing.com/news/search?q=site%3Amedicalnewstoday.com&format=rss&mkt=en-US&qft=sortbydate%3D%221%22",
+      "title": "Medical News Today",
+      "siteUrl": "https://www.medicalnewstoday.com/",
+      "lang": "en",
+      "region": "",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "health"
+      ],
+      "fulltext": "none",
+      "perDay": 0.7,
+      "status": "trial",
+      "addedAt": "2026-12-20",
+      "lastPublished": "2026-12-26",
+      "failures": 0
+    },
+    {
+      "id": "bing-com-news-search",
+      "url": "https://www.bing.com/news/search?q=site%3Ahealthline.com&format=rss&mkt=en-US&qft=sortbydate%3D%221%22",
+      "title": "Healthline",
+      "siteUrl": "https://www.healthline.com/",
+      "lang": "en",
+      "region": "",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "health"
+      ],
+      "fulltext": "none",
+      "perDay": 0,
+      "status": "trial",
+      "addedAt": "2026-12-20",
+      "lastPublished": "2026-12-25",
+      "failures": 0
+    },
+    {
+      "id": "bing-com-news-search",
+      "url": "https://www.bing.com/news/search?q=site%3Apsychologytoday.com&format=rss&mkt=en-US&qft=sortbydate%3D%221%22",
+      "title": "Psychology Today",
+      "siteUrl": "https://www.psychologytoday.com/",
+      "lang": "en",
+      "region": "",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "psychology"
+      ],
+      "fulltext": "none",
+      "perDay": 11,
+      "status": "trial",
+      "addedAt": "2026-12-20",
+      "lastPublished": "2026-12-27",
+      "failures": 0
+    },
+    {
+      "id": "bing-com-news-search",
+      "url": "https://www.bing.com/news/search?q=site%3Anhl.com&format=rss&mkt=en-US&qft=sortbydate%3D%221%22",
+      "title": "NHL",
+      "siteUrl": "https://www.nhl.com/",
+      "lang": "en",
+      "region": "US",
+      "kind": "article",
+      "nature": "official",
+      "tags": [
+        "sports",
+        "ice-hockey"
+      ],
+      "fulltext": "none",
+      "perDay": 11,
+      "status": "trial",
+      "addedAt": "2026-12-20",
+      "lastPublished": "2026-12-27",
+      "failures": 0
+    },
+    {
+      "id": "bing-com-news-search",
+      "url": "https://www.bing.com/news/search?q=site%3Anba.com&format=rss&mkt=en-US&qft=sortbydate%3D%221%22",
+      "title": "NBA",
+      "siteUrl": "https://www.nba.com/",
+      "lang": "en",
+      "region": "US",
+      "kind": "article",
+      "nature": "official",
+      "tags": [
+        "basketball"
+      ],
+      "fulltext": "none",
+      "perDay": 11,
+      "status": "trial",
+      "addedAt": "2026-12-20",
+      "lastPublished": "2026-12-27",
+      "failures": 0
+    },
+    {
+      "id": "bing-com-news-search",
+      "url": "https://www.bing.com/news/search?q=site%3Amlb.com&format=rss&mkt=en-US&qft=sortbydate%3D%221%22",
+      "title": "MLB",
+      "siteUrl": "https://www.mlb.com/",
+      "lang": "en",
+      "region": "US",
+      "kind": "article",
+      "nature": "official",
+      "tags": [
+        "baseball"
+      ],
+      "fulltext": "none",
+      "perDay": 3.4,
+      "status": "trial",
+      "addedAt": "2026-12-20",
+      "lastPublished": "2026-12-27",
+      "failures": 0
+    },
+    {
+      "id": "bing-com-news-search",
+      "url": "https://www.bing.com/news/search?q=site%3Anfl.com&format=rss&mkt=en-US&qft=sortbydate%3D%221%22",
+      "title": "NFL",
+      "siteUrl": "https://www.nfl.com/",
+      "lang": "en",
+      "region": "US",
+      "kind": "article",
+      "nature": "official",
+      "tags": [
+        "sports",
+        "american-football"
+      ],
+      "fulltext": "none",
+      "perDay": 9,
+      "status": "trial",
+      "addedAt": "2026-12-20",
+      "lastPublished": "2026-12-27",
+      "failures": 0
+    },
+    {
+      "id": "bing-com-news-search",
+      "url": "https://www.bing.com/news/search?q=site%3Amlssoccer.com&format=rss&mkt=en-US&qft=sortbydate%3D%221%22",
+      "title": "MLSsoccer.com",
+      "siteUrl": "https://www.mlssoccer.com/",
+      "lang": "en",
+      "region": "US",
+      "kind": "article",
+      "nature": "official",
+      "tags": [
+        "football"
+      ],
+      "fulltext": "none",
+      "perDay": 0.4,
+      "status": "trial",
+      "addedAt": "2026-12-20",
+      "lastPublished": "2026-12-23",
+      "failures": 0
+    },
+    {
+      "id": "bing-com-news-search",
+      "url": "https://www.bing.com/news/search?q=site%3Apremierleague.com&format=rss&mkt=en-US&qft=sortbydate%3D%221%22",
+      "title": "Premier League",
+      "siteUrl": "https://www.premierleague.com/",
+      "lang": "en",
+      "region": "GB",
+      "kind": "article",
+      "nature": "official",
+      "tags": [
+        "football"
+      ],
+      "fulltext": "none",
+      "perDay": 2.7,
+      "status": "trial",
+      "addedAt": "2026-12-20",
+      "lastPublished": "2026-12-27",
+      "failures": 0
+    },
+    {
+      "id": "bing-com-news-search",
+      "url": "https://www.bing.com/news/search?q=site%3Auefa.com&format=rss&mkt=en-US&qft=sortbydate%3D%221%22",
+      "title": "UEFA",
+      "siteUrl": "https://www.uefa.com/",
+      "lang": "en",
+      "region": "",
+      "kind": "article",
+      "nature": "official",
+      "tags": [
+        "football"
+      ],
+      "fulltext": "none",
+      "perDay": 2.8,
+      "status": "trial",
+      "addedAt": "2026-12-20",
+      "lastPublished": "2026-12-22",
+      "failures": 0
+    },
+    {
+      "id": "bing-com-news-search",
+      "url": "https://www.bing.com/news/search?q=site%3Afifa.com&format=rss&mkt=en-US&qft=sortbydate%3D%221%22",
+      "title": "FIFA",
+      "siteUrl": "https://www.fifa.com/",
+      "lang": "en",
+      "region": "",
+      "kind": "article",
+      "nature": "official",
+      "tags": [
+        "football"
+      ],
+      "fulltext": "none",
+      "perDay": 3.8,
+      "status": "trial",
+      "addedAt": "2026-12-20",
+      "lastPublished": "2026-12-27",
+      "failures": 0
+    },
+    {
+      "id": "bing-com-news-search",
+      "url": "https://www.bing.com/news/search?q=site%3Awtatennis.com&format=rss&mkt=en-US&qft=sortbydate%3D%221%22",
+      "title": "WTA Tennis",
+      "siteUrl": "https://www.wtatennis.com/",
+      "lang": "en",
+      "region": "",
+      "kind": "article",
+      "nature": "official",
+      "tags": [
+        "tennis"
+      ],
+      "fulltext": "none",
+      "perDay": 3.8,
+      "status": "trial",
+      "addedAt": "2026-12-20",
+      "lastPublished": "2026-12-23",
+      "failures": 0
+    },
+    {
+      "id": "bing-com-news-search",
+      "url": "https://www.bing.com/news/search?q=site%3Apgatour.com&format=rss&mkt=en-US&qft=sortbydate%3D%221%22",
+      "title": "PGA TOUR",
+      "siteUrl": "https://www.pgatour.com/",
+      "lang": "en",
+      "region": "US",
+      "kind": "article",
+      "nature": "official",
+      "tags": [
+        "sports",
+        "golf"
+      ],
+      "fulltext": "none",
+      "perDay": 1.6,
+      "status": "trial",
+      "addedAt": "2026-12-20",
+      "lastPublished": "2026-12-27",
+      "failures": 0
+    },
+    {
+      "id": "bing-com-news-search",
+      "url": "https://www.bing.com/news/search?q=site%3Alpga.com&format=rss&mkt=en-US&qft=sortbydate%3D%221%22",
+      "title": "LPGA",
+      "siteUrl": "https://www.lpga.com/",
+      "lang": "en",
+      "region": "",
+      "kind": "article",
+      "nature": "official",
+      "tags": [
+        "sports",
+        "golf"
+      ],
+      "fulltext": "none",
+      "perDay": 0.5,
+      "status": "trial",
+      "addedAt": "2026-12-20",
+      "lastPublished": "2026-12-22",
+      "failures": 0
+    },
+    {
+      "id": "bing-com-news-search",
+      "url": "https://www.bing.com/news/search?q=site%3Agolfdigest.com&format=rss&mkt=en-US&qft=sortbydate%3D%221%22",
+      "title": "Golf Digest",
+      "siteUrl": "https://www.golfdigest.com/",
+      "lang": "en",
+      "region": "",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "sports",
+        "golf"
+      ],
+      "fulltext": "none",
+      "perDay": 2.5,
+      "status": "trial",
+      "addedAt": "2026-12-20",
+      "lastPublished": "2026-12-27",
+      "failures": 0
+    },
+    {
+      "id": "bing-com-news-search",
+      "url": "https://www.bing.com/news/search?q=site%3Aindycar.com&format=rss&mkt=en-US&qft=sortbydate%3D%221%22",
+      "title": "IndyCar",
+      "siteUrl": "https://www.indycar.com/",
+      "lang": "en",
+      "region": "US",
+      "kind": "article",
+      "nature": "official",
+      "tags": [
+        "motorsport"
+      ],
+      "fulltext": "none",
+      "perDay": 1.2,
+      "status": "trial",
+      "addedAt": "2026-12-20",
+      "lastPublished": "2026-12-26",
+      "failures": 0
+    },
+    {
+      "id": "bing-com-news-search",
+      "url": "https://www.bing.com/news/search?q=site%3Anascar.com&format=rss&mkt=en-US&qft=sortbydate%3D%221%22",
+      "title": "NASCAR",
+      "siteUrl": "https://www.nascar.com/",
+      "lang": "en",
+      "region": "US",
+      "kind": "article",
+      "nature": "official",
+      "tags": [
+        "motorsport"
+      ],
+      "fulltext": "none",
+      "perDay": 1.1,
+      "status": "trial",
+      "addedAt": "2026-12-20",
+      "lastPublished": "2026-12-27",
+      "failures": 0
+    },
+    {
+      "id": "bing-com-news-search",
+      "url": "https://www.bing.com/news/search?q=site%3Amotogp.com&format=rss&mkt=en-US&qft=sortbydate%3D%221%22",
+      "title": "MotoGP",
+      "siteUrl": "https://www.motogp.com/",
+      "lang": "en",
+      "region": "",
+      "kind": "article",
+      "nature": "official",
+      "tags": [
+        "motorsport"
+      ],
+      "fulltext": "none",
+      "perDay": 0.3,
+      "status": "trial",
+      "addedAt": "2026-12-20",
+      "lastPublished": "2026-12-22",
+      "failures": 0
+    },
+    {
+      "id": "bing-com-news-search",
+      "url": "https://www.bing.com/news/search?q=site%3Abwfbadminton.com&format=rss&mkt=en-US&qft=sortbydate%3D%221%22",
+      "title": "BWF Badminton",
+      "siteUrl": "https://www.bwfbadminton.com/",
+      "lang": "en",
+      "region": "",
+      "kind": "article",
+      "nature": "official",
+      "tags": [
+        "sports",
+        "badminton"
+      ],
+      "fulltext": "none",
+      "perDay": 0.9,
+      "status": "trial",
+      "addedAt": "2026-12-20",
+      "lastPublished": "2026-12-26",
+      "failures": 0
+    },
+    {
+      "id": "bing-com-news-search",
+      "url": "https://www.bing.com/news/search?q=site%3Acricket.com.au&format=rss&mkt=en-US&qft=sortbydate%3D%221%22",
+      "title": "cricket.com.au",
+      "siteUrl": "https://www.cricket.com.au/",
+      "lang": "en",
+      "region": "AU",
+      "kind": "article",
+      "nature": "official",
+      "tags": [
+        "cricket"
+      ],
+      "fulltext": "none",
+      "perDay": 11,
+      "status": "trial",
+      "addedAt": "2026-12-20",
+      "lastPublished": "2026-12-27",
+      "failures": 0
+    },
+    {
+      "id": "bing-com-news-search",
+      "url": "https://www.bing.com/news/search?q=site%3Ainvestopedia.com&format=rss&mkt=en-US&qft=sortbydate%3D%221%22",
+      "title": "Investopedia",
+      "siteUrl": "https://www.investopedia.com/",
+      "lang": "en",
+      "region": "US",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "investing",
+        "personal-finance"
+      ],
+      "fulltext": "none",
+      "perDay": 2.6,
+      "status": "trial",
+      "addedAt": "2026-12-20",
+      "lastPublished": "2026-12-27",
+      "failures": 0
+    },
+    {
+      "id": "bing-com-news-search",
+      "url": "https://www.bing.com/news/search?q=site%3Ainc.com&format=rss&mkt=en-US&qft=sortbydate%3D%221%22",
+      "title": "Inc.",
+      "siteUrl": "https://www.inc.com/",
+      "lang": "en",
+      "region": "",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "startups",
+        "management"
+      ],
+      "fulltext": "none",
+      "perDay": 11,
+      "status": "trial",
+      "addedAt": "2026-12-20",
+      "lastPublished": "2026-12-27",
+      "failures": 0
+    },
+    {
+      "id": "bing-com-news-search",
+      "url": "https://www.bing.com/news/search?q=site%3Aentrepreneur.com&format=rss&mkt=en-US&qft=sortbydate%3D%221%22",
+      "title": "Entrepreneur",
+      "siteUrl": "https://www.entrepreneur.com/",
+      "lang": "en",
+      "region": "",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "startups"
+      ],
+      "fulltext": "none",
+      "perDay": 5.5,
+      "status": "trial",
+      "addedAt": "2026-12-20",
+      "lastPublished": "2026-12-27",
+      "failures": 0
+    },
+    {
+      "id": "bing-com-news-search",
+      "url": "https://www.bing.com/news/search?q=site%3Acoindesk.com&format=rss&mkt=en-US&qft=sortbydate%3D%221%22",
+      "title": "CoinDesk",
+      "siteUrl": "https://www.coindesk.com/",
+      "lang": "en",
+      "region": "",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "crypto"
+      ],
+      "fulltext": "none",
+      "perDay": 2.6,
+      "status": "trial",
+      "addedAt": "2026-12-20",
+      "lastPublished": "2026-12-27",
+      "failures": 0
+    },
+    {
+      "id": "bing-com-news-search",
+      "url": "https://www.bing.com/news/search?q=site%3Achronicle.com&format=rss&mkt=en-US&qft=sortbydate%3D%221%22",
+      "title": "The Chronicle of Higher Education",
+      "siteUrl": "https://www.chronicle.com/",
+      "lang": "en",
+      "region": "US",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "higher-ed"
+      ],
+      "fulltext": "none",
+      "perDay": 1.4,
+      "status": "trial",
+      "addedAt": "2026-12-20",
+      "lastPublished": "2026-12-22",
+      "failures": 0
+    },
+    {
+      "id": "bing-com-news-search",
+      "url": "https://www.bing.com/news/search?q=site%3Atimeshighereducation.com&format=rss&mkt=en-US&qft=sortbydate%3D%221%22",
+      "title": "Times Higher Education",
+      "siteUrl": "https://www.timeshighereducation.com/",
+      "lang": "en",
+      "region": "",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "higher-ed"
+      ],
+      "fulltext": "none",
+      "perDay": 2.2,
+      "status": "trial",
+      "addedAt": "2026-12-20",
+      "lastPublished": "2026-12-27",
+      "failures": 0
+    },
+    {
+      "id": "bing-com-news-search",
+      "url": "https://www.bing.com/news/search?q=site%3Aimf.org&format=rss&mkt=en-US&qft=sortbydate%3D%221%22",
+      "title": "International Monetary Fund",
+      "siteUrl": "https://www.imf.org/",
+      "lang": "en",
+      "region": "",
+      "kind": "article",
+      "nature": "official",
+      "tags": [
+        "economics"
+      ],
+      "fulltext": "none",
+      "perDay": 5.5,
+      "status": "trial",
+      "addedAt": "2026-12-20",
+      "lastPublished": "2026-12-22",
+      "failures": 0
+    },
+    {
+      "id": "bing-com-news-search",
+      "url": "https://www.bing.com/news/search?q=site%3Aoecd.org&format=rss&mkt=en-US&qft=sortbydate%3D%221%22",
+      "title": "OECD",
+      "siteUrl": "https://www.oecd.org/",
+      "lang": "en",
+      "region": "",
+      "kind": "article",
+      "nature": "official",
+      "tags": [
+        "economics"
+      ],
+      "fulltext": "none",
+      "perDay": 1.2,
+      "status": "trial",
+      "addedAt": "2026-12-20",
+      "lastPublished": "2026-12-23",
+      "failures": 0
+    },
+    {
+      "id": "bing-com-news-search",
+      "url": "https://www.bing.com/news/search?q=site%3Afrieze.com&format=rss&mkt=en-US&qft=sortbydate%3D%221%22",
+      "title": "Frieze",
+      "siteUrl": "https://www.frieze.com/",
+      "lang": "en",
+      "region": "",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "design-art",
+        "contemporary-art"
+      ],
+      "fulltext": "none",
+      "perDay": 0.2,
+      "status": "trial",
+      "addedAt": "2026-12-20",
+      "lastPublished": "2026-12-17",
+      "failures": 0
+    },
+    {
+      "id": "bing-com-news-search",
+      "url": "https://www.bing.com/news/search?q=site%3Akerrang.com&format=rss&mkt=en-US&qft=sortbydate%3D%221%22",
+      "title": "Kerrang!",
+      "siteUrl": "https://www.kerrang.com/",
+      "lang": "en",
+      "region": "",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "music",
+        "metal-punk"
+      ],
+      "fulltext": "none",
+      "perDay": 1.4,
+      "status": "trial",
+      "addedAt": "2026-12-20",
+      "lastPublished": "2026-12-22",
+      "failures": 0
+    },
+    {
+      "id": "bing-com-news-search",
+      "url": "https://www.bing.com/news/search?q=site%3Agramophone.co.uk&format=rss&mkt=en-US&qft=sortbydate%3D%221%22",
+      "title": "Gramophone",
+      "siteUrl": "https://www.gramophone.co.uk/",
+      "lang": "en",
+      "region": "",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "music",
+        "classical-music"
+      ],
+      "fulltext": "none",
+      "perDay": 0.2,
+      "status": "trial",
+      "addedAt": "2026-12-20",
+      "lastPublished": "2026-12-27",
+      "failures": 0
+    },
+    {
+      "id": "bing-com-news-search",
+      "url": "https://www.bing.com/news/search?q=site%3Adaily.bandcamp.com&format=rss&mkt=en-US&qft=sortbydate%3D%221%22",
+      "title": "Bandcamp Daily",
+      "siteUrl": "https://daily.bandcamp.com/",
+      "lang": "en",
+      "region": "",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "music"
+      ],
+      "fulltext": "none",
+      "perDay": 0.5,
+      "status": "trial",
+      "addedAt": "2026-12-20",
+      "lastPublished": "2026-12-18",
+      "failures": 0
+    },
+    {
+      "id": "bing-com-news-search",
+      "url": "https://www.bing.com/news/search?q=site%3Adownbeat.com&format=rss&mkt=en-US&qft=sortbydate%3D%221%22",
+      "title": "DownBeat",
+      "siteUrl": "https://www.downbeat.com/",
+      "lang": "en",
+      "region": "",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "music",
+        "jazz"
+      ],
+      "fulltext": "none",
+      "perDay": 0.3,
+      "status": "trial",
+      "addedAt": "2026-12-20",
+      "lastPublished": "2026-12-21",
+      "failures": 0
+    },
+    {
+      "id": "bing-com-news-search",
+      "url": "https://www.bing.com/news/search?q=site%3Ajazzwise.com&format=rss&mkt=en-US&qft=sortbydate%3D%221%22",
+      "title": "Jazzwise",
+      "siteUrl": "https://www.jazzwise.com/",
+      "lang": "en",
+      "region": "",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "music",
+        "jazz"
+      ],
+      "fulltext": "none",
+      "perDay": 0.1,
+      "status": "trial",
+      "addedAt": "2026-12-20",
+      "lastPublished": "2026-12-17",
+      "failures": 0
+    },
+    {
+      "id": "bing-com-news-search",
+      "url": "https://www.bing.com/news/search?q=site%3Aallkpop.com&format=rss&mkt=en-US&qft=sortbydate%3D%221%22",
+      "title": "allkpop",
+      "siteUrl": "https://www.allkpop.com/",
+      "lang": "en",
+      "region": "",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "music",
+        "k-pop"
+      ],
+      "fulltext": "none",
+      "perDay": 11,
+      "status": "trial",
+      "addedAt": "2026-12-20",
+      "lastPublished": "2026-12-27",
+      "failures": 0
+    },
+    {
+      "id": "bing-com-news-search",
+      "url": "https://www.bing.com/news/search?q=site%3Atravelandleisure.com&format=rss&mkt=en-US&qft=sortbydate%3D%221%22",
+      "title": "Travel + Leisure",
+      "siteUrl": "https://www.travelandleisure.com/",
+      "lang": "en",
+      "region": "",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "travel"
+      ],
+      "fulltext": "none",
+      "perDay": 11,
+      "status": "trial",
+      "addedAt": "2026-12-20",
+      "lastPublished": "2026-12-27",
+      "failures": 0
+    },
+    {
+      "id": "bing-com-news-search",
+      "url": "https://www.bing.com/news/search?q=site%3Ainstyle.com&format=rss&mkt=en-US&qft=sortbydate%3D%221%22",
+      "title": "InStyle",
+      "siteUrl": "https://www.instyle.com/",
+      "lang": "en",
+      "region": "",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "fashion-beauty",
+        "beauty"
+      ],
+      "fulltext": "none",
+      "perDay": 11,
+      "status": "trial",
+      "addedAt": "2026-12-20",
+      "lastPublished": "2026-12-27",
+      "failures": 0
+    },
+    {
+      "id": "bing-com-news-search",
+      "url": "https://www.bing.com/news/search?q=site%3Adpreview.com&format=rss&mkt=en-US&qft=sortbydate%3D%221%22",
+      "title": "DPReview",
+      "siteUrl": "https://www.dpreview.com/",
+      "lang": "en",
+      "region": "",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "photography"
+      ],
+      "fulltext": "none",
+      "perDay": 1.4,
+      "status": "trial",
+      "addedAt": "2026-12-20",
+      "lastPublished": "2026-12-27",
+      "failures": 0
+    },
+    {
+      "id": "bing-com-news-search",
+      "url": "https://www.bing.com/news/search?q=site%3Ahltv.org&format=rss&mkt=en-US&qft=sortbydate%3D%221%22",
+      "title": "HLTV",
+      "siteUrl": "https://www.hltv.org/",
+      "lang": "en",
+      "region": "",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "esports"
+      ],
+      "fulltext": "none",
+      "perDay": 1.2,
+      "status": "trial",
+      "addedAt": "2026-12-20",
+      "lastPublished": "2026-12-27",
+      "failures": 0
+    },
+    {
+      "id": "bing-com-news-search",
+      "url": "https://www.bing.com/news/search?q=site%3Amotorcyclenews.com&format=rss&mkt=en-US&qft=sortbydate%3D%221%22",
+      "title": "Motorcycle News (MCN)",
+      "siteUrl": "https://www.motorcyclenews.com/",
+      "lang": "en",
+      "region": "",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "lifestyle",
+        "motorcycles"
+      ],
+      "fulltext": "none",
+      "perDay": 1.9,
+      "status": "trial",
+      "addedAt": "2026-12-20",
+      "lastPublished": "2026-12-27",
+      "failures": 0
+    },
+    {
+      "id": "bing-com-news-search",
+      "url": "https://www.bing.com/news/search?q=site%3Abikeradar.com&format=rss&mkt=en-US&qft=sortbydate%3D%221%22",
+      "title": "BikeRadar",
+      "siteUrl": "https://www.bikeradar.com/",
+      "lang": "en",
+      "region": "",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "lifestyle",
+        "bicycles"
+      ],
+      "fulltext": "none",
+      "perDay": 1.4,
+      "status": "trial",
+      "addedAt": "2026-12-20",
+      "lastPublished": "2026-12-27",
+      "failures": 0
+    },
+    {
+      "id": "bing-com-news-search",
+      "url": "https://www.bing.com/news/search?q=site%3Achemistryworld.com&format=rss&mkt=en-US&qft=sortbydate%3D%221%22",
+      "title": "Chemistry World",
+      "siteUrl": "https://www.chemistryworld.com/",
+      "lang": "en",
+      "region": "",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "science",
+        "chemistry"
+      ],
+      "fulltext": "none",
+      "perDay": 1.8,
+      "status": "trial",
+      "addedAt": "2026-12-20",
+      "lastPublished": "2026-12-21",
+      "failures": 0
+    },
+    {
+      "id": "bing-com-news-search",
+      "url": "https://www.bing.com/news/search?q=site%3Aworldwildlife.org&format=rss&mkt=en-US&qft=sortbydate%3D%221%22",
+      "title": "World Wildlife Fund",
+      "siteUrl": "https://www.worldwildlife.org/",
+      "lang": "en",
+      "region": "",
+      "kind": "article",
+      "nature": "official",
+      "tags": [
+        "environment",
+        "nature"
+      ],
+      "fulltext": "none",
+      "perDay": 0.1,
+      "status": "trial",
+      "addedAt": "2026-12-20",
+      "lastPublished": "2026-12-23",
+      "failures": 0
+    },
+    {
+      "id": "bing-com-news-search",
       "url": "https://www.bing.com/news/search?q=site%3Aicc-cricket.com&format=rss&mkt=en-US&qft=sortbydate%3D%221%22",
       "title": "International Cricket Council",
       "siteUrl": "https://www.icc-cricket.com/",
@@ -229,10 +1104,10 @@
         "cricket"
       ],
       "fulltext": "none",
-      "perDay": 5.5,
+      "perDay": 4.4,
       "status": "trial",
       "addedAt": "2026-12-20",
-      "lastPublished": "2026-12-20",
+      "lastPublished": "2026-12-27",
       "failures": 0
     },
     {
@@ -248,10 +1123,10 @@
         "sports"
       ],
       "fulltext": "none",
-      "perDay": 1,
+      "perDay": 0.9,
       "status": "trial",
       "addedAt": "2026-12-20",
-      "lastPublished": "2026-12-18",
+      "lastPublished": "2026-12-22",
       "failures": 0
     },
     {
@@ -288,10 +1163,10 @@
         "handball"
       ],
       "fulltext": "none",
-      "perDay": 11,
+      "perDay": 3.5,
       "status": "trial",
       "addedAt": "2026-12-20",
-      "lastPublished": "2026-12-19",
+      "lastPublished": "2026-12-22",
       "failures": 0
     },
     {
@@ -312,881 +1187,6 @@
       "status": "trial",
       "addedAt": "2026-12-20",
       "lastPublished": "2026-12-18",
-      "failures": 0
-    },
-    {
-      "id": "bing-com-news-search",
-      "url": "https://www.bing.com/news/search?q=site%3Ahbr.org&format=rss&mkt=en-US&qft=sortbydate%3D%221%22",
-      "title": "Harvard Business Review",
-      "siteUrl": "https://www.hbr.org/",
-      "lang": "en",
-      "region": "",
-      "kind": "article",
-      "nature": "media",
-      "tags": [
-        "management"
-      ],
-      "fulltext": "none",
-      "perDay": 5.5,
-      "status": "trial",
-      "addedAt": "2026-12-20",
-      "lastPublished": "2026-12-18",
-      "failures": 0
-    },
-    {
-      "id": "bing-com-news-search",
-      "url": "https://www.bing.com/news/search?q=site%3Anationalgeographic.com&format=rss&mkt=en-US&qft=sortbydate%3D%221%22",
-      "title": "National Geographic",
-      "siteUrl": "https://www.nationalgeographic.com/",
-      "lang": "en",
-      "region": "",
-      "kind": "article",
-      "nature": "media",
-      "tags": [
-        "science",
-        "nature"
-      ],
-      "fulltext": "none",
-      "perDay": 7.3,
-      "status": "trial",
-      "addedAt": "2026-12-20",
-      "lastPublished": "2026-12-19",
-      "failures": 0
-    },
-    {
-      "id": "bing-com-news-search",
-      "url": "https://www.bing.com/news/search?q=site%3Amedicalnewstoday.com&format=rss&mkt=en-US&qft=sortbydate%3D%221%22",
-      "title": "Medical News Today",
-      "siteUrl": "https://www.medicalnewstoday.com/",
-      "lang": "en",
-      "region": "",
-      "kind": "article",
-      "nature": "media",
-      "tags": [
-        "health"
-      ],
-      "fulltext": "none",
-      "perDay": 0.7,
-      "status": "trial",
-      "addedAt": "2026-12-20",
-      "lastPublished": "2026-12-18",
-      "failures": 0
-    },
-    {
-      "id": "bing-com-news-search",
-      "url": "https://www.bing.com/news/search?q=site%3Ahealthline.com&format=rss&mkt=en-US&qft=sortbydate%3D%221%22",
-      "title": "Healthline",
-      "siteUrl": "https://www.healthline.com/",
-      "lang": "en",
-      "region": "",
-      "kind": "article",
-      "nature": "media",
-      "tags": [
-        "health"
-      ],
-      "fulltext": "none",
-      "perDay": 1.1,
-      "status": "trial",
-      "addedAt": "2026-12-20",
-      "lastPublished": "2026-12-18",
-      "failures": 0
-    },
-    {
-      "id": "bing-com-news-search",
-      "url": "https://www.bing.com/news/search?q=site%3Apsychologytoday.com&format=rss&mkt=en-US&qft=sortbydate%3D%221%22",
-      "title": "Psychology Today",
-      "siteUrl": "https://www.psychologytoday.com/",
-      "lang": "en",
-      "region": "",
-      "kind": "article",
-      "nature": "media",
-      "tags": [
-        "psychology"
-      ],
-      "fulltext": "none",
-      "perDay": 11,
-      "status": "trial",
-      "addedAt": "2026-12-20",
-      "lastPublished": "2026-12-19",
-      "failures": 0
-    },
-    {
-      "id": "bing-com-news-search",
-      "url": "https://www.bing.com/news/search?q=site%3Anhl.com&format=rss&mkt=en-US&qft=sortbydate%3D%221%22",
-      "title": "NHL",
-      "siteUrl": "https://www.nhl.com/",
-      "lang": "en",
-      "region": "US",
-      "kind": "article",
-      "nature": "official",
-      "tags": [
-        "sports",
-        "ice-hockey"
-      ],
-      "fulltext": "none",
-      "perDay": 11,
-      "status": "trial",
-      "addedAt": "2026-12-20",
-      "lastPublished": "2026-12-19",
-      "failures": 0
-    },
-    {
-      "id": "bing-com-news-search",
-      "url": "https://www.bing.com/news/search?q=site%3Anba.com&format=rss&mkt=en-US&qft=sortbydate%3D%221%22",
-      "title": "NBA",
-      "siteUrl": "https://www.nba.com/",
-      "lang": "en",
-      "region": "US",
-      "kind": "article",
-      "nature": "official",
-      "tags": [
-        "basketball"
-      ],
-      "fulltext": "none",
-      "perDay": 11,
-      "status": "trial",
-      "addedAt": "2026-12-20",
-      "lastPublished": "2026-12-19",
-      "failures": 0
-    },
-    {
-      "id": "bing-com-news-search",
-      "url": "https://www.bing.com/news/search?q=site%3Amlb.com&format=rss&mkt=en-US&qft=sortbydate%3D%221%22",
-      "title": "MLB",
-      "siteUrl": "https://www.mlb.com/",
-      "lang": "en",
-      "region": "US",
-      "kind": "article",
-      "nature": "official",
-      "tags": [
-        "baseball"
-      ],
-      "fulltext": "none",
-      "perDay": 9.2,
-      "status": "trial",
-      "addedAt": "2026-12-20",
-      "lastPublished": "2026-12-19",
-      "failures": 0
-    },
-    {
-      "id": "bing-com-news-search",
-      "url": "https://www.bing.com/news/search?q=site%3Anfl.com&format=rss&mkt=en-US&qft=sortbydate%3D%221%22",
-      "title": "NFL",
-      "siteUrl": "https://www.nfl.com/",
-      "lang": "en",
-      "region": "US",
-      "kind": "article",
-      "nature": "official",
-      "tags": [
-        "sports",
-        "american-football"
-      ],
-      "fulltext": "none",
-      "perDay": 11,
-      "status": "trial",
-      "addedAt": "2026-12-20",
-      "lastPublished": "2026-12-19",
-      "failures": 0
-    },
-    {
-      "id": "bing-com-news-search",
-      "url": "https://www.bing.com/news/search?q=site%3Amlssoccer.com&format=rss&mkt=en-US&qft=sortbydate%3D%221%22",
-      "title": "MLSsoccer.com",
-      "siteUrl": "https://www.mlssoccer.com/",
-      "lang": "en",
-      "region": "US",
-      "kind": "article",
-      "nature": "official",
-      "tags": [
-        "football"
-      ],
-      "fulltext": "none",
-      "perDay": 0.5,
-      "status": "trial",
-      "addedAt": "2026-12-20",
-      "lastPublished": "2026-12-18",
-      "failures": 0
-    },
-    {
-      "id": "bing-com-news-search",
-      "url": "https://www.bing.com/news/search?q=site%3Apremierleague.com&format=rss&mkt=en-US&qft=sortbydate%3D%221%22",
-      "title": "Premier League",
-      "siteUrl": "https://www.premierleague.com/",
-      "lang": "en",
-      "region": "GB",
-      "kind": "article",
-      "nature": "official",
-      "tags": [
-        "football"
-      ],
-      "fulltext": "none",
-      "perDay": 0.9,
-      "status": "trial",
-      "addedAt": "2026-12-20",
-      "lastPublished": "2026-12-18",
-      "failures": 0
-    },
-    {
-      "id": "bing-com-news-search",
-      "url": "https://www.bing.com/news/search?q=site%3Auefa.com&format=rss&mkt=en-US&qft=sortbydate%3D%221%22",
-      "title": "UEFA",
-      "siteUrl": "https://www.uefa.com/",
-      "lang": "en",
-      "region": "",
-      "kind": "article",
-      "nature": "official",
-      "tags": [
-        "football"
-      ],
-      "fulltext": "none",
-      "perDay": 10,
-      "status": "trial",
-      "addedAt": "2026-12-20",
-      "lastPublished": "2026-12-18",
-      "failures": 0
-    },
-    {
-      "id": "bing-com-news-search",
-      "url": "https://www.bing.com/news/search?q=site%3Afifa.com&format=rss&mkt=en-US&qft=sortbydate%3D%221%22",
-      "title": "FIFA",
-      "siteUrl": "https://www.fifa.com/",
-      "lang": "en",
-      "region": "",
-      "kind": "article",
-      "nature": "official",
-      "tags": [
-        "football"
-      ],
-      "fulltext": "none",
-      "perDay": 3,
-      "status": "trial",
-      "addedAt": "2026-12-20",
-      "lastPublished": "2026-12-18",
-      "failures": 0
-    },
-    {
-      "id": "bing-com-news-search",
-      "url": "https://www.bing.com/news/search?q=site%3Awtatennis.com&format=rss&mkt=en-US&qft=sortbydate%3D%221%22",
-      "title": "WTA Tennis",
-      "siteUrl": "https://www.wtatennis.com/",
-      "lang": "en",
-      "region": "",
-      "kind": "article",
-      "nature": "official",
-      "tags": [
-        "tennis"
-      ],
-      "fulltext": "none",
-      "perDay": 2.5,
-      "status": "trial",
-      "addedAt": "2026-12-20",
-      "lastPublished": "2026-12-19",
-      "failures": 0
-    },
-    {
-      "id": "bing-com-news-search",
-      "url": "https://www.bing.com/news/search?q=site%3Apgatour.com&format=rss&mkt=en-US&qft=sortbydate%3D%221%22",
-      "title": "PGA TOUR",
-      "siteUrl": "https://www.pgatour.com/",
-      "lang": "en",
-      "region": "US",
-      "kind": "article",
-      "nature": "official",
-      "tags": [
-        "sports",
-        "golf"
-      ],
-      "fulltext": "none",
-      "perDay": 2.1,
-      "status": "trial",
-      "addedAt": "2026-12-20",
-      "lastPublished": "2026-12-19",
-      "failures": 0
-    },
-    {
-      "id": "bing-com-news-search",
-      "url": "https://www.bing.com/news/search?q=site%3Alpga.com&format=rss&mkt=en-US&qft=sortbydate%3D%221%22",
-      "title": "LPGA",
-      "siteUrl": "https://www.lpga.com/",
-      "lang": "en",
-      "region": "",
-      "kind": "article",
-      "nature": "official",
-      "tags": [
-        "sports",
-        "golf"
-      ],
-      "fulltext": "none",
-      "perDay": 1.4,
-      "status": "trial",
-      "addedAt": "2026-12-20",
-      "lastPublished": "2026-12-17",
-      "failures": 0
-    },
-    {
-      "id": "bing-com-news-search",
-      "url": "https://www.bing.com/news/search?q=site%3Agolfdigest.com&format=rss&mkt=en-US&qft=sortbydate%3D%221%22",
-      "title": "Golf Digest",
-      "siteUrl": "https://www.golfdigest.com/",
-      "lang": "en",
-      "region": "",
-      "kind": "article",
-      "nature": "media",
-      "tags": [
-        "sports",
-        "golf"
-      ],
-      "fulltext": "none",
-      "perDay": 7,
-      "status": "trial",
-      "addedAt": "2026-12-20",
-      "lastPublished": "2026-12-19",
-      "failures": 0
-    },
-    {
-      "id": "bing-com-news-search",
-      "url": "https://www.bing.com/news/search?q=site%3Aindycar.com&format=rss&mkt=en-US&qft=sortbydate%3D%221%22",
-      "title": "IndyCar",
-      "siteUrl": "https://www.indycar.com/",
-      "lang": "en",
-      "region": "US",
-      "kind": "article",
-      "nature": "official",
-      "tags": [
-        "motorsport"
-      ],
-      "fulltext": "none",
-      "perDay": 3,
-      "status": "trial",
-      "addedAt": "2026-12-20",
-      "lastPublished": "2026-12-17",
-      "failures": 0
-    },
-    {
-      "id": "bing-com-news-search",
-      "url": "https://www.bing.com/news/search?q=site%3Anascar.com&format=rss&mkt=en-US&qft=sortbydate%3D%221%22",
-      "title": "NASCAR",
-      "siteUrl": "https://www.nascar.com/",
-      "lang": "en",
-      "region": "US",
-      "kind": "article",
-      "nature": "official",
-      "tags": [
-        "motorsport"
-      ],
-      "fulltext": "none",
-      "perDay": 3.6,
-      "status": "trial",
-      "addedAt": "2026-12-20",
-      "lastPublished": "2026-12-19",
-      "failures": 0
-    },
-    {
-      "id": "bing-com-news-search",
-      "url": "https://www.bing.com/news/search?q=site%3Amotogp.com&format=rss&mkt=en-US&qft=sortbydate%3D%221%22",
-      "title": "MotoGP",
-      "siteUrl": "https://www.motogp.com/",
-      "lang": "en",
-      "region": "",
-      "kind": "article",
-      "nature": "official",
-      "tags": [
-        "motorsport"
-      ],
-      "fulltext": "none",
-      "perDay": 1.1,
-      "status": "trial",
-      "addedAt": "2026-12-20",
-      "lastPublished": "2026-12-17",
-      "failures": 0
-    },
-    {
-      "id": "bing-com-news-search",
-      "url": "https://www.bing.com/news/search?q=site%3Abwfbadminton.com&format=rss&mkt=en-US&qft=sortbydate%3D%221%22",
-      "title": "BWF Badminton",
-      "siteUrl": "https://www.bwfbadminton.com/",
-      "lang": "en",
-      "region": "",
-      "kind": "article",
-      "nature": "official",
-      "tags": [
-        "sports",
-        "badminton"
-      ],
-      "fulltext": "none",
-      "perDay": 0.5,
-      "status": "trial",
-      "addedAt": "2026-12-20",
-      "lastPublished": "2026-12-18",
-      "failures": 0
-    },
-    {
-      "id": "bing-com-news-search",
-      "url": "https://www.bing.com/news/search?q=site%3Acricket.com.au&format=rss&mkt=en-US&qft=sortbydate%3D%221%22",
-      "title": "cricket.com.au",
-      "siteUrl": "https://www.cricket.com.au/",
-      "lang": "en",
-      "region": "AU",
-      "kind": "article",
-      "nature": "official",
-      "tags": [
-        "cricket"
-      ],
-      "fulltext": "none",
-      "perDay": 11,
-      "status": "trial",
-      "addedAt": "2026-12-20",
-      "lastPublished": "2026-12-19",
-      "failures": 0
-    },
-    {
-      "id": "bing-com-news-search",
-      "url": "https://www.bing.com/news/search?q=site%3Ainvestopedia.com&format=rss&mkt=en-US&qft=sortbydate%3D%221%22",
-      "title": "Investopedia",
-      "siteUrl": "https://www.investopedia.com/",
-      "lang": "en",
-      "region": "US",
-      "kind": "article",
-      "nature": "media",
-      "tags": [
-        "investing",
-        "personal-finance"
-      ],
-      "fulltext": "none",
-      "perDay": 5.8,
-      "status": "trial",
-      "addedAt": "2026-12-20",
-      "lastPublished": "2026-12-19",
-      "failures": 0
-    },
-    {
-      "id": "bing-com-news-search",
-      "url": "https://www.bing.com/news/search?q=site%3Ainc.com&format=rss&mkt=en-US&qft=sortbydate%3D%221%22",
-      "title": "Inc.",
-      "siteUrl": "https://www.inc.com/",
-      "lang": "en",
-      "region": "",
-      "kind": "article",
-      "nature": "media",
-      "tags": [
-        "startups",
-        "management"
-      ],
-      "fulltext": "none",
-      "perDay": 11,
-      "status": "trial",
-      "addedAt": "2026-12-20",
-      "lastPublished": "2026-12-19",
-      "failures": 0
-    },
-    {
-      "id": "bing-com-news-search",
-      "url": "https://www.bing.com/news/search?q=site%3Aentrepreneur.com&format=rss&mkt=en-US&qft=sortbydate%3D%221%22",
-      "title": "Entrepreneur",
-      "siteUrl": "https://www.entrepreneur.com/",
-      "lang": "en",
-      "region": "",
-      "kind": "article",
-      "nature": "media",
-      "tags": [
-        "startups"
-      ],
-      "fulltext": "none",
-      "perDay": 11,
-      "status": "trial",
-      "addedAt": "2026-12-20",
-      "lastPublished": "2026-12-19",
-      "failures": 0
-    },
-    {
-      "id": "bing-com-news-search",
-      "url": "https://www.bing.com/news/search?q=site%3Acoindesk.com&format=rss&mkt=en-US&qft=sortbydate%3D%221%22",
-      "title": "CoinDesk",
-      "siteUrl": "https://www.coindesk.com/",
-      "lang": "en",
-      "region": "",
-      "kind": "article",
-      "nature": "media",
-      "tags": [
-        "crypto"
-      ],
-      "fulltext": "none",
-      "perDay": 4.1,
-      "status": "trial",
-      "addedAt": "2026-12-20",
-      "lastPublished": "2026-12-19",
-      "failures": 0
-    },
-    {
-      "id": "bing-com-news-search",
-      "url": "https://www.bing.com/news/search?q=site%3Achronicle.com&format=rss&mkt=en-US&qft=sortbydate%3D%221%22",
-      "title": "The Chronicle of Higher Education",
-      "siteUrl": "https://www.chronicle.com/",
-      "lang": "en",
-      "region": "US",
-      "kind": "article",
-      "nature": "media",
-      "tags": [
-        "higher-ed"
-      ],
-      "fulltext": "none",
-      "perDay": 4.3,
-      "status": "trial",
-      "addedAt": "2026-12-20",
-      "lastPublished": "2026-12-17",
-      "failures": 0
-    },
-    {
-      "id": "bing-com-news-search",
-      "url": "https://www.bing.com/news/search?q=site%3Atimeshighereducation.com&format=rss&mkt=en-US&qft=sortbydate%3D%221%22",
-      "title": "Times Higher Education",
-      "siteUrl": "https://www.timeshighereducation.com/",
-      "lang": "en",
-      "region": "",
-      "kind": "article",
-      "nature": "media",
-      "tags": [
-        "higher-ed"
-      ],
-      "fulltext": "none",
-      "perDay": 7,
-      "status": "trial",
-      "addedAt": "2026-12-20",
-      "lastPublished": "2026-12-18",
-      "failures": 0
-    },
-    {
-      "id": "bing-com-news-search",
-      "url": "https://www.bing.com/news/search?q=site%3Aimf.org&format=rss&mkt=en-US&qft=sortbydate%3D%221%22",
-      "title": "International Monetary Fund",
-      "siteUrl": "https://www.imf.org/",
-      "lang": "en",
-      "region": "",
-      "kind": "article",
-      "nature": "official",
-      "tags": [
-        "economics"
-      ],
-      "fulltext": "none",
-      "perDay": 11,
-      "status": "trial",
-      "addedAt": "2026-12-20",
-      "lastPublished": "2026-12-17",
-      "failures": 0
-    },
-    {
-      "id": "bing-com-news-search",
-      "url": "https://www.bing.com/news/search?q=site%3Aoecd.org&format=rss&mkt=en-US&qft=sortbydate%3D%221%22",
-      "title": "OECD",
-      "siteUrl": "https://www.oecd.org/",
-      "lang": "en",
-      "region": "",
-      "kind": "article",
-      "nature": "official",
-      "tags": [
-        "economics"
-      ],
-      "fulltext": "none",
-      "perDay": 2.5,
-      "status": "trial",
-      "addedAt": "2026-12-20",
-      "lastPublished": "2026-12-18",
-      "failures": 0
-    },
-    {
-      "id": "bing-com-news-search",
-      "url": "https://www.bing.com/news/search?q=site%3Afrieze.com&format=rss&mkt=en-US&qft=sortbydate%3D%221%22",
-      "title": "Frieze",
-      "siteUrl": "https://www.frieze.com/",
-      "lang": "en",
-      "region": "",
-      "kind": "article",
-      "nature": "media",
-      "tags": [
-        "design-art",
-        "contemporary-art"
-      ],
-      "fulltext": "none",
-      "perDay": 1.4,
-      "status": "trial",
-      "addedAt": "2026-12-20",
-      "lastPublished": "2026-12-17",
-      "failures": 0
-    },
-    {
-      "id": "bing-com-news-search",
-      "url": "https://www.bing.com/news/search?q=site%3Akerrang.com&format=rss&mkt=en-US&qft=sortbydate%3D%221%22",
-      "title": "Kerrang!",
-      "siteUrl": "https://www.kerrang.com/",
-      "lang": "en",
-      "region": "",
-      "kind": "article",
-      "nature": "media",
-      "tags": [
-        "music",
-        "metal-punk"
-      ],
-      "fulltext": "none",
-      "perDay": 2.2,
-      "status": "trial",
-      "addedAt": "2026-12-20",
-      "lastPublished": "2026-12-19",
-      "failures": 0
-    },
-    {
-      "id": "bing-com-news-search",
-      "url": "https://www.bing.com/news/search?q=site%3Agramophone.co.uk&format=rss&mkt=en-US&qft=sortbydate%3D%221%22",
-      "title": "Gramophone",
-      "siteUrl": "https://www.gramophone.co.uk/",
-      "lang": "en",
-      "region": "",
-      "kind": "article",
-      "nature": "media",
-      "tags": [
-        "music",
-        "classical-music"
-      ],
-      "fulltext": "none",
-      "perDay": 0.8,
-      "status": "trial",
-      "addedAt": "2026-12-20",
-      "lastPublished": "2026-12-18",
-      "failures": 0
-    },
-    {
-      "id": "bing-com-news-search",
-      "url": "https://www.bing.com/news/search?q=site%3Adaily.bandcamp.com&format=rss&mkt=en-US&qft=sortbydate%3D%221%22",
-      "title": "Bandcamp Daily",
-      "siteUrl": "https://daily.bandcamp.com/",
-      "lang": "en",
-      "region": "",
-      "kind": "article",
-      "nature": "media",
-      "tags": [
-        "music"
-      ],
-      "fulltext": "none",
-      "perDay": 1,
-      "status": "trial",
-      "addedAt": "2026-12-20",
-      "lastPublished": "2026-12-17",
-      "failures": 0
-    },
-    {
-      "id": "bing-com-news-search",
-      "url": "https://www.bing.com/news/search?q=site%3Adownbeat.com&format=rss&mkt=en-US&qft=sortbydate%3D%221%22",
-      "title": "DownBeat",
-      "siteUrl": "https://www.downbeat.com/",
-      "lang": "en",
-      "region": "",
-      "kind": "article",
-      "nature": "media",
-      "tags": [
-        "music",
-        "jazz"
-      ],
-      "fulltext": "none",
-      "perDay": 0.1,
-      "status": "trial",
-      "addedAt": "2026-12-20",
-      "lastPublished": "2026-12-17",
-      "failures": 0
-    },
-    {
-      "id": "bing-com-news-search",
-      "url": "https://www.bing.com/news/search?q=site%3Ajazzwise.com&format=rss&mkt=en-US&qft=sortbydate%3D%221%22",
-      "title": "Jazzwise",
-      "siteUrl": "https://www.jazzwise.com/",
-      "lang": "en",
-      "region": "",
-      "kind": "article",
-      "nature": "media",
-      "tags": [
-        "music",
-        "jazz"
-      ],
-      "fulltext": "none",
-      "perDay": 0.2,
-      "status": "trial",
-      "addedAt": "2026-12-20",
-      "lastPublished": "2026-12-17",
-      "failures": 0
-    },
-    {
-      "id": "bing-com-news-search",
-      "url": "https://www.bing.com/news/search?q=site%3Aallkpop.com&format=rss&mkt=en-US&qft=sortbydate%3D%221%22",
-      "title": "allkpop",
-      "siteUrl": "https://www.allkpop.com/",
-      "lang": "en",
-      "region": "",
-      "kind": "article",
-      "nature": "media",
-      "tags": [
-        "music",
-        "k-pop"
-      ],
-      "fulltext": "none",
-      "perDay": 11,
-      "status": "trial",
-      "addedAt": "2026-12-20",
-      "lastPublished": "2026-12-19",
-      "failures": 0
-    },
-    {
-      "id": "bing-com-news-search",
-      "url": "https://www.bing.com/news/search?q=site%3Atravelandleisure.com&format=rss&mkt=en-US&qft=sortbydate%3D%221%22",
-      "title": "Travel + Leisure",
-      "siteUrl": "https://www.travelandleisure.com/",
-      "lang": "en",
-      "region": "",
-      "kind": "article",
-      "nature": "media",
-      "tags": [
-        "travel"
-      ],
-      "fulltext": "none",
-      "perDay": 7.6,
-      "status": "trial",
-      "addedAt": "2026-12-20",
-      "lastPublished": "2026-12-19",
-      "failures": 0
-    },
-    {
-      "id": "bing-com-news-search",
-      "url": "https://www.bing.com/news/search?q=site%3Ainstyle.com&format=rss&mkt=en-US&qft=sortbydate%3D%221%22",
-      "title": "InStyle",
-      "siteUrl": "https://www.instyle.com/",
-      "lang": "en",
-      "region": "",
-      "kind": "article",
-      "nature": "media",
-      "tags": [
-        "fashion-beauty",
-        "beauty"
-      ],
-      "fulltext": "none",
-      "perDay": 11,
-      "status": "trial",
-      "addedAt": "2026-12-20",
-      "lastPublished": "2026-12-19",
-      "failures": 0
-    },
-    {
-      "id": "bing-com-news-search",
-      "url": "https://www.bing.com/news/search?q=site%3Adpreview.com&format=rss&mkt=en-US&qft=sortbydate%3D%221%22",
-      "title": "DPReview",
-      "siteUrl": "https://www.dpreview.com/",
-      "lang": "en",
-      "region": "",
-      "kind": "article",
-      "nature": "media",
-      "tags": [
-        "photography"
-      ],
-      "fulltext": "none",
-      "perDay": 3.8,
-      "status": "trial",
-      "addedAt": "2026-12-20",
-      "lastPublished": "2026-12-19",
-      "failures": 0
-    },
-    {
-      "id": "bing-com-news-search",
-      "url": "https://www.bing.com/news/search?q=site%3Ahltv.org&format=rss&mkt=en-US&qft=sortbydate%3D%221%22",
-      "title": "HLTV",
-      "siteUrl": "https://www.hltv.org/",
-      "lang": "en",
-      "region": "",
-      "kind": "article",
-      "nature": "media",
-      "tags": [
-        "esports"
-      ],
-      "fulltext": "none",
-      "perDay": 4.2,
-      "status": "trial",
-      "addedAt": "2026-12-20",
-      "lastPublished": "2026-12-17",
-      "failures": 0
-    },
-    {
-      "id": "bing-com-news-search",
-      "url": "https://www.bing.com/news/search?q=site%3Amotorcyclenews.com&format=rss&mkt=en-US&qft=sortbydate%3D%221%22",
-      "title": "Motorcycle News (MCN)",
-      "siteUrl": "https://www.motorcyclenews.com/",
-      "lang": "en",
-      "region": "",
-      "kind": "article",
-      "nature": "media",
-      "tags": [
-        "lifestyle",
-        "motorcycles"
-      ],
-      "fulltext": "none",
-      "perDay": 2.8,
-      "status": "trial",
-      "addedAt": "2026-12-20",
-      "lastPublished": "2026-12-18",
-      "failures": 0
-    },
-    {
-      "id": "bing-com-news-search",
-      "url": "https://www.bing.com/news/search?q=site%3Abikeradar.com&format=rss&mkt=en-US&qft=sortbydate%3D%221%22",
-      "title": "BikeRadar",
-      "siteUrl": "https://www.bikeradar.com/",
-      "lang": "en",
-      "region": "",
-      "kind": "article",
-      "nature": "media",
-      "tags": [
-        "lifestyle",
-        "bicycles"
-      ],
-      "fulltext": "none",
-      "perDay": 1.6,
-      "status": "trial",
-      "addedAt": "2026-12-20",
-      "lastPublished": "2026-12-18",
-      "failures": 0
-    },
-    {
-      "id": "bing-com-news-search",
-      "url": "https://www.bing.com/news/search?q=site%3Achemistryworld.com&format=rss&mkt=en-US&qft=sortbydate%3D%221%22",
-      "title": "Chemistry World",
-      "siteUrl": "https://www.chemistryworld.com/",
-      "lang": "en",
-      "region": "",
-      "kind": "article",
-      "nature": "media",
-      "tags": [
-        "science",
-        "chemistry"
-      ],
-      "fulltext": "none",
-      "perDay": 2.9,
-      "status": "trial",
-      "addedAt": "2026-12-20",
-      "lastPublished": "2026-12-17",
-      "failures": 0
-    },
-    {
-      "id": "bing-com-news-search",
-      "url": "https://www.bing.com/news/search?q=site%3Aworldwildlife.org&format=rss&mkt=en-US&qft=sortbydate%3D%221%22",
-      "title": "World Wildlife Fund",
-      "siteUrl": "https://www.worldwildlife.org/",
-      "lang": "en",
-      "region": "",
-      "kind": "article",
-      "nature": "official",
-      "tags": [
-        "environment",
-        "nature"
-      ],
-      "fulltext": "none",
-      "perDay": 0.2,
-      "status": "trial",
-      "addedAt": "2026-12-20",
-      "lastPublished": "2026-12-17",
       "failures": 0
     },
     {
@@ -1226,7 +1226,7 @@
       "tradition": "islam/shia",
       "status": "trial",
       "addedAt": "2026-12-21",
-      "lastPublished": "2026-12-20",
+      "lastPublished": "2026-12-28",
       "failures": 0
     },
     {
@@ -1287,7 +1287,7 @@
       "status": "trial",
       "addedAt": "2026-12-20",
       "lastPublished": null,
-      "failures": 0
+      "failures": 1
     },
     {
       "id": "imam-us-org-feed",
@@ -1302,11 +1302,11 @@
         "religion"
       ],
       "fulltext": "feed",
-      "perDay": 0.5,
+      "perDay": 0.7,
       "tradition": "islam/shia",
       "status": "trial",
       "addedAt": "2026-12-21",
-      "lastPublished": "2026-12-19",
+      "lastPublished": "2026-12-24",
       "failures": 0
     },
     {
@@ -1326,7 +1326,7 @@
       "tradition": "hinduism/vaishnava",
       "status": "trial",
       "addedAt": "2026-12-21",
-      "lastPublished": "2026-12-20",
+      "lastPublished": "2026-12-27",
       "failures": 0
     },
     {
@@ -1343,10 +1343,10 @@
         "general-news"
       ],
       "fulltext": "none",
-      "perDay": 3.9,
+      "perDay": 2.8,
       "status": "trial",
       "addedAt": "2026-12-20",
-      "lastPublished": "2026-12-19",
+      "lastPublished": "2026-12-28",
       "failures": 0
     },
     {
@@ -1384,10 +1384,10 @@
         "domestic-politics"
       ],
       "fulltext": "none",
-      "perDay": 17,
+      "perDay": 9.2,
       "status": "trial",
       "addedAt": "2026-12-20",
-      "lastPublished": "2026-12-20",
+      "lastPublished": "2026-12-28",
       "failures": 0
     },
     {
@@ -1404,10 +1404,10 @@
         "general-news"
       ],
       "fulltext": "none",
-      "perDay": 17.7,
+      "perDay": 10.8,
       "status": "trial",
       "addedAt": "2026-12-20",
-      "lastPublished": "2026-12-20",
+      "lastPublished": "2026-12-28",
       "failures": 0
     },
     {
@@ -1424,10 +1424,10 @@
         "world-news"
       ],
       "fulltext": "none",
-      "perDay": 7,
+      "perDay": 5.6,
       "status": "trial",
       "addedAt": "2026-12-20",
-      "lastPublished": "2026-12-20",
+      "lastPublished": "2026-12-28",
       "failures": 0
     },
     {
@@ -1447,7 +1447,7 @@
       "tradition": "bahai",
       "status": "trial",
       "addedAt": "2026-12-21",
-      "lastPublished": "2026-12-18",
+      "lastPublished": "2026-12-27",
       "failures": 0
     },
     {
@@ -1463,11 +1463,11 @@
         "religion"
       ],
       "fulltext": "none",
-      "perDay": 1.3,
+      "perDay": 1,
       "tradition": "christianity/latter-day-saints",
       "status": "trial",
       "addedAt": "2026-12-21",
-      "lastPublished": "2026-12-20",
+      "lastPublished": "2026-12-27",
       "failures": 0
     },
     {
@@ -1479,17 +1479,17 @@
       "region": "HK",
       "kind": "article",
       "nature": "media",
+      "ownership": "state",
       "tags": [
         "politics-society",
         "general-news"
       ],
-      "fulltext": "page",
-      "perDay": 13.5,
+      "fulltext": "feed",
+      "perDay": 8.7,
       "status": "trial",
       "addedAt": "2026-12-19",
-      "lastPublished": "2026-12-19",
-      "failures": 0,
-      "ownership": "state"
+      "lastPublished": "2026-12-28",
+      "failures": 0
     },
     {
       "id": "rthk9-rthk-hk-rthk-news-rss-e-expressnews-esport-xml",
@@ -1500,16 +1500,16 @@
       "region": "HK",
       "kind": "article",
       "nature": "media",
+      "ownership": "state",
       "tags": [
         "sports"
       ],
       "fulltext": "feed",
-      "perDay": 3.1,
+      "perDay": 1.9,
       "status": "trial",
       "addedAt": "2026-12-19",
-      "lastPublished": "2026-12-18",
-      "failures": 0,
-      "ownership": "state"
+      "lastPublished": "2026-12-28",
+      "failures": 0
     },
     {
       "id": "sixthtone-com-rss",
@@ -1520,6 +1520,7 @@
       "region": "",
       "kind": "article",
       "nature": "media",
+      "ownership": "state",
       "tags": [
         "world-news"
       ],
@@ -1527,9 +1528,8 @@
       "perDay": 1.4,
       "status": "trial",
       "addedAt": "2026-12-19",
-      "lastPublished": "2026-12-17",
-      "failures": 0,
-      "ownership": "state"
+      "lastPublished": "2026-12-27",
+      "failures": 0
     },
     {
       "id": "vaticannews-va-en-rss-xml",
@@ -1549,7 +1549,7 @@
       "tradition": "christianity/catholic",
       "status": "trial",
       "addedAt": "2026-12-21",
-      "lastPublished": "2026-12-20",
+      "lastPublished": "2026-12-27",
       "failures": 0,
       "blockedIn": [
         "CN"
@@ -1572,7 +1572,7 @@
       "status": "trial",
       "addedAt": "2026-12-13",
       "lastPublished": "2026-12-14",
-      "failures": 0,
+      "failures": 1,
       "ownership": "state",
       "blockedIn": [
         "CN"
@@ -1596,7 +1596,7 @@
       "perDay": 49,
       "status": "trial",
       "addedAt": "2026-12-13",
-      "lastPublished": "2026-12-20",
+      "lastPublished": "2026-12-28",
       "failures": 0
     },
     {
@@ -1636,7 +1636,7 @@
       "perDay": 23,
       "status": "trial",
       "addedAt": "2026-12-20",
-      "lastPublished": "2026-12-20",
+      "lastPublished": "2026-12-28",
       "failures": 0
     },
     {
@@ -1653,10 +1653,10 @@
         "culture-humanities"
       ],
       "fulltext": "page",
-      "perDay": 1.2,
+      "perDay": 1.1,
       "status": "trial",
       "addedAt": "2026-12-20",
-      "lastPublished": "2026-12-20",
+      "lastPublished": "2026-12-27",
       "failures": 0
     },
     {
@@ -1677,7 +1677,7 @@
       "status": "trial",
       "addedAt": "2026-12-20",
       "lastPublished": "2026-12-19",
-      "failures": 0,
+      "failures": 1,
       "blockedIn": [
         "CN"
       ]
@@ -1696,11 +1696,11 @@
         "religion"
       ],
       "fulltext": "page",
-      "perDay": 14.9,
+      "perDay": 11.4,
       "tradition": "christianity/catholic",
       "status": "trial",
       "addedAt": "2026-12-21",
-      "lastPublished": "2026-12-20",
+      "lastPublished": "2026-12-27",
       "failures": 0,
       "blockedIn": [
         "CN"
@@ -1720,10 +1720,11 @@
         "design-art"
       ],
       "fulltext": "page",
+      "perDay": 0.6,
       "status": "trial",
       "addedAt": "2026-12-13",
-      "lastPublished": "2026-12-02",
-      "failures": 1
+      "lastPublished": "2026-12-26",
+      "failures": 0
     },
     {
       "id": "chinanews-com-cn-rss-culture-xml",
@@ -1739,10 +1740,10 @@
         "culture-humanities"
       ],
       "fulltext": "page",
-      "perDay": 16.7,
+      "perDay": 10.9,
       "status": "trial",
       "addedAt": "2026-12-13",
-      "lastPublished": "2026-12-20",
+      "lastPublished": "2026-12-28",
       "failures": 0
     },
     {
@@ -1759,10 +1760,10 @@
         "education"
       ],
       "fulltext": "page",
-      "perDay": 1.7,
+      "perDay": 3.3,
       "status": "trial",
       "addedAt": "2026-12-13",
-      "lastPublished": "2026-12-20",
+      "lastPublished": "2026-12-28",
       "failures": 0
     },
     {
@@ -1783,7 +1784,7 @@
       "perDay": 29,
       "status": "trial",
       "addedAt": "2026-12-13",
-      "lastPublished": "2026-12-20",
+      "lastPublished": "2026-12-28",
       "failures": 0
     },
     {
@@ -1800,10 +1801,10 @@
         "health"
       ],
       "fulltext": "page",
-      "perDay": 5,
+      "perDay": 7.8,
       "status": "trial",
       "addedAt": "2026-12-13",
-      "lastPublished": "2026-12-20",
+      "lastPublished": "2026-12-28",
       "failures": 0
     },
     {
@@ -1820,10 +1821,10 @@
         "lifestyle"
       ],
       "fulltext": "page",
-      "perDay": 5.6,
+      "perDay": 1.5,
       "status": "trial",
       "addedAt": "2026-12-13",
-      "lastPublished": "2026-12-20",
+      "lastPublished": "2026-12-27",
       "failures": 0
     },
     {
@@ -1844,7 +1845,7 @@
       "perDay": 29,
       "status": "trial",
       "addedAt": "2026-12-13",
-      "lastPublished": "2026-12-20",
+      "lastPublished": "2026-12-28",
       "failures": 0
     },
     {
@@ -1861,10 +1862,10 @@
         "sports"
       ],
       "fulltext": "page",
-      "perDay": 15.7,
+      "perDay": 15.3,
       "status": "trial",
       "addedAt": "2026-12-13",
-      "lastPublished": "2026-12-20",
+      "lastPublished": "2026-12-28",
       "failures": 0
     },
     {
@@ -1882,10 +1883,10 @@
         "finance"
       ],
       "fulltext": "page",
-      "perDay": 10.4,
+      "perDay": 19,
       "status": "trial",
       "addedAt": "2026-12-14",
-      "lastPublished": "2026-12-20",
+      "lastPublished": "2026-12-28",
       "failures": 0
     },
     {
@@ -1906,7 +1907,7 @@
       "perDay": 19,
       "status": "trial",
       "addedAt": "2026-12-13",
-      "lastPublished": "2026-12-20",
+      "lastPublished": "2026-12-28",
       "failures": 0
     },
     {
@@ -1928,7 +1929,7 @@
       "status": "trial",
       "addedAt": "2026-12-13",
       "lastPublished": "2026-12-20",
-      "failures": 0,
+      "failures": 1,
       "blockedIn": [
         "CN"
       ]
