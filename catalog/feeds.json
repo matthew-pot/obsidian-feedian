@@ -1,5 +1,5 @@
 {
-  "version": "2027-01-01T06:07:39.437Z",
+  "version": "2027-01-01T06:08:28.507Z",
   "feeds": [
     {
       "id": "3arrafni-com-feed-xml",
@@ -176,6 +176,27 @@
       "status": "trial",
       "addedAt": "2026-12-19",
       "lastPublished": "2026-12-27",
+      "failures": 0
+    },
+    {
+      "id": "alghad-com-rss",
+      "url": "https://www.alghad.com/rss",
+      "title": "جريدة الغد | مصدرك الأول لأخبار الأردن والعالم",
+      "siteUrl": "https://alghad.com",
+      "lang": "ar",
+      "region": "JO",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "politics-society",
+        "general-news",
+        "business"
+      ],
+      "fulltext": "page",
+      "perDay": 14,
+      "status": "trial",
+      "addedAt": "2027-01-01",
+      "lastPublished": "2027-01-01",
       "failures": 0
     },
     {
@@ -1513,6 +1534,26 @@
       "status": "trial",
       "addedAt": "2026-12-19",
       "lastPublished": "2026-12-27",
+      "failures": 0
+    },
+    {
+      "id": "syria-tv-rss",
+      "url": "https://www.syria.tv/rss",
+      "title": "تلفزيون سوريا",
+      "siteUrl": "https://www.syria.tv/",
+      "lang": "ar",
+      "region": "SY",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "politics-society",
+        "general-news"
+      ],
+      "fulltext": "page",
+      "perDay": 47.2,
+      "status": "trial",
+      "addedAt": "2027-01-01",
+      "lastPublished": "2027-01-01",
       "failures": 0
     },
     {
@@ -25019,6 +25060,26 @@
       "failures": 0
     },
     {
+      "id": "ktpress-rw-category-business-feed",
+      "url": "https://www.ktpress.rw/category/business/feed/",
+      "title": "Business & Tech Archives - KT PRESS",
+      "siteUrl": "https://www.ktpress.rw/category/business/",
+      "lang": "en",
+      "region": "RW",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "business",
+        "economics"
+      ],
+      "fulltext": "page",
+      "perDay": 0.5,
+      "status": "trial",
+      "addedAt": "2027-01-01",
+      "lastPublished": "2026-12-21",
+      "failures": 0
+    },
+    {
       "id": "ktpress-rw-feed",
       "url": "https://www.ktpress.rw/feed/",
       "title": "KT PRESS",
@@ -36149,6 +36210,26 @@
       "status": "trial",
       "addedAt": "2026-12-19",
       "lastPublished": "2026-12-27",
+      "failures": 0
+    },
+    {
+      "id": "taarifa-rw-category-business-feed",
+      "url": "https://taarifa.rw/category/business/feed/",
+      "title": "Business Archives - Taarifa Rwanda:",
+      "siteUrl": "https://taarifa.rw/category/business/",
+      "lang": "en",
+      "region": "RW",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "business",
+        "economics"
+      ],
+      "fulltext": "feed",
+      "perDay": 0.7,
+      "status": "trial",
+      "addedAt": "2027-01-01",
+      "lastPublished": "2026-12-31",
       "failures": 0
     },
     {
@@ -59444,6 +59525,26 @@
       "failures": 0
     },
     {
+      "id": "criterio-hn-feed",
+      "url": "https://criterio.hn/feed/",
+      "title": "Criterio.hn",
+      "siteUrl": "https://criterio.hn",
+      "lang": "es",
+      "region": "HN",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "politics-society",
+        "domestic-politics"
+      ],
+      "fulltext": "page",
+      "perDay": 4,
+      "status": "trial",
+      "addedAt": "2027-01-01",
+      "lastPublished": "2026-12-31",
+      "failures": 0
+    },
+    {
       "id": "cronista-com-files-rss-finanzas-xml",
       "url": "https://www.cronista.com/files/rss/finanzas.xml",
       "title": "Finanzas",
@@ -59579,6 +59680,26 @@
       "status": "trial",
       "addedAt": "2026-12-19",
       "lastPublished": "2026-12-28",
+      "failures": 0
+    },
+    {
+      "id": "diariodecuba-com-rss-xml",
+      "url": "https://diariodecuba.com/rss.xml",
+      "title": "DIARIO DE CUBA",
+      "siteUrl": "https://diariodecuba.com/",
+      "lang": "es",
+      "region": "CU",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "politics-society",
+        "general-news"
+      ],
+      "fulltext": "page",
+      "perDay": 9,
+      "status": "trial",
+      "addedAt": "2027-01-01",
+      "lastPublished": "2026-12-31",
       "failures": 0
     },
     {
@@ -69119,6 +69240,27 @@
       ]
     },
     {
+      "id": "actucameroun-com-feed",
+      "url": "https://actucameroun.com/feed/",
+      "title": "Actu Cameroun",
+      "siteUrl": "https://actucameroun.com",
+      "lang": "fr",
+      "region": "CM",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "politics-society",
+        "general-news",
+        "business"
+      ],
+      "fulltext": "page",
+      "perDay": 19,
+      "status": "trial",
+      "addedAt": "2027-01-01",
+      "lastPublished": "2026-12-31",
+      "failures": 0
+    },
+    {
       "id": "actugaming-net-feed",
       "url": "https://www.actugaming.net/feed/",
       "title": "ActuGaming.net",
@@ -70835,6 +70977,27 @@
       "status": "trial",
       "addedAt": "2026-12-13",
       "lastPublished": "2026-12-28",
+      "failures": 0
+    },
+    {
+      "id": "lefaso-net-spip-php",
+      "url": "https://www.lefaso.net/spip.php?page=backend",
+      "title": "leFaso.net",
+      "siteUrl": "https://lefaso.net/",
+      "lang": "fr",
+      "region": "BF",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "politics-society",
+        "general-news",
+        "business"
+      ],
+      "fulltext": "feed",
+      "perDay": 30.3,
+      "status": "trial",
+      "addedAt": "2027-01-01",
+      "lastPublished": "2026-12-31",
       "failures": 0
     },
     {

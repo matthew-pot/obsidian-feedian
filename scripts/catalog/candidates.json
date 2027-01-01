@@ -59055,5 +59055,96 @@
     "tags": [
       "fine-art"
     ]
+  },
+  {
+    "url": "https://www.ktpress.rw/category/business/feed/",
+    "lang": "en",
+    "region": "RW",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "business",
+      "economics"
+    ]
+  },
+  {
+    "url": "https://taarifa.rw/category/business/feed/",
+    "lang": "en",
+    "region": "RW",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "business",
+      "economics"
+    ]
+  },
+  {
+    "url": "https://diariodecuba.com/rss.xml",
+    "lang": "es",
+    "region": "CU",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "politics-society",
+      "general-news"
+    ]
+  },
+  {
+    "url": "https://www.alghad.com/rss",
+    "lang": "ar",
+    "region": "JO",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "politics-society",
+      "general-news",
+      "business"
+    ]
+  },
+  {
+    "url": "https://www.syria.tv/rss",
+    "lang": "ar",
+    "region": "SY",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "politics-society",
+      "general-news"
+    ]
+  },
+  {
+    "url": "https://www.lefaso.net/spip.php?page=backend",
+    "lang": "fr",
+    "region": "BF",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "politics-society",
+      "general-news",
+      "business"
+    ]
+  },
+  {
+    "url": "https://actucameroun.com/feed/",
+    "lang": "fr",
+    "region": "CM",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "politics-society",
+      "general-news",
+      "business"
+    ]
+  },
+  {
+    "url": "https://criterio.hn/feed/",
+    "lang": "es",
+    "region": "HN",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "politics-society",
+      "domestic-politics"
+    ]
   }
 ]
