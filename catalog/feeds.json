@@ -1,5 +1,5 @@
 {
-  "version": "2026-12-28T07:39:52.616Z",
+  "version": "2027-01-01T06:07:39.437Z",
   "feeds": [
     {
       "id": "3arrafni-com-feed-xml",
@@ -257,6 +257,26 @@
       "failures": 0
     },
     {
+      "id": "almodon-com-rss-economy",
+      "url": "https://www.almodon.com/rss/economy",
+      "title": "Almodon - economy",
+      "siteUrl": "https://www.almodon.com/rss/economy",
+      "lang": "ar",
+      "region": "LB",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "business",
+        "economics"
+      ],
+      "fulltext": "page",
+      "perDay": 12.4,
+      "status": "trial",
+      "addedAt": "2027-01-01",
+      "lastPublished": "2026-12-31",
+      "failures": 0
+    },
+    {
       "id": "alquds-co-uk-feed",
       "url": "https://www.alquds.co.uk/feed/",
       "title": "القدس العربي",
@@ -429,6 +449,25 @@
       "fulltext": "feed",
       "status": "trial",
       "addedAt": "2026-12-14",
+      "lastPublished": null,
+      "failures": 0
+    },
+    {
+      "id": "arab48-com-rss-d8-a7-d9-82-d8-aa-d8-b5-d8-a7-d8-af",
+      "url": "https://www.arab48.com/rss/اقتصاد",
+      "title": "عرب 48",
+      "siteUrl": "http://www.arab48.com/",
+      "lang": "ar",
+      "region": "IL",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "business",
+        "economics"
+      ],
+      "fulltext": "feed",
+      "status": "trial",
+      "addedAt": "2027-01-01",
       "lastPublished": null,
       "failures": 0
     },
@@ -9656,6 +9695,26 @@
       "failures": 0
     },
     {
+      "id": "3news-com-feed",
+      "url": "https://3news.com/feed/",
+      "title": "3News",
+      "siteUrl": "https://3news.com",
+      "lang": "en",
+      "region": "GH",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "politics-society",
+        "general-news"
+      ],
+      "fulltext": "page",
+      "perDay": 49,
+      "status": "trial",
+      "addedAt": "2027-01-01",
+      "lastPublished": "2027-01-01",
+      "failures": 0
+    },
+    {
       "id": "404media-co-rss",
       "url": "https://www.404media.co/rss/",
       "title": "404 Media",
@@ -12089,6 +12148,46 @@
       "status": "trial",
       "addedAt": "2026-12-13",
       "lastPublished": "2026-12-28",
+      "failures": 0
+    },
+    {
+      "id": "barbadostoday-bb-category-business-feed",
+      "url": "https://barbadostoday.bb/category/business/feed/",
+      "title": "Business Archives - Barbados Today",
+      "siteUrl": "https://barbadostoday.bb/category/business/",
+      "lang": "en",
+      "region": "BB",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "business",
+        "economics"
+      ],
+      "fulltext": "feed",
+      "perDay": 1.2,
+      "status": "trial",
+      "addedAt": "2027-01-01",
+      "lastPublished": "2026-12-31",
+      "failures": 0
+    },
+    {
+      "id": "barbadostoday-bb-category-politics-feed",
+      "url": "https://barbadostoday.bb/category/politics/feed/",
+      "title": "Politics Archives - Barbados Today",
+      "siteUrl": "https://barbadostoday.bb/category/politics/",
+      "lang": "en",
+      "region": "BB",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "politics-society",
+        "domestic-politics"
+      ],
+      "fulltext": "feed",
+      "perDay": 0.8,
+      "status": "trial",
+      "addedAt": "2027-01-01",
+      "lastPublished": "2026-12-31",
       "failures": 0
     },
     {
@@ -27782,6 +27881,65 @@
       "failures": 0
     },
     {
+      "id": "myjoyonline-com-business-feed",
+      "url": "https://www.myjoyonline.com/business/feed/",
+      "title": "Business – MyJoyOnline",
+      "siteUrl": "https://www.myjoyonline.com",
+      "lang": "en",
+      "region": "GH",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "business",
+        "economics"
+      ],
+      "fulltext": "feed",
+      "perDay": 6.6,
+      "status": "trial",
+      "addedAt": "2027-01-01",
+      "lastPublished": "2026-12-31",
+      "failures": 0
+    },
+    {
+      "id": "myjoyonline-com-feed",
+      "url": "https://www.myjoyonline.com/feed/",
+      "title": "MyJoyOnline",
+      "siteUrl": "https://www.myjoyonline.com",
+      "lang": "en",
+      "region": "GH",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "politics-society",
+        "general-news"
+      ],
+      "fulltext": "feed",
+      "perDay": 49,
+      "status": "trial",
+      "addedAt": "2027-01-01",
+      "lastPublished": "2027-01-01",
+      "failures": 0
+    },
+    {
+      "id": "myjoyonline-com-sports-feed",
+      "url": "https://www.myjoyonline.com/sports/feed/",
+      "title": "Sports – MyJoyOnline",
+      "siteUrl": "https://www.myjoyonline.com",
+      "lang": "en",
+      "region": "GH",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "sports"
+      ],
+      "fulltext": "feed",
+      "perDay": 7.3,
+      "status": "trial",
+      "addedAt": "2027-01-01",
+      "lastPublished": "2026-12-31",
+      "failures": 0
+    },
+    {
       "id": "nairametrics-com-feed",
       "url": "https://nairametrics.com/feed/",
       "title": "Nairametrics",
@@ -30839,6 +30997,26 @@
       "status": "trial",
       "addedAt": "2026-12-13",
       "lastPublished": "2026-12-24",
+      "failures": 0
+    },
+    {
+      "id": "postcourier-com-pg-category-business-feed",
+      "url": "https://postcourier.com.pg/category/business/feed/",
+      "title": "Business Archives - Post Courier",
+      "siteUrl": "https://www.postcourier.com.pg/business/",
+      "lang": "en",
+      "region": "PG",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "business",
+        "economics"
+      ],
+      "fulltext": "page",
+      "perDay": 1.3,
+      "status": "trial",
+      "addedAt": "2027-01-01",
+      "lastPublished": "2027-01-01",
       "failures": 0
     },
     {
@@ -35545,6 +35723,26 @@
       "status": "trial",
       "addedAt": "2026-12-19",
       "lastPublished": "2026-12-27",
+      "failures": 0
+    },
+    {
+      "id": "stluciatimes-com-category-business-feed",
+      "url": "https://www.stluciatimes.com/category/business/feed/",
+      "title": "Business Archives - St. Lucia Times",
+      "siteUrl": "https://stluciatimes.com/category/business/",
+      "lang": "en",
+      "region": "LC",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "business",
+        "economics"
+      ],
+      "fulltext": "page",
+      "perDay": 0.6,
+      "status": "trial",
+      "addedAt": "2027-01-01",
+      "lastPublished": "2026-12-30",
       "failures": 0
     },
     {
@@ -58538,6 +58736,26 @@
       "failures": 0
     },
     {
+      "id": "abc-com-py-arc-outboundfeeds-rss-category-economia",
+      "url": "https://www.abc.com.py/arc/outboundfeeds/rss/category/economia/?outputType=xml",
+      "title": "ABC Color",
+      "siteUrl": "https://www.abc.com.py",
+      "lang": "es",
+      "region": "PY",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "business",
+        "economics"
+      ],
+      "fulltext": "feed",
+      "perDay": 18.3,
+      "status": "trial",
+      "addedAt": "2027-01-01",
+      "lastPublished": "2026-12-31",
+      "failures": 0
+    },
+    {
       "id": "abc-es-rss-2-0-portada",
       "url": "https://www.abc.es/rss/2.0/portada/",
       "title": "RSS de noticias de portada",
@@ -58969,6 +59187,27 @@
       "status": "trial",
       "addedAt": "2026-12-13",
       "lastPublished": "2026-12-27",
+      "failures": 0
+    },
+    {
+      "id": "cibercuba-com-rss-xml",
+      "url": "https://www.cibercuba.com/rss.xml",
+      "title": "CiberCuba: Noticias de Cuba",
+      "siteUrl": "https://www.cibercuba.com/",
+      "lang": "es",
+      "region": "CU",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "business",
+        "politics-society",
+        "general-news"
+      ],
+      "fulltext": "page",
+      "perDay": 9,
+      "status": "trial",
+      "addedAt": "2027-01-01",
+      "lastPublished": "2027-01-01",
       "failures": 0
     },
     {
@@ -61316,6 +61555,25 @@
       "failures": 0
     },
     {
+      "id": "masdearte-com-feed",
+      "url": "https://masdearte.com/feed/",
+      "title": "masdearte. Información de exposiciones, museos y artistas",
+      "siteUrl": "https://masdearte.com/",
+      "lang": "es",
+      "region": "ES",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "fine-art"
+      ],
+      "fulltext": "feed",
+      "perDay": 2.5,
+      "status": "trial",
+      "addedAt": "2027-01-01",
+      "lastPublished": "2026-12-31",
+      "failures": 0
+    },
+    {
       "id": "metalmecanica-com-rss",
       "url": "https://www.metalmecanica.com/rss",
       "title": "Fuente RSS",
@@ -61688,6 +61946,46 @@
       "failures": 0
     },
     {
+      "id": "noticel-com-economia-feed",
+      "url": "https://www.noticel.com/economia/feed/",
+      "title": "NotiCel",
+      "siteUrl": "https://noticel.com/",
+      "lang": "es",
+      "region": "PR",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "business",
+        "economics"
+      ],
+      "fulltext": "page",
+      "perDay": 32.3,
+      "status": "trial",
+      "addedAt": "2027-01-01",
+      "lastPublished": "2026-12-31",
+      "failures": 0
+    },
+    {
+      "id": "noticel-com-politica-feed",
+      "url": "https://www.noticel.com/politica/feed/",
+      "title": "NotiCel",
+      "siteUrl": "https://noticel.com/",
+      "lang": "es",
+      "region": "PR",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "politics-society",
+        "domestic-politics"
+      ],
+      "fulltext": "page",
+      "perDay": 32.3,
+      "status": "trial",
+      "addedAt": "2027-01-01",
+      "lastPublished": "2026-12-31",
+      "failures": 0
+    },
+    {
       "id": "ole-com-ar-rss-ultimas-noticias",
       "url": "https://www.ole.com.ar/rss/ultimas-noticias/",
       "title": "www.ole.com.ar - Home",
@@ -61867,6 +62165,46 @@
       "status": "trial",
       "addedAt": "2026-12-19",
       "lastPublished": "2026-12-28",
+      "failures": 0
+    },
+    {
+      "id": "proceso-hn-category-economia-feed",
+      "url": "https://proceso.hn/category/economia/feed/",
+      "title": "Economía archivos - Proceso Digital",
+      "siteUrl": "https://proceso.hn/category/secciones/economia/",
+      "lang": "es",
+      "region": "HN",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "business",
+        "economics"
+      ],
+      "fulltext": "page",
+      "perDay": 6.9,
+      "status": "trial",
+      "addedAt": "2027-01-01",
+      "lastPublished": "2026-12-31",
+      "failures": 0
+    },
+    {
+      "id": "proceso-hn-category-politica-feed",
+      "url": "https://proceso.hn/category/politica/feed/",
+      "title": "Política archivos - Proceso Digital",
+      "siteUrl": "https://proceso.hn/category/secciones/politica/",
+      "lang": "es",
+      "region": "HN",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "politics-society",
+        "domestic-politics"
+      ],
+      "fulltext": "page",
+      "perDay": 5.7,
+      "status": "trial",
+      "addedAt": "2027-01-01",
+      "lastPublished": "2026-12-31",
       "failures": 0
     },
     {
@@ -70690,6 +71028,27 @@
       "blockedIn": [
         "CN"
       ]
+    },
+    {
+      "id": "lenouvelliste-com-rss",
+      "url": "https://lenouvelliste.com/rss",
+      "title": "Le Nouvelliste",
+      "siteUrl": "https://lenouvelliste.com",
+      "lang": "fr",
+      "region": "HT",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "politics-society",
+        "general-news",
+        "business"
+      ],
+      "fulltext": "page",
+      "perDay": 8.1,
+      "status": "trial",
+      "addedAt": "2027-01-01",
+      "lastPublished": "2026-12-31",
+      "failures": 0
     },
     {
       "id": "leparisien-fr-leparisien-rss",
@@ -103179,6 +103538,25 @@
       "failures": 0
     },
     {
+      "id": "habr-com-ru-rss-hub-programming-all",
+      "url": "https://habr.com/ru/rss/hub/programming/all/",
+      "title": "Все статьи подряд / Программирование / Хабр",
+      "siteUrl": "https://habr.com/ru/hubs/programming/articles/",
+      "lang": "ru",
+      "region": "",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "software-dev"
+      ],
+      "fulltext": "page",
+      "perDay": 16.5,
+      "status": "trial",
+      "addedAt": "2027-01-01",
+      "lastPublished": "2026-12-31",
+      "failures": 0
+    },
+    {
       "id": "holod-media-feed",
       "url": "https://holod.media/feed/",
       "title": "Журнал «Холод» — Новости России и мира сегодня",
@@ -103440,6 +103818,25 @@
       "status": "trial",
       "addedAt": "2026-12-14",
       "lastPublished": "2026-12-24",
+      "failures": 0
+    },
+    {
+      "id": "proglib-io-feed",
+      "url": "https://proglib.io/feed",
+      "title": "Библиотека программиста",
+      "siteUrl": "https://proglib.io//",
+      "lang": "ru",
+      "region": "",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "software-dev"
+      ],
+      "fulltext": "feed",
+      "perDay": 0.1,
+      "status": "trial",
+      "addedAt": "2027-01-01",
+      "lastPublished": "2027-01-01",
       "failures": 0
     },
     {
@@ -110061,6 +110458,25 @@
       "status": "trial",
       "addedAt": "2026-12-14",
       "lastPublished": "2026-12-28",
+      "failures": 0
+    },
+    {
+      "id": "viblo-asia-rss",
+      "url": "https://viblo.asia/rss",
+      "title": "Newest - Viblo",
+      "siteUrl": "https://viblo.asia/rss",
+      "lang": "vi",
+      "region": "",
+      "kind": "article",
+      "nature": "media",
+      "tags": [
+        "software-dev"
+      ],
+      "fulltext": "page",
+      "perDay": 27.5,
+      "status": "trial",
+      "addedAt": "2027-01-01",
+      "lastPublished": "2027-01-01",
       "failures": 0
     },
     {

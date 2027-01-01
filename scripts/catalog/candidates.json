@@ -58827,5 +58827,233 @@
     "tags": [
       "streamer"
     ]
+  },
+  {
+    "url": "https://www.myjoyonline.com/feed/",
+    "lang": "en",
+    "region": "GH",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "politics-society",
+      "general-news"
+    ]
+  },
+  {
+    "url": "https://3news.com/feed/",
+    "lang": "en",
+    "region": "GH",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "politics-society",
+      "general-news"
+    ]
+  },
+  {
+    "url": "https://www.myjoyonline.com/business/feed/",
+    "lang": "en",
+    "region": "GH",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "business",
+      "economics"
+    ]
+  },
+  {
+    "url": "https://www.myjoyonline.com/sports/feed/",
+    "lang": "en",
+    "region": "GH",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "sports"
+    ]
+  },
+  {
+    "url": "https://barbadostoday.bb/category/business/feed/",
+    "lang": "en",
+    "region": "BB",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "business",
+      "economics"
+    ]
+  },
+  {
+    "url": "https://barbadostoday.bb/category/politics/feed/",
+    "lang": "en",
+    "region": "BB",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "politics-society",
+      "domestic-politics"
+    ]
+  },
+  {
+    "url": "https://www.stluciatimes.com/category/business/feed/",
+    "lang": "en",
+    "region": "LC",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "business",
+      "economics"
+    ]
+  },
+  {
+    "url": "https://postcourier.com.pg/category/business/feed/",
+    "lang": "en",
+    "region": "PG",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "business",
+      "economics"
+    ]
+  },
+  {
+    "url": "https://www.abc.com.py/arc/outboundfeeds/rss/category/economia/?outputType=xml",
+    "lang": "es",
+    "region": "PY",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "business",
+      "economics"
+    ]
+  },
+  {
+    "url": "https://proceso.hn/category/economia/feed/",
+    "lang": "es",
+    "region": "HN",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "business",
+      "economics"
+    ]
+  },
+  {
+    "url": "https://proceso.hn/category/politica/feed/",
+    "lang": "es",
+    "region": "HN",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "politics-society",
+      "domestic-politics"
+    ]
+  },
+  {
+    "url": "https://www.noticel.com/economia/feed/",
+    "lang": "es",
+    "region": "PR",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "business",
+      "economics"
+    ]
+  },
+  {
+    "url": "https://www.noticel.com/politica/feed/",
+    "lang": "es",
+    "region": "PR",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "politics-society",
+      "domestic-politics"
+    ]
+  },
+  {
+    "url": "https://www.cibercuba.com/rss.xml",
+    "lang": "es",
+    "region": "CU",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "business",
+      "politics-society",
+      "general-news"
+    ]
+  },
+  {
+    "url": "https://www.arab48.com/rss/اقتصاد",
+    "lang": "ar",
+    "region": "IL",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "business",
+      "economics"
+    ]
+  },
+  {
+    "url": "https://www.almodon.com/rss/economy",
+    "lang": "ar",
+    "region": "LB",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "business",
+      "economics"
+    ]
+  },
+  {
+    "url": "https://lenouvelliste.com/rss",
+    "lang": "fr",
+    "region": "HT",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "politics-society",
+      "general-news",
+      "business"
+    ]
+  },
+  {
+    "url": "https://habr.com/ru/rss/hub/programming/all/",
+    "lang": "ru",
+    "region": "",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "software-dev"
+    ]
+  },
+  {
+    "url": "https://proglib.io/feed",
+    "lang": "ru",
+    "region": "",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "software-dev"
+    ]
+  },
+  {
+    "url": "https://viblo.asia/rss",
+    "lang": "vi",
+    "region": "",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "software-dev"
+    ]
+  },
+  {
+    "url": "https://masdearte.com/feed/",
+    "lang": "es",
+    "region": "ES",
+    "kind": "article",
+    "nature": "media",
+    "tags": [
+      "fine-art"
+    ]
   }
 ]
